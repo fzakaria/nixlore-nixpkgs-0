@@ -1,64 +1,48 @@
-From: "nitinbhat972" <nitinbhat972@gmail.com>
+From: "Charlie-83" <Charlie-83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cwal: format with treefmt
-Date: Fri, 27 Mar 2026 13:19:50 +0000
-Message-ID: <504099.patch.7721ba6a35cf@nixpkgs.nixlore.dev>
-In-Reply-To: <504099@nixpkgs.nixlore.dev>
-References: <504099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] river: Add missing session .desktop file
+Date: Fri, 27 Mar 2026 13:20:59 +0000
+Message-ID: <504100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504099/commits/7721ba6a35cf33ba19dd624bd01223d285a579ab
-X-GitHub-Login: nitinbhat972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504100
+X-GitHub-Login: Charlie-83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix  | 12 ++++++------
- pkgs/by-name/cw/cwal/package.nix |  5 ++++-
- 2 files changed, 10 insertions(+), 7 deletions(-)
+Copied from the river-classic package.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1263fd20c46..2fc5a8884fb5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19300,12 +19300,6 @@
-     githubId = 368712;
-     name = "Niels Egberts";
-   };
--  nitinbhat972 = {
--    email = "nitinbhat972@gmail.com";
--    github = "nitinbhat972";
--    githubId = 80189191;
--    name = "Nitin Bhat";
--  };
-   nigelgbanks = {
-     name = "Nigel Banks";
-     email = "nigel.g.banks@gmail.com";
-@@ -19454,6 +19448,12 @@
-     github = "Nishimara";
-     githubId = 59232119;
-   };
-+  nitinbhat972 = {
-+    email = "nitinbhat972@gmail.com";
-+    github = "nitinbhat972";
-+    githubId = 80189191;
-+    name = "Nitin Bhat";
-+  };
-   nitsky = {
-     name = "nitsky";
-     github = "nitsky";
-diff --git a/pkgs/by-name/cw/cwal/package.nix b/pkgs/by-name/cw/cwal/package.nix
-index 12a134217268..45bb0b1387f0 100644
---- a/pkgs/by-name/cw/cwal/package.nix
-+++ b/pkgs/by-name/cw/cwal/package.nix
-@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     mainProgram = "cwal";
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ gustlik501 nitinbhat972];
-+    maintainers = with lib.maintainers; [
-+      gustlik501
-+      nitinbhat972
-+    ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504100
+base-commit: 524488f4123b6b71d9d374d65efbb331f0add855
