@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openmm: 8.4.0 -> 8.5.0
-Date: Fri, 27 Mar 2026 11:07:12 +0000
-Message-ID: <502489.merged.1774609632@nixpkgs.nixlore.dev>
-In-Reply-To: <502489@nixpkgs.nixlore.dev>
-References: <502489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 1.5.7 -> 1.6.1
+Date: Fri, 27 Mar 2026 15:51:01 +0000
+Message-ID: <502475.r4022085212@nixpkgs.nixlore.dev>
+In-Reply-To: <502475@nixpkgs.nixlore.dev>
+References: <502475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502489
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502475#pullrequestreview-4022085212
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d119c271bdabb9df81adf94fd27e731f83718f.
+Approved.
+
+Reviewed-by: raylas <raylas@users.noreply.github.com>
