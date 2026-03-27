@@ -1,47 +1,29 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.buildMix,buildRebar3: merge args.env with builder env
-Date: Fri, 27 Mar 2026 03:42:48 +0000
-Message-ID: <503941.patch.922a9d65f440@nixpkgs.nixlore.dev>
-In-Reply-To: <503941@nixpkgs.nixlore.dev>
-References: <503941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: 1.1.0 -> 1.2.0
+Date: Fri, 27 Mar 2026 03:47:51 +0000
+Message-ID: <503876.c4139948925@nixpkgs.nixlore.dev>
+In-Reply-To: <503876@nixpkgs.nixlore.dev>
+References: <503876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503941/commits/922a9d65f440d91557501992745759cf34278109
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503876#issuecomment-4139948925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/build-mix.nix    | 3 ++-
- pkgs/development/beam-modules/build-rebar3.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-index 52c0ce1ad1f8..1994f89f3ef1 100644
---- a/pkgs/development/beam-modules/build-mix.nix
-+++ b/pkgs/development/beam-modules/build-mix.nix
-@@ -57,7 +57,8 @@ lib.extendMkDerivation {
- 
-         # some hooks need name-version, but we've overridden name above for the nix package
-         beamModuleName = args.name;
--      };
-+      }
-+      // (args.env or { });
- 
-       __darwinAllowLocalNetworking = true;
- 
-diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
-index 11b1c8b44e52..1145905996bc 100644
---- a/pkgs/development/beam-modules/build-rebar3.nix
-+++ b/pkgs/development/beam-modules/build-rebar3.nix
-@@ -67,7 +67,8 @@ lib.extendMkDerivation {
-           "[${lib.concatStringsSep "," options}]";
- 
-         beamModuleName = args.name;
--      };
-+      }
-+      // (args.env or { });
- 
-       setupHook = writeText "setupHook.sh" ''
-         addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
