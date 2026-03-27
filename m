@@ -1,17 +1,27 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mauiman, mauikit: init at 4.0.2
-Date: Fri, 27 Mar 2026 09:51:04 +0000
-Message-ID: <503209.r4020056337@nixpkgs.nixlore.dev>
-In-Reply-To: <503209@nixpkgs.nixlore.dev>
-References: <503209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {riseup,calyx}-vpn: migrate to by-name
+Date: Fri, 27 Mar 2026 09:58:26 +0000
+Message-ID: <503064.rc3000052215@nixpkgs.nixlore.dev>
+In-Reply-To: <503064@nixpkgs.nixlore.dev>
+References: <503064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503209#pullrequestreview-4020056337
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503064#discussion_r3000052215
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bi/bitmask-vpn/package.nix b/pkgs/by-name/bi/bitmask-vpn/package.nix
+> @@ -5,22 +5,16 @@
+> [...]
+>    procps,
+> -  qtbase,
+> -  qtdeclarative,
+> -  qtsvg,
+> -  qttools,
+> -  qtwayland,
+> +  qt6Packages,
+>    provider ? "riseup",
 
-Looks good, just two nitpicks.
+Should this be `bitmask` now? Otherwise `bitmask-vpn` and `riseup-vpn` are basically just aliases, right?
