@@ -1,27 +1,17 @@
 From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chessh: init at 0.1.0
-Date: Fri, 27 Mar 2026 09:59:08 +0000
-Message-ID: <503218.c4141491878@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 09:59:31 +0000
+Message-ID: <503218.r4020104014@nixpkgs.nixlore.dev>
 In-Reply-To: <503218@nixpkgs.nixlore.dev>
 References: <503218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503218#issuecomment-4141491878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503218#pullrequestreview-4020104014
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503218`
-Commit: `3fbf07113ad322a945f0b53cd3defee6ec91138d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chessh
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
