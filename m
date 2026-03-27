@@ -1,39 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat-web: fix build
-Date: Fri, 27 Mar 2026 06:21:24 +0000
-Message-ID: <503960.c4140474132@nixpkgs.nixlore.dev>
-In-Reply-To: <503960@nixpkgs.nixlore.dev>
-References: <503960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mozillavpn: 2.33.1 -> 2.34.1
+Date: Fri, 27 Mar 2026 06:22:25 +0000
+Message-ID: <503963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503960#issuecomment-4140474132
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #500732.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 503960`
-Commit: [`99ede64fb140dbef5c6fba91360243e3838cd7b0`](https://github.com/NixOS/nixpkgs/commit/99ede64fb140dbef5c6fba91360243e3838cd7b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99ede64fb140dbef5c6fba91360243e3838cd7b0..pull/503960/head))
-Merge: [`170fabc953341afe2c5e05865b600bc5b9826296`](https://github.com/NixOS/nixpkgs/commit/170fabc953341afe2c5e05865b600bc5b9826296)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/23633837310
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fluffychat-web
-- fluffychat-web.pubcache
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fluffychat-web
-- fluffychat-web.pubcache
+GitHub: https://github.com/NixOS/nixpkgs/pull/503963
+base-commit: 5685214f5caccba05e1d5aa8231f94c607102bfb
