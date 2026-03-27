@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit: 1.9.12 -> 1.10.0
-Date: Fri, 27 Mar 2026 16:44:36 +0000
-Message-ID: <502792.merged.1774629876@nixpkgs.nixlore.dev>
-In-Reply-To: <502792@nixpkgs.nixlore.dev>
-References: <502792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: fix build failure (minizip)
+Date: Fri, 27 Mar 2026 17:13:22 +0000
+Message-ID: <502759.c4144067870@nixpkgs.nixlore.dev>
+In-Reply-To: <502759@nixpkgs.nixlore.dev>
+References: <502759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502792
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502759#issuecomment-4144067870
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46eb30a01ac6b2e97af4070643325c791a2d8da4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6638
