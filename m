@@ -1,59 +1,52 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-03-17 -> 0-unstable-2026-03-25
-Date: Fri, 27 Mar 2026 09:30:42 +0000
-Message-ID: <503993.r4019934679@nixpkgs.nixlore.dev>
-In-Reply-To: <503993@nixpkgs.nixlore.dev>
-References: <503993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plausible: 3.0.1 -> 3.2.0
+Date: Fri, 27 Mar 2026 09:31:12 +0000
+Message-ID: <504000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503993#pullrequestreview-4019934679
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504000
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes https://github.com/NixOS/nixpkgs/issues/485602
 
-## `nixpkgs-review` result for [#503993](https://github.com/NixOS/nixpkgs/pull/503993)
+changelogs
+- 3.2.0 https://github.com/plausible/analytics/releases/tag/v3.2.0
+- 3.1.0 https://github.com/plausible/analytics/releases/tag/v3.1.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 503993`
-Commit: [`d9e8d90c33b932f2b0416b22ea4f8de007e30b26`](https://github.com/NixOS/nixpkgs/commit/d9e8d90c33b932f2b0416b22ea4f8de007e30b26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9e8d90c33b932f2b0416b22ea4f8de007e30b26..pull/503993/head))
-Merge: [`0a095ab1fa148c491ffb32dce94d763485b66437`](https://github.com/NixOS/nixpkgs/commit/0a095ab1fa148c491ffb32dce94d763485b66437)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/23639159807
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dokieli
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/504000
+base-commit: 717151106d79681eb9ef82fa28bef5f05a94e591
