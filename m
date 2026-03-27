@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/plasma-login-manager: Sessions are not read/listed correctly
-Date: Fri, 27 Mar 2026 11:59:22 +0000
-Message-ID: <503852.c4142103345@nixpkgs.nixlore.dev>
-In-Reply-To: <503852@nixpkgs.nixlore.dev>
-References: <503852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 8401 -> 8548
+Date: Fri, 27 Mar 2026 11:59:34 +0000
+Message-ID: <504018.merged.1774612774@nixpkgs.nixlore.dev>
+In-Reply-To: <504018@nixpkgs.nixlore.dev>
+References: <504018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503852#issuecomment-4142103345
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test #504074.
+Merged into master as b55b0e0c856ac73c7f507336780f97aa7a9746e2.
