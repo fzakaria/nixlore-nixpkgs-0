@@ -1,27 +1,15 @@
-From: "ozturkkl" <ozturkkl@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
-Date: Thu, 26 Mar 2026 23:06:15 +0000
-Message-ID: <499988.rc2998162586@nixpkgs.nixlore.dev>
-In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
-References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tyro: 1.0.8 -> 1.0.9
+Date: Fri, 27 Mar 2026 11:12:18 +0000
+Message-ID: <499967.c4141863474@nixpkgs.nixlore.dev>
+In-Reply-To: <499967@nixpkgs.nixlore.dev>
+References: <499967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r2998162586
-X-GitHub-Login: ozturkkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499967#issuecomment-4141863474
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        ExecStart = lib.getExe cfg.package;
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +      };
-
-I will try these on the weekend and get back to you.
+Close as #501670 got merged.
