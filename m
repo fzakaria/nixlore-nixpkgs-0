@@ -1,61 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.hueble: 2.1.1 -> 2.2.0
-Date: Fri, 27 Mar 2026 18:24:16 +0000
-Message-ID: <504187.patch.9a40c93398a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.bleak-retry-connector: only depend on dbus-fast on Linux
+Date: Fri, 27 Mar 2026 18:24:17 +0000
+Message-ID: <504187.patch.057c947979a7@nixpkgs.nixlore.dev>
 In-Reply-To: <504187@nixpkgs.nixlore.dev>
 References: <504187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504187/commits/9a40c93398a31c0efd731dfe8c410416161a8567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504187/commits/057c947979a7689793f3528cdfc66d86b964c559
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flip-dots/HueBLE/compare/v2.1.1...v2.2.0
-
-Changelog: https://github.com/flip-dots/HueBLE/blob/v2.2.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/hueble/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/bleak-retry-connector/default.nix         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hueble/default.nix b/pkgs/development/python-modules/hueble/default.nix
-index c7d168fddc34..883ff3f88446 100644
---- a/pkgs/development/python-modules/hueble/default.nix
-+++ b/pkgs/development/python-modules/hueble/default.nix
-@@ -5,18 +5,20 @@
-   setuptools,
-   bleak,
-   bleak-retry-connector,
-+  pytest-asyncio,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index a15eeaf5da4e..2213d3d9c737 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -28,9 +28,9 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "hueble";
--  version = "2.1.1";
-+  version = "2.2.0";
-   pyproject = true;
+   dependencies = [
+     bleak
+-    dbus-fast
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
++    dbus-fast
+     bluetooth-adapters
+   ];
  
-   src = fetchFromGitHub {
-     owner = "flip-dots";
-     repo = "HueBLE";
-     tag = "v${version}";
--    hash = "sha256-CMipY44tfuOQE2P77mH44stevg1IOd0MeF+cS6jkPnw=";
-+    hash = "sha256-BokZeQMgOseIlxs4u5BpYmGLKCM5IwSCvV8ic0ZVIeI=";
-   };
+@@ -40,6 +40,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   build-system = [ setuptools ];
-@@ -28,8 +30,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "HueBLE" ];
- 
--  # upstream has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
++  # ModuleNotFoundError: No module named 'dbus_fast'
++  doCheck = stdenv.hostPlatform.isLinux;
++
+   pythonImportsCheck = [ "bleak_retry_connector" ];
  
    meta = {
-     changelog = "https://github.com/flip-dots/HueBLE/blob/${src.tag}/CHANGELOG.rst";
