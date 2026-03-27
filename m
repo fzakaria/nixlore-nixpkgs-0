@@ -1,46 +1,40 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xfce updates 2026-03-27
-Date: Fri, 27 Mar 2026 15:59:38 +0000
-Message-ID: <504143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] orage: 4.20.2 -> 4.20.3
+Date: Fri, 27 Mar 2026 15:59:39 +0000
+Message-ID: <504143.patch.74ba9a8857fd@nixpkgs.nixlore.dev>
+In-Reply-To: <504143@nixpkgs.nixlore.dev>
+References: <504143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504143/commits/74ba9a8857fd51f5c4ac0091fc1d4d6c4579c0be
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.xfce.org/apps/orage/-/compare/orage-4.20.2...orage-4.20.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504143
-base-commit: 7707f21f675ed18224edee3d886cdd06f1e8b3a7
+ pkgs/by-name/or/orage/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/or/orage/package.nix b/pkgs/by-name/or/orage/package.nix
+index 1088da9c4116..52381abf9f74 100644
+--- a/pkgs/by-name/or/orage/package.nix
++++ b/pkgs/by-name/or/orage/package.nix
+@@ -18,14 +18,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "orage";
+-  version = "4.20.2";
++  version = "4.20.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "apps";
+     repo = "orage";
+     tag = "orage-${finalAttrs.version}";
+-    hash = "sha256-iV4eVYmOXfEpq5cnHeCXRvx0Ms0Dis3EIwbcSakGLXs=";
++    hash = "sha256-0C0vuWvYSBMfyHTQBvfx/Olvg1SjEs9vuT8EOE8Ng70=";
+   };
+ 
+   nativeBuildInputs = [
