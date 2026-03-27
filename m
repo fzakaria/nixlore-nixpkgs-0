@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.clarifai-grpc: 12.0.6 -> 12.3.1
-Date: Wed, 18 Mar 2026 04:41:28 +0000
-Message-ID: <454625.c4079643873@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 04:59:30 +0000
+Message-ID: <454625.c4140200216@nixpkgs.nixlore.dev>
 In-Reply-To: <454625@nixpkgs.nixlore.dev>
 References: <454625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454625#issuecomment-4079643873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454625#issuecomment-4140200216
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.clarifai-grpc is: Clarifai gRPC API Client
 
 meta.homepage for python3Packages.clarifai-grpc is: https://github.com/Clarifai/clarifai-python-grpc
 
-meta.changelog for python3Packages.clarifai-grpc is: https://github.com/Clarifai/clarifai-python-grpc/releases/tag/12.2.8
+meta.changelog for python3Packages.clarifai-grpc is: https://github.com/Clarifai/clarifai-python-grpc/releases/tag/12.2.11
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.clarifai-grpc is: https://github.com/Clarifai
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 12.2.8 with grep in /nix/store/gps8p75hw7jrcw2rbxw349gk3c975ji0-python3.13-clarifai-grpc-12.2.8
-- found 12.2.8 in filename of file in /nix/store/gps8p75hw7jrcw2rbxw349gk3c975ji0-python3.13-clarifai-grpc-12.2.8
+- found 12.2.11 with grep in /nix/store/d4xl5yxif63k18v4yvap522xb541h94w-python3.13-clarifai-grpc-12.2.11
+- found 12.2.11 in filename of file in /nix/store/d4xl5yxif63k18v4yvap522xb541h94w-python3.13-clarifai-grpc-12.2.11
 
 ---
 
@@ -54,7 +54,7 @@ python314Packages.clarifai-grpc
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/gps8p75hw7jrcw2rbxw349gk3c975ji0-python3.13-clarifai-grpc-12.2.8 \
+nix-store -r /nix/store/d4xl5yxif63k18v4yvap522xb541h94w-python3.13-clarifai-grpc-12.2.11 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.clarifai-grpc https://github.com/r-ryantm/nixpkgs/archive/bc111c9d1c41c345047d3a7b57b8c0d4f4302527.tar.gz
+nix-build -A python3Packages.clarifai-grpc https://github.com/r-ryantm/nixpkgs/archive/f97c80c2f4984eecf4e76e04f08af820b7f88b7d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/bc111c9d1c41c345047d3a7b57b8c0d4f4302527#python3Packages.clarifai-grpc
+nix build github:r-ryantm/nixpkgs/f97c80c2f4984eecf4e76e04f08af820b7f88b7d#python3Packages.clarifai-grpc
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/gps8p75hw7jrcw2rbxw349gk3c975ji0-python3.13-clarifai-grpc-12.2.8
-ls -la /nix/store/gps8p75hw7jrcw2rbxw349gk3c975ji0-python3.13-clarifai-grpc-12.2.8/bin
+ls -la /nix/store/d4xl5yxif63k18v4yvap522xb541h94w-python3.13-clarifai-grpc-12.2.11
+ls -la /nix/store/d4xl5yxif63k18v4yvap522xb541h94w-python3.13-clarifai-grpc-12.2.11/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `bc111c9d1c41c345047d3a7b57b8c0d4f4302527`
+Commit: `f97c80c2f4984eecf4e76e04f08af820b7f88b7d`
 
 ---
 ### `x86_64-linux`
