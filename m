@@ -1,15 +1,15 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "bajo" <bajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: direct pre-signed download link
-Date: Fri, 27 Mar 2026 04:16:21 +0000
-Message-ID: <498820.c4140037447@nixpkgs.nixlore.dev>
-In-Reply-To: <498820@nixpkgs.nixlore.dev>
-References: <498820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.15.3 -> 1.16.2
+Date: Fri, 27 Mar 2026 07:49:52 +0000
+Message-ID: <498632.c4140805062@nixpkgs.nixlore.dev>
+In-Reply-To: <498632@nixpkgs.nixlore.dev>
+References: <498632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498820#issuecomment-4140037447
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498632#issuecomment-4140805062
+X-GitHub-Login: bajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have installed a Nextcloud docker and I get the same issue, so it's not related to the NixOS packaging. I am investigating it further for a likely Nextcloud bug.
+@jackrosenberg No worries. Thank you for taking the time to check the MR. 😃
