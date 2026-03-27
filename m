@@ -1,49 +1,73 @@
-From: "landreussi" <landreussi@users.noreply.github.com>
+From: "Lucas Andreussi" <lucasandreussi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
-Date: Fri, 27 Mar 2026 00:44:36 +0000
-Message-ID: <503907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fs-watcher-lsp: init at 0.1.0
+Date: Fri, 27 Mar 2026 00:44:37 +0000
+Message-ID: <503907.patch.2eebcfc81fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <503907@nixpkgs.nixlore.dev>
+References: <503907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907/commits/2eebcfc81fa92cf98a8669095a73e0499556c5a4
 X-GitHub-Login: landreussi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds `fs-watcher-lsp` rust crate to nixpkgs and myself as a maintainer of it.
-This package can be used to add buffer auto reload in [helix-editor](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/he/helix/package.nix#L109).
+This patch adds fs-watcher-lsp rust crate to nixpkgs.
+This package can be used to add buffer auto reload in helix-editor.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The rust crate itself doesn't have any tests, but I added the passthru.tests, in case of this crate could have tests in the future.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/503907
-base-commit: 8c6d1284abfe1f084e86eb9ac5fdf0ec8b8652e1
+ pkgs/by-name/fs/fs-watcher-lsp/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/fs/fs-watcher-lsp/package.nix
+
+diff --git a/pkgs/by-name/fs/fs-watcher-lsp/package.nix b/pkgs/by-name/fs/fs-watcher-lsp/package.nix
+new file mode 100644
+index 000000000000..cfcb8abcc00a
+--- /dev/null
++++ b/pkgs/by-name/fs/fs-watcher-lsp/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  fetchCrate,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "fs-watcher-lsp";
++  version = "0.1.0";
++
++  src = fetchCrate {
++    version = finalAttrs.version;
++    crateName = "fs_watcher_lsp";
++    hash = "sha256-zahbi8RK8aDHcVOzIk5fCIh57+SjMGAVtUvtKhpMvF0=";
++  };
++
++  cargoHash = "sha256-w1i19IV/tjyl+W0NIjjbB0R9UpGrAUuK/yWbOZUKPUA=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  buildNoDefaultFeatures = false;
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Little file system watcher LSP to reload your editor";
++    changelog = "https://codeberg.org/Zentropivity/fs_watcher_lsp/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = [ ];
++    mainProgram = "fs_watcher_lsp";
++  };
++})
