@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pve-exporter: 3.8.1 -> 3.8.2
-Date: Fri, 27 Mar 2026 18:38:51 +0000
-Message-ID: <504148.r4022995579@nixpkgs.nixlore.dev>
-In-Reply-To: <504148@nixpkgs.nixlore.dev>
-References: <504148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: 0.1.32 -> 0.1.38
+Date: Fri, 27 Mar 2026 18:39:03 +0000
+Message-ID: <504189.c4144521062@nixpkgs.nixlore.dev>
+In-Reply-To: <504189@nixpkgs.nixlore.dev>
+References: <504189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504148#pullrequestreview-4022995579
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504189#issuecomment-4144521062
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Build fails on linux. :-( Needs more work.
