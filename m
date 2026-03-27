@@ -1,15 +1,15 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.20.2 -> 1.21.2
-Date: Fri, 27 Mar 2026 19:06:38 +0000
-Message-ID: <500443.c4144668081@nixpkgs.nixlore.dev>
-In-Reply-To: <500443@nixpkgs.nixlore.dev>
-References: <500443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx-gui: 1.0.6 -> 1.1.0
+Date: Fri, 27 Mar 2026 19:33:25 +0000
+Message-ID: <500501.merged.1774640005@nixpkgs.nixlore.dev>
+In-Reply-To: <500501@nixpkgs.nixlore.dev>
+References: <500501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500443#issuecomment-4144668081
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500501
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Knuspii anything else necessary to get this merged?
+Merged into master as 96443883ba8c552c5347f55d2d955aaefdabf774.
