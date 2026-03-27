@@ -1,17 +1,27 @@
-From: "levigross" <levigross@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.falconpy: 1.6.0 -> 1.6.1
-Date: Fri, 27 Mar 2026 15:17:01 +0000
-Message-ID: <503944.r4021881696@nixpkgs.nixlore.dev>
-In-Reply-To: <503944@nixpkgs.nixlore.dev>
-References: <503944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
+Date: Fri, 27 Mar 2026 15:20:08 +0000
+Message-ID: <503858.rc3001622672@nixpkgs.nixlore.dev>
+In-Reply-To: <503858.rc3000572370@nixpkgs.nixlore.dev>
+References: <503858@nixpkgs.nixlore.dev> <503858.rc3000572370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503944#pullrequestreview-4021881696
-X-GitHub-Login: levigross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3001622672
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/utils/genSecretsReplacement.nix b/nixos/tests/utils/genSecretsReplacement.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +      let
+> +        expect = pkgs.writeText "expect" (builtins.toJSON test.expect);
+> +      in
+> +      ''
+> +        with subtest("${name}"):
+> +            machine.wait_for_unit("genJqTest-${name}.service")
+> +            got = machine.succeed("cat /var/lib/genJqTest-${name}/file")
+> +            print(got)
 
-Reviewed-by: levigross <levigross@users.noreply.github.com>
+If one were to blindly copy paste this snippet then... I mean I can't do anything for them 😅
