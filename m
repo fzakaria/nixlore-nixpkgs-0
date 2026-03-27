@@ -1,30 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdng: enable strictDeps, fix cross compilation
-Date: Fri, 27 Mar 2026 20:42:13 +0000
-Message-ID: <504221.c4145135967@nixpkgs.nixlore.dev>
-In-Reply-To: <504221@nixpkgs.nixlore.dev>
-References: <504221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whoogle-search: 1.2.2 -> 1.2.3
+Date: Fri, 27 Mar 2026 20:43:42 +0000
+Message-ID: <504145.c4145141976@nixpkgs.nixlore.dev>
+In-Reply-To: <504145@nixpkgs.nixlore.dev>
+References: <504145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504221#issuecomment-4145135967
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504145#issuecomment-4145141976
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SchweGELBin wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchweGELBin is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 504221`
-Commit: `d50b6f378ab8bb4cea47bf6c7db569090bb34a89`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- libdng
-- libdng.dev
-- megapixels
-- nixpkgs-manual
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
