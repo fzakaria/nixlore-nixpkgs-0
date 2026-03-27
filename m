@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.buildMix,buildRebar3: merge args.env with builder env
-Date: Fri, 27 Mar 2026 03:52:48 +0000
-Message-ID: <503941.c4139963792@nixpkgs.nixlore.dev>
-In-Reply-To: <503941@nixpkgs.nixlore.dev>
-References: <503941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: 1.1.0 -> 1.2.0
+Date: Fri, 27 Mar 2026 03:53:18 +0000
+Message-ID: <503876.merged.1774583598@nixpkgs.nixlore.dev>
+In-Reply-To: <503876@nixpkgs.nixlore.dev>
+References: <503876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503941#issuecomment-4139963792
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zero rebuilds is what i'd expect.
+Merged into master as ef2397a2ef0b4245ed7ea889ee616f5243f58814.
