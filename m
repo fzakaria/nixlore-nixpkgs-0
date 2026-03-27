@@ -1,27 +1,31 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "XDuskAshes" <XDuskAshes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metaphlan: init at 4.2.4
-Date: Fri, 27 Mar 2026 21:42:24 +0000
-Message-ID: <504118.rc3003369649@nixpkgs.nixlore.dev>
-In-Reply-To: <504118.patch.491f91291474@nixpkgs.nixlore.dev>
-References: <504118@nixpkgs.nixlore.dev> <504118.patch.491f91291474@nixpkgs.nixlore.dev>
+Subject: [Feature Request/Suggestion - Limine] Customizable boot menu
+Date: Fri, 27 Mar 2026 21:42:59 +0000
+Message-ID: <504233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504118#discussion_r3003369649
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504233
+X-GitHub-Login: XDuskAshes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/metaphlan/package.nix b/pkgs/by-name/me/metaphlan/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  propagateBuildInputs = with pkgs; [ phylophlan ];
-> +
-> +  meta = {
-> +    description = ''
-> +      Computational tool for profiling the composition of
-> +      microbial communities from metagenomic shotgun sequencing data'';
+Since there is no Feature Request/Suggestion template, here I am. I also have not found such a feature in the Limine module, if there is one please correct me.
 
-Description should be a single line. Other than that LGTM
+# Description of feature
+The ability to customize the boot menu instead of having every generation stuffed into one collapsible. For example, something like `latestGenerationSeparate` that would separate it while retaining the collapsible. Or perhaps something like `latestGeneration.separate` and `latestGeneration.displayName` so that it's separate and has a custom display name.
+
+I am aware this may be practically impossible, but I thought I'd suggest either way.
+
+# Rationale
+While it is "technically" possible if you like fussing with your boot config every single time you rebuild, nobody realistically has time for that. This would really be mostly aesthetic to line up with how GRUB works on NixOS (last I checked anyway) with the latest generation on top and all the others behind a separate menu.
+
+# Ping maintainers
+@JohnRTitor 
+@lzcunt 
+@Prince213 
+@programmerlexi 
+@ryand56
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504233
