@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: 2.34.1 -> 2.35.0
-Date: Fri, 27 Mar 2026 07:41:35 +0000
-Message-ID: <503975.patch.e9bfd78a855e@nixpkgs.nixlore.dev>
-In-Reply-To: <503975@nixpkgs.nixlore.dev>
-References: <503975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2025-01-28 -> 24.06.3-unstable-2026-03-27
+Date: Fri, 27 Mar 2026 07:42:54 +0000
+Message-ID: <503940.c4140778535@nixpkgs.nixlore.dev>
+In-Reply-To: <503940@nixpkgs.nixlore.dev>
+References: <503940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503975/commits/e9bfd78a855e0f91c3db239969b4266d90c49653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503940#issuecomment-4140778535
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b5c063a34bd63cc72944e2f160d8f1c9d45640b)
----
- pkgs/by-name/mo/mozillavpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index ec5b51c2b344..87fc743b4513 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.34.1";
-+  version = "2.35.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ot+yN5PzMS4BP4G0XMsG2ZYWTjEfZrQ6glcmoRUUzDY=";
-+    hash = "sha256-H3Oa0SJR74dzZvg9u2drLmH/FNsc1hVUz2MEz/TV1rg=";
-   };
-   patches = [
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: eljamm is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - oxij
+> - euank
+> - JuneStepp
+
+:x: Pull Request could not be merged (#305350)
