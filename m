@@ -1,27 +1,15 @@
-From: "landreussi" <landreussi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
-Date: Fri, 27 Mar 2026 17:58:03 +0000
-Message-ID: <503907.rc3002417842@nixpkgs.nixlore.dev>
-In-Reply-To: <503907.rc2999938416@nixpkgs.nixlore.dev>
-References: <503907@nixpkgs.nixlore.dev> <503907.rc2999938416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whoisdomain: 1.20260106.1 -> 1.20260326.1
+Date: Fri, 27 Mar 2026 17:58:08 +0000
+Message-ID: <503894.merged.1774634288@nixpkgs.nixlore.dev>
+In-Reply-To: <503894@nixpkgs.nixlore.dev>
+References: <503894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907#discussion_r3002417842
-X-GitHub-Login: landreussi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503894
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fs/fs-watcher-lsp/package.nix b/pkgs/by-name/fs/fs-watcher-lsp/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  passthru = {
-> +    tests.version = testers.testVersion { package = fs-watcher-lsp; };
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "Little file system watcher LSP to reload your editor";
-> +    changelog = "htthttps://codeberg.org/Zentropivity/fs_watcher_lsp/releases/tag/v${version}";
-
-whooopssss
+Merged into master as dea1d33502641837c5cb483170a6163caaa5c44f.
