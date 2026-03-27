@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triforce-lv: build on x86_64-linux
-Date: Fri, 27 Mar 2026 19:02:20 +0000
-Message-ID: <503503.merged.1774638140@nixpkgs.nixlore.dev>
-In-Reply-To: <503503@nixpkgs.nixlore.dev>
-References: <503503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: tg_owt: 0-unstable-2025-12-12 -> 0-unstable-2026-03-09
+Date: Fri, 27 Mar 2026 19:04:38 +0000
+Message-ID: <503544.merged.1774638278@nixpkgs.nixlore.dev>
+In-Reply-To: <503544@nixpkgs.nixlore.dev>
+References: <503544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503503
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503544
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 992ca3c5b7e334372883f4f399f491dd1b950f32.
+Merged into master as 9434536ec9060ee1db43f2b03cec07fc97db3a3f.
