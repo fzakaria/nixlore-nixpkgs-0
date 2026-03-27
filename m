@@ -1,43 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: application crash (dos) via crafted psd file due to heap-buffer-overflow
-Date: Fri, 27 Mar 2026 11:34:09 +0000
-Message-ID: <504028@nixpkgs.nixlore.dev>
+Subject: Ory Oathkeeper has an authentication bypass by usage of untrusted header
+Date: Fri, 27 Mar 2026 11:34:10 +0000
+Message-ID: <504029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504029
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2239](https://nvd.nist.gov/vuln/detail/CVE-2026-2239)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0777)
-- affected package maintainers: cc @jtojnar
+- [CVE-2026-33495](https://nvd.nist.gov/vuln/detail/CVE-2026-33495)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0778)
+- affected package maintainers: cc @camcalaquian
 
 ## Description
 
-A flaw was found in GIMP. Heap-buffer-overflow vulnerability exists in the fread_pascal_string function when processing a specially crafted PSD (Photoshop Document) file. This occurs because the buffer allocated for a Pascal string is not properly null-terminated, leading to an out-of-bounds read when strlen() is subsequently called. Successfully exploiting this vulnerability can cause the application to crash, resulting in an application level Denial of Service.
+ORY Oathkeeper is an Identity & Access Proxy (IAP) and Access Control Decision API that authorizes HTTP requests based on sets of Access Rules. Ory Oathkeeper is often deployed behind other components like CDNs, WAFs, or reverse proxies. Depending on the setup, another component might forward the request to the Oathkeeper proxy with a different protocol (http vs. https) than the original request. In order to properly match the request against the configured rules, Oathkeeper considers the `X-Forwarded-Proto`  header when evaluating rules. The configuration option `serve.proxy.trust_forwarded_headers` (defaults to false) governs whether this and other `X-Forwarded-*` headers should be trusted. Prior to version 26.2.0, Oathkeeper did not properly respect this configuration, and would always consider the `X-Forwarded-Proto`  header. In order for an attacker to abuse this, an installation of Ory Oathkeeper needs to have distinct rules for HTTP and HTTPS requests. Also, the attacker needs to be able to trigger one but not the other rule. In this scenario, the attacker can send the same request but with the `X-Forwarded-Proto`  header in order to trigger the other rule. We do not expect many configurations to meet these preconditions. Version 26.2.0 contains a patch. Ory Oathkeeper will correctly respect the `serve.proxy.trust_forwarded_headers` configuration going forward, thereby eliminating the attack scenario. We recommend upgrading to a fixed version even if the preconditions are not met. As an additional mitigation, it is generally recommended to drop any unexpected headers as early as possible when a request is handled, e.g. in the WAF.
 
-**2.8 LOW** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `gimp` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
-- `gimp2` (2.10.38@nixos-25.11, 2.10.38@nixos-unstable)
-- `gimp3` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
+- `oathkeeper` (0.40.9@nixos-25.11, 26.2.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream issue: https://gitlab.gnome.org/GNOME/gimp/-/issues/15812
+Upstream advisory: https://github.com/ory/oathkeeper/security/advisories/GHSA-vhr5-ggp3-qq85
+Upstream patch: https://github.com/ory/oathkeeper/commit/e9acca14a04d246250557550065e4b4576525bd5
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504028
+GitHub: https://github.com/NixOS/nixpkgs/issues/504029
