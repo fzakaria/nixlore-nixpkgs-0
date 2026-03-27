@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonelib-gfx: 4.8.7 -> 4.9.0
-Date: Sun, 22 Mar 2026 18:19:55 +0000
-Message-ID: <460478.merged.1774203595@nixpkgs.nixlore.dev>
-In-Reply-To: <460478@nixpkgs.nixlore.dev>
-References: <460478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include nixpkgs-unstable channel blockers in nixos-unstable channel blockers
+Date: Fri, 27 Mar 2026 11:50:07 +0000
+Message-ID: <460097.c4142051496@nixpkgs.nixlore.dev>
+In-Reply-To: <460097@nixpkgs.nixlore.dev>
+References: <460097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460097#issuecomment-4142051496
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb877a27bccb088166a9b8e74bbce0779330e7b4.
+We now discussed it a bit in chat: https://matrix.to/#/#infra:nixos.org
+
+If this turns out to cause no trouble, we could improve later, e.g. I think some parts get duplicated now (release-checks, tarball).
