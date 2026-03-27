@@ -1,31 +1,24 @@
-From: "Alan Norbauer" <alan@norbauer.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/netbird: fix coturn TURN port for UDP
-Date: Fri, 27 Mar 2026 00:10:31 +0000
-Message-ID: <503897.patch.deff67ea124f@nixpkgs.nixlore.dev>
-In-Reply-To: <503897@nixpkgs.nixlore.dev>
-References: <503897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linkwarden: 2.13.4 -> 2.13.5
+Date: Fri, 27 Mar 2026 00:11:53 +0000
+Message-ID: <503898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503897/commits/deff67ea124ff626f313eeeff7d53f3cb8e18937
-X-GitHub-Login: altano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/netbird/server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #483764.
 
-diff --git a/nixos/modules/services/networking/netbird/server.nix b/nixos/modules/services/networking/netbird/server.nix
-index aa3127f1d67b..d5f6ebda2bb5 100644
---- a/nixos/modules/services/networking/netbird/server.nix
-+++ b/nixos/modules/services/networking/netbird/server.nix
-@@ -56,7 +56,7 @@ in
-       }
-       // (optionalAttrs cfg.coturn.enable rec {
-         turnDomain = cfg.domain;
--        turnPort = config.services.coturn.tls-listening-port;
-+        turnPort = config.services.coturn.listening-port;
-         # We cannot merge a list of attrsets so we have to redefine the whole list
-         settings = {
-           TURNConfig.Turns = mkDefault [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503898
+base-commit: 4f0612f75fd39379d63cf59d3b9078dae6137706
