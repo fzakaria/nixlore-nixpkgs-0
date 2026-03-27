@@ -1,56 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pwru: 1.0.9 -> 1.0.11
-Date: Fri, 27 Mar 2026 19:28:33 +0000
-Message-ID: <504211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pwru: 1.0.9 -> 1.0.11
+Date: Fri, 27 Mar 2026 19:28:34 +0000
+Message-ID: <504211.patch.dc0dc5585c56@nixpkgs.nixlore.dev>
+In-Reply-To: <504211@nixpkgs.nixlore.dev>
+References: <504211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504211/commits/dc0dc5585c56a52163d9e17766adefd42d266c1e
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/cilium/pwru/releases/tag/v1.0.11
-Diff: https://github.com/cilium/pwru/compare/v1.0.9...v1.0.11
-
-This PR also fixes:
-```
-> ./result/bin/pwru --version
-pwru version unknown
-```
-I've also added myself as a maintainer; I hope you don't mind :D
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504211
-base-commit: 0cd93e8dae987eec35a8bddb25e2b9facfd00756
+ pkgs/by-name/pw/pwru/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pw/pwru/package.nix b/pkgs/by-name/pw/pwru/package.nix
+index cf94ef8cb974..d246f0ebcf18 100644
+--- a/pkgs/by-name/pw/pwru/package.nix
++++ b/pkgs/by-name/pw/pwru/package.nix
+@@ -8,16 +8,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pwru";
+-  version = "1.0.9";
++  version = "1.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "cilium";
+     repo = "pwru";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-3lIKbzwPX6okJT9CeErX5/innUK3VqnnbWPpvlSN+6U=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-P4CKQOSpRujrgBVVNj1DD1jHoN7DEZ18PrfSOKSd31Y=";
+   };
+ 
+   vendorHash = null;
++  
++  subPackages = [ "." ];
+ 
+   nativeBuildInputs = [ clang ];
+ 
