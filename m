@@ -1,199 +1,51 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "yanmaani" <yanmaani@cock.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ida-pro: init at `9.2.250908`
-Date: Fri, 27 Mar 2026 21:19:53 +0000
-Message-ID: <504229.patch.220c739e10b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add yanmaani
+Date: Fri, 27 Mar 2026 21:19:54 +0000
+Message-ID: <504229.patch.009c9537b1c2@nixpkgs.nixlore.dev>
 In-Reply-To: <504229@nixpkgs.nixlore.dev>
 References: <504229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229/commits/220c739e10b569bd45e2238a9bcc6c22d117313e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229/commits/009c9537b1c295529a61d3980d7605daf19898f7
 X-GitHub-Login: yanmaani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: campbellcole <10430178+campbellcole@users.noreply.github.com>
-Co-authored-by: dmfrpro <dmfr2021y@gmail.com>
-Co-authored-by: HHH <h77pq4n@proton.me>
-Co-authored-by: yanmaani <yanmaani@cock.li>
 ---
- pkgs/by-name/id/ida-pro/package.nix | 170 ++++++++++++++++++++++++++++
- 1 file changed, 170 insertions(+)
- create mode 100644 pkgs/by-name/id/ida-pro/package.nix
+ maintainers/maintainer-list.nix     | 5 +++++
+ pkgs/by-name/id/ida-pro/package.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08392e400e6e..a408d933421b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29648,6 +29648,11 @@
+     github = "yanganto";
+     githubId = 10803111;
+   };
++  yanmaani = {
++    github = "yanmaani";
++    githubId = 68476452;
++    name = "Yanmaani";
++  };
+   yannham = {
+     github = "yannham";
+     githubId = 6530104;
 diff --git a/pkgs/by-name/id/ida-pro/package.nix b/pkgs/by-name/id/ida-pro/package.nix
-new file mode 100644
-index 000000000000..a69eda574a90
---- /dev/null
+index a69eda574a90..30a7c334a993 100644
+--- a/pkgs/by-name/id/ida-pro/package.nix
 +++ b/pkgs/by-name/id/ida-pro/package.nix
-@@ -0,0 +1,170 @@
-+{
-+  pkgs,
-+  lib,
-+  extraFiles ? "",
-+  hexPatches ? [ ],
-+  # hexPatches: hex patterns to substitute in specified files immediately after
-+  # install. Can be used, for example, to replace the embedded SSL certificates
-+  # for compatibility with a self-hosted Lumina server.
-+  # Since IDA Pro is distributed as a binary, such patching is the only recourse
-+  # available to us for interoperability purposes.
-+  ...
-+}:
-+let
-+  pythonForIDA = pkgs.python313.withPackages (ps: with ps; [ rpyc ]);
-+  patchScript = lib.concatMapStringsSep "\n" (
-+    p:
-+    let
-+      forcecntDecl = lib.optionalString (p ? assertCount) "my $forcecnt = ${toString p.assertCount};";
-+    in
-+    ''
-+      perl -0777 -pi -e '${forcecntDecl} my $cnt = (s/\Q''${\pack("H*","${p.from}")}\E/''${\pack("H*","${p.to}")}/g) || 0; die "Expected $forcecnt substitutions, did $cnt\n" if defined $forcecnt && $cnt != $forcecnt' "$IDADIR/${p.filename}"
-+    ''
-+  ) hexPatches;
-+in
-+pkgs.stdenv.mkDerivation rec {
-+  pname = "ida-pro";
-+  version = "9.2.250908";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = pkgs.requireFile {
-+    name = "ida-pro_92_x64linux.run";
-+    url = "https://my.hex-rays.com/";
-+    sha256 = "aadd0f8ae972b84f94f2a974834abf1619f3bd933b3b4d8275f9c50008d05ae1";
-+  };
-+
-+  desktopItem = pkgs.makeDesktopItem {
-+    name = "ida-pro";
-+    exec = "ida";
-+    comment = meta.description;
-+    desktopName = "IDA Pro";
-+    genericName = "Interactive Disassembler";
-+    categories = [ "Development" ];
-+    startupWMClass = "IDA";
-+  };
-+  desktopItems = [ desktopItem ];
-+
-+  nativeBuildInputs = with pkgs; [
-+    makeWrapper
-+    copyDesktopItems
-+    autoPatchelfHook
-+    perl
-+  ];
-+
-+  # We just get a runfile in $src, so no need to unpack it.
-+  dontUnpack = true;
-+
-+  # Add everything to the RPATH, in case IDA decides to dlopen things.
-+  runtimeDependencies = with pkgs; [
-+    cairo
-+    dbus
-+    fontconfig
-+    freetype
-+    glib
-+    gtk3
-+    libdrm
-+    libGL
-+    libkrb5
-+    libsecret
-+    libunwind
-+    libxkbcommon
-+    libsecret
-+    openssl.out
-+    stdenv.cc.cc
-+    libice
-+    libsm
-+    libx11
-+    libxau
-+    libxcb
-+    libxext
-+    libxi
-+    libxrender
-+    libxcb-image
-+    libxcb-keysyms
-+    libxcb-render-util
-+    libxcb-wm
-+    zlib
-+    curl.out
-+    pythonForIDA
-+  ];
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libQt6WaylandCompositor.so.6"
-+    "libQt6WlShellIntegration.so.6"
-+  ];
-+  buildInputs =
-+    runtimeDependencies
-+    ++ (with pkgs; qt6.qtbase.propagatedBuildInputs ++ qt6.qtwayland.propagatedBuildInputs);
-+
-+  dontWrapQtApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    function print_debug_info() {
-+      if [ -f installbuilder_installer.log ]; then
-+        cat installbuilder_installer.log
-+      else
-+        echo "No debug information available."
-+      fi
-+    }
-+
-+    trap print_debug_info EXIT
-+
-+    mkdir -p $out/bin $out/lib $out/opt/.local/share/applications
-+
-+    # IDA depends on quite some things extracted by the runfile, so first extract everything
-+    # into $out/opt, then remove the unnecessary files and directories.
-+    IDADIR="$out/opt"
-+    # IDA doesn't always honor `--prefix`, so we need to hack and set $HOME here.
-+    HOME="$out/opt"
-+
-+    # Invoke the installer with the dynamic loader directly, avoiding the need
-+    # to copy it to fix permissions and patch the executable.
-+    $(cat $NIX_CC/nix-support/dynamic-linker) $src \
-+      --mode unattended --debuglevel 4 --prefix $IDADIR
-+
-+    ${patchScript}
-+
-+    # Link the exported libraries to the output.
-+    for lib in $IDADIR/*.so $IDADIR/*.so.6; do
-+      ln -s $lib $out/lib/$(basename $lib)
-+    done
-+
-+    # Manually patch libraries that dlopen stuff.
-+    patchelf --add-needed libpython3.13.so $out/lib/libida.so
-+    patchelf --add-needed libcrypto.so $out/lib/libida.so
-+    patchelf --add-needed libsecret-1.so.0 $out/lib/libida.so
-+
-+    # Some libraries come with the installer.
-+    addAutoPatchelfSearchPath $IDADIR
-+
-+    # Link the binaries to the output.
-+    # Also, hack the PATH so that pythonForIDA is used over the system python.
-+    for bb in ida; do
-+      wrapProgram $IDADIR/$bb \
-+        --prefix IDADIR : $IDADIR \
-+        --prefix QT_PLUGIN_PATH : $IDADIR/plugins/platforms \
-+        --prefix PYTHONPATH : $out/bin/idalib/python \
-+        --prefix PATH : ${pythonForIDA}/bin:$IDADIR \
-+        --prefix LD_LIBRARY_PATH : $out/lib
-+      ln -s $IDADIR/$bb $out/bin/$bb
-+    done
-+
-+    if [ -n "${extraFiles}" ]
-+      then cp -r "${extraFiles}"/* $out/opt/
-+    fi
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "The world's smartest and most feature-full disassembler";
-+    homepage = "https://hex-rays.com/ida-pro/";
-+    license = licenses.unfree;
-+    mainProgram = "ida";
-+    maintainers = with maintainers; [ msanft ];
-+    platforms = [ "x86_64-linux" ]; # Right now, the installation script only supports Linux.
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+@@ -163,7 +163,10 @@ pkgs.stdenv.mkDerivation rec {
+     homepage = "https://hex-rays.com/ida-pro/";
+     license = licenses.unfree;
+     mainProgram = "ida";
+-    maintainers = with maintainers; [ msanft ];
++    maintainers = with maintainers; [
++      msanft
++      yanmaani
++    ];
+     platforms = [ "x86_64-linux" ]; # Right now, the installation script only supports Linux.
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
