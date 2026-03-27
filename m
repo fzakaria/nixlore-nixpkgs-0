@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] test-drive: 0.5.0 -> 0.6.1
-Date: Fri, 27 Mar 2026 12:55:00 +0000
-Message-ID: <504095.patch.9d51f95a057b@nixpkgs.nixlore.dev>
-In-Reply-To: <504095@nixpkgs.nixlore.dev>
-References: <504095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 33.0.0 --> 33.0.1
+Date: Fri, 27 Mar 2026 12:57:59 +0000
+Message-ID: <504087.c4142412765@nixpkgs.nixlore.dev>
+In-Reply-To: <504087@nixpkgs.nixlore.dev>
+References: <504087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504095/commits/9d51f95a057b1c62773b139f15c275c4f5074e95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504087#issuecomment-4142412765
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/test-drive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/test-drive/package.nix b/pkgs/by-name/te/test-drive/package.nix
-index b4eca02f6c01..704ab38a62b1 100644
---- a/pkgs/by-name/te/test-drive/package.nix
-+++ b/pkgs/by-name/te/test-drive/package.nix
-@@ -19,13 +19,13 @@ assert (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "test-drive";
--  version = "0.5.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "fortran-lang";
-     repo = "test-drive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xRx8ErIN9xjxZt/nEsdIQkIGFRltuELdlI8lXA+M030=";
-+    hash = "sha256-G6PmVnZtiuWPTTXPmKlwYmIyMLbmxijF/Bjx0ShQ0fQ=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504087`
+Commit: `56ba56a772f8e9c3304084207978ca2e119f12f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud33
