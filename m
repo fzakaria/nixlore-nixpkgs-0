@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.14.3 -> 1.14.4
-Date: Fri, 27 Mar 2026 01:07:27 +0000
-Message-ID: <503914.patch.2a0451be2401@nixpkgs.nixlore.dev>
-In-Reply-To: <503914@nixpkgs.nixlore.dev>
-References: <503914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.google-cloud-asset: fix broken update
+Date: Fri, 27 Mar 2026 01:11:07 +0000
+Message-ID: <503915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503914/commits/2a0451be24013bfe17e8321712d5712341e41bba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503915
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qx/qxmpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. Reset tag, version, and hash to the proper value
+2. Fix update script to find the right release by removing
+3. Fix broken build by dropping release package that was also dropped in latest.
+4. Migrate to `finalAttrs`
 
-diff --git a/pkgs/by-name/qx/qxmpp/package.nix b/pkgs/by-name/qx/qxmpp/package.nix
-index 1e3a0bea5966..f650dcbcf552 100644
---- a/pkgs/by-name/qx/qxmpp/package.nix
-+++ b/pkgs/by-name/qx/qxmpp/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qxmpp";
--  version = "1.14.3";
-+  version = "1.14.4";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = "qxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vrTPlrT+sLg4coQ0EdYLCS36LlkruJqQPhxK0dYlLL4=";
-+    hash = "sha256-ltk707viMBDbi7LID0jdLylWkd6Z7Iy6bpORXzODjYc=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503915
+base-commit: 42231559de7916c5f10b811103fc059f5f0766e3
