@@ -1,17 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
-Date: Fri, 27 Mar 2026 13:19:59 +0000
-Message-ID: <504002.r4021119409@nixpkgs.nixlore.dev>
-In-Reply-To: <504002@nixpkgs.nixlore.dev>
-References: <504002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-user-chroot: init at 2.1.0
+Date: Fri, 27 Mar 2026 13:20:29 +0000
+Message-ID: <503995.c4142529981@nixpkgs.nixlore.dev>
+In-Reply-To: <503995@nixpkgs.nixlore.dev>
+References: <503995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#pullrequestreview-4021119409
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503995#issuecomment-4142529981
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
+Currently cannot put more tests on this package. There will be tests soon for bundling, if we can migrate them over to nixpkgs. The bundler support actually in nixpkgs will blow peoples minds off in a will think this is not possible. Biggest software repo at just one finger tip. You could have a nix package on Guix, Debian, Flathub, Snap and many more software repos.
