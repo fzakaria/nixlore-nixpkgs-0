@@ -1,27 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chains: init at 1.6.3
-Date: Fri, 27 Mar 2026 23:30:30 +0000
-Message-ID: <503561.rc3003665081@nixpkgs.nixlore.dev>
-In-Reply-To: <503561.rc2998609911@nixpkgs.nixlore.dev>
-References: <503561@nixpkgs.nixlore.dev> <503561.rc2998609911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.np2kai: 0-unstable-2026-03-08 -> 0-unstable-2026-03-26
+Date: Fri, 27 Mar 2026 23:46:56 +0000
+Message-ID: <503707.r4024186284@nixpkgs.nixlore.dev>
+In-Reply-To: <503707@nixpkgs.nixlore.dev>
+References: <503707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r3003665081
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503707#pullrequestreview-4024186284
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/lua-https/default.nix b/pkgs/development/lua-modules/lua-https/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    repo = "lua-https";
-> +    rev = "e1b77046dd3cf1a9f61ddeb63cb39d47c844c089";
-> +    hash = "sha256-NQVB5ncw2bYJEHPQtBXqCdwp6FdQ4SJ/x97fasE5z0A=";
-> +  };
-> +
-> +  strictDeps = true;
-> +
-> +  nativeBuildInputs = [ cmake ];
+Approved.
 
-The logic is that there must be a reason why many packages don't use `cmakeMinimal` while they can.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
