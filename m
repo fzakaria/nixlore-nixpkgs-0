@@ -1,23 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Fri, 27 Mar 2026 08:20:42 +0000
-Message-ID: <503858.rc2999616066@nixpkgs.nixlore.dev>
-In-Reply-To: <503858.patch.14dc5d0eda7a@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev> <503858.patch.14dc5d0eda7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gws: 0.16.0 -> 0.22.1
+Date: Fri, 27 Mar 2026 08:26:52 +0000
+Message-ID: <503948.rc2999641137@nixpkgs.nixlore.dev>
+In-Reply-To: <503948.r4019613720@nixpkgs.nixlore.dev>
+References: <503948@nixpkgs.nixlore.dev> <503948.r4019613720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r2999616066
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503948#discussion_r2999641137
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -222,7 +222,7 @@ let
->                recurse (prefix + (if prefix == "." then "" else ".") + escapedName) item.${name}
->              ) (attrNames item)
->            else if isList item then
-> -            imap0 (index: item: recurse (prefix + "[${toString index}]") item) item
-> +            imap0 (index: item: recurse (prefix + ''."${toString index}"'') item) item
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -0,0 +1,237 @@
+> [...]
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      imalison
+> +      qweered
+> +    ];
+> +    mainProgram = "t3code";
+> +  };
+> +})
 
-Why this change exactly?
+```suggestion
+```
+You already have a PR open for t3code [here](https://github.com/NixOS/nixpkgs/pull/497465). Please remove that commit from this one.
