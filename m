@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-grok: 1.4.1 -> 1.4.2
-Date: Fri, 27 Mar 2026 16:58:47 +0000
-Message-ID: <504153.patch.393ae5653cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <504153@nixpkgs.nixlore.dev>
-References: <504153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.0.5 -> 2.1.0
+Date: Fri, 27 Mar 2026 16:59:40 +0000
+Message-ID: <504142.c4143994162@nixpkgs.nixlore.dev>
+In-Reply-To: <504142@nixpkgs.nixlore.dev>
+References: <504142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504153/commits/393ae5653cb7d9fd78b62a2e1e871a7dacf7ae4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504142#issuecomment-4143994162
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-grok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llm-grok/default.nix b/pkgs/development/python-modules/llm-grok/default.nix
-index 506212e6f713..2829eb0623e0 100644
---- a/pkgs/development/python-modules/llm-grok/default.nix
-+++ b/pkgs/development/python-modules/llm-grok/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "llm-grok";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Hiepler";
-     repo = "llm-grok";
-     tag = "v${version}";
--    hash = "sha256-wJ+RUnZlDruGGrsLVSOJFsgmtLlXKpzc2eYy1y19jwI=";
-+    hash = "sha256-bvJKQZka/2Vkk66gARIwv3XwIs+gb5KNyCHNWH9doXA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504142`
+Commit: [`c91eee105b0cd076ad60a26cdf2dd983a1cd3fd5`](https://github.com/NixOS/nixpkgs/commit/c91eee105b0cd076ad60a26cdf2dd983a1cd3fd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c91eee105b0cd076ad60a26cdf2dd983a1cd3fd5..pull/504142/head))
+Merge: [`5ba9a90ea4811d7ac706b4cac2f1c5d5db18fba7`](https://github.com/NixOS/nixpkgs/commit/5ba9a90ea4811d7ac706b4cac2f1c5d5db18fba7)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/23655404300
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
