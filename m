@@ -1,27 +1,17 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: 25 -> 27
-Date: Fri, 27 Mar 2026 15:37:51 +0000
-Message-ID: <503803.rc3001717069@nixpkgs.nixlore.dev>
-In-Reply-To: <503803.rc3000413811@nixpkgs.nixlore.dev>
-References: <503803@nixpkgs.nixlore.dev> <503803.rc3000413811@nixpkgs.nixlore.dev>
+Subject: Re: idris2Packages: consider using rapid codegen
+Date: Fri, 27 Mar 2026 15:38:20 +0000
+Message-ID: <503923.c4143488741@nixpkgs.nixlore.dev>
+In-Reply-To: <503923@nixpkgs.nixlore.dev>
+References: <503923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#discussion_r3001717069
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503923#issuecomment-4143488741
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-> @@ -23,29 +24,48 @@
-> [...]
-> +    repo = "fmt";
-> +    tag = "11.2.0";
-> +    hash = "sha256-sAlU5L/olxQUYcv8euVYWTTB8TrVeQgXLHtXy8IMEnU=";
-> +  };
-> +  libfmt-meson-patch = fetchurl {
-> +    url = "https://wrapdb.mesonbuild.com/v2/fmt_11.2.0-1/get_patch";
-> +    hash = "sha256-ZFvxwzWiRgi0s08W7RC5I3u7ATFIhmj7hkVCAiOeCGw=";
-> +  };
+I echo the sentiment that switching to a third party backend is not a good move here from a maintenance perspective. More generally speaking, I don't think nixpkgs should mix and match things as opposed to providing a package that is faithful to the upstream project's design and configuration, at least not as a default.
 
-Do you mean fixed upstream as applying this meson patch to `fmt`? Or fixed upstream as allowing to specify this dependency without needing it to build it as a meson subproject? If you mean the latter, do you have any examples of that working transparently in nixpkgs? I saw this as a pretty common setup for meson subprojects.
+An overlay may be a good way for you to swap the nixpkgs Idris2 compiler out for the one you'd like to have based on rapid -- if you wanted to discuss how to get rapid building as a derivation in order to accomplish that I would be open to looking into issues you uncovered in doing so. At least in theory I could see it being nice if the nixpkgs Idris2 derivation made it easier to build third party backends if doing so did not detract from maintaining the nixpkgs Idris2 compiler itself.
