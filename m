@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
-Date: Wed, 25 Mar 2026 08:44:16 +0000
-Message-ID: <482922.c4124769714@nixpkgs.nixlore.dev>
-In-Reply-To: <482922@nixpkgs.nixlore.dev>
-References: <482922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp-cuda: add cuda specific derivation
+Date: Sat, 28 Mar 2026 20:13:05 +0000
+Message-ID: <482720.c4148736173@nixpkgs.nixlore.dev>
+In-Reply-To: <482720@nixpkgs.nixlore.dev>
+References: <482720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#issuecomment-4124769714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482720#issuecomment-4148736173
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6622
+I don't think this is needed as `pkgsCuda.llama-cpp` is already available.
