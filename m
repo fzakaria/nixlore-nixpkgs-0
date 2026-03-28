@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.13.4 -> 3.13.5
-Date: Sat, 28 Mar 2026 20:05:47 +0000
-Message-ID: <504479.patch.b5f18cfea502@nixpkgs.nixlore.dev>
-In-Reply-To: <504479@nixpkgs.nixlore.dev>
-References: <504479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak-config-cli: move to top-level package
+Date: Sat, 28 Mar 2026 20:17:36 +0000
+Message-ID: <504480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504479/commits/b5f18cfea5023d60244b7ea8b930b30b8e5301aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504480
+X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gerrit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
-index 80213907006f..756095f202e3 100644
---- a/pkgs/by-name/ge/gerrit/package.nix
-+++ b/pkgs/by-name/ge/gerrit/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gerrit";
--  version = "3.13.4";
-+  version = "3.13.5";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${finalAttrs.version}.war";
--    hash = "sha256-2CswgkpKe8XRx24497dTagfy+kWiLluac+q9l+UlA4k=";
-+    hash = "sha256-Imhi9mZsLmjbwpUipQEdQLBbyBvMJw2THXkfxaikNkA=";
-   };
- 
-   buildCommand = ''
+`keycloak-config-cli` was previously nested under `pkgs.keycloak.plugins`, which made it:
+- Invisible on [search.nixos.org](https://search.nixos.org)
+- Unusable as a standalone tool via `nix profile install` or `environment.systemPackages`
+- Incorrectly categorised alongside Keycloak *server-side* JAR plugins
+
+`keycloak-config-cli` is a **standalone CLI tool** (Spring Boot fat JAR) that manages Keycloak realm configuration from YAML/JSON files — it is not a Keycloak server plugin.
+
+## Changes
+
+- Move `pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix` → `pkgs/by-name/ke/keycloak-config-cli/package.nix` (top-level `by-name` entry)
+- Remove entry from `pkgs/by-name/ke/keycloak/all-plugins.nix`
+- Add `makeWrapper` to expose a proper `keycloak-config-cli` executable (wraps `java -jar`)
+- Add `meta.mainProgram = "keycloak-config-cli"`
+- Add `meta.platforms` (inherited from `jre_headless`)
+- Add `passthru.updateScript = nix-update-script { }` for automated updates
+
+## Checklist
+
+- [x] package path fits guidelines (`pkgs/by-name/ke/keycloak-config-cli/package.nix`)
+- [x] package name fits guidelines
+- [x] package version fits guidelines (`6.4.0`)
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license (Apache-2.0)
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set (existing: `jefferyoo`, `anish`)
+- [x] `meta.mainProgram` is set (`"keycloak-config-cli"`)
+- [x] `nix-instantiate --eval -A keycloak-config-cli.name` evaluates cleanly
+
+## Notes for reviewers
+
+The existing `keycloak.plugins` passthru still works for all remaining server plugins. `keycloak-config-cli` was the only entry that didn't belong there — it has no interaction with the Keycloak server's provider mechanism at all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504480
+base-commit: c782ad750b7aa3df6ba56d8138b61aef80c624ea
