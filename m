@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayshot: 1.3.1 -> 1.4.5
-Date: Fri, 27 Mar 2026 19:11:40 +0000
-Message-ID: <493595.merged.1774638700@nixpkgs.nixlore.dev>
-In-Reply-To: <493595@nixpkgs.nixlore.dev>
-References: <493595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_22: 22.1.0-rc3 -> 22.1.2
+Date: Sat, 28 Mar 2026 07:43:56 +0000
+Message-ID: <493742.c4147548771@nixpkgs.nixlore.dev>
+In-Reply-To: <493742@nixpkgs.nixlore.dev>
+References: <493742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493595
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493742#issuecomment-4147548771
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf1a9840f2972654dee2e90993a358fd6411b8d.
+> Trying LLVM 22.1.1 but it fails: [llvm/llvm-project#185998](https://github.com/llvm/llvm-project/issues/185998)
+
+22.1.2 seems to be fine, it builds on aarch64-linux?
