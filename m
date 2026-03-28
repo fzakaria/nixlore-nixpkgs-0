@@ -1,19 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo: no IFD
-Date: Sat, 28 Mar 2026 22:36:06 +0000
-Message-ID: <502944.r4026020964@nixpkgs.nixlore.dev>
-In-Reply-To: <502944@nixpkgs.nixlore.dev>
-References: <502944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-25.11] beszel: 0.15.4 -> 0.18.4
+Date: Sat, 28 Mar 2026 22:37:43 +0000
+Message-ID: <502981.merged.1774737463@nixpkgs.nixlore.dev>
+In-Reply-To: <502981@nixpkgs.nixlore.dev>
+References: <502981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502944#pullrequestreview-4026020964
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502981
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Some small suggestions but this already looks good.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Merged into release-25.11 as 3e2fe014f6f3d1cfa980b57d6aab005d3c912f99.
