@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.mypy-boto3-imagebuilder: 1.42.83 -> 1.42.88
-Date: Sat, 28 Mar 2026 22:05:08 +0000
-Message-ID: <504509.patch.8b14aeb5818d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.mypy-boto3-mediaconvert: 1.42.71 -> 1.42.88
+Date: Sat, 28 Mar 2026 22:05:09 +0000
+Message-ID: <504509.patch.e301dc49d066@nixpkgs.nixlore.dev>
 In-Reply-To: <504509@nixpkgs.nixlore.dev>
 References: <504509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/8b14aeb5818d86fc09166c9b27f90d95eed55804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/e301dc49d066adf21e9935c1ad8de54c0cbd4164
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 6ec933f7b953..425078b8d2b5 100644
+index 425078b8d2b5..3c32d66e09c6 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -610,8 +610,8 @@ in
-       "sha256-rb8qotqFW+ZcesRS0TUl+NMsrOS7CTQosZ633jSE38k=";
+@@ -858,8 +858,8 @@ in
+       "sha256-JxR2l3AZarl6nr9l6UiBxTC7638DvVwNQmm6a0dxpsI=";
  
-   mypy-boto3-imagebuilder =
--    buildMypyBoto3Package "imagebuilder" "1.42.83"
--      "sha256-SKqhvfHPmhOOYLnr7LkTClB2lB/3iQHqcefbsVsvk60=";
-+    buildMypyBoto3Package "imagebuilder" "1.42.88"
-+      "sha256-DJeab+CYHHX6ATvYo/u9zaR6ftrh8Tc8fq/vQ0Sc9lI=";
+   mypy-boto3-mediaconvert =
+-    buildMypyBoto3Package "mediaconvert" "1.42.71"
+-      "sha256-+Dgo1XpVUPmmUntpzFlPDeym6xUxRiXZki1j5ieS3CU=";
++    buildMypyBoto3Package "mediaconvert" "1.42.88"
++      "sha256-hdXwfuIPo8z+rjN1gldQ80v96WubywmpOnViJ3jDTjo=";
  
-   mypy-boto3-importexport =
-     buildMypyBoto3Package "importexport" "1.42.3"
+   mypy-boto3-medialive =
+     buildMypyBoto3Package "medialive" "1.42.86"
