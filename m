@@ -1,17 +1,25 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Wed, 25 Mar 2026 21:22:26 +0000
-Message-ID: <432957.c4129868137@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 15:37:49 +0000
+Message-ID: <432957.rc3004962302@nixpkgs.nixlore.dev>
+In-Reply-To: <432957.patch.1b0981b3cbf6@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev> <432957.patch.1b0981b3cbf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-4129868137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r3004962302
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll admit I'm eagerly and perhaps nervously waiting for breakage reports.
+> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+> @@ -121,6 +121,10 @@ lib.makeOverridable (
+>            (lib.remove null)
+>          ];
+>        in
+> +      assert
+> +        args ? name
+> +        || (args ? pname && args ? version)
+> +        || throw "buildEnv: expects arguments 'pname' and 'version', or 'name'";
 
-This is perhapse inevitable, before one of the Nix enthusiasts wins the lottery and funds formal verification for all Nixpkgs core components.
+@philiptaron, could you remind me why we add such assertion? I thought `stdenv.mkDerivation` would handle it.
