@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.14.2 -> 1.15.0
-Date: Sat, 28 Mar 2026 06:39:44 +0000
-Message-ID: <504252.c4147408930@nixpkgs.nixlore.dev>
-In-Reply-To: <504252@nixpkgs.nixlore.dev>
-References: <504252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.11.2 -> 3.12.2
+Date: Sat, 28 Mar 2026 06:40:15 +0000
+Message-ID: <504296.c4147410754@nixpkgs.nixlore.dev>
+In-Reply-To: <504296@nixpkgs.nixlore.dev>
+References: <504296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504252#issuecomment-4147408930
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504296#issuecomment-4147410754
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 504296`
+Commit: [`e59e86e18a87b77a8039516bda843bf7e4a67d1f`](https://github.com/NixOS/nixpkgs/commit/e59e86e18a87b77a8039516bda843bf7e4a67d1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e59e86e18a87b77a8039516bda843bf7e4a67d1f..pull/504296/head))
+Merge: [`91a730935b3001af12e116045c0a0d1afdd5c5fa`](https://github.com/NixOS/nixpkgs/commit/91a730935b3001af12e116045c0a0d1afdd5c5fa)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/23679467885
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hmcl
