@@ -1,34 +1,51 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pony-corral: fix aarch64 build
-Date: Sat, 28 Mar 2026 08:57:08 +0000
-Message-ID: <504322.patch.45e71a156518@nixpkgs.nixlore.dev>
-In-Reply-To: <504322@nixpkgs.nixlore.dev>
-References: <504322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: 8.19.0 -> 8.20.0
+Date: Sat, 28 Mar 2026 09:07:45 +0000
+Message-ID: <504320.c4147670490@nixpkgs.nixlore.dev>
+In-Reply-To: <504320@nixpkgs.nixlore.dev>
+References: <504320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504322/commits/45e71a1565189ccb92abce92efc920ea22655b57
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504320#issuecomment-4147670490
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow the change at:
-https://github.com/ponylang/corral/commit/ec1582bcb884c21432b14897c596684aea04dbf7
-and use "generic" as the arch.
----
- pkgs/by-name/po/pony-corral/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/pony-corral/package.nix b/pkgs/by-name/po/pony-corral/package.nix
-index 32647363b155..20693eae01a2 100644
---- a/pkgs/by-name/po/pony-corral/package.nix
-+++ b/pkgs/by-name/po/pony-corral/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     if stdenv.hostPlatform.isx86_64 then
-       "x86-64"
-     else if stdenv.hostPlatform.isAarch64 then
--      "armv8-a"
-+      "generic"
-     else
-       lib.warn ''
-         architecture '${stdenv.hostPlatform.system}' compiles with native optimizations,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504320`
+Commit: [`2fd8dda08a578e1b2b0cadf8275d8c4ed814693a`](https://github.com/NixOS/nixpkgs/commit/2fd8dda08a578e1b2b0cadf8275d8c4ed814693a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fd8dda08a578e1b2b0cadf8275d8c4ed814693a..pull/504320/head))
+Merge: [`7f089aa1f5b3c37a342be13e206e9a0e5f816557`](https://github.com/NixOS/nixpkgs/commit/7f089aa1f5b3c37a342be13e206e9a0e5f816557)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/23681857452
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- roave-backward-compatibility-check
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- roave-backward-compatibility-check
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- roave-backward-compatibility-check
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- roave-backward-compatibility-check
