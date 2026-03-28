@@ -1,31 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
-Date: Sat, 28 Mar 2026 14:42:23 +0000
-Message-ID: <504364.c4148191869@nixpkgs.nixlore.dev>
-In-Reply-To: <504364@nixpkgs.nixlore.dev>
-References: <504364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.powerfox: 2.1.1 -> 2.1.2
+Date: Sat, 28 Mar 2026 14:44:12 +0000
+Message-ID: <504368.merged.1774709052@nixpkgs.nixlore.dev>
+In-Reply-To: <504368@nixpkgs.nixlore.dev>
+References: <504368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#issuecomment-4148191869
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504364`
-Commit: `9e25b15f1bb4fd74802b1ce79c2b6dc297a68288`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- mafft
-- phylophlan
-- phylophlan.dist
-- raxml
-- raxml-mpi
+Merged into master as 7feffcbc549d4ef85e0a91784d7f16eed0f60d28.
