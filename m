@@ -1,301 +1,54 @@
-From: "Frederic Ruget" <fred@atlant.is>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Sat, 28 Mar 2026 09:50:31 +0000
-Message-ID: <504327.patch.3ef9929bb2d5@nixpkgs.nixlore.dev>
-In-Reply-To: <504327@nixpkgs.nixlore.dev>
-References: <504327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fish: 4.5.0 -> 4.6.0
+Date: Sat, 28 Mar 2026 09:52:08 +0000
+Message-ID: <504328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504327/commits/3ef9929bb2d53483bf9a273696954bc1eb28577c
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504328
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Python implementation has been replaced by a Rust rewrite.
-This updates the package definition accordingly:
+https://github.com/fish-shell/fish-shell/releases/tag/4.6.0
 
-- Switch from buildPythonApplication to rustPlatform.buildRustPackage
-- Cargo workspace lives in rust/ subdirectory (cargoRoot = rust)
-- System dependency is now pcsclite only (no more opensc, openssl,
-  yubico-piv-tool, yubikey-manager)
-- Install shell completions (bash, zsh, fish) via installShellFiles
-- Install man pages via yb-gen-man helper binary
-- Add passthru.tests.integration: NixOS VM test using vsmartcard-vpcd
-  and piv-authenticator to exercise the full PIV stack without hardware
-- Add nix-update-script for automated version updates
+Upstream refactored tests in this release, removing many hardcoded FHS paths, so most `substituteInPlace` calls in `postPatch` are no longer needed. The highlight test now uses `/usr/bin/env` instead of `/bin/cat`.
+
+Added the new `resettable_style_attribute` SGR test to `skip-sgr-tests.patch` since it fails in the sandbox like the other SGR tests.
+
+Also fixes the NixOS test which has been broken on Hydra since the coreutils 9.10 update: help2man 1.50 embeds tty hyperlink escape codes in man pages which break fish's `create_manpage_completions.py` parser, so `coreutils.fish` is no longer generated. Switched to `coreutils-full` (the minimal `coreutils` has no man pages) and check for `chmod.fish` which still parses successfully.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/yb/yb/package.nix | 239 ++++++++++++++++++++++++---------
- 1 file changed, 175 insertions(+), 64 deletions(-)
-
-diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-index ad9cbfe8cd81..e2f930baef5b 100644
---- a/pkgs/by-name/yb/yb/package.nix
-+++ b/pkgs/by-name/yb/yb/package.nix
-@@ -1,91 +1,202 @@
- {
-   lib,
--  python3Packages,
-+  runCommand,
-+  rustPlatform,
-   fetchFromGitHub,
--  opensc,
--  openssl,
--  yubico-piv-tool,
--  yubikey-manager,
-+  installShellFiles,
-+  pcsclite,
-+  pkg-config,
-+  testers,
-+  nix-update-script,
- }:
- 
--python3Packages.buildPythonApplication (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yb";
--  version = "0.1.0";
--  pyproject = true;
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "douzebis";
-     repo = "yb";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Eq3qFDzi/G4qQ3UUZWyl42zMYAO2C0ipV2yXxt2EAUw=";
-+    hash = "sha256-PNfNmc8GkE4cehCGKe7oQPzqVqFgcczD4maur5IATQo=";
-   };
- 
--  build-system = with python3Packages; [
--    setuptools
--    wheel
--  ];
-+  # The Cargo workspace lives in rust/, not the repo root.
-+  cargoRoot = "rust";
- 
--  dependencies = with python3Packages; [
--    click
--    cryptography
--    prompt-toolkit
--    pyscard
--    pyyaml
--    yubikey-manager
--  ];
-+  # Single hash covering all vendored dependencies (crates.io + git sources).
-+  cargoHash = "sha256-J91BH0eXuTtGZCSWWLYGM5KHtBjczD1Qu5PxIXAnFRI=";
- 
--  nativeCheckInputs = with python3Packages; [
--    pytestCheckHook
-+  # Build and test only the yb crate (not the yb-piv-harness test harness,
-+  # which requires a virtual smart card and runs in the NixOS VM test below).
-+  buildAndTestSubdir = "rust/yb";
-+  cargoBuildFlags = [
-+    "-p"
-+    "yb"
-+    "--features"
-+    "self-test"
-   ];
--
--  buildInputs = [
--    opensc
--    openssl
--    yubico-piv-tool
--    yubikey-manager
-+  cargoTestFlags = [
-+    "-p"
-+    "yb"
-+    "--features"
-+    "self-test"
-   ];
- 
--  makeWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    "${lib.makeBinPath [
--      opensc
--      openssl
--      yubico-piv-tool
--      yubikey-manager
--    ]}"
--    "--set"
--    "LD_LIBRARY_PATH"
--    "${yubico-piv-tool}/lib"
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-   ];
- 
--  pythonImportsCheck = [
--    "yb"
--  ];
-+  buildInputs = [ pcsclite ];
- 
--  # Run subset of tests that don't require YubiKey hardware
--  doCheck = true;
--  pytestFlagsArray = [
--    "tests"
--  ];
-+  postInstall = ''
-+    # Bash completion: patch two clap_complete quirks:
-+    #   1. Add `compopt -o filenames` so path arguments complete correctly.
-+    #   2. Replace $2 (bash-tokenized word) with the actual typed text up to
-+    #      the cursor, so arguments with spaces (e.g. --reader "Yubico YubiKey
-+    #      OTP+FIDO+CCID 00 00") complete correctly.
-+    YB_COMPLETE=bash $out/bin/yb > _yb.bash
-+    substituteInPlace _yb.bash \
-+      --replace-fail '    ) )' '    ) )
-+    compopt -o filenames 2>/dev/null' \
-+      --replace-fail 'words[COMP_CWORD]="$2"' 'local _cur="''${COMP_LINE:0:''${COMP_POINT}}"
-+        _cur="''${_cur##* }"
-+        words[COMP_CWORD]="''${_cur}"'
-+    installShellCompletion --cmd yb \
-+      --bash _yb.bash \
-+      --zsh  <(YB_COMPLETE=zsh  $out/bin/yb) \
-+      --fish <(YB_COMPLETE=fish $out/bin/yb)
-+
-+    # Man pages (generated by the yb-gen-man helper binary, also in this crate).
-+    $out/bin/yb-gen-man $out/share/man/man1
-+  '';
-+
-+  passthru =
-+    let
-+      # Fixture files needed by yb_cli_tests at VM runtime. rustPlatform vendors
-+      # the entire workspace but strips non-Rust files, so the compile-time
-+      # CARGO_MANIFEST_DIR path for fixtures is gone at VM time. We ship them as
-+      # a separate store path and inject YB_FIXTURE_DIR in the testScript.
-+      testFixtures = runCommand "yb-test-fixtures" { } ''
-+        mkdir -p $out
-+        cp ${finalAttrs.src}/rust/yb-core/tests/fixtures/with_key.yaml $out/with_key.yaml
-+        cp ${finalAttrs.src}/rust/yb-core/tests/fixtures/default.yaml  $out/default.yaml
-+      '';
-+    in
-+    {
-+      # Tier-2 NixOS VM integration test: runs yb-piv-harness against a virtual
-+      # smart card (vsmartcard-vpcd + piv-authenticator) inside a NixOS VM,
-+      # exercising the full PIV stack without physical hardware.
-+      tests.integration = testers.nixosTest {
-+        name = "yb-integration-tests";
-+
-+        nodes.machine =
-+          { config, pkgs, ... }:
-+          {
-+            services.pcscd = {
-+              enable = true;
-+              plugins = [
-+                pkgs.ccid
-+                pkgs.vsmartcard-vpcd
-+              ];
-+            };
-+
-+            environment.systemPackages = [
-+              finalAttrs.finalPackage
-+
-+              # Compile the harness test binaries (--no-run: compiled but not
-+              # executed here; the testScript below invokes them directly).
-+              (pkgs.rustPlatform.buildRustPackage {
-+                pname = "yb-piv-harness-tests";
-+                inherit (finalAttrs)
-+                  version
-+                  src
-+                  cargoRoot
-+                  cargoHash
-+                  ;
-+
-+                buildAndTestSubdir = "rust";
-+
-+                nativeBuildInputs = [
-+                  pkgs.pkg-config
-+                  pkgs.llvmPackages.libclang
-+                ];
-+                buildInputs = [ pkgs.pcsclite ];
-+
-+                LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
-+                BINDGEN_EXTRA_CLANG_ARGS =
-+                  let
-+                    clangInclude = "${pkgs.llvmPackages.libclang.lib}/lib/clang";
-+                    ver = lib.versions.major pkgs.llvmPackages.release_version;
-+                  in
-+                  "-I${clangInclude}/${ver}/include";
-+
-+                # Skip the normal build — we only want the test binaries.
-+                buildPhase = ''
-+                  cd rust
-+                  cargo test --no-run \
-+                    -p yb-piv-harness --features integration-tests \
-+                    --offline --release
-+                '';
-+
-+                doCheck = false;
-+
-+                installPhase = ''
-+                  mkdir -p $out/bin
-+                  for name in hardware_piv_tests yb_cli_tests; do
-+                    bin=$(find target -name "$name-*" -executable -type f \
-+                            ! -name '*.d' ! -name '*.rmeta' \
-+                            -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2-)
-+                    if [ -z "$bin" ]; then
-+                      echo "ERROR: $name binary not found under target/" >&2
-+                      exit 1
-+                    fi
-+                    cp "$bin" $out/bin/$name
-+                  done
-+                '';
-+              })
-+            ];
-+          };
-+
-+        testScript = ''
-+          machine.start()
-+          machine.wait_for_unit("pcscd.socket")
-+
-+          # Tier-2: virtual smart card PIV tests (each test gets a fresh
-+          # RAM-backed card via vsmartcard-vpcd). Serialised to avoid
-+          # concurrent vpcd connections.
-+          out = machine.succeed("RUST_TEST_THREADS=1 hardware_piv_tests 2>&1")
-+          print(out)
-+          if "test result: ok" not in out:
-+            raise Exception("hardware_piv_tests failed:\n" + out)
-+
-+          # Tier-2: CLI subprocess tests against the Nix-built yb binary.
-+          # YB_FIXTURE_DIR points to fixtures in the nix store (the build-sandbox
-+          # path baked into CARGO_MANIFEST_DIR is gone at VM runtime).
-+          out = machine.succeed(
-+            "RUST_TEST_THREADS=1"
-+            + " YB_BIN=${finalAttrs.finalPackage}/bin/yb"
-+            + " YB_FIXTURE_DIR=${testFixtures}"
-+            + " yb_cli_tests 2>&1"
-+          )
-+          print(out)
-+          if "test result: ok" not in out:
-+            raise Exception("yb_cli_tests failed:\n" + out)
-+        '';
-+      };
-+
-+      updateScript = nix-update-script { };
-+    };
- 
-   meta = {
--    description = "CLI tool for securely storing and retrieving binary blobs using YubiKey";
-+    description = "Secure blob storage on a YubiKey";
-     longDescription = ''
--      yb is a command-line tool that provides secure blob storage using a YubiKey device.
--      It leverages the YubiKey's PIV (Personal Identity Verification) application to store
--      encrypted or unencrypted binary data in custom PIV data objects. The tool uses hybrid
--      encryption (ECDH + AES-256-CBC) to protect sensitive data with hardware-backed
--      cryptographic keys.
--
--      Features:
--      - Hardware-backed encryption using YubiKey PIV
--      - ~36 KB storage capacity (expandable to ~48 KB)
--      - PIN-protected management key mode
--      - Multi-device support with interactive selection
--      - Shell auto-completion for blob names
--      - Glob pattern filtering
-+      yb is a command-line tool that stores encrypted binary blobs on a YubiKey
-+      using the PIV application. It uses hybrid encryption (ECDH + AES-256-GCM)
-+      with hardware-backed keys, supports PIN-protected management key setup
-+      (--protect), glob-pattern blob listing, and shell completions for bash,
-+      zsh, and fish.
-     '';
-     homepage = "https://github.com/douzebis/yb";
-     changelog = "https://github.com/douzebis/yb/releases/tag/v${finalAttrs.version}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/504328
+base-commit: 95890b2d2b15d60726a79de16cb79aa2540ba2cb
