@@ -1,19 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo: drop
-Date: Sat, 28 Mar 2026 19:03:13 +0000
-Message-ID: <504223.r4025907168@nixpkgs.nixlore.dev>
-In-Reply-To: <504223@nixpkgs.nixlore.dev>
-References: <504223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pana: 0.23.11 -> 0.23.12
+Date: Sat, 28 Mar 2026 19:03:15 +0000
+Message-ID: <504394.c4148629479@nixpkgs.nixlore.dev>
+In-Reply-To: <504394@nixpkgs.nixlore.dev>
+References: <504394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504223#pullrequestreview-4025907168
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504394#issuecomment-4148629479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@KristijanZic wants to merge this PR.
 
-Sad to see it go, but makes sense.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages.
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
