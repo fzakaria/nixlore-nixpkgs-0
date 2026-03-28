@@ -1,17 +1,30 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.14.2 -> 1.15.0
-Date: Sat, 28 Mar 2026 06:32:44 +0000
-Message-ID: <504252.r4025074684@nixpkgs.nixlore.dev>
-In-Reply-To: <504252@nixpkgs.nixlore.dev>
-References: <504252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Extract xiso init
+Date: Sat, 28 Mar 2026 06:36:03 +0000
+Message-ID: <504292.rc3004359198@nixpkgs.nixlore.dev>
+In-Reply-To: <504292.patch.47f8355c8a0b@nixpkgs.nixlore.dev>
+References: <504292@nixpkgs.nixlore.dev> <504292.patch.47f8355c8a0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504252#pullrequestreview-4025074684
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292#discussion_r3004359198
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ex/extract-xiso/package.nix b/pkgs/by-name/ex/extract-xiso/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "extract-xiso";
+> +  version = "202505152050";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "XboxDev";
+> +    repo = finalAttrs.pname;
 
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+```suggestion
+    repo = "extract-xiso";
+```
+don't rely on pname matching the repo name
