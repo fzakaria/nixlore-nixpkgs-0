@@ -1,117 +1,54 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ejabberd:_26.03_=E2=86=92_26.04?=
-Date: Sat, 28 Mar 2026 05:53:46 +0000
-Message-ID: <504293.patch.f0595626ae67@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
+Date: Sat, 28 Mar 2026 05:56:04 +0000
+Message-ID: <504293.c4147299130@nixpkgs.nixlore.dev>
 In-Reply-To: <504293@nixpkgs.nixlore.dev>
 References: <504293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293/commits/f0595626ae670a5077546883f44be3adac0b9235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#issuecomment-4147299130
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as the patches are merged, the patch juggling can be removed
----
- pkgs/by-name/ej/ejabberd/package.nix    | 26 +++----------------------
- pkgs/by-name/ej/ejabberd/rebar-deps.nix | 12 ++++++------
- 2 files changed, 9 insertions(+), 29 deletions(-)
+@chuangzhu … `jiffy` is no longer in the rebar.lock. I assume it isn’t a dep?
 
-diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-index ac11b5094a1b..636e7b8557a2 100644
---- a/pkgs/by-name/ej/ejabberd/package.nix
-+++ b/pkgs/by-name/ej/ejabberd/package.nix
-@@ -17,11 +17,9 @@
-   gd,
-   autoreconfHook,
-   gawk,
--  applyPatches,
-   fetchFromGitHub,
-   fetchgit,
-   fetchNpmDeps,
--  fetchpatch2,
-   beamPackages,
-   nixosTests,
-   withMysql ? false,
-@@ -146,7 +144,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ejabberd";
--  version = "26.03";
-+  version = "26.04";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -178,16 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   npmDeps = lib.optionalDrvAttr npmToolingUsed (fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
--    src =
--      if builtins.isNull finalAttrs.patches || builtins.length finalAttrs.patches <= 0 then
--        finalAttrs.src
--      else
--        # A bit of a hack, but if the package*.json files are patched,
--        # fetchNpmDeps will be out of sync
--        applyPatches {
--          inherit (finalAttrs) src patches;
--          name = "${finalAttrs.pname}-${finalAttrs.version}-patched";
--        };
-+    src = finalAttrs.src;
-     hash = "sha256-MTyoc8ozrCi3W0CXmxyLpyU8v+vlUjcbLnv/1ev/Qqo=";
-   });
- 
-@@ -195,18 +184,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "processone";
-     repo = "ejabberd";
-     tag = finalAttrs.version;
--    hash = "sha256-M38niXEW++SPAvqQ2cqEd23+w7lBDO5EPgu/QRdYbXo=";
-+    hash = "sha256-PF65TgHvKeSEudEqqJVEotu2zgiWgGtRuNvbiyE0nwc=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      # Makes Bootstrap optional, drops jQuery
--      # https://github.com/processone/ejabberd/pull/4558
--      url = "https://patch-diff.githubusercontent.com/raw/processone/ejabberd/pull/4558.patch";
--      hash = "sha256-ETl2Zf7O6roxtf7DthJqL+tj4RvEfW94735sGM8x/GM=";
--    })
--  ];
--
-   passthru.tests = {
-     inherit (nixosTests) ejabberd;
-   };
-diff --git a/pkgs/by-name/ej/ejabberd/rebar-deps.nix b/pkgs/by-name/ej/ejabberd/rebar-deps.nix
-index 8c09cf4bd54e..dde541668b75 100644
---- a/pkgs/by-name/ej/ejabberd/rebar-deps.nix
-+++ b/pkgs/by-name/ej/ejabberd/rebar-deps.nix
-@@ -24,11 +24,11 @@ let
-     };
-     xmpp = builder {
-       name = "xmpp";
--      version = "1.13.1";
-+      version = "1.13.3";
-       src = fetchHex {
-         pkg = "xmpp";
--        version = "1.13.1";
--        sha256 = "sha256-oCTu98y094uftS431jhaV73RUL515Q1Ru8uvOamriD0=";
-+        version = "1.13.3";
-+        sha256 = "sha256-BWSKpNvM/uYqqnlLKSowWEY50DyR9cCGa+jDQ0tqb0g=";
-       };
-       beamDeps = [
-         ezlib
-@@ -188,11 +188,11 @@ let
-     };
-     fast_xml = builder {
-       name = "fast_xml";
--      version = "1.1.58";
-+      version = "1.1.60";
-       src = fetchHex {
-         pkg = "fast_xml";
--        version = "1.1.58";
--        sha256 = "sha256-o21uA6OYxTuhiekSv0x1WaNwSsY8UFDxJtR0FAGLTKA=";
-+        version = "1.1.60";
-+        sha256 = "sha256-z54nSd1HIEcCy3oEq1BFZC+gCW/fyc/y6cptPyq9N8U=";
-       };
-       beamDeps = [ p1_utils ];
-     };
+```
+Running phase: autoreconfPhase
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+...skipping...
+chmod 755 ejabberd.init
+tools/dl_invites_page_deps.sh: line 20: curl: command not found
+make: *** [Makefile:236: priv/mod_invites/static/bootstrap/] Error 127
+make: *** Waiting for unfinished jobs....
+tools/dl_invites_page_deps.sh: line 20: curl: command not found
+make: *** [Makefile:238: priv/mod_invites/static/jquery/] Error 127
+===> Errors loading plugin configure_deps. Run rebar3 with DEBUG=1 set to see errors.
+===> Errors loading plugin {pc,"~> 1.15.0"}. Run rebar3 with DEBUG=1 set to see errors.
+===> Errors loading plugin {pc,"~> 1.15.0"}. Run rebar3 with DEBUG=1 set to see errors.
+Ignoring deps...
+===> App cache_tab is no longer needed and can be deleted.
+===> App eimp is no longer needed and can be deleted.
+===> App erlydtl is no longer needed and can be deleted.
+===> App ezlib is no longer needed and can be deleted.
+===> App fast_tls is no longer needed and can be deleted.
+===> App fast_xml is no longer needed and can be deleted.
+===> App fast_yaml is no longer needed and can be deleted.
+===> App idna is no longer needed and can be deleted.
+===> App jose is no longer needed and can be deleted.
+===> App mqtree is no longer needed and can be deleted.
+===> App p1_acme is no longer needed and can be deleted.
+===> App p1_oauth2 is no longer needed and can be deleted.
+===> App p1_utils is no longer needed and can be deleted.
+===> App pkix is no longer needed and can be deleted.
+===> App stringprep is no longer needed and can be deleted.
+===> App stun is no longer needed and can be deleted.
+===> App xmpp is no longer needed and can be deleted.
+===> App yconf is no longer needed and can be deleted.
+===> Analyzing applications...
+===> Compiling ejabberd
+```
+
+I think it might be failing on getting Twitter Bootstrap & jQuery for `mod_invites` but doing that in the Makefile.
