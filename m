@@ -1,15 +1,20 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sat, 28 Mar 2026 15:46:38 +0000
-Message-ID: <446307.c4148306329@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 15:58:45 +0000
+Message-ID: <446307.c4148329864@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4148306329
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4148329864
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Now to the (hopefully) final enemy: Auto completion for `fish` and `zsh` https://emojis.tornaxo7.de/cat_rage.gif
+> cscli explain                                         --log "conn19:34 [30/1984]
+>                            ocal: udp://12.12.12.12:11010, remote: udp://46.11.22.123:14947, err: wait resp error:
+> wait handshake timeout: Elapsed(())"                                         --type easytier
+
+Thank you very much
+Really appreciate all the work you’ve been putting into this incredible work 👍
