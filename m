@@ -1,48 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.triton-bin: revisit cuda & rocm patching
-Date: Sat, 28 Mar 2026 12:23:55 +0000
-Message-ID: <504354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.triton-bin: enable __structuredAttrs
+Date: Sat, 28 Mar 2026 12:23:56 +0000
+Message-ID: <504354.patch.f6cb12e27ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <504354@nixpkgs.nixlore.dev>
+References: <504354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504354/commits/f6cb12e27ac3c96c93e3717b79f085c7b52ba2d6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Attempt to fix #426296.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504354
-base-commit: dc46e6bed264e2bb2d5c821b7ad4ce62492b8526
+ pkgs/development/python-modules/triton/bin.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
+index b78e4fd38707..3e0af134cc1e 100644
+--- a/pkgs/development/python-modules/triton/bin.nix
++++ b/pkgs/development/python-modules/triton/bin.nix
+@@ -13,6 +13,7 @@ buildPythonPackage (finalAttrs: {
+   pname = "triton";
+   version = "3.6.0";
+   format = "wheel";
++  __structuredAttrs = true;
+ 
+   src =
+     let
