@@ -1,21 +1,24 @@
-From: "algernon" <algernon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wolfssl: drop
-Date: Sat, 28 Mar 2026 21:21:12 +0000
-Message-ID: <504471.c4148835695@nixpkgs.nixlore.dev>
-In-Reply-To: <504471@nixpkgs.nixlore.dev>
-References: <504471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] moonlight: 2026.3.2 -> 2026.3.3
+Date: Sat, 28 Mar 2026 21:27:49 +0000
+Message-ID: <504497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504471#issuecomment-4148835695
-X-GitHub-Login: algernon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, I agree the licence shouldn’t be an issue in that case – but I rather wanted to check if you’d have an explicit objection to dropping the feature flag (e.g. perhaps because you consider GnuTLS support second‐class to wolfSSL in some way).
+Bot-based backport to `release-25.11`, triggered by a label in #502985.
 
-To be honest, if we're dropping feature flags, I'd drop wolfSSL, and perhaps build with GnuTLS by default too. GnuTLS is the primary library `riemann-c-client` was developed with, wolfSSL was added because I could. If you want to drop the feature flag, I have no objections, go ahead!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> (FWIW, git.madhouse-project.org seems to be down for me.)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Ooof... you might have gotten caught in my recent firewalling blast radius (I'm firewalling off entire /24 networks, because my VPS can't handle the ~4k req/sec scraper assault). If you can tell me your IP, I'll add it to the allow list. (I can be reached on matrix at `@algernoone:matrix.org`, or `algernon.42` on signal, or `firewall@gergo.csillger.hu` via e-mail [not subject to the firewall])
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504497
+base-commit: 450d5c10c1286eadfe031b26edd499ff490c9cfc
