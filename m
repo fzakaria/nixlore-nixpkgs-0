@@ -1,43 +1,36 @@
-From: "Daniel Woffinden" <daw@hey.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knot-resolver-manager_6: include `watchdog`
-Date: Sat, 28 Mar 2026 17:23:20 +0000
-Message-ID: <504424.patch.9074d0d0c213@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knot-resolver-manager_6: explain optional dependencies
+Date: Sat, 28 Mar 2026 17:23:21 +0000
+Message-ID: <504424.patch.d9ae0e158ead@nixpkgs.nixlore.dev>
 In-Reply-To: <504424@nixpkgs.nixlore.dev>
 References: <504424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504424/commits/9074d0d0c21385e3c19a5f0be52e1fd677f25cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504424/commits/d9ae0e158ead8ccadb1fe2eaf2442a8fc107dd2e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream it is listed as an optional python dependency, alongside
-prometheus-client:
-https://github.com/CZ-NIC/knot-resolver/blob/e16aea363f6d2ca39c8a3713f42f21297b72a078/pyproject.toml#L41
-
-It is required when using `network.tls.watchdog=true` in the settings:
-https://www.knot-resolver.cz/documentation/latest/config-network-server-tls.html#cmdoption-arg-files-watchdog
-
-```
-[ERROR]   stderr) Configuration validation error detected:
-[ERROR]   stderr)         [/network/tls] 'files-watchdog' is enabled, but the required 'watchdog' dependency (optional) is not installed
-```
-
-(cherry picked from commit 2b887938c2de5cfc4368e0e104da7aba7fb515c2)
+(cherry picked from commit 41877bf65db22cb80d2493b3b1fe9fb902660f28)
 ---
- pkgs/by-name/kn/knot-resolver-manager_6/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/kn/knot-resolver-manager_6/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-index 890e71fdb362..e2c518e8c89e 100644
+index e2c518e8c89e..1f4e03cc7e6d 100644
 --- a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
 +++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-@@ -44,6 +44,7 @@ python3Packages.buildPythonPackage {
-     prometheus-client
+@@ -41,10 +41,10 @@ python3Packages.buildPythonPackage {
+     aiohttp
+     jinja2
+     pyyaml
+-    prometheus-client
++    prometheus-client # optional, for prometheus metrics
      supervisor
      typing-extensions
-+    watchdog
+-    watchdog
++    watchdog # optional, watching changes in files (TLS certs, RPZs)
    ];
  
    # set up (additional) Lua dependencies
