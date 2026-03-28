@@ -1,48 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishu: 7.58.14 -> 7.62.9
-Date: Sat, 28 Mar 2026 11:28:17 +0000
-Message-ID: <504347.patch.8e067064d3a0@nixpkgs.nixlore.dev>
-In-Reply-To: <504347@nixpkgs.nixlore.dev>
-References: <504347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fmd-server: create new module
+Date: Sat, 28 Mar 2026 11:29:41 +0000
+Message-ID: <504348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504347/commits/8e067064d3a0552cce11565579856729f1cf2baa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504348
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishu/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Find My Device is an android application that allows to remotely turn on GPS, and retrieve its location, among other similar features.  One of the ways to remotely contact a device that has Find My Device is to have it register on a FMD server.  One is publicly available, but there is also the option to self-host it.  The server is already packaged in nixpkgs (`fmd-server`), but until now there was no NixOS module to easily deploy it.
 
-diff --git a/pkgs/by-name/fe/feishu/package.nix b/pkgs/by-name/fe/feishu/package.nix
-index 11bf3af92722..be5b7aa40408 100644
---- a/pkgs/by-name/fe/feishu/package.nix
-+++ b/pkgs/by-name/fe/feishu/package.nix
-@@ -65,12 +65,12 @@
- let
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/ea0aeecc/Feishu-linux_x64-7.58.14.deb";
--      sha256 = "sha256-Yg9QA/ugCPaY9yOHBOvmFuFQ8AzxvpP9+j9Gjtps900=";
-+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/f63223d9/Feishu-linux_x64-7.62.9.deb";
-+      sha256 = "sha256-96hOYAKsfKaZtvv+jnNCkFeeCVuwuQdwSHSPg5AGmIM=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/f8addda9/Feishu-linux_arm64-7.58.14.deb";
--      sha256 = "sha256-Mx09KaZ2eIuJbUxePwzZceVj7tdiq/vZN/dwFzc1uyg=";
-+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/d95df105/Feishu-linux_arm64-7.62.9.deb";
-+      sha256 = "sha256-j+fEtJd+jaHV3NB+MXg8anks6F3cd8V/Tz2PcHMQt2o=";
-     };
-   };
- 
-@@ -133,7 +133,7 @@ let
-   ];
- in
- stdenv.mkDerivation {
--  version = "7.58.14";
-+  version = "7.62.9";
-   pname = "feishu";
- 
-   src =
+This PR adds a NixOS module to handle a FMD server.
+
+The module added is not complete with respect to all the configuration options available, in the sense that an FMD server can be directly connected to an open port, or it can be served through a reverse-proxy.  Only the reverse-proxy option is implemented in this PR.  Adding the other option would be an easy addition, but I don't see the point of doing so as it's really easy to setup a reverse proxy on NixOS.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504348
+base-commit: 6202a0f2c9345bac9e9a5a84e63fe8e967c58471
