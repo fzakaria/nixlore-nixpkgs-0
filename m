@@ -1,40 +1,40 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gnome-graphs: 1.8.7 -> 1.8.8
-Date: Sat, 28 Mar 2026 16:33:39 +0000
-Message-ID: <504408.patch.5167c4d8e810@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] iotas: 0.12.7 -> 2026.4
+Date: Sat, 28 Mar 2026 16:33:40 +0000
+Message-ID: <504408.patch.d28ff68b3f70@nixpkgs.nixlore.dev>
 In-Reply-To: <504408@nixpkgs.nixlore.dev>
 References: <504408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504408/commits/5167c4d8e810e87034dc50fad8b22982f4b1bd38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504408/commits/d28ff68b3f703d3c626dbdb64a5a32ed3ac117ab
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-graphs/package.nix | 4 ++--
+ pkgs/by-name/io/iotas/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-graphs/package.nix b/pkgs/by-name/gn/gnome-graphs/package.nix
-index 571ab0e8642f..2f9cce6be336 100644
---- a/pkgs/by-name/gn/gnome-graphs/package.nix
-+++ b/pkgs/by-name/gn/gnome-graphs/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
+index 15f4e81d3f8b..db9e9ff6cd6a 100644
+--- a/pkgs/by-name/io/iotas/package.nix
++++ b/pkgs/by-name/io/iotas/package.nix
+@@ -20,7 +20,7 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gnome-graphs";
--  version = "1.8.7";
-+  version = "1.8.8";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "iotas";
+-  version = "0.12.7";
++  version = "2026.4";
    pyproject = false;
  
    src = fetchFromGitLab {
-@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
      owner = "World";
-     repo = "Graphs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nMcpsYW8/WdCKmHnsObAWhDeo7+1vqBGTTXteh6jBus=";
-+    hash = "sha256-XsdrXdIZmAngS52KmjcNbOWwYJsnhNGELSd0p3h/XWE=";
+     repo = "iotas";
+     tag = finalAttrs.version;
+-    hash = "sha256-LA00Szhjk/tzGnzDGm65SCgH6l2fk+8+p4PhIpB7T1I=";
++    hash = "sha256-PLKKV6FNYvhvb1Kp2tYu7jXkzxfN/W0C618o5+/tenY=";
    };
  
    nativeBuildInputs = [
