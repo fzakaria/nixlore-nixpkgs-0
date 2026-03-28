@@ -1,32 +1,17 @@
-From: "Octavia Togami" <octavia.togami@gmail.com>
+From: "algernon" <algernon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: use `--pipe` for nextcloud-occ systemd-run
-Date: Sat, 28 Mar 2026 19:45:30 +0000
-Message-ID: <504474.patch.da9d059017f5@nixpkgs.nixlore.dev>
-In-Reply-To: <504474@nixpkgs.nixlore.dev>
-References: <504474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] wolfssl: drop
+Date: Sat, 28 Mar 2026 19:50:10 +0000
+Message-ID: <504471.c4148700292@nixpkgs.nixlore.dev>
+In-Reply-To: <504471@nixpkgs.nixlore.dev>
+References: <504471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504474/commits/da9d059017f538d470239ecdf9c9559ff8456047
-X-GitHub-Login: octylFractal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504471#issuecomment-4148700292
+X-GitHub-Login: algernon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the command function properly when run via other comamnds,
-e.g. GNU `parallel`.
----
- nixos/modules/services/web-apps/nextcloud.nix | 1 +
- 1 file changed, 1 insertion(+)
+As far as `riemann-c-client` is concerned, the wolfssl license change is - as far as I can judge - inconsequential, the library is compatible with it either way. The package in nixpkgs builds without TLS support by default, one has to explicitly choose wolfssl or gnutls, so if someone doesn't want to have GPL-3.0-only as the combined license of `riemann-c-client` + wolfssl, they can opt to use gnutls.
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index d069480f3d70..a35f32f594ef 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -157,6 +157,7 @@ let
-             --uid=nextcloud \
-             --same-dir \
-             --pty \
-+            --pipe \
-             --wait \
-             --collect \
-             --service-type=exec \
+In short: I don't think there's anything to do here with regards to `riemann-c-client` & wolfssl.
