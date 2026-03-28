@@ -1,21 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] pomo: init at 1.2.1
-Date: Sat, 28 Mar 2026 05:14:31 +0000
-Message-ID: <504259.c4147141065@nixpkgs.nixlore.dev>
-In-Reply-To: <504259@nixpkgs.nixlore.dev>
-References: <504259@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 05:15:14 +0000
+Message-ID: <504259.rc3004220608@nixpkgs.nixlore.dev>
+In-Reply-To: <504259.r4024894331@nixpkgs.nixlore.dev>
+References: <504259@nixpkgs.nixlore.dev> <504259.r4024894331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504259#issuecomment-4147141065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504259#discussion_r3004220608
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(non-blocking, not specific to Nixpkgs, only for your own convenience)
+> diff --git a/pkgs/by-name/po/pomo/package.nix b/pkgs/by-name/po/pomo/package.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +,
+> +}:
+> +buildGoModule rec {
 
-When submitting patches via pull requests, never commit to your fork's `master` or any branches that exist upstream, branch out instead (will be referred to as `feature` further on).
-- The sole purpose of your fork's `master` is to be synced with upstream with `git pull upstream` (arbitrary name, you decide how to name remotes), which, if you didn't commit to it, is supposed to go smoothly.
-- If you need fresher `master` commits in your branch, don't merge `master` into `feature`, rebase `feature` onto fresher `master` instead, so that the branch is clean and easy to introspect. This is already more convenient (and idiomatic) than `git rebase upstream/master master` (rebase `master` onto `origin/master`).
-
-Don't close this PR, it still can be accepted as is, remember it for the future.
+```suggestion
+buildGoModule (finalAttrs: {
+```
+more possibilities than with rec
