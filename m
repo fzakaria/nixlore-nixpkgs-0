@@ -1,38 +1,45 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.attrs: 25.4.0 -> 26.1.0
-Date: Sat, 28 Mar 2026 03:57:06 +0000
-Message-ID: <504283.patch.4b9dd82a45ef@nixpkgs.nixlore.dev>
-In-Reply-To: <504283@nixpkgs.nixlore.dev>
-References: <504283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus: 6.22.0 -> 6.23.0, incus-lts: 6.0.6 -> 6.0.6-unstable-2026-03-27
+Date: Sat, 28 Mar 2026 04:01:00 +0000
+Message-ID: <504279.c4146759321@nixpkgs.nixlore.dev>
+In-Reply-To: <504279@nixpkgs.nixlore.dev>
+References: <504279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504283/commits/4b9dd82a45ef86027e82d31da07179db012da4df
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504279#issuecomment-4146759321
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-attrs/attrs/releases/tag/26.1.0
----
- pkgs/development/python-modules/attrs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I applied this patch and was able to pass both latest and lts test suites.
 
-diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
-index 345d287f9c1a..275ec8412c7a 100644
---- a/pkgs/development/python-modules/attrs/default.nix
-+++ b/pkgs/development/python-modules/attrs/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "attrs";
--  version = "25.4.0";
-+  version = "26.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FtWWm4fwhZ7zOkizXVWsG+bkKuSdXoU7WX23DDXFfhE=";
-+    hash = "sha256-0DzricsyKo/XBtT7kZQHN7ZkKqNpmP4TCpvJbJhe/zI=";
-   };
- 
-   patches = [
+```diff
+diff --git i/nixos/lib/test-driver/src/test_driver/driver.py w/nixos/lib/test-driver/src/test_driver/driver.py
+index 8cbcb052be49..2237d889a68e 100644
+--- i/nixos/lib/test-driver/src/test_driver/driver.py
++++ w/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -243,6 +243,7 @@ class Driver:
+             serial_stdout_on=self.serial_stdout_on,
+             polling_condition=self.polling_condition,
+             BaseMachine=BaseMachine,  # for typing
++            QemuMachine=QemuMachine,
+             t=AssertionTester(),
+             debug=self.debug,
+         )
+diff --git i/nixos/tests/incus/incus_machine.py w/nixos/tests/incus/incus_machine.py
+index c25a7804b871..eeeb0bdecf4c 100644
+--- i/nixos/tests/incus/incus_machine.py
++++ w/nixos/tests/incus/incus_machine.py
+@@ -1,7 +1,7 @@
+ import json
+
+
+-class IncusHost(Machine):
++class IncusHost(QemuMachine):
+     def __init__(self, base):
+         with subtest("Wait for startup"):
+             base.wait_for_unit("incus.service")
+```
+
+I don't want to target staging-nixos just for tests, and this has critical security fixes.
