@@ -1,350 +1,45 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "Yus314" <Yus314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] dotnet: move vmr update script to file
+Subject: [PATCH 0/1] kasane: init at 0.3.0
 Date: Sat, 28 Mar 2026 23:39:18 +0000
-Message-ID: <504538.patch.8e2546f16c63@nixpkgs.nixlore.dev>
-In-Reply-To: <504538@nixpkgs.nixlore.dev>
-References: <504538@nixpkgs.nixlore.dev>
+Message-ID: <504539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504538/commits/8e2546f16c630df70506b0311a40316185504304
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504539
+X-GitHub-Login: Yus314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/dotnet/update-dotnet-vmr.sh     | 139 +++++++++++++++
- pkgs/development/compilers/dotnet/update.nix  | 168 +++---------------
- 2 files changed, 164 insertions(+), 143 deletions(-)
- create mode 100755 pkgs/development/compilers/dotnet/update-dotnet-vmr.sh
+## Description
 
-diff --git a/pkgs/development/compilers/dotnet/update-dotnet-vmr.sh b/pkgs/development/compilers/dotnet/update-dotnet-vmr.sh
-new file mode 100755
-index 000000000000..7746fbb5a525
---- /dev/null
-+++ b/pkgs/development/compilers/dotnet/update-dotnet-vmr.sh
-@@ -0,0 +1,139 @@
-+#! @nix@/bin/nix-shell
-+#! nix-shell -i @runtimeShell@ --pure @drv@ --keep UPDATE_NIX_ATTR_PATH
-+set -euo pipefail
-+
-+tag=${1-}
-+
-+if [[ -n $tag ]]; then
-+    query=$(cat <<EOF
-+        map(
-+            select(
-+                (.tag_name == "$tag"))) |
-+        first
-+EOF
-+    )
-+else
-+    query=$(cat <<EOF
-+        map(
-+            select(
-+                @prereleaseExpr@
-+                .draft == false and
-+                (.tag_name | startswith("v@sdkVersionPrefix@")))) |
-+        first
-+EOF
-+    )
-+fi
-+
-+query="$query "$(cat <<EOF
-+    | (
-+        .tag_name,
-+        (.assets |
-+            .[] |
-+            select(.name == "release.json") |
-+            .browser_download_url),
-+        (.assets |
-+            .[] |
-+            select(.name | endswith(".tar.gz.sig")) |
-+            .browser_download_url))
-+EOF
-+)
-+
-+(
-+    curl -fsSL https://api.github.com/repos/dotnet/dotnet/releases | \
-+    jq -er "$query" \
-+) | (
-+    read tagName
-+    read releaseUrl
-+    read sigUrl
-+
-+    # TMPDIR might be really long, which breaks gpg
-+    tmp="$(TMPDIR=/tmp mktemp -d)"
-+    trap 'rm -rf "$tmp"' EXIT
-+
-+    cd "$tmp"
-+
-+    curl -fsSL "$releaseUrl" -o release.json
-+
-+    if [[ -z $tag && "$tagName" == "@tag@" ]]; then
-+        >&2 echo "release is already $tagName"
-+        exit
-+    fi
-+
-+    tarballUrl=https://github.com/dotnet/dotnet/archive/refs/tags/$tagName.tar.gz
-+
-+    mapfile -t prefetch < <(nix-prefetch-url --print-path "$tarballUrl")
-+    tarballHash=$(nix-hash --to-sri --type sha256 "${prefetch[0]}")
-+    tarball=${prefetch[1]}
-+
-+    # recent dotnet 10 releases don't have a signature for the github tarball
-+    if [[ ! $sigUrl = */dotnet-source-* ]]; then
-+      curl -fssL "$sigUrl" -o release.sig
-+
-+      (
-+          export GNUPGHOME=$PWD/.gnupg
-+          mkdir -m 700 -p $GNUPGHOME
-+          trap 'gpgconf --kill all' EXIT
-+          gpg --no-autostart --batch --import @releaseKey@
-+          gpg --no-autostart --batch --verify release.sig "$tarball"
-+      )
-+    fi
-+
-+    tar --strip-components=1 --no-wildcards-match-slash --wildcards -xzf "$tarball" \*/eng/Versions.props \*/global.json \*/prep\*.sh
-+    artifactsVersion=$(xq -r '.Project.PropertyGroup |
-+        map(select(.PrivateSourceBuiltArtifactsVersion))
-+        | .[] | .PrivateSourceBuiltArtifactsVersion' eng/Versions.props)
-+
-+    if [[ "$artifactsVersion" != "" ]]; then
-+        artifactVar=$(grep ^defaultArtifactsRid= prep-source-build.sh)
-+        eval "$artifactVar"
-+
-+        artifactsFile=Private.SourceBuilt.Artifacts.$artifactsVersion.$defaultArtifactsRid.tar.gz
-+        artifactsUrl=@dotnetBuildUrl@/$artifactsFile
-+
-+        curl -fsSL "$artifactsUrl" --head || {
-+          [[ $? == 22 ]]
-+          artifactsUrl=https://ci.dot.net/public/source-build/$artifactsFile
-+        }
-+    else
-+        artifactsUrl=$(xq -r '.Project.PropertyGroup |
-+            map(select(.PrivateSourceBuiltArtifactsUrl))
-+            | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
-+        artifactsUrl="${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
-+    fi
-+
-+    artifactsHash=$(nix-prefetch-url "$artifactsUrl")
-+    artifactsHash=$(nix-hash --to-sri --type sha256 "$artifactsHash")
-+
-+    sdkVersion=$(jq -er .tools.dotnet global.json)
-+
-+    # below needs to be run in nixpkgs because toOutputPath uses relative paths
-+    cd -
-+
-+    cp "$tmp"/release.json "@releaseManifestFile@"
-+
-+    jq --null-input \
-+        --arg _0 "$tarballHash" \
-+        --arg _1 "$artifactsUrl" \
-+        --arg _2 "$artifactsHash" \
-+        '{
-+            "tarballHash": $_0,
-+            "artifactsUrl": $_1,
-+            "artifactsHash": $_2,
-+        }' > "@releaseInfoFile@"
-+
-+    if [[ -n @bootstrapSdkFile@ ]]; then
-+        updateSDK() {
-+            @updateScript@ \
-+                -o @bootstrapSdkFile@ --sdk "$1" >&2
-+        }
-+
-+        updateSDK "$sdkVersion" || if [[ $? == 2 ]]; then
-+            >&2 echo "WARNING: bootstrap sdk missing, attempting to bootstrap with self"
-+            updateSDK "$(jq -er .sdkVersion "$tmp"/release.json)"
-+        else
-+            exit 1
-+        fi
-+    fi
-+
-+    $(nix-build -A $UPDATE_NIX_ATTR_PATH.fetch-deps --no-out-link) >&2
-+)
-diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
-index 405544975f9c..d40c18bbcf08 100644
---- a/pkgs/development/compilers/dotnet/update.nix
-+++ b/pkgs/development/compilers/dotnet/update.nix
-@@ -10,6 +10,7 @@
-   jq,
-   yq,
-   gnupg,
-+  replaceVarsWith,
- 
-   releaseManifestFile,
-   releaseInfoFile,
-@@ -57,148 +58,29 @@ let
-     lib.path.removePrefix root path;
- 
- in
--writeScript "update-dotnet-vmr.sh" (
--  ''
--    #! ${nix}/bin/nix-shell
--    #! nix-shell -i ${runtimeShell} --pure ${drv} --keep UPDATE_NIX_ATTR_PATH
--    set -euo pipefail
-+replaceVarsWith {
-+  src = ./update-dotnet-vmr.sh;
- 
--    tag=''${1-}
--
--    if [[ -n $tag ]]; then
--        query=$(cat <<EOF
--            map(
--                select(
--                    (.tag_name == "$tag"))) |
--            first
--    EOF
--        )
--    else
--        query=$(cat <<EOF
--            map(
--                select(
--                    ${lib.optionalString (!allowPrerelease) ".prerelease == false and"}
--                    .draft == false and
--                    (.tag_name | startswith("v${sdkVersionPrefix}")))) |
--            first
--    EOF
--        )
--    fi
--
--    query="$query "$(cat <<EOF
--        | (
--            .tag_name,
--            (.assets |
--                .[] |
--                select(.name == "release.json") |
--                .browser_download_url),
--            (.assets |
--                .[] |
--                select(.name | endswith(".tar.gz.sig")) |
--                .browser_download_url))
--    EOF
--    )
--
--    (
--        curl -fsSL https://api.github.com/repos/dotnet/dotnet/releases | \
--        jq -er "$query" \
--    ) | (
--        read tagName
--        read releaseUrl
--        read sigUrl
--
--        # TMPDIR might be really long, which breaks gpg
--        tmp="$(TMPDIR=/tmp mktemp -d)"
--        trap 'rm -rf "$tmp"' EXIT
--
--        cd "$tmp"
--
--        curl -fsSL "$releaseUrl" -o release.json
--
--        if [[ -z $tag && "$tagName" == "${tag}" ]]; then
--            >&2 echo "release is already $tagName"
--            exit
--        fi
--
--        tarballUrl=https://github.com/dotnet/dotnet/archive/refs/tags/$tagName.tar.gz
--
--        mapfile -t prefetch < <(nix-prefetch-url --print-path "$tarballUrl")
--        tarballHash=$(nix-hash --to-sri --type sha256 "''${prefetch[0]}")
--        tarball=''${prefetch[1]}
--
--        # recent dotnet 10 releases don't have a signature for the github tarball
--        if [[ ! $sigUrl = */dotnet-source-* ]]; then
--          curl -fssL "$sigUrl" -o release.sig
--
--          (
--              export GNUPGHOME=$PWD/.gnupg
--              mkdir -m 700 -p $GNUPGHOME
--              trap 'gpgconf --kill all' EXIT
--              gpg --no-autostart --batch --import ${releaseKey}
--              gpg --no-autostart --batch --verify release.sig "$tarball"
--          )
--        fi
--
--        tar --strip-components=1 --no-wildcards-match-slash --wildcards -xzf "$tarball" \*/eng/Versions.props \*/global.json \*/prep\*.sh
--        artifactsVersion=$(xq -r '.Project.PropertyGroup |
--            map(select(.PrivateSourceBuiltArtifactsVersion))
--            | .[] | .PrivateSourceBuiltArtifactsVersion' eng/Versions.props)
--
--        if [[ "$artifactsVersion" != "" ]]; then
--            artifactVar=$(grep ^defaultArtifactsRid= prep-source-build.sh)
--            eval "$artifactVar"
--
--            artifactsFile=Private.SourceBuilt.Artifacts.$artifactsVersion.$defaultArtifactsRid.tar.gz
--            artifactsUrl=https://builds.dotnet.microsoft.com/${
--              if lib.versionAtLeast channel "10" then "dotnet/source-build" else "source-built-artifacts/assets"
--            }/$artifactsFile
--
--            curl -fsSL "$artifactsUrl" --head || {
--              [[ $? == 22 ]]
--              artifactsUrl=https://ci.dot.net/public/source-build/$artifactsFile
--            }
--        else
--            artifactsUrl=$(xq -r '.Project.PropertyGroup |
--                map(select(.PrivateSourceBuiltArtifactsUrl))
--                | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
--            artifactsUrl="''${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
--        fi
--
--        artifactsHash=$(nix-prefetch-url "$artifactsUrl")
--        artifactsHash=$(nix-hash --to-sri --type sha256 "$artifactsHash")
--
--        sdkVersion=$(jq -er .tools.dotnet global.json)
--
--        # below needs to be run in nixpkgs because toOutputPath uses relative paths
--        cd -
--
--        cp "$tmp"/release.json "${toOutputPath releaseManifestFile}"
--
--        jq --null-input \
--            --arg _0 "$tarballHash" \
--            --arg _1 "$artifactsUrl" \
--            --arg _2 "$artifactsHash" \
--            '{
--                "tarballHash": $_0,
--                "artifactsUrl": $_1,
--                "artifactsHash": $_2,
--            }' > "${toOutputPath releaseInfoFile}"
--  ''
--  + lib.optionalString (bootstrapSdkFile != null) ''
--    updateSDK() {
--        ${lib.escapeShellArg (toOutputPath ./update.sh)} \
--            -o ${lib.escapeShellArg (toOutputPath bootstrapSdkFile)} --sdk "$1" >&2
--    }
-+  replacements = {
-+    inherit
-+      nix
-+      runtimeShell
-+      drv
-+      sdkVersionPrefix
-+      tag
-+      releaseKey
-+      ;
-+    prereleaseExpr = lib.optionalString (!allowPrerelease) ".prerelease == false and";
-+    dotnetBuildUrl =
-+      "https://builds.dotnet.microsoft.com/"
-+      + (
-+        if lib.versionAtLeast channel "10" then "dotnet/source-build" else "source-built-artifacts/assets"
-+      );
-+    releaseManifestFile = toOutputPath releaseManifestFile;
-+    releaseInfoFile = toOutputPath releaseInfoFile;
-+    updateScript = lib.escapeShellArg (toOutputPath ./update.sh);
-+    bootstrapSdkFile = lib.escapeShellArg (lib.mapNullable toOutputPath bootstrapSdkFile);
-+  };
- 
--    updateSDK "$sdkVersion" || if [[ $? == 2 ]]; then
--        >&2 echo "WARNING: bootstrap sdk missing, attempting to bootstrap with self"
--        updateSDK "$(jq -er .sdkVersion "$tmp"/release.json)"
--    else
--        exit 1
--    fi
--  ''
--  + ''
--        $(nix-build -A $UPDATE_NIX_ATTR_PATH.fetch-deps --no-out-link) >&2
--    )
--  ''
--)
-+  isExecutable = true;
-+}
+Add [kasane](https://github.com/Yus314/kasane), an alternative frontend for the [Kakoune](https://kakoune.org/) text editor.
+
+Kasane communicates with Kakoune via JSON-RPC (`kak -ui json`) and provides:
+- **TUI backend** (crossterm) — default
+- **GPU backend** (wgpu) — optional, via `kasane.override { withGui = true; }`
+- **WASM plugin runtime** (wasmtime) — sandboxed, composable editor plugins
+
+### Features
+- Declarative UI architecture (Element tree + TEA)
+- Plugin system with Contribution/Transform/Annotation/Overlay extension points
+- Incremental rendering via Salsa
+- ~1100 tests in CI
+
+## Things done
+
+- [x] Built on platform(s): x86_64-linux
+- [x] Tested: 1118 tests pass in nix sandbox
+- [x] Verified binary runs correctly (`kasane --version`, kakoune wrapped in PATH)
+- [x] Added myself (`yus314`) to maintainer list
+- [x] Closure size: 75.8 MiB (TUI), 103.4 MiB (GUI)
+- [x] `meta.mainProgram` set
+
+## Notes
+
+- Binary wraps `kakoune` in PATH (kasane spawns `kak` via `Command::new("kak")`)
+- Tests limited to `kasane-core` and `kasane-tui` crates; the `kasane` crate's tests require a running kakoune instance
+- The package includes 5 pre-built WASM plugin files (bundled via `include_bytes!`); source is available in `examples/wasm/` in the same repository
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504539
+base-commit: 67835abd8214adb8d531a1e7971fd78dd9a13c8c
