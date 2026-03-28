@@ -1,145 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bum: init at 2.3
-Date: Sat, 28 Mar 2026 07:42:13 +0000
-Message-ID: <504310.patch.74f1982916b4@nixpkgs.nixlore.dev>
-In-Reply-To: <504310@nixpkgs.nixlore.dev>
-References: <504310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] soft-serve: 0.11.5 -> 0.11.6; refactor
+Date: Sat, 28 Mar 2026 07:48:05 +0000
+Message-ID: <504309.c4147554475@nixpkgs.nixlore.dev>
+In-Reply-To: <504309@nixpkgs.nixlore.dev>
+References: <504309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504310/commits/74f1982916b4031584bf9db4f31a18c29a0e8da4
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504309#issuecomment-4147554475
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bum/package.nix | 120 ++++++++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/bu/bum/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bum/package.nix b/pkgs/by-name/bu/bum/package.nix
-new file mode 100644
-index 000000000000..371cef831fd1
---- /dev/null
-+++ b/pkgs/by-name/bu/bum/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  autoreconfHook,
-+  bats,
-+  coreutils,
-+  fetchFromCodeberg,
-+  findutils,
-+  gawk,
-+  gitMinimal,
-+  gnugrep,
-+  gnused,
-+  lib,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+  reuse,
-+  stdenvNoCC,
-+  universal-ctags,
-+  vim,
-+  writableTmpDirAsHomeHook,
-+  zsh,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "bum";
-+  version = "2.3";
-+
-+  src = fetchFromCodeberg {
-+    owner = "waterkip";
-+    repo = "bum";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/leDpCoZFNxFWCYUJ+Hy+l5EVs8Pxf57kRm7dkcxopc=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  configureFlags = [
-+    "re_zsh=1"
-+    "re_git=1"
-+  ];
-+
-+  buildInputs = [
-+    zsh
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    makeBinaryWrapper
-+  ];
-+
-+  # Upstream runs the scripts without a shebang through sh, which splits the
-+  # upstreams list and an editor command with arguments, but zsh does not
-+  postPatch = ''
-+    substituteInPlace src/bin/git-set-master.zsh \
-+      --replace-fail 'for i in $BUM_UPSTREAMS' 'for i in ''${=BUM_UPSTREAMS}'
-+    substituteInPlace src/bin/git-editor.zsh \
-+      --replace-fail 'xargs -o -r ''${VISUAL' 'xargs -o -r ''${=VISUAL'
-+  '';
-+
-+  # Some upstream zsh scripts lack a shebang, so add one for patchShebangs.
-+  # The scripts rely on GNU tools and on the -R and -L flags of
-+  # universal-ctags, which the BSD ctags of Darwin lacks, so those come first
-+  # in PATH.  The git that runs a subcommand puts itself first in PATH, so the
-+  # bundled git, vim and reuse are only fallbacks behind the user's own.
-+  postInstall = ''
-+    for file in $out/bin/*; do
-+      head -n1 "$file" | grep -q '^#!' || sed -i '1i #!/usr/bin/env zsh' "$file"
-+      wrapProgram "$file" \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            coreutils
-+            findutils
-+            gawk
-+            gnugrep
-+            gnused
-+            universal-ctags
-+          ]
-+        } \
-+        --suffix PATH : ${
-+          lib.makeBinPath [
-+            gitMinimal
-+            reuse
-+            vim
-+          ]
-+        }
-+    done
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    bats
-+    gitMinimal
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    sed -i "s|/usr/local|$out|g" t/*.bats t/init-bum.bash
-+
-+    # Expects git to print its tracking message before the switch message
-+    rm t/0200-git-new-branch.bats
-+
-+    git config --global init.defaultBranch master
-+    PATH=$out/bin:$PATH bats t
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://codeberg.org/waterkip/bum/src/tag/${finalAttrs.src.tag}/Changes";
-+    description = "Collection of scripts and aliases working with git";
-+    homepage = "https://codeberg.org/waterkip/bum";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504309`
+Commit: [`7246f5901da43dd08eab61a3b083f3c7db010581`](https://github.com/NixOS/nixpkgs/commit/7246f5901da43dd08eab61a3b083f3c7db010581) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7246f5901da43dd08eab61a3b083f3c7db010581..pull/504309/head))
+Merge: [`90775f80db2740e237b3c9db4cda1c55055f3290`](https://github.com/NixOS/nixpkgs/commit/90775f80db2740e237b3c9db4cda1c55055f3290)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23680497434
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- soft-serve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- soft-serve
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- soft-serve
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- soft-serve
