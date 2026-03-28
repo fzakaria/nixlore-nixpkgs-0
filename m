@@ -1,17 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.4 -> 0.12.5
-Date: Sat, 28 Mar 2026 22:28:55 +0000
-Message-ID: <504418.r4026099347@nixpkgs.nixlore.dev>
-In-Reply-To: <504418@nixpkgs.nixlore.dev>
-References: <504418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.14.6 -> 1.14.8
+Date: Sat, 28 Mar 2026 22:29:39 +0000
+Message-ID: <504404.merged.1774736979@nixpkgs.nixlore.dev>
+In-Reply-To: <504404@nixpkgs.nixlore.dev>
+References: <504404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504418#pullrequestreview-4026099347
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504404
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Merged into master as 55eaa7023959524cb03b7c1fda41453043fb01cd.
