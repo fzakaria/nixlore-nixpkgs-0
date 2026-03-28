@@ -1,57 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbedtls: build with -fzero-init-padding-bits=unions
-Date: Sat, 28 Mar 2026 08:18:44 +0000
-Message-ID: <504318.patch.c46c3a5098ab@nixpkgs.nixlore.dev>
-In-Reply-To: <504318@nixpkgs.nixlore.dev>
-References: <504318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plzip: disable tests on darwin
+Date: Sat, 28 Mar 2026 08:29:12 +0000
+Message-ID: <504319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504318/commits/c46c3a5098abf54095b29e5ab77be1b88680c82b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504319
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a test failure that shows up for us with musl on x86_64,
-but it's doing the wrong thing on all architectures and upstream
-doesn't seem in a hurry to fix the test[1].  It's also not clear to me
-that they have a robust way to even identify these widespread issues
-to apply the workarounds, so let's err on the safe side and make the
-compiler work in the way the codebase has been written to
-expect.  (Upstream does not set this flag because they don't want to
-rely on non-standard compiler options[2].)
+Testing plzip results in "out of memory" failures. But the binary works as expected anyway. The tests pass on intel, so I'm only disabling the tests. Upstream only accepts email bugs, so not reported.
 
-Link: https://github.com/Mbed-TLS/TF-PSA-Crypto/pull/585 [1]
-Link: https://github.com/Mbed-TLS/mbedtls/issues/9885#issuecomment-2736295388 [2]
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/libraries/mbedtls/generic.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
-index df19340cf0d8..2a7f436e9c67 100644
---- a/pkgs/development/libraries/mbedtls/generic.nix
-+++ b/pkgs/development/libraries/mbedtls/generic.nix
-@@ -54,6 +54,23 @@ stdenv.mkDerivation rec {
-     # the repository and do not need to be regenerated. See:
-     # https://github.com/Mbed-TLS/mbedtls/releases/tag/v3.3.0 below "Requirement changes".
-     "-DGEN_FILES=off"
-+  ]
-+  ++ lib.optionals stdenv.cc.isGNU [
-+    # mbedtls widely uses a pattern of starting unions with an
-+    # unsigned int dummy member, and then initializing those unions to
-+    # { 0 }.  The problem with this is that it only initializes that
-+    # first union member, so in the common case where the non-dummy
-+    # members are larger than the dummy member, they will only be
-+    # partially initialized since GCC 15[1].  Upstream has added
-+    # ad-hoc memset calls to mitigate this issue, but initializers are
-+    # also still widely used.  To avoid the risk of using
-+    # uninitialized memory, force the compiler to zero all bits of
-+    # unions, not just the first element, until upstream has a
-+    # systemic fix in place[2].
-+    #
-+    # [1]: https://gcc.gnu.org/gcc-15/changes.html
-+    # [2]: https://github.com/Mbed-TLS/mbedtls/issues/9885
-+    "-DCMAKE_C_FLAGS=-fzero-init-padding-bits=unions"
-   ];
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/504319
+base-commit: f3eea985a409aa7da10fb72c749f1ab1bcb6bbdc
