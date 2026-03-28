@@ -1,41 +1,24 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-ocamllex: init at 0.25.0
-Date: Sat, 28 Mar 2026 06:25:33 +0000
-Message-ID: <504295.patch.a9b57c69f314@nixpkgs.nixlore.dev>
-In-Reply-To: <504295@nixpkgs.nixlore.dev>
-References: <504295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hmcl: 3.11.2 -> 3.12.2
+Date: Sat, 28 Mar 2026 06:31:05 +0000
+Message-ID: <504296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504295/commits/a9b57c69f314c300161ebcb4409a2642ad244162
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../parsing/tree-sitter/grammars/grammar-sources.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #503304.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index bf672fccf608..0284b6249420 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -1781,6 +1781,18 @@
-     };
-   };
- 
-+  ocamllex = {
-+    version = "0.25.0";
-+    url = "github:314eter/tree-sitter-ocamllex";
-+    hash = "sha256-mqp/qHr1zWMJinlMJ0HNAKuFUQ4NqQiLzKx0DoN4wGI=";
-+    meta = {
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [
-+        leungbk
-+      ];
-+    };
-+  };
-+
-   odin = {
-     version = "1.3.0-unstable-2025-01-12";
-     url = "github:tree-sitter-grammars/tree-sitter-odin";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504296
+base-commit: 54c87566f3085fcf529fdbc9466d0f0c46e11393
