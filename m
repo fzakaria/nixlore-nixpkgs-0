@@ -1,23 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.kernel.configfile: use writeText instead of passAsFile
-Date: Sat, 28 Mar 2026 12:08:24 +0000
-Message-ID: <498931.rc3004761254@nixpkgs.nixlore.dev>
-In-Reply-To: <498931.rc2930350279@nixpkgs.nixlore.dev>
-References: <498931@nixpkgs.nixlore.dev> <498931.rc2930350279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fastremap: unbreak tests
+Date: Sat, 28 Mar 2026 13:45:06 +0000
+Message-ID: <498604.c4148099845@nixpkgs.nixlore.dev>
+In-Reply-To: <498604@nixpkgs.nixlore.dev>
+References: <498604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498931#discussion_r3004761254
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498604#issuecomment-4148099845
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -219,11 +218,13 @@ lib.makeOverridable (
->              ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
->              $makeFlags
->  
-> +        kernelConfigPath="$buildRoot/kernel-config"
-> +        echo -n "$kernelConfig" > "$kernelConfigPath"
+## `nixpkgs-review` result
 
-Should we change to that then?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498604`
+Commit: `5d5c795c749c729dd6320b8ef110d1bd6e24c9ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.connected-components-3d
+- python313Packages.connected-components-3d.dist
+- python313Packages.fastremap
+- python313Packages.fastremap.dist
+- python314Packages.connected-components-3d
+- python314Packages.connected-components-3d.dist
+- python314Packages.fastremap
+- python314Packages.fastremap.dist
