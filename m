@@ -1,106 +1,162 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Frederic Ruget" <fred@atlant.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbase91: init at 0.3.3
-Date: Sat, 28 Mar 2026 22:46:17 +0000
-Message-ID: <504524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbase91: init at 0.3.3
+Date: Sat, 28 Mar 2026 22:46:18 +0000
+Message-ID: <504524.patch.39e2043f5112@nixpkgs.nixlore.dev>
+In-Reply-To: <504524@nixpkgs.nixlore.dev>
+References: <504524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504524/commits/39e2043f5112e1d82ec43441986680c7f513fb77
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follows the update of `base91` to 0.3.3 (#583594): this package takes
-`base91`'s source and vendored crates.
+https://github.com/douzebis/base91
 
-Add `libbase91`, the C library of base91-rs (the Rust library behind the
-`base91` command).  base91 encodes binary data as printable ASCII with at
-most 23% overhead (base64: 33%).  The library offers two APIs, in
-`base91.h`:
+The C library of base91-rs: Henke's basE91 API (struct basE91 and the
+five basE91_* functions), binary compatible with basE91 0.6.0, and a
+one-shot API for both formats, Henke's and the SIMD variant.  It takes
+base91's source and vendored crates (inherit version, src and cargoDeps),
+so updating base91 updates it.  Outputs out (libbase91.so.0, .a) and dev
+(base91.h, base91.pc); passthru.tests: pkg-config, a C program linked
+dynamically and statically, and Henke's own command-line tool built
+against the library, which must write exactly what base91 writes.
 
-- **Henke's basE91 API** (`struct basE91`, `basE91_init`, `basE91_encode`,
-  `basE91_encode_end`, `basE91_decode`, `basE91_decode_end`), binary
-  compatible with Joachim Henke's basE91 0.6.0: a program built against
-  his library runs unchanged with this one.
-- **A one-shot API for both formats** (`base91_encode`, `base91_decode`,
-  …), Henke's and a fixed-width SIMD variant that SSE4.1, AVX2 and NEON
-  encode and decode at several GiB/s; no allocation, sizes checked before
-  anything is written, errors as return codes with their offset.
-
-Homepage: https://github.com/douzebis/base91
-Changelog: https://github.com/douzebis/base91/blob/v0.3.3/CHANGELOG.md
-
-Packaging:
-
-- `rustPlatform.buildRustPackage`; the library is the `rust/base91-capi`
-  crate (`cdylib` and `staticlib`) of the workspace in `rust/`
-  (`cargoRoot`, `buildAndTestSubdir`); its Rust tests run in the check
-  phase.
-- `inherit (base91) version src cargoDeps`: no second fetch or vendor
-  hash; one `nix-update base91` moves both packages.
-- Outputs `out` (`lib/libbase91.so.0`, SONAME `libbase91.so.0`, with the
-  `libbase91.so` link; `lib/libbase91.a`) and `dev` (`include/base91.h`,
-  `lib/pkgconfig/base91.pc`, with `Libs.private` for the static library);
-  `meta.pkgConfigModules`; `fixDarwinDylibNames` on Darwin.
-- `passthru.tests`: `pkg-config` (`testers.hasPkgConfigModules`); `c-api`,
-  a C program calling every function through `pkg-config`, linked
-  dynamically and statically; `henke-compat`, Henke's own basE91 0.6.0
-  command-line tool built against this library, which must write exactly
-  what `base91` writes, small buffers included (they overlap its input and
-  output).
-- `meta.license`: MIT, and BSD-3-Clause for the header, which declares
-  Henke's API.
-
-This PR previously proposed 0.2.2, built from Henke's C code with a
-hand-written `buildPhase` (mdaniels5757 suggested the generic builder
-with `make install`).  The library is now built from the Rust code with
-cargo, so that suggestion no longer applies: the recipe has no build or
-install phase of its own.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - (A new package with no dependents: built it and its `passthru.tests`
-    directly.)
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - (No binaries; the `passthru.tests` exercise the library from C.)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI disclosure
-
-This package was prepared with Claude Code (Claude Opus 5.5): the
-packaging, the commit message and this description were drafted with it
-and reviewed by me, the maintainer, who is responsible for them.  The
-commit carries an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504524
-base-commit: 61d9397d607a685d13754554eb43ad0a53ad2a52
+ pkgs/by-name/li/libbase91/package.nix | 125 ++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/li/libbase91/package.nix
+
+diff --git a/pkgs/by-name/li/libbase91/package.nix b/pkgs/by-name/li/libbase91/package.nix
+new file mode 100644
+index 000000000000..9ea9676c3001
+--- /dev/null
++++ b/pkgs/by-name/li/libbase91/package.nix
+@@ -0,0 +1,125 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  base91,
++  fixDarwinDylibNames,
++
++  # passthru
++  pkg-config,
++  runCommandCC,
++  testers,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "libbase91";
++  __structuredAttrs = true;
++  # The same source and vendored crates as the base91 command-line tool:
++  # updating base91 updates both.
++  inherit (base91) version src cargoDeps;
++
++  cargoRoot = "rust";
++  buildAndTestSubdir = "rust/base91-capi";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
++
++  postInstall = ''
++    # The shared library under its SONAME, and the linker's name for it.
++    if [ -e $out/lib/libbase91.so ]; then
++      mv $out/lib/libbase91.so $out/lib/libbase91.so.0
++      ln -s libbase91.so.0 $out/lib/libbase91.so
++    fi
++    install -Dm644 rust/base91-capi/include/base91.h -t $dev/include
++    mkdir -p $dev/lib/pkgconfig
++    substitute rust/base91-capi/base91.pc.in $dev/lib/pkgconfig/base91.pc \
++      --subst-var-by prefix $out \
++      --subst-var-by includedir $dev/include \
++      --subst-var-by libdir $out/lib \
++      --subst-var-by version ${finalAttrs.version} \
++      --subst-var-by libs_private ${lib.escapeShellArg finalAttrs.libsPrivate}
++  '';
++
++  # The system libraries libbase91.a needs (`rustc --print
++  # native-static-libs`), for `pkg-config --static`.
++  libsPrivate =
++    if stdenv.hostPlatform.isDarwin then
++      "-lSystem -lc -lm"
++    else
++      "-lgcc_s -lutil -lrt -lpthread -lm -ldl -lc";
++
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++
++    # Every function, from C, through pkg-config.
++    c-api =
++      runCommandCC "libbase91-c-api"
++        {
++          nativeBuildInputs = [ pkg-config ];
++          buildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          src=${finalAttrs.src}/rust/base91-capi/tests/c/api.c
++          $CC -Wall -Wextra -Werror -std=c99 $src \
++            $(pkg-config --cflags --libs base91) -o api
++          ./api
++          # The static library, with pkg-config's Libs.private.
++          static=${lib.getLib finalAttrs.finalPackage}/lib/libbase91.a
++          $CC -Wall -Wextra -Werror -std=c99 $src $(pkg-config --cflags base91) \
++            $(pkg-config --static --libs base91 | sed "s|-lbase91|$static|") -o api-static
++          ./api-static
++          touch $out
++        '';
++
++    # Henke's basE91 0.6.0 command-line tool, built against this library,
++    # writes exactly what the base91 command writes; small buffers (-m)
++    # overlap its input and output, as it does.
++    henke-compat =
++      runCommandCC "libbase91-henke-compat"
++        {
++          nativeBuildInputs = [
++            pkg-config
++            base91
++          ];
++          buildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          cp ${finalAttrs.src}/rust/base91-testkit/reference/basE91-0.6.0/cli.c .
++          $CC -O2 cli.c $(pkg-config --cflags --libs base91) -o henke
++          data=${finalAttrs.src}/rust/base91/tests/fixtures/bit0.dat
++          for args in "" "-w 0" "-w 40" "-m 64" "-m 1K"; do
++            ./henke $args $data > henke.b91
++            base91 $args $data > base91.b91
++            cmp henke.b91 base91.b91
++            ./henke -d $args henke.b91 > henke.dat
++            cmp henke.dat $data
++          done
++          touch $out
++        '';
++  };
++
++  meta = {
++    description = "C library for base91 encoding, with Henke's basE91 API and a SIMD variant";
++    longDescription = ''
++      libbase91 is the C library of base91-rs. It offers Henke's basE91 API,
++      binary compatible with his library (a program built against basE91
++      0.6.0 runs unchanged with this one), and a one-shot API for both
++      formats: Henke's, and a fixed-width variant that SSE4.1, AVX2 and
++      NEON encode and decode at several GiB/s.
++    '';
++    homepage = "https://github.com/douzebis/base91";
++    changelog = "https://github.com/douzebis/base91/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    # The library is MIT; its header declares Henke's basE91 API.
++    license = with lib.licenses; [
++      mit
++      bsd3
++    ];
++    maintainers = with lib.maintainers; [ douzebis ];
++    pkgConfigModules = [ "base91" ];
++    platforms = lib.platforms.unix;
++  };
++})
