@@ -1,51 +1,96 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
-Date: Sat, 28 Mar 2026 12:46:16 +0000
-Message-ID: <504364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] raxml: Build AVX and AVX2 targets
+Date: Sat, 28 Mar 2026 12:46:17 +0000
+Message-ID: <504364.patch.445ba6c6c02c@nixpkgs.nixlore.dev>
+In-Reply-To: <504364@nixpkgs.nixlore.dev>
+References: <504364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364/commits/445ba6c6c02c3baf640afc6d44f65b76006c9b0e
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add support to building AVX and AVX2 targets in addition to SSE3
-Add Darwin support - help testing is welcome since I don't have this platform
-
-Includes #503981
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also introduce missing runHook instructions
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504364
-base-commit: 9df8793443c838b671a20f62128e464741ed0a96
+ pkgs/by-name/ra/raxml/package.nix | 48 +++++++++++++++++--------------
+ 1 file changed, 27 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raxml/package.nix b/pkgs/by-name/ra/raxml/package.nix
+index 8343082baa34..d34ffed1b014 100644
+--- a/pkgs/by-name/ra/raxml/package.nix
++++ b/pkgs/by-name/ra/raxml/package.nix
+@@ -6,6 +6,10 @@
+   mpi,
+ }:
+ 
++let
++  mpi_or_pthreads = if useMpi then "MPI" else "PTHREADS";
++  linux_or_darwin = if stdenv.hostPlatform.isDarwin then "mac" else "gcc";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "RAxML${lib.optionalString useMpi "-mpi"}";
+   version = "8.2.13";
+@@ -19,38 +23,40 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = lib.optionals useMpi [ mpi ];
+ 
+-  # TODO darwin, AVX and AVX2 makefile targets
+-  buildPhase =
+-    if useMpi then
+-      ''
+-        make -f Makefile.MPI.gcc
+-      ''
+-    else
+-      ''
+-        make -f Makefile.SSE3.PTHREADS.gcc
+-      '';
++  buildPhase = ''
++    runHook preBuild
++
++    make -f Makefile.SSE3.${mpi_or_pthreads}.${linux_or_darwin}
++    make -f Makefile.AVX.${mpi_or_pthreads}.${linux_or_darwin}
++    make -f Makefile.AVX2.${mpi_or_pthreads}.${linux_or_darwin}
++
++    runHook postBuild
++  '';
+ 
+   # Fix build with gcc15 (-std=gnu23)
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu17";
+ 
+-  installPhase =
+-    if useMpi then
+-      ''
+-        mkdir -p $out/bin && cp raxmlHPC-MPI $out/bin
+-      ''
+-    else
+-      ''
+-        mkdir -p $out/bin && cp raxmlHPC-PTHREADS-SSE3 $out/bin
+-      '';
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp raxmlHPC-${mpi_or_pthreads}-SSE3 $out/bin
++    cp raxmlHPC-${mpi_or_pthreads}-AVX $out/bin
++    cp raxmlHPC-${mpi_or_pthreads}-AVX2 $out/bin
++
++    runHook postInstall
++  '';
+ 
+   meta = {
+     description = "Tool for Phylogenetic Analysis and Post-Analysis of Large Phylogenies";
+     license = lib.licenses.gpl3;
+     homepage = "https://sco.h-its.org/exelixis/web/software/raxml/";
+-    maintainers = [ lib.maintainers.unode ];
++    maintainers = with lib.maintainers; [
++      unode
++    ];
+     platforms = [
+-      "i686-linux"
+       "x86_64-linux"
++      "x86_64-darwin"
+     ];
+   };
+ })
