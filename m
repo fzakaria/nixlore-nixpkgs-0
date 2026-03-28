@@ -1,12 +1,12 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvpn3: 25 -> 27
-Date: Sat, 28 Mar 2026 14:12:28 +0000
-Message-ID: <503803.rc3004874426@nixpkgs.nixlore.dev>
-In-Reply-To: <503803.rc3000413811@nixpkgs.nixlore.dev>
-References: <503803@nixpkgs.nixlore.dev> <503803.rc3000413811@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 14:13:18 +0000
+Message-ID: <503803.rc3004875235@nixpkgs.nixlore.dev>
+In-Reply-To: <503803.rc3004810649@nixpkgs.nixlore.dev>
+References: <503803@nixpkgs.nixlore.dev> <503803.rc3004810649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#discussion_r3004874426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#discussion_r3004875235
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
 > @@ -23,29 +24,48 @@
 > [...]
-> +    repo = "fmt";
-> +    tag = "11.2.0";
-> +    hash = "sha256-sAlU5L/olxQUYcv8euVYWTTB8TrVeQgXLHtXy8IMEnU=";
-> +  };
-> +  libfmt-meson-patch = fetchurl {
-> +    url = "https://wrapdb.mesonbuild.com/v2/fmt_11.2.0-1/get_patch";
-> +    hash = "sha256-ZFvxwzWiRgi0s08W7RC5I3u7ATFIhmj7hkVCAiOeCGw=";
-> +  };
+> +    tmp=$(mktemp -d)
+> +    unzip ${libfmt-meson-patch} -d $tmp
+> +    cp -r $tmp/*/* subprojects/fmt-11.2.0
+> +  '';
+> +
+>    postPatch = ''
+>      echo '#define OPENVPN_VERSION "3.git:unknown:unknown"
+>      #define PACKAGE_GUIVERSION "v${builtins.replaceStrings [ "_" ] [ ":" ] version}"
 
-IMO, this one is better. It allows to be synced with v11 updates and to minimize boilerplate.
-
-Also it matches Sandro's suggestion below
+Given that it is not part of the PR, I would suggest keeping this unchanged and, after this PR's merge, I, as the package maintainer, would apply it separately (together with migration to `finalAttrs`)
