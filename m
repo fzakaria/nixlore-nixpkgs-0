@@ -1,23 +1,15 @@
-From: "hellodword" <hellodword@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvisor: 20251110.0 -> 20260406.0
-Date: Sat, 28 Mar 2026 16:57:00 +0000
-Message-ID: <503624.rc3005047162@nixpkgs.nixlore.dev>
-In-Reply-To: <503624.rc3004519896@nixpkgs.nixlore.dev>
-References: <503624@nixpkgs.nixlore.dev> <503624.rc3004519896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: build with lmdb support
+Date: Sat, 28 Mar 2026 17:09:05 +0000
+Message-ID: <503727.merged.1774717745@nixpkgs.nixlore.dev>
+In-Reply-To: <503727@nixpkgs.nixlore.dev>
+References: <503727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503624#discussion_r3005047162
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503727
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gv/gvisor/package.nix b/pkgs/by-name/gv/gvisor/package.nix
-> @@ -31,7 +31,7 @@ buildGoModule {
->        --replace-fail '"/sbin/ldconfig"' '"${glibc}/bin/ldconfig"'
->    '';
->  
-> -  vendorHash = "sha256-Ey4M3NK/+AVkr7r0aA+kAfNk1yVfnDn3Izy7u74HFkE=";
-> +  vendorHash = "sha256-WAsNzQBhR133f/nY5nHS7nocmEMJLj4ucSyiTWMOer8=";
-
-Thanks!
+Merged into master as a72b6334f3c228e74720529c5a4ddf3b0494a0e0.
