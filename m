@@ -1,48 +1,85 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eprover: fix cross compilation
-Date: Sat, 28 Mar 2026 06:40:50 +0000
-Message-ID: <504298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eprover: fix cross compilation
+Date: Sat, 28 Mar 2026 06:40:51 +0000
+Message-ID: <504298.patch.a03c186ee95f@nixpkgs.nixlore.dev>
+In-Reply-To: <504298@nixpkgs.nixlore.dev>
+References: <504298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504298/commits/a03c186ee95f6a9cac4204791811f84f765bd368
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix how toolchains are specified so that the build uses the correct toolchains, even in the case of cross compilation. Tested the build by diffing the output files, and noting that before and after the executables are the same on `x86_64-linux`.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504298
-base-commit: 0f149ab3af8ad21e3aa08851965f25cfd9ead7e8
+ .../ep/eprover/fix-cross-toolchains.patch     | 25 +++++++++++++++++++
+ pkgs/by-name/ep/eprover/package.nix           | 16 +++++++++---
+ 2 files changed, 38 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ep/eprover/fix-cross-toolchains.patch
+
+diff --git a/pkgs/by-name/ep/eprover/fix-cross-toolchains.patch b/pkgs/by-name/ep/eprover/fix-cross-toolchains.patch
+new file mode 100644
+index 000000000000..b2e316fcd665
+--- /dev/null
++++ b/pkgs/by-name/ep/eprover/fix-cross-toolchains.patch
+@@ -0,0 +1,25 @@
++--- a/CONTRIB/picosat-965/makefile.in
+++++ b/CONTRIB/picosat-965/makefile.in
++@@ -49,8 +49,7 @@ config.h: makefile VERSION mkconfig.sh # and actually picosat.c
++ 	rm -f $@; ./mkconfig.sh > $@
++ 
++ libpicosat.a: picosat.o version.o
++-	ar rc $@ picosat.o version.o
++-	ranlib $@
+++	$(AR) $@ picosat.o version.o
++ 
++ SONAME=-Xlinker -soname -Xlinker libpicosat.so
++ libpicosat.so: picosat.o version.o
++--- a/Makefile.vars
+++++ b/Makefile.vars
++@@ -160,8 +160,8 @@ LD         = $(CC) $(LDFLAGS)
++ 
++ # Generic
++ #    AR         = sleep 1;ar rcs
++-   AR         = ar rcs
++-   CC         =  gcc
+++#    AR         = ar rcs
+++#    CC         =  gcc
++ 
++ # Builds with link time optimization
++ #
+diff --git a/pkgs/by-name/ep/eprover/package.nix b/pkgs/by-name/ep/eprover/package.nix
+index e9153ef2ddae..8beb6a794c8d 100644
+--- a/pkgs/by-name/ep/eprover/package.nix
++++ b/pkgs/by-name/ep/eprover/package.nix
+@@ -17,9 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ which ];
+ 
+-  preConfigure = ''
+-    sed -e 's/ *CC *= *gcc$//' -i Makefile.vars
+-  '';
++  patches = [
++    ./fix-cross-toolchains.patch
++  ];
++
++  configurePlatforms = [ ];
+ 
+   configureFlags = [
+     "--exec-prefix=$(out)"
+@@ -29,6 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-ho"
+   ];
+ 
++  # need to directly insert into makeFlagsArray as the makefile expects the binary
++  # in the AR variable to already be passed the `rcs` flags, which requires us to
++  # specify them. As this requires spaces, we need makeFlagsArray, as makeFlags
++  # will just make the make script see the `rcs` as a target
++  preBuild = ''
++    makeFlagsArray+=(CC="${stdenv.cc.targetPrefix}cc" AR="${stdenv.cc.targetPrefix}ar rcs")
++  '';
++
+   meta = {
+     description = "Automated theorem prover for full first-order logic with equality";
+     homepage = "http://www.eprover.org/";
