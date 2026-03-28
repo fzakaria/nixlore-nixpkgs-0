@@ -1,38 +1,21 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmpc: 1.3.1 -> 1.4.0
-Date: Sat, 28 Mar 2026 21:35:23 +0000
-Message-ID: <504502.patch.60ccf4b126d3@nixpkgs.nixlore.dev>
-In-Reply-To: <504502@nixpkgs.nixlore.dev>
-References: <504502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.18.2 -> 0.19.0
+Date: Sat, 28 Mar 2026 21:38:19 +0000
+Message-ID: <504492.c4148860274@nixpkgs.nixlore.dev>
+In-Reply-To: <504492@nixpkgs.nixlore.dev>
+References: <504492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504502/commits/60ccf4b126d3e90c75d38b50dccbb54c922c4d16
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504492#issuecomment-4148860274
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.multiprecision.org/mpc/download.html
----
- pkgs/by-name/li/libmpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the update @haskelious! The version bump looks clean — I built and tested it on x86_64-linux, all Go tests pass, version check passes, and `vendorHash` is correctly unchanged (no `go.mod`/`go.sum` changes upstream). Formatting passes `nixfmt` too.
 
-diff --git a/pkgs/by-name/li/libmpc/package.nix b/pkgs/by-name/li/libmpc/package.nix
-index cbfc47befa40..35328cc0023c 100644
---- a/pkgs/by-name/li/libmpc/package.nix
-+++ b/pkgs/by-name/li/libmpc/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmpc";
--  version = "1.3.1"; # to avoid clash with the MPD client
-+  version = "1.4.0"; # to avoid clash with the MPD client
- 
-   src = fetchurl {
--    url = "mirror://gnu/mpc/mpc-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
-+    url = "mirror://gnu/mpc/mpc-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-MhCzpUaxywDClso2CJHXdA7m/wbesCono1sgzTwLsaU=";
-   };
- 
-   strictDeps = true;
+I spotted a few pre-existing nits in the file (not introduced by your PR). Totally optional to fix here, but since you're already touching the file, it might be a nice opportunity:
+
+- **Line 104**: typo in comment — `cuda_ccl` should be `cuda_cccl`
+- **Line 126**: `"--set-default OLLAMA_VULKAN : '1'"` — the `:` looks like a copy-paste from `--suffix` syntax. `--set-default` takes `KEY VALUE`, so it should be `"--set-default OLLAMA_VULKAN '1'"`
+- **Line 264**: typo in comment — `se` should be `see`
