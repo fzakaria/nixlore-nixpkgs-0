@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.20.3 -> 2.20.4
-Date: Thu, 26 Mar 2026 21:53:09 +0000
-Message-ID: <469988.merged.1774561989@nixpkgs.nixlore.dev>
-In-Reply-To: <469988@nixpkgs.nixlore.dev>
-References: <469988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: backport update mime-types from freenginx
+Date: Sat, 28 Mar 2026 15:31:32 +0000
+Message-ID: <469891.c4148268319@nixpkgs.nixlore.dev>
+In-Reply-To: <469891@nixpkgs.nixlore.dev>
+References: <469891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469988
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469891#issuecomment-4148268319
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2188aad583b0c8d1e3bcd2a580d1fd8432c36f3.
+> Not a big fan that we're now exchanging patches between forks downstream, this is something that really should happen upstream.
+
+Unfortunately, nginx won't update mime types at all now.
+How do update them then?
