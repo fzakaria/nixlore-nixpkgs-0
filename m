@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrshiposha" <mrshiposha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixbit: 0.8.0 -> 0.8.1
-Date: Sat, 28 Mar 2026 15:36:08 +0000
-Message-ID: <504391.patch.62c7cc9aee02@nixpkgs.nixlore.dev>
-In-Reply-To: <504391@nixpkgs.nixlore.dev>
-References: <504391@nixpkgs.nixlore.dev>
+Subject: pam_namespace configuration
+Date: Sat, 28 Mar 2026 15:38:15 +0000
+Message-ID: <504392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504391/commits/62c7cc9aee02d4d4a4d617df3da192f2727f04e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504392
+X-GitHub-Login: mrshiposha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixbit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prior to nixos-25.11 pam_namespace.so read the configuration file at `/etc/security/namespace.conf`.
+I relied on this in my multiseat setup via `environment.etc`.
 
-diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
-index f456c83483be..ba6f519e66dc 100644
---- a/pkgs/by-name/ni/nixbit/package.nix
-+++ b/pkgs/by-name/ni/nixbit/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixbit";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "pbek";
-     repo = "nixbit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f+2ULyHkTV1ACJbp6Evu6hGtQd4wRmmUa38D0YERvuY=";
-+    hash = "sha256-jSvYqTBsFWZqk/v7Y+ONfPDJekxRFi1tIt1UIGdRcEs=";
-   };
- 
-   nativeBuildInputs = [
+nixos-25.11 [changed](https://github.com/NixOS/nixpkgs/blob/1073dad219cb244572b74da2b20c7fe39cb3fa9e/pkgs/by-name/li/linux-pam/package.nix#L100) the `sysconfdir` option, so now the pam_namespace.so reads the `/nix/store/<...>/etc/security/namespace.conf` (as well as `/nix/store/<...>/etc/security/namespace.d/*`).
+
+Is there a non hacky way to modify the `namespace.conf` under these circumstances?
+
+Maybe the package itself should be fixed, so it would read the conf file from `/etc` as it did before.
+(See nixos-25.05, it seems [it explicitly sets](https://github.com/NixOS/nixpkgs/blob/ac62194c3917d5f474c1a844b6fd6da2db95077d/pkgs/by-name/li/linux-pam/package.nix#L71) the sysconfdir to `/etc/security`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504392
