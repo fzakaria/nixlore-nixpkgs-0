@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 1.7.0 -> 1.8.1
-Date: Sat, 28 Mar 2026 12:19:39 +0000
-Message-ID: <484240.merged.1774700379@nixpkgs.nixlore.dev>
-In-Reply-To: <484240@nixpkgs.nixlore.dev>
-References: <484240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.8.2 -> 2.8.5
+Date: Sat, 28 Mar 2026 14:57:41 +0000
+Message-ID: <484244.r4025650814@nixpkgs.nixlore.dev>
+In-Reply-To: <484244@nixpkgs.nixlore.dev>
+References: <484244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484240
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484244#pullrequestreview-4025650814
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 362aa45e9683138f0f37ccb7236488acbd66d279.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
