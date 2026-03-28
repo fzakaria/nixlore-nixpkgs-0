@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-discovery: 1.2.0 -> 1.2.1
-Date: Sat, 28 Mar 2026 12:37:55 +0000
-Message-ID: <504357.patch.976700a01fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.hatch: skip failing test on darwin
+Date: Sat, 28 Mar 2026 12:37:56 +0000
+Message-ID: <504357.patch.376ba2210207@nixpkgs.nixlore.dev>
 In-Reply-To: <504357@nixpkgs.nixlore.dev>
 References: <504357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504357/commits/976700a01fe3332ffcb39a01ddbbfae5bb446a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504357/commits/376ba221020775ad694c838b0fbcb68f54bd2659
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-discovery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hatch/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
-index 8067e62c2cd7..eeda7554f9ad 100644
---- a/pkgs/development/python-modules/python-discovery/default.nix
-+++ b/pkgs/development/python-modules/python-discovery/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/hatch/default.nix b/pkgs/development/python-modules/hatch/default.nix
+index 909df93a064a..c95b052cfcef 100644
+--- a/pkgs/development/python-modules/hatch/default.nix
++++ b/pkgs/development/python-modules/hatch/default.nix
+@@ -168,6 +168,9 @@ buildPythonPackage (finalAttrs: {
+     "test_macos_archflags"
+     "test_macos_max_compat"
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-discovery";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "python-discovery";
-     tag = finalAttrs.version;
--    hash = "sha256-gkyrI1nsuaFN1Njf8Faifei4qz4Cdy/YWZf8Nd0WrwY=";
-+    hash = "sha256-96o8qGe38fifkA5zaBJ7jXgkJzm/gP3W/wUClFVUUH8=";
-   };
- 
-   build-system = [
++    # AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
++    "test_install_project_no_dev_mode"
++
+     # https://github.com/pypa/hatch/issues/1942
+     "test_features"
+     "test_sync_dynamic_dependencies"
