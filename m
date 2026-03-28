@@ -1,73 +1,56 @@
-From: "Daste" <stefankar1000@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prisma_7, prisma-engines_7: 7.3.0 -> 7.5.0
-Date: Sat, 28 Mar 2026 03:36:20 +0000
-Message-ID: <504280.patch.690ca6e50916@nixpkgs.nixlore.dev>
-In-Reply-To: <504280@nixpkgs.nixlore.dev>
-References: <504280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus: 6.22.0 -> 6.23.0, incus-lts: 6.0.6 -> 6.0.6-unstable-2026-03-27
+Date: Sat, 28 Mar 2026 03:40:37 +0000
+Message-ID: <504279.c4146633218@nixpkgs.nixlore.dev>
+In-Reply-To: <504279@nixpkgs.nixlore.dev>
+References: <504279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504280/commits/690ca6e509169ca093d4db8010bb52a878328d27
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504279#issuecomment-4146633218
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3356168692d9b819ba8be5b9c91d8197ad6d029)
----
- pkgs/by-name/pr/prisma-engines_7/package.nix | 6 +++---
- pkgs/by-name/pr/prisma_7/package.nix         | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
-index 7c6049689caf..aca06353a8d7 100644
---- a/pkgs/by-name/pr/prisma-engines_7/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
-@@ -11,16 +11,16 @@
- # function correctly.
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prisma-engines_7";
--  version = "7.3.0";
-+  version = "7.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma-engines";
-     tag = finalAttrs.version;
--    hash = "sha256-a4skrL5r6tfFMMD+yikm5wgkiAOXom6FC5fuAYPzT5I=";
-+    hash = "sha256-1hvIgTqqCN20VQny/4rTr2d5LP0Tt9lYa8ugsIY0CqY=";
-   };
- 
--  cargoHash = "sha256-DkuqGzcHHqW3u6ZVz6xCJjeF+l8Y44pYMNaeFjb7vIc=";
-+  cargoHash = "sha256-uiFvzxwVJXCW9LUDFRC6ZkzSa7LQk+9ZJcaJw8mrBX4=";
- 
-   # Use system openssl.
-   OPENSSL_NO_VENDOR = 1;
-diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
-index e10473cb7c03..bd1d804a0c5e 100644
---- a/pkgs/by-name/pr/prisma_7/package.nix
-+++ b/pkgs/by-name/pr/prisma_7/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prisma_7";
--  version = "7.3.0";
-+  version = "7.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma";
-     tag = finalAttrs.version;
--    hash = "sha256-X3tLHUJ+tSjo4DPgmo43KMXHPP5BZK14kCj7sBgjPu8=";
-+    hash = "sha256-afUbvr3O4ipw2e+SSFpTsE4YCP32M48YepRYI+gs++Y=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-HkEoPY0rrRZL53EI1NupnWnCMvtcViSVA2GIiwBr8wo=";
-+    hash = "sha256-g++JoJ4UnLdfSyFBYZyx1vzcpPRe7FTIdpCjNuGhDeY=";
-   };
- 
-   patchPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504279 --additional-package incus.passthru.tests --additional-package incus-lts.passthru.tests`
+Commit: `8dadac0d64de92a6782ea478df7a0e7e9e7ad8e1`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- incus-lts.passthru.tests
+- incus.passthru.tests
+
+  :white_check_mark: 6 packages built:
+
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus.agent_loader
+- incus.doc
+
+---
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-504279]$ nix-store -l /nix/store/76vd2g8xwinmy96ncvj4cblg88lgn2h8-nixos-test-driver-incus-6.23.0-all.drv
+Running type check (enable/disable: config.skipTypeCheck)
+See https://nixos.org/manual/nixos/stable/#test-opt-skipTypeCheck
+testScriptWithTypes:65: error: Name "Machine" is not defined  [name-defined]
+    class IncusHost(Machine):
+                    ^~~~~~~
+Found 1 error in 1 file (checked 1 source file)
+
+[nix-shell:~/.cache/nixpkgs-review/pr-504279]$ nix-store -l /nix/store/b87wdf35jyzwcp6fl0pbc4d9rjqvr5qz-nixos-test-driver-incus-lts-6.0.6-unstable-2026-03-27-all.drv
+Running type check (enable/disable: config.skipTypeCheck)
+See https://nixos.org/manual/nixos/stable/#test-opt-skipTypeCheck
+testScriptWithTypes:65: error: Name "Machine" is not defined  [name-defined]
+    class IncusHost(Machine):
+                    ^~~~~~~
+Found 1 error in 1 file (checked 1 source file)
+```
