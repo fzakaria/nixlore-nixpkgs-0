@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] consumo: init at 0.13.0
-Date: Fri, 27 Mar 2026 22:20:45 +0000
-Message-ID: <501618.r4023973794@nixpkgs.nixlore.dev>
-In-Reply-To: <501618@nixpkgs.nixlore.dev>
-References: <501618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security-ca: make ca bundle overrideable via internal option
+Date: Sat, 28 Mar 2026 10:02:50 +0000
+Message-ID: <501605.c4147760608@nixpkgs.nixlore.dev>
+In-Reply-To: <501605@nixpkgs.nixlore.dev>
+References: <501605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501618#pullrequestreview-4023973794
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501605#issuecomment-4147760608
+X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+@SuperSandro2000 hey im sorry to ping you but its been almost a week and idk if this just flew under ur radar
