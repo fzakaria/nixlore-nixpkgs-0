@@ -1,51 +1,60 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "rajil" <rajil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxKernel.kernels.linux_zen: 6.18.13-zen1 -> 6.19.9-zen1
-Date: Sat, 28 Mar 2026 12:18:13 +0000
-Message-ID: <504352.patch.140ecdb135fd@nixpkgs.nixlore.dev>
-In-Reply-To: <504352@nixpkgs.nixlore.dev>
-References: <504352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tautulli_2.16_=E2=86=92_2.17?=
+Date: Sat, 28 Mar 2026 12:18:40 +0000
+Message-ID: <504353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504352/commits/140ecdb135fd44a581e75ddf75db86c75fec7538
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504353
+X-GitHub-Login: rajil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added PREEMPT_LAZY=n to make the config work
+### Nixpkgs version
 
-(cherry picked from commit 4ceb3f35581a8ed908a21284105617d32ac59505)
+- Unstable (26.05)
+
+### Package name
+
+tautulli
+
+### Upstream version
+
+2.17
+
+### Nixpkgs version
+
+2.16
+
+### Changelog
+
+https://github.com/Tautulli/Tautulli/releases/tag/v2.17.0
+
+### Additional context
+
+Multiple CVE reported in the nix version
+
+### Notify maintainers
+
+@rhoriguchi
+
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 54cef6142e23..79d2f3a5c700 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "6.18.13";
-+    version = "6.19.9";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "0x6s3pa7c6zlvr3w2fv6i15v54cy1pschvgk7b4vrzx1bcrjdxf7";
-+      sha256 = "09wlnd8ndm4r75ywk2sanmkc0v788rz9faa61hcfschw5pq5yzx6";
-     };
- 
-     # This is based on the following source:
-@@ -46,6 +46,7 @@ buildLinux (
-       # Preempt (low-latency)
-       PREEMPT = mkKernelOverride yes;
-       PREEMPT_VOLUNTARY = mkKernelOverride no;
-+      PREEMPT_LAZY = mkKernelOverride no;
- 
-       # Preemptible tree-based hierarchical RCU
-       TREE_RCU = yes;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504353
