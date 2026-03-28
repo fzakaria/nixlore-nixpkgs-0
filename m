@@ -1,30 +1,41 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cargo-bisect-rustc: add myself as a maintainer
-Date: Sat, 28 Mar 2026 20:26:33 +0000
-Message-ID: <504482.patch.b6baf590f333@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cargo-bisect-rustc: use nix-update-script
+Date: Sat, 28 Mar 2026 20:26:34 +0000
+Message-ID: <504482.patch.6e86bbb0d027@nixpkgs.nixlore.dev>
 In-Reply-To: <504482@nixpkgs.nixlore.dev>
 References: <504482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504482/commits/b6baf590f33320c12da2ca248d0a0089018bfca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504482/commits/6e86bbb0d027c8a06582f35fb7a0ecba2ab4b6ce
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-bisect-rustc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ca/cargo-bisect-rustc/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-index b0f4f9b78297..960350f94d4a 100644
+index 960350f94d4a..c7b9977402fc 100644
 --- a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
 +++ b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-@@ -58,6 +58,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20
-       mit
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ sandarukasa ];
-   };
- })
+@@ -8,6 +8,7 @@
+   runCommand,
+   patchelf,
+   zlib,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -50,6 +51,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=test_github" # requires internet
+   ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Bisects rustc, either nightlies or CI artifacts";
+     mainProgram = "cargo-bisect-rustc";
