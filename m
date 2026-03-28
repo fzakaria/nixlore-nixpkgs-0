@@ -1,110 +1,52 @@
-From: "datosh" <datosh@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/kanidm: mergePaths incorrectly filters out paths if one is prefix of another
-Date: Sat, 28 Mar 2026 16:13:45 +0000
-Message-ID: <504402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/incus: add useACMEHost option
+Date: Sat, 28 Mar 2026 16:15:06 +0000
+Message-ID: <504403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504402
-X-GitHub-Login: datosh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504403
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This adds the tooling to use the acme module together with incus.
 
-- Unstable (26.05)
+Unfortunately incus doesn't seem to support a reload but needs a restart and the cert paths aren't configurable: https://github.com/lxc/incus/issues/2790
 
-### Describe the bug
+Tested this patch on top of nixos-25.11.
 
-The mergePaths function in nixos/modules/services/security/kanidm.nix is intended to deduplicate BindReadOnlyPaths by removing redundant subpaths. However, it uses lib.hasPrefix on stringified paths without considering slash specially. This causes paths that are string prefixes (e.g., grafana and grafana-token) to be incorrectly collapsed, leading to "No such file or directory" errors in the systemd sandbox.
+## Things done
 
-### Steps to reproduce
-```nix
-let
-  lib = (import <nixpkgs> { }).lib;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  # This is the EXACT logic from nixpkgs/nixos/modules/services/security/kanidm.nix
-  hasPrefixInList =
-    list: newPath: lib.any (path: lib.hasPrefix (toString path) (toString newPath)) list;
-  mergePaths = lib.foldl' (
-    merged: newPath:
-    let
-      # If the new path is a prefix to some existing path, we need to filter it out
-      filteredPaths = lib.filter (p: !lib.hasPrefix (toString newPath) (toString p)) merged;
-      # If a prefix of the new path is already in the list, do not add it
-      filteredNew = lib.optional (!hasPrefixInList filteredPaths newPath) newPath;
-    in
-    filteredPaths ++ filteredNew
-  ) [ ];
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  # Test vectors from our setup
-  testPaths = [
-    "/run/secrets/kanidm/oauth/grafana"
-    "/run/secrets/kanidm/oauth/grafana-token"
-  ];
-
-  result = mergePaths testPaths;
-in
-{
-  input = testPaths;
-  output = result;
-  bugConfirmed = (lib.length result) == 1;
-}
-```
-### Expected behaviour
-
-Both secrets should be mounted correctly.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]: Error:
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]:    0: failed to read "/run/secrets/kanidm/oauth/grafana-token"
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]:    1: No such file or directory (os error 2)
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]: Location:
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]:    src/client.rs:409
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]: Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
-yha6c55pwxw42iny6gbkc72xdp1gga8c-post-start[530699]: Run with RUST_BACKTRACE=full to include source snippets.
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
-› nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.19, NixOS, 26.05 (Yarara), 26.05.20260324.46db2e0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/fvb3fhm8c193i6692v5223bxpa5w2nv7-source`
-
-### Notify maintainers
-
-@adamcstephens
-@Flakebi
-@oddlama
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/504402
+GitHub: https://github.com/NixOS/nixpkgs/pull/504403
+base-commit: f376f04461e4a4159c12b35882b330654a38a711
