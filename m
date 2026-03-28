@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: add glib-networking
-Date: Sat, 28 Mar 2026 11:05:17 +0000
-Message-ID: <502940.c4147863589@nixpkgs.nixlore.dev>
-In-Reply-To: <502940@nixpkgs.nixlore.dev>
-References: <502940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcal: 0.7.31 -> 0.7.32
+Date: Sat, 28 Mar 2026 12:20:13 +0000
+Message-ID: <502927.merged.1774700413@nixpkgs.nixlore.dev>
+In-Reply-To: <502927@nixpkgs.nixlore.dev>
+References: <502927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502940#issuecomment-4147863589
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502927
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2890
+Merged into master as befea74c3ee9126600b8d1eb0651dd3f8bb8e597.
