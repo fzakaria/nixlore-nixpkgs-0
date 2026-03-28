@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: use `tr` for uppercase
-Date: Fri, 27 Mar 2026 20:55:36 +0000
-Message-ID: <495212.c4145209152@nixpkgs.nixlore.dev>
-In-Reply-To: <495212@nixpkgs.nixlore.dev>
-References: <495212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] [Backport release-25.11] Gnome updates 2026-02-14
+Date: Sat, 28 Mar 2026 00:20:59 +0000
+Message-ID: <495324.c4146100509@nixpkgs.nixlore.dev>
+In-Reply-To: <495324@nixpkgs.nixlore.dev>
+References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495212#issuecomment-4145209152
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4146100509
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, that's John @Ericson2314 with the original! Sweet, thanks for the digging, I appreciate it.
+Can confirm that my fix #485764 works on this branch. Not sure about the others.
