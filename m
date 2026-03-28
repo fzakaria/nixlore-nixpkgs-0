@@ -1,30 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-tpc: init 1.0.12
-Date: Sat, 28 Mar 2026 12:45:22 +0000
-Message-ID: <504341.rc3004794341@nixpkgs.nixlore.dev>
-In-Reply-To: <504341.patch.4b86011d1750@nixpkgs.nixlore.dev>
-References: <504341@nixpkgs.nixlore.dev> <504341.patch.4b86011d1750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] unityhub: 3.16.2 -> 3.16.3
+Date: Sat, 28 Mar 2026 12:45:34 +0000
+Message-ID: <504363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504341#discussion_r3004794341
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-tpc/package.nix b/pkgs/by-name/go/go-tpc/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  meta = {
-> +    description = "Toolbox to benchmark TPC workloads in Go";
-> +    homepage = "https://github.com/pingcap/go-tpc";
-> +    license = lib.licenses.asl20;
-> +    mainProgram = "go-tpc";
-> +    maintainers = with lib.maintainers; [ lks ];
-> +  };
-> +}
+Bot-based backport to `release-25.11`, triggered by a label in #496348.
 
-and close the paren
-```suggestion
-})
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504363
+base-commit: 724e162588e8cb96226bfcba68ecfe6fd94a1403
