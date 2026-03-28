@@ -1,19 +1,27 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] unityhub: 3.16.2 -> 3.16.3
-Date: Sat, 28 Mar 2026 12:55:08 +0000
-Message-ID: <504363.r4025562387@nixpkgs.nixlore.dev>
-In-Reply-To: <504363@nixpkgs.nixlore.dev>
-References: <504363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcporter: init at 0.7.3
+Date: Sat, 28 Mar 2026 12:57:58 +0000
+Message-ID: <504356.c4148034718@nixpkgs.nixlore.dev>
+In-Reply-To: <504356@nixpkgs.nixlore.dev>
+References: <504356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504363#pullrequestreview-4025562387
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504356#issuecomment-4148034718
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Command: `nixpkgs-review pr 504356`
+Commit: `0af61b22953832e72cdbd4fec4f986a02df947f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcporter
