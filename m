@@ -1,15 +1,17 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wifitui: 0.11.0 -> 0.12.0
-Date: Sat, 28 Mar 2026 23:47:23 +0000
-Message-ID: <504444.c4149042823@nixpkgs.nixlore.dev>
-In-Reply-To: <504444@nixpkgs.nixlore.dev>
-References: <504444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: fetch upstream patch to allow gcc 14 with cuda 12.9
+Date: Sat, 28 Mar 2026 23:54:48 +0000
+Message-ID: <504339.r4026164406@nixpkgs.nixlore.dev>
+In-Reply-To: <504339@nixpkgs.nixlore.dev>
+References: <504339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504444#issuecomment-4149042823
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504339#pullrequestreview-4026164406
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
