@@ -1,101 +1,119 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Frederic Ruget" <fred@atlant.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pybase91: init at 0.3.2
-Date: Sat, 28 Mar 2026 22:48:56 +0000
-Message-ID: <504526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pybase91: init at 0.3.2
+Date: Sat, 28 Mar 2026 22:48:57 +0000
+Message-ID: <504526.patch.201e2f3d10ab@nixpkgs.nixlore.dev>
+In-Reply-To: <504526@nixpkgs.nixlore.dev>
+References: <504526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504526/commits/201e2f3d10ab0aeda41a984f12afec2350c46a23
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follows #504523 (`base91: 0.1.0 -> 0.3.2`, merged): this package takes
-`base91`'s source and vendored crates.
+https://github.com/douzebis/base91
 
-Add `python3Packages.pybase91`, Python bindings (PyO3) to base91-rs, the
-Rust library behind the `base91` command, for Joachim Henke's basE91
-binary-to-text format:
+Python bindings (PyO3) to base91-rs, the Rust library behind the base91
+command: one-shot encode/decode and streaming Encoder/Decoder classes
+for Joachim Henke's basE91 format.
 
-- `pybase91.encode(data: bytes) -> bytes`, `pybase91.decode(data: bytes)
-  -> bytes`;
-- `pybase91.Encoder` / `pybase91.Decoder`: streaming, `update(data)` then
-  `finish()`.
+It is built from base91's source and vendored crates (inherit version,
+src and cargoDeps), so one nix-update of base91 moves both, with maturin
+(rustPlatform.maturinBuildHook) in the rust/base91 crate.  The check
+phase runs the package's Python tests and imports the extension.  As no
+package uses the library yet, passthru.tests.matches-cli checks that it
+encodes exactly as the base91 command, and decodes back.
 
-Homepage: https://github.com/douzebis/base91 (on PyPI as `pybase91`).
-Changelog: https://github.com/douzebis/base91/blob/v0.3.2/CHANGELOG.md
-
-Packaging:
-
-- `buildPythonPackage` with `pyproject = true`,
-  `rustPlatform.cargoSetupHook` and `rustPlatform.maturinBuildHook`; the
-  extension is the `rust/base91` crate of the Cargo workspace in `rust/`
-  (`cargoRoot`, `buildAndTestSubdir`).  maturin's settings (PyO3 bindings,
-  the `python` feature) are in the crate's `pyproject.toml`.
-- `inherit (base91) version src cargoDeps`: no second fetch or vendor
-  hash; one `nix-update base91` moves both packages.
-- The check phase runs the package's Python tests (`pytestCheckHook`) and
-  imports the compiled extension (`pythonImportsCheck`).
-- No package uses the library yet, so `passthru.tests.matches-cli` is a
-  minimal test program (`pkgs/README.md`): `pybase91.encode` must give
-  exactly the `base91` command's output (`b91enc`), and decode it back.
-
-Since the previous revision of this PR (0.2.2, approved but not merged):
-0.3.2, which fixes a soundness bug of 0.2.2 in two Rust library functions;
-`src` and `cargoDeps` from `base91` instead of a separate fetch; the
-Python tests run; `meta.license` is MIT, as the package declares (it said
-BSD-3-Clause and MIT).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - (`python311Packages` to `python314Packages`, tests passing;
-    `python315Packages` fails, as PyO3 0.26 supports Python up to 3.14.
-    Upstream
-    CI builds wheels of the same crate for Linux and macOS, x86_64 and
-    aarch64.)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - (A new package with no dependents: built `pybase91` directly for each
-    Python version instead.)
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - (No binaries; `encode`/`decode` round trip, streaming, and output
-    identical to `b91enc`, checked in Python.)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI disclosure
-
-This package was prepared with Claude Code (Claude Opus 5.5): the
-packaging, the commit message and this description were drafted with it
-and reviewed by me, the maintainer, who is responsible for them.  The
-commit carries an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504526
-base-commit: a8fda4b050914e8df85c1fa0b7f0e97401191115
+ .../python-modules/pybase91/default.nix       | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybase91/default.nix
+
+diff --git a/pkgs/development/python-modules/pybase91/default.nix b/pkgs/development/python-modules/pybase91/default.nix
+new file mode 100644
+index 000000000000..3e4d59635eb0
+--- /dev/null
++++ b/pkgs/development/python-modules/pybase91/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  buildPythonPackage,
++  base91,
++  rustPlatform,
++  pytestCheckHook,
++
++  # passthru
++  python,
++  runCommand,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pybase91";
++  __structuredAttrs = true;
++  # The same source and vendored crates as the base91 command-line tool:
++  # updating base91 updates both.
++  inherit (base91) version src cargoDeps;
++  pyproject = true;
++
++  cargoRoot = "rust";
++  buildAndTestSubdir = "rust/base91";
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  enabledTestPaths = [ "rust/base91/python-tests" ];
++
++  pythonImportsCheck = [ "pybase91" ];
++
++  # A minimal test program, as nixpkgs has no package using this library:
++  # the bindings must encode exactly as the base91 command, and decode back.
++  passthru.tests.matches-cli =
++    runCommand "pybase91-matches-cli"
++      {
++        nativeBuildInputs = [
++          base91
++          (python.withPackages (_: [ finalAttrs.finalPackage ]))
++        ];
++      }
++      ''
++        python3 - <<'EOF'
++        import subprocess
++        import pybase91
++
++        data = bytes(range(256)) * 41 + b"basE91"
++        encoded = subprocess.run(
++            ["b91enc"], input=data, capture_output=True, check=True
++        ).stdout
++        assert pybase91.encode(data) == encoded
++        assert pybase91.decode(encoded) == data
++        EOF
++        touch $out
++      '';
++
++  meta = {
++    description = "Python bindings to base91-rs, a basE91 encoder and decoder";
++    homepage = "https://github.com/douzebis/base91";
++    changelog = "https://github.com/douzebis/base91/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ douzebis ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa0726fd3d55..d55d791c28f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14568,6 +14568,8 @@ self: super: with self; {
+ 
+   pybase64 = callPackage ../development/python-modules/pybase64 { };
+ 
++  pybase91 = callPackage ../development/python-modules/pybase91 { };
++
+   pybbox = callPackage ../development/python-modules/pybbox { };
+ 
+   pybcj = callPackage ../development/python-modules/pybcj { };
