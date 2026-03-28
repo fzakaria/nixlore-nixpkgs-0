@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.mypy-boto3-neptunedata: 1.42.45 -> 1.42.78
-Date: Sat, 28 Mar 2026 16:39:59 +0000
-Message-ID: <504410.patch.ccca70de1b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.mypy-boto3-omics: 1.42.74 -> 1.42.78
+Date: Sat, 28 Mar 2026 16:40:00 +0000
+Message-ID: <504410.patch.5acab63fa668@nixpkgs.nixlore.dev>
 In-Reply-To: <504410@nixpkgs.nixlore.dev>
 References: <504410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504410/commits/ccca70de1b26cb128e1151087de8ce5ee2983c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504410/commits/5acab63fa66801fead515ba1e4b1b725f054c996
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 57edfc2888c3..b2273474211d 100644
+index b2273474211d..5eeb3e0c30c7 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -942,8 +942,8 @@ in
-       "sha256-9oNjBSEUUy4OzQqYVCgujl86TOMyXCT2QMLDG3WU1Kc=";
+@@ -962,8 +962,8 @@ in
+       "sha256-CGt/WuKol9nVwLHEwNgEsQDzIBhFarJNbq30OpiK0+I=";
  
-   mypy-boto3-neptunedata =
--    buildMypyBoto3Package "neptunedata" "1.42.45"
--      "sha256-shRjfC+W/3ooNeJyGK1U7gdMfx7jRBJjDpiCDwmHONU=";
-+    buildMypyBoto3Package "neptunedata" "1.42.78"
-+      "sha256-xm+KGZ0gWvTNgHoFrIsB8gqPFZTNE9csQmcrWtQ4axY=";
+   mypy-boto3-omics =
+-    buildMypyBoto3Package "omics" "1.42.74"
+-      "sha256-aEOjRqLbfKfWWrJGdwGP8jJHXrORoJM9Q0hxQ+BHmUY=";
++    buildMypyBoto3Package "omics" "1.42.78"
++      "sha256-h0urK602L1j2CtD1xsUOMaXizzc2CxbttMlaSNyQNoM=";
  
-   mypy-boto3-network-firewall =
-     buildMypyBoto3Package "network-firewall" "1.42.3"
+   mypy-boto3-opensearch =
+     buildMypyBoto3Package "opensearch" "1.42.73"
