@@ -1,42 +1,15 @@
-From: "Benoit Brard" <32198131+83noit@users.noreply.github.com>
+From: "83noit" <83noit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ttdl: 6.0.0 -> 6.1.1
-Date: Sat, 28 Mar 2026 13:22:58 +0000
-Message-ID: <504369.patch.4d1cc1390c32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttdl: 4.25.1 -> 6.1.1
+Date: Sat, 28 Mar 2026 13:25:43 +0000
+Message-ID: <504369.c4148072662@nixpkgs.nixlore.dev>
 In-Reply-To: <504369@nixpkgs.nixlore.dev>
 References: <504369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504369/commits/4d1cc1390c326ab12cc7701867e8c0352269c744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504369#issuecomment-4148072662
 X-GitHub-Login: 83noit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/ttdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tt/ttdl/package.nix b/pkgs/by-name/tt/ttdl/package.nix
-index 1d2df7b72ff7..b12b4a1edb80 100644
---- a/pkgs/by-name/tt/ttdl/package.nix
-+++ b/pkgs/by-name/tt/ttdl/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ttdl";
--  version = "6.0.0";
-+  version = "6.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "VladimirMarkelov";
-     repo = "ttdl";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-/G8JHqlX6odUnNK8n/NWW843MltBEdiOSeQSzesCJ6Q=";
-+    sha256 = "sha256-E2rhhg1RJOQDD0zAAYGfC52goLLmnWhbgfx6C7VSlAc=";
-   };
- 
--  cargoHash = "sha256-WBbHllQxiePIiMKaOuoB1Htt1im0doZb20hvgIFxAZc=";
-+  cargoHash = "sha256-e+cpHAdJzH6UYG2Bv4DpsItLx+lcCFch+K/pTLxMNS4=";
- 
-   meta = {
-     description = "CLI tool to manage todo lists in todo.txt format";
+Note: there is an older open PR #501545 updating to 5.1.2. This PR supersedes it (jumping straight to 6.0.0). Either #501545 should be merged first and this one rebased, or #501545 can be closed as superseded — happy to do whichever the maintainers prefer.
