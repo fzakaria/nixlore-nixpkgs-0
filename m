@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rescript-language-server, vscode-extensions.chenglou92.rescript-vscode: 1.62.0 -> 1.72.0
-Date: Fri, 27 Mar 2026 19:34:57 +0000
-Message-ID: <501085.merged.1774640097@nixpkgs.nixlore.dev>
-In-Reply-To: <501085@nixpkgs.nixlore.dev>
-References: <501085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.arviz-base: 0.8.2 -> 1.0.0
+Date: Sat, 28 Mar 2026 14:05:21 +0000
+Message-ID: <501179.c4148131590@nixpkgs.nixlore.dev>
+In-Reply-To: <501179@nixpkgs.nixlore.dev>
+References: <501179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501085
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501179#issuecomment-4148131590
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57bc25d35739e659868d33ad1909a5f016dbac66.
+Already handled in https://github.com/NixOS/nixpkgs/pull/496016.
+Marking as draft to prevent the bot from re-opening new PRs.
