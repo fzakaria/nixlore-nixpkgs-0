@@ -1,58 +1,37 @@
-From: "Suree33" <d@sur33.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gh-pr-todo: init at 0.4.0
-Date: Sat, 28 Mar 2026 18:09:32 +0000
-Message-ID: <504436.patch.b30065a1b8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <504436@nixpkgs.nixlore.dev>
-References: <504436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean4: 4.28 -> 4.29
+Date: Sat, 28 Mar 2026 18:15:49 +0000
+Message-ID: <504437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504436/commits/b30065a1b8a37af5880b74ffa6f700542bcce359
-X-GitHub-Login: suree33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504437
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-pr-todo/package.nix | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-pr-todo/package.nix
+Release notes: https://lean-lang.org/doc/reference/latest/releases/v4.29.0/
 
-diff --git a/pkgs/by-name/gh/gh-pr-todo/package.nix b/pkgs/by-name/gh/gh-pr-todo/package.nix
-new file mode 100644
-index 000000000000..cfa9632b397d
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-pr-todo/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gh-pr-todo";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Suree33";
-+    repo = "gh-pr-todo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-F1gPI2Qoebm3GdtsV4JyZqBQyJtjgNWV1IjA5RzK04s=";
-+  };
-+
-+  vendorHash = "sha256-a+WKEWXC917SAOuOM6bGZuGHkvbwehNbo1tjhsjoAhE=";
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GitHub CLI extension to extract TODO comments from pull request diffs";
-+    homepage = "https://github.com/Suree33/gh-pr-todo";
-+    changelog = "https://github.com/Suree33/gh-pr-todo/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ suree33 ];
-+    mainProgram = "gh-pr-todo";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504437
+base-commit: 7a4dd1b237ff6c951fee7811b3699a741180efd3
