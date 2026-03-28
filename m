@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-cli: 3.2.1 -> 3.2.3
-Date: Sat, 28 Mar 2026 09:26:05 +0000
-Message-ID: <496005.merged.1774689965@nixpkgs.nixlore.dev>
-In-Reply-To: <496005@nixpkgs.nixlore.dev>
-References: <496005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.arviz: 0.23.4 -> 1.1.0
+Date: Sat, 28 Mar 2026 13:37:06 +0000
+Message-ID: <496016.c4148089005@nixpkgs.nixlore.dev>
+In-Reply-To: <496016@nixpkgs.nixlore.dev>
+References: <496016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496016#issuecomment-4148089005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3a0acb053d66b327e789b968e9ea2fc915b2d69.
+We're essentially waiting for https://github.com/pymc-devs/pymc/pull/8019 to land in `pymc`.
