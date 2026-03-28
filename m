@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kokkos: 5.0.2 -> 5.1.0
-Date: Sat, 28 Mar 2026 22:12:38 +0000
-Message-ID: <504514.patch.4eb070a00738@nixpkgs.nixlore.dev>
-In-Reply-To: <504514@nixpkgs.nixlore.dev>
-References: <504514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: increase timeout
+Date: Sat, 28 Mar 2026 22:12:55 +0000
+Message-ID: <504515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504514/commits/4eb070a007384eede2a73f9e34bd23e0d1d8d9b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504515
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kokkos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+lixPackageSets.lix_2_93.lix seems to need a bit longer on x86_64-linux due to swapping. https://github.com/NixOS/nixpkgs/actions/runs/23694600134/job/69028532705?pr=504253
 
-diff --git a/pkgs/by-name/ko/kokkos/package.nix b/pkgs/by-name/ko/kokkos/package.nix
-index 94793a80ea1e..cdf96f2b292c 100644
---- a/pkgs/by-name/ko/kokkos/package.nix
-+++ b/pkgs/by-name/ko/kokkos/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kokkos";
--  version = "5.0.2";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "kokkos";
-     repo = "kokkos";
-     rev = finalAttrs.version;
--    hash = "sha256-KoTshYKiDiYb2VKyo7C9pzi6SdpoCOjObwI9o4fr91c=";
-+    hash = "sha256-yo+E8U06o7eu2U4AbXkHpo9uwjiIDE6NoP8TgUTkmuU=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504515
+base-commit: b99cdaf95aacf009a2bafd1e9a230e04316516d9
