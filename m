@@ -1,15 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnome-keyring: keyring sometimes fails to unlock after login
-Date: Sat, 28 Mar 2026 13:38:39 +0000
-Message-ID: <504370.c4148091098@nixpkgs.nixlore.dev>
-In-Reply-To: <504370@nixpkgs.nixlore.dev>
-References: <504370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-discovery: 1.2.0 -> 1.2.1
+Date: Sat, 28 Mar 2026 13:39:14 +0000
+Message-ID: <504357.r4025591452@nixpkgs.nixlore.dev>
+In-Reply-To: <504357@nixpkgs.nixlore.dev>
+References: <504357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504370#issuecomment-4148091098
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504357#pullrequestreview-4025591452
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will tag @queezle42 as maintainer of greetd module, instead of entire gnome team.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
