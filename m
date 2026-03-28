@@ -1,183 +1,207 @@
-From: "Laurids33" <laurids.dechow@gmail.com>
+From: "iamlyth" <iamlyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opera: init at 129.0.5823.28
-Date: Sat, 28 Mar 2026 20:46:17 +0000
-Message-ID: <504489.patch.fef59eb6fd63@nixpkgs.nixlore.dev>
-In-Reply-To: <504489@nixpkgs.nixlore.dev>
-References: <504489@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?GNOME_Remote_Desktop:_Handover_daemon_never_starts_in_GDM_greet?= =?utf-8?q?er_session_=E2=80=94_system-level_RDP_fails_with_ERRINFO=5FCB?= =?utf-8?q?=5FCONNECTION=5FCANCELLED?=
+Date: Sat, 28 Mar 2026 20:46:32 +0000
+Message-ID: <504490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504489/commits/fef59eb6fd638f5e05aed648f124df5f096e6f1a
-X-GitHub-Login: Laurids33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504490
+X-GitHub-Login: iamlyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   |   2 +-
- pkgs/by-name/op/opera/package.nix | 131 ++++++++++++++++++++++++++++++
- pkgs/top-level/aliases.nix        |   1 -
- 3 files changed, 132 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/op/opera/package.nix
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8ce200d08833..a5672835e883 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14915,7 +14915,7 @@
-   laurids = {
-     email = "laurids.dechow@gmail.com";
-     github = "Laurids33";
--    githubId = 187098082; 
-+    githubId = 187098082;
-     name = "Laurids Dechow";
-   };
-   lavafroth = {
-diff --git a/pkgs/by-name/op/opera/package.nix b/pkgs/by-name/op/opera/package.nix
-new file mode 100644
-index 000000000000..ca17711443ab
---- /dev/null
-+++ b/pkgs/by-name/op/opera/package.nix
-@@ -0,0 +1,131 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  gtk3,
-+  libdrm,
-+  libnotify,
-+  libuuid,
-+  mesa,
-+  nspr,
-+  nss,
-+  pango,
-+  systemd,
-+  wayland,
-+  libva,
-+  curl,
-+  libGL,
-+  xorg,
-+  vivaldi-ffmpeg-codecs,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "opera";
-+  version = "129.0.5823.28";
-+
-+  src = fetchurl {
-+    url = "https://get.geo.opera.com/pub/opera/desktop/${finalAttrs.version}/linux/opera-stable_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-1hIxbv0tU6SnGDFu4fN+syt1sbASfJnZwmQXao/ehIY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-atk
-+    at-spi2-core
-+    atk
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    fontconfig
-+    freetype
-+    glib
-+    gtk3
-+    libdrm
-+    libnotify
-+    libuuid
-+    mesa
-+    nspr
-+    nss
-+    pango
-+    systemd
-+    wayland
-+    libva
-+    curl
-+    libGL
-+    vivaldi-ffmpeg-codecs
-+  ]
-+  ++ (with xorg; [
-+    libX11
-+    libXScrnSaver
-+    libXcomposite
-+    libXcursor
-+    libXdamage
-+    libXext
-+    libXfixes
-+    libXi
-+    libXrandr
-+    libXrender
-+    libXtst
-+    libxcb
-+  ]);
-+
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libQt5Widgets.so.5"
-+    "libQt5Gui.so.5"
-+    "libQt5Core.so.5"
-+    "libQt6Widgets.so.6"
-+    "libQt6Gui.so.6"
-+    "libQt6Core.so.6"
-+  ];
-+
-+  unpackPhase = "dpkg-deb -x $src .";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r usr/* $out/
-+
-+    mkdir -p $out/lib/x86_64-linux-gnu/opera/
-+    ln -sf ${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so $out/lib/x86_64-linux-gnu/opera/libffmpeg.so
-+
-+    wrapProgram $out/bin/opera \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
-+      --add-flags "--ffmpeg-directory=${vivaldi-ffmpeg-codecs}/lib" \
-+      --add-flags "--password-store=basic"
-+
-+    substituteInPlace $out/share/applications/opera.desktop \
-+      --replace "Exec=opera" "Exec=$out/bin/opera"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Opera web browser";
-+    homepage = "https://www.opera.com/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ laurids ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "opera";
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 80b655f02ed0..8267ca3e2b56 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1515,7 +1515,6 @@ mapAliases {
-   opensyclWithRocm = throw "'opensyclWithRocm' has been renamed to/replaced by 'adaptivecppWithRocm'"; # Converted to throw 2025-10-27
-   opentofu-ls = warnAlias "'opentofu-ls' has been renamed to 'tofu-ls'" tofu-ls; # Added 2025-06-10
-   opentracing-cpp = throw "'opentracingc-cpp' has been removed as it was archived upstream in 2024"; # Added 2025-10-19
--  opera = throw "'opera' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
-   opusTools = warnAlias "'opusTools' has been renamed to 'opus-tools'" opus-tools; # Added 2026-02-12
-   orogene = throw "'orogene' uses a wasm-specific fork of async-tar that is vulnerable to CVE-2025-62518, which is not supported by its upstream"; # Added 2025-10-24
-   ortp = throw "'ortp' has been moved to 'linphonePackages.ortp'"; # Added 2025-09-20
+Unstable
+
+### Describe the bug
+
+System-level RDP via gnome-remote-desktop fails on every connection attempt. The system-daemon accepts the RDP connection and GDM successfully creates a headless greeter session (mutter starts headlessly, all GNOME session targets are reached), but the handover daemon never starts inside the greeter session. After ~30 seconds the system-daemon aborts with ERRINFO_CB_CONNECTION_CANCELLED.
+The gsd-remote-desktop plugin (from gnome-settings-daemon), which is responsible for launching the handover daemon when it detects the session is remote and the system-daemon is running, does not appear to activate. All other gsd plugins (gsd-media-keys, gsd-rfkill, gsd-xsettings, gsd-power, gsd-usb-protection) start successfully in the greeter session.
+Querying the greeter session's systemd user manager shows zero units matching "remote" or "Remote", confirming the handover daemon's unit file is not discoverable from within the greeter session.
+
+Environment
+
+Distribution: NixOS (nixpkgs-unstable branch (I tried this on 25.11))
+Desktop: GNOME (Wayland)
+Display Manager: GDM
+gnome-remote-desktop version: 49.2
+gnome-shell version: 49.4
+GDM version: 49.2
+Kernel: 6.18.19
+Hardware: Framework Desktop, AMD Strix Halo (integrated graphics only, amdgpu)
+RDP Client: Remmina on another device running GNOME.
+Hardware module: nixos-hardware framework-desktop-amd-ai-max-300-series
+
+### Steps to reproduce
+
+**Here's my xserver module:**
+```
+{ pkgs, lib, config, ... }:
+with lib; let
+  cfg = config.xservermodule;
+in{
+  options.xservermodule = {
+    enable = mkOption {
+      type = types.bool;
+      default = false;
+      example = true;
+      description = ''
+        Whether or not to enable the wayland/gnome service.
+        '';
+    };
+
+  };
+  config = mkIf cfg.enable {
+    hardware.graphics = {
+      enable = true;
+    };
+    services.xserver = {
+      #enable graphical interface
+      enable = true;
+      #enable GNOME
+      displayManager.gdm.enable = true;
+      desktopManager.gnome.enable = true;
+      #keymap in X11
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+      videoDrivers = ib.mkDefault [];
+      excludePackages = [pkgs.xterm];
+    };
+  };
+}
+```
+
+**Here's my RDP module**
+```
+{ pkgs, lib, config, ... }:
+with lib; let
+  cfg = config.rdpmodule;
+in{
+  options.rdpmodule = {
+    enable = mkOption {
+      type = types.bool;
+      default = false;
+      example = true;
+      description = ''
+        Whether or not to enable rdp.
+        '';
+    };
+  };
+
+  config = mkIf cfg.enable {
+		services.gnome.gnome-remote-desktop.enable = true;
+
+		# Ensure the service starts automatically at boot
+		systemd.services.gnome-remote-desktop = {
+			wantedBy = [ "graphical.target" ];
+		};
+
+		# Grant the gnome-remote-desktop system user GPU access
+		# for DMA-BUF screen capture and VA-API hardware encoding
+		users.users.gnome-remote-desktop.extraGroups = [ "render" "video" ];
+
+		# Open the default RDP port (3389)
+		networking.firewall.allowedTCPPorts = [ 3389 ];
+
+		# Disable autologin to avoid session conflicts
+		services.displayManager.autoLogin.enable = false;
+		services.getty.autologinUser = null;
+
+  };
+}`
+```
+
+### Expected behaviour
+
+That GNOME Remote Desktop works with any RDP Client.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+**Here's the log:**
+
+Mar 28 16:38:39.137132 desktop systemd[1]: Created slice Slice /user/60580.
+Mar 28 16:38:39.140937 desktop systemd-logind[1465]: New session 'c3' of user 'gdm-greeter-2' with class 'greeter' and type 'wayland'.
+Mar 28 16:38:39.169910 desktop systemd[1]: Starting User Manager for UID 60580...
+Mar 28 16:38:39.175295 desktop (systemd)[6480]: pam_unix(systemd-user:session): session opened for user gdm-greeter-2(uid=60580) by (uid=0)
+Mar 28 16:38:39.322839 desktop systemd[6480]: Reached target Main User Target.
+Mar 28 16:38:39.322859 desktop systemd[6480]: Startup finished in 142ms.
+Mar 28 16:38:39.329052 desktop .gnome-session-[6507]: Starting GNOME session target: gnome-session-wayland@gnome-login.target
+Mar 28 16:38:39.339887 desktop systemd[6480]: Reached target GNOME Wayland Session.
+Mar 28 16:38:39.339918 desktop systemd[6480]: Reached target GNOME Shell.
+Mar 28 16:38:39.339951 desktop systemd[6480]: Reached target Session services which should run early before the graphical session is brought up.
+Mar 28 16:38:39.358536 desktop systemd[6480]: Reached target GNOME Session Manager is ready.
+Mar 28 16:38:39.358943 desktop systemd[6480]: Starting GNOME Shell on Wayland...
+Mar 28 16:38:39.392433 desktop gnome-shell[6523]: Running GNOME Shell (using mutter 49.4) as a Wayland display server
+Mar 28 16:38:39.400759 desktop gnome-shell[6523]: No seat assigned, running headlessly
+Mar 28 16:38:39.445272 desktop gnome-shell[6523]: Added device '/dev/dri/renderD128' (amdgpu) using no mode setting.
+Mar 28 16:38:39.446427 desktop gnome-shell[6523]: Created gbm renderer for '/dev/dri/renderD128'
+Mar 28 16:38:39.446431 desktop gnome-shell[6523]: GPU /dev/dri/renderD128 selected as primary
+Mar 28 16:38:39.447635 desktop gnome-shell[6523]: Obtained a high priority EGL context
+Mar 28 16:38:39.487654 desktop gnome-shell[6523]: Using Wayland display name 'wayland-0'
+Mar 28 16:38:39.704170 desktop systemd[6480]: Reached target GNOME Session is initialized.
+Mar 28 16:38:39.704218 desktop systemd[6480]: Reached target GNOME basic session services.
+Mar 28 16:38:39.704246 desktop systemd[6480]: Reached target GNOME Session (session: gnome-login).
+Mar 28 16:38:39.705104 desktop systemd[6480]: Starting IBus Daemon for GNOME...
+Mar 28 16:38:39.705414 desktop systemd[6480]: Starting GNOME accessibility service...
+Mar 28 16:38:39.705821 desktop systemd[6480]: Starting GNOME keyboard configuration service...
+Mar 28 16:38:39.706247 desktop systemd[6480]: Starting GNOME keyboard shortcuts service...
+Mar 28 16:38:39.706617 desktop systemd[6480]: Starting GNOME power management service...
+Mar 28 16:38:39.707068 desktop systemd[6480]: Starting GNOME RFKill support service...
+Mar 28 16:38:39.707572 desktop systemd[6480]: Starting GNOME file sharing service...
+Mar 28 16:38:39.708004 desktop systemd[6480]: Starting GNOME smartcard service...
+Mar 28 16:38:39.708430 desktop systemd[6480]: Starting GNOME USB protection service...
+Mar 28 16:38:39.731725 desktop systemd[6480]: Reached target GNOME Session.
+Mar 28 16:38:39.731744 desktop systemd[6480]: Reached target GNOME Wayland Session (session: gnome-login).
+Mar 28 16:38:39.731771 desktop systemd[6480]: Reached target Current graphical user session.
+Mar 28 16:38:39.773734 desktop .gnome-shell-wr[6523]: Missing required core component Settings, expect trouble…
+                                              *** 30 second gap — handover daemon never appears ***
+Mar 28 16:39:09.120539 desktop gnome-remote-desktop-daemon[1431]: [DaemonSystem] Aborting handover, removing remote client with remote id /org/gnome/RemoteDesktop/Client/2835525429
+Mar 28 16:39:09.120981 desktop gnome-remote-desktop-daemon[1431]: [16:39:09:120] [1431:00000597] [ERROR][com.freerdp.core.peer] - [rdp_set_error_info]: ERRINFO_CB_CONNECTION_CANCELLED [0x00010409]
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.19, NixOS, 26.05 (Yarara), 26.05.20260323.fdc7b8f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/0zjk4bg7bw2zsh3w0rnyn4b4hfiw0s9n-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504490
