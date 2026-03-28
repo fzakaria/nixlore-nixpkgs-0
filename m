@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.15.0 -> 1.15.1
-Date: Sat, 28 Mar 2026 13:37:41 +0000
-Message-ID: <503831.merged.1774705061@nixpkgs.nixlore.dev>
-In-Reply-To: <503831@nixpkgs.nixlore.dev>
-References: <503831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-sslserver: init at 0.15
+Date: Sat, 28 Mar 2026 14:12:26 +0000
+Message-ID: <504012.r4025616675@nixpkgs.nixlore.dev>
+In-Reply-To: <504012@nixpkgs.nixlore.dev>
+References: <504012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503831
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504012#pullrequestreview-4025616675
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b910347ad43f7e0813dbb57c43c6f2a9af417c05.
+`pythonImportsCheck`
