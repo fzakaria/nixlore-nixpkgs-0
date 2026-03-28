@@ -1,19 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.libnvshmem: 3.4.5-0 -> 3.6.5-0
-Date: Sat, 28 Mar 2026 19:59:49 +0000
-Message-ID: <503855.r4025961563@nixpkgs.nixlore.dev>
-In-Reply-To: <503855@nixpkgs.nixlore.dev>
-References: <503855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beatprints: 1.1.5 -> 1.1.6
+Date: Sat, 28 Mar 2026 20:12:03 +0000
+Message-ID: <504004.c4148734536@nixpkgs.nixlore.dev>
+In-Reply-To: <504004@nixpkgs.nixlore.dev>
+References: <504004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503855#pullrequestreview-4025961563
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504004#issuecomment-4148734536
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks okay, but no way to test it and I don’t want to figure out how to matrix test it against all the versions of CUDA we support; I trust your judgement in merging :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Command: `nixpkgs-review pr 504004`
+Commit: `b58d75d6ff3c4f955b7849122eafffe899117630`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beatprints
+- beatprints.dist
