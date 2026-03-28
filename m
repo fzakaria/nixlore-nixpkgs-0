@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr: 4.2.1 -> 4.3.0
-Date: Sat, 28 Mar 2026 11:05:02 +0000
-Message-ID: <504345.patch.981729434695@nixpkgs.nixlore.dev>
-In-Reply-To: <504345@nixpkgs.nixlore.dev>
-References: <504345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.628 -> 8.3.629
+Date: Sat, 28 Mar 2026 11:05:22 +0000
+Message-ID: <504337.c4147863726@nixpkgs.nixlore.dev>
+In-Reply-To: <504337@nixpkgs.nixlore.dev>
+References: <504337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504345/commits/981729434695bbc14b1106d6c23d92296e92ab73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504337#issuecomment-4147863726
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zettlr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zettlr/package.nix b/pkgs/by-name/ze/zettlr/package.nix
-index b5cc73403da5..a503570146a1 100644
---- a/pkgs/by-name/ze/zettlr/package.nix
-+++ b/pkgs/by-name/ze/zettlr/package.nix
-@@ -9,11 +9,11 @@
- # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
- let
-   pname = "zettlr";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
--    hash = "sha256-/gRAfZhnYeHrZvpB/7bDuOxuwOphFLJOmn+HRBf0arQ=";
-+    hash = "sha256-nkGcVg/4Vsg+1uy4RlC9eYTiUlClWCeZ12qc7QfFIN8=";
-   };
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version src;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504337`
+Commit: `6d5b969281cc0f268e4f9d080a822b6a1f3f91db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- librelane
+- librelane.dist
+- magic-vlsi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- librelane
+- librelane.dist
+- magic-vlsi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
