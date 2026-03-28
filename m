@@ -1,17 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dovecot_2_4: 2.4.2 -> 2.4.3
-Date: Sat, 28 Mar 2026 03:21:55 +0000
-Message-ID: <504136.r4024648078@nixpkgs.nixlore.dev>
-In-Reply-To: <504136@nixpkgs.nixlore.dev>
-References: <504136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prisma_7, prisma-engines_7: 7.3.0 -> 7.5.0
+Date: Sat, 28 Mar 2026 03:36:19 +0000
+Message-ID: <504280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504136#pullrequestreview-4024648078
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #492456.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504280
+base-commit: b36c21b516bebc1805e5d0dca8fbf895800217bb
