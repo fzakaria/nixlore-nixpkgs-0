@@ -1,15 +1,29 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 2.0.12 -> 2.0.14
-Date: Sat, 28 Mar 2026 01:05:10 +0000
-Message-ID: <486507.c4146243355@nixpkgs.nixlore.dev>
-In-Reply-To: <486507@nixpkgs.nixlore.dev>
-References: <486507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsongrep: init at 0.7.0
+Date: Sat, 28 Mar 2026 08:26:00 +0000
+Message-ID: <486338.rc3004494753@nixpkgs.nixlore.dev>
+In-Reply-To: <486338.rc2990788565@nixpkgs.nixlore.dev>
+References: <486338@nixpkgs.nixlore.dev> <486338.rc2990788565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486507#issuecomment-4146243355
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#discussion_r3004494753
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this is getting updated under two names (this and syncthing-relay). There's a newer update for syncthing-relay: https://github.com/NixOS/nixpkgs/pull/458464#pullrequestreview-4024421693
+> diff --git a/pkgs/by-name/js/jsongrep/package.nix b/pkgs/by-name/js/jsongrep/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+> +    for shell in bash fish zsh; do
+> +      installShellCompletion --cmd jg \
+> +        --"$shell" <(
+> +          "$out"/bin/${finalAttrs.meta.mainProgram} \
+> +            generate shell "$shell"
+> +        )
+> +    done
+
+> ${meta.mainProgram} is objectively worse
+
+I know that certain use of `pname` and `src.repo` is bad, but I think `${meta.mainProgram}` serves a good purpose in this case.  It is not an override trap, but rather a convenient way for the user to rename the executable name easily.
