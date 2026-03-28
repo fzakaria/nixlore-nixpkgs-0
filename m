@@ -1,15 +1,24 @@
-From: "Laurids33" <Laurids33@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opera: init at 129.0.5823.28
-Date: Sat, 28 Mar 2026 20:59:16 +0000
-Message-ID: <504489.c4148802908@nixpkgs.nixlore.dev>
-In-Reply-To: <504489@nixpkgs.nixlore.dev>
-References: <504489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.88.134 -> 1.88.136
+Date: Sat, 28 Mar 2026 21:01:07 +0000
+Message-ID: <504493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504489#issuecomment-4148802908
-X-GitHub-Login: Laurids33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All linting and vet checks are passing. Evaluation and builds are failing on CI due to the unfree license, which is expected. I have tested the build locally with NIXPKGS_ALLOW_UNFREE=1 and verified that the browser starts and video playback (H.264) works correctly.
+Bot-based backport to `release-25.11`, triggered by a label in #503207.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504493
+base-commit: cdfccc8fc7df9f71c72a0fc0a1b26c72aa9fa44f
