@@ -1,103 +1,41 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syncyomi: 1.1.4 -> 1.1.7
-Date: Sat, 28 Mar 2026 19:06:56 +0000
-Message-ID: <504447.c4148634992@nixpkgs.nixlore.dev>
-In-Reply-To: <504447@nixpkgs.nixlore.dev>
-References: <504447@nixpkgs.nixlore.dev>
+Subject: Flannel vulnerable to cross-node remote code execution via extension backend BackendData injection
+Date: Sat, 28 Mar 2026 19:08:46 +0000
+Message-ID: <504450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504447#issuecomment-4148634992
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504450
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-32241](https://nvd.nist.gov/vuln/detail/CVE-2026-32241)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0817)
+- affected package maintainers: cc @johanot
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Description
 
-Command: `nixpkgs-review pr 504447`
-Commit: [`2fbaf6ce6f8c1fefa078de05de0746affb4ccb11`](https://github.com/NixOS/nixpkgs/commit/2fbaf6ce6f8c1fefa078de05de0746affb4ccb11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fbaf6ce6f8c1fefa078de05de0746affb4ccb11..pull/504447/head))
-Merge: [`633962ed3f4f57ec61f79e75123573a3ca7a790a`](https://github.com/NixOS/nixpkgs/commit/633962ed3f4f57ec61f79e75123573a3ca7a790a)
+Flannel is a network fabric for containers, designed for Kubernetes. The Flannel project includes an experimental Extension backend that allows users to easily prototype new backend types. In versions of Flannel prior to 0.28.2, this Extension backend is vulnerable to a command injection  that allows an attacker who can set Kubernetes Node annotations to achieve root-level arbitrary command execution on every flannel node in the cluster. The Extension backend's SubnetAddCommand and SubnetRemoveCommand receive attacker-controlled data via stdin (from the `flannel.alpha.coreos.com/backend-data` Node annotation). The content of this annotation is unmarshalled and piped directly to a shell command without checks. Kubernetes clusters using Flannel with the Extension backend are affected by this vulnerability. Other backends such as vxlan and wireguard are unaffected. The vulnerability is fixed in version v0.28.2. As a workaround, use Flannel with another backend such as vxlan or wireguard.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23692034094
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
----
-### `x86_64-linux`
+Affected packages
+- `flannel` (0.27.4@nixos-25.11, 0.28.1@nixos-unstable)
 
-  :white_check_mark: 1 package built:
-
-- syncyomi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- syncyomi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- syncyomi
+## Additional comment
+```
+Advisory: https://github.com/flannel-io/flannel/security/advisories/GHSA-vchx-5pr6-ffx2
+```
 
 ---
-
-Error logs: `x86_64-darwin`
-
-syncyomi
-<pre>Building subPackage ./internal/scheduler
-Building subPackage ./internal/server
-Building subPackage ./internal/sync
-Building subPackage ./internal/update
-Building subPackage ./internal/user
-Building subPackage ./pkg/argon2id
-Building subPackage ./pkg/errors
-Building subPackage ./pkg/version
-Building subPackage ./web
-buildPhase completed in 1 minutes 58 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-ok  	github.com/SyncYomi/SyncYomi/internal/config	0.418s
-panic: open /etc/protocols: operation not permitted
-
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-12454-391214727/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x705
-FAIL	github.com/SyncYomi/SyncYomi/internal/database	0.606s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- syncyomi
-
----
-
-Error logs: `aarch64-darwin`
-
-syncyomi
-<pre>Building subPackage ./internal/notification
-Building subPackage ./internal/scheduler
-Building subPackage ./internal/server
-Building subPackage ./internal/sync
-Building subPackage ./internal/update
-Building subPackage ./internal/user
-Building subPackage ./pkg/argon2id
-Building subPackage ./pkg/errors
-Building subPackage ./pkg/version
-Building subPackage ./web
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-ok  	github.com/SyncYomi/SyncYomi/internal/config	0.009s
-panic: open /etc/protocols: operation not permitted
-
-goroutine 1 [running]:
-modernc.org/libc/honnef.co/go/netdb.init.0()
-	/nix/build/nix-6315-1641792969/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x594
-FAIL	github.com/SyncYomi/SyncYomi/internal/database	0.036s
-FAIL</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/504450
