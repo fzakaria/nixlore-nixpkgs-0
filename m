@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "madeupandprobablydoesnotexist" <madeupandprobablydoesnotexist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.4.48 -> 6.4.62, use strictDeps
-Date: Fri, 27 Mar 2026 19:43:00 +0000
-Message-ID: <487512.merged.1774640580@nixpkgs.nixlore.dev>
-In-Reply-To: <487512@nixpkgs.nixlore.dev>
-References: <487512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
+Date: Sat, 28 Mar 2026 22:24:07 +0000
+Message-ID: <487341.c4148923619@nixpkgs.nixlore.dev>
+In-Reply-To: <487341@nixpkgs.nixlore.dev>
+References: <487341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487512
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-4148923619
+X-GitHub-Login: madeupandprobablydoesnotexist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e11ea73ea7bbd659e6e09a643d903580445f22.
+It's honestly really embarrassing this package has been broken for multiple major Python releases now. I hope to see it working soon! Thanks for your hard work. :D
