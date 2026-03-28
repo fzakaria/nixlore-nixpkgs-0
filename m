@@ -1,35 +1,73 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] incus-lts: 6.0.6 -> 6.0.6-unstable-2026-03-27
-Date: Sat, 28 Mar 2026 04:07:21 +0000
-Message-ID: <504284.patch.93d29627d967@nixpkgs.nixlore.dev>
-In-Reply-To: <504284@nixpkgs.nixlore.dev>
-References: <504284@nixpkgs.nixlore.dev>
+Subject: Build failure: dl-librescore
+Date: Sat, 28 Mar 2026 04:08:21 +0000
+Message-ID: <504285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504284/commits/93d29627d96797720148eaec194e3c161a92ffd8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504285
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update from stable-6.0 branch to get security fixes
+### Nixpkgs version
 
-(cherry picked from commit 8dadac0d64de92a6782ea478df7a0e7e9e7ad8e1)
+- Unstable (26.05)
+
+### Steps to reproduce
+
+-
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/324461264
+
+### Relevant log output
+
+```console
+npm error npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error npm error
+npm error npm error Missing: fsevents@ from lock file
+npm error npm error
+```
+
+### Additional context
+
+tried bumping version of dl-librescore, even deleting the lockfile and `npm install`-ing, still face this error.
+
+I could get it working with `importNpmLock` but obviously that is not acceptable for nixpkgs.
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+no maintainers
+
+cc @matthiasbeyer @DamienCassou
+
 ---
- pkgs/by-name/in/incus/lts.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index 010656a0c411..4b9ece2bc59e 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -1,7 +1,8 @@
- import ./generic.nix {
-   hash = "sha256-DgPSH5t1Zx2X9T8dbpz54M5nXNcCJbdfcq9AEd8kmYo=";
--  version = "6.0.6";
-+  version = "6.0.6-unstable-2026-03-27";
-   vendorHash = "sha256-bVJwg9VaiSgfpKo+e2oMsYgmaKk42dktq0pahcfbjp0=";
-+  rev = "d0f2c86fcb4a7d38343807c83ea3541bb4661e1e";
-   patches = [
-     # qemu 9.1 compat, remove when added to LTS
-     ./572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504285
