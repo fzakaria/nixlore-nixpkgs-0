@@ -1,54 +1,39 @@
-From: "Simon Gardling" <titaniumtown@proton.me>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/redis: add assertion for malloc compat
-Date: Sat, 28 Mar 2026 15:05:08 +0000
-Message-ID: <504384.patch.558711eba01f@nixpkgs.nixlore.dev>
-In-Reply-To: <504384@nixpkgs.nixlore.dev>
-References: <504384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {klayout, python3Packages.klayout, python3Packages.kfactory, python3Packages.gdsfactory}: update
+Date: Sat, 28 Mar 2026 15:08:13 +0000
+Message-ID: <504362.c4148232767@nixpkgs.nixlore.dev>
+In-Reply-To: <504362@nixpkgs.nixlore.dev>
+References: <504362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504384/commits/558711eba01f353141354adb198e5e1d7fc24094
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504362#issuecomment-4148232767
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Redis needs to be able to call `malloc_usable_size` which is
-intentionally not available on some malloc implementations.
+## `nixpkgs-review` result
 
-Exact error:
-```
-fatal allocator error: invalid malloc_usable_size from libhardened_malloc.so.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Related: https://github.com/redis/redis/issues/8531
+Command: `nixpkgs-review pr 504362`
+Commit: `e43dc0eccd5246550e7a64989b0ff23231921f28`
+
 ---
- nixos/modules/services/databases/redis.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-index 0eab7103edda..7c3327d7fcef 100644
---- a/nixos/modules/services/databases/redis.nix
-+++ b/nixos/modules/services/databases/redis.nix
-@@ -507,7 +507,21 @@ in
- 
-   config = lib.mkIf (enabledServers != { }) {
- 
--    assertions = lib.concatLists (
-+    assertions = [
-+      {
-+        assertion =
-+          !builtins.elem config.environment.memoryAllocator.provider [
-+            "graphene-hardened"
-+            "graphene-hardened-light"
-+          ];
-+        message = ''
-+          Redis is incompatible with the "${config.environment.memoryAllocator.provider}"
-+          memory allocator. Redis requires a working malloc_usable_size() which
-+          this allocator does not support. Redis may crash on startup.
-+        '';
-+      }
-+    ]
-+    ++ lib.concatLists (
-       lib.mapAttrsToList (name: conf: [
-         {
-           assertion = conf.requirePass != null -> conf.requirePassFile == null;
+  :white_check_mark: 13 packages built:
+
+- klayout
+- lctime
+- lctime.dist
+- librelane
+- librelane.dist
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.kfactory
+- python313Packages.kfactory.dist
+- python313Packages.klayout
+- python313Packages.klayout.dist
+- python314Packages.klayout
+- python314Packages.klayout.dist
