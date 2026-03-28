@@ -1,21 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tuya-device-handlers: init at 0.0.10
-Date: Sat, 28 Mar 2026 14:18:09 +0000
-Message-ID: <502801.c4148153373@nixpkgs.nixlore.dev>
-In-Reply-To: <502801@nixpkgs.nixlore.dev>
-References: <502801@nixpkgs.nixlore.dev>
+Subject: Re: samba: nmbd crashes on startup
+Date: Sat, 28 Mar 2026 15:52:57 +0000
+Message-ID: <502964.c4148321041@nixpkgs.nixlore.dev>
+In-Reply-To: <502964@nixpkgs.nixlore.dev>
+References: <502964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502801#issuecomment-4148153373
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502964#issuecomment-4148321041
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> test_diagnostics.py: entity ordering differs because Python 3.14 schedules async platform setup differently than 3.13.
+No clue whether it's related in any way, but named (from BIND9) also crashed for me besides nmbd. There might be a common cause between those two. It might also be completely unrelated. I'm not directly seeing much overlap in dependencies between them. Possibly something in the kernel or something low-level?
 
-But doesn't upstream also use 3.14?
+It worked for me with nixpkgs commit b40629e.
 
-> test_device_diagnostics[tdq_9htyiowaf5rtdhrv] and test_platform_setup_and_discovery: PyPI sdist translations differ from source strings.json ("Power-on behavior" vs "Power on behavior").
+On hydra with nixpkgs 6c9a78c09ff4d6c21d0319114873508a6ec01655 it also aborted, but the test succeeded: https://hydra.nixos.org/build/324726496/log
 
-That often happens on point releases. I assume it will be fixed by Home Assistant 2026.4?
+With f59e980846fe86cd831899cd032fdbd1d6054086 it didn't abort yet: https://hydra.nixos.org/build/324080839/log
+
+This seems the first commit: 490a861fd99d76cfb6f86076c40a04bd07783628 I can find where it crashed in hydra: https://hydra.nixos.org/build/324203213/log
+
+Hope this helps finding the bad commit
