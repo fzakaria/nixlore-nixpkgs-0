@@ -1,56 +1,50 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] incus: 6.22.0 -> 6.23.0, incus-lts: 6.0.6 -> 6.0.6-unstable-2026-03-27
-Date: Sat, 28 Mar 2026 03:40:37 +0000
-Message-ID: <504279.c4146633218@nixpkgs.nixlore.dev>
-In-Reply-To: <504279@nixpkgs.nixlore.dev>
-References: <504279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
+Date: Sat, 28 Mar 2026 03:42:08 +0000
+Message-ID: <504281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504279#issuecomment-4146633218
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504281
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://cryptography.io/en/latest/changelog/#v46-0-6
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes: CVE-2026-34073
 
-Command: `nixpkgs-review pr 504279 --additional-package incus.passthru.tests --additional-package incus-lts.passthru.tests`
-Commit: `8dadac0d64de92a6782ea478df7a0e7e9e7ad8e1`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- incus-lts.passthru.tests
-- incus.passthru.tests
-
-  :white_check_mark: 6 packages built:
-
-- incus
-- incus-lts
-- incus-lts.agent_loader
-- incus-lts.doc
-- incus.agent_loader
-- incus.doc
-
----
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-504279]$ nix-store -l /nix/store/76vd2g8xwinmy96ncvj4cblg88lgn2h8-nixos-test-driver-incus-6.23.0-all.drv
-Running type check (enable/disable: config.skipTypeCheck)
-See https://nixos.org/manual/nixos/stable/#test-opt-skipTypeCheck
-testScriptWithTypes:65: error: Name "Machine" is not defined  [name-defined]
-    class IncusHost(Machine):
-                    ^~~~~~~
-Found 1 error in 1 file (checked 1 source file)
-
-[nix-shell:~/.cache/nixpkgs-review/pr-504279]$ nix-store -l /nix/store/b87wdf35jyzwcp6fl0pbc4d9rjqvr5qz-nixos-test-driver-incus-lts-6.0.6-unstable-2026-03-27-all.drv
-Running type check (enable/disable: config.skipTypeCheck)
-See https://nixos.org/manual/nixos/stable/#test-opt-skipTypeCheck
-testScriptWithTypes:65: error: Name "Machine" is not defined  [name-defined]
-    class IncusHost(Machine):
-                    ^~~~~~~
-Found 1 error in 1 file (checked 1 source file)
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/504281
+base-commit: bf7f2e5e03f48d20c6e81d5b28080446b5576e10
