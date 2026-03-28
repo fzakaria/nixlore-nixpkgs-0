@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.9.3970.39 -> 7.9.3970.45
-Date: Sat, 28 Mar 2026 18:01:31 +0000
-Message-ID: <504431.merged.1774720891@nixpkgs.nixlore.dev>
-In-Reply-To: <504431@nixpkgs.nixlore.dev>
-References: <504431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
+Date: Sat, 28 Mar 2026 18:05:36 +0000
+Message-ID: <504364.c4148539091@nixpkgs.nixlore.dev>
+In-Reply-To: <504364@nixpkgs.nixlore.dev>
+References: <504364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504431
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#issuecomment-4148539091
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as cdfccc8fc7df9f71c72a0fc0a1b26c72aa9fa44f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504364`
+Commit: `445ba6c6c02c3baf640afc6d44f65b76006c9b0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- phylophlan
+- phylophlan.dist
+- raxml
+- raxml-mpi
