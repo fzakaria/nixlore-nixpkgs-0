@@ -1,17 +1,26 @@
-From: "dignifiedalpaca" <dignifiedalpaca@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recordbox: fix build
-Date: Sat, 28 Mar 2026 21:41:53 +0000
-Message-ID: <503213.c4148865337@nixpkgs.nixlore.dev>
-In-Reply-To: <503213@nixpkgs.nixlore.dev>
-References: <503213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
+Date: Sat, 28 Mar 2026 22:24:29 +0000
+Message-ID: <503451.rc3005402834@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503213#issuecomment-4148865337
-X-GitHub-Login: dignifiedalpaca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3005402834
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe this is due to upstream still using glycin 2 (Rust)? If upstream used glycin 3, we could just use the hooks provided by libglycin.
+> diff --git a/pkgs/by-name/bi/bitwig-studio6/package.nix b/pkgs/by-name/bi/bitwig-studio6/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  stdenvNoCC,
+> +  lib,
+> +  bubblewrap,
+> +  writeShellScript,
 
-They do on main -- apparently they're very close ([writing release notes](https://codeberg.org/edestcroix/Recordbox/issues/208#issuecomment-12176712)) to the next release
+```suggestion
+  writeShellScript,
+  makeBinaryWrapper,
+```
