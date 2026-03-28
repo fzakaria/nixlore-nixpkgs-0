@@ -1,37 +1,42 @@
 From: "Andreas" <andreymockba@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] telemt: shorten description, mark as unfree
-Date: Sat, 28 Mar 2026 01:18:08 +0000
-Message-ID: <504272.patch.320a48ea52a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] telemt: 3.3.28 -> 3.4.5
+Date: Sat, 28 Mar 2026 01:18:09 +0000
+Message-ID: <504272.patch.7ce6cde54435@nixpkgs.nixlore.dev>
 In-Reply-To: <504272@nixpkgs.nixlore.dev>
 References: <504272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272/commits/320a48ea52a3feb41e82c486086d7c818b5d8a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272/commits/7ce6cde54435fa116291f1d3212955f29be910e9
 X-GitHub-Login: C0BECTb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/telemt/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/te/telemt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/te/telemt/package.nix b/pkgs/by-name/te/telemt/package.nix
-index 04827ecd4fc1..7866585f6735 100644
+index 7866585f6735..d7aac8d91197 100644
 --- a/pkgs/by-name/te/telemt/package.nix
 +++ b/pkgs/by-name/te/telemt/package.nix
-@@ -19,12 +19,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "telemt";
+-  version = "3.3.28";
++  version = "3.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "telemt";
+     repo = "telemt";
+     tag = finalAttrs.version;
+-    hash = "sha256-u5/HiFIinKvpTItUsBnLhsGhAXN3V2qeeUGmvcFlJI8=";
++    hash = "sha256-zOdVnW7RTPAbR6fpzDqPpwhOWjxknmg8TzGXmBCbWjg=";
+   };
+ 
+-  cargoHash = "sha256-FGXdWhjqlb0urBtSbU1afebgy3a/CLGB+aHv3ccIiy8=";
++  cargoHash = "sha256-/7Xd/6NEu6QqFdVUz4M+iz9+7K5lEDguyaprAKh86wo=";
  
    meta = {
      mainProgram = "telemt";
--    description = "MTProxy for Telegram on Rust + Tokio";
-+    description = "MTProxy for Telegram";
-     homepage = "https://github.com/telemt/telemt";
-     license = {
-       shortName = "telemt-license";
-       fullName = "TELEMT Public License 3";
-       url = "https://github.com/telemt/telemt/blob/main/LICENSE";
-+      free = false;
-     };
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [
