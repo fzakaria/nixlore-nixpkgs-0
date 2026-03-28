@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chains: init at 1.6.3
-Date: Sat, 28 Mar 2026 00:00:47 +0000
-Message-ID: <503561.rc3003720370@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 00:04:43 +0000
+Message-ID: <503561.rc3003730763@nixpkgs.nixlore.dev>
 In-Reply-To: <503561.rc2998609911@nixpkgs.nixlore.dev>
 References: <503561@nixpkgs.nixlore.dev> <503561.rc2998609911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r3003720370
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503561#discussion_r3003730763
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake ];
 
-> must be a reason
-
-Not really...  What was your reason to not use `cmakeMinimal` while you can?
+I would consider it a new practice using `cmakeMinimal` as possible. Before adopting it in this PR, I would like it to first be discussed in an issue or a treewide PR for changing `cmake` to `cmakeMinimal`.
