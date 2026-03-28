@@ -1,51 +1,133 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "2nod" <2nod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: 8.19.0 -> 8.20.0
-Date: Sat, 28 Mar 2026 09:07:45 +0000
-Message-ID: <504320.c4147670490@nixpkgs.nixlore.dev>
-In-Reply-To: <504320@nixpkgs.nixlore.dev>
-References: <504320@nixpkgs.nixlore.dev>
+Subject: git: git status crashes in precompose_utf8_readdir on aarch64-darwin
+Date: Sat, 28 Mar 2026 09:09:51 +0000
+Message-ID: <504323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504320#issuecomment-4147670490
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504323
+X-GitHub-Login: 2nod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 504320`
-Commit: [`2fd8dda08a578e1b2b0cadf8275d8c4ed814693a`](https://github.com/NixOS/nixpkgs/commit/2fd8dda08a578e1b2b0cadf8275d8c4ed814693a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fd8dda08a578e1b2b0cadf8275d8c4ed814693a..pull/504320/head))
-Merge: [`7f089aa1f5b3c37a342be13e206e9a0e5f816557`](https://github.com/NixOS/nixpkgs/commit/7f089aa1f5b3c37a342be13e206e9a0e5f816557)
+### Describe the bug
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/23681857452
+The Nix-provided git 2.53.0 crashes on macOS arm64 when running `git status` in a
+  repository with many UTF-8 filenames.
+
+  Observed behavior:
+  - `git status` crashes
+  - `git status --untracked-files=no` does not crash
+  - `/usr/bin/git status` does not crash on the same repository
+
+  `lldb` shows the crash in:
+
+  __chk_fail_overflow
+  __strlcpy_chk
+  precompose_utf8_readdir
+  read_directory_recursive
+  read_directory
+  fill_directory
+  wt_status_collect
+  cmd_status
+
+  This looks like a macOS-specific overflow check failure during Unicode precomposition /
+  directory traversal.
+
+### Steps to reproduce
+
+1. Use the Nix-provided `git` on macOS arm64
+  2. Run `git status` in a repository containing many long UTF-8 filenames
+  3. Observe that the process crashes
+
+  Notes:
+  - `git status --untracked-files=no` avoids the crash
+  - `/usr/bin/git status` works on the same repository
+
+### Expected behaviour
+
+`git status` should complete normally without crashing.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+  Versions:
+
+  $ git --version
+  git version 2.53.0
+
+  $ which git
+  /etc/profiles/per-user/user/bin/git
+
+  $ /usr/bin/git --version
+  git version 2.39.5 (Apple Git-154)
+
+  $ nix --version
+  nix (Determinate Nix 3.15.1) 2.33.0
+
+  Backtrace:
+
+  __chk_fail_overflow
+  __strlcpy_chk
+  precompose_utf8_readdir
+  read_directory_recursive
+  read_directory
+  fill_directory
+  wt_status_collect
+  cmd_status
+
+  Relevant registers at the trap:
+
+  x2 = 0x125  # 293
+  x3 = 0x100  # 256
+
+### System metadata
+
+  - system: `aarch64-darwin`
+  - host os: `Darwin 24.6.0, macOS 15.7.4`
+  - multi-user?: `yes`
+  - sandbox: `no`
+  - version: `nix-env (Determinate Nix 3.15.1) 2.33.0`
+  - nixpkgs: `/nix/store/0zjk4bg7bw2zsh3w0rnyn4b4hfiw0s9n-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- roave-backward-compatibility-check
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- roave-backward-compatibility-check
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- roave-backward-compatibility-check
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- roave-backward-compatibility-check
+GitHub: https://github.com/NixOS/nixpkgs/issues/504323
