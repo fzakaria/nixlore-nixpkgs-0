@@ -1,27 +1,34 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsongrep: init at 0.7.0
-Date: Sat, 28 Mar 2026 21:31:54 +0000
-Message-ID: <486338.rc3005353259@nixpkgs.nixlore.dev>
-In-Reply-To: <486338.rc2990788565@nixpkgs.nixlore.dev>
-References: <486338@nixpkgs.nixlore.dev> <486338.rc2990788565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] snipe-it: 8.3.6 -> 8.3.7
+Date: Sat, 28 Mar 2026 22:05:45 +0000
+Message-ID: <486331.r4026082956@nixpkgs.nixlore.dev>
+In-Reply-To: <486331@nixpkgs.nixlore.dev>
+References: <486331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#discussion_r3005353259
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486331#pullrequestreview-4026082956
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jsongrep/package.nix b/pkgs/by-name/js/jsongrep/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-> +    for shell in bash fish zsh; do
-> +      installShellCompletion --cmd jg \
-> +        --"$shell" <(
-> +          "$out"/bin/${finalAttrs.meta.mainProgram} \
-> +            generate shell "$shell"
-> +        )
-> +    done
+Approved.
 
-Let's get rid of `mainProgram` and inline `jg` instead, then this can be merged. That way "perfect" does not become the enemy of "good enough" here, and we can save the maintainers some time and headache. @yzhou216 can you make the change to inline `jg` instead of `${meta.mainProgram}`? Thank you for your work on this PR!
+Builds and test succeeds.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486331 --additional-package snipe-it.tests`
+Commit: `ccfe144f92bc4c4964e56edb7a7275658d70d2cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snipe-it
+- snipe-it.tests
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
