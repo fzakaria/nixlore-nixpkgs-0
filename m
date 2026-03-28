@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune_3: 3.23.1 -> 3.25.0
-Date: Sat, 28 Mar 2026 20:42:55 +0000
-Message-ID: <504487.patch.116418f4568e@nixpkgs.nixlore.dev>
-In-Reply-To: <504487@nixpkgs.nixlore.dev>
-References: <504487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcehut.*,nixos/sourcehut,nixosTests.sourcehut: re-add
+Date: Sat, 28 Mar 2026 20:43:52 +0000
+Message-ID: <504488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504487/commits/116418f4568e482d893db08d2d59143708f2b46a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504488
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dune/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/du/dune/package.nix b/pkgs/by-name/du/dune/package.nix
-index 0f50adc7b00f..f4d05b51b5d5 100644
---- a/pkgs/by-name/du/dune/package.nix
-+++ b/pkgs/by-name/du/dune/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   buildPackages,
--  version ? "3.23.1",
-+  version ? "3.25.0",
- }:
- let
-   # needed for pkgsStatic
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
-       "https://github.com/ocaml/dune/releases/download/${version}/dune-${sfx}${version}.tbz";
-     hash =
-       {
--        "3.23.1" = "sha256-k7TnFX9rqP62HPxfhgCO/SxZA3unigF9krSr8wYyNI8=";
-+        "3.25.0" = "sha256-HXBnefqEBXaaGuZn5LqvQiDth+ydi+nU/qDPdb15ATs=";
-         "3.22.2" = "sha256-wsz4vGsXr6R8RQKXNXSWMDqnyGgOMpt52Yxo41AToRg=";
-         "3.21.1" = "sha256-hPeoLG2ApxJPOEfppInoDPvq+3vtNXOsAShu9W/QjZQ=";
-         "2.9.3" = "sha256:1ml8bxym8sdfz25bx947al7cvsi2zg5lcv7x9w6xb01cmdryqr9y";
+Re-package sourcehut from latest upstream versions. All repositories have recent 2025/2026 commits.
+I have bandwidth to maintain them for the foreseeable future.
+
+Packages:
+- builds.sr.ht unstable-2026-03-04
+- core.sr.ht 0.83.0
+- git.sr.ht 0.96.4
+- hub.sr.ht 0.27.5
+- lists.sr.ht 0.70.4
+- man.sr.ht unstable-2026-02-24
+- meta.sr.ht 0.87.1
+- pages.sr.ht 0.17.12
+- paste.sr.ht unstable-2026-01-27
+- todo.sr.ht 0.84.2
+
+I picked up from the previous packaging with some changes:
+- Single buildGoModule per service (was one per Go binary)
+- No modRoot; upstream repos now use a single root go.mod
+- hg.sr.ht dropped (upstream repo abandoned since 2019)
+- git.sr.ht: dispatch/keys binaries removed, http-clone added
+- No core-go-update patches needed (upstream deps are current)
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504488
+base-commit: 1068dc82d8f04134ea66ac378fed58db445e42fa
