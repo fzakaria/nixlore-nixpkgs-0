@@ -1,49 +1,42 @@
 From: "MCB-SMART-BOY" <2720838051@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] maintainers: add mcbsmartboy
-Date: Sat, 28 Mar 2026 00:28:34 +0000
-Message-ID: <504260.patch.b491ae23d8bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] gridix: init at 2.0.2
+Date: Sat, 28 Mar 2026 00:28:35 +0000
+Message-ID: <504260.patch.1a3daead08e1@nixpkgs.nixlore.dev>
 In-Reply-To: <504260@nixpkgs.nixlore.dev>
 References: <504260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260/commits/b491ae23d8bfe80e49ca1450067e58100b2903ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260/commits/1a3daead08e1d1cba521eead060e8cacdba602cc
 X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix    | 6 ++++++
- pkgs/by-name/gr/gridix/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/gr/gridix/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c34e90d5dc0f..30ca77912fe5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17077,6 +17077,12 @@
-     githubId = 2971615;
-     name = "Marius Bergmann";
-   };
-+  mcbsmartboy = {
-+    email = "mcb2720838051@gmail.com";
-+    github = "MCB-SMART-BOY";
-+    githubId = 177301053;
-+    name = "mcb";
-+  };
-   mccartykim = {
-     email = "mccartykim@zoho.com";
-     github = "mccartykim";
 diff --git a/pkgs/by-name/gr/gridix/package.nix b/pkgs/by-name/gr/gridix/package.nix
-index 17965181596f..503e5eb5449d 100644
+index 503e5eb5449d..a49e46ce4411 100644
 --- a/pkgs/by-name/gr/gridix/package.nix
 +++ b/pkgs/by-name/gr/gridix/package.nix
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/MCB-SMART-BOY/Gridix";
-     changelog = "https://github.com/MCB-SMART-BOY/Gridix/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ mcb-smart-boy ];
-+    maintainers = with lib.maintainers; [ mcbsmartboy ];
-     mainProgram = "gridix";
-     platforms = lib.platforms.linux;
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gridix";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "MCB-SMART-BOY";
+     repo = "Gridix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RVOD6PdneFjA/CXsWyRpbx7/oICKXYov5Dm0aimdCTY=";
++    hash = "sha256-lW32q+zpcSSd+dJduTqzYqtdyz1HnaK/BjwhhruWY/E=";
    };
+ 
+-  cargoHash = "sha256-VFgLpZHHqcH2mwhoPlBtgNX/5SahLcBXQUWGWnN2Xhs=";
++  cargoHash = "sha256-7MPtDK8Ghp5C+11S2EpWSJFewQHfYF8ijILgI5GS1K0=";
+ 
+   nativeBuildInputs = [
+     pkg-config
