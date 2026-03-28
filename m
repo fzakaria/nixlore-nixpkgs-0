@@ -1,45 +1,145 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bum: init at 2.3
-Date: Sat, 28 Mar 2026 07:42:12 +0000
-Message-ID: <504310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bum: init at 2.3
+Date: Sat, 28 Mar 2026 07:42:13 +0000
+Message-ID: <504310.patch.74f1982916b4@nixpkgs.nixlore.dev>
+In-Reply-To: <504310@nixpkgs.nixlore.dev>
+References: <504310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504310/commits/74f1982916b4031584bf9db4f31a18c29a0e8da4
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504310
-base-commit: b95002873b2e7729af12c4f0e5b5ada35a5e3d9d
+ pkgs/by-name/bu/bum/package.nix | 120 ++++++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bum/package.nix
+
+diff --git a/pkgs/by-name/bu/bum/package.nix b/pkgs/by-name/bu/bum/package.nix
+new file mode 100644
+index 000000000000..371cef831fd1
+--- /dev/null
++++ b/pkgs/by-name/bu/bum/package.nix
+@@ -0,0 +1,120 @@
++{
++  autoreconfHook,
++  bats,
++  coreutils,
++  fetchFromCodeberg,
++  findutils,
++  gawk,
++  gitMinimal,
++  gnugrep,
++  gnused,
++  lib,
++  makeBinaryWrapper,
++  nix-update-script,
++  reuse,
++  stdenvNoCC,
++  universal-ctags,
++  vim,
++  writableTmpDirAsHomeHook,
++  zsh,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "bum";
++  version = "2.3";
++
++  src = fetchFromCodeberg {
++    owner = "waterkip";
++    repo = "bum";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/leDpCoZFNxFWCYUJ+Hy+l5EVs8Pxf57kRm7dkcxopc=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  configureFlags = [
++    "re_zsh=1"
++    "re_git=1"
++  ];
++
++  buildInputs = [
++    zsh
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    makeBinaryWrapper
++  ];
++
++  # Upstream runs the scripts without a shebang through sh, which splits the
++  # upstreams list and an editor command with arguments, but zsh does not
++  postPatch = ''
++    substituteInPlace src/bin/git-set-master.zsh \
++      --replace-fail 'for i in $BUM_UPSTREAMS' 'for i in ''${=BUM_UPSTREAMS}'
++    substituteInPlace src/bin/git-editor.zsh \
++      --replace-fail 'xargs -o -r ''${VISUAL' 'xargs -o -r ''${=VISUAL'
++  '';
++
++  # Some upstream zsh scripts lack a shebang, so add one for patchShebangs.
++  # The scripts rely on GNU tools and on the -R and -L flags of
++  # universal-ctags, which the BSD ctags of Darwin lacks, so those come first
++  # in PATH.  The git that runs a subcommand puts itself first in PATH, so the
++  # bundled git, vim and reuse are only fallbacks behind the user's own.
++  postInstall = ''
++    for file in $out/bin/*; do
++      head -n1 "$file" | grep -q '^#!' || sed -i '1i #!/usr/bin/env zsh' "$file"
++      wrapProgram "$file" \
++        --prefix PATH : ${
++          lib.makeBinPath [
++            coreutils
++            findutils
++            gawk
++            gnugrep
++            gnused
++            universal-ctags
++          ]
++        } \
++        --suffix PATH : ${
++          lib.makeBinPath [
++            gitMinimal
++            reuse
++            vim
++          ]
++        }
++    done
++  '';
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    bats
++    gitMinimal
++    writableTmpDirAsHomeHook
++  ];
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    sed -i "s|/usr/local|$out|g" t/*.bats t/init-bum.bash
++
++    # Expects git to print its tracking message before the switch message
++    rm t/0200-git-new-branch.bats
++
++    git config --global init.defaultBranch master
++    PATH=$out/bin:$PATH bats t
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://codeberg.org/waterkip/bum/src/tag/${finalAttrs.src.tag}/Changes";
++    description = "Collection of scripts and aliases working with git";
++    homepage = "https://codeberg.org/waterkip/bum";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    platforms = lib.platforms.unix;
++  };
++})
