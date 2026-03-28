@@ -1,8 +1,8 @@
 From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] base91: init at 0.2.1
-Date: Sat, 28 Mar 2026 22:18:09 +0000
-Message-ID: <504500.closed.1774736289@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 22:18:13 +0000
+Message-ID: <504500.reopened.1774736293@nixpkgs.nixlore.dev>
 In-Reply-To: <504500@nixpkgs.nixlore.dev>
 References: <504500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
