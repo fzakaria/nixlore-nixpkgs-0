@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-array: init at 0.9.6
-Date: Fri, 27 Mar 2026 18:32:59 +0000
-Message-ID: <483067.r4022957970@nixpkgs.nixlore.dev>
-In-Reply-To: <483067@nixpkgs.nixlore.dev>
-References: <483067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.28.6 -> 2.33.9
+Date: Sat, 28 Mar 2026 14:24:29 +0000
+Message-ID: <483203.r4025626647@nixpkgs.nixlore.dev>
+In-Reply-To: <483203@nixpkgs.nixlore.dev>
+References: <483203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483067#pullrequestreview-4022957970
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483203#pullrequestreview-4025626647
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
