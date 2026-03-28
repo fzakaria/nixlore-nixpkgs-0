@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetchMinimal: 2.60.0 -> 2.61.0
-Date: Sat, 28 Mar 2026 17:28:21 +0000
-Message-ID: <504383.merged.1774718901@nixpkgs.nixlore.dev>
-In-Reply-To: <504383@nixpkgs.nixlore.dev>
-References: <504383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: support old CPUs for 2.4.0+
+Date: Sat, 28 Mar 2026 17:30:20 +0000
+Message-ID: <504426.r4025799533@nixpkgs.nixlore.dev>
+In-Reply-To: <504426@nixpkgs.nixlore.dev>
+References: <504426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504383
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504426#pullrequestreview-4025799533
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c1bf14fa23dbe7c29e445500f5f688461ec0ea7.
+The PR's base branch is set to `master`, but this PR causes 16971 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
