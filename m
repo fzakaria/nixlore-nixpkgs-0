@@ -1,27 +1,27 @@
 From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.wiktextract: init at 1.99.7-unstable-2026-03-26
-Date: Sat, 28 Mar 2026 15:16:57 +0000
-Message-ID: <441239.rc3004939977@nixpkgs.nixlore.dev>
-In-Reply-To: <441239.rc3003764304@nixpkgs.nixlore.dev>
-References: <441239@nixpkgs.nixlore.dev> <441239.rc3003764304@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 15:18:15 +0000
+Message-ID: <441239.rc3004941162@nixpkgs.nixlore.dev>
+In-Reply-To: <441239.rc3003765616@nixpkgs.nixlore.dev>
+References: <441239@nixpkgs.nixlore.dev> <441239.rc3003765616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441239#discussion_r3004939977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441239#discussion_r3004941162
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wikitextprocessor/default.nix b/pkgs/development/python-modules/wikitextprocessor/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/development/python-modules/wiktextract/default.nix b/pkgs/development/python-modules/wiktextract/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
+> +  nltk,
+> +  pydantic,
+> +  wikitextprocessor,
+> +}:
 > +
-> +  disabledTests = [
-> +    "test_process_dump" # It requires Internet
-> +    "test_fetchlanguage"
-> +    "test_language_parser_function"
+> +buildPythonPackage {
+> +  pname = "wiktextract";
+> +  version = "1.99.7-unstable-2025-09-08";
 
-This is because they attempt to write a readonly database, I added comments.
+Because the Git tags for this project are not active—the most recent one dates back to 2021—unlike the Git commits, which date from March 2026. Additionally, the most recent Git tag does not correspond to the latest version of the project listed in the `pyproject.toml` file and on PyPI.
