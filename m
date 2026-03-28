@@ -1,32 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hatch: skip failing test on darwin
-Date: Sat, 28 Mar 2026 12:37:56 +0000
-Message-ID: <504357.patch.376ba2210207@nixpkgs.nixlore.dev>
-In-Reply-To: <504357@nixpkgs.nixlore.dev>
-References: <504357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport 25.11] linux_lqx: remove; linuxKernel.kernels.linux_zen: 6.18.13-zen1 -> 6.19.9-zen1
+Date: Sat, 28 Mar 2026 12:39:01 +0000
+Message-ID: <504352.c4148007033@nixpkgs.nixlore.dev>
+In-Reply-To: <504352@nixpkgs.nixlore.dev>
+References: <504352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504357/commits/376ba221020775ad694c838b0fbcb68f54bd2659
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504352#issuecomment-4148007033
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatch/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Is backporting the removal the right thing? I guess maybe if it's not getting security updates, but I don't know what our usual policy is for stable.
 
-diff --git a/pkgs/development/python-modules/hatch/default.nix b/pkgs/development/python-modules/hatch/default.nix
-index 909df93a064a..c95b052cfcef 100644
---- a/pkgs/development/python-modules/hatch/default.nix
-+++ b/pkgs/development/python-modules/hatch/default.nix
-@@ -168,6 +168,9 @@ buildPythonPackage (finalAttrs: {
-     "test_macos_archflags"
-     "test_macos_max_compat"
- 
-+    # AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
-+    "test_install_project_no_dev_mode"
-+
-     # https://github.com/pypa/hatch/issues/1942
-     "test_features"
-     "test_sync_dynamic_dependencies"
+IMO we should be consistent: either we have a strict backporting policy for kernels because of security, and this means also backporting removals if they're done because of lack of maintenance, or we don't need that strict policy for backporting kernel patches.
+
+Also it is very unlikely people are using this kernel for e.g. production servers. At least I hope. If you're using one of those custom kernels I hope it is desktop use case, so it should be easy to migrate to `linux_zen`.
