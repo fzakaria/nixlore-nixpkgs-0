@@ -1,34 +1,17 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.fastremap: unbreak tests
-Date: Sat, 28 Mar 2026 13:45:06 +0000
-Message-ID: <498604.c4148099845@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 13:45:11 +0000
+Message-ID: <498604.r4025596307@nixpkgs.nixlore.dev>
 In-Reply-To: <498604@nixpkgs.nixlore.dev>
 References: <498604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498604#issuecomment-4148099845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498604#pullrequestreview-4025596307
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498604`
-Commit: `5d5c795c749c729dd6320b8ef110d1bd6e24c9ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.connected-components-3d
-- python313Packages.connected-components-3d.dist
-- python313Packages.fastremap
-- python313Packages.fastremap.dist
-- python314Packages.connected-components-3d
-- python314Packages.connected-components-3d.dist
-- python314Packages.fastremap
-- python314Packages.fastremap.dist
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
