@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: move to by-name/
-Date: Sat, 28 Mar 2026 02:12:51 +0000
-Message-ID: <499013.merged.1774663971@nixpkgs.nixlore.dev>
-In-Reply-To: <499013@nixpkgs.nixlore.dev>
-References: <499013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convoyeur: init at 0.1.1
+Date: Sat, 28 Mar 2026 05:03:00 +0000
+Message-ID: <499017.c4147071482@nixpkgs.nixlore.dev>
+In-Reply-To: <499017@nixpkgs.nixlore.dev>
+References: <499017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499013
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499017#issuecomment-4147071482
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd0e8c862538a9dfa20bbea73b9f73d63a42c9c8.
+@SuperSandro2000  I tried to go deep into the logs but didn't get anywhere. Are these just incidental failures because I added a new license?
