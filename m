@@ -1,216 +1,89 @@
 From: "Andreas" <andreymockba@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/telemt: init module
-Date: Sat, 28 Mar 2026 01:18:04 +0000
-Message-ID: <504272.patch.ea29459aebdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/telemt: add openFirewall option
+Date: Sat, 28 Mar 2026 01:18:05 +0000
+Message-ID: <504272.patch.ced5ef8313b2@nixpkgs.nixlore.dev>
 In-Reply-To: <504272@nixpkgs.nixlore.dev>
 References: <504272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272/commits/ea29459aebdd1dd7dc03ca2cdf5871166285d46a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272/commits/ced5ef8313b2e8bd51fcee988e49c31832875967
 X-GitHub-Login: C0BECTb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/networking/telemt.nix | 178 +++++++++++++++++++
- 2 files changed, 179 insertions(+)
- create mode 100644 nixos/modules/services/networking/telemt.nix
+ nixos/modules/services/networking/telemt.nix | 39 +++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index df81fa95aca2..d00cb7799405 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1411,6 +1411,7 @@
-   ./services/networking/tcpcrypt.nix
-   ./services/networking/teamspeak3.nix
-   ./services/networking/technitium-dns-server.nix
-+  ./services/networking/telemt.nix
-   ./services/networking/teleport.nix
-   ./services/networking/tetrd.nix
-   ./services/networking/tftpd.nix
 diff --git a/nixos/modules/services/networking/telemt.nix b/nixos/modules/services/networking/telemt.nix
-new file mode 100644
-index 000000000000..e77fffd8db02
---- /dev/null
+index e77fffd8db02..34b1771492b3 100644
+--- a/nixos/modules/services/networking/telemt.nix
 +++ b/nixos/modules/services/networking/telemt.nix
-@@ -0,0 +1,178 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+@@ -88,6 +88,19 @@ in
+           See the [upstream example](https://github.com/telemt/telemt/blob/main/config.toml).
+         '';
+       };
 +
-+let
-+  cfg = config.services.telemt;
-+
-+  # TOML format generator for type-safe serialization of Nix attribute sets.
-+  configFormat = pkgs.formats.toml { };
-+
-+  # Resolves the mutually exclusive 'settings' and 'configFile' options
-+  # into a single path to be used by the service.
-+  effectiveConfigFile =
-+    if cfg.configFile != null then
-+      cfg.configFile
-+    else
-+      configFormat.generate "telemt-config.toml" cfg.settings;
-+in
-+
-+{
-+  options = {
-+    services.telemt = {
-+      enable = lib.mkEnableOption "Telemt - MTProxy for Telegram on Rust + Tokio";
-+
-+      package = lib.mkPackageOption pkgs "telemt" { };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.submodule {
-+          freeformType = configFormat.type;
-+        };
-+        default = { };
-+        example = {
-+          general = {
-+            use_middle_proxy = false;
-+            log_level = "normal";
-+          };
-+          general.modes = {
-+            classic = false;
-+            secure = false;
-+            tls = true;
-+          };
-+          general.links = {
-+            show = "*";
-+          };
-+          server = {
-+            port = 443;
-+            listen_addr_ipv4 = "0.0.0.0";
-+            listen_addr_ipv6 = "::";
-+            proxy_protocol = false;
-+          };
-+          server.api = {
-+            enabled = true;
-+            listen = "0.0.0.0:9091";
-+          };
-+          censorship = {
-+            tls_domain = "petrovich.ru";
-+            mask = true;
-+          };
-+          access = {
-+            users = {
-+              hello = "00000000000000000000000000000000";
-+            };
-+          };
-+        };
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
 +        description = ''
-+          Telemt configuration as a Nix attribute set.
++          Whether to automatically open the firewall for Telemt.
++          Opens the data-plane MTProto TCP port based on the `services.telemt.settings.server.port`.
 +
-+          **Warning:** Secrets are stored world-readable in the Nix store.
-+
-+          Mutually exclusive with `services.telemt.configFile`.
-+          See the [upstream documentation](https://github.com/telemt/telemt/blob/main/docs/CONFIG_PARAMS.en.md) for available parameters.
++          Does not work with `services.telemt.configFile`.
++          When using an external config file, the port is not known to NixOS, so the firewall cannot be configured automatically.
++          Use `networking.firewall.allowedTCPPorts` manually in this case.
 +        '';
 +      };
-+
-+      configFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/etc/secrets/telemt/config.toml";
-+        description = ''
-+          Path to an existing Telemt configuration file in TOML format.
-+
-+          Use this for secrets management outside the Nix store.
-+
-+          Mutually exclusive with `services.telemt.settings`.
-+          See the [upstream example](https://github.com/telemt/telemt/blob/main/config.toml).
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+
-+    assertions = [
+     };
+   };
+ 
+@@ -102,6 +115,26 @@ in
+             - Set `services.telemt.configFile` with path to external TOML file.
+         '';
+       }
 +      {
-+        assertion = (cfg.settings != { }) != (cfg.configFile != null);
++        assertion = !cfg.openFirewall || cfg.configFile == null;
 +        message = ''
-+          Provide configuration via exactly one of these methods:
-+            - Set `services.telemt.settings` with Nix attribute set, or
-+            - Set `services.telemt.configFile` with path to external TOML file.
++          `services.telemt.openFirewall` cannot be used with `services.telemt.configFile`.
++          When using an external config file, the port is not known to NixOS, so the firewall cannot be configured automatically.
++
++          Either:
++            - Use `services.telemt.settings` with `services.telemt.settings.server.port` set and remove `services.telemt.configFile`, or
++            - Disable `services.telemt.openFirewall` and configure `networking.firewall.allowedTCPPorts` manually.
 +        '';
 +      }
-+    ];
++      {
++        assertion =
++          cfg.openFirewall && cfg.configFile == null && cfg.settings ? server && cfg.settings.server ? port;
++        message = ''
++          `services.telemt.openFirewall` requires `services.telemt.settings.server.port` to be set.
 +
-+    systemd.services.telemt = {
-+      description = "Telemt MTProxy Server";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
++          When opening the firewall automatically, the port must be specified in the Nix configuration.
++        '';
++      }
+     ];
+ 
+     systemd.services.telemt = {
+@@ -112,7 +145,7 @@ in
+       serviceConfig = {
+         Type = "simple";
+         Restart = "on-failure";
+-        RestartSec = "5s";
++        RestartSec = "5";
+ 
+         DynamicUser = true;
+ 
+@@ -169,6 +202,10 @@ in
+         SystemCallArchitectures = "native";
+       };
+     };
 +
-+      serviceConfig = {
-+        Type = "simple";
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-+
-+        DynamicUser = true;
-+
-+        LoadCredential = "config.toml:${effectiveConfigFile}";
-+
-+        RuntimeDirectory = "telemt";
-+        RuntimeDirectoryMode = "0700";
-+
-+        WorkingDirectory = "/run/telemt";
-+
-+        # Resource limits.
-+        LimitNOFILE = 1048576;
-+        LimitNPROC = 512;
-+        LimitCORE = 0;
-+
-+        ExecStart = "${lib.getExe cfg.package} /run/credentials/telemt.service/config.toml";
-+
-+        # Security hardening.
-+        NoNewPrivileges = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectControlGroups = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        RestrictSUIDSGID = true;
-+        RestrictRealtime = true;
-+        RestrictNamespaces = true;
-+        RemoveIPC = true;
-+        UMask = "0077";
-+
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+
-+        SystemCallFilter = [
-+          "@system-service"
-+        ];
-+
-+        SystemCallArchitectures = "native";
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    c0bectb
-+    r4v3n6101
-+  ];
-+}
++    networking.firewall.allowedTCPPorts = lib.optional (
++      cfg.openFirewall && cfg.configFile == null && cfg.settings ? server && cfg.settings.server ? port
++    ) cfg.settings.server.port;
+   };
+ 
+   meta.maintainers = with lib.maintainers; [
