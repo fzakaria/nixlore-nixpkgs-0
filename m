@@ -1,29 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 1.13.0 -> 1.14.1
-Date: Sat, 28 Mar 2026 11:57:47 +0000
-Message-ID: <502650.rc3004751869@nixpkgs.nixlore.dev>
-In-Reply-To: <502650.rc2980251636@nixpkgs.nixlore.dev>
-References: <502650@nixpkgs.nixlore.dev> <502650.rc2980251636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyperv-guest: add GPU-PV (dxgkrnl) support
+Date: Sat, 28 Mar 2026 14:31:05 +0000
+Message-ID: <502687.c4148174395@nixpkgs.nixlore.dev>
+In-Reply-To: <502687@nixpkgs.nixlore.dev>
+References: <502687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#discussion_r3004751869
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502687#issuecomment-4148174395
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
-> @@ -2,37 +2,93 @@
-> [...]
-> +        runHook postBuild
-> +      '';
-> +
-> +      installPhase = ''
-> +        runHook preInstall
-> +
-> +        mkdir -p "$out"
-> +        cp -r '${ui.pnpmRoot}/${ui.distRoot}' "$out"
+Accidentally, I would have a use case for this in my homelab!
 
-I don't see any problems.  You can always ignore space when viewing diff.
+So I might be a bit biased, but I don't see anything wrong with pulling those patches from github:staralt/dxgkrnl-dkms - after all, if it stops working and there's nobody to carry the torch, we can just drop it from NixOS, like we do with other packages.
 
-Whether to use `finalAttrs.finalPackage.passthru` or `finalAttrs.passthru` is a separate question.
+I do agree it would be better if this was natively supported by Microsoft - but if it works, it works, and nobody's obligated to use this, it's opt-in.
+
+I'll try to find some time to test it tomorrow!
