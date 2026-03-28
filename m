@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.11.2 -> 3.12.2
-Date: Sat, 28 Mar 2026 06:31:06 +0000
-Message-ID: <503304.c4147382015@nixpkgs.nixlore.dev>
-In-Reply-To: <503304@nixpkgs.nixlore.dev>
-References: <503304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcvideocacher: init at 2026.4.4
+Date: Sat, 28 Mar 2026 07:14:16 +0000
+Message-ID: <503358.rc3004425021@nixpkgs.nixlore.dev>
+In-Reply-To: <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
+References: <503358@nixpkgs.nixlore.dev> <503358.patch.f419f35cff24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503304#issuecomment-4147382015
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503358#discussion_r3004425021
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #504296
+> diff --git a/pkgs/by-name/vr/vrcvideocacher/package.nix b/pkgs/by-name/vr/vrcvideocacher/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  makeDesktopItem,
+> +  icoutils,
+> +
+> +  ffmpeg,
+> +  yt-dlp,
+> +  deno,
+> +}:
+> +buildDotnetModule rec {
+
+Use `finalAttrs`.
