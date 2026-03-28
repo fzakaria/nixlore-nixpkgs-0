@@ -1,27 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2026-03-15
-Date: Sat, 28 Mar 2026 20:14:30 +0000
-Message-ID: <504411.rc3005267381@nixpkgs.nixlore.dev>
-In-Reply-To: <504411.patch.01f56714cdc9@nixpkgs.nixlore.dev>
-References: <504411@nixpkgs.nixlore.dev> <504411.patch.01f56714cdc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.10.3 -> 9.10.4
+Date: Sat, 28 Mar 2026 20:16:57 +0000
+Message-ID: <504425.c4148742101@nixpkgs.nixlore.dev>
+In-Reply-To: <504425@nixpkgs.nixlore.dev>
+References: <504425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504411#discussion_r3005267381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504425#issuecomment-4148742101
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/holo-cli/package.nix b/pkgs/by-name/ho/holo-cli/package.nix
-> @@ -2,26 +2,52 @@
-> [...]
-> +      url = "https://github.com/holo-routing/holo-cli/commit/8e282c056f7d3cc00c1f1b544659f94c150e72e9.patch?full_index=1";
-> +      hash = "sha256-/Gw4ilFjfsMNS4em21Lkf4OmyjU0xHAKfmAXS6i320E=";
-> +    })
-> +  ];
-> +
-> +  cargoHash = "sha256-77aUfXcnVQLVEKQuUdBZ4k5/3rOoe9PvGC0AlJS0UJc=";
-> +
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+## `nixpkgs-review` result
 
-Can we rather make the patch conditional on darwin instead? Also can we use pkg-config easily?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504425`
+Commit: [`cd9efb1eea3f84f35dc680924fb782613a5da54e`](https://github.com/NixOS/nixpkgs/commit/cd9efb1eea3f84f35dc680924fb782613a5da54e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd9efb1eea3f84f35dc680924fb782613a5da54e..pull/504425/head))
+Merge: [`96c82492afecb9961b050512cafa4a7a3312e96e`](https://github.com/NixOS/nixpkgs/commit/96c82492afecb9961b050512cafa4a7a3312e96e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/23693386765
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- authentik
+- python313Packages.twilio
+- python313Packages.twilio.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- authentik
+- python313Packages.twilio
+- python313Packages.twilio.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.twilio
+- python313Packages.twilio.dist
