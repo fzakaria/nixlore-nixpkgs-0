@@ -1,93 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mftrace: patch for GCC15 to fix linux build
-Date: Sat, 28 Mar 2026 03:00:02 +0000
-Message-ID: <503280.c4146468026@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 03:00:03 +0000
+Message-ID: <503280.r4024615810@nixpkgs.nixlore.dev>
 In-Reply-To: <503280@nixpkgs.nixlore.dev>
 References: <503280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503280#issuecomment-4146468026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503280#pullrequestreview-4024615810
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 503280`
-Commit: [`9fd154c7a912aa44ebb78b1672421fff9169779e`](https://github.com/NixOS/nixpkgs/commit/9fd154c7a912aa44ebb78b1672421fff9169779e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9fd154c7a912aa44ebb78b1672421fff9169779e..pull/503280/head))
-Merge: [`cd34b9fae8fc1f26a7660250689b8ec34c0d0e77`](https://github.com/NixOS/nixpkgs/commit/cd34b9fae8fc1f26a7660250689b8ec34c0d0e77)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/23675918125
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-503280-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/h3bwl301k84sxgk8mjwc8a3dxhxy440h-mftrace-1.2.20
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-503280-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/j1qb3r6cj48q6mmr4aighmp6ddxy07i2-mftrace-1.2.20
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-503280-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/9767pjq75y6qc6d0rjzl9mm0c510dccq-mftrace-1.2.20
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-503280-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/ps4bdr32wij7rm3xkmykwrpfqgrh11jq-mftrace-1.2.20
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mftrace
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mftrace
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mftrace
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mftrace
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
