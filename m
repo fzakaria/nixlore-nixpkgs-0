@@ -1,55 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.torchaudio: skip failing tests on aarch64-linux
-Date: Sat, 28 Mar 2026 10:37:36 +0000
-Message-ID: <504339.patch.17be5665a543@nixpkgs.nixlore.dev>
-In-Reply-To: <504339@nixpkgs.nixlore.dev>
-References: <504339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jaq: 2.3.0 -> 3.0.0
+Date: Sat, 28 Mar 2026 10:39:03 +0000
+Message-ID: <504340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504339/commits/17be5665a543223a05b082058fe306873a2226f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504340
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torchaudio/default.nix           | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index 0c27475e7706..3ccc529f35a5 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -68,6 +69,11 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     #   RuntimeError: Test is known to fail for Python 3.10, disabling for now
-     #   See: https://github.com/pytorch/audio/pull/2224#issuecomment-1048329450
-     TORCHAUDIO_TEST_ALLOW_SKIP_IF_ON_PYTHON_310 = true;
-+
-+    # Fails on aarch64-linux with:
-+    #   RuntimeError: `fbgemm` is not available
-+    TORCHAUDIO_TEST_ALLOW_SKIP_IF_NO_QUANTIZATION =
-+      stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
-   };
- 
-   build-system = [
-@@ -116,6 +122,13 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
- 
-     # Very long to run
-     "AutogradCPUTest"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # AssertionError: Tensor-likes are not close!
-+    "test_batch_inverse_spectrogram"
-+    "test_batch_pitch_shift"
-+    "test_batch_spectrogram"
-+    "test_griffinlim_0_99"
-   ];
- 
-   passthru.gpuCheck = torchaudio.overridePythonAttrs (old: {
+## Things done
+
+Diff: https://github.com/01mf02/jaq/compare/v2.3.0...v3.0.0
+Changelog: https://github.com/01mf02/jaq/releases/tag/v3.0.0
+
+cc @siraben @eljamm @ethancedwards8 @phanirithvij @Prince213 @wegank
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504340
+base-commit: fcf3b4f4187de5284f187f9d276513aff9346cad
