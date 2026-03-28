@@ -1,58 +1,61 @@
-From: "Marker06" <linuxenjoyerFI@proton.me>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] extract-xiso: init at 202505152050
-Date: Sat, 28 Mar 2026 05:43:55 +0000
-Message-ID: <504292.patch.47f8355c8a0b@nixpkgs.nixlore.dev>
-In-Reply-To: <504292@nixpkgs.nixlore.dev>
-References: <504292@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kotatogram-desktop -> tg_owt
+Date: Sat, 28 Mar 2026 05:48:46 +0000
+Message-ID: <504273.c4147287407@nixpkgs.nixlore.dev>
+In-Reply-To: <504273@nixpkgs.nixlore.dev>
+References: <504273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292/commits/47f8355c8a0b2e4084f89c581e12bd8971676cdd
-X-GitHub-Login: Marker06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504273#issuecomment-4147287407
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/extract-xiso/package.nix | 33 ++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ex/extract-xiso/package.nix
-
-diff --git a/pkgs/by-name/ex/extract-xiso/package.nix b/pkgs/by-name/ex/extract-xiso/package.nix
-new file mode 100644
-index 000000000000..c8b6f4bea091
---- /dev/null
-+++ b/pkgs/by-name/ex/extract-xiso/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "extract-xiso";
-+  version = "202505152050";
-+
-+  src = fetchFromGitHub {
-+    owner = "XboxDev";
-+    repo = "extract-xiso";
-+    tag = "build-${finalAttrs.version}";
-+    hash = "sha256-KZxnS63MhpmzwxCPFi+op5l/vM6P9GYc+SXmNFmEyc8=";
-+  };
-+
-+  buildInputs = [ cmake ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Command line utility created by in to allow the creation, modification, and extraction of XISOs (Xbox ISOs)";
-+    homepage = "https://github.com/XboxDev/extract-xiso";
-+    license = lib.licenses.bsdOriginal;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      Marker06
-+    ];
-+  };
-+
-+})
+Looks like we don't need to override `tg_owt` in this package any longer (i.e. we should remove [this](https://github.com/NixOS/nixpkgs/blob/687fa2001f9ac53c4d7bafa21d4db8fdbbea632c/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix#L22-L46)). Relatedly, https://github.com/NixOS/nixpkgs/pull/503544 fixes this issue if we stop the override. There is another issue that crops up:
+```
+error: Cannot build '/nix/store/gxm2h6n6b8kxhwy0vsr0k8idd308lj77-kotatogram-desktop-unwrapped-1.4.9-unstable-2024-09-27.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/cla2n36c9kj2xlq2pdzwxrrfcavcxy29-kotatogram-desktop-unwrapped-1.4.9-unstable-2024-09-27
+       Last 25 log lines:
+       >       |     ^~~~~~~~~~~
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1035:5: note: template argument deduction/substitution failed:
+       > /build/source/Telegram/ThirdParty/tgcalls/tgcalls/StaticThreads.cpp:139:74: error: template argument 1 is invalid
+       >   139 |   static std::shared_ptr<Threads> threads = std::make_shared<ThreadsImpl>(0);
+       >       |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1051:5: note: candidate 3: 'template<class _Tp> std::shared_ptr<std::_UnboundedArray<_Tp> > std::make_shared(size_t, remove_extent_t<_Iter>&)'
+       >  1051 |     make_shared(size_t __n, const remove_extent_t<_Tp>& __u)
+       >       |     ^~~~~~~~~~~
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1051:5: note: candidate expects 2 arguments, 1 provided
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1078:5: note: candidate 4: 'template<class _Tp> std::shared_ptr<std::_BoundedArray<_Tp> > std::make_shared()'
+       >  1078 |     make_shared()
+       >       |     ^~~~~~~~~~~
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1078:5: note: candidate expects 0 arguments, 1 provided
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1093:5: note: candidate 5: 'template<class _Tp> std::shared_ptr<std::_BoundedArray<_Tp> > std::make_shared(remove_extent_t<_Iter>&)'
+       >  1093 |     make_shared(const remove_extent_t<_Tp>& __u)
+       >       |     ^~~~~~~~~~~
+       > /nix/store/lvwga6ivl1d4lnw0zis9ajs0rqx9gp4i-gcc-15.2.0/include/c++/15.2.0/bits/shared_ptr.h:1093:5: note: template argument deduction/substitution failed:
+       > /build/source/Telegram/ThirdParty/tgcalls/tgcalls/StaticThreads.cpp:139:74: error: template argument 1 is invalid
+       >   139 |   static std::shared_ptr<Threads> threads = std::make_shared<ThreadsImpl>(0);
+       >       |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+       > At global scope:
+       > cc1plus: note: unrecognized command-line option '-Wno-unqualified-std-cast-call' may have been intended to silence earlier diagnostics
+       > cc1plus: note: unrecognized command-line option '-Wno-ambiguous-reversed-operator' may have been intended to silence earlier diagnostics
+       > cc1plus: note: unrecognized command-line option '-Wno-deprecated-volatile' may have been intended to silence earlier diagnostics
+       > ninja: build stopped: subcommand failed.
+```
+It looks like one of the submodules in `tdesktop` needs to get patched. https://github.com/TelegramMessenger/tgcalls/pull/50 fixes a similar issue. I think the patch is as follows, but it's not straightforward to me how to patch `telegram-desktop-unwrapped` and I can't get back to this for a few days.
+```diff
+diff --git a/tgcalls/StaticThreads.cpp b/tgcalls/StaticThreads.cpp
+index db11059..af9223c 100644
+--- a/tgcalls/StaticThreads.cpp
++++ b/tgcalls/StaticThreads.cpp
+@@ -5,6 +5,7 @@
+ 
+ #include <mutex>
+ #include <algorithm>
++#include <thread>
+ 
+ namespace tgcalls {
+```
