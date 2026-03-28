@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Fri, 27 Mar 2026 14:50:19 +0000
-Message-ID: <446307.c4143167371@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 14:57:08 +0000
+Message-ID: <446307.c4148214729@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4143167371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4148214729
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@eihqnh ok, _now_ it should work:
 
-https://discourse.nixos.org/t/how-to-set-permissions-to-binary-in-a-package-crowdsec-without-dynamiuser/76659/4
+https://github.com/user-attachments/assets/52f0021d-f6b3-4678-b60b-d3fa63e60780
