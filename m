@@ -1,48 +1,18 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cq: 2024.06.24-12.10 -> 2026.01.09-17.19
-Date: Sat, 28 Mar 2026 10:41:23 +0000
-Message-ID: <504338.c4147826026@nixpkgs.nixlore.dev>
-In-Reply-To: <504338@nixpkgs.nixlore.dev>
-References: <504338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: fetch upstream patch to allow gcc 14 with cuda 12.9
+Date: Sat, 28 Mar 2026 10:42:29 +0000
+Message-ID: <504339.r4025464733@nixpkgs.nixlore.dev>
+In-Reply-To: <504339@nixpkgs.nixlore.dev>
+References: <504339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504338#issuecomment-4147826026
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504339#pullrequestreview-4025464733
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 504338`
-Commit: [`048af6100f1c7a105cf4393568fec7ef83e62315`](https://github.com/NixOS/nixpkgs/commit/048af6100f1c7a105cf4393568fec7ef83e62315) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/048af6100f1c7a105cf4393568fec7ef83e62315..pull/504338/head))
-Merge: [`7afcb8c019d38ae14c109eaec6bc96b6b93507bb`](https://github.com/NixOS/nixpkgs/commit/7afcb8c019d38ae14c109eaec6bc96b6b93507bb)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/23683335570
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cq
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cq
+The PR's base branch is set to `master`, and this PR causes 573 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
