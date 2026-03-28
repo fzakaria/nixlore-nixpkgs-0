@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canaille: 0.2.2 -> 0.2.3
-Date: Sat, 28 Mar 2026 10:16:47 +0000
-Message-ID: <504336.patch.30dfa083cbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <504336@nixpkgs.nixlore.dev>
-References: <504336@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kotatogram-desktop -> tg_owt
+Date: Sat, 28 Mar 2026 10:22:43 +0000
+Message-ID: <504273.c4147793135@nixpkgs.nixlore.dev>
+In-Reply-To: <504273@nixpkgs.nixlore.dev>
+References: <504273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504336/commits/30dfa083cbc73b67e631becd5b30ac26cf3180b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504273#issuecomment-4147793135
+X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/canaille/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh yeah, I've removed those patches in the last update of `tg_owt`, but didn't know they're needed for this fork.
+Since the last commit to Kotatogram repository was 2 years ago and because of
+> tg_owt's master tracks WebRTC from Chromium 123 while Kotatogram is still based on tdesktop version that was using tgcalls/tg_owt tracking WebRTC from Chromium 108.
 
-diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
-index bfe44f1752c0..1701a687fcb9 100644
---- a/pkgs/by-name/ca/canaille/package.nix
-+++ b/pkgs/by-name/ca/canaille/package.nix
-@@ -12,14 +12,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "canaille";
--  version = "0.2.2";
-+  version = "0.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "yaal";
-     repo = "canaille";
-     tag = version;
--    hash = "sha256-hJt2BU8Z0XF94skgK5x1TJUZ9bwEt+VJvaeLLyykpsE=";
-+    hash = "sha256-kBbkqoXyGO238EArwYyjO46Kk5SkfP31Dc51qglLmqQ=";
-   };
- 
-   build-system = with python.pkgs; [
+I think it'd be reasonable to just keep `tg_owt-0-unstable-2024-06-15` and add those patches back for this override.
+Shall I do that?
