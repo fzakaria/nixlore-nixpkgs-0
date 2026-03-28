@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mosquitto: use uid/gid instead of user/group
-Date: Fri, 27 Mar 2026 23:08:41 +0000
-Message-ID: <474136.closed.1774652921@nixpkgs.nixlore.dev>
-In-Reply-To: <474136@nixpkgs.nixlore.dev>
-References: <474136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver10: init at 10.2.1
+Date: Sat, 28 Mar 2026 21:57:29 +0000
+Message-ID: <474177.c4148887913@nixpkgs.nixlore.dev>
+In-Reply-To: <474177@nixpkgs.nixlore.dev>
+References: <474177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474177#issuecomment-4148887913
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased onto current master, squashed into a single commit, and addressed nix-idiomatic issues:
+
+- Switched from `rec` to `finalAttrs` pattern
+- Fixed `pname` to `"trafficserver10"` to match by-name directory
+- Removed redundant `outputs = [ "out" ]`
+- Removed verbose header comments (not idiomatic for nixpkgs)
+- Verified 10.1.1 is still the latest upstream release
+- Passes `nixfmt --check` and `nix-instantiate --parse`
