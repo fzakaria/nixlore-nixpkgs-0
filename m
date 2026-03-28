@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: fix build on Darwin with CGO_ENABLED=0 and Go 1.26
-Date: Sat, 28 Mar 2026 05:45:05 +0000
-Message-ID: <503298.closed.1774676705@nixpkgs.nixlore.dev>
-In-Reply-To: <503298@nixpkgs.nixlore.dev>
-References: <503298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.11.2 -> 3.12.2
+Date: Sat, 28 Mar 2026 06:31:06 +0000
+Message-ID: <503304.c4147382015@nixpkgs.nixlore.dev>
+In-Reply-To: <503304@nixpkgs.nixlore.dev>
+References: <503304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503298
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503304#issuecomment-4147382015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.11`:
+- #504296
