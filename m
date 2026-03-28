@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.mypy-boto3-logs: 1.42.60 -> 1.42.77
-Date: Sat, 28 Mar 2026 16:39:57 +0000
-Message-ID: <504410.patch.c57736e82e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.mypy-boto3-mediapackagev2: 1.42.12 -> 1.42.75
+Date: Sat, 28 Mar 2026 16:39:58 +0000
+Message-ID: <504410.patch.14d09662bf91@nixpkgs.nixlore.dev>
 In-Reply-To: <504410@nixpkgs.nixlore.dev>
 References: <504410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504410/commits/c57736e82e6ea256e8cc11453cce14304fcba1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504410/commits/14d09662bf91f48dbe5b52df0c3a46534e09d0fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 4270aa05f406..87541cf47685 100644
+index 87541cf47685..57edfc2888c3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -806,8 +806,8 @@ in
-       "sha256-VGQzgnrUynTDjfYpEk+FR+PrljbULl0UpbeqbaPKqSc=";
+@@ -874,8 +874,8 @@ in
+       "sha256-ZbxRVZaTcS4k2d0+qAT8GOK5tieYduZ4FqXd/k+CElk=";
  
-   mypy-boto3-logs =
--    buildMypyBoto3Package "logs" "1.42.60"
--      "sha256-CBENMtkzLXqgjCy6D1w4E+0b63TGgudAdRn+Tz0bK/8=";
-+    buildMypyBoto3Package "logs" "1.42.77"
-+      "sha256-2SCge72wHVg5703SucdtTdadJn9fnbnxiz8NhDXAWB0=";
+   mypy-boto3-mediapackagev2 =
+-    buildMypyBoto3Package "mediapackagev2" "1.42.12"
+-      "sha256-29Et9fpHzmYz9kL9us/x9Tt8Nq7WQC3UWb5jBmPUOUI=";
++    buildMypyBoto3Package "mediapackagev2" "1.42.75"
++      "sha256-vNcG4lHCHnbdMiZH42WWTcKWocAW0KHx4IPyLVEa6a4=";
  
-   mypy-boto3-lookoutequipment =
-     buildMypyBoto3Package "lookoutequipment" "1.42.3"
+   mypy-boto3-mediastore =
+     buildMypyBoto3Package "mediastore" "1.42.3"
