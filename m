@@ -1,72 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.40.0 -> 0.41.0
-Date: Sat, 28 Mar 2026 22:06:53 +0000
-Message-ID: <504378.c4148901080@nixpkgs.nixlore.dev>
-In-Reply-To: <504378@nixpkgs.nixlore.dev>
-References: <504378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: support old CPUs for 2.4.0+
+Date: Sat, 28 Mar 2026 22:07:47 +0000
+Message-ID: <504426.rc3005387527@nixpkgs.nixlore.dev>
+In-Reply-To: <504426.rc3005378589@nixpkgs.nixlore.dev>
+References: <504426@nixpkgs.nixlore.dev> <504426.rc3005378589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504378#issuecomment-4148901080
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504426#discussion_r3005387527
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+> @@ -63,6 +63,10 @@ buildPythonPackage (finalAttrs: {
+>        --replace-fail '/bin/true' '${lib.getExe' coreutils "true"}'
+>    '';
+>  
+> +  mesonFlags = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'll add the comment.
 
-Command: `nixpkgs-review pr 504378`
-Commit: `4254e3aa7c24c9b96961ce53f3cc4f7458a995d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python314Packages.ducc0
-- python314Packages.ducc0.dist
-- python314Packages.nifty8
-- python314Packages.nifty8.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python314Packages.ducc0
-- python314Packages.ducc0.dist
-- python314Packages.nifty8
-- python314Packages.nifty8.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python314Packages.ducc0
-- python314Packages.ducc0.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python314Packages.ducc0
-- python314Packages.ducc0.dist
-- python314Packages.nifty8
-- python314Packages.nifty8.dist
+I originally looked around `hostPlatform` and other options to see if we could see that, but I don't see anything. Are you aware of how to access info like that?
