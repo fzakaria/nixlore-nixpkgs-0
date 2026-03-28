@@ -1,21 +1,18 @@
-From: "gabschne" <gabschne@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nordvpn: init at 5.2.0, maintainers: add different-error
-Date: Sat, 28 Mar 2026 09:42:53 +0000
-Message-ID: <477174.c4147730057@nixpkgs.nixlore.dev>
-In-Reply-To: <477174@nixpkgs.nixlore.dev>
-References: <477174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
+Date: Sat, 28 Mar 2026 21:57:17 +0000
+Message-ID: <477199.c4148887487@nixpkgs.nixlore.dev>
+In-Reply-To: <477199@nixpkgs.nixlore.dev>
+References: <477199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477174#issuecomment-4147730057
-X-GitHub-Login: gabschne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-4148887487
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it as well, along with a few of the other features like the kill switch, and they work as expected for me.
+Addressed @SuperSandro2000's review feedback, rebased, and squashed into a single commit. Changes applied:
 
-Would be really cool if this could be merged soon; I've been eagerly waiting for an official NordVPN package integration ever since the first PR.
-
-A big thank you to @different-error and all the other folks from Nix!
-
-Btw. [nordvpn-linux version 4.5.0 has been released](https://github.com/NordSecurity/nordvpn-linux/releases/tag/4.5.0), featuring NetworkManager integration.
+- Replaced shell-level binary install with Nix-level `if stdenv.hostPlatform.isDarwin` to prevent silent failure
+- Verified all other suggestions were already applied (udev rule as file, platform `throw`, `sharedLibrary` extension, qmake hook, simplified firmware/icon install, maintainer)
