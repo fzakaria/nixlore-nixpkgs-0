@@ -1,48 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.losant-rest: 2.1.3 -> 2.1.4
-Date: Sat, 28 Mar 2026 22:06:15 +0000
-Message-ID: <504509.patch.3c44c722b4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] identity: 25.10.1 -> 26.03
+Date: Sat, 28 Mar 2026 22:06:16 +0000
+Message-ID: <504509.patch.3ce568b26a90@nixpkgs.nixlore.dev>
 In-Reply-To: <504509@nixpkgs.nixlore.dev>
 References: <504509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/3c44c722b4b568056ffd6aa781d2d1e831d24c87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/3ce568b26a90e8360f93535b2f1cff6be2f888e0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/losant-rest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://gitlab.gnome.org/YaLTeR/identity/-/releases/v26.03
 
-diff --git a/pkgs/development/python-modules/losant-rest/default.nix b/pkgs/development/python-modules/losant-rest/default.nix
-index e841c1b83c90..80520dd4c6bc 100644
---- a/pkgs/development/python-modules/losant-rest/default.nix
-+++ b/pkgs/development/python-modules/losant-rest/default.nix
-@@ -10,14 +10,14 @@
+diff: https://gitlab.gnome.org/YaLTeR/identity/-/compare/v25.10.1...v26.03
+---
+ pkgs/by-name/id/identity/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
+index 761d26f02dec..3e636485fb7c 100644
+--- a/pkgs/by-name/id/identity/package.nix
++++ b/pkgs/by-name/id/identity/package.nix
+@@ -27,21 +27,27 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "losant-rest";
--  version = "2.1.3";
-+  version = "2.1.4";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "identity";
+-  version = "25.10.1";
++  version = "26.03";
  
-   src = fetchFromGitHub {
-     owner = "Losant";
-     repo = "losant-rest-python";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
+     repo = "identity";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-aIp1Rh91J78v6HoA8FPtI6xrr7Ld4sf1VRk/EP1Y5vg=";
-+    hash = "sha256-51HzUrKBUwgXDSCV+iAtEBLLMl0yV5KVHYHTy+u5TAI=";
+-    hash = "sha256-ThccOze4BkqAprk1Yt+Ughts0DFbBwLDYd4iE8ZMwxo=";
++    hash = "sha256-CVSUk0xhfsMM47L0BVQj69Jw2MhsElBI3mxETCWBqcU=";
    };
  
-   build-system = [ setuptools ];
-@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Python module for consuming the Losant IoT Platform API";
-     homepage = "https://github.com/Losant/losant-rest-python";
--    changelog = "https://github.com/Losant/losant-rest-python/releases/tag/v${finalAttrs.src.tag}";
-+    changelog = "https://github.com/Losant/losant-rest-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Do+20wh9F8xE+fA9Sg+8uyRojOF7Ih4taL/pZszU6xc=";
++    hash = "sha256-AuIAfk6BipUHkIfRiLJf0tjadVxsEIKKvpZgKA11oJE=";
    };
+ 
++  # The crate can't find our provided gstreamer-gl-egl-1.0.pc in the PKG_CONFIG_PATH otherwise.
++  postPatch = ''
++    substituteInPlace $cargoDepsCopy/*/gstreamer-gl-egl-sys-*/Cargo.toml \
++      --replace-fail 'gstreamer-gl-egl-1.0' 'gstreamer-gl-1.0'
++  '';
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
