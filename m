@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.53.1 -> 0.55.0
-Date: Fri, 27 Mar 2026 01:19:44 +0000
-Message-ID: <497860.c4139382331@nixpkgs.nixlore.dev>
-In-Reply-To: <497860@nixpkgs.nixlore.dev>
-References: <497860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.10 -> 2.7.4
+Date: Sat, 28 Mar 2026 15:01:12 +0000
+Message-ID: <497960.merged.1774710072@nixpkgs.nixlore.dev>
+In-Reply-To: <497960@nixpkgs.nixlore.dev>
+References: <497960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497860#issuecomment-4139382331
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/503916
+Merged into master as 73f0991bf391b257e98125272bf3f43ea6aec1c7.
