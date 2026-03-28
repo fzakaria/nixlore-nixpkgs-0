@@ -1,194 +1,77 @@
-From: "K900" <me@0upti.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixos/{pipewire,wireplumber}: add LADSPA plugin path setup
+Subject: [PATCH 0/2] nixos: completely remove systemd-udev-settle.service
 Date: Sat, 28 Mar 2026 22:05:52 +0000
-Message-ID: <504509.patch.d2bd7d91e06c@nixpkgs.nixlore.dev>
-In-Reply-To: <504509@nixpkgs.nixlore.dev>
-References: <504509@nixpkgs.nixlore.dev>
+Message-ID: <504510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/d2bd7d91e06c502ff696745b1ebdc04c0ab7dd8e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504510
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/desktops/pipewire/pipewire.nix   | 45 ++++++++++---
- .../desktops/pipewire/wireplumber.nix         | 66 +++++++++++++------
- 2 files changed, 81 insertions(+), 30 deletions(-)
+This service is essentially a random sleep() call that old software that is unable to properly handle modern hardware initialisation being asynchronous can use to *mostly* get by.
 
-diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-index 77cdfa9a573e..4449c273c7ec 100644
---- a/nixos/modules/services/desktops/pipewire/pipewire.nix
-+++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
-@@ -83,6 +83,21 @@ let
-     paths = cfg.extraLv2Packages ++ requiredLv2Packages;
-     pathsToLink = [ "/lib/lv2" ];
-   };
-+
-+  requiredLadspaPackages = flatten (
-+    concatMap (p: attrByPath [ "passthru" "requiredLadspaPackages" ] [ ] p) configPackages
-+  );
-+
-+  ladspaPlugins = pkgs.buildEnv {
-+    name = "pipewire-ladspa-plugins";
-+    paths = cfg.extraLadspaPackages ++ requiredLadspaPackages;
-+    pathsToLink = [ "/lib/ladspa" ];
-+  };
-+
-+  pluginsEnv = {
-+    LV2_PATH = "${lv2Plugins}/lib/lv2";
-+    LADSPA_PATH = "${ladspaPlugins}/lib/ladspa";
-+  };
- in
- {
-   meta.teams = [ teams.freedesktop ];
-@@ -286,8 +301,8 @@ in
-           List of packages that provide PipeWire configuration, in the form of
-           `share/pipewire/*/*.conf` files.
- 
--          LV2 dependencies will be picked up from config packages automatically
--          via `passthru.requiredLv2Packages`.
-+          LV2/LADSPA dependencies will be picked up from config packages automatically
-+          via `passthru.requiredLv2Packages`/`passthru.requiredLadspaPackages`.
-         '';
-       };
- 
-@@ -306,6 +321,22 @@ in
-           [wiki-filter-chain]: https://docs.pipewire.org/page_module_filter_chain.html
-         '';
-       };
-+
-+      extraLadspaPackages = mkOption {
-+        type = listOf package;
-+        default = [ ];
-+        example = literalExpression "[ pkgs.noisetorch-ladspa ]";
-+        description = ''
-+          List of packages that provide LADSPA plugins in `lib/ladspa` that should
-+          be made available to PipeWire for [filter chains][wiki-filter-chain].
-+
-+          Config packages have their required LADSPA plugins added automatically,
-+          so they don't need to be specified here. Config packages need to set
-+          `passthru.requiredLadspaPackages` for this to work.
-+
-+          [wiki-filter-chain]: https://docs.pipewire.org/page_module_filter_chain.html
-+        '';
-+      };
-     };
-   };
- 
-@@ -366,13 +397,9 @@ in
-     systemd.user.sockets.pipewire.enable = !cfg.systemWide;
-     systemd.user.services.pipewire.enable = !cfg.systemWide;
- 
--    systemd.services.pipewire.environment.LV2_PATH = mkIf cfg.systemWide "${lv2Plugins}/lib/lv2";
--    systemd.user.services.pipewire.environment.LV2_PATH = mkIf (
--      !cfg.systemWide
--    ) "${lv2Plugins}/lib/lv2";
--    systemd.user.services.filter-chain.environment.LV2_PATH = mkIf (
--      !cfg.systemWide
--    ) "${lv2Plugins}/lib/lv2";
-+    systemd.services.pipewire.environment = mkIf cfg.systemWide pluginsEnv;
-+    systemd.user.services.pipewire.environment = mkIf (!cfg.systemWide) pluginsEnv;
-+    systemd.user.services.filter-chain.environment = pluginsEnv;
- 
-     # Mask pw-pulse if it's not wanted
-     systemd.services.pipewire-pulse.enable = cfg.pulse.enable && cfg.systemWide;
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index b8ba4a0a4e77..376cc483e8c6 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -200,8 +200,8 @@ in
-           List of packages that provide WirePlumber configuration, in the form of
-           `share/wireplumber/*/*.conf` files.
- 
--          LV2 dependencies will be picked up from config packages automatically
--          via `passthru.requiredLv2Packages`.
-+          LV2/LADSPA dependencies will be picked up from config packages automatically
-+          via `passthru.requiredLv2Packages`/`passthru.requiredLadspaPackages`.
-         '';
-       };
- 
-@@ -220,6 +220,22 @@ in
-           [wiki-filter-chain]: https://docs.pipewire.org/page_module_filter_chain.html
-         '';
-       };
-+
-+      extraLadspaPackages = mkOption {
-+        type = listOf package;
-+        default = [ ];
-+        example = literalExpression "[ pkgs.noisetorch-ladspa ]";
-+        description = ''
-+          List of packages that provide LADSPA plugins in `lib/ladspa` that should
-+          be made available to WirePlumber for [filter chains][wiki-filter-chain].
-+
-+          Config packages have their required LADSPA plugins added automatically,
-+          so they don't need to be specified here. Config packages need to set
-+          `passthru.requiredLadspaPackages` for this to work.
-+
-+          [wiki-filter-chain]: https://docs.pipewire.org/page_module_filter_chain.html
-+        '';
-+      };
-     };
-   };
- 
-@@ -270,6 +286,25 @@ in
-         paths = cfg.extraLv2Packages ++ requiredLv2Packages;
-         pathsToLink = [ "/lib/lv2" ];
-       };
-+
-+      requiredLadspaPackages = flatten (
-+        concatMap (p: attrByPath [ "passthru" "requiredLadspaPackages" ] [ ] p) configPackages
-+      );
-+
-+      ladspaPlugins = pkgs.buildEnv {
-+        name = "pipewire-ladspa-plugins";
-+        paths = cfg.extraLadspaPackages ++ requiredLadspaPackages;
-+        pathsToLink = [ "/lib/ladspa" ];
-+      };
-+
-+      pluginsEnv = {
-+        XDG_DATA_DIRS = makeSearchPath "share" [
-+          configs
-+          cfg.package
-+        ];
-+        LV2_PATH = "${lv2Plugins}/lib/lv2";
-+        LADSPA_PATH = "${ladspaPlugins}/lib/ladspa";
-+      };
-     in
-     mkIf cfg.enable {
-       assertions = [
-@@ -289,25 +324,14 @@ in
-       systemd.services.wireplumber.wantedBy = [ "pipewire.service" ];
-       systemd.user.services.wireplumber.wantedBy = [ "pipewire.service" ];
- 
--      systemd.services.wireplumber.environment = mkIf pwCfg.systemWide {
--        # Force WirePlumber to use system dbus.
--        DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
--
--        # Make WirePlumber find our config/script files and lv2 plugins required by those
--        # (but also the configs/scripts shipped with WirePlumber)
--        XDG_DATA_DIRS = makeSearchPath "share" [
--          configs
--          cfg.package
--        ];
--        LV2_PATH = "${lv2Plugins}/lib/lv2";
--      };
-+      systemd.services.wireplumber.environment = mkIf pwCfg.systemWide (
-+        pluginsEnv
-+        // {
-+          # Force WirePlumber to use system dbus.
-+          DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
-+        }
-+      );
- 
--      systemd.user.services.wireplumber.environment = mkIf (!pwCfg.systemWide) {
--        XDG_DATA_DIRS = makeSearchPath "share" [
--          configs
--          cfg.package
--        ];
--        LV2_PATH = "${lv2Plugins}/lib/lv2";
--      };
-+      systemd.user.services.wireplumber.environment = mkIf (!pwCfg.systemWide) pluginsEnv;
-     };
- }
+Over the years is has caused so many issues in NixOS, like introducing long delays in the boot process[1], complete deadlocks[2] and even failures when reloading services or activating a new configuration[3].
+
+systemd has been discouraging its use since 2011 (15 years ago!), then it officially deprecated it in 2018 and since 2020 it started to show on every boot a huge wall of text calling out all the offending services that still use it.
+
+Around 2021 we managed to fix around 15 NixOS modules[4] that were relying on systemd-udev-settle and practically ZFS[5] was the only remaining one. However, since then, people have actually started to bring it back with new services[6] [7] [8]. This is not acceptable.
+
+So, to prevent any more (lazy) uses of systemd-udev-settle, we stop providing the systemd-udev-settle.service unit entirely. For existing modules that unfortunately still need it, we replace it with the command `udevadm settle --timeout=180`, which is all that the service does. Hopefully this will also increase the awareness that it's bad and something to be fixed.
+
+Note: I tested this change using
+
+ - `nixosTests.zfs`,
+ - `nixosTests.ifstate`,
+ - `nixosTests.misc`,
+ - `nixosTests.openvswitch`,
+ - `nixosTests.predictable-interface-names`
+ - `nixosTests.nvidia-container-toolkit`
+
+and making sure that none of the 165 packages that provide upstream units (via the `systemd.packages` option) had a dependency on systemd-udev-settle.service.
+
+[1]: https://github.com/NixOS/nixpkgs/pull/25311
+[2]: https://github.com/NixOS/nixpkgs/issues/107341
+[3]: https://github.com/NixOS/nixpkgs/pull/113804
+[4]: https://github.com/NixOS/nixpkgs/issues/73095
+[5]: https://github.com/openzfs/zfs/issues/10891
+[6]: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1442702970
+[7]: https://github.com/NixOS/nixpkgs/pull/460075
+[8]: https://github.com/NixOS/nixpkgs/pull/284507
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504510
+base-commit: 0134737fb030ab23a62057196721e6da6358e824
