@@ -1,45 +1,40 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gnome-decoder: 0.8.1 -> 0.9.0
-Date: Sat, 28 Mar 2026 16:33:38 +0000
-Message-ID: <504408.patch.fc72eef44bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gnome-graphs: 1.8.7 -> 1.8.8
+Date: Sat, 28 Mar 2026 16:33:39 +0000
+Message-ID: <504408.patch.5167c4d8e810@nixpkgs.nixlore.dev>
 In-Reply-To: <504408@nixpkgs.nixlore.dev>
 References: <504408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504408/commits/fc72eef44bb7778d131b61df98bba1b344f91732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504408/commits/5167c4d8e810e87034dc50fad8b22982f4b1bd38
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-decoder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-graphs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-decoder/package.nix b/pkgs/by-name/gn/gnome-decoder/package.nix
-index 9780797015d2..9ce074a417cf 100644
---- a/pkgs/by-name/gn/gnome-decoder/package.nix
-+++ b/pkgs/by-name/gn/gnome-decoder/package.nix
-@@ -23,19 +23,19 @@
+diff --git a/pkgs/by-name/gn/gnome-graphs/package.nix b/pkgs/by-name/gn/gnome-graphs/package.nix
+index 571ab0e8642f..2f9cce6be336 100644
+--- a/pkgs/by-name/gn/gnome-graphs/package.nix
++++ b/pkgs/by-name/gn/gnome-graphs/package.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-decoder";
--  version = "0.8.1";
-+  version = "0.9.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gnome-graphs";
+-  version = "1.8.7";
++  version = "1.8.8";
+   pyproject = false;
  
    src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
+@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "World";
-     repo = "decoder";
-     tag = finalAttrs.version;
--    hash = "sha256-g3ztQ+wiCDY19bc2/IABzXGSQrZltQgrTZ7rSI0RyFs=";
-+    hash = "sha256-ssbqtDuUpHDT0Q91YCWsvYS8T9cMl4ukOKuaIvnGg44=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-lYbJN5XliFATZVoZqiTDD3wzKPTfpFHk24iLh7ctjG4=";
-+    hash = "sha256-Ue89/U4OXQVftuGtiYF2cr4UuFzrfz6DT52EQM1wd7s=";
+     repo = "Graphs";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nMcpsYW8/WdCKmHnsObAWhDeo7+1vqBGTTXteh6jBus=";
++    hash = "sha256-XsdrXdIZmAngS52KmjcNbOWwYJsnhNGELSd0p3h/XWE=";
    };
  
    nativeBuildInputs = [
