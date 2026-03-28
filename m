@@ -1,48 +1,40 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ducc0: 0.40.0 -> 0.41.0
-Date: Sat, 28 Mar 2026 14:38:03 +0000
-Message-ID: <504378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ducc0: 0.40.0 -> 0.41.0
+Date: Sat, 28 Mar 2026 14:38:04 +0000
+Message-ID: <504378.patch.e278d70d4b7e@nixpkgs.nixlore.dev>
+In-Reply-To: <504378@nixpkgs.nixlore.dev>
+References: <504378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504378/commits/e278d70d4b7efeb2ad902d98e6353140e7f69c34
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.mpcdf.mpg.de/mtr/ducc/-/blob/ducc0/ChangeLog?ref_type=heads
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504378
-base-commit: 1068dc82d8f04134ea66ac378fed58db445e42fa
+ pkgs/development/python-modules/ducc0/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+index 61e02af2b93d..12f2eb2b989e 100644
+--- a/pkgs/development/python-modules/ducc0/default.nix
++++ b/pkgs/development/python-modules/ducc0/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ducc0";
+-  version = "0.40.0";
++  version = "0.41.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "mtr";
+     repo = "ducc";
+     tag = "ducc0_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-0QzCY9E79hRrLQwxrB6t04NUM6sDQmWIyl/y0H0R3ak=";
++    hash = "sha256-OeTTrIcvY9bhnctc6h1xUdSriQN4RNy3vjxWKKlT0ew=";
+   };
+ 
+   postPatch = ''
