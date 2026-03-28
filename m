@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] webdav: 5.11.4 -> 5.11.5
-Date: Sat, 28 Mar 2026 22:05:17 +0000
-Message-ID: <504509.patch.1998d59849f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.weaviate-client: 4.20.4 -> 4.20.5
+Date: Sat, 28 Mar 2026 22:05:18 +0000
+Message-ID: <504509.patch.1346f9578d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <504509@nixpkgs.nixlore.dev>
 References: <504509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/1998d59849f83d79c85690bd1b8d90d2b51e6b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/1346f9578d3a8b87e561c9034fcdaf540a69a7c7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/webdav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/weaviate-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index 4fe02d4500b4..cda2eadfd9db 100644
---- a/pkgs/by-name/we/webdav/package.nix
-+++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index 7718af4e9d60..d5a886d223cb 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -27,7 +27,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "webdav";
--  version = "5.11.4";
-+  version = "5.11.5";
+ buildPythonPackage rec {
+   pname = "weaviate-client";
+-  version = "4.20.4";
++  version = "4.20.5";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EEphTKjfCVgSyyGeZ9BjrNmpK4LMm9mFKJ7zqaYQu7E=";
-+    hash = "sha256-Al1rl6Ez36I3qE++1ZOvTgey9lfHp0SVzK6KJQSPBYc=";
+   disabled = pythonOlder "3.12";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "weaviate";
+     repo = "weaviate-python-client";
+     tag = "v${version}";
+-    hash = "sha256-GzkMBNvXz8wqpYdsifeHqZFnYjRf4hNRmQQhHUB12VI=";
++    hash = "sha256-3CJLD/bew9qx2aDrIwcaMlgwCe8E4bj3ZDh5t0v8Pf8=";
    };
  
--  vendorHash = "sha256-1rSIJIcJxw1YKy2bI+2RY71bSdfDBp3w7U3SQtJgCgI=";
-+  vendorHash = "sha256-JctG+gkZtjlSX616Rv3rC7RU9YBNWp9LsD5Ut8qn1tY=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+   pythonRelaxDeps = [
