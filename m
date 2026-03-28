@@ -1,13 +1,13 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.628 -> 8.3.629
-Date: Sat, 28 Mar 2026 10:51:07 +0000
-Message-ID: <504337.c4147841596@nixpkgs.nixlore.dev>
-In-Reply-To: <504337@nixpkgs.nixlore.dev>
-References: <504337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 2.3.0 -> 3.0.0
+Date: Sat, 28 Mar 2026 10:54:58 +0000
+Message-ID: <504340.c4147846608@nixpkgs.nixlore.dev>
+In-Reply-To: <504340@nixpkgs.nixlore.dev>
+References: <504340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504337#issuecomment-4147841596
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504340#issuecomment-4147846608
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 504337`
-Commit: `6d5b969281cc0f268e4f9d080a822b6a1f3f91db`
+Command: `nixpkgs-review pr 504340`
+Commit: `66cee4940a5ddb46cbec61e81336d3e2e0010c0c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- librelane
-- librelane.dist
-- magic-vlsi
+- jaq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq
