@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.14.2 -> 1.15.0
-Date: Sat, 28 Mar 2026 12:35:16 +0000
-Message-ID: <504299.c4148001911@nixpkgs.nixlore.dev>
-In-Reply-To: <504299@nixpkgs.nixlore.dev>
-References: <504299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha-agent: 2.0.1 -> 2.0.2
+Date: Sat, 28 Mar 2026 12:35:17 +0000
+Message-ID: <504300.c4148001932@nixpkgs.nixlore.dev>
+In-Reply-To: <504300@nixpkgs.nixlore.dev>
+References: <504300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504299#issuecomment-4148001911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504300#issuecomment-4148001932
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
