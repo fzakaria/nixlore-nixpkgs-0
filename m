@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markdown2: 2.5.4 -> 2.5.5
-Date: Sat, 28 Mar 2026 15:31:00 +0000
-Message-ID: <496764.merged.1774711860@nixpkgs.nixlore.dev>
-In-Reply-To: <496764@nixpkgs.nixlore.dev>
-References: <496764@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.numpy: SIGILL without SSE4.2
+Date: Sat, 28 Mar 2026 17:08:49 +0000
+Message-ID: <496822.c4148442784@nixpkgs.nixlore.dev>
+In-Reply-To: <496822@nixpkgs.nixlore.dev>
+References: <496822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496764
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496822#issuecomment-4148442784
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b6f06b616812efb89571941cc890f3648eac74.
+Here is another manifestation of this issue: https://github.com/NixOS/nixpkgs/issues/504266
