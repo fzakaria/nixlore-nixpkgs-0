@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.llama-stack-client: 0.7.1 -> 0.7.2
+Subject: [PATCH 2/2] nixos/zfs: remove udev settle hack
 Date: Sat, 28 Mar 2026 22:05:54 +0000
-Message-ID: <504509.patch.036756aadb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <504509@nixpkgs.nixlore.dev>
-References: <504509@nixpkgs.nixlore.dev>
+Message-ID: <504510.patch.35c3b96ba868@nixpkgs.nixlore.dev>
+In-Reply-To: <504510@nixpkgs.nixlore.dev>
+References: <504510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/036756aadb1c595eb1451e3c3886fd0b6a815523
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504510/commits/35c3b96ba86853397b4b5b17b317cc7f85042774
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It may not be actually needed, at least anymore.
+All nixosTests.zfs are passing.
 ---
- .../development/python-modules/llama-stack-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/filesystems/zfs.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-stack-client/default.nix b/pkgs/development/python-modules/llama-stack-client/default.nix
-index b1afb70f3bec..176d1f26cd39 100644
---- a/pkgs/development/python-modules/llama-stack-client/default.nix
-+++ b/pkgs/development/python-modules/llama-stack-client/default.nix
-@@ -32,13 +32,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-stack-client";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_stack_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-kNipBRnLPvZEvORWbGp1IYT9ablgxXm0GIbXD+R8tE8=";
-+    hash = "sha256-DjRYgAr2oY/Y/F4HYO1iaTGkFvbB/fJK66QAHm/Kmuw=";
-   };
- 
-   postPatch = ''
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 48f85a913779..9ee7a5ff86dc 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -181,11 +181,6 @@ let
+       serviceConfig = {
+         Type = "oneshot";
+         RemainAfterExit = true;
+-        # We wait for the udev events queue to empty in the *hope* that the
+-        # devices needed by the pool become available. This is terribly broken
+-        # and essentially no better than a random sleep(), but we can't do any
+-        # better, see upstream issue https://github.com/openzfs/zfs/issues/10891
+-        ExecStartPre = "${lib.getExe' pkgs.systemd "udevadm"} settle --timeout=180";
+       };
+       environment.ZFS_FORCE = lib.optionalString force "-f";
+       script =
