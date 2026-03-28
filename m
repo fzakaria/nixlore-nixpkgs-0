@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-kiosk: 1.0.10 -> 1.0.11
-Date: Sat, 28 Mar 2026 07:36:30 +0000
-Message-ID: <504308.patch.229f4cecfb3e@nixpkgs.nixlore.dev>
-In-Reply-To: <504308@nixpkgs.nixlore.dev>
-References: <504308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] soft-serve: 0.11.5 -> 0.11.6; refactor
+Date: Sat, 28 Mar 2026 07:38:31 +0000
+Message-ID: <504309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504308/commits/229f4cecfb3e1648df0689c18e39f0a2f3dcda29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504309
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-kiosk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://github.com/charmbracelet/soft-serve/releases/tag/v0.11.6
+Diff: https://github.com/charmbracelet/soft-serve/compare/v0.11.5...v0.11.6
 
-diff --git a/pkgs/by-name/gr/grafana-kiosk/package.nix b/pkgs/by-name/gr/grafana-kiosk/package.nix
-index 5d6df249804d..32f2a26e9ef0 100644
---- a/pkgs/by-name/gr/grafana-kiosk/package.nix
-+++ b/pkgs/by-name/gr/grafana-kiosk/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-kiosk";
--  version = "1.0.10";
-+  version = "1.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-kiosk";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dp+yKpPm11/LfRXjgFZrDAwstnz6vALJBANBqwlEXFo=";
-+    hash = "sha256-+LoUJiMqE/OO0J7zIy+8uvQUq1wFpGvNvxzhb4pj+r8=";
-   };
- 
--  vendorHash = "sha256-3ctFiBgR7Lzhy7M3USWD3mv6FZ6cSfdjHhtOVFNLQag=";
-+  vendorHash = "sha256-+tslKo5onMgnEtitYi9uwO4m5MUGzctJ7Vt4C7hJ7Fc=";
- 
-   nativeBuildInputs = [ makeWrapper ];
-   postFixup = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504309
+base-commit: a3afe418c7139c0ce256cf610f06019cd79974c4
