@@ -1,25 +1,28 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samba: nmbd crashes on startup
-Date: Sat, 28 Mar 2026 15:52:57 +0000
-Message-ID: <502964.c4148321041@nixpkgs.nixlore.dev>
-In-Reply-To: <502964@nixpkgs.nixlore.dev>
-References: <502964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubo: no IFD
+Date: Sat, 28 Mar 2026 16:25:34 +0000
+Message-ID: <502944.rc3005015222@nixpkgs.nixlore.dev>
+In-Reply-To: <502944.patch.5e2fa65c2daa@nixpkgs.nixlore.dev>
+References: <502944@nixpkgs.nixlore.dev> <502944.patch.5e2fa65c2daa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502964#issuecomment-4148321041
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502944#discussion_r3005015222
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No clue whether it's related in any way, but named (from BIND9) also crashed for me besides nmbd. There might be a common cause between those two. It might also be completely unrelated. I'm not directly seeing much overlap in dependencies between them. Possibly something in the kernel or something low-level?
+> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+> @@ -392,8 +385,19 @@ in
+>        ''
+>        + ''
+>          fi
+> -        ipfs --offline config show |
+> -          ${pkgs.jq}/bin/jq -s '.[0].Pinning as $Pinning | .[0].Identity as $Identity | .[1] + {$Identity,$Pinning}' - '${configFile}' |
+> +
+> +        # We need the Identity and Pinning configuration from the current settings.
+> +        ipfs --offline config show | ${pkgs.jq}/bin/jq '{ Identity, Pinning, }' |
 
-It worked for me with nixpkgs commit b40629e.
-
-On hydra with nixpkgs 6c9a78c09ff4d6c21d0319114873508a6ec01655 it also aborted, but the test succeeded: https://hydra.nixos.org/build/324726496/log
-
-With f59e980846fe86cd831899cd032fdbd1d6054086 it didn't abort yet: https://hydra.nixos.org/build/324080839/log
-
-This seems the first commit: 490a861fd99d76cfb6f86076c40a04bd07783628 I can find where it crashed in hydra: https://hydra.nixos.org/build/324203213/log
-
-Hope this helps finding the bad commit
+```suggestion
+        ipfs --offline config show | ${lib.getExe pkgs.jq} '{ Identity, Pinning, }' |
+```
