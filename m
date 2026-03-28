@@ -1,42 +1,80 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] tscli: 0.2.0 -> 0.3.0
-Date: Sat, 28 Mar 2026 22:04:41 +0000
-Message-ID: <504509.patch.d41b7c5edc63@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] elvis-erlang: 5.0.2 -> 5.0.3
+Date: Sat, 28 Mar 2026 22:04:42 +0000
+Message-ID: <504509.patch.a0f50bab3623@nixpkgs.nixlore.dev>
 In-Reply-To: <504509@nixpkgs.nixlore.dev>
 References: <504509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/d41b7c5edc63e0c3a0bff3f81adeddd1e56dba8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509/commits/a0f50bab3623e0b415485b04c71b5dad90a6eacd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ts/tscli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../beam-modules/elvis-erlang/default.nix     |  4 ++--
+ .../beam-modules/elvis-erlang/rebar-deps.nix  | 21 ++++---------------
+ 2 files changed, 6 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ts/tscli/package.nix b/pkgs/by-name/ts/tscli/package.nix
-index 39b25169a38d..f4a475155e76 100644
---- a/pkgs/by-name/ts/tscli/package.nix
-+++ b/pkgs/by-name/ts/tscli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tscli";
--  version = "0.2.0";
-+  version = "0.3.0";
+diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
+index 605fd728534a..c1f8d4d4d3a9 100644
+--- a/pkgs/development/beam-modules/elvis-erlang/default.nix
++++ b/pkgs/development/beam-modules/elvis-erlang/default.nix
+@@ -11,12 +11,12 @@
+ rebar3Relx rec {
+   releaseType = "escript";
+   pname = "elvis-erlang";
+-  version = "5.0.2";
++  version = "5.0.3";
  
    src = fetchFromGitHub {
-     owner = "jaxxstorm";
-     repo = "tscli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zOl+AXVEUPJtEcptT1ApIs+3Fq19XZGY3JFVUAGciEg=";
-+    hash = "sha256-vCRRPVQIMpVZr45dwKNCcA53j5lkGY8FvfXLmy/H5G8=";
+     owner = "inaka";
+     repo = "elvis";
+-    hash = "sha256-QGA9vAWMgRhKHKc0XdoAymssFJSMM/xYDvKY6NC0Yys=";
++    hash = "sha256-4fr44qTMSc5X12aMSAOUk2gfZcJZsaCCoBMoOg6l7zE=";
+     tag = version;
    };
  
--  vendorHash = "sha256-bH8jYaA/54s2q9KgqEBHaPPwXJg/ch1ksKRvyEiMMmA=";
-+  vendorHash = "sha256-sVpwrdA30QklyFVdg+F1k27fbJFWIVCAJi+NN0XVQOw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
+index 207c83bf3b74..2dfe5d698303 100644
+--- a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
++++ b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
+@@ -12,16 +12,6 @@ in
+ let
+   self = packages // (overrides self packages);
+   packages = with self; {
+-    zipper = builder {
+-      name = "zipper";
+-      version = "1.1.0";
+-      src = fetchHex {
+-        pkg = "zipper";
+-        version = "1.1.0";
+-        sha256 = "sha256-RkTIOug+88CYYMte1Zewx1n7vNZK1bAKYvUa5IrvdTU=";
+-      };
+-      beamDeps = [ ];
+-    };
+     katana_code = builder {
+       name = "katana_code";
+       version = "2.4.3";
+@@ -44,16 +34,13 @@ let
+     };
+     elvis_core = builder {
+       name = "elvis_core";
+-      version = "5.0.2";
++      version = "5.0.3";
+       src = fetchHex {
+         pkg = "elvis_core";
+-        version = "5.0.2";
+-        sha256 = "sha256-SFa4TuS6ENxtjKBAoS2tZ5yXAuBRFIADvTsfsYUTxdc=";
++        version = "5.0.3";
++        sha256 = "sha256-nGWgQqVCYwB0K4mueG9ynWshjyFFyzYLi7x807Powmw=";
+       };
+-      beamDeps = [
+-        katana_code
+-        zipper
+-      ];
++      beamDeps = [ katana_code ];
+     };
+   };
+ in
