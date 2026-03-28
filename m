@@ -1,73 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: dl-librescore
-Date: Sat, 28 Mar 2026 04:08:21 +0000
-Message-ID: <504285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dovecot_2_4: 2.4.2 -> 2.4.3
+Date: Sat, 28 Mar 2026 04:13:34 +0000
+Message-ID: <504136.merged.1774671214@nixpkgs.nixlore.dev>
+In-Reply-To: <504136@nixpkgs.nixlore.dev>
+References: <504136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504285
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504136
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.05)
-
-### Steps to reproduce
-
--
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/324461264
-
-### Relevant log output
-
-```console
-npm error npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
-npm error npm error
-npm error npm error Missing: fsevents@ from lock file
-npm error npm error
-```
-
-### Additional context
-
-tried bumping version of dl-librescore, even deleting the lockfile and `npm install`-ing, still face this error.
-
-I could get it working with `importNpmLock` but obviously that is not acceptable for nixpkgs.
-
-### System metadata
-
--
-
-### Notify maintainers
-
-no maintainers
-
-cc @matthiasbeyer @DamienCassou
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/504285
+Merged into master as c4fbd818f0007468c1ea412f5d5b657403a50f8b.
