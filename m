@@ -1,46 +1,48 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yutto: 2.1.1 -> 2.2.0
-Date: Sat, 28 Mar 2026 15:55:53 +0000
-Message-ID: <504397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yutto: 2.1.1 -> 2.2.0
+Date: Sat, 28 Mar 2026 15:55:54 +0000
+Message-ID: <504397.patch.1fc151a340f0@nixpkgs.nixlore.dev>
+In-Reply-To: <504397@nixpkgs.nixlore.dev>
+References: <504397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504397/commits/1fc151a340f0c44d3659e8dfc2417f1b48ce0271
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504397
-base-commit: 34532a86dc5eedbf6a2718be2bfe6075f73fbcdf
+ pkgs/by-name/yu/yutto/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
+index 542cb2840281..d030bd35a467 100644
+--- a/pkgs/by-name/yu/yutto/package.nix
++++ b/pkgs/by-name/yu/yutto/package.nix
+@@ -7,7 +7,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "yutto";
+-  version = "2.1.1";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   pythonRelaxDeps = true;
+@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "yutto-dev";
+     repo = "yutto";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zolH3mf9YQLZLK98hhbHqUdDLRDodS/fChyfZ/xzVew=";
++    hash = "sha256-5p0/a7cwmXqQVQP90cgwWHFpFaT+YDGDFbN+EGH89CA=";
+   };
+ 
+   build-system = with python3Packages; [ uv-build ];
+@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       typing-extensions
+       pydantic
+       returns
++      segno
+     ]
+     ++ (with httpx.optional-dependencies; http2 ++ socks);
+ 
