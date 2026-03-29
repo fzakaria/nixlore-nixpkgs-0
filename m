@@ -1,34 +1,32 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygltf: 2.9.7 -> 3.0.0
-Date: Sun, 29 Mar 2026 19:05:35 +0000
-Message-ID: <504743.rc3006634741@nixpkgs.nixlore.dev>
-In-Reply-To: <504743.rc3006630249@nixpkgs.nixlore.dev>
-References: <504743@nixpkgs.nixlore.dev> <504743.rc3006630249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.15.0 -> 11.15.1
+Date: Sun, 29 Mar 2026 19:06:05 +0000
+Message-ID: <504773.c4150879647@nixpkgs.nixlore.dev>
+In-Reply-To: <504773@nixpkgs.nixlore.dev>
+References: <504773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504743#discussion_r3006634741
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504773#issuecomment-4150879647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinygltf/package.nix b/pkgs/by-name/ti/tinygltf/package.nix
+@cdombroski wants to merge this PR.
 
-with this, the package build, and:
-```
-Running phase: checkPhase
-@nix { "action": "setPhase", "phase": "checkPhase" }
-check flags: SHELL=/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash VERBOSE=y test
-Running tests...
-/nix/store/q800b7nrqa8csf2gcds2i83w1icsda5w-cmake-4.1.2/bin/ctest 
-Test project /build/source/build
-    Start 1: tester
-    Start 2: tester_customjson
-    Start 3: tester_intensive_customjson
-1/3 Test #3: tester_intensive_customjson ......   Passed    0.00 sec
-2/3 Test #2: tester_customjson ................   Passed    0.11 sec
-3/3 Test #1: tester ...........................   Passed    0.12 sec
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages.
 
-100% tests passed, 0 tests failed out of 3
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Total Test time (real) =   0.12 sec
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
