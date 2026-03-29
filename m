@@ -1,17 +1,31 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove aes_generic usage
-Date: Sun, 29 Mar 2026 21:37:46 +0000
-Message-ID: <504812.c4151140587@nixpkgs.nixlore.dev>
-In-Reply-To: <504812@nixpkgs.nixlore.dev>
-References: <504812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbspy: 0.44.0 -> 0.45.0
+Date: Sun, 29 Mar 2026 21:41:42 +0000
+Message-ID: <504772.r4027283298@nixpkgs.nixlore.dev>
+In-Reply-To: <504772@nixpkgs.nixlore.dev>
+References: <504772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4151140587
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504772#pullrequestreview-4027283298
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regardless, if someone is specifying that manually, it will break when updating to 7.0. This allows for a deprecation warning for users to make these changes without breaking installations
+Approved.
 
-If someone is specifying it on their end, they would be responsible for the breakage though, right? The responsibility of (for example) luksroot is to provide the base set of kernel modules needed to make luks work, not to provide warnings to users for unrelated modules they might load.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504772`
+Commit: `32c7d774f033e3e50ff0903f2ebe992b312c8b7a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rbspy
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
