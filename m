@@ -1,110 +1,90 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lute3: init at 3.10.1
-Date: Sun, 29 Mar 2026 20:49:41 +0000
-Message-ID: <504804.patch.dcca81dcf5db@nixpkgs.nixlore.dev>
-In-Reply-To: <504804@nixpkgs.nixlore.dev>
-References: <504804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timm: fix
+Date: Sun, 29 Mar 2026 20:49:59 +0000
+Message-ID: <504741.c4151064355@nixpkgs.nixlore.dev>
+In-Reply-To: <504741@nixpkgs.nixlore.dev>
+References: <504741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504804/commits/dcca81dcf5db3abfb42a60603d326c6e51db8993
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504741#issuecomment-4151064355
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lute (Learning Using Texts) is a standalone web application for learning
-languages through reading.
----
- pkgs/by-name/lu/lute3/package.nix | 83 +++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/lu/lute3/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lute3/package.nix b/pkgs/by-name/lu/lute3/package.nix
-new file mode 100644
-index 000000000000..a20c14899c23
---- /dev/null
-+++ b/pkgs/by-name/lu/lute3/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "lute3";
-+  version = "3.10.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "LuteOrg";
-+    repo = "lute-v3";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZeMXFky/MBW/nce+aUDYerh/9LHBDjl/Eh4f/4obXs8=";
-+    fetchSubmodules = true;
-+    # The submodule is registered with an SSH URL, which the fetcher cannot
-+    # resolve inside the sandbox. Rewrite it to HTTPS.
-+    preFetch = ''
-+      export GIT_CONFIG_COUNT=1
-+      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
-+      export GIT_CONFIG_VALUE_0=git@github.com:
-+    '';
-+  };
-+
-+  build-system = with python3Packages; [ flit-core ];
-+
-+  # Upstream caps platformdirs at <4 and waitress at <3, but it only calls
-+  # PlatformDirs() and waitress.serve(), neither of which changed in those
-+  # major releases.
-+  pythonRelaxDeps = [
-+    "platformdirs"
-+    "waitress"
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    ahocorapy
-+    beautifulsoup4
-+    flask-sqlalchemy
-+    flask-wtf
-+    jaconv
-+    natto-py
-+    openepub
-+    platformdirs
-+    pyparsing
-+    pypdf
-+    pyyaml
-+    requests
-+    subtitle-parser
-+    toml
-+    waitress
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytest-bdd
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    echo "ENV: prod
-+    DBNAME: test_lute.db
-+    DATAPATH: $(mktemp -d)" > lute/config/config.yml;
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/LuteOrg/lute-v3";
-+    description = "Learn languages through reading";
-+    longDescription = ''
-+      LUTE (Learning Using Texts) is a standalone web application that you install on your computer and read texts with.
-+
-+      Lute contains the core features you need for learning through reading:
-+
-+      * defining languages and dictionaries
-+      * creating and editing texts
-+      * creating terms and multi-word terms
-+    '';
-+    changelog = "https://raw.githubusercontent.com/LuteOrg/lute-v3/${finalAttrs.src.tag}/docs/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.imalison ];
-+    mainProgram = "lute";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504741`
+Commit: `57afcdcf74098e44183f189da7e6fe41d742273a`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.unsloth
+- python313Packages.unsloth.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+
+  :white_check_mark: 27 packages built:
+
+- python313Packages.effdet
+- python313Packages.effdet.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.timm
+- python313Packages.timm.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.xformers
+- python313Packages.xformers.dist
+- python314Packages.effdet
+- python314Packages.effdet.dist
+- python314Packages.open-clip-torch
+- python314Packages.open-clip-torch.dist
+- python314Packages.timm
+- python314Packages.timm.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- python314Packages.xformers
+- python314Packages.xformers.dist
+- rclip
+- rclip.dist
+- unstructured-api
+
+---
+
+Error logs: `x86_64-linux`
+
+vllm
+<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
+    super().run_command(command)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
+    cmd_obj.run()
+    ~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 370, in run
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
+    _build_ext.run(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
+    self.build_extensions()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
+  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=64&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
