@@ -1,15 +1,15 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betteralign: 0.9.0 -> 0.9.1
-Date: Sun, 29 Mar 2026 20:58:03 +0000
-Message-ID: <504729.c4151077089@nixpkgs.nixlore.dev>
-In-Reply-To: <504729@nixpkgs.nixlore.dev>
-References: <504729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: reference version by envar in build
+Date: Sun, 29 Mar 2026 21:00:29 +0000
+Message-ID: <504603.c4151080812@nixpkgs.nixlore.dev>
+In-Reply-To: <504603@nixpkgs.nixlore.dev>
+References: <504603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504729#issuecomment-4151077089
-X-GitHub-Login: cterence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504603#issuecomment-4151080812
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I would imagine this could just be solved with finalAttrs as well, I'm not sure if one has an advantage over the other in this case
