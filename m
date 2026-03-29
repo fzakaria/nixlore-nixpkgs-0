@@ -1,15 +1,20 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reqable: 3.0.39 -> 3.0.40
-Date: Sun, 29 Mar 2026 03:45:06 +0000
-Message-ID: <504577.c4149354262@nixpkgs.nixlore.dev>
-In-Reply-To: <504577@nixpkgs.nixlore.dev>
-References: <504577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorrent-rasterbar: 2.0.11 -> 2.0.12
+Date: Sun, 29 Mar 2026 03:47:40 +0000
+Message-ID: <504569.c4149357201@nixpkgs.nixlore.dev>
+In-Reply-To: <504569@nixpkgs.nixlore.dev>
+References: <504569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504577#issuecomment-4149354262
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504569#issuecomment-4149357201
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+These failures are already present on Hydra:
+
+https://hydra.nixos.org/job/nixpkgs/unstable/deluged.aarch64-darwin
+https://hydra.nixos.org/job/nixpkgs/unstable/deluged.x86_64-darwin
+https://hydra.nixos.org/job/nixpkgs/unstable/tribler.aarch64-linux
+https://hydra.nixos.org/job/nixpkgs/unstable/tribler.x86_64-linux
