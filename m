@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: skip pre-releases on update script
-Date: Sun, 29 Mar 2026 04:09:10 +0000
-Message-ID: <498097.c4149382046@nixpkgs.nixlore.dev>
-In-Reply-To: <498097@nixpkgs.nixlore.dev>
-References: <498097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
+Date: Sun, 29 Mar 2026 23:14:16 +0000
+Message-ID: <498106.c4151285321@nixpkgs.nixlore.dev>
+In-Reply-To: <498106@nixpkgs.nixlore.dev>
+References: <498106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498097#issuecomment-4149382046
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#issuecomment-4151285321
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6646
+@NixOS/nixpkgs-merge-bot merge
