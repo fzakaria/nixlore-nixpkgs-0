@@ -1,41 +1,51 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: fix version mismatch (2.0.7 reported instead of 2.0.6)
-Date: Sun, 29 Mar 2026 20:45:07 +0000
-Message-ID: <504803.patch.2905b200ffaf@nixpkgs.nixlore.dev>
-In-Reply-To: <504803@nixpkgs.nixlore.dev>
-References: <504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.40.0 -> 0.41.0
+Date: Sun, 29 Mar 2026 20:48:20 +0000
+Message-ID: <504799.c4151061898@nixpkgs.nixlore.dev>
+In-Reply-To: <504799@nixpkgs.nixlore.dev>
+References: <504799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504803/commits/2905b200ffaf116d0be3ab39630635289866080e
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504799#issuecomment-4151061898
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream tagged v2.0.6 with the workspace Cargo.toml already bumped to
-2.0.7, causing the binary to report the wrong version. This also breaks
-devenv.lock version checks for users.
+## `nixpkgs-review` result
 
-Fixes https://github.com/cachix/devenv/issues/2682
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+Command: `nixpkgs-review pr 504799`
+Commit: [`60e3da3bbd253fb3b91ce266ab7c065b318f22b3`](https://github.com/NixOS/nixpkgs/commit/60e3da3bbd253fb3b91ce266ab7c065b318f22b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60e3da3bbd253fb3b91ce266ab7c065b318f22b3..pull/504799/head))
+Merge: [`b78d287b3c3936c45112d78ceae3693eebcbbae2`](https://github.com/NixOS/nixpkgs/commit/b78d287b3c3936c45112d78ceae3693eebcbbae2)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23718434385
+
 ---
- pkgs/by-name/de/devenv/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index 15bde47de803..170f35405d86 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -53,6 +53,11 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-p5kI7HlG6RVxCCEb/J0L2gh36jkm/atAV98ny3h4vqo=";
- 
-+  # Upstream tagged v2.0.6 with Cargo.toml already bumped to 2.0.7
-+  postPatch = ''
-+    substituteInPlace Cargo.toml --replace-fail 'version = "2.0.7"' 'version = "${version}"'
-+  '';
-+
-   env = {
-     RUSTFLAGS = "--cfg tracing_unstable";
-     LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+  :white_check_mark: 1 package built:
+
+- gitu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitu
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitu
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitu
