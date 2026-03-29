@@ -1,42 +1,54 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.timezonefinder: 8.2.1 -> 8.2.2
-Date: Sun, 29 Mar 2026 14:04:38 +0000
-Message-ID: <504696.patch.7157a2f5f742@nixpkgs.nixlore.dev>
-In-Reply-To: <504696@nixpkgs.nixlore.dev>
-References: <504696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.58 -> 0.1.62
+Date: Sun, 29 Mar 2026 14:06:27 +0000
+Message-ID: <504621.r4026816207@nixpkgs.nixlore.dev>
+In-Reply-To: <504621@nixpkgs.nixlore.dev>
+References: <504621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504696/commits/7157a2f5f7423a0505b387220abde5d4a91aa675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504621#pullrequestreview-4026816207
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jannikmi/timezonefinder/compare/8.2.1...8.2.2
+Approved.
 
-Changelog: https://github.com/jannikmi/timezonefinder/blob/8.2.2/CHANGELOG.rst
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504621`
+Commit: `6dfc1a9c046820c984bfc5ede96c447fc9e80f1d`
+
 ---
- pkgs/development/python-modules/timezonefinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
-index bc550d7aef73..6e48eaf0a262 100644
---- a/pkgs/development/python-modules/timezonefinder/default.nix
-+++ b/pkgs/development/python-modules/timezonefinder/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "timezonefinder";
--  version = "8.2.1";
-+  version = "8.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jannikmi";
-     repo = "timezonefinder";
-     tag = finalAttrs.version;
--    hash = "sha256-OuNJ4C5/rQo8o7o8R39FvwqK7lS7IGGDjNaP2n3GTVU=";
-+    hash = "sha256-af5ylGW3NIbMfJojfAUPJl9aGNDkhijj1YWLuE0o3/A=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
