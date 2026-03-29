@@ -1,54 +1,29 @@
-From: "Peter H. Hoeg" <peter@hoeg.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildCrystalPackage: fix env overrides
-Date: Sun, 29 Mar 2026 09:03:39 +0000
-Message-ID: <504643.patch.05f00b2fdea2@nixpkgs.nixlore.dev>
-In-Reply-To: <504643@nixpkgs.nixlore.dev>
-References: <504643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dl-librescore: fix build
+Date: Sun, 29 Mar 2026 09:03:57 +0000
+Message-ID: <504590.c4149745609@nixpkgs.nixlore.dev>
+In-Reply-To: <504590@nixpkgs.nixlore.dev>
+References: <504590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504643/commits/05f00b2fdea22e34da51a4e3920882c2b5c14644
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504590#issuecomment-4149745609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing variables through `env` was broken for 2 reasons:
+@matthiasbeyer wants to merge this PR.
 
-1. due to missing parens, no merging of `env` would take place, and
-2. it was impossible to override defaults due to the order
----
- pkgs/development/compilers/crystal/build-package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
-index 31d491236a6b..888872d7afcc 100644
---- a/pkgs/development/compilers/crystal/build-package.nix
-+++ b/pkgs/development/compilers/crystal/build-package.nix
-@@ -108,11 +108,12 @@ stdenv.mkDerivation (
-         ++ [ "runHook postConfigure" ]
-       ));
- 
--    env = args.env or { } // {
-+    env = {
-       CRFLAGS = lib.concatStringsSep " " defaultOptions;
- 
-       PREFIX = placeholder "out";
--    };
-+    }
-+    // (args.env or { });
- 
-     inherit enableParallelBuilding;
-     strictDeps = true;
-@@ -205,8 +206,9 @@ stdenv.mkDerivation (
-         done
-       '';
- 
--    meta = args.meta or { } // {
--      platforms = args.meta.platforms or crystal.meta.platforms;
--    };
-+    meta = {
-+      platforms = crystal.meta.platforms;
-+    }
-+    // (args.meta or { });
-   }
- )
+:x: Pull Request could not be merged (#305350)
