@@ -1,27 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
-Date: Sun, 29 Mar 2026 11:06:19 +0000
-Message-ID: <504660.rc3006035905@nixpkgs.nixlore.dev>
-In-Reply-To: <504660.rc3006033804@nixpkgs.nixlore.dev>
-References: <504660@nixpkgs.nixlore.dev> <504660.rc3006033804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeroclaw: 0.5.1 -> 0.6.5
+Date: Sun, 29 Mar 2026 11:11:39 +0000
+Message-ID: <504655.c4149925753@nixpkgs.nixlore.dev>
+In-Reply-To: <504655@nixpkgs.nixlore.dev>
+References: <504655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3006035905
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504655#issuecomment-4149925753
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      pytest-black
-> +      pytest-cov
-> +      pytest-mock
-> +      pytest-xvfb
-> +      pytest-timeout
-> +    ])
-> +    ++ [
-> +      xvfb
-
-Solved by adding the missing Tesseract executable in the test env.
+Please fix the PR title
