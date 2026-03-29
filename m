@@ -1,51 +1,18 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsidp: 0.0.11 -> 0.0.12
-Date: Sun, 29 Mar 2026 11:22:26 +0000
-Message-ID: <504601.c4149941428@nixpkgs.nixlore.dev>
-In-Reply-To: <504601@nixpkgs.nixlore.dev>
-References: <504601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
+Date: Sun, 29 Mar 2026 11:28:20 +0000
+Message-ID: <504583.r4026647955@nixpkgs.nixlore.dev>
+In-Reply-To: <504583@nixpkgs.nixlore.dev>
+References: <504583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504601#issuecomment-4149941428
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504583#pullrequestreview-4026647955
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the contribution. A couple of notes:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 504601`
-Commit: [`18375e6b7f8e610b941289d7f32f27680adb0242`](https://github.com/NixOS/nixpkgs/commit/18375e6b7f8e610b941289d7f32f27680adb0242) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18375e6b7f8e610b941289d7f32f27680adb0242..pull/504601/head))
-Merge: [`07f25ffe7b4ee3c6b2cbf2166a4c5aa0f6fa0582`](https://github.com/NixOS/nixpkgs/commit/07f25ffe7b4ee3c6b2cbf2166a4c5aa0f6fa0582)
-
-Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/23707717229
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsidp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsidp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tsidp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tsidp
+- A couple of resamplers were [added](https://github.com/fooyin/fooyin/blob/master/BUILD.md), please add these to the inputs and buildInputs: `soundtouch` and `soxr`
+- The `libvgm` plugin [was moved](https://github.com/fooyin/fooyin/issues/750#issuecomment-4064184045) to a [separate repo](https://github.com/fooyin/fooyin-plugin-libvgm), so it's not being built in this derivation as it is now. I'm not sure how best to approach this. It would probably need to be a separate derivation and included in the closure here. There are other 3rd party plugins [ [1](https://github.com/kode54/fooyin-kode54-plugins) [2](https://github.com/Vo1dTear/fooyin-plugin-msuinput) ] that I'd like to get packaged too, but hoping to get some feedback or ideas on how to best do it with respect to maintenance.
