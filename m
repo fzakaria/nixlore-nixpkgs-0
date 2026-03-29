@@ -1,53 +1,48 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 2.6.21 -> 2.6.22
-Date: Sun, 29 Mar 2026 13:53:58 +0000
-Message-ID: <504667.c4150207107@nixpkgs.nixlore.dev>
-In-Reply-To: <504667@nixpkgs.nixlore.dev>
-References: <504667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.11.4 -> 0.11.5
+Date: Sun, 29 Mar 2026 13:59:50 +0000
+Message-ID: <504692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504667#issuecomment-4150207107
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504692
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update appflowy to the [latest version](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.11.5).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 504667`
-Commit: [`cae497b5e4f80b9f7a8b70ddb012009539789bec`](https://github.com/NixOS/nixpkgs/commit/cae497b5e4f80b9f7a8b70ddb012009539789bec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cae497b5e4f80b9f7a8b70ddb012009539789bec..pull/504667/head))
-Merge: [`7e2fd52c2e8fcbbc78762b7edd75d7a909ba562c`](https://github.com/NixOS/nixpkgs/commit/7e2fd52c2e8fcbbc78762b7edd75d7a909ba562c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23710471888
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- code-cursor
-- code-cursor-fhs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- code-cursor
-- code-cursor-fhs
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+GitHub: https://github.com/NixOS/nixpkgs/pull/504692
+base-commit: 91849ded6ed12d309e6697bea17e0bda5fdc7ad3
