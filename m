@@ -1,32 +1,23 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actions/checkout: update github-script action
-Date: Sun, 29 Mar 2026 21:47:32 +0000
-Message-ID: <504822.patch.0535f37693b3@nixpkgs.nixlore.dev>
-In-Reply-To: <504822@nixpkgs.nixlore.dev>
-References: <504822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Sun, 29 Mar 2026 21:48:57 +0000
+Message-ID: <504812.c4151156167@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504822/commits/0535f37693b3c6a1ee54f69c2d34b8348f6535ed
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4151156167
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependabot missed this in #441182.
----
- .github/actions/checkout/action.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I think that deprecating available options when they become unused is better UX than breaking, especially in cases like these where it is not particularly relevant to a user that this change is happening.
 
-diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-index 128398e5e02f..ec878ba389f9 100644
---- a/.github/actions/checkout/action.yml
-+++ b/.github/actions/checkout/action.yml
-@@ -13,7 +13,7 @@ inputs:
- runs:
-   using: composite
-   steps:
--    - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-+    - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-       env:
-         MERGED_SHA: ${{ inputs.merged-as-untrusted-at }}
-         TARGET_SHA: ${{ inputs.target-as-trusted-at }}
+This isn't an option we are removing though. I honestly think the error the user would get if they were manually specifying `aes_generic` in the `cryptoModules` option for a 7.0 or greater kernel is nicer as this:
+
+```
+modprobe: FATAL: Module aes_generic not found in directory /nix/store/...-linux-7.0-rc4-modules/lib/modules/7.0.0-rc4
+```
+
+than an eval error. It brings the user much closer to the place where the error is actually happening, plus it tells them exactly where to look for the kernel modules that are available (the output path of the kernel modules for their kernel build).
