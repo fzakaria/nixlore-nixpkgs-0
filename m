@@ -1,62 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.beetcamp: use finalAttrs
-Date: Sun, 29 Mar 2026 12:09:11 +0000
-Message-ID: <504670.patch.1b99a60a6f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python31{3,4}Packages.beetcamp: 0.23.0 -> 0.24.1
+Date: Sun, 29 Mar 2026 12:09:12 +0000
+Message-ID: <504670.patch.a92259bf7a30@nixpkgs.nixlore.dev>
 In-Reply-To: <504670@nixpkgs.nixlore.dev>
 References: <504670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504670/commits/1b99a60a6f511f0d0e6c1a9916ec151626f050e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504670/commits/a92259bf7a30c50476bc0fe21887ad115147195c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/snejus/beetcamp/compare/0.23.0...0.24.1
 ---
- .../python-modules/beetcamp/default.nix            | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/beetcamp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/beetcamp/default.nix b/pkgs/development/python-modules/beetcamp/default.nix
-index 723a081fe014..f6153805f4ad 100644
+index f6153805f4ad..b279660c821c 100644
 --- a/pkgs/development/python-modules/beetcamp/default.nix
 +++ b/pkgs/development/python-modules/beetcamp/default.nix
-@@ -13,21 +13,17 @@
-   filelock,
-   writableTmpDirAsHomeHook,
-   nix-update-script,
--  beetcamp ? null, # For `passthru.tests`.
- }:
+@@ -17,14 +17,14 @@
  
--let
--  version = "0.23.0";
--in
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "beetcamp";
--  inherit version;
-+  version = "0.23.0";
+-  version = "0.23.0";
++  version = "0.24.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "snejus";
      repo = "beetcamp";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-8FEDpobEGZ0Lw1+JRoFIEe3AuiuX7dwsRab+P3hC3W0=";
+     tag = finalAttrs.version;
+-    hash = "sha256-8FEDpobEGZ0Lw1+JRoFIEe3AuiuX7dwsRab+P3hC3W0=";
++    hash = "sha256-Oe5pZ4gYgqBHuzt9LBe4G14+RYXrNL+L5GIGMMflyMI=";
    };
  
-@@ -69,7 +65,7 @@ buildPythonPackage {
-         pluginOverrides = {
-           beetcamp = {
-             enable = true;
--            propagatedBuildInputs = [ beetcamp ];
-+            propagatedBuildInputs = [ finalAttrs.finalPackage ];
-           };
-         };
-       };
-@@ -85,4 +81,4 @@ buildPythonPackage {
-     ];
-     mainProgram = "beetcamp";
-   };
--}
-+})
+   patches = [
