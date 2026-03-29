@@ -1,15 +1,29 @@
-From: "nitinbhat972" <nitinbhat972@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cwal update v0.8.1
-Date: Sun, 29 Mar 2026 05:56:43 +0000
-Message-ID: <504099.closed.1774763803@nixpkgs.nixlore.dev>
-In-Reply-To: <504099@nixpkgs.nixlore.dev>
-References: <504099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sillytavern: 1.16.0 -> 1.17.0
+Date: Sun, 29 Mar 2026 06:14:09 +0000
+Message-ID: <504449.c4149532965@nixpkgs.nixlore.dev>
+In-Reply-To: <504449@nixpkgs.nixlore.dev>
+References: <504449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504099
-X-GitHub-Login: nitinbhat972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504449#issuecomment-4149532965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@wrvsrx wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wrvsrx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrvsrx is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
