@@ -1,17 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pypdf{2,3}: mark insecure
-Date: Sun, 29 Mar 2026 15:41:28 +0000
-Message-ID: <504557.c4150400249@nixpkgs.nixlore.dev>
-In-Reply-To: <504557@nixpkgs.nixlore.dev>
-References: <504557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfposter: 0.8.1 -> 0.9.1
+Date: Sun, 29 Mar 2026 15:42:02 +0000
+Message-ID: <504658.rc3006370042@nixpkgs.nixlore.dev>
+In-Reply-To: <504658.patch.c9d8364bfd32@nixpkgs.nixlore.dev>
+References: <504658@nixpkgs.nixlore.dev> <504658.patch.c9d8364bfd32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504557#issuecomment-4150400249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504658#discussion_r3006370042
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we add the CVEs from the following issues to the applicable packages as well?
+> diff --git a/pkgs/by-name/pd/pdfposter/package.nix b/pkgs/by-name/pd/pdfposter/package.nix
+> @@ -3,42 +3,22 @@
+> [...]
+> -in
+> -with localPython.pkgs;
+> -buildPythonApplication rec {
+> +python3.pkgs.buildPythonApplication rec {
+>    pname = "pdfposter";
+> -  version = "0.8.1";
+> +  version = "0.9.1";
+>    format = "setuptools";
 
-Done.
+```suggestion
+  pyproject = true;
+```
+and use `build-system`.
