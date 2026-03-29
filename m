@@ -1,48 +1,129 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.amneziawg: 1.0.20260322 -> 1.0.20260329-2
-Date: Sun, 29 Mar 2026 15:50:43 +0000
-Message-ID: <504732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.amneziawg: 1.0.20260322 -> 1.0.20260329-2
+Date: Sun, 29 Mar 2026 15:50:44 +0000
+Message-ID: <504732.patch.227ed17a1b03@nixpkgs.nixlore.dev>
+In-Reply-To: <504732@nixpkgs.nixlore.dev>
+References: <504732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504732/commits/227ed17a1b03aa9d27d7b6bd59dd9ce316a8ce2e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with upstreamed (and arguably cleaner) NEON fix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Now with upstreamed (and arguably cleaner) NEON fix, and another crash fix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504732
-base-commit: fca21eb04c4bab17d811247bdbde4684d49b216f
+ pkgs/os-specific/linux/amneziawg/default.nix  | 10 +--
+ .../linux/amneziawg/neon-619.patch            | 74 -------------------
+ 2 files changed, 2 insertions(+), 82 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/amneziawg/neon-619.patch
+
+diff --git a/pkgs/os-specific/linux/amneziawg/default.nix b/pkgs/os-specific/linux/amneziawg/default.nix
+index b3fb2bb4a566..e291e91d77d5 100644
+--- a/pkgs/os-specific/linux/amneziawg/default.nix
++++ b/pkgs/os-specific/linux/amneziawg/default.nix
+@@ -9,21 +9,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amneziawg";
+-  version = "1.0.20260322";
++  version = "1.0.20260329-2";
+ 
+   src = fetchFromGitHub {
+     owner = "amnezia-vpn";
+     repo = "amneziawg-linux-kernel-module";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y6TETOo5oAr3ZtqsJX909zm38rXq+1fAXiRFSt+g2Gw=";
++    hash = "sha256-BlWnncTzVKDpCVvtLp8L+bABs81YH/Ce+9JGCoCm1LI=";
+   };
+ 
+-  patches = [
+-    # fix aarch64-linux builds with NEON
+-    # upstream PR: https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/pull/159
+-    ./neon-619.patch
+-  ];
+-
+   sourceRoot = "${finalAttrs.src.name}/src";
+   hardeningDisable = [ "pic" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+diff --git a/pkgs/os-specific/linux/amneziawg/neon-619.patch b/pkgs/os-specific/linux/amneziawg/neon-619.patch
+deleted file mode 100644
+index 7daac1ecd873..000000000000
+--- a/pkgs/os-specific/linux/amneziawg/neon-619.patch
++++ /dev/null
+@@ -1,74 +0,0 @@
+---- a/compat/simd/include/linux/simd.h
+-+++ b/compat/simd/include/linux/simd.h
+-@@ -18,31 +18,42 @@ typedef enum {
+- 	HAVE_NO_SIMD = 1 << 0,
+- 	HAVE_FULL_SIMD = 1 << 1,
+- 	HAVE_SIMD_IN_USE = 1 << 31
+-+} simd_state_t;
+-+
+-+typedef struct {
+-+	simd_state_t state;
+-+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0) && defined(CONFIG_KERNEL_MODE_NEON)
+-+	struct user_fpsimd_state kstate;
+-+#endif
+- } simd_context_t;
+- 
+- #define DONT_USE_SIMD ((simd_context_t []){ HAVE_NO_SIMD })
+- 
+- static inline void simd_get(simd_context_t *ctx)
+- {
+--	*ctx = !IS_ENABLED(CONFIG_PREEMPT_RT) && !IS_ENABLED(CONFIG_PREEMPT_RT_BASE) && may_use_simd() ? HAVE_FULL_SIMD : HAVE_NO_SIMD;
+-+	ctx->state = !IS_ENABLED(CONFIG_PREEMPT_RT) && !IS_ENABLED(CONFIG_PREEMPT_RT_BASE) && may_use_simd() ? HAVE_FULL_SIMD : HAVE_NO_SIMD;
+- }
+- 
+- static inline void simd_put(simd_context_t *ctx)
+- {
+- #if defined(CONFIG_X86_64)
+--	if (*ctx & HAVE_SIMD_IN_USE)
+-+	if (ctx->state & HAVE_SIMD_IN_USE)
+- 		kernel_fpu_end();
+- #elif defined(CONFIG_KERNEL_MODE_NEON)
+--	if (*ctx & HAVE_SIMD_IN_USE)
+-+	if (ctx->state & HAVE_SIMD_IN_USE)
+-+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+-+		kernel_neon_end(&ctx->kstate);
+-+#else
+- 		kernel_neon_end();
+- #endif
+--	*ctx = HAVE_NO_SIMD;
+-+#endif
+-+	ctx->state = HAVE_NO_SIMD;
+- }
+- 
+- static inline bool simd_relax(simd_context_t *ctx)
+- {
+- #ifdef CONFIG_PREEMPT
+--	if ((*ctx & HAVE_SIMD_IN_USE) && need_resched()) {
+-+	if ((ctx->state & HAVE_SIMD_IN_USE) && need_resched()) {
+- 		simd_put(ctx);
+- 		simd_get(ctx);
+- 		return true;
+-@@ -53,16 +64,20 @@ static inline bool simd_relax(simd_context_t *ctx)
+- 
+- static __must_check inline bool simd_use(simd_context_t *ctx)
+- {
+--	if (!(*ctx & HAVE_FULL_SIMD))
+-+	if (!(ctx->state & HAVE_FULL_SIMD))
+- 		return false;
+--	if (*ctx & HAVE_SIMD_IN_USE)
+-+	if (ctx->state & HAVE_SIMD_IN_USE)
+- 		return true;
+- #if defined(CONFIG_X86_64)
+- 	kernel_fpu_begin();
+- #elif defined(CONFIG_KERNEL_MODE_NEON)
+-+#if LINUX_VERSION_CODE > KERNEL_VERSION(6, 19, 0)
+-+	kernel_neon_begin(&ctx->kstate);
+-+#else
+- 	kernel_neon_begin();
+- #endif
+--	*ctx |= HAVE_SIMD_IN_USE;
+-+#endif
+-+	ctx->state |= HAVE_SIMD_IN_USE;
+- 	return true;
+- }
+- 
