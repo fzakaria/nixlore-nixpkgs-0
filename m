@@ -1,17 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scope-tui: 0.3.4 -> 0.3.5
-Date: Sun, 29 Mar 2026 00:41:28 +0000
-Message-ID: <504350.r4026204676@nixpkgs.nixlore.dev>
-In-Reply-To: <504350@nixpkgs.nixlore.dev>
-References: <504350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyanglianwater: 3.1.1 -> 3.1.2
+Date: Sun, 29 Mar 2026 01:03:04 +0000
+Message-ID: <504406.merged.1774746184@nixpkgs.nixlore.dev>
+In-Reply-To: <504406@nixpkgs.nixlore.dev>
+References: <504406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504350#pullrequestreview-4026204676
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504406
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Merged into master as d6a1b5fb4b9fbdd26802adb98d80fdd39bd41696.
