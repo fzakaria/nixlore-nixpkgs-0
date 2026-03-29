@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] tautulli: 2.16.0 -> 2.17.0, refactors
-Date: Sun, 29 Mar 2026 19:57:42 +0000
-Message-ID: <504574.r4027195774@nixpkgs.nixlore.dev>
-In-Reply-To: <504574@nixpkgs.nixlore.dev>
-References: <504574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _4ti2: patch in absolute path to `which`
+Date: Sun, 29 Mar 2026 19:59:35 +0000
+Message-ID: <504728.c4150979608@nixpkgs.nixlore.dev>
+In-Reply-To: <504728@nixpkgs.nixlore.dev>
+References: <504728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504574#pullrequestreview-4027195774
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504728#issuecomment-4150979608
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine to me but I'm running unstable so can't test
+> This involved running scripts from 4ti2 during the buildPhase, where which is not in PATH.
+
+Wait, wouldn't adding `which` to `nativeBuildInputs` suffice for this purpose?
