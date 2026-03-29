@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _20kly: 1.5.0 -> 1.5.2
-Date: Sun, 29 Mar 2026 11:18:20 +0000
-Message-ID: <504612.c4149935395@nixpkgs.nixlore.dev>
-In-Reply-To: <504612@nixpkgs.nixlore.dev>
-References: <504612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsidp: 0.0.11 -> 0.0.12
+Date: Sun, 29 Mar 2026 11:22:26 +0000
+Message-ID: <504601.c4149941428@nixpkgs.nixlore.dev>
+In-Reply-To: <504601@nixpkgs.nixlore.dev>
+References: <504601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504612#issuecomment-4149935395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504601#issuecomment-4149941428
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-504612-to-release-25.11 origin/release-25.11
-cd .worktree/backport-504612-to-release-25.11
-git switch --create backport-504612-to-release-25.11
-git cherry-pick -x 72f9a11b6fc2a96cf42ef54bc8a4409092110a13
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504601`
+Commit: [`18375e6b7f8e610b941289d7f32f27680adb0242`](https://github.com/NixOS/nixpkgs/commit/18375e6b7f8e610b941289d7f32f27680adb0242) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18375e6b7f8e610b941289d7f32f27680adb0242..pull/504601/head))
+Merge: [`07f25ffe7b4ee3c6b2cbf2166a4c5aa0f6fa0582`](https://github.com/NixOS/nixpkgs/commit/07f25ffe7b4ee3c6b2cbf2166a4c5aa0f6fa0582)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/23707717229
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
