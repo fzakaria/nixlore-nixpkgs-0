@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.systemsettings: Generates fontconfig file that breaks emojis in Firefox
-Date: Sun, 29 Mar 2026 05:34:13 +0000
-Message-ID: <504527.c4149486467@nixpkgs.nixlore.dev>
-In-Reply-To: <504527@nixpkgs.nixlore.dev>
-References: <504527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.4.0 -> 8.4.1
+Date: Sun, 29 Mar 2026 05:50:02 +0000
+Message-ID: <504475.merged.1774763402@nixpkgs.nixlore.dev>
+In-Reply-To: <504475@nixpkgs.nixlore.dev>
+References: <504475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504527#issuecomment-4149486467
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504475
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I have no idea how this was _ever_ supposed to work, looking at the code. Going to ask around upstream.
+Merged into master as 7774438bb6be1008c670437a4e1999b00d60cfc9.
