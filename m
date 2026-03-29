@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultralytics: 8.4.26 -> 8.4.31
-Date: Sun, 29 Mar 2026 15:51:40 +0000
-Message-ID: <504733.patch.34a6f625903c@nixpkgs.nixlore.dev>
-In-Reply-To: <504733@nixpkgs.nixlore.dev>
-References: <504733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ray: 2.54.0 -> 2.54.1
+Date: Sun, 29 Mar 2026 15:52:24 +0000
+Message-ID: <504734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504733/commits/34a6f625903cef0d8882c1aa099ff189b0d48ae3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504734
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ultralytics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index 3792a5bae5c5..e62eace2bc5d 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ultralytics";
--  version = "8.4.26";
-+  version = "8.4.31";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "ultralytics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JFOgkKgSQ/QNevORxVpLX7g45TDW6I05ft2o/VBDRa4=";
-+    hash = "sha256-i0H7UonQmtwYa7oGqzua7ysNvAN0PCm2SYITdk0ziZY=";
-   };
- 
-   build-system = [ setuptools ];
+Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.54.1
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504734
+base-commit: d9e02d923da202db5a3aa056c65d5b6294454b02
