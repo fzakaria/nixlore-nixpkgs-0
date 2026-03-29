@@ -1,46 +1,49 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Nick Blumenauer" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] switcheroo: 2.2.0 -> 2.5.2
-Date: Sun, 29 Mar 2026 10:56:51 +0000
-Message-ID: <504662.patch.2eacab2370e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] tangram: 3.3 -> 3.4
+Date: Sun, 29 Mar 2026 10:56:52 +0000
+Message-ID: <504662.patch.31bace5ec43b@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/2eacab2370e6df6374af8328b2ef90e7bf19f4c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/31bace5ec43be5e12c315a431ad09aa2effa3fa5
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 364e901ad30561e0190dfc8b9e082e8098d4aa68)
+(cherry picked from commit 33fab29f9489a58050b0afe383af27c99960d329)
 ---
- pkgs/by-name/sw/switcheroo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tangram/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-index cb6199997e44..6b46d92f1335 100644
---- a/pkgs/by-name/sw/switcheroo/package.nix
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -20,19 +20,19 @@
+diff --git a/pkgs/by-name/ta/tangram/package.nix b/pkgs/by-name/ta/tangram/package.nix
+index 2ec1bac118f5..cf96275228dd 100644
+--- a/pkgs/by-name/ta/tangram/package.nix
++++ b/pkgs/by-name/ta/tangram/package.nix
+@@ -25,15 +25,15 @@
+   wrapGAppsHook4,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "switcheroo";
--  version = "2.2.0";
-+  version = "2.5.2";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tangram";
+-  version = "3.3";
++  version = "3.4";
  
-   src = fetchFromGitLab {
-     owner = "adhami3310";
-     repo = "Switcheroo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AwecOA8HWGimhQyCEG3Z3hhwa9RVWssykUXsdvqqs9U=";
-+    hash = "sha256-1SMFkzSH8ekJeP0VOPKxkvUNMh/wRzj31PIy6h051Ng=";
+   src = fetchFromGitHub {
+     owner = "sonnyp";
+     repo = "Tangram";
+-    tag = "v${version}";
+-    hash = "sha256-OtQN8Iigu92iKa7CAaslIpbS0bqJ9Vus++inrgV/eeM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NTTunlWeS44iUxrfvjwB4NBbYjojVP2SxLDvh+aXvOA=";
+     fetchSubmodules = true;
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
-     name = "switcheroo-${finalAttrs.version}";
--    hash = "sha256-Ose1gx6vwKZCdtMDkyM9Y+f6wt7VDKTI3Wc7kep1428=";
-+    hash = "sha256-QHdzLlmYCktQCUGZhIcuPhmR4rMUDeneptTdyPrwh1E=";
+@@ -99,4 +99,4 @@ stdenv.mkDerivation rec {
+     ];
+     teams = [ lib.teams.gnome-circle ];
    };
- 
-   nativeBuildInputs = [
+-}
++})
