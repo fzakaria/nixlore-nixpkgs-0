@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rpy2-robjects: 3.6.3 -> 3.6.5
-Date: Sun, 29 Mar 2026 11:41:11 +0000
-Message-ID: <504666.patch.27a954803e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <504666@nixpkgs.nixlore.dev>
-References: <504666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: 2.6.21 -> 2.6.22
+Date: Sun, 29 Mar 2026 11:44:40 +0000
+Message-ID: <504667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504666/commits/27a954803e7bca90d0426c7f4d0cc34f26389164
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504667
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpy2-robjects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/rpy2-robjects/default.nix b/pkgs/development/python-modules/rpy2-robjects/default.nix
-index 01e9e2e16602..72034f447237 100644
---- a/pkgs/development/python-modules/rpy2-robjects/default.nix
-+++ b/pkgs/development/python-modules/rpy2-robjects/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.6.3";
-+  version = "3.6.5";
-   pyproject = true;
-   pname = "rpy2-robjects";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${
-       builtins.replaceStrings [ "-" ] [ "_" ] pname
-     }-${version}.tar.gz";
--    hash = "sha256-cxqhpJBcSyXAVk1yy/2F+SMBAvmJ56IlFYhekdTfPUA=";
-+    hash = "sha256-A9CZ9DagGotR+4+L9gJCCpnHzdqMP84OOg9TLja0r+Q=";
-   };
- 
-   patches = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504667
+base-commit: c98aa202a7654e5f2157b3442fd916fcdd35ad23
