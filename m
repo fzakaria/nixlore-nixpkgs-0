@@ -1,15 +1,22 @@
-From: "thelissimus" <thelissimus@users.noreply.github.com>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] saw-tools: 1.4 -> 1.5, add darwin support
-Date: Sun, 29 Mar 2026 07:04:12 +0000
-Message-ID: <504316.c4149594125@nixpkgs.nixlore.dev>
-In-Reply-To: <504316@nixpkgs.nixlore.dev>
-References: <504316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
+Date: Sun, 29 Mar 2026 07:08:05 +0000
+Message-ID: <504260.c4149598763@nixpkgs.nixlore.dev>
+In-Reply-To: <504260@nixpkgs.nixlore.dev>
+References: <504260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504316#issuecomment-4149594125
-X-GitHub-Login: thelissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4149598763
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Follow-up (formatted):
+
+- GitHub Actions checks are green.
+- ofborg Linux builds are green (x86_64-linux, aarch64-linux).
+- Darwin ofborg jobs are still queued (x86_64-darwin, aarch64-darwin).
+
+Could a reviewer please take a look when available?
+If needed, I can rebase/split/fix quickly.
