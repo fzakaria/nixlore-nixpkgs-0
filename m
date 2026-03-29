@@ -1,48 +1,68 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: fix potential build-time buffer overflow
-Date: Sun, 29 Mar 2026 11:30:50 +0000
-Message-ID: <504664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: fix potential build-time buffer overflow
+Date: Sun, 29 Mar 2026 11:30:51 +0000
+Message-ID: <504664.patch.4c3f8b7bb9d8@nixpkgs.nixlore.dev>
+In-Reply-To: <504664@nixpkgs.nixlore.dev>
+References: <504664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504664/commits/4c3f8b7bb9d8dba42efefa9854a744fe811e420d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-d8bcd4850391 ("fortify-headers: 1.1 -> 3.0.1") (currently on staging) breaks the musl build by identifying this issue.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+d8bcd4850391 ("fortify-headers: 1.1 -> 3.0.1") (currently on staging)
+breaks the musl build by identifying this issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504664
-base-commit: 5b721e692a9d6e263eb36cccbb84f6c82259c1b3
+ .../build-system-buffer-overflow.patch        | 27 +++++++++++++++++++
+ pkgs/os-specific/linux/busybox/default.nix    |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
+
+diff --git a/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch b/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
+new file mode 100644
+index 000000000000..7fdb83a1596d
+--- /dev/null
++++ b/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
+@@ -0,0 +1,27 @@
++From 3cf1ca7491bd5b6680e80355d76442ae14db681e Mon Sep 17 00:00:00 2001
++From: Alyssa Ross <hi@alyssa.is>
++Date: Sun, 29 Mar 2026 13:18:09 +0200
++Subject: [PATCH] build system: fix potential buffer overflow
++
++This could potentially write one byte past the end of line.
++Identified by fortify-headers.
++---
++ scripts/basic/split-include.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/scripts/basic/split-include.c b/scripts/basic/split-include.c
++index 6ef29195e..93011d511 100644
++--- a/scripts/basic/split-include.c
+++++ b/scripts/basic/split-include.c
++@@ -195,7 +195,7 @@ int main(int argc, const char * argv [])
++ 	ERROR_EXIT( "find" );
++ 
++     line[0] = '\n';
++-    while (fgets(line+1, buffer_size, fp_find))
+++    while (fgets(line+1, buffer_size-1, fp_find))
++     {
++ 	if (strstr(list_target, line) == NULL)
++ 	{
++-- 
++2.53.0
++
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 8402337be16d..677b884d1c6d 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -90,6 +90,8 @@ stdenv.mkDerivation rec {
+       excludes = [ "networking/httpd_ratelimit_cgi.c" ]; # New since release.
+       hash = "sha256-Msm9sDZrVx7ofunnvnTS73SPKUUpR3Tv5xZ/wBd+rts=";
+     })
++    # https://lists.busybox.net/pipermail/busybox/2026-March/092010.html
++    ./build-system-buffer-overflow.patch
+   ]
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
+ 
