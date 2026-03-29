@@ -1,23 +1,48 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inject: 5.3.0 -> 5.3.0-unstable-2026-01-05
-Date: Sun, 29 Mar 2026 20:05:03 +0000
-Message-ID: <504717.rc3006704093@nixpkgs.nixlore.dev>
-In-Reply-To: <504717.rc3006467036@nixpkgs.nixlore.dev>
-References: <504717@nixpkgs.nixlore.dev> <504717.rc3006467036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wch-isp: 0.4.1 -> 0.5.0
+Date: Sun, 29 Mar 2026 20:05:34 +0000
+Message-ID: <504793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504717#discussion_r3006704093
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504793
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inject/default.nix b/pkgs/development/python-modules/inject/default.nix
+https://git.sr.ht/~jmaselbas/wch-isp/log/v0.5.0
 
-Yeah, I just thought the changes were small enough that choosing to bump was the best choice for fixing the build. The others were not so attractive.
+## Things done
 
-1. Concocting a version of 3d525d0 that applies on the release
-2. Making a pretty complicated sed in lieu of a patch
-3. Disabling the package for Python 3.14
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-These all seemed worse. So I bumped the package.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504793
+base-commit: c7fb98be21863d0e3140c2971545c1f94735c95a
