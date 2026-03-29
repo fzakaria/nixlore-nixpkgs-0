@@ -1,48 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Reapply "ci/pinned: update"
-Date: Sun, 29 Mar 2026 19:36:11 +0000
-Message-ID: <504786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Reapply "ci/pinned: update"
+Date: Sun, 29 Mar 2026 19:36:12 +0000
+Message-ID: <504786.patch.a2847e671f76@nixpkgs.nixlore.dev>
+In-Reply-To: <504786@nixpkgs.nixlore.dev>
+References: <504786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504786/commits/a2847e671f767f308a902a4ba7d98ec15269bb10
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will reapply #504253.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504786
-base-commit: 72b7dd417266d5dfb8ab8e8eec9d56177fd23467
+ ci/pinned.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 9e039136a160..c83b67ab54b3 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "bde09022887110deb780067364a0818e89258968",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/bde09022887110deb780067364a0818e89258968.tar.gz",
+-      "hash": "13mi187zpa4rw680qbwp7pmykjia8cra3nwvjqmsjba3qhlzif5l"
++      "revision": "fdc7b8f7b30fdbedec91b71ed82f36e1637483ed",
++      "url": "https://github.com/NixOS/nixpkgs/archive/fdc7b8f7b30fdbedec91b71ed82f36e1637483ed.tar.gz",
++      "hash": "0h19f2gy632baa2g0infji3nbr0s3mfaqis34gskdc2haiksvvvb"
+     },
+     "treefmt-nix": {
+       "type": "Git",
+@@ -22,9 +22,9 @@
+       },
+       "branch": "main",
+       "submodules": false,
+-      "revision": "e96d59dff5c0d7fddb9d113ba108f03c3ef99eca",
+-      "url": "https://github.com/numtide/treefmt-nix/archive/e96d59dff5c0d7fddb9d113ba108f03c3ef99eca.tar.gz",
+-      "hash": "02gqyxila3ghw8gifq3mns639x86jcq079kvfvjm42mibx7z5fzb"
++      "revision": "71b125cd05fbfd78cab3e070b73544abe24c5016",
++      "url": "https://github.com/numtide/treefmt-nix/archive/71b125cd05fbfd78cab3e070b73544abe24c5016.tar.gz",
++      "hash": "16860sqpjg7y1d3lyhw9b9si4kwrfd5xcpvvdp6jyfzvff2z4kz8"
+     }
+   },
+   "version": 5
