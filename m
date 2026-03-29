@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnreader: 1.0 -> 2.0
-Date: Sun, 29 Mar 2026 03:28:43 +0000
-Message-ID: <504581.patch.711c1e954f56@nixpkgs.nixlore.dev>
-In-Reply-To: <504581@nixpkgs.nixlore.dev>
-References: <504581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: 2.10.0 -> 2.11.0
+Date: Sun, 29 Mar 2026 03:38:27 +0000
+Message-ID: <504582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504581/commits/711c1e954f565dd306bf4265caf9dd6e0fec2135
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504582
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ln/lnreader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It seems that on aarch64-linux this package need to compile full gnu toolchain and openjdk before building and call aarch64's java binary when building, so I didn't succeed in cross-compilation, please give me a review.
 
-diff --git a/pkgs/by-name/ln/lnreader/package.nix b/pkgs/by-name/ln/lnreader/package.nix
-index 06cf04be4fb1..127b39499d76 100644
---- a/pkgs/by-name/ln/lnreader/package.nix
-+++ b/pkgs/by-name/ln/lnreader/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lnreader";
--  version = "1.0";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yujonpradhananga";
-     repo = "CLI-PDF-EPUB-reader";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JeVS0wnShlD4+UfnMsuHMYi6R7pse4Gvh0PdREwmG6k=";
-+    hash = "sha256-TvfSauT9UWjQjkzQtepEVyxm/LaiCANmxMtVmjiw8kI=";
-   };
- 
--  vendorHash = "sha256-66rqTJeV6u4aVciifp41n2onx81w9KE0PGYHlVwsl54=";
-+  vendorHash = "sha256-LCIv135ywuq494hZbrKdbqkGPSsSlSkVQ9hCE8i7www=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504582
+base-commit: 6923206b49f2dd79d5190705e1ad0f4bfef0ecb5
