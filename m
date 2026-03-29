@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove aes_generic usage
-Date: Sun, 29 Mar 2026 22:20:05 +0000
-Message-ID: <504812.c4151203266@nixpkgs.nixlore.dev>
-In-Reply-To: <504812@nixpkgs.nixlore.dev>
-References: <504812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bstring: 1.0.3 -> 1.1.0
+Date: Sun, 29 Mar 2026 22:23:04 +0000
+Message-ID: <504711.merged.1774822984@nixpkgs.nixlore.dev>
+In-Reply-To: <504711@nixpkgs.nixlore.dev>
+References: <504711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4151203266
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is this not an option that we are removing?
-
-The option is `boot.initrd.luks.cryptoModules`, which still exists in this change. The default value of that option is being changed here, but the option itself still exists.
+Merged into master as 9adc5383485bf4c66a97ac9655986d2df7a7aef3.
