@@ -1,15 +1,27 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox: emojies don't load on v148
-Date: Sun, 29 Mar 2026 07:52:18 +0000
-Message-ID: <497039.c4149651427@nixpkgs.nixlore.dev>
-In-Reply-To: <497039@nixpkgs.nixlore.dev>
-References: <497039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compress-pptx: init at 1.3.1
+Date: Sun, 29 Mar 2026 16:51:24 +0000
+Message-ID: <496652.rc3006454737@nixpkgs.nixlore.dev>
+In-Reply-To: <496652.rc2954834428@nixpkgs.nixlore.dev>
+References: <496652@nixpkgs.nixlore.dev> <496652.rc2954834428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497039#issuecomment-4149651427
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496652#discussion_r3006454737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be related to https://github.com/NixOS/nixpkgs/issues/504527 ?
+> diff --git a/pkgs/by-name/co/compress-pptx/package.nix b/pkgs/by-name/co/compress-pptx/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    ffmpeg
+> +    imagemagick
+> +  ];
+> +
+> +  # Better with a patch or just submit an upstream PR?
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace 'uv_build>=0.8.14,<0.9.0' 'uv_build>=0.8.14,<1.0.0'
+
+This is a valid remark.
