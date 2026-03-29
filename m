@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snips-sh: 0.7.0 -> 0.9.1
+Subject: [PATCH 01/19] clairvoyant: 3.1.10 -> 3.1.12
 Date: Sun, 29 Mar 2026 10:56:35 +0000
-Message-ID: <504661.patch.150d3add490a@nixpkgs.nixlore.dev>
-In-Reply-To: <504661@nixpkgs.nixlore.dev>
-References: <504661@nixpkgs.nixlore.dev>
+Message-ID: <504662.patch.8e42097ee364@nixpkgs.nixlore.dev>
+In-Reply-To: <504662@nixpkgs.nixlore.dev>
+References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504661/commits/150d3add490a81e491f01499173463852e69506d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/8e42097ee3642aa08b20402b7d8e0fc0ba1c334b
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 801b53e830459a674920ce07850564e90cdf4795)
 ---
- pkgs/by-name/sn/snips-sh/package.nix | 6 +++---
+ pkgs/by-name/cl/clairvoyant/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snips-sh/package.nix b/pkgs/by-name/sn/snips-sh/package.nix
-index aedab5e3aa11..3b0fce9faa17 100644
---- a/pkgs/by-name/sn/snips-sh/package.nix
-+++ b/pkgs/by-name/sn/snips-sh/package.nix
-@@ -9,14 +9,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "snips-sh";
--  version = "0.7.0";
--  vendorHash = "sha256-smmfGpnHcY570RelGbE3R7cOiYLaJs+LE+H2eq8j81A=";
-+  version = "0.9.1";
-+  vendorHash = "sha256-41REdYiHEZOEsV8qslQoRBbP9H+sdVSZ+KBkZWkZtHM=";
+diff --git a/pkgs/by-name/cl/clairvoyant/package.nix b/pkgs/by-name/cl/clairvoyant/package.nix
+index 5b77c89e452c..4a1f59df74fb 100644
+--- a/pkgs/by-name/cl/clairvoyant/package.nix
++++ b/pkgs/by-name/cl/clairvoyant/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clairvoyant";
+-  version = "3.1.10";
++  version = "3.1.12";
  
    src = fetchFromGitHub {
-     owner = "robherley";
-     repo = "snips.sh";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WsfDFgu1a55i3lu5/nlNr7TCYOrpKMX2vsK6SqT3vrw=";
-+    hash = "sha256-U3ORTWPLJL+vNQ7nYQa2MgW2uQJzV5oIH/062b1dwqc=";
+     owner = "cassidyjames";
+     repo = "clairvoyant";
+     rev = finalAttrs.version;
+-    hash = "sha256-CSORiNPqzliIpslV28NRPs/+bc9iblsLTPOm1WxxTjc=";
++    hash = "sha256-3TdtSa8RQkeUvw+oesHruyy7S/WnsX7FXWnDLowbEkg=";
    };
  
-   tags = (lib.optional (!withTensorflow) "noguesser");
+   nativeBuildInputs = [
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Ask questions, get psychic answers";
+     homepage = "https://github.com/cassidyjames/clairvoyant";
+     license = lib.licenses.gpl3Plus;
+-    mainProgram = "com.github.cassidyjames.clairvoyant";
++    mainProgram = "com.cassidyjames.clairvoyant";
+     teams = [ lib.teams.gnome-circle ];
+   };
+ })
