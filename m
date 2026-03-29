@@ -1,17 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mrbitt" <mrbitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-quench: drop
-Date: Sun, 29 Mar 2026 20:08:52 +0000
-Message-ID: <504790.r4027205144@nixpkgs.nixlore.dev>
-In-Reply-To: <504790@nixpkgs.nixlore.dev>
-References: <504790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cortex-command-community-project: fix build
+Date: Sun, 29 Mar 2026 20:09:57 +0000
+Message-ID: <504771.rc3006710015@nixpkgs.nixlore.dev>
+In-Reply-To: <504771.rc3006680254@nixpkgs.nixlore.dev>
+References: <504771@nixpkgs.nixlore.dev> <504771.rc3006680254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504790#pullrequestreview-4027205144
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504771#discussion_r3006710015
+X-GitHub-Login: mrbitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
+> @@ -38,6 +38,12 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +      # bug's not found unzip.h
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+ok, comment out of the shell script.
