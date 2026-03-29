@@ -1,10 +1,12 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemrb: 0.9.4 -> 0.9.5
-Date: Sun, 29 Mar 2026 08:42:41 +0000
-Message-ID: <504634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemrb: 0.9.4 -> 0.9.5
+Date: Sun, 29 Mar 2026 08:42:42 +0000
+Message-ID: <504634.patch.8659e7377e91@nixpkgs.nixlore.dev>
+In-Reply-To: <504634@nixpkgs.nixlore.dev>
+References: <504634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504634/commits/8659e7377e91b6bb7201704a72e1b0445294ba0e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 On #502882, the merge of master into this branch breaks our lint checks,
 so doing it manually here instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504634
-base-commit: da9e3c5a17fb056e971328efdfe7398cfce427c5
+ pkgs/by-name/ge/gemrb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemrb/package.nix b/pkgs/by-name/ge/gemrb/package.nix
+index 47a387596137..c06f9a1d3ef1 100644
+--- a/pkgs/by-name/ge/gemrb/package.nix
++++ b/pkgs/by-name/ge/gemrb/package.nix
+@@ -29,13 +29,13 @@
+ # Additionally, when gemrb adds support for the EE games, libvlc will be needed anyway.
+ 
+ let
+-  version = "0.9.4";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "gemrb";
+     repo = "gemrb";
+     rev = "v${version}";
+-    hash = "sha256-+aPnOJQGRblqcrblVU5ZwA8CZqeT19rxEtn3GLuofYU=";
++    hash = "sha256-gPtmJb3GhBrvP1vy933wPPy+n3BwBIbJ2o8VV674Mso=";
+   };
+ 
+   icons = runCommand "gemrb-icons" { nativeBuildInputs = [ imagemagick ]; } ''
