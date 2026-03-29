@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202603271 -> 0.1.202603291
-Date: Sun, 29 Mar 2026 05:35:34 +0000
-Message-ID: <504610.patch.e97f3b9ef36e@nixpkgs.nixlore.dev>
-In-Reply-To: <504610@nixpkgs.nixlore.dev>
-References: <504610@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rumdl_0.1.58_=E2=86=92_0.1.62?=
+Date: Sun, 29 Mar 2026 05:40:32 +0000
+Message-ID: <504611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504610/commits/e97f3b9ef36e74f149e6f286904ba3a288f85a67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504611
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 881b26f4c993..1cdb7323ee7a 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202603271";
-+  version = "0.1.202603291";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v25fp1KvR51wATdOP1eBgtNhxcQ7olAHR85KzSdSU/g=";
-+    hash = "sha256-3HQp6yRtFz5Y3SJzEBRfjhzbqRAD5wRxixO/DK0TdKc=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+- Unstable (26.05)
+
+### Package name
+
+rumdl
+
+### Upstream version
+
+0.1.62
+
+### Nixpkgs version
+
+0.1.58
+
+### Changelog
+
+https://github.com/rvben/rumdl/blob/main/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+- @kachick 
+- @hasnep
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504611
