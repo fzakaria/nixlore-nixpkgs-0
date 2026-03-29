@@ -1,19 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pomo: init at 1.2.1
-Date: Sun, 29 Mar 2026 04:54:38 +0000
-Message-ID: <504259.c4149434649@nixpkgs.nixlore.dev>
-In-Reply-To: <504259@nixpkgs.nixlore.dev>
-References: <504259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: 2.5.3 -> 2.6.0, fix update script
+Date: Sun, 29 Mar 2026 04:59:09 +0000
+Message-ID: <504216.c4149439318@nixpkgs.nixlore.dev>
+In-Reply-To: <504216@nixpkgs.nixlore.dev>
+References: <504216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504259#issuecomment-4149434649
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504216#issuecomment-4149439318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also squash your commits into two (new maintainer, then new package), as new content elements are supposed to be added in one commit _each_ 
+@ryand56 wants to merge this PR.
 
-and once again, don't merge master to feature, rebase feature on a newer master instead, a linear branch is easier to review commit-by-commit
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
 
-may `git rebase -i` be with you 🖖
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
