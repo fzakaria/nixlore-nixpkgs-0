@@ -1,43 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.4.3 -> 1.4.5
-Date: Sun, 29 Mar 2026 20:24:55 +0000
-Message-ID: <504797.patch.217b40be392a@nixpkgs.nixlore.dev>
-In-Reply-To: <504797@nixpkgs.nixlore.dev>
-References: <504797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] fleet: 4.81.0 -> 4.82.2
+Date: Sun, 29 Mar 2026 20:27:13 +0000
+Message-ID: <504798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504797/commits/217b40be392a0a0d22d195d0170bc98f770f3abe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504798
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aed8e0f80fbac35a343b6cc711ee6d7df1753562)
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes CVE-2026-34389, CVE-2026-29180, CVE-2026-26060, CVE-2026-34386, CVE-2026-34391, CVE-2026-26061, CVE-2026-34387 and CVE-2026-34388.
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 5dec1403baec..135fcce9c0d3 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.4.3";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5iNxNuLtIZDz8lS1J8qjBousGy/2ZR1/KI/xeFuQfSU=";
-+    hash = "sha256-xQA9wxEweoxguVhuTfG6RVODKUuaTWEsrQh5Me05eCw=";
-   };
- 
--  cargoHash = "sha256-MIclhi34hXqhpSnyqxS496Fd8Xv/gFJJS3/4EObVYHs=";
-+  cargoHash = "sha256-KF/PYocZDgryXyhFj2eD5o0Tlxmgxd27SqqW54e/qdw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Fixes https://github.com/NixOS/nixpkgs/issues/504467
+Fixes https://github.com/NixOS/nixpkgs/issues/504468
+Fixes https://github.com/NixOS/nixpkgs/issues/504469
+Fixes https://github.com/NixOS/nixpkgs/issues/504462
+Fixes https://github.com/NixOS/nixpkgs/issues/504463
+Fixes https://github.com/NixOS/nixpkgs/issues/504464
+Fixes https://github.com/NixOS/nixpkgs/issues/504465
+Fixes https://github.com/NixOS/nixpkgs/issues/504466
+
+Changes:
+https://github.com/fleetdm/fleet/releases/tag/fleet-v4.82.2
+https://github.com/fleetdm/fleet/releases/tag/fleet-v4.82.1
+https://github.com/fleetdm/fleet/releases/tag/fleet-v4.82.0
+
+(cherry picked from commit 9558d0908463fdc277d1301172b6602e50d3d2af)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504798
+base-commit: 458d6e0ac87827da0a95b20e91222f774ce3b528
