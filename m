@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.thinqconnect: 1.0.9 -> 1.0.11
-Date: Sun, 29 Mar 2026 13:13:50 +0000
-Message-ID: <504415.merged.1774790030@nixpkgs.nixlore.dev>
-In-Reply-To: <504415@nixpkgs.nixlore.dev>
-References: <504415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: support old CPUs for 2.4.0+
+Date: Sun, 29 Mar 2026 13:59:00 +0000
+Message-ID: <504426.c4150215320@nixpkgs.nixlore.dev>
+In-Reply-To: <504426@nixpkgs.nixlore.dev>
+References: <504426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504415
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504426#issuecomment-4150215320
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3183303d4355817ca5f57e9a64a82cd236f5183e.
+Note that v2.4.4 just got released: https://github.com/numpy/numpy/releases/tag/v2.4.4 and it'd be nice to verify the changes here work with it too as expected.
