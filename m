@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPnpmDeps: exclude links/ from checkedAt cleanup
-Date: Sun, 29 Mar 2026 10:40:41 +0000
-Message-ID: <501300.c4149883044@nixpkgs.nixlore.dev>
-In-Reply-To: <501300@nixpkgs.nixlore.dev>
-References: <501300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: 0.14.0 -> 0.15.0
+Date: Sun, 29 Mar 2026 11:10:20 +0000
+Message-ID: <501394.c4149923881@nixpkgs.nixlore.dev>
+In-Reply-To: <501394@nixpkgs.nixlore.dev>
+References: <501394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501300#issuecomment-4149883044
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501394#issuecomment-4149923881
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `vencord.pnpmDeps` as an example, there is a metadata file at `v10/https+++codeload.github.com+mattdesl+gifenc+tar.gz+64842fca317b112a8590f8fef2bf3825da8f6fe3/integrity-not-built.json` that contains `checkedAt` and causes non-determinism.
+## `nixpkgs-review` result
 
-So perhaps we should just exclude `links/` instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501394`
+Commit: `3bd05fb10c2b5a1e613b353121476b478a7c4183`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- onedriver
