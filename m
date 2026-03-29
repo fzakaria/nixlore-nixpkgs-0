@@ -1,22 +1,27 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cwal: 0.7.0 -> 0.8.2
-Date: Sun, 29 Mar 2026 06:31:57 +0000
-Message-ID: <504615.r4026432566@nixpkgs.nixlore.dev>
-In-Reply-To: <504615@nixpkgs.nixlore.dev>
-References: <504615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
+Date: Sun, 29 Mar 2026 06:39:23 +0000
+Message-ID: <504588.rc3005796106@nixpkgs.nixlore.dev>
+In-Reply-To: <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
+References: <504588@nixpkgs.nixlore.dev> <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504615#pullrequestreview-4026432566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3005796106
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  vulkan-loader,
+> +  wayland,
+> +  wayland-protocols,
+> +  libxkbcommon,
+> +  libX11,
+> +  libXcursor,
+> +  libXrandr,
+> +  libXi,
 
-Please clean up the history.  There should be three commits in this order:
-- `cwal: 0.7.0 -> 0.8.1`
-- `maintainers: add nitinbhat972`
-- `cwal: add nitinbhat972 as maintainer`
-
-Keep the files formatted as you edited them, not in a separate commit afterward.
+Make sure you are using the `master` branch as the base branch.  These are already renamed in Nixpkgs.  The `X`s are now lowercase.
