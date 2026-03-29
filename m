@@ -1,143 +1,17 @@
-From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] headlamp: init at 0.41.0
-Date: Sun, 29 Mar 2026 18:56:32 +0000
-Message-ID: <504779.patch.3711f251d961@nixpkgs.nixlore.dev>
-In-Reply-To: <504779@nixpkgs.nixlore.dev>
-References: <504779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexbor: 2.6.0-unstable-2025-11-24 -> 2.7.0; python3Packages.selectolax: 0.4.6 -> 0.4.7
+Date: Sun, 29 Mar 2026 18:57:00 +0000
+Message-ID: <504769.r4027135338@nixpkgs.nixlore.dev>
+In-Reply-To: <504769@nixpkgs.nixlore.dev>
+References: <504769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504779/commits/3711f251d961001a94a2ab3ca6d35f831fe94092
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769#pullrequestreview-4027135338
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/headlamp/package.nix | 118 +++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/he/headlamp/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/he/headlamp/package.nix b/pkgs/by-name/he/headlamp/package.nix
-new file mode 100644
-index 000000000000..52c90fceba03
---- /dev/null
-+++ b/pkgs/by-name/he/headlamp/package.nix
-@@ -0,0 +1,118 @@
-+{
-+  buildNpmPackage,
-+  headlamp-server,
-+  headlamp-frontend,
-+  electron,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+
-+buildNpmPackage {
-+  pname = "headlamp";
-+  inherit (headlamp-server) version src;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  sourceRoot = "${headlamp-server.src.name}/app";
-+
-+  npmDepsHash = "sha256-FcV2ORs96Rj/OyCbBCBo/ZmcwvjDLPKkn0i4m+0gXIE=";
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+
-+  postPatch = ''
-+    chmod u+w ..
-+  '';
-+
-+  npmBuildScript = "compile-electron";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "headlamp";
-+      desktopName = "Headlamp";
-+      comment = "An easy-to-use and extensible Kubernetes web UI";
-+      exec = "headlamp";
-+      icon = "headlamp";
-+      categories = [
-+        "Network"
-+        "System"
-+      ];
-+      startupWMClass = "Headlamp";
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Electron app
-+    install -Dt $out/lib/headlamp/app package.json
-+    install -Dt $out/lib/headlamp/app/build build/main.js build/preload.js
-+
-+    # Production dependencies only
-+    npm prune --omit=dev
-+    rm -rf node_modules/.bin
-+    cp -r node_modules $out/lib/headlamp/app/
-+
-+    # Resources directory (where process.resourcesPath should point)
-+    mkdir -p $out/lib/headlamp/resources
-+    cp -r ${headlamp-frontend} $out/lib/headlamp/resources/frontend
-+    chmod -R u+w $out/lib/headlamp/resources/frontend
-+    ln -s ${headlamp-server}/bin/headlamp-server $out/lib/headlamp/resources/headlamp-server
-+    mkdir -p $out/lib/headlamp/resources/.plugins
-+    cp ${headlamp-server.src}/app/app-build-manifest.json $out/lib/headlamp/resources/
-+
-+    # i18n locales
-+    mkdir -p $out/lib/headlamp/resources/frontend/i18n
-+    cp -r ${headlamp-server.src}/frontend/src/i18n/locales $out/lib/headlamp/resources/frontend/i18n/locales
-+
-+    # Entry point that sets process.resourcesPath before loading the real main
-+    cat > $out/lib/headlamp/app/main.js <<ENTRY
-+    const path = require('path');
-+    const { app } = require('electron');
-+    const resourcesPath = path.resolve(__dirname, '..', 'resources');
-+    Object.defineProperty(process, 'resourcesPath', {
-+      get: () => resourcesPath,
-+      configurable: false,
-+    });
-+    app.setVersion('${headlamp-server.version}');
-+    app.setName('Headlamp');
-+    require('./build/main.js');
-+    ENTRY
-+
-+    # Point package.json main at our wrapper
-+    substituteInPlace $out/lib/headlamp/app/package.json \
-+      --replace-fail '"main": "build/main.js"' '"main": "main.js"'
-+
-+    # Icons
-+    for size in 16 32; do
-+      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
-+      cp ${headlamp-server.src}/frontend/public/favicon-''${size}x''${size}.png $out/share/icons/hicolor/''${size}x''${size}/apps/headlamp.png
-+    done
-+    mkdir -p $out/share/icons/hicolor/192x192/apps
-+    cp ${headlamp-server.src}/frontend/public/android-chrome-192x192.png $out/share/icons/hicolor/192x192/apps/headlamp.png
-+    mkdir -p $out/share/icons/hicolor/512x512/apps
-+    cp ${headlamp-server.src}/frontend/public/android-chrome-512x512.png $out/share/icons/hicolor/512x512/apps/headlamp.png
-+
-+    # Wrapper
-+    mkdir -p $out/bin
-+    makeWrapper ${electron}/bin/electron $out/bin/headlamp \
-+      --add-flags $out/lib/headlamp/app \
-+      --prefix PATH : ${headlamp-server}/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    frontend = headlamp-frontend;
-+  };
-+
-+  meta = headlamp-server.meta // {
-+    mainProgram = "headlamp";
-+  };
-+}
+Reviewed-by: drupol <drupol@users.noreply.github.com>
