@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.11.6 -> 0.11.7
-Date: Sun, 29 Mar 2026 16:10:43 +0000
-Message-ID: <504736.r4026931915@nixpkgs.nixlore.dev>
-In-Reply-To: <504736@nixpkgs.nixlore.dev>
-References: <504736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.poetry-core: 2.3.1 -> 2.3.2
+Date: Sun, 29 Mar 2026 16:12:26 +0000
+Message-ID: <504629.merged.1774800746@nixpkgs.nixlore.dev>
+In-Reply-To: <504629@nixpkgs.nixlore.dev>
+References: <504629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504736#pullrequestreview-4026931915
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504629
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 518 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into staging as edb4f74956f387d537d89f1ee19a35d5b3e746a0.
