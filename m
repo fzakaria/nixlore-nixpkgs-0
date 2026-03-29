@@ -1,25 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samba: nmbd crashes on startup
-Date: Sun, 29 Mar 2026 19:21:38 +0000
-Message-ID: <502964.c4150911395@nixpkgs.nixlore.dev>
-In-Reply-To: <502964@nixpkgs.nixlore.dev>
-References: <502964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: fix darwin build
+Date: Sun, 29 Mar 2026 19:52:05 +0000
+Message-ID: <503001.r4027191139@nixpkgs.nixlore.dev>
+In-Reply-To: <503001@nixpkgs.nixlore.dev>
+References: <503001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502964#issuecomment-4150911395
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503001#pullrequestreview-4027191139
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to the point where I started to take a look at what was left, thought https://github.com/NixOS/nixpkgs/pull/473648 looked the most suspicous, and when I use 
+Approved.
 
-```
-  overlay-samba = final: prev: {
-    samba = prev.samba.overrideAttrs (prevAttrs: {
-      hardeningDisable = prevAttrs.hardeningDisable or [ ] ++ [ "strictflexarrays1" ];
-    });
-  };
-```
-
-I can reboot and the service no longer crashes. If anyone here can verify that https://github.com/NixOS/nixpkgs/pull/504784 fixes things, that'd be great.
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>
