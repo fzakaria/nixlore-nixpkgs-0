@@ -1,15 +1,15 @@
-From: "agraven" <agraven@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: Add example to onionServices.name.map
-Date: Sun, 29 Mar 2026 18:16:37 +0000
-Message-ID: <500118.c4150770772@nixpkgs.nixlore.dev>
-In-Reply-To: <500118@nixpkgs.nixlore.dev>
-References: <500118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] R updates
+Date: Sun, 29 Mar 2026 20:15:36 +0000
+Message-ID: <500546.r4027211030@nixpkgs.nixlore.dev>
+In-Reply-To: <500546@nixpkgs.nixlore.dev>
+References: <500546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500118#issuecomment-4150770772
-X-GitHub-Login: agraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500546#pullrequestreview-4027211030
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! Looks like some CI jobs still need maintainer approval first before merging is possible
+dummy review to trigger merge
