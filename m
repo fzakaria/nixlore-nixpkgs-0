@@ -1,19 +1,15 @@
-From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
+From: "LucRen" <LucRen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
-Date: Sun, 29 Mar 2026 08:17:58 +0000
-Message-ID: <504260.c4149683680@nixpkgs.nixlore.dev>
-In-Reply-To: <504260@nixpkgs.nixlore.dev>
-References: <504260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitra: 4.17.0 -> 5.0.0
+Date: Sun, 29 Mar 2026 08:28:41 +0000
+Message-ID: <504335.c4149697704@nixpkgs.nixlore.dev>
+In-Reply-To: <504335@nixpkgs.nixlore.dev>
+References: <504335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4149683680
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504335#issuecomment-4149697704
+X-GitHub-Login: LucRen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this PR to Gridix 3.3.1.
-
-- version: 3.3.0 -> 3.3.1
-- src.hash and cargoHash refreshed
-- local nix-build -A gridix passed
+Thanks for the review! I'm new here, so let me know if I should change anything.
