@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 9.0.8 -> 10.0.0
-Date: Sun, 29 Mar 2026 19:05:43 +0000
-Message-ID: <502580.merged.1774811143@nixpkgs.nixlore.dev>
-In-Reply-To: <502580@nixpkgs.nixlore.dev>
-References: <502580@nixpkgs.nixlore.dev>
+Subject: Re: Use After Free in libfuse
+Date: Sun, 29 Mar 2026 21:10:18 +0000
+Message-ID: <502577.c4151098117@nixpkgs.nixlore.dev>
+In-Reply-To: <502577@nixpkgs.nixlore.dev>
+References: <502577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502577#issuecomment-4151098117
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0bb4591a3647a9c19c4eaf4b3e0f5c15a71c4c9.
+Closing this, nixpkgs is using an older and unaffected version.
+
+> I'm the reporter for these CVEs. Could the issue be updated to credit: Reported by Abhinav Agarwal, Sr. Software Developer at Rubrik
+> 
+> Advisory: [GHSA-qxv7-xrc2-qmfx](https://github.com/libfuse/libfuse/security/advisories/GHSA-qxv7-xrc2-qmfx)
+
+The security tracker is mainly here to tie upstream advisory with nixpkgs packages, there is no real kind of editing being done here.
