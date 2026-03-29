@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar: 4.20.7 -> 4.20.8
-Date: Sun, 29 Mar 2026 17:44:04 +0000
-Message-ID: <504694.r4027056280@nixpkgs.nixlore.dev>
-In-Reply-To: <504694@nixpkgs.nixlore.dev>
-References: <504694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ci/pinned: update"
+Date: Sun, 29 Mar 2026 17:45:52 +0000
+Message-ID: <504764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504694#pullrequestreview-4027056280
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504764
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#504253
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504764
+base-commit: a24d4f88646994587e1859e70ba5936be1d1edda
