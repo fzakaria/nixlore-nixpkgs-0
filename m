@@ -1,99 +1,60 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "MH0386" <MH0386@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dl-librescore: fix build
-Date: Sun, 29 Mar 2026 04:18:44 +0000
-Message-ID: <504590.c4149393806@nixpkgs.nixlore.dev>
-In-Reply-To: <504590@nixpkgs.nixlore.dev>
-References: <504590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bun_1.3.10_=E2=86=92_1.3.11?=
+Date: Sun, 29 Mar 2026 04:20:29 +0000
+Message-ID: <504596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504590#issuecomment-4149393806
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504596
+X-GitHub-Login: MH0386
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 504590`
-Commit: [`771b7f009479baad81635f456b36a1d83a008f4b`](https://github.com/NixOS/nixpkgs/commit/771b7f009479baad81635f456b36a1d83a008f4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/771b7f009479baad81635f456b36a1d83a008f4b..pull/504590/head))
-Merge: [`c8cdcfbed603b83c2dddd2410c8e8d7863d1fede`](https://github.com/NixOS/nixpkgs/commit/c8cdcfbed603b83c2dddd2410c8e8d7863d1fede)
+### Package name
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23701158777
+bun
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504590-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/45plikdn0dsmyragbln1vxcaaxjrr4cs-dl-librescore-0.35.40
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504590-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/wzclqir4hphygib6940rzkkksqv6da4a-dl-librescore-0.35.40
-```
----
-### `x86_64-linux`
+1.3.11
 
-  :white_check_mark: 1 package built:
+### Nixpkgs version
 
-- dl-librescore
+1.3.10
 
----
-### `aarch64-linux`
+### Changelog
 
-  :white_check_mark: 1 package built:
+https://github.com/oven-sh/bun/releases/tag/bun-v1.3.11
 
-- dl-librescore
+### Additional context
 
----
-### `x86_64-darwin` (sandbox = true)
+_No response_
 
-  :x: 1 package failed to build:
+### Notify maintainers
 
-- dl-librescore
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- dl-librescore
+@DAlperin @06kellyjac @thilobillerbeck @cdmistman @coffeeispower @diogomdp
 
 ---
 
-Error logs: `aarch64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-dl-librescore
-<pre>npm error     import gyp.xcode_ninja
-npm error   File &quot;/nix/store/dbwfmm61324mv1wlznnq537rs1xjd1mr-nodejs-slim-22.22.2-npm/lib/node_modules/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_ninja.py&quot;, line 20, in &lt;module&gt;
-npm error     import gyp.generator.ninja
-npm error   File &quot;/nix/store/dbwfmm61324mv1wlznnq537rs1xjd1mr-nodejs-slim-22.22.2-npm/lib/node_modules/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/ninja.py&quot;, line 8, in &lt;module&gt;
-npm error     import ctypes
-npm error   File &quot;/nix/store/9f44qqdb2vjk7y0vp7hni2ys6mwldcl5-python3-minimal-3.13.12/lib/python3.13/ctypes/__init__.py&quot;, line 10, in &lt;module&gt;
-npm error     from _ctypes import Union, Structure, Array
-npm error ModuleNotFoundError: No module named &#x27;_ctypes&#x27;
-npm error gyp ERR! configure error
-npm error gyp ERR! stack Error: `gyp` failed with exit code: 1
-npm error gyp ERR! stack at ChildProcess.&lt;anonymous&gt; (/nix/store/dbwfmm61324mv1wlznnq537rs1xjd1mr-nodejs-slim-22.22.2-npm/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:317:18)
-npm error gyp ERR! stack at ChildProcess.emit (node:events:519:28)
-npm error gyp ERR! stack at ChildProcess._handle.onexit (node:internal/child_process:293:12)
-npm error gyp ERR! System Darwin 24.6.0
-npm error gyp ERR! command &quot;/nix/store/nr8415papcsk0rgkq6irdbc091i9xd05-nodejs-slim-22.22.2/bin/node&quot; &quot;/nix/store/dbwfmm61324mv1wlznnq537rs1xjd1mr-nodejs-slim-22.22.2-npm/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;rebuild&quot;
-npm error gyp ERR! cwd /nix/build/nix-9880-2530916912/source/node_modules/leveldown
-npm error gyp ERR! node -v v22.22.2
-npm error gyp ERR! node-gyp -v v11.5.0
-npm error gyp ERR! not ok
-npm error A complete log of this run can be found in: /nix/build/nix-9880-2530916912/cache/_logs/2026-03-29T04_18_14_183Z-debug-0.log</pre>
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504596
