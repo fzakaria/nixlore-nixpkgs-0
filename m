@@ -1,41 +1,49 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] iotas: 0.12.5 -> 0.12.7
-Date: Sun, 29 Mar 2026 10:56:45 +0000
-Message-ID: <504662.patch.6288154e8525@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] junction: 1.9 -> 1.12
+Date: Sun, 29 Mar 2026 10:56:46 +0000
+Message-ID: <504662.patch.345f1795c433@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/6288154e8525c8b5cb5bb520b39614315ad9de63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/345f1795c433d5ad49782bcfa916e90f9cb6d27d
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51ce18311212689ab49ad793894d2ee962e6d43e)
+(cherry picked from commit 795598af7cb3f338d3d635ca0fab8b4eec9596da)
 ---
- pkgs/by-name/io/iotas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ju/junction/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
-index 84e6817f3cf5..954d46509e5e 100644
---- a/pkgs/by-name/io/iotas/package.nix
-+++ b/pkgs/by-name/io/iotas/package.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/by-name/ju/junction/package.nix b/pkgs/by-name/ju/junction/package.nix
+index 3381aa33be08..c6e995abf3f9 100644
+--- a/pkgs/by-name/ju/junction/package.nix
++++ b/pkgs/by-name/ju/junction/package.nix
+@@ -17,15 +17,15 @@
+   nix-update-script,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "iotas";
--  version = "0.12.5";
-+  version = "0.12.7";
-   pyproject = false;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "junction";
+-  version = "1.9";
++  version = "1.12";
  
-   src = fetchFromGitLab {
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "World";
-     repo = "iotas";
-     tag = version;
--    hash = "sha256-qbUI2hkW3rRiiBWFADuB9KFMf6Maw+WAkdy6dTE+Yo0=";
-+    hash = "sha256-LA00Szhjk/tzGnzDGm65SCgH6l2fk+8+p4PhIpB7T1I=";
+   src = fetchFromGitHub {
+     owner = "sonnyp";
+     repo = "junction";
+-    tag = "v${version}";
+-    hash = "sha256-gnFig8C46x73gAUl9VVx3Y3hrhEVeP/DvaYHYuv9RTg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sl/NeElAp/SWHp0BdXycrZYCgm4I4MFx/uHnQf78H8g=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
+@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
+     teams = [ lib.teams.gnome-circle ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
