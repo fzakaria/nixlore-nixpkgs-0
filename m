@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyenvisalink: 4.8 -> 4.9
-Date: Sun, 29 Mar 2026 13:06:09 +0000
-Message-ID: <504648.r4026763840@nixpkgs.nixlore.dev>
-In-Reply-To: <504648@nixpkgs.nixlore.dev>
-References: <504648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: add "x-scheme-handler/discord" mime type
+Date: Sun, 29 Mar 2026 13:06:33 +0000
+Message-ID: <504668.r4026764156@nixpkgs.nixlore.dev>
+In-Reply-To: <504668@nixpkgs.nixlore.dev>
+References: <504668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504648#pullrequestreview-4026763840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504668#pullrequestreview-4026764156
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
