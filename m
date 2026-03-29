@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: fix nmbd crash by disabling strictflexarrays1 hardening
-Date: Sun, 29 Mar 2026 19:19:44 +0000
-Message-ID: <504784.patch.5f99649caefd@nixpkgs.nixlore.dev>
-In-Reply-To: <504784@nixpkgs.nixlore.dev>
-References: <504784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.1 -> 4.14.2
+Date: Sun, 29 Mar 2026 19:21:30 +0000
+Message-ID: <504725.merged.1774812090@nixpkgs.nixlore.dev>
+In-Reply-To: <504725@nixpkgs.nixlore.dev>
+References: <504725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504784/commits/5f99649caefd0559ed1db1b2cfbeece99f4bdd4f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504725
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/samba/4.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 8828a1ec1bfb..a0a6052ed342 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -277,6 +277,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  hardeningDisable = [ "strictflexarrays1" ];
-+
-   preBuild = ''
-     export MAKEFLAGS="-j $NIX_BUILD_CORES"
-   '';
+Merged into master as 7c7f88ed7244dcc99ba81c713bbee941b005a75d.
