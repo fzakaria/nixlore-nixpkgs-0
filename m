@@ -1,36 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sid-the-sloth" <sid-the-sloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-pptx: init at 1.3.1
-Date: Sun, 29 Mar 2026 16:52:38 +0000
-Message-ID: <496652.rc3006456821@nixpkgs.nixlore.dev>
-In-Reply-To: <496652.patch.a670cfb10050@nixpkgs.nixlore.dev>
-References: <496652@nixpkgs.nixlore.dev> <496652.patch.a670cfb10050@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: emojies don't load on v148
+Date: Sun, 29 Mar 2026 17:10:40 +0000
+Message-ID: <497039.c4150604971@nixpkgs.nixlore.dev>
+In-Reply-To: <497039@nixpkgs.nixlore.dev>
+References: <497039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496652#discussion_r3006456821
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497039#issuecomment-4150604971
+X-GitHub-Login: sid-the-sloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/compress-pptx/package.nix b/pkgs/by-name/co/compress-pptx/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    imagemagick
-> +  ];
-> +
-> +  # Better with a patch or just submit an upstream PR?
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace 'uv_build>=0.8.14,<0.9.0' 'uv_build>=0.8.14,<1.0.0'
-> +  '';
+mind you, there is a workaround for this (FF v149)
 
-```suggestion
-  '';
-  
-  pythonImportsCheck = [ ... ];
-  
-  nativeCheckInputs = [
-    pytestCheckHook
-    versionCheckHook
-  ];
+make sure font "Noto color Emoji" ttf is installed
+
+add the following lines to `~/.config/fontconfig/fonts.conf`
+
+`$ nano ~/.config/fontconfig/fonts.conf`
 ```
+  <match target="font">
+    <test name="family">
+      <string>Noto Color Emoji</string>
+    </test>
+    <edit name="embeddedbitmap" mode="assign">
+      <bool>true</bool>
+    </edit>
+  </match>
+```
+`$ fc-cache -fv`
+
+restart firefox, ta-da!
+
+reload now some github page - check the emoji voting buttons.
+
+as an alternative, see this emoji test page (towards the bottom of the page, the `Noto Color Emoji` is the 4th line from bottom) -- https://april93.github.io/EmojiTest/
