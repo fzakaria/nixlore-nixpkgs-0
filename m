@@ -1,46 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yus314" <Yus314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deebot-client: 18.0.0 -> 18.1.0
-Date: Sun, 29 Mar 2026 04:00:50 +0000
-Message-ID: <504587.patch.a4010b2b3ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <504587@nixpkgs.nixlore.dev>
-References: <504587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kasane: init at 0.6.0
+Date: Sun, 29 Mar 2026 04:02:14 +0000
+Message-ID: <504588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504587/commits/a4010b2b3ffb859b5853b4fee9bbbffc3571e305
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588
+X-GitHub-Login: Yus314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add [kasane](https://github.com/Yus314/kasane), an alternative frontend
+for the Kakoune text editor.
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index d1666dda5660..d8b37c9d8dca 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "18.0.0";
-+  version = "18.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-ZKLA8RbYsysY+pAT9K6z2yThWo2YeM6TLqLBMuo+/GQ=";
-+    hash = "sha256-+URVdNcuV7H/vrYw+8fq6IdZ9OSZsbqDEZSd8s5XKyA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-UcgQKv8YhsWdOzKQ7K3HTX/FmopQen7HQ/Jyuj+hePI=";
-+    hash = "sha256-umCaUmtlKPs/sxdZ0BdA9pbg5gy4aOQl3uSAioD1gXs=";
-   };
- 
-   nativeBuildInputs = [
+Kasane communicates with Kakoune via JSON-RPC (`kak -ui json`) and
+provides a TUI (crossterm) and optional GPU (wgpu/Metal) backend.
+Includes a WASM plugin runtime for sandboxed editor plugins.
+
+Two commits:
+1. `maintainers: add yus314`
+2. `kasane: init at 0.6.0`
+
+**Update 2026-05-08**: Force-pushed to bring this PR up to v0.6.0
+(skipped 0.5.0 — apologies for the long pause). Rebased onto
+current `master`, history rewritten to 2 clean commits (the previous
+"style:" conventional-commit subject is gone). The package
+expression preserves the reviewer feedback from the 0.4.0 round
+(alphabetical `nativeBuildInputs` / `buildInputs`, no explicit
+`platforms` since `buildRustPackage` provides them).
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] aarch64-darwin: `nix-build` against this expression with
+        v0.6.0 hashes produces a working `kasane` binary
+        (`kasane 0.6.0+gui`, Kakoune wrapped via PATH)
+  - [ ] x86_64-linux / aarch64-linux: pending re-run of `nixpkgs-review`
+- [x] Tested, as applicable: kasane upstream test suite is ~2828 tests
+      at v0.6.0; the Nix expression runs `kasane-core` + `kasane-tui`
+      tests (kasane crate tests require a running kakoune process)
+- [ ] Tested with `nixpkgs-review` (please re-run @yzhou216 if you
+      have cycles, or I can run via `nixpkgs-review-gha`)
+- [x] Tested basic functionality of all binary files
+- [x] Fits [CONTRIBUTING.md](../CONTRIBUTING.md)
+
+## Hashes
+
+- `src.hash` = `sha256-1RyZfIRLviW3PTfQn7uTpt6OEtgrbZu6LFFIUVC+Wwc=`
+- `cargoHash` = `sha256-WQEpg5+AxpgsldKcYkfMEx0SSXHfnU6H1pXXiXPLQN8=`
+
+## Upstream changelog (v0.4.0 → v0.6.0)
+
+- v0.5.0: Declarative widget system, KDL configuration, `kasane init` CLI
+- v0.6.0: WIT 3.0 (Composable Lenses, Selection/Time/History first-class
+  API), Display Algebra (ADR-034 + ADR-037), Plugin Authoring Path
+  Consolidation (ADR-038), Parley closure baseline (56.7 µs warm at 80×24)
+
+See https://github.com/Yus314/kasane/releases/tag/v0.6.0 for details.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504588
+base-commit: 80d328b0a4fbfc9bdb3a4f35080e2099aa1fc216
