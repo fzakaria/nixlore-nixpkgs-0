@@ -1,140 +1,44 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scantpaper: init at 3.0.6
-Date: Sun, 29 Mar 2026 10:46:54 +0000
-Message-ID: <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
-In-Reply-To: <504660@nixpkgs.nixlore.dev>
-References: <504660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.9.1 -> 0.9.2
+Date: Sun, 29 Mar 2026 10:50:00 +0000
+Message-ID: <504573.c4149896252@nixpkgs.nixlore.dev>
+In-Reply-To: <504573@nixpkgs.nixlore.dev>
+References: <504573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660/commits/b59d920e2bec7128c0a3daa673f47b174b7ab91e
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504573#issuecomment-4149896252
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scantpaper/package.nix | 115 +++++++++++++++++++++++++
- 1 file changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/sc/scantpaper/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-new file mode 100644
-index 000000000000..97b06796cba5
---- /dev/null
-+++ b/pkgs/by-name/sc/scantpaper/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+  wrapGAppsHook3,
-+
-+  # libs
-+  gobject-introspection,
-+  goocanvas_2,
-+  unpaper,
-+  djvulibre,
-+  libtiff,
-+  qpdf,
-+
-+  # tests
-+  writableTmpDirAsHomeHook,
-+  xvfb,
-+  imagemagickBig,
-+  poppler-utils,
-+  ghostscript,
-+  tesseract,
-+}:
-+
-+let
-+  runtimeExecDeps = [
-+    unpaper
-+    tesseract
-+    djvulibre
-+    libtiff
-+    qpdf
-+  ];
-+
-+in
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "scantpaper";
-+  version = "3.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "carygravel";
-+    repo = "scantpaper";
-+    rev = "v${version}";
-+    hash = "sha256-MKO5/MIlgjWrL+xUVBe84PgUXUGR0tTxUrJed8LegZc=";
-+  };
-+
-+  pyproject = true;
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  postPatch = ''
-+    # disable formatting check, which breaks on Black version change
-+    substituteInPlace pyproject.toml \
-+      --replace "--black" ""
-+  '';
-+
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    (with python3.pkgs; [
-+      img2pdf
-+      ocrmypdf
-+      pycairo
-+      pygobject3
-+      sane
-+      tesserocr
-+      python-iso639
-+    ])
-+    ++ [
-+      goocanvas_2
-+    ];
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gobject-introspection
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  nativeCheckInputs =
-+    (with python3.pkgs; [
-+      pytestCheckHook
-+      pytest-cov # segfault with pytest-cov-stub
-+      pytest-mock
-+      pytest-xvfb
-+      pytest-timeout
-+    ])
-+    ++ [
-+      xvfb
-+      imagemagickBig # "big" version needed for text rendering in tests
-+      poppler-utils
-+      ghostscript
-+    ]
-+    ++ runtimeExecDeps;
-+
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath runtimeExecDeps)
-+  ];
-+
-+  meta = with lib; {
-+    description = "GUI to produce PDFs or DjVus from scanned documents";
-+    homepage = "https://github.com/carygravel/scantpaper";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ euxane ];
-+    platforms = platforms.linux;
-+    mainProgram = "scantpaper";
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504573`
+Commit: [`8a5e06fbb760c6c2f684b9c9dabe41851de2e06d`](https://github.com/NixOS/nixpkgs/commit/8a5e06fbb760c6c2f684b9c9dabe41851de2e06d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a5e06fbb760c6c2f684b9c9dabe41851de2e06d..pull/504573/head))
+Merge: [`79e55ff8c1326988d302a927037d3563e1625124`](https://github.com/NixOS/nixpkgs/commit/79e55ff8c1326988d302a927037d3563e1625124)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/23706682769
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandhole
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sandhole
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sandhole
