@@ -1,47 +1,28 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferron: 2.6.0 -> 2.7.0
-Date: Sun, 29 Mar 2026 17:49:54 +0000
-Message-ID: <504766.patch.4b62e9d045e2@nixpkgs.nixlore.dev>
-In-Reply-To: <504766@nixpkgs.nixlore.dev>
-References: <504766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysvn: 1.9.23 -> 1.9.25
+Date: Sun, 29 Mar 2026 17:53:11 +0000
+Message-ID: <504563.c4150707523@nixpkgs.nixlore.dev>
+In-Reply-To: <504563@nixpkgs.nixlore.dev>
+References: <504563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504766/commits/4b62e9d045e2a357d0ca97d1f02f06ed5f14715a
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504563#issuecomment-4150707523
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/ferron/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
-index 6b00e8352409..af4b2e43c3cb 100644
---- a/pkgs/by-name/fe/ferron/package.nix
-+++ b/pkgs/by-name/fe/ferron/package.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ferron";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "ferronweb";
-     repo = "ferron";
-     tag = finalAttrs.version;
--    hash = "sha256-pKZ/oWmPzVvnGXTyTQ3VcgISH3hSReR+RdIvD4tzPso=";
-+    hash = "sha256-nh3dq8s+lH+WbFviFZ9L+4MF4YhGPaJWTYtH12HfXoI=";
-   };
- 
-   # ../../ is cargoDepsCopy, and obviously does not contain monoio's README.md
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   strictDeps = true;
- 
--  cargoHash = "sha256-FimBeq21JhCSSkkSmSO3i7UEqOzJY2r36GXJFcorRT0=";
-+  cargoHash = "sha256-ft7Ewv56u31iPCH3LJKE4Mt68KTfHtIiYMRjeGcwSQQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504563`
+Commit: `57373374cd58d2d88d4a869ec9ef3509f76c8b53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pysvn
+- python314Packages.pysvn
