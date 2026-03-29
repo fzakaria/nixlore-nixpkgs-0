@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ghostfolio: 2.250.0 -> 2.251.0
-Date: Sun, 29 Mar 2026 15:42:04 +0000
-Message-ID: <504724.c4150401413@nixpkgs.nixlore.dev>
-In-Reply-To: <504724@nixpkgs.nixlore.dev>
-References: <504724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfposter: 0.8.1 -> 0.9.1
+Date: Sun, 29 Mar 2026 15:42:14 +0000
+Message-ID: <504658.rc3006370307@nixpkgs.nixlore.dev>
+In-Reply-To: <504658.patch.c9d8364bfd32@nixpkgs.nixlore.dev>
+References: <504658@nixpkgs.nixlore.dev> <504658.patch.c9d8364bfd32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504724#issuecomment-4150401413
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504658#discussion_r3006370307
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/by-name/pd/pdfposter/package.nix b/pkgs/by-name/pd/pdfposter/package.nix
+> @@ -3,42 +3,22 @@
+> [...]
+> +python3.pkgs.buildPythonApplication rec {
+>    pname = "pdfposter";
+> -  version = "0.8.1";
+> +  version = "0.9.1";
+>    format = "setuptools";
+>  
+> -  propagatedBuildInputs = [ pypdf2 ];
+> +  propagatedBuildInputs = [ python3.pkgs.pypdf ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+```suggestion
+  dependencies = [ python3.pkgs.pypdf ];
+```
