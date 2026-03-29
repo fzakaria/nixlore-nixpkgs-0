@@ -1,46 +1,29 @@
-From: "SystematicError" <systematicerror@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraftia: use installFonts
-Date: Sun, 29 Mar 2026 22:16:34 +0000
-Message-ID: <504832.patch.64b2a9b1d473@nixpkgs.nixlore.dev>
-In-Reply-To: <504832@nixpkgs.nixlore.dev>
-References: <504832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bstring: 1.0.3 -> 1.1.0
+Date: Sun, 29 Mar 2026 22:17:34 +0000
+Message-ID: <504711.c4151199597@nixpkgs.nixlore.dev>
+In-Reply-To: <504711@nixpkgs.nixlore.dev>
+References: <504711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504832/commits/64b2a9b1d473077f99ce5e5023e58be6966617db
-X-GitHub-Login: SystematicError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504711#issuecomment-4151199597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/by-name/mi/minecraftia/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+@erichelgeson wants to merge this PR.
 
-diff --git a/pkgs/by-name/mi/minecraftia/package.nix b/pkgs/by-name/mi/minecraftia/package.nix
-index 9e4d4df5a96a..9b2425ef8837 100644
---- a/pkgs/by-name/mi/minecraftia/package.nix
-+++ b/pkgs/by-name/mi/minecraftia/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchzip,
-   stdenvNoCC,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -14,13 +15,7 @@ stdenvNoCC.mkDerivation {
-     stripRoot = false;
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/truetype $src/Minecraftia.ttf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://fontlibrary.org/en/font/minecraftia";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: erichelgeson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: erichelgeson is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
