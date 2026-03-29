@@ -1,45 +1,60 @@
-From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Sun, 29 Mar 2026 13:01:30 +0000
-Message-ID: <485812.c4150118433@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 13:56:36 +0000
+Message-ID: <485812.c4150211219@nixpkgs.nixlore.dev>
 In-Reply-To: <485812@nixpkgs.nixlore.dev>
 References: <485812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4150118433
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4150211219
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that Idea 2025.3 is not very happy with this JBR version. I updated my JBR to match the PR and I am getting a JVM crash while starting the IDE. The crashes seem to be related to free and malloc, but the logs only mention the process was killed.
-It's better to have more tests on this
+I tried JBR with the idea 2025.3 yesterday and saw no crashes. Can you share the full core dump and your idea info?
 
-zsh output
-<pre>Fatal glibc error: malloc.c:4512 (_int_malloc): assertion failed: (unsigned long) (size) >= (unsigned long) (nb)
-#
-# A fatal error has been detected by the Java Runtime Environment:
-#
-#  SIGABRT (0x6) at pc=0x00007f9c71a9fdcc (sent by kill), pid=4264, tid=4316
-#
-# JRE version: OpenJDK Runtime Environment nix/JBR-25.0.2-b329.72-jcef (25.0.2+1) (build 25.0.2+1-b329.72)
-# Java VM: OpenJDK 64-Bit Server VM nix/JBR-25.0.2-b329.72-jcef (25.0.2+1-b329.72, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
-# Problematic frame:
-# C  [libc.so.6+0x9fdcc]zsh: killed     idea</pre>
-
-Log file output
-<pre>#
-# A fatal error has been detected by the Java Runtime Environment:
-#
-#  SIGABRT (0x6) at pc=0x00007f50a1c9fdcc (sent by kill), pid=8247, tid=8287
-#
-# JRE version: OpenJDK Runtime Environment nix/JBR-25.0.2-b329.72-jcef (25.0.2+1) (build 25.0.2+1-b329.72)
-# Java VM: OpenJDK 64-Bit Server VM nix/JBR-25.0.2-b329.72-jcef (25.0.2+1-b329.72, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
-# Problematic frame:
-# C  [libc.so.6+0x9fdcc]  __pthread_kill_implementation+0x12c
-#
-# Core dump will be written. Default location: Core dumps may be processed with "/nix/store/cfvg8klz2815j2ifnv5r5q89vk4vcp2f-systemd/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F" (or dumping to /home/awakened/core.8247)
-#
-# If you would like to submit a bug report, please visit:
-#   https://youtrack.jetbrains.com/issues/JBR
-#</pre>
+https://github.com/user-attachments/assets/6c352e45-5d91-4dbf-b8c8-300baf378740
+```
+IntelliJ IDEA 2025.3.3
+Build #IU-253.31033.145, built on February 20, 2026
+Source revision: 212d61deaf3a8
+Licensed to Ao Li
+Subscription is active until March 7, 2027.
+For educational use only.
+Runtime version: 25.0.2+1-b329.72 amd64 (JCEF 137.0.17)
+VM: OpenJDK 64-Bit Server VM by JetBrains s.r.o.
+Toolkit: sun.awt.wl.WLToolkit
+Linux 6.18.19
+NixOS 26.05 (Yarara); glibc: 2.42
+GC: G1 Young Generation, G1 Concurrent GC, G1 Old Generation
+Memory: 12048M
+Cores: 24
+Registry:
+  ide.experimental.ui=true
+  maven.packagesearch.enabled=false
+Non-Bundled Plugins:
+  al.aoli.intellijdirenv (0.3.3)
+  com.selvejj.selvejj (0.4.2)
+  org.antlr.intellij.plugin (1.25)
+  com.github.catppuccin.jetbrains (3.5.3)
+  PythonCore (253.31033.145)
+  DevKit (253.31033.143)
+  com.intellij.ideolog (253.28294.259)
+  org.jetbrains.plugins.spotbugs (1.2.8)
+  IdeaVIM (2.30.0)
+  AntSupport (253.28294.251)
+  org.intellij.scala (2025.3.39)
+  org.plugin.dot.id (1.5.4)
+  jd-intellij (0.8.1)
+  com.facebook.ktfmt_idea_plugin (1.3.0.62)
+  Pythonid (253.31033.145)
+  com.intellij.nativeDebug (253.31033.74)
+  org.pastalab.fray.idea (0.7.3)
+  com.github.catppuccin.jetbrains_icons (1.13.1)
+  nix-idea (0.4.0.18)
+  izhangzhihao.rainbow.brackets (2025.3.8)
+  com.github.copilot (1.6.1-243)
+Kotlin: 253.31033.145-IJ
+Current Desktop: niri
+```
