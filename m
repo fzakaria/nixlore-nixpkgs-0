@@ -1,15 +1,27 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prl-tools: 26.2.2-57373 -> 26.3.0-57392
-Date: Sun, 29 Mar 2026 06:20:18 +0000
-Message-ID: <504620.c4149540036@nixpkgs.nixlore.dev>
-In-Reply-To: <504620@nixpkgs.nixlore.dev>
-References: <504620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcdreforged: fix build
+Date: Sun, 29 Mar 2026 06:22:29 +0000
+Message-ID: <504572.rc3005780206@nixpkgs.nixlore.dev>
+In-Reply-To: <504572.rc3005758113@nixpkgs.nixlore.dev>
+References: <504572@nixpkgs.nixlore.dev> <504572.rc3005758113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504620#issuecomment-4149540036
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#discussion_r3005780206
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+> @@ -38,28 +37,41 @@ buildPythonPackage rec {
+> [...]
+>      versionCheckHook
+>    ];
+> 
+> -  passthru.updateScript = nix-update-script { };
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace-fail 'ruamel.yaml~=0.17,<0.19' 'ruamel.yaml==${ruamel-yaml.version}'
+> +  '';
+
+The reason that I prefer `substituteInPlace` with `--replace-fail` is because we can know when to remove it when we bump the version of the package.  Let's keep this conversation unresolved, I would like to hear more opinions from others.
