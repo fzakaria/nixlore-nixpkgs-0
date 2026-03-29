@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.16.1 -> 2.17.0
-Date: Sun, 29 Mar 2026 02:30:06 +0000
-Message-ID: <504386.c4149265946@nixpkgs.nixlore.dev>
-In-Reply-To: <504386@nixpkgs.nixlore.dev>
-References: <504386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/pinned: update
+Date: Sun, 29 Mar 2026 02:31:37 +0000
+Message-ID: <504253.r4026275951@nixpkgs.nixlore.dev>
+In-Reply-To: <504253@nixpkgs.nixlore.dev>
+References: <504253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504386#issuecomment-4149265946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504253#pullrequestreview-4026275951
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-504386-to-release-25.11 origin/release-25.11
-cd .worktree/backport-504386-to-release-25.11
-git switch --create backport-504386-to-release-25.11
-git cherry-pick -x 7e77fe418b1c54522f07fbeff0b0b37a274f80f9
-```
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
