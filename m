@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] vte: fix parameterized build without systemd support
-Date: Sun, 29 Mar 2026 03:02:24 +0000
-Message-ID: <504579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vte: fix parameterized build without systemd support
+Date: Sun, 29 Mar 2026 03:02:25 +0000
+Message-ID: <504579.patch.87a1ce1cb35a@nixpkgs.nixlore.dev>
+In-Reply-To: <504579@nixpkgs.nixlore.dev>
+References: <504579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504579/commits/87a1ce1cb35abdf73d759dafe1a20ec47f374064
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #504237.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2370a39a4fccf8f06bd2663b36fbb256eda6cdbd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504579
-base-commit: b4ec83e68bd8a49b0cb8d19654d4e07def283e5b
+ pkgs/by-name/vt/vte/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
+index 9282bb97366b..3ac67ced5409 100644
+--- a/pkgs/by-name/vt/vte/package.nix
++++ b/pkgs/by-name/vt/vte/package.nix
+@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "app" withApp)
+     (lib.mesonBool "gtk3" (gtkVersion == "3"))
+     (lib.mesonBool "gtk4" (gtkVersion == "4"))
+-    (lib.mesonBool "_systemd" (!systemdSupport))
++    (lib.mesonBool "_systemd" systemdSupport)
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # -Bsymbolic-functions is not supported on darwin
