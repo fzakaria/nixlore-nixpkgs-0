@@ -1,15 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] panoply: 5.9.1 -> 5.9.2
-Date: Sun, 29 Mar 2026 21:09:48 +0000
-Message-ID: <504699.merged.1774818588@nixpkgs.nixlore.dev>
-In-Reply-To: <504699@nixpkgs.nixlore.dev>
-References: <504699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages_5.chickenEggs.{fuse,isaac,mdh,xlib}: fix build with gcc15
+Date: Sun, 29 Mar 2026 21:09:52 +0000
+Message-ID: <504810.c4151097381@nixpkgs.nixlore.dev>
+In-Reply-To: <504810@nixpkgs.nixlore.dev>
+References: <504810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504699
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504810#issuecomment-4151097381
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as fb0b20238291625260547f4ce9f5540aff156fd5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504810`
+Commit: `31d3d7ef0bcb04752a07330ce5939fffd86d11a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- chickenPackages_5.chickenEggs.ezd
+- chickenPackages_5.chickenEggs.fuse
+- chickenPackages_5.chickenEggs.isaac
+- chickenPackages_5.chickenEggs.mdh
+- chickenPackages_5.chickenEggs.scheme2c-compatibility
+- chickenPackages_5.chickenEggs.xlib
