@@ -1,27 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcdreforged: fix build
-Date: Sun, 29 Mar 2026 06:22:29 +0000
-Message-ID: <504572.rc3005780206@nixpkgs.nixlore.dev>
-In-Reply-To: <504572.rc3005758113@nixpkgs.nixlore.dev>
-References: <504572@nixpkgs.nixlore.dev> <504572.rc3005758113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] prl-tools: 26.2.2-57373 -> 26.3.0-57392
+Date: Sun, 29 Mar 2026 06:24:54 +0000
+Message-ID: <504620.c4149546097@nixpkgs.nixlore.dev>
+In-Reply-To: <504620@nixpkgs.nixlore.dev>
+References: <504620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#discussion_r3005780206
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504620#issuecomment-4149546097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
-> @@ -38,28 +37,41 @@ buildPythonPackage rec {
-> [...]
->      versionCheckHook
->    ];
-> 
-> -  passthru.updateScript = nix-update-script { };
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace-fail 'ruamel.yaml~=0.17,<0.19' 'ruamel.yaml==${ruamel-yaml.version}'
-> +  '';
+@codgician wants to merge this PR.
 
-The reason that I prefer `substituteInPlace` with `--replace-fail` is because we can know when to remove it when we bump the version of the package.  Let's keep this conversation unresolved, I would like to hear more opinions from others.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
