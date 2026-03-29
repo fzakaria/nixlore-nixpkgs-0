@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khard: fix build failure caused by sphinx
-Date: Sun, 29 Mar 2026 09:10:31 +0000
-Message-ID: <504616.merged.1774775431@nixpkgs.nixlore.dev>
-In-Reply-To: <504616@nixpkgs.nixlore.dev>
-References: <504616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypdf{2,3}: mark insecure
+Date: Sun, 29 Mar 2026 09:15:57 +0000
+Message-ID: <504557.r4026548938@nixpkgs.nixlore.dev>
+In-Reply-To: <504557@nixpkgs.nixlore.dev>
+References: <504557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504557#pullrequestreview-4026548938
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4632febbf562a9b8647861cf1e144b86caa5df3d.
+Approved.
+
+Thanks!
+
+Should we add the CVEs from the following issues to the applicable packages as well? Looks like they were closed before `pypdf{2,3}` was addressed.
+
+- https://github.com/NixOS/nixpkgs/issues/496128
+- https://github.com/NixOS/nixpkgs/issues/494751
+- https://github.com/NixOS/nixpkgs/issues/494750
+- https://github.com/NixOS/nixpkgs/issues/494381
+- https://github.com/NixOS/nixpkgs/issues/494319
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
