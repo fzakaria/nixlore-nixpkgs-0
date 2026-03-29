@@ -1,15 +1,15 @@
-From: "nitinbhat972" <nitinbhat972@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwal: 0.7.0 -> 0.8.2
-Date: Sun, 29 Mar 2026 06:14:55 +0000
-Message-ID: <504427.c4149533884@nixpkgs.nixlore.dev>
-In-Reply-To: <504427@nixpkgs.nixlore.dev>
-References: <504427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sillytavern: 1.16.0 -> 1.17.0
+Date: Sun, 29 Mar 2026 06:19:26 +0000
+Message-ID: <504449.merged.1774765166@nixpkgs.nixlore.dev>
+In-Reply-To: <504449@nixpkgs.nixlore.dev>
+References: <504449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504427#issuecomment-4149533884
-X-GitHub-Login: nitinbhat972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#504615 includes XDG wrapper and version bump. @mdaniels5757
+Merged into master as d5e3cbb14b391c6f1d4e1234ac8d5a3cd64a2c69.
