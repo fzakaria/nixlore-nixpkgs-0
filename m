@@ -1,52 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.mlx: 0.30.5 -> 0.31.1
-Date: Sun, 29 Mar 2026 22:00:51 +0000
-Message-ID: <504828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mlx-lm: skip failing test
+Date: Sun, 29 Mar 2026 22:00:52 +0000
+Message-ID: <504828.patch.886f05ec8373@nixpkgs.nixlore.dev>
+In-Reply-To: <504828@nixpkgs.nixlore.dev>
+References: <504828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504828/commits/886f05ec8373e2246ebf34724149e2eb5899b095
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Context: https://github.com/ml-explore/mlx/pull/3230
 
-## Things done
-
-Diff: https://github.com/ml-explore/mlx/compare/v0.30.5...v0.31.1
-Changelog: https://github.com/ml-explore/mlx/releases/tag/v0.31.1
-
-cc @Gabriella439 @booxter @cameronyule @viraptor
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Reported upstream: https://github.com/ml-explore/mlx-lm/issues/1089
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504828
-base-commit: 50148ce1c94a682a1537b1ba7cb5e1e01bae0a52
+ pkgs/development/python-modules/mlx-lm/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+index f46a8786a06d..d86518623c1f 100644
+--- a/pkgs/development/python-modules/mlx-lm/default.nix
++++ b/pkgs/development/python-modules/mlx-lm/default.nix
+@@ -79,6 +79,12 @@ buildPythonPackage (finalAttrs: {
+     "tests/test_models.py::TestModels::test_gated_delta_masked"
+   ];
+ 
++  disabledTests = [
++    # ValueError: [rope] dims must be positive but got 0
++    # Reported upstream: https://github.com/ml-explore/mlx-lm/issues/1089
++    "test_all_models"
++  ];
++
+   meta = {
+     description = "Run LLMs with MLX";
+     homepage = "https://github.com/ml-explore/mlx-lm";
