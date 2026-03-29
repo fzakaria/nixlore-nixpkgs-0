@@ -1,99 +1,92 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.openepub: init at 0.0.9
-Date: Sun, 29 Mar 2026 20:49:39 +0000
-Message-ID: <504804.patch.9d2303994bd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.subtitle-parser: init at 2.0.1
+Date: Sun, 29 Mar 2026 20:49:40 +0000
+Message-ID: <504804.patch.3aac71b41df0@nixpkgs.nixlore.dev>
 In-Reply-To: <504804@nixpkgs.nixlore.dev>
 References: <504804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504804/commits/9d2303994bd5241081d832da64d19564faa29055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504804/commits/3aac71b41df07a87f50047a536b3b257a5591a87
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Python library to interact with EPUB files.
+A parser for SRT and WebVTT subtitle files.
 ---
- .../python-modules/openepub/default.nix       | 59 +++++++++++++++++++
+ .../subtitle-parser/default.nix               | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/openepub/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/subtitle-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/openepub/default.nix b/pkgs/development/python-modules/openepub/default.nix
+diff --git a/pkgs/development/python-modules/subtitle-parser/default.nix b/pkgs/development/python-modules/subtitle-parser/default.nix
 new file mode 100644
-index 000000000000..38135774ee99
+index 000000000000..848eb50ee131
 --- /dev/null
-+++ b/pkgs/development/python-modules/openepub/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/subtitle-parser/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
-+  beautifulsoup4,
-+  xmltodict,
++  poetry-core,
++  chardet,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "openepub";
-+  version = "0.0.9";
++  pname = "subtitle-parser";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sakolkar";
-+    repo = "openepub";
++    owner = "remram44";
++    repo = "subtitle-parser";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rk9tM2cC78O9icFpVu5ZH5RI4sbZXWlYOGWOSvwqhDU=";
++    hash = "sha256-uqMedb/WSUaXUHccNTiin3S7V5dDMEaAxla/evIKU1E=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    poetry-core
 +  ];
 +
-+  # Upstream caps xmltodict at <1; only xmltodict.parse() is used and its
-+  # signature is unchanged in 1.x.
-+  pythonRelaxDeps = [ "xmltodict" ];
++  # Upstream caps chardet at <6; only chardet.UniversalDetector is used and it
++  # is unchanged in 6.x.
++  pythonRelaxDeps = [ "chardet" ];
 +
 +  dependencies = [
-+    beautifulsoup4
-+    xmltodict
++    chardet
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # These tests read the EPUB fixtures test/mock/tödliche_lektion.epub and
-+  # test/mock/philosophers_stone.epub, which are copyrighted books that
-+  # upstream does not redistribute in the repository.
-+  disabledTests = [
-+    "test_epub_get_text"
-+    "test_epub_get_text_2"
-+    "test_open_epub_from_stream"
-+    "test_open_get_epub_obj_valid_path"
++  enabledTestPaths = [
++    "tests.py"
 +  ];
 +
-+  pythonImportsCheck = [ "openepub" ];
++  pythonImportsCheck = [ "subtitle_parser" ];
 +
 +  meta = {
-+    homepage = "https://github.com/sakolkar/openepub";
-+    changelog = "https://github.com/sakolkar/openepub/releases/tag/${finalAttrs.src.tag}";
-+    description = "Python library to interact with EPUB files";
-+    license = lib.licenses.unlicense;
++    homepage = "https://github.com/remram44/subtitle-parser";
++    changelog = "https://raw.githubusercontent.com/remram44/subtitle-parser/refs/tags/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Parser for SRT and WebVTT subtitle files";
++    longDescription = "This is a simple Python library for parsing subtitle files in SRT or WebVTT format.";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.imalison ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f19c51b2776e..5224eda2e7d9 100644
+index 5224eda2e7d9..b92cec1dc7b5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12254,6 +12254,8 @@ self: super: with self; {
+@@ -19697,6 +19697,8 @@ self: super: with self; {
  
-   opendal = callPackage ../development/python-modules/opendal { };
+   subprocess4 = callPackage ../development/python-modules/subprocess4 { };
  
-+  openepub = callPackage ../development/python-modules/openepub { };
++  subtitle-parser = callPackage ../development/python-modules/subtitle-parser { };
 +
-   openerz-api = callPackage ../development/python-modules/openerz-api { };
+   subzerod = callPackage ../development/python-modules/subzerod { };
  
-   openevsewifi = callPackage ../development/python-modules/openevsewifi { };
+   succulent = callPackage ../development/python-modules/succulent { };
