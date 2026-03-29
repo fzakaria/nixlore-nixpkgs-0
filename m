@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.swift: 2.37.0 -> 2.37.1
-Date: Sun, 29 Mar 2026 05:04:16 +0000
-Message-ID: <504604.patch.20d77286185e@nixpkgs.nixlore.dev>
-In-Reply-To: <504604@nixpkgs.nixlore.dev>
-References: <504604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.4 -> 0.12.5
+Date: Sun, 29 Mar 2026 05:05:21 +0000
+Message-ID: <504605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504604/commits/20d77286185ec1d8bc811666257b3614da2589b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #504418.
 
-diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
-index 07f00b0485b7..9f3d8475fca4 100644
---- a/pkgs/development/python-modules/swift/default.nix
-+++ b/pkgs/development/python-modules/swift/default.nix
-@@ -24,12 +24,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "swift";
--  version = "2.37.0";
-+  version = "2.37.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-EO50/6S6fXIZtYsCAO8VmpWotKdwgnmY48W6XKCypGU=";
-+    hash = "sha256-d5Jol5iCY8o+Ix+xrviufMLOh3T0UN2bVa+GrsA8D6k=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504605
+base-commit: 0eae96705a29500809c9c4714ce8d9cf25b5727d
