@@ -1,28 +1,15 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igf: init at 1.1.2
-Date: Sun, 29 Mar 2026 14:12:48 +0000
-Message-ID: <504271.c4150240335@nixpkgs.nixlore.dev>
-In-Reply-To: <504271@nixpkgs.nixlore.dev>
-References: <504271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] knot-resolver-manager_6: include `watchdog`
+Date: Sun, 29 Mar 2026 14:32:09 +0000
+Message-ID: <504424.merged.1774794729@nixpkgs.nixlore.dev>
+In-Reply-To: <504424@nixpkgs.nixlore.dev>
+References: <504424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504271#issuecomment-4150240335
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504424
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ## `nixpkgs-review` result
-
-  Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-  Command: `nixpkgs-review pr 504271`
-  Commit: `eb38e9eaa8891085cba02b4002258e2109e142f2`
-
-  ---
-  ### `aarch64-darwin`
-
-    :white_check_mark: 2 packages built:
-
-- frida-node-prebuilds
-- igf
+Merged into release-25.11 as 00210d3909b4078a1edefb20705a75b493b8b2fe.
