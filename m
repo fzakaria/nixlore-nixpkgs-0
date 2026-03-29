@@ -1,29 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.9.1 -> 0.9.2
-Date: Sun, 29 Mar 2026 11:00:37 +0000
-Message-ID: <504573.c4149910213@nixpkgs.nixlore.dev>
-In-Reply-To: <504573@nixpkgs.nixlore.dev>
-References: <504573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
+Date: Sun, 29 Mar 2026 11:04:02 +0000
+Message-ID: <504660.rc3006033804@nixpkgs.nixlore.dev>
+In-Reply-To: <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
+References: <504660@nixpkgs.nixlore.dev> <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504573#issuecomment-4149910213
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3006033804
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric wants to merge this PR.
+> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      pytest-black
+> +      pytest-cov
+> +      pytest-mock
+> +      pytest-xvfb
+> +      pytest-timeout
+> +    ])
+> +    ++ [
+> +      xvfb
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: EpicEric is a maintainer of all touched packages.
+A few tests related to the GUI are failing with the following error.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+scantpaper> scantpaper/tests/test_app_window.py:167:
+scantpaper> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scantpaper> scantpaper/app_window.py:186: in __init__
+scantpaper>     self._populate_main_window()
+scantpaper> scantpaper/app_window.py:339: in _populate_main_window
+scantpaper>     self._create_toolbar()
+scantpaper> scantpaper/app_window.py:516: in _create_toolbar
+scantpaper>     lang_msg = locale_installed(lc_messages, get_tesseract_codes())
+scantpaper>                                              ^^^^^^^^^^^^^^^^^^^^^
+scantpaper> scantpaper/tesseract.py:169: in get_tesseract_codes
+scantpaper>     _codes = re.split(r"\n", proc.stdout)
+scantpaper>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scantpaper> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+[...]
+
+scantpaper> >       return _compile(pattern, flags).split(string, maxsplit)
+scantpaper>                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scantpaper> E       TypeError: expected string or bytes-like object, got 'NoneType'
+scantpaper>
+scantpaper> /nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/re/__init__.py:267: TypeError
+scantpaper> ---------------------------- Captured stderr setup -----------------------------
+scantpaper>
+scantpaper> (com.github.scantpaper:638): Gtk-CRITICAL **: 21:11:35.670: New application windows must be added after the GApplication::startup signal has been emitted.
+```
+
+I'm not sure how to solve this. Help is welcome.
