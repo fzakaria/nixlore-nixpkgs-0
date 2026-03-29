@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pmdsky-debug-py: 10.2.26 -> 10.5.2
-Date: Fri, 20 Mar 2026 03:03:38 +0000
-Message-ID: <453137.c4095119218@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 04:45:42 +0000
+Message-ID: <453137.c4149425006@nixpkgs.nixlore.dev>
 In-Reply-To: <453137@nixpkgs.nixlore.dev>
 References: <453137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453137#issuecomment-4095119218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453137#issuecomment-4149425006
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.pmdsky-debug-py is: https://github.com/SkyTemp
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 10.2.33 with grep in /nix/store/f435jymssz4lszi5ciqbngrhilfdr0m1-python3.13-pmdsky-debug-py-10.2.33
-- found 10.2.33 in filename of file in /nix/store/f435jymssz4lszi5ciqbngrhilfdr0m1-python3.13-pmdsky-debug-py-10.2.33
+- found 10.2.35 with grep in /nix/store/v89p5n3w2as9yiwj2y9595lvsy5n8f72-python3.13-pmdsky-debug-py-10.2.35
+- found 10.2.35 in filename of file in /nix/store/v89p5n3w2as9yiwj2y9595lvsy5n8f72-python3.13-pmdsky-debug-py-10.2.35
 
 ---
 
@@ -59,7 +59,7 @@ skytemple
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/f435jymssz4lszi5ciqbngrhilfdr0m1-python3.13-pmdsky-debug-py-10.2.33 \
+nix-store -r /nix/store/v89p5n3w2as9yiwj2y9595lvsy5n8f72-python3.13-pmdsky-debug-py-10.2.35 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -71,16 +71,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.pmdsky-debug-py https://github.com/r-ryantm/nixpkgs/archive/17b9d0be086213794cbf560ee39f4540825cc169.tar.gz
+nix-build -A python3Packages.pmdsky-debug-py https://github.com/r-ryantm/nixpkgs/archive/8057ef29bb0728f9d5e26a87d553dbf70b18184b.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/17b9d0be086213794cbf560ee39f4540825cc169#python3Packages.pmdsky-debug-py
+nix build github:r-ryantm/nixpkgs/8057ef29bb0728f9d5e26a87d553dbf70b18184b#python3Packages.pmdsky-debug-py
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/f435jymssz4lszi5ciqbngrhilfdr0m1-python3.13-pmdsky-debug-py-10.2.33
-ls -la /nix/store/f435jymssz4lszi5ciqbngrhilfdr0m1-python3.13-pmdsky-debug-py-10.2.33/bin
+ls -la /nix/store/v89p5n3w2as9yiwj2y9595lvsy5n8f72-python3.13-pmdsky-debug-py-10.2.35
+ls -la /nix/store/v89p5n3w2as9yiwj2y9595lvsy5n8f72-python3.13-pmdsky-debug-py-10.2.35/bin
 ```
 ---
 
@@ -98,7 +98,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `17b9d0be086213794cbf560ee39f4540825cc169`
+Commit: `8057ef29bb0728f9d5e26a87d553dbf70b18184b`
 
 ---
 ### `x86_64-linux`
