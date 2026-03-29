@@ -1,29 +1,33 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fmd-server: 1.13.0 -> 1.14.1
-Date: Sun, 29 Mar 2026 12:19:06 +0000
-Message-ID: <502650.rc3006140923@nixpkgs.nixlore.dev>
-In-Reply-To: <502650.rc2976593303@nixpkgs.nixlore.dev>
-References: <502650@nixpkgs.nixlore.dev> <502650.rc2976593303@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 12:22:08 +0000
+Message-ID: <502650.rc3006144205@nixpkgs.nixlore.dev>
+In-Reply-To: <502650.rc2980251636@nixpkgs.nixlore.dev>
+References: <502650@nixpkgs.nixlore.dev> <502650.rc2980251636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#discussion_r3006140923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502650#discussion_r3006144205
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
-> @@ -1,31 +1,33 @@
+> @@ -2,37 +2,93 @@
 > [...]
-> -  vendorHash = "sha256-d8QP6k7vEX0jBcpIMZymgOFYyKqGhND4Xa+mANg172s=";
-> +  vendorHash = "sha256-cFIg9mOSQbrYHW4kg4aTeTaF+gy1jNpAlg8qepb81Jc=";
->  
->    nativeInstallCheckInputs = [ versionCheckHook ];
->    versionCheckProgramArg = "version";
->  
->    doInstallCheck = true;
->    passthru.updateScript = nix-update-script { };
+> +        runHook postBuild
+> +      '';
+> +
+> +      installPhase = ''
+> +        runHook preInstall
+> +
+> +        mkdir -p "$out"
+> +        cp -r '${ui.pnpmRoot}/${ui.distRoot}' "$out"
 
-> This was already in place before my modification, should I delete this line?
+> I don't see any problems. You can always ignore space when viewing diff.
 
-It'd be nice to do that in a separate commit, but you don't have too.
+It still comes out pretty ugly, and I don't think that typing `finalAttrs.finalPackage.passthru.ui` v.s `ui` in roughly 4 lines is worth the indentation penalty. However I'm not a maintainer of this package, so I will not put this as a blocker.
+
+> Whether to use `finalAttrs.finalPackage.passthru` or `finalAttrs.passthru` is a separate question.
+
+That's true, and sorry for being implicit about it too. I think that using `finalAttrs.finalPackage.passthru` is slightly more correct but this too shouldn't be a blocker.
