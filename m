@@ -1,51 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy-sh: 2.19.2 -> 2.20.1
-Date: Sun, 29 Mar 2026 05:14:25 +0000
-Message-ID: <504606.patch.4a1fc2b06381@nixpkgs.nixlore.dev>
-In-Reply-To: <504606@nixpkgs.nixlore.dev>
-References: <504606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kermit: fix build
+Date: Sun, 29 Mar 2026 05:20:14 +0000
+Message-ID: <504607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504606/commits/4a1fc2b063816d880ae46e3ae2e7881fd07731aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Resolves #504144
 
-diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
-index b92865ffcca4..0dc7c8f95f6d 100644
---- a/pkgs/by-name/nt/ntfy-sh/package.nix
-+++ b/pkgs/by-name/nt/ntfy-sh/package.nix
-@@ -17,7 +17,7 @@ buildGoModule (
-     ui = buildNpmPackage {
-       inherit (finalAttrs) src version;
-       pname = "ntfy-sh-ui";
--      npmDepsHash = "sha256-PmhWzktybM6Cg7yYRfbxWE83C+XkmHh4garHhsydwwE=";
-+      npmDepsHash = "sha256-ZH/RlV8TZuyx1pwIyDpdQgkFy2XTVQe7OCVACtxFayQ=";
- 
-       prePatch = ''
-         cd web/
-@@ -37,16 +37,16 @@ buildGoModule (
-   in
-   {
-     pname = "ntfy-sh";
--    version = "2.19.2";
-+    version = "2.20.1";
- 
-     src = fetchFromGitHub {
-       owner = "binwiederhier";
-       repo = "ntfy";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-HISQnb6LkKGujZsWCzVD3dTuobhUXqrmTFuov7dU+lY=";
-+      hash = "sha256-yMMhtqUXdQB6s5fH8Jtfkf8X2P7WA+MuLuhbex6UyOQ=";
-     };
- 
--    vendorHash = "sha256-mr2PbxT5QWf4HZGgUg+oUjauqmZ6bh6N3f0ytwPDppU=";
-+    vendorHash = "sha256-HbgS68fhbSUK2uRZFZS0WvW3bIofIHpqObODQvVi0aY=";
- 
-     doCheck = false;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504607
+base-commit: 0d5651099d196a1bbaaca2fa62f26dfb234fbd10
