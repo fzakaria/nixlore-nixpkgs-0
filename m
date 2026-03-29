@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinnwand: 1.6.0 -> 1.6.1
-Date: Sun, 29 Mar 2026 23:43:47 +0000
-Message-ID: <504841.merged.1774827827@nixpkgs.nixlore.dev>
-In-Reply-To: <504841@nixpkgs.nixlore.dev>
-References: <504841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.pypdf{2,3}: mark insecure
+Date: Sun, 29 Mar 2026 23:44:40 +0000
+Message-ID: <504788.merged.1774827880@nixpkgs.nixlore.dev>
+In-Reply-To: <504788@nixpkgs.nixlore.dev>
+References: <504788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504841
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504788
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8bb2a67e5151b64203c88936ea5bbeb0cc80b54.
+Merged into release-25.11 as f92898cc41e5163e9fa34768d30e1f41c80a1136.
