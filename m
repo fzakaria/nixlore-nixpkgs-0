@@ -1,19 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wolfssl: drop
-Date: Sun, 29 Mar 2026 10:10:30 +0000
-Message-ID: <504471.c4149842879@nixpkgs.nixlore.dev>
-In-Reply-To: <504471@nixpkgs.nixlore.dev>
-References: <504471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: ensure config file exists initially
+Date: Sun, 29 Mar 2026 10:11:11 +0000
+Message-ID: <504535.rc3005982519@nixpkgs.nixlore.dev>
+In-Reply-To: <504535.rc3005718551@nixpkgs.nixlore.dev>
+References: <504535@nixpkgs.nixlore.dev> <504535.rc3005718551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504471#issuecomment-4149842879
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504535#discussion_r3005982519
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not aware of any consumers of the wolfssl backend for curl. A naive GitHub code search for [`"wolfsslSupport = true"`](https://github.com/search?q=%22wolfsslSupport+%3D+true%22&type=code) yields zero results (where `= false` yields two!)
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -570,7 +570,7 @@ in
+>        lambdabot = 191;
+>        asterisk = 192;
+>        plex = 193;
+> -      #sabnzbd = 194; # dropped in 25.11
+> +      #sabnzbd = 194; # dropped in 26.05
 
-Therefore, I think it's okay to drop it for curl.
-
-Edit: the PR that added wolfssl support only mentioned a smaller closure size as the reason: https://github.com/NixOS/nixpkgs/pull/74484
+@r-vdp: If you review the git commits it's explained.
