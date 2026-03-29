@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.symbolic: 12.17.2 -> 12.17.3
-Date: Sun, 29 Mar 2026 15:23:20 +0000
-Message-ID: <504722.patch.c7b0bf0a970f@nixpkgs.nixlore.dev>
-In-Reply-To: <504722@nixpkgs.nixlore.dev>
-References: <504722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celluloid: 0.29 -> 0.30
+Date: Sun, 29 Mar 2026 15:23:43 +0000
+Message-ID: <504673.merged.1774797823@nixpkgs.nixlore.dev>
+In-Reply-To: <504673@nixpkgs.nixlore.dev>
+References: <504673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504722/commits/c7b0bf0a970f91eed63bbcb7907e16d39d2e87bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index 42e8d8f5f28a..b71c901a1f18 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "symbolic";
--  version = "12.17.2";
-+  version = "12.17.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     tag = version;
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
--    hash = "sha256-Rcijs9yq+WzzADxq0SKcL99jvquZTVb2dPs+qUB7zJc=";
-+    hash = "sha256-DNzu33JQuTA60uGD5iG9UkHUO/ljQbpcSUkmVk4vrbU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-yTSBWs7wN+XGh687LSryJ1d55ZTV5GbojwPyQ+JXKNI=";
-+    hash = "sha256-EPCMTeA5Cm86bT/k+cEFngJstmDO6ffVUemW5pOV1Fo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 29346f89fae5d1df2beb0d3e97fb26f865cfafa3.
