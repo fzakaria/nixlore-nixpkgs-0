@@ -1,40 +1,46 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] komikku: 1.105.0 -> 50.0.1
-Date: Sun, 29 Mar 2026 10:56:50 +0000
-Message-ID: <504662.patch.633b1e2ba9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] switcheroo: 2.2.0 -> 2.5.2
+Date: Sun, 29 Mar 2026 10:56:51 +0000
+Message-ID: <504662.patch.2eacab2370e6@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/633b1e2ba9b9cc1a0e78e2bac89ced248060b99c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/2eacab2370e6df6374af8328b2ef90e7bf19f4c4
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e57a453f765bc3a59d421952b3869c31b88b2a50)
+(cherry picked from commit 364e901ad30561e0190dfc8b9e082e8098d4aa68)
 ---
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sw/switcheroo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index f6c348d7f8b4..98a460a45609 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
+index cb6199997e44..6b46d92f1335 100644
+--- a/pkgs/by-name/sw/switcheroo/package.nix
++++ b/pkgs/by-name/sw/switcheroo/package.nix
+@@ -20,19 +20,19 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.105.0";
-+  version = "50.0.1";
-   pyproject = false;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "switcheroo";
+-  version = "2.2.0";
++  version = "2.5.2";
  
-   src = fetchFromCodeberg {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-Zd+YUFnklu6JbytT/oS8hUU+IcqMfF4f/u6OKmg8uT4=";
-+    hash = "sha256-9OxksblhdgGZYgr+lKEt0Kwpoa360ODgdbZrYpiOwkI=";
+   src = fetchFromGitLab {
+     owner = "adhami3310";
+     repo = "Switcheroo";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-AwecOA8HWGimhQyCEG3Z3hhwa9RVWssykUXsdvqqs9U=";
++    hash = "sha256-1SMFkzSH8ekJeP0VOPKxkvUNMh/wRzj31PIy6h051Ng=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     src = finalAttrs.src;
+     name = "switcheroo-${finalAttrs.version}";
+-    hash = "sha256-Ose1gx6vwKZCdtMDkyM9Y+f6wt7VDKTI3Wc7kep1428=";
++    hash = "sha256-QHdzLlmYCktQCUGZhIcuPhmR4rMUDeneptTdyPrwh1E=";
    };
  
    nativeBuildInputs = [
