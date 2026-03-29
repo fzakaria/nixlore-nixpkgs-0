@@ -1,38 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/test: run when updating pinned.json
-Date: Sun, 29 Mar 2026 19:15:51 +0000
-Message-ID: <504783.patch.69a0ec08211d@nixpkgs.nixlore.dev>
-In-Reply-To: <504783@nixpkgs.nixlore.dev>
-References: <504783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lexbor: 2.6.0-unstable-2025-11-24 -> 2.7.0; python3Packages.selectolax: 0.4.6 -> 0.4.7
+Date: Sun, 29 Mar 2026 19:16:00 +0000
+Message-ID: <504769.c4150897969@nixpkgs.nixlore.dev>
+In-Reply-To: <504769@nixpkgs.nixlore.dev>
+References: <504769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504783/commits/69a0ec08211dbb6550acde044181cd16ce544399
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769#issuecomment-4150897969
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/test.yml | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-index 8c4c7e7c1921..bf40e819491d 100644
---- a/.github/workflows/test.yml
-+++ b/.github/workflows/test.yml
-@@ -62,6 +62,7 @@ jobs:
-               '.github/workflows/merge-group.yml',
-               '.github/workflows/test.yml',
-               'ci/github-script/supportedSystems.js',
-+              'ci/pinned.json',
-               'ci/supportedBranches.js',
-             ].includes(file))) core.setOutput('merge-group', true)
- 
-@@ -85,6 +86,7 @@ jobs:
-               'ci/github-script/reviews.js',
-               'ci/github-script/supportedSystems.js',
-               'ci/github-script/withRateLimit.js',
-+              'ci/pinned.json',
-               'ci/supportedBranches.js',
-             ].includes(file))) core.setOutput('pr', true)
- 
+@drupol, Thanks for the regression fix!
