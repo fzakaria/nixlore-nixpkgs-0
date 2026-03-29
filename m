@@ -1,15 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 42.0.1 -> 43.0.0
-Date: Sun, 29 Mar 2026 10:24:02 +0000
-Message-ID: <502471.merged.1774779842@nixpkgs.nixlore.dev>
-In-Reply-To: <502471@nixpkgs.nixlore.dev>
-References: <502471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hayagriva: add trespaul as maintainer
+Date: Sun, 29 Mar 2026 13:38:37 +0000
+Message-ID: <502492.rc3006227150@nixpkgs.nixlore.dev>
+In-Reply-To: <502492.patch.0965ae890a2e@nixpkgs.nixlore.dev>
+References: <502492@nixpkgs.nixlore.dev> <502492.patch.0965ae890a2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502471
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502492#discussion_r3006227150
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6438c138b76eab61114ed16975b33bdb86ef41ca.
+> diff --git a/pkgs/by-name/ha/hayagriva/package.nix b/pkgs/by-name/ha/hayagriva/package.nix
+
+```suggestion
+    changelog = "https://github.com/typst/hayagriva/blob/v${finalAttrs.version}/CHANGELOG.md";
+```
+
+This seems to better represent the changes, especially when the update covers multiple versions.
