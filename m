@@ -1,15 +1,15 @@
-From: "thelissimus" <thelissimus@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] saw-tools: 1.4 -> 1.5, add darwin support
-Date: Sun, 29 Mar 2026 10:15:17 +0000
-Message-ID: <504316.c4149850319@nixpkgs.nixlore.dev>
-In-Reply-To: <504316@nixpkgs.nixlore.dev>
-References: <504316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 148.0.1 -> 149.0
+Date: Sun, 29 Mar 2026 10:17:30 +0000
+Message-ID: <504076.merged.1774779450@nixpkgs.nixlore.dev>
+In-Reply-To: <504076@nixpkgs.nixlore.dev>
+References: <504076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504316#issuecomment-4149850319
-X-GitHub-Login: thelissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504076
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I don't have the rights lol. @thoughtpolice do you have the permissions to invoke the merge?
+Merged into release-25.11 as 56e32d926501109d63c5ddff3eceea63992d8566.
