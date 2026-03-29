@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stack: make sure cacert database is available when making HTTPS reqs
-Date: Sun, 29 Mar 2026 14:01:58 +0000
-Message-ID: <504107.merged.1774792918@nixpkgs.nixlore.dev>
-In-Reply-To: <504107@nixpkgs.nixlore.dev>
-References: <504107@nixpkgs.nixlore.dev>
+Subject: Re: direnv: fails to build on macOS (Darwin) due to CGO mismatch with external linking
+Date: Sun, 29 Mar 2026 14:05:29 +0000
+Message-ID: <504092.c4150227038@nixpkgs.nixlore.dev>
+In-Reply-To: <504092@nixpkgs.nixlore.dev>
+References: <504092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504107
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504092#issuecomment-4150227038
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73df5b332192fe8d42c9f27cb6c13d910a59386d.
+Hey @jaysonsantos, I was watching for a while since it took some time for the changes to land on unstable. They're available now though, and I discovered this tool which is pretty handy https://nixpk.gs/pr-tracker.html?pr=502769.
