@@ -1,50 +1,83 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] elastic: 0.1.9 -> 1.0.1
-Date: Sun, 29 Mar 2026 10:56:39 +0000
-Message-ID: <504662.patch.66eeb11fa9cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] exercise-timer: 1.8.5 -> 1.9.1
+Date: Sun, 29 Mar 2026 10:56:40 +0000
+Message-ID: <504662.patch.4bd152a80435@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/66eeb11fa9cf390eca6f476af07d1eec9d918b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/4bd152a80435fc2145f5b46ca2622155b91d6e37
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bbba12295a9975d8fc441e920e3121d66168cae6)
+(cherry picked from commit 9623891402dbf9c609d814edf9bd6cc2c4078908)
 ---
- pkgs/by-name/el/elastic/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ex/exercise-timer/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/el/elastic/package.nix b/pkgs/by-name/el/elastic/package.nix
-index d2457424acfe..17f81a1f5530 100644
---- a/pkgs/by-name/el/elastic/package.nix
-+++ b/pkgs/by-name/el/elastic/package.nix
-@@ -17,16 +17,16 @@
-   nix-update-script,
+diff --git a/pkgs/by-name/ex/exercise-timer/package.nix b/pkgs/by-name/ex/exercise-timer/package.nix
+index b5156a0b2c68..d7068ec8d015 100644
+--- a/pkgs/by-name/ex/exercise-timer/package.nix
++++ b/pkgs/by-name/ex/exercise-timer/package.nix
+@@ -3,9 +3,11 @@
+   stdenv,
+   alsa-lib,
+   appstream-glib,
++  blueprint-compiler,
+   cargo,
+   desktop-file-utils,
+   fetchFromGitHub,
++  json-glib,
+   glib,
+   gtk4,
+   libadwaita,
+@@ -16,27 +18,24 @@
+   rustPlatform,
+   rustc,
+   wrapGAppsHook4,
++  vala,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "elastic";
--  version = "0.1.9";
-+  version = "1.0.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exercise-timer";
+-  version = "1.8.5";
++  version = "1.9.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "elastic";
--    rev = version;
--    hash = "sha256-jK9RcZ5U1Dwkpu1mlfq/l4347eRCd3Y/KDYYIIkGytk=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-ydRKkVYQ1f6Jlymej1Wzoppo6E0FEUvIfrfnDqLRcPY=";
+   src = fetchFromGitHub {
+     owner = "mfep";
+     repo = "exercise-timer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yparZ9XmHkjwvgpnERpi8hvRXdb8R+kAyFOFl+exXb4=";
++    hash = "sha256-81bGX5Oa5z5AbtYDzPcSyFsz0/zWcDw/Ky9n+EfnZNo=";
+     fetchLFS = true;
    };
  
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) pname version src;
+-    hash = "sha256-JObzeiQHEGIDjOung3o8dpaXVcOoJS2v1hyrcS1fqcI=";
+-  };
+-
    nativeBuildInputs = [
-@@ -60,4 +60,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ _0xMRTT ];
-     teams = [ lib.teams.gnome-circle ];
-   };
--}
-+})
+     appstream-glib
++    blueprint-compiler
+     cargo
+     desktop-file-utils
+     glib
+@@ -44,13 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    rustPlatform.cargoSetupHook
+     rustc
+     wrapGAppsHook4
++    vala
+   ];
+ 
+   buildInputs = [
+     alsa-lib
++    json-glib
+     libadwaita
+   ];
+ 
