@@ -1,49 +1,39 @@
-From: "Nick Blumenauer" <nicknb@posteo.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] tangram: 3.3 -> 3.4
-Date: Sun, 29 Mar 2026 10:56:52 +0000
-Message-ID: <504662.patch.31bace5ec43b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] tangram: 3.4 -> 3.5
+Date: Sun, 29 Mar 2026 10:56:53 +0000
+Message-ID: <504662.patch.98c3297c87f3@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/31bace5ec43be5e12c315a431ad09aa2effa3fa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/98c3297c87f3ed6d965c07e7c1d13dcbc1b6f8ab
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33fab29f9489a58050b0afe383af27c99960d329)
+(cherry picked from commit 571c4024fbc2ee5416203b37cb0bb1ee58e66e0f)
 ---
- pkgs/by-name/ta/tangram/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ta/tangram/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tangram/package.nix b/pkgs/by-name/ta/tangram/package.nix
-index 2ec1bac118f5..cf96275228dd 100644
+index cf96275228dd..a77cfd890dc8 100644
 --- a/pkgs/by-name/ta/tangram/package.nix
 +++ b/pkgs/by-name/ta/tangram/package.nix
-@@ -25,15 +25,15 @@
-   wrapGAppsHook4,
- }:
+@@ -27,13 +27,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "tangram";
--  version = "3.3";
-+  version = "3.4";
+-  version = "3.4";
++  version = "3.5";
  
    src = fetchFromGitHub {
      owner = "sonnyp";
      repo = "Tangram";
--    tag = "v${version}";
--    hash = "sha256-OtQN8Iigu92iKa7CAaslIpbS0bqJ9Vus++inrgV/eeM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NTTunlWeS44iUxrfvjwB4NBbYjojVP2SxLDvh+aXvOA=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NTTunlWeS44iUxrfvjwB4NBbYjojVP2SxLDvh+aXvOA=";
++    hash = "sha256-aK/oavYQJJYQaQ+PjxSDjSSvEaYz3G8aGXLdumOEXgk=";
      fetchSubmodules = true;
    };
  
-@@ -99,4 +99,4 @@ stdenv.mkDerivation rec {
-     ];
-     teams = [ lib.teams.gnome-circle ];
-   };
--}
-+})
