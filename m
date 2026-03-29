@@ -1,39 +1,19 @@
-From: "sarahec" <sarahec@nextquestion.net>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.groq: 1.1.1 -> 1.1.2
-Date: Sun, 29 Mar 2026 21:57:20 +0000
-Message-ID: <504826.patch.a83fc661d44e@nixpkgs.nixlore.dev>
-In-Reply-To: <504826@nixpkgs.nixlore.dev>
-References: <504826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.40.0 -> 0.41.0
+Date: Sun, 29 Mar 2026 21:59:10 +0000
+Message-ID: <504799.r4027296493@nixpkgs.nixlore.dev>
+In-Reply-To: <504799@nixpkgs.nixlore.dev>
+References: <504799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504826/commits/a83fc661d44e50b5b2b87da35aca5585308e8baa
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504799#pullrequestreview-4027296493
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/groq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-index a5422c038bc0..6abb7629726c 100644
---- a/pkgs/development/python-modules/groq/default.nix
-+++ b/pkgs/development/python-modules/groq/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "groq";
--  version = "1.1.1";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "groq";
-     repo = "groq-python";
-     tag = "v${version}";
--    hash = "sha256-rXKuQKrpI3cnJbADDgvL/3vwC25ydTNEbKCwVhjYtFg=";
-+    hash = "sha256-uOTttpjV2iislaink/0Jewkinyb2hYt0J+sv/OSuhJ4=";
-   };
- 
-   postPatch = ''
+looks good! after this manual upgrade we should be able to get back to automated updates from ryantm's bot
+
+Reviewed-by: evanrichter <evanrichter@users.noreply.github.com>
