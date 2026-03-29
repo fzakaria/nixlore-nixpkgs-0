@@ -1,122 +1,48 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fflas-ffpack: detect OpenMP
-Date: Sun, 29 Mar 2026 21:50:53 +0000
-Message-ID: <504738.c4151158768@nixpkgs.nixlore.dev>
-In-Reply-To: <504738@nixpkgs.nixlore.dev>
-References: <504738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundtouch: 2.4.0 -> 2.4.1
+Date: Sun, 29 Mar 2026 21:51:34 +0000
+Message-ID: <504823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504738#issuecomment-4151158768
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504823
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://codeberg.org/soundtouch/soundtouch/compare/2.4.0...2.4.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 504738`
-Commit: [`93d5e2a3175d9dafa60d54d5bb31d91ac2d032e4`](https://github.com/NixOS/nixpkgs/commit/93d5e2a3175d9dafa60d54d5bb31d91ac2d032e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93d5e2a3175d9dafa60d54d5bb31d91ac2d032e4..pull/504738/head))
-Merge: [`cad431ec32aa8562755f7bd7367991a5ace2f37c`](https://github.com/NixOS/nixpkgs/commit/cad431ec32aa8562755f7bd7367991a5ace2f37c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/23716841583
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- sage
-- sageWithDoc
-
-  :white_check_mark: 2 packages built:
-
-- fflas-ffpack
-- linbox
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- linbox
-- sage
-- sageWithDoc
-
-  :white_check_mark: 1 package built:
-
-- fflas-ffpack
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-linux`
-
-linbox
-<pre># SKIP:  0
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 0
-============================================================================
-See tests/test-suite.log for debugging.
-Some test(s) failed.  Please report this to linbox-use@googlegroups.com,
-together with the test-suite.log file (gzipped) and your system
-information.  Thanks.
-============================================================================
-make[4]: *** [Makefile:2727: test-suite.log] Error 1
-make[4]: Leaving directory &#x27;/build/source/tests&#x27;
-make[3]: *** [Makefile:2862: check-TESTS] Error 2
-make[3]: Leaving directory &#x27;/build/source/tests&#x27;
-make[2]: *** [Makefile:3253: check-am] Error 2
-make[2]: Leaving directory &#x27;/build/source/tests&#x27;
-make[1]: *** [Makefile:2620: check-recursive] Error 1
-make[1]: Leaving directory &#x27;/build/source/tests&#x27;
-make: *** [Makefile:597: check-recursive] Error 1</pre>
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- fflas-ffpack
-- linbox
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- linbox
-- sage
-- sageWithDoc
-
-  :white_check_mark: 1 package built:
-
-- fflas-ffpack
-
----
-
-Error logs: `aarch64-darwin`
-
-linbox
-<pre># SKIP:  0
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 0
-============================================================================
-See tests/test-suite.log for debugging.
-Some test(s) failed.  Please report this to linbox-use@googlegroups.com,
-together with the test-suite.log file (gzipped) and your system
-information.  Thanks.
-============================================================================
-make[4]: *** [Makefile:2727: test-suite.log] Error 1
-make[4]: Leaving directory &#x27;/nix/build/nix-96187-849119671/source/tests&#x27;
-make[3]: *** [Makefile:2862: check-TESTS] Error 2
-make[3]: Leaving directory &#x27;/nix/build/nix-96187-849119671/source/tests&#x27;
-make[2]: *** [Makefile:3253: check-am] Error 2
-make[2]: Leaving directory &#x27;/nix/build/nix-96187-849119671/source/tests&#x27;
-make[1]: *** [Makefile:2620: check-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-96187-849119671/source/tests&#x27;
-make: *** [Makefile:597: check-recursive] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/504823
+base-commit: 94243adb395146f3a745381f8a0273053a04e653
