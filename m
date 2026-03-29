@@ -1,15 +1,27 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "jdelacroix" <jdelacroix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fmd-server: create new module
-Date: Sun, 29 Mar 2026 16:31:22 +0000
-Message-ID: <504348.c4150504432@nixpkgs.nixlore.dev>
-In-Reply-To: <504348@nixpkgs.nixlore.dev>
-References: <504348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow5: init at 7.55
+Date: Sun, 29 Mar 2026 16:40:12 +0000
+Message-ID: <504152.rc3006439046@nixpkgs.nixlore.dev>
+In-Reply-To: <504152.rc3005804816@nixpkgs.nixlore.dev>
+References: <504152@nixpkgs.nixlore.dev> <504152.rc3005804816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504348#issuecomment-4150504432
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504152#discussion_r3006439046
+X-GitHub-Login: jdelacroix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the doc doesn't like the fact that the default value for an option depends on the value of an other option.  It seemed like a sane way to do things to me, but apparently this is not possible.  Should I just revert the default value to a static path, or is there a way to do what I intended to do?
+> diff --git a/pkgs/by-name/fl/flow5/package.nix b/pkgs/by-name/fl/flow5/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    openblas
+> +    openblas.dev
+> +    gmsh
+> +  ];
+> +
+> +  # qmakeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +
+> +  configurePhase = ''
+
+Thank you! Moved it all into `preConfigure` and added `qmake` to `nativeBuildInputs`, so I didn't need a `postConfigure` hook.
