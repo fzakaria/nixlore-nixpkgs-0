@@ -1,35 +1,27 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: make disabled python packages enable-able via overrides
-Date: Sun, 29 Mar 2026 06:07:27 +0000
-Message-ID: <504618.patch.a3e9bc552b69@nixpkgs.nixlore.dev>
-In-Reply-To: <504618@nixpkgs.nixlore.dev>
-References: <504618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcdreforged: fix build
+Date: Sun, 29 Mar 2026 06:08:37 +0000
+Message-ID: <504572.rc3005769522@nixpkgs.nixlore.dev>
+In-Reply-To: <504572.rc3005758113@nixpkgs.nixlore.dev>
+References: <504572@nixpkgs.nixlore.dev> <504572.rc3005758113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504618/commits/a3e9bc552b69c6571f9db84f93b1c28b74f928b8
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#discussion_r3005769522
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/python-packages-base.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+> @@ -38,28 +37,41 @@ buildPythonPackage rec {
+> [...]
+>      versionCheckHook
+>    ];
+> 
+> -  passthru.updateScript = nix-update-script { };
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace-fail 'ruamel.yaml~=0.17,<0.19' 'ruamel.yaml==${ruamel-yaml.version}'
+> +  '';
 
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 6fbeb7301215..4231b9cb5594 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -157,9 +157,9 @@ let
- 
-   disabled =
-     drv:
--    throw "${
--      removePythonPrefix (drv.pname or drv.name)
--    } not supported for interpreter ${python.executable}";
-+    drv.overridePythonAttrs (_: {
-+      disabled = true;
-+    });
- 
-   disabledIf = x: drv: if x then disabled drv else drv;
- 
+I like the idea of `pythonRelaxDeps`, but if the upstream bumps the version, does it automatically fail?
