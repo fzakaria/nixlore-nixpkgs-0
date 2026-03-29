@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant: fix wrapper to not pass blank library path
-Date: Sun, 29 Mar 2026 21:04:11 +0000
-Message-ID: <500759.merged.1774818251@nixpkgs.nixlore.dev>
-In-Reply-To: <500759@nixpkgs.nixlore.dev>
-References: <500759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dynaconf: 3.2.12 -> 3.2.13
+Date: Sun, 29 Mar 2026 21:14:10 +0000
+Message-ID: <500992.c4151104393@nixpkgs.nixlore.dev>
+In-Reply-To: <500992@nixpkgs.nixlore.dev>
+References: <500992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500759
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500992#issuecomment-4151104393
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f223b1393a768573eac3092ee8d9d8033640c5e.
+Fixes CVE-2026-33154 / #502602
