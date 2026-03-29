@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mugaizzo" <mugaizzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librice: 0.3.0 -> 0.4.0
-Date: Sun, 29 Mar 2026 20:21:43 +0000
-Message-ID: <504795.patch.8fe38932a243@nixpkgs.nixlore.dev>
-In-Reply-To: <504795@nixpkgs.nixlore.dev>
-References: <504795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pomo: init at 1.2.1
+Date: Sun, 29 Mar 2026 20:23:11 +0000
+Message-ID: <504796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504795/commits/8fe38932a2432d011b84bb7780af94ae2d2fdf54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504796
+X-GitHub-Login: mugaizzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- A TUI pomodoro written with charmbracelet/bubbletea and Go
+- [https://github.com/bahaaio/pomo](https://github.com/bahaaio/pomo)
+- Added mugaizzo to maintainers.
 
-diff --git a/pkgs/by-name/li/librice/package.nix b/pkgs/by-name/li/librice/package.nix
-index 464ccad81ed0..de044bc02dcf 100644
---- a/pkgs/by-name/li/librice/package.nix
-+++ b/pkgs/by-name/li/librice/package.nix
-@@ -17,16 +17,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   #    |                                               ^~~~~~~~~~~~~~~~~~~~
-   #    |                                               rice_turn_config_free
-   # Unpin when https://gitlab.gnome.org/GNOME/gnome-build-meta/-/blob/gnome-50/elements/sdk/librice.bst moves to newer version.
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ystreet";
-     repo = "librice";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CM+YoeVdWfnT/RjkHP0ILwMOkFEylFaN83B71r+S5Ik=";
-+    hash = "sha256-yIPPQfS3svMWgDzo1/XnEBz4TxeyvCDmd5F18uu4IIY=";
-   };
- 
--  cargoHash = "sha256-GNqzAFAnOYP5tCE4qb9F9XAlinX1xV4QyBWJjqXb5VE=";
-+  cargoHash = "sha256-HiuAre8MC7oPnKBNCNTuFH92qX5u7VWxPcfpHUD1HZ8=";
- 
-   nativeBuildInputs = [
-     cargo-c
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504796
+base-commit: 5c5192eacf04b6258aa8aa0649f1407ad4e60ae6
