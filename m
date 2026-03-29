@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.63 -> 3.1.64
-Date: Sun, 29 Mar 2026 11:57:48 +0000
-Message-ID: <504261.r4026685818@nixpkgs.nixlore.dev>
-In-Reply-To: <504261@nixpkgs.nixlore.dev>
-References: <504261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2026.3 -> 2026.3.1
+Date: Sun, 29 Mar 2026 11:59:26 +0000
+Message-ID: <504141.r4026687008@nixpkgs.nixlore.dev>
+In-Reply-To: <504141@nixpkgs.nixlore.dev>
+References: <504141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504261#pullrequestreview-4026685818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504141#pullrequestreview-4026687008
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
