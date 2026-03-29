@@ -1,17 +1,18 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fwupd: 2.0.19 -> 2.1.1
-Date: Sat, 28 Mar 2026 15:00:10 +0000
-Message-ID: <494991.c4148219202@nixpkgs.nixlore.dev>
-In-Reply-To: <494991@nixpkgs.nixlore.dev>
-References: <494991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
+Date: Sun, 29 Mar 2026 01:33:23 +0000
+Message-ID: <494583.c4149191901@nixpkgs.nixlore.dev>
+In-Reply-To: <494583@nixpkgs.nixlore.dev>
+References: <494583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991#issuecomment-4148219202
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4149191901
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well since this didn't work, I am going to need to do more debugging. hopefully the added verbose env var will help.
+One rebase, and adding the Prometheus fix.
 
-can't repro locally because aarch64 qemu test already fails for me locally from timing out.
+FYI: I've taken care of the linting and other checks in the upstream PR, so at the very least that one is passing all the tests (which aren't failing on *main*).
+The manual approval for tracker account creation also went through so there's [an upstream issue for the PyO3 Python path](https://tracker.ceph.com/issues/75768) stuff too now.
