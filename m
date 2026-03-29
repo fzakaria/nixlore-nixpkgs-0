@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: 2.35pre20260305 -> 2.35pre20260328
-Date: Sun, 29 Mar 2026 04:14:04 +0000
-Message-ID: <504585.merged.1774757644@nixpkgs.nixlore.dev>
-In-Reply-To: <504585@nixpkgs.nixlore.dev>
-References: <504585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.56.0 -> 1.57.0
+Date: Sun, 29 Mar 2026 04:15:11 +0000
+Message-ID: <504589.merged.1774757711@nixpkgs.nixlore.dev>
+In-Reply-To: <504589@nixpkgs.nixlore.dev>
+References: <504589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504585
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e832e70d7191a7b783baff4cea2ba96231dd3ec6.
+Merged into master as 23236767d19090ccc7345daeedf8f3b4b3c6b097.
