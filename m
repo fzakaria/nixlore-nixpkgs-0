@@ -1,61 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.selectolax: switch to `finalAttrs` pattern
-Date: Sun, 29 Mar 2026 19:41:21 +0000
-Message-ID: <504787.patch.8a512f461b95@nixpkgs.nixlore.dev>
-In-Reply-To: <504787@nixpkgs.nixlore.dev>
-References: <504787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.pypdf{2,3}: mark insecure
+Date: Sun, 29 Mar 2026 19:41:34 +0000
+Message-ID: <504788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504787/commits/8a512f461b95b04893c038fa823d4ef84a0743ed
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/selectolax/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #504557.
 
-diff --git a/pkgs/development/python-modules/selectolax/default.nix b/pkgs/development/python-modules/selectolax/default.nix
-index 97ae83e2d387..53889ff5be8a 100644
---- a/pkgs/development/python-modules/selectolax/default.nix
-+++ b/pkgs/development/python-modules/selectolax/default.nix
-@@ -10,7 +10,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "selectolax";
-   version = "0.4.7";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "rushter";
-     repo = "selectolax";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-W2Icz600qu7XWLQuaevWFOji270wAmG3VmCxaAODLGw=";
-   };
- 
-@@ -43,8 +43,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # shadows name and breaks imports in tests
-   preCheck = ''
--    # shadows name and breaks imports in tests
-     rm -rf selectolax
-   '';
- 
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python binding to Modest and Lexbor engines. Fast HTML5 parser with CSS selectors for Python";
-     homepage = "https://github.com/rushter/selectolax";
--    changelog = "https://github.com/rushter/selectolax/blob/${src.tag}/CHANGES.md";
-+    changelog = "https://github.com/rushter/selectolax/blob/${finalAttrs.src.tag}/CHANGES.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ marcel ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504788
+base-commit: 458d6e0ac87827da0a95b20e91222f774ce3b528
