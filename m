@@ -1,47 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.56.0 -> 1.57.0
-Date: Sun, 29 Mar 2026 04:04:17 +0000
-Message-ID: <504589.patch.5a3dd5450961@nixpkgs.nixlore.dev>
-In-Reply-To: <504589@nixpkgs.nixlore.dev>
-References: <504589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
+Date: Sun, 29 Mar 2026 04:04:39 +0000
+Message-ID: <504583.c4149376848@nixpkgs.nixlore.dev>
+In-Reply-To: <504583@nixpkgs.nixlore.dev>
+References: <504583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504589/commits/5a3dd545096113f3fa1afbc72287e171e95a9ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504583#issuecomment-4149376848
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index 60c695d1eaf5..616a588f6d12 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "deck";
--  version = "1.56.0";
-+  version = "1.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F57BuEU91wRLVaA4YYHyqCKdBL60ZiHEAyuuioLN66c=";
-+    hash = "sha256-0j3/cFRKclyO4mpm+r5lBqM3uTnzUatfLqH2aUMDbUA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-joVAsg714Nuizv1fYYMes7vGsWbIvmUPKRDuU/Hwyso=";
-+  vendorHash = "sha256-/Cde+eGOqUsL3Q5jDtZaTzOTMnE72ncgBMQzcIeNVls=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd deck \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504583`
+Commit: [`822fbf87447c4e2f4bc97610e2f128b3460e3cfd`](https://github.com/NixOS/nixpkgs/commit/822fbf87447c4e2f4bc97610e2f128b3460e3cfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/822fbf87447c4e2f4bc97610e2f128b3460e3cfd..pull/504583/head))
+Merge: [`55a428daf61a9a1574f62a06381953d3fb1164bb`](https://github.com/NixOS/nixpkgs/commit/55a428daf61a9a1574f62a06381953d3fb1164bb)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23700686333
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
