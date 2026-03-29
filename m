@@ -1,28 +1,15 @@
 From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] intel-oneapi.{base,hpc}: unbreak updateScript, update both
-Date: Sun, 29 Mar 2026 10:33:44 +0000
-Message-ID: <501780.c4149874516@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 10:34:00 +0000
+Message-ID: <501780.merged.1774780440@nixpkgs.nixlore.dev>
 In-Reply-To: <501780@nixpkgs.nixlore.dev>
 References: <501780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501780#issuecomment-4149874516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501780
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501780`
-Commit: `52accacfe161ec00d5f2734fc01a69bdf52e0b8e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- intel-oneapi.base
-- intel-oneapi.hpc
+Merged into master as 811c0cf6a188c888299d2481b3fb84265cdd9cd5.
