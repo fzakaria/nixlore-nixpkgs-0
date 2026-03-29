@@ -1,83 +1,78 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] exercise-timer: 1.8.5 -> 1.9.1
-Date: Sun, 29 Mar 2026 10:56:40 +0000
-Message-ID: <504662.patch.4bd152a80435@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] exercise-timer: fix dependencies
+Date: Sun, 29 Mar 2026 10:56:41 +0000
+Message-ID: <504662.patch.0200c3248165@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/4bd152a80435fc2145f5b46ca2622155b91d6e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/0200c324816532de9203178d7d414abc15f14d53
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9623891402dbf9c609d814edf9bd6cc2c4078908)
+Rust is no longer needed as the app was rewritten in Vala and GStreamer
+is needed for sound.
+
+(cherry picked from commit 8a1e6644f518e61e0050b2c1ddca28b65eaeb5a5)
 ---
- pkgs/by-name/ex/exercise-timer/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/ex/exercise-timer/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/ex/exercise-timer/package.nix b/pkgs/by-name/ex/exercise-timer/package.nix
-index b5156a0b2c68..d7068ec8d015 100644
+index d7068ec8d015..a5f0e5745d60 100644
 --- a/pkgs/by-name/ex/exercise-timer/package.nix
 +++ b/pkgs/by-name/ex/exercise-timer/package.nix
-@@ -3,9 +3,11 @@
+@@ -1,24 +1,21 @@
+ {
+   lib,
    stdenv,
-   alsa-lib,
+-  alsa-lib,
    appstream-glib,
-+  blueprint-compiler,
-   cargo,
+   blueprint-compiler,
+-  cargo,
    desktop-file-utils,
    fetchFromGitHub,
-+  json-glib,
+-  json-glib,
    glib,
++  gst_all_1,
    gtk4,
++  json-glib,
    libadwaita,
-@@ -16,27 +18,24 @@
-   rustPlatform,
-   rustc,
-   wrapGAppsHook4,
-+  vala,
+   meson,
+   ninja,
+   nix-update-script,
+   pkg-config,
+-  rustPlatform,
+-  rustc,
+-  wrapGAppsHook4,
+   vala,
++  wrapGAppsHook4,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "exercise-timer";
--  version = "1.8.5";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "mfep";
-     repo = "exercise-timer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yparZ9XmHkjwvgpnERpi8hvRXdb8R+kAyFOFl+exXb4=";
-+    hash = "sha256-81bGX5Oa5z5AbtYDzPcSyFsz0/zWcDw/Ky9n+EfnZNo=";
-     fetchLFS = true;
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-JObzeiQHEGIDjOung3o8dpaXVcOoJS2v1hyrcS1fqcI=";
--  };
--
+@@ -36,20 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
    nativeBuildInputs = [
      appstream-glib
-+    blueprint-compiler
-     cargo
+     blueprint-compiler
+-    cargo
      desktop-file-utils
      glib
-@@ -44,13 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk4
      meson
      ninja
      pkg-config
--    rustPlatform.cargoSetupHook
-     rustc
+-    rustc
      wrapGAppsHook4
-+    vala
+     vala
    ];
  
    buildInputs = [
-     alsa-lib
-+    json-glib
+-    alsa-lib
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gstreamer
+     json-glib
      libadwaita
    ];
- 
