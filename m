@@ -1,17 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.systemsettings: Generates fontconfig file that breaks emojis in Firefox
-Date: Sun, 29 Mar 2026 07:56:42 +0000
-Message-ID: <504527.c4149656579@nixpkgs.nixlore.dev>
-In-Reply-To: <504527@nixpkgs.nixlore.dev>
-References: <504527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 4.81.0 -> 4.82.2
+Date: Sun, 29 Mar 2026 08:00:34 +0000
+Message-ID: <504484.r4026492167@nixpkgs.nixlore.dev>
+In-Reply-To: <504484@nixpkgs.nixlore.dev>
+References: <504484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504527#issuecomment-4149656579
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504484#pullrequestreview-4026492167
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related:
-* https://github.com/NixOS/nixpkgs/issues/396793
-* https://github.com/NixOS/nixpkgs/issues/497039
+Approved.
+
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
