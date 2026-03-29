@@ -1,48 +1,57 @@
-From: "powerofthe69" <powerofthe69@users.noreply.github.com>
+From: "Edward Wawrzynski" <edward.wawrzynski@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: add wrapGAppsHook3
-Date: Sun, 29 Mar 2026 02:59:59 +0000
-Message-ID: <504578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: add wrapGAppsHook3
+Date: Sun, 29 Mar 2026 03:00:00 +0000
+Message-ID: <504578.patch.93eb82879196@nixpkgs.nixlore.dev>
+In-Reply-To: <504578@nixpkgs.nixlore.dev>
+References: <504578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504578/commits/93eb82879196d61e775c817a403e95b0d733930b
 X-GitHub-Login: powerofthe69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added support for the `org.gtk.Settings.FileChooser`. Without this support, the application crashes on GNOME (and presumably any other GTK-based DE) when attempting to open the file selector for importing a modpack.
+This fixes file pickers on GNOME/GTK environments.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Seth Flynn <getchoo@tuta.io>
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504578
-base-commit: 331800de5053fcebacf6813adb5db9c9dca22a0c
+ pkgs/by-name/pr/prismlauncher/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+index 16790a473abb..785832d4e178 100644
+--- a/pkgs/by-name/pr/prismlauncher/package.nix
++++ b/pkgs/by-name/pr/prismlauncher/package.nix
+@@ -27,6 +27,7 @@
+   symlinkJoin,
+   udev,
+   vulkan-loader,
++  wrapGAppsHook3,
+   xrandr,
+ 
+   additionalLibs ? [ ],
+@@ -61,7 +62,10 @@ symlinkJoin {
+ 
+   paths = [ prismlauncher' ];
+ 
+-  nativeBuildInputs = [ kdePackages.wrapQtAppsHook ];
++  nativeBuildInputs = [
++    kdePackages.wrapQtAppsHook
++    wrapGAppsHook3
++  ];
+ 
+   buildInputs = [
+     kdePackages.qtbase
+@@ -71,6 +75,10 @@ symlinkJoin {
+   ++ lib.optional stdenv.hostPlatform.isLinux kdePackages.qtwayland;
+ 
+   postBuild = ''
++    # Required for org.gtk.Settings.FileChooser
++    gappsWrapperArgsHook
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++
+     wrapQtAppsHook
+   '';
+ 
