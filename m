@@ -1,17 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive*: fails to build with docs
-Date: Sun, 29 Mar 2026 13:55:41 +0000
-Message-ID: <504525.c4150209703@nixpkgs.nixlore.dev>
-In-Reply-To: <504525@nixpkgs.nixlore.dev>
-References: <504525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.78 -> 0.1.80
+Date: Sun, 29 Mar 2026 14:12:22 +0000
+Message-ID: <504541.r4026821491@nixpkgs.nixlore.dev>
+In-Reply-To: <504541@nixpkgs.nixlore.dev>
+References: <504541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504525#issuecomment-4150209703
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504541#pullrequestreview-4026821491
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 404 error is to be expected, it's the failure to connect to texlive.info that's worrying. Norbert's server has been having issues with bots recently, and we are not helping.
+Approved.
 
-We must wait for master to receive the final TeX Live 2025, which is fully mirrored, and the `.withDocs` patch, which will cache the doc containers. For the future `texliveUnstable`, we'll have to be creative – we can't rely on the texlive.info daily snapshots any more.
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
