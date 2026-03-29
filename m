@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg-gvm: 22.6.15 -> 22.6.17
-Date: Sun, 29 Mar 2026 11:37:36 +0000
-Message-ID: <504665.patch.b86764a2222a@nixpkgs.nixlore.dev>
-In-Reply-To: <504665@nixpkgs.nixlore.dev>
-References: <504665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
+Date: Sun, 29 Mar 2026 11:37:59 +0000
+Message-ID: <504660.rc3006066424@nixpkgs.nixlore.dev>
+In-Reply-To: <504660.rc3006022759@nixpkgs.nixlore.dev>
+References: <504660@nixpkgs.nixlore.dev> <504660.rc3006022759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504665/commits/b86764a2222a25afaa013993b8ecffa2c0379a90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3006066424
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg-gvm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      ghostscript
+> +      fontconfig
+> +    ]
+> +    ++ runtimeExecDeps;
+> +
+> +  env.FONTCONFIG_FILE = makeFontsConf {
+> +    fontDirectories = [ dejavu_fonts ];
+> +  };
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-index 33e6e07b65a3..e88f1192bf15 100644
---- a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-@@ -14,13 +14,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-gvm";
--  version = "22.6.15";
-+  version = "22.6.17";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "pg-gvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VVJPn62V1huDXOZzWUUA3CVhYXqKEOCz7WxACWWuCFw=";
-+    hash = "sha256-rOtAAAIa+Ot+o1JLtgXOD32sZbX+nfKvl3CQqx02BtU=";
-   };
- 
-   nativeBuildInputs = [
+Solved by switching from `pkgs.imagemagick` to `pkgs.imagemagickBig`, which is apparently needed for test rendering as used in the tests.
