@@ -1,46 +1,48 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot override setup hooks in `python3Packages`
-Date: Sun, 29 Mar 2026 05:51:18 +0000
-Message-ID: <504614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcdreforged: fix build
+Date: Sun, 29 Mar 2026 05:54:49 +0000
+Message-ID: <504572.rc3005756993@nixpkgs.nixlore.dev>
+In-Reply-To: <504572.patch.e01d65753bf7@nixpkgs.nixlore.dev>
+References: <504572@nixpkgs.nixlore.dev> <504572.patch.e01d65753bf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504614
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#discussion_r3005756993
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-import <nixpkgs> {
-	overlays = [ (pkgs: pkgsSuper: {
-		python3 = pkgsSuper.python3.override {
-			packageOverrides = pythonPackages: pythonPackagesSuper: {
+> diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+> @@ -1,33 +1,32 @@
+> [...]
+>    resolvelib,
+>    ruamel-yaml,
+> +  setuptools,
+>    typing-extensions,
+> -  pathspec,
+> -  pytestCheckHook,
+>    versionCheckHook,
+> -  nix-update-script,
 
-				pytest = throw "overridden pytest is used";
-				pytestCheckHook = throw "overridden pytestCheckHook is used";
-
-				some-package = pythonPackages.callPackage (
-					{ buildPythonPackage, pytestCheckHook }:
-					buildPythonPackage {
-						name = "some-package";
-						pyproject = true;
-						nativeCheckInputs = [ pytestCheckHook ];
-					}
-				) { };
-			};
-		};
-
-		pythonPackagesExtensions = pkgsSuper.pythonPackagesExtensions ++ [
-			(pythonPackages: pythonPackagesSuper: {
-				pytestCheckHook = throw "overridden pytestCheckHook is used";
-			})
-		];
-	}) ];
-}
+Alphabetical order might be more easy, but we should probably keep some of the common conventions, like putting `lib` first and keeping native dependencies, hooks, helpers, and runtime dependencies in their own sections.
 ```
-Running `nix-build -A python3.pkgs.some-package`, it throws `overridden pytest is used` instead of `overridden pytestCheckHook is used`. I expected latter.
+  lib,
+  buildPythonPackage,
+  fetchFromGitHub,
+  pytestCheckHook,
+  versionCheckHook,
+  setuptools,
 
-Related: https://discourse.nixos.org/t/how-to-override-disable-python-build-hooks/37374
+  colorama,
+  colorlog,
+  packaging,
+  parse,
+  pathspec,
+  prompt-toolkit,
+  psutil,
+  requests,
+  resolvelib,
+  ruamel-yaml,
+  typing-extensions,
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/504614
+```
