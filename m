@@ -1,57 +1,24 @@
-From: "Edward Wawrzynski" <edward.wawrzynski@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: add wrapGAppsHook3
-Date: Sun, 29 Mar 2026 03:00:00 +0000
-Message-ID: <504578.patch.93eb82879196@nixpkgs.nixlore.dev>
-In-Reply-To: <504578@nixpkgs.nixlore.dev>
-References: <504578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vte: fix parameterized build without systemd support
+Date: Sun, 29 Mar 2026 03:02:24 +0000
+Message-ID: <504579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504578/commits/93eb82879196d61e775c817a403e95b0d733930b
-X-GitHub-Login: powerofthe69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504579
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes file pickers on GNOME/GTK environments.
+Bot-based backport to `release-25.11`, triggered by a label in #504237.
 
-Co-authored-by: Seth Flynn <getchoo@tuta.io>
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/pr/prismlauncher/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-index 16790a473abb..785832d4e178 100644
---- a/pkgs/by-name/pr/prismlauncher/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher/package.nix
-@@ -27,6 +27,7 @@
-   symlinkJoin,
-   udev,
-   vulkan-loader,
-+  wrapGAppsHook3,
-   xrandr,
- 
-   additionalLibs ? [ ],
-@@ -61,7 +62,10 @@ symlinkJoin {
- 
-   paths = [ prismlauncher' ];
- 
--  nativeBuildInputs = [ kdePackages.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    kdePackages.wrapQtAppsHook
-+    wrapGAppsHook3
-+  ];
- 
-   buildInputs = [
-     kdePackages.qtbase
-@@ -71,6 +75,10 @@ symlinkJoin {
-   ++ lib.optional stdenv.hostPlatform.isLinux kdePackages.qtwayland;
- 
-   postBuild = ''
-+    # Required for org.gtk.Settings.FileChooser
-+    gappsWrapperArgsHook
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+
-     wrapQtAppsHook
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/504579
+base-commit: b4ec83e68bd8a49b0cb8d19654d4e07def283e5b
