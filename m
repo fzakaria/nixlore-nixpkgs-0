@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gerrit: 3.13.4 -> 3.13.5
-Date: Sun, 29 Mar 2026 18:04:29 +0000
-Message-ID: <504768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gerrit: 3.13.4 -> 3.13.5
+Date: Sun, 29 Mar 2026 18:04:30 +0000
+Message-ID: <504768.patch.5ca52667382b@nixpkgs.nixlore.dev>
+In-Reply-To: <504768@nixpkgs.nixlore.dev>
+References: <504768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504768/commits/5ca52667382bb7857789777c5d700865ffc08272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #504479.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b5f18cfea5023d60244b7ea8b930b30b8e5301aa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504768
-base-commit: 107cba9eb4a8d8c9f8e9e61266d78d340867913a
+ pkgs/by-name/ge/gerrit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
+index 80213907006f..756095f202e3 100644
+--- a/pkgs/by-name/ge/gerrit/package.nix
++++ b/pkgs/by-name/ge/gerrit/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gerrit";
+-  version = "3.13.4";
++  version = "3.13.5";
+ 
+   src = fetchurl {
+     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${finalAttrs.version}.war";
+-    hash = "sha256-2CswgkpKe8XRx24497dTagfy+kWiLluac+q9l+UlA4k=";
++    hash = "sha256-Imhi9mZsLmjbwpUipQEdQLBbyBvMJw2THXkfxaikNkA=";
+   };
+ 
+   buildCommand = ''
