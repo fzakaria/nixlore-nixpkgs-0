@@ -1,21 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: Make Nova depend on Rust support
-Date: Sat, 28 Mar 2026 11:50:33 +0000
-Message-ID: <491831.c4147936446@nixpkgs.nixlore.dev>
-In-Reply-To: <491831@nixpkgs.nixlore.dev>
-References: <491831@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6.6's Spectacle OCR not working despite tesseract being installed.
+Date: Sun, 29 Mar 2026 01:54:37 +0000
+Message-ID: <491913.c4149218108@nixpkgs.nixlore.dev>
+In-Reply-To: <491913@nixpkgs.nixlore.dev>
+References: <491913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491831#issuecomment-4147936446
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491913#issuecomment-4149218108
+X-GitHub-Login: minhtrancccp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure this is a tight enough bound--I ran into failing to build a kernel config with `NOVA_CORE` going unused even post this change (building against commit 020ecb16e57889a7ab507c0a115f42be577782b3 from last autumn on the 6.18 branch, to bisect an unrelated issue).
-> 
-> I'm not sure what's a good way to debug why the option wouldn't get prompted? Locally I'm working around it for now by forcing it optional, which I guess would be better than blocking the config building at least.
-> 
-> I don't think I'm doing anything particularly exotic, but thought I'd report the build failure.
+fyi, the upstream issue is about [how `spectacle` matches all the names of `tesseract` library on different distros](https://bugs.kde.org/show_bug.cgi?id=516162#c9)
 
-That's too old to have a different fix. Linux commit 43c2e3670334f6b9c77626bea03cfc363904b9b2.
+if anyone needs a hotfix, use a patch, e.g.:
+
+```nix
+((pkgs.kdePackages.spectacle.override { tesseractLanguages = null; }).overrideAttrs {
+  patches = [
+    (pkgs.fetchpatch {
+      url = "https://raw.githubusercontent.com/getsolus/packages/9c22e23a2407d11810d00e497d6843cc92230dc6/packages/s/spectacle/files/0001-Revert-Fix-tesseract-not-being-found-on-Fedora.patch";
+      hash = "sha256-fZsqXGViN9YsQbXAJ2K44R2upnLbOhL2+8ZHfIA3/Xc=";
+    })
+  ];
+})
+```
