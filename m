@@ -1,48 +1,31 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] binocle: add nix-update-script
-Date: Sun, 29 Mar 2026 13:04:07 +0000
-Message-ID: <504682.patch.6a42ef741a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] backdown: add progrm_jarvis to maintainers
+Date: Sun, 29 Mar 2026 13:04:08 +0000
+Message-ID: <504682.patch.38cf3ce07a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <504682@nixpkgs.nixlore.dev>
 References: <504682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504682/commits/6a42ef741a46744d63b423f35ca13c48bcf0af62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504682/commits/38cf3ce07a9c2a98d6356664f3183cfde2667195
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/binocle/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ba/backdown/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bi/binocle/package.nix b/pkgs/by-name/bi/binocle/package.nix
-index 07309d41d055..d4993437a559 100644
---- a/pkgs/by-name/bi/binocle/package.nix
-+++ b/pkgs/by-name/bi/binocle/package.nix
-@@ -9,6 +9,8 @@
-   libxcursor,
-   libx11,
-   vulkan-loader,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -41,10 +43,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       }
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Graphical tool to visualize binary data";
-     mainProgram = "binocle";
-     homepage = "https://github.com/sharkdp/binocle";
-+    changelog = "https://github.com/sharkdp/binocle/releases/tag/v0.3.2";
-     license = with lib.licenses; [
-       asl20 # or
-       mit
+diff --git a/pkgs/by-name/ba/backdown/package.nix b/pkgs/by-name/ba/backdown/package.nix
+index 5d9c399cc8af..4c6bb26cff74 100644
+--- a/pkgs/by-name/ba/backdown/package.nix
++++ b/pkgs/by-name/ba/backdown/package.nix
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/Canop/backdown";
+     changelog = "https://github.com/Canop/backdown/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.progrm_jarvis ];
+     mainProgram = "backdown";
+   };
+ })
