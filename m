@@ -1,35 +1,48 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar: 4.20.7 -> 4.20.8
-Date: Sun, 29 Mar 2026 17:58:19 +0000
-Message-ID: <504694.c4150719358@nixpkgs.nixlore.dev>
-In-Reply-To: <504694@nixpkgs.nixlore.dev>
-References: <504694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] engelsystem: 3.6.0 -> 3.7.0, adopt
+Date: Sun, 29 Mar 2026 17:58:31 +0000
+Message-ID: <504767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504694#issuecomment-4150719358
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504767
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'll adopt Engelsystem so this supersedes #498771.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 504694`
-Commit: `3479140d12ac743a6cc696808f6f75e5024f6bf2`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- thunar (thunar-unwrapped)
-- thunar-archive-plugin
-- thunar-dropbox-plugin
-- thunar-media-tags-plugin
-- thunar-shares-plugin
-- thunar.dev (thunar-unwrapped.dev)
-- thunar-vcs-plugin
-- xfce4-screensaver
-- xfdesktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/504767
+base-commit: bb9719cb2ba03e70f471e91dad6f7703974723a0
