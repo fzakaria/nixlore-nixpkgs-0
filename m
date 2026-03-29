@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-03-20 -> 0-unstable-2026-03-28
-Date: Sun, 29 Mar 2026 15:39:43 +0000
-Message-ID: <504726.r4026898142@nixpkgs.nixlore.dev>
-In-Reply-To: <504726@nixpkgs.nixlore.dev>
-References: <504726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypdf{2,3}: mark insecure
+Date: Sun, 29 Mar 2026 15:41:28 +0000
+Message-ID: <504557.c4150400249@nixpkgs.nixlore.dev>
+In-Reply-To: <504557@nixpkgs.nixlore.dev>
+References: <504557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504726#pullrequestreview-4026898142
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504557#issuecomment-4150400249
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Should we add the CVEs from the following issues to the applicable packages as well?
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Done.
