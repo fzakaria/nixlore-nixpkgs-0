@@ -1,49 +1,43 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _4ti2: patch in absolute path to `which`
-Date: Sun, 29 Mar 2026 15:43:44 +0000
-Message-ID: <504728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _4ti2: patch in absolute patch to `which`
+Date: Sun, 29 Mar 2026 15:43:45 +0000
+Message-ID: <504728.patch.24a345abcda9@nixpkgs.nixlore.dev>
+In-Reply-To: <504728@nixpkgs.nixlore.dev>
+References: <504728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504728/commits/24a345abcda9c66af379d2a23362fad75c3b01df
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this when trying to package Macaulay2 using Nix.
-This involved running scripts from `4ti2` during the buildPhase, where `which` is not in `PATH`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504728
-base-commit: c05e7209d03ebc16ae4a06f12dc8cd15a31c25f9
+ pkgs/by-name/_4/_4ti2/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
+index 55b0cd1709ce..775a034e64e0 100644
+--- a/pkgs/by-name/_4/_4ti2/package.nix
++++ b/pkgs/by-name/_4/_4ti2/package.nix
+@@ -5,6 +5,7 @@
+   autoreconfHook,
+   glpk,
+   gmp,
++  which,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -18,6 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-bFvq90hLLGty7p6NLxOARVvKdizg3bp2NkP9nZpVFzQ=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/{groebner/script.template.in,zsolve/{graver,hilbert}.template} \
++      --replace-fail 'SCRIPT=$(realpath $(which "$0"))' \
++                     'SCRIPT=$(realpath $(${lib.getExe which} "$0"))'
++  '';
++
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
