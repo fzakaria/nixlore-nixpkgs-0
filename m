@@ -1,17 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix create_machine return type
-Date: Sun, 29 Mar 2026 09:50:22 +0000
-Message-ID: <504626.r4026573960@nixpkgs.nixlore.dev>
-In-Reply-To: <504626@nixpkgs.nixlore.dev>
-References: <504626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fava-investor: fix build
+Date: Sun, 29 Mar 2026 09:53:27 +0000
+Message-ID: <504595.r4026576017@nixpkgs.nixlore.dev>
+In-Reply-To: <504595@nixpkgs.nixlore.dev>
+References: <504595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504626#pullrequestreview-4026573960
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504595#pullrequestreview-4026576017
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>
+I think it's better to just disable the failing tests (for now).
