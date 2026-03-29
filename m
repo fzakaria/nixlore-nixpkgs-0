@@ -1,31 +1,39 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lexbor: add miniharinn as a maintainer
-Date: Sun, 29 Mar 2026 18:11:26 +0000
-Message-ID: <504769.patch.3c10e04ada8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.selectolax: 0.4.6 -> 0.4.7
+Date: Sun, 29 Mar 2026 18:11:27 +0000
+Message-ID: <504769.patch.a1cad870d065@nixpkgs.nixlore.dev>
 In-Reply-To: <504769@nixpkgs.nixlore.dev>
 References: <504769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769/commits/3c10e04ada8edca34a2da13f49dc96ffbf05aa90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769/commits/a1cad870d0659b7745308c065230ef389d27bb74
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/le/lexbor/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/selectolax/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/lexbor/package.nix b/pkgs/by-name/le/lexbor/package.nix
-index 6c9bd4ec4d35..1cff25b4c181 100644
---- a/pkgs/by-name/le/lexbor/package.nix
-+++ b/pkgs/by-name/le/lexbor/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/lexbor/lexbor";
-     changelog = "https://github.com/lexbor/lexbor/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ miniharinn ];
-     mainProgram = "lexbor";
-     platforms = lib.platforms.all;
+diff --git a/pkgs/development/python-modules/selectolax/default.nix b/pkgs/development/python-modules/selectolax/default.nix
+index 0578b3e26485..97ae83e2d387 100644
+--- a/pkgs/development/python-modules/selectolax/default.nix
++++ b/pkgs/development/python-modules/selectolax/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "selectolax";
+-  version = "0.4.6";
++  version = "0.4.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rushter";
+     repo = "selectolax";
+     tag = "v${version}";
+-    hash = "sha256-gOuuDzbVP5B72e4YHVGw942k2aqrNb/l4eB8DhsnHi8=";
++    hash = "sha256-W2Icz600qu7XWLQuaevWFOji270wAmG3VmCxaAODLGw=";
    };
+ 
+   patches = [
