@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.81.0 -> 4.82.2
-Date: Sun, 29 Mar 2026 09:00:19 +0000
-Message-ID: <504484.c4149740148@nixpkgs.nixlore.dev>
-In-Reply-To: <504484@nixpkgs.nixlore.dev>
-References: <504484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: ensure config file exists initially
+Date: Sun, 29 Mar 2026 09:30:31 +0000
+Message-ID: <504535.rc3005943521@nixpkgs.nixlore.dev>
+In-Reply-To: <504535.rc3005718351@nixpkgs.nixlore.dev>
+References: <504535@nixpkgs.nixlore.dev> <504535.rc3005718351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504484#issuecomment-4149740148
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504535#discussion_r3005943521
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -84,7 +84,7 @@ in
+>        tor = 35;
+>        cups = 36;
+>        foldingathome = 37;
+> -      #sabnzbd = 38; # dropped in 25.11
+> +      #sabnzbd = 38; # dropped in 26.05
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-504484-to-release-25.11 origin/release-25.11
-cd .worktree/backport-504484-to-release-25.11
-git switch --create backport-504484-to-release-25.11
-git cherry-pick -x 9558d0908463fdc277d1301172b6602e50d3d2af
-```
+Comment was originally added when I was still hoping to land #416165 in time for 25.11, and when I missed the deadline I forgot to change the comment.
