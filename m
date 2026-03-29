@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.14.2 -> 1.14.4
-Date: Sun, 29 Mar 2026 23:19:04 +0000
-Message-ID: <504163.c4151294661@nixpkgs.nixlore.dev>
-In-Reply-To: <504163@nixpkgs.nixlore.dev>
-References: <504163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-qemu: 0-unstable-2023-06-06 -> 0-unstable-2026-03-24, unbreak
+Date: Sun, 29 Mar 2026 23:19:05 +0000
+Message-ID: <504226.rc3006926227@nixpkgs.nixlore.dev>
+In-Reply-To: <504226.rc3005529010@nixpkgs.nixlore.dev>
+References: <504226@nixpkgs.nixlore.dev> <504226.rc3005529010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504163#issuecomment-4151294661
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504226#discussion_r3006926227
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjm wants to merge this PR.
+> diff --git a/pkgs/by-name/ca/canokey-qemu/package.nix b/pkgs/by-name/ca/canokey-qemu/package.nix
+> @@ -48,19 +67,19 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    meta = {
+>      homepage = "https://github.com/canokeys/canokey-qemu";
+> -    description = "CanoKey QEMU Virt Card";
+> +    description = "CanoKey QEMU Virtual Card";
+> +    longDescription = "A virtual OPENPGP and FIDO2 card. Only for testing purpose. There is no warranty on security.";
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ oxalica ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: mjm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mjm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+done
