@@ -1,49 +1,40 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] junction: 1.9 -> 1.12
-Date: Sun, 29 Mar 2026 10:56:46 +0000
-Message-ID: <504662.patch.345f1795c433@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] komikku: 1.101.0 -> 1.102.0
+Date: Sun, 29 Mar 2026 10:56:47 +0000
+Message-ID: <504662.patch.4b0435bee634@nixpkgs.nixlore.dev>
 In-Reply-To: <504662@nixpkgs.nixlore.dev>
 References: <504662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/345f1795c433d5ad49782bcfa916e90f9cb6d27d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504662/commits/4b0435bee634b981b7e464100317404f517a46e6
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 795598af7cb3f338d3d635ca0fab8b4eec9596da)
+(cherry picked from commit 64550463cc108ded111145203dde91af0fbf506c)
 ---
- pkgs/by-name/ju/junction/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ju/junction/package.nix b/pkgs/by-name/ju/junction/package.nix
-index 3381aa33be08..c6e995abf3f9 100644
---- a/pkgs/by-name/ju/junction/package.nix
-+++ b/pkgs/by-name/ju/junction/package.nix
-@@ -17,15 +17,15 @@
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index b5e9c7720267..f29a1697af59 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -24,14 +24,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "junction";
--  version = "1.9";
-+  version = "1.12";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.101.0";
++  version = "1.102.0";
+   pyproject = false;
  
-   src = fetchFromGitHub {
-     owner = "sonnyp";
-     repo = "junction";
--    tag = "v${version}";
--    hash = "sha256-gnFig8C46x73gAUl9VVx3Y3hrhEVeP/DvaYHYuv9RTg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sl/NeElAp/SWHp0BdXycrZYCgm4I4MFx/uHnQf78H8g=";
-     fetchSubmodules = true;
+   src = fetchFromCodeberg {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${version}";
+-    hash = "sha256-sDhnG6d77erHO9HS0fL4Fl5qHbeyuLz2TFeic5zLJIE=";
++    hash = "sha256-wxGDy/cM9IBpgPNdun/P9f4447hJaaibBgIgLVaOirY=";
    };
  
-@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.gnome-circle ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+   nativeBuildInputs = [
