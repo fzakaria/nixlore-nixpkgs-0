@@ -1,29 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hack-font: use installFonts
-Date: Sun, 29 Mar 2026 22:30:28 +0000
-Message-ID: <504355.rc3006863776@nixpkgs.nixlore.dev>
-In-Reply-To: <504355.patch.254ce4fd60ec@nixpkgs.nixlore.dev>
-References: <504355@nixpkgs.nixlore.dev> <504355.patch.254ce4fd60ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim[-unwrapped]: 0.11.6 -> 0.12.0
+Date: Sun, 29 Mar 2026 22:32:09 +0000
+Message-ID: <504078.c4151220741@nixpkgs.nixlore.dev>
+In-Reply-To: <504078@nixpkgs.nixlore.dev>
+References: <504078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504355#discussion_r3006863776
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504078#issuecomment-4151220741
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hack-font/package.nix b/pkgs/by-name/ha/hack-font/package.nix
-> @@ -2,24 +2,23 @@
-> [...]
->  
->  stdenvNoCC.mkDerivation rec {
->    pname = "hack-font";
->    version = "3.003";
->  
-> +  outputs = [
-> +    "out"
-> +  ];
+> neotest is quite a popular plugin, so if the fix doesn't get merged soon, I vote for applying a patch.
 
-out is implicit by default!
-```suggestion
-```
+Judging by time to merge on some of their newer merged prs, it may be at most 4-5 days :sob: :sob: . I am not sure how fast the maintainers of this pr (https://github.com/NixOS/nixpkgs/pull/504078) want this merged and how this might conflict with that.
