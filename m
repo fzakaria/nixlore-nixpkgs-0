@@ -1,21 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/pinned: update
-Date: Sun, 29 Mar 2026 21:18:43 +0000
-Message-ID: <504253.c4151111875@nixpkgs.nixlore.dev>
-In-Reply-To: <504253@nixpkgs.nixlore.dev>
-References: <504253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim[-unwrapped]: 0.11.6 -> 0.12.0
+Date: Sun, 29 Mar 2026 21:35:54 +0000
+Message-ID: <504078.c4151137877@nixpkgs.nixlore.dev>
+In-Reply-To: <504078@nixpkgs.nixlore.dev>
+References: <504078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504253#issuecomment-4151111875
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504078#issuecomment-4151137877
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like your faith in me was misplaced: the Darwin shell failures seem to have continued:
-* https://github.com/NixOS/nixpkgs/actions/runs/23718942920 (and previous attempts)
-* https://github.com/NixOS/nixpkgs/actions/runs/23718896692 (and previous attempts)
 
-Perhaps some sort of race condition in the checkout action, git, and/or node? Ugh.
+> There is a v5.14.3 release of neotest, so perhaps updating that will fix it. If it doesn't I'll open an issue in neotest and suggest we disable the checks for now.
 
-Reverted.
+Issue exists:
+https://github.com/nvim-neotest/neotest/issues/590
+
+Fix:
+https://github.com/nvim-neotest/neotest/pull/594
+
+Not merged so possibly disable checks?
