@@ -1,27 +1,38 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.wiktextract: init at 1.99.7-unstable-2026-03-26
-Date: Sat, 28 Mar 2026 15:18:15 +0000
-Message-ID: <441239.rc3004941162@nixpkgs.nixlore.dev>
-In-Reply-To: <441239.rc3003765616@nixpkgs.nixlore.dev>
-References: <441239@nixpkgs.nixlore.dev> <441239.rc3003765616@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 15:48:05 +0000
+Message-ID: <441239.c4150412664@nixpkgs.nixlore.dev>
+In-Reply-To: <441239@nixpkgs.nixlore.dev>
+References: <441239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441239#discussion_r3004941162
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441239#issuecomment-4150412664
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wiktextract/default.nix b/pkgs/development/python-modules/wiktextract/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  nltk,
-> +  pydantic,
-> +  wikitextprocessor,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "wiktextract";
-> +  version = "1.99.7-unstable-2025-09-08";
+## `nixpkgs-review` result
 
-Because the Git tags for this project are not active—the most recent one dates back to 2021—unlike the Git commits, which date from March 2026. Additionally, the most recent Git tag does not correspond to the latest version of the project listed in the `pyproject.toml` file and on PyPI.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441239`
+Commit: `158756b2209c2e5c31288a612e4bc10ea0afc4b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.mediawiki-langcodes
+- python313Packages.mediawiki-langcodes.dist
+- python313Packages.wikitextprocessor
+- python313Packages.wikitextprocessor.dist
+- python313Packages.wiktextract
+- python313Packages.wiktextract.dist
+- python314Packages.mediawiki-langcodes
+- python314Packages.mediawiki-langcodes.dist
+- python314Packages.wikitextprocessor
+- python314Packages.wikitextprocessor.dist
+- python314Packages.wiktextract
+- python314Packages.wiktextract.dist
