@@ -1,16 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.16.1 -> 2.17.0
-Date: Sun, 29 Mar 2026 02:57:10 +0000
-Message-ID: <504386.c4149296939@nixpkgs.nixlore.dev>
-In-Reply-To: <504386@nixpkgs.nixlore.dev>
-References: <504386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix parameterized build without systemd support
+Date: Sun, 29 Mar 2026 03:02:25 +0000
+Message-ID: <504237.c4149303112@nixpkgs.nixlore.dev>
+In-Reply-To: <504237@nixpkgs.nixlore.dev>
+References: <504237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504386#issuecomment-4149296939
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504237#issuecomment-4149303112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport:
-* #504574
+Successfully created backport PR for `release-25.11`:
+- #504579
