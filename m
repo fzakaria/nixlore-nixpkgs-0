@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.paddlex: 3.3.13 -> 3.4.3
-Date: Sun, 29 Mar 2026 19:18:28 +0000
-Message-ID: <504330.merged.1774811908@nixpkgs.nixlore.dev>
-In-Reply-To: <504330@nixpkgs.nixlore.dev>
-References: <504330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.7.4 -> 0.4.8.1
+Date: Sun, 29 Mar 2026 19:29:25 +0000
+Message-ID: <504217.c4150928401@nixpkgs.nixlore.dev>
+In-Reply-To: <504217@nixpkgs.nixlore.dev>
+References: <504217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504330
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504217#issuecomment-4150928401
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fc009c75d95e4f532ba1b49a106595467068914.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6648
