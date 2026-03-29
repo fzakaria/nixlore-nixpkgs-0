@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: mark insecure
-Date: Sun, 29 Mar 2026 04:10:27 +0000
-Message-ID: <503824.c4149383517@nixpkgs.nixlore.dev>
-In-Reply-To: <503824@nixpkgs.nixlore.dev>
-References: <503824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.{aiodns,pycares}: switch to finalAttrs
+Date: Sun, 29 Mar 2026 11:52:58 +0000
+Message-ID: <503935.r4026682435@nixpkgs.nixlore.dev>
+In-Reply-To: <503935@nixpkgs.nixlore.dev>
+References: <503935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503824#issuecomment-4149383517
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503935#pullrequestreview-4026682435
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #504591
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
