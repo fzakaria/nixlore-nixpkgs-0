@@ -1,39 +1,169 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: 0-unstable-2026-03-17 -> 0-unstable-2026-03-28
-Date: Sun, 29 Mar 2026 03:14:20 +0000
-Message-ID: <504580.patch.d3ae8fb2a64d@nixpkgs.nixlore.dev>
-In-Reply-To: <504580@nixpkgs.nixlore.dev>
-References: <504580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorrent-rasterbar: 2.0.11 -> 2.0.12
+Date: Sun, 29 Mar 2026 03:27:59 +0000
+Message-ID: <504569.c4149334538@nixpkgs.nixlore.dev>
+In-Reply-To: <504569@nixpkgs.nixlore.dev>
+References: <504569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504580/commits/d3ae8fb2a64dfe46fe8d1d844c1aba6da5ed1b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504569#issuecomment-4149334538
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fbneo.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fbneo.nix b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-index 763846e2615c..8d59e491020d 100644
---- a/pkgs/applications/emulators/libretro/cores/fbneo.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fbneo";
--  version = "0-unstable-2026-03-17";
-+  version = "0-unstable-2026-03-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbneo";
--    rev = "baafb100b487f2ac06f9e78ac322e3ecf36b8924";
--    hash = "sha256-46hVbQN8QO1FNm56wJ7Q323blUWV9sn529tMwdAOhW8=";
-+    rev = "7290e95232faacb0c31b0b12cb0884bb9f6e8cfc";
-+    hash = "sha256-vYryEUrYauVGGjmePCUnGdCpOGKUFxSI4tkFCt7wKs8=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504569`
+Commit: [`85cb4f8ce57fa34b765c06beb24cbd327ad6510a`](https://github.com/NixOS/nixpkgs/commit/85cb4f8ce57fa34b765c06beb24cbd327ad6510a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85cb4f8ce57fa34b765c06beb24cbd327ad6510a..pull/504569/head))
+Merge: [`8b8a391b58d122eb91a498344b00aafe421723f0`](https://github.com/NixOS/nixpkgs/commit/8b8a391b58d122eb91a498344b00aafe421723f0)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23699655668
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- tribler
+- tribler.dist
+
+  :white_check_mark: 14 packages built:
+
+- btfs
+- deluge (deluge-2_x, deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- deluged
+- deluged.dist
+- libtorrent-rasterbar (libtorrent-rasterbar-2_0_x)
+- libtorrent-rasterbar.dev (libtorrent-rasterbar-2_0_x.dev)
+- libtorrent-rasterbar.python (libtorrent-rasterbar-2_0_x.python, python313Packages.libtorrent-rasterbar, python313Packages.libtorrent-rasterbar.dev, python313Packages.libtorrent-rasterbar.python)
+- python314Packages.libtorrent-rasterbar (python314Packages.libtorrent-rasterbar.dev, python314Packages.libtorrent-rasterbar.python)
+- qbittorrent
+- qbittorrent-enhanced
+- qbittorrent-enhanced-nox
+- qbittorrent-nox
+- vlc-bittorrent
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- tribler
+- tribler.dist
+
+  :white_check_mark: 14 packages built:
+
+- btfs
+- deluge (deluge-2_x, deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- deluged
+- deluged.dist
+- libtorrent-rasterbar (libtorrent-rasterbar-2_0_x)
+- libtorrent-rasterbar.dev (libtorrent-rasterbar-2_0_x.dev)
+- libtorrent-rasterbar.python (libtorrent-rasterbar-2_0_x.python, python313Packages.libtorrent-rasterbar, python313Packages.libtorrent-rasterbar.dev, python313Packages.libtorrent-rasterbar.python)
+- python314Packages.libtorrent-rasterbar (python314Packages.libtorrent-rasterbar.dev, python314Packages.libtorrent-rasterbar.python)
+- qbittorrent
+- qbittorrent-enhanced
+- qbittorrent-enhanced-nox
+- qbittorrent-nox
+- vlc-bittorrent
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- deluged
+- deluged.dist
+
+  :white_check_mark: 11 packages built:
+
+- btfs
+- deluge (deluge-2_x, deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- libtorrent-rasterbar (libtorrent-rasterbar-2_0_x)
+- libtorrent-rasterbar.dev (libtorrent-rasterbar-2_0_x.dev)
+- libtorrent-rasterbar.python (libtorrent-rasterbar-2_0_x.python, python313Packages.libtorrent-rasterbar, python313Packages.libtorrent-rasterbar.dev, python313Packages.libtorrent-rasterbar.python)
+- python314Packages.libtorrent-rasterbar (python314Packages.libtorrent-rasterbar.dev, python314Packages.libtorrent-rasterbar.python)
+- qbittorrent
+- qbittorrent-enhanced
+- qbittorrent-enhanced-nox
+- qbittorrent-nox
+
+---
+
+Error logs: `x86_64-darwin`
+
+deluged
+<pre>adding &#x27;deluge/ui/web/themes/images/gray/window/top-bottom.png&#x27;
+adding &#x27;deluge-2.2.0.dist-info/licenses/AUTHORS&#x27;
+adding &#x27;deluge-2.2.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;deluge-2.2.0.dist-info/METADATA&#x27;
+adding &#x27;deluge-2.2.0.dist-info/WHEEL&#x27;
+adding &#x27;deluge-2.2.0.dist-info/entry_points.txt&#x27;
+adding &#x27;deluge-2.2.0.dist-info/top_level.txt&#x27;
+adding &#x27;deluge-2.2.0.dist-info/RECORD&#x27;
+removing build/bdist.macosx-14.0-x86_64/wheel
+Finished executing setuptoolsBuildPhase
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+Executing pypaInstallPhase
+Successfully installed deluge-2.2.0-py3-none-any.whl
+rm: cannot remove &#x27;/nix/store/47gyi7mpsk9krgfdhqdm1sdvslkr7vva-python3.13-deluged-2.2.0/share/icons&#x27;: No such file or directory
+rm: cannot remove &#x27;/nix/store/47gyi7mpsk9krgfdhqdm1sdvslkr7vva-python3.13-deluged-2.2.0/share/pixmaps&#x27;: No such file or directory</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- deluged
+- deluged.dist
+
+  :white_check_mark: 11 packages built:
+
+- btfs
+- deluge (deluge-2_x, deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- libtorrent-rasterbar (libtorrent-rasterbar-2_0_x)
+- libtorrent-rasterbar.dev (libtorrent-rasterbar-2_0_x.dev)
+- libtorrent-rasterbar.python (libtorrent-rasterbar-2_0_x.python, python313Packages.libtorrent-rasterbar, python313Packages.libtorrent-rasterbar.dev, python313Packages.libtorrent-rasterbar.python)
+- python314Packages.libtorrent-rasterbar (python314Packages.libtorrent-rasterbar.dev, python314Packages.libtorrent-rasterbar.python)
+- qbittorrent
+- qbittorrent-enhanced
+- qbittorrent-enhanced-nox
+- qbittorrent-nox
+
+---
+
+Error logs: `aarch64-darwin`
+
+deluged
+<pre>adding &#x27;deluge/ui/web/themes/images/gray/window/top-bottom.png&#x27;
+adding &#x27;deluge-2.2.0.dist-info/licenses/AUTHORS&#x27;
+adding &#x27;deluge-2.2.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;deluge-2.2.0.dist-info/METADATA&#x27;
+adding &#x27;deluge-2.2.0.dist-info/WHEEL&#x27;
+adding &#x27;deluge-2.2.0.dist-info/entry_points.txt&#x27;
+adding &#x27;deluge-2.2.0.dist-info/top_level.txt&#x27;
+adding &#x27;deluge-2.2.0.dist-info/RECORD&#x27;
+removing build/bdist.macosx-14.0-arm64/wheel
+Finished executing setuptoolsBuildPhase
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: glibPreInstallPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+Executing pypaInstallPhase
+Successfully installed deluge-2.2.0-py3-none-any.whl
+rm: cannot remove &#x27;/nix/store/s7nr7i9vfg9m180nfaij49209d01cfjv-python3.13-deluged-2.2.0/share/icons&#x27;: No such file or directory
+rm: cannot remove &#x27;/nix/store/s7nr7i9vfg9m180nfaij49209d01cfjv-python3.13-deluged-2.2.0/share/pixmaps&#x27;: No such file or directory</pre>
