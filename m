@@ -1,48 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dl-librescore: fix build
-Date: Sun, 29 Mar 2026 04:09:51 +0000
-Message-ID: <504590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dl-librescore: fix build
+Date: Sun, 29 Mar 2026 04:09:52 +0000
+Message-ID: <504590.patch.0f377630f783@nixpkgs.nixlore.dev>
+In-Reply-To: <504590@nixpkgs.nixlore.dev>
+References: <504590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504590/commits/0f377630f7835004cf6c895c3250aa79363e01f1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #504285
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504590
-base-commit: 028a54287afa4df96eaed2128f5f40d15f4e303c
+ pkgs/by-name/dl/dl-librescore/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dl/dl-librescore/package.nix b/pkgs/by-name/dl/dl-librescore/package.nix
+index a4c46207bc54..caa496bc61a4 100644
+--- a/pkgs/by-name/dl/dl-librescore/package.nix
++++ b/pkgs/by-name/dl/dl-librescore/package.nix
+@@ -6,6 +6,7 @@
+   fetchpatch,
+   python3,
+   cctools,
++  nodejs_22,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -19,7 +20,10 @@ buildNpmPackage rec {
+     hash = "sha256-IuHX4wFhilSK09WWNopHtkAfd9Mm2oo5M2m4KcRkCBE=";
+   };
+ 
+-  npmDepsHash = "sha256-DCjN9x6sjw66UIATxhRclJpz6v/1ZVUiGqlbZUDMpBY=";
++  nodejs = nodejs_22;
++
++  npmDepsHash = "sha256-jeo2z0Ha2nn0XHQqXBb2UWpvHXs+64Pz1ny0U8U6Ing=";
++  npmDepsFetcherVersion = 2;
+ 
+   patches = [
+     # https://github.com/LibreScore/dl-librescore/pull/144
