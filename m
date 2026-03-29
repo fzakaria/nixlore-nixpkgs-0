@@ -1,49 +1,61 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zeroclaw: 0.5.1 -> 0.6.5
-Date: Sun, 29 Mar 2026 10:26:32 +0000
-Message-ID: <504655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zeroclaw: 0.5.1 -> 0.6.5
+Date: Sun, 29 Mar 2026 10:26:33 +0000
+Message-ID: <504655.patch.08a959ae2334@nixpkgs.nixlore.dev>
+In-Reply-To: <504655@nixpkgs.nixlore.dev>
+References: <504655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504655/commits/08a959ae233450772f6b500fb614544b36143e5d
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package bump and made the npmDepsHash for zeroclaw-web overrideable. I had problems when customizing the package. I had to override the postPatchPhase.
-The alternative to exposing npmDepsHash was to create a separate package but it doesn't make much sense as the web interface is a tight dependency.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504655
-base-commit: 11b5f84b40c5ca37544d7a245efb6d7d5c8f4a38
+ pkgs/by-name/ze/zeroclaw/package.nix              | 6 +++---
+ pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
+index 2c7180130586..d1375cbfa401 100644
+--- a/pkgs/by-name/ze/zeroclaw/package.nix
++++ b/pkgs/by-name/ze/zeroclaw/package.nix
+@@ -14,13 +14,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zeroclaw";
+-  version = "0.5.1";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "zeroclaw-labs";
+     repo = "zeroclaw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5P+TjAf7i0oUxBCyBtagrmIHPXW2iZ6620PNxVYYjlQ=";
++    hash = "sha256-uBlM5N9+a22HL7CSlpLIapqFFd+MEqhbb94LtiN3FAs=";
+   };
+ 
+   postPatch =
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ln -s ${zeroclaw-web} web/dist
+     '';
+ 
+-  cargoHash = "sha256-tpgeRLWyye43fuzw2MRevQx8YKEbyOnIgLzjg8EzwCg=";
++  cargoHash = "sha256-1/s2ijYqanhHIsYSw85c4H3T5phnAfvV7oQeAl/6lxQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+index 559460b0974c..75315ffd8e35 100644
+--- a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
++++ b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+@@ -10,7 +10,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/web";
+ 
+-  npmDepsHash = "sha256-4+raDJ7+w+RpdeZs2PJL10IWzfoT5B3EpOxsLUnlrRc=";
++  npmDepsHash = "sha256-RMiFoPj4cbUYONURsCp4FrNuy9bR1eRWqgAnACrVXsI=";
+ 
+   installPhase = ''
+     runHook preInstall
