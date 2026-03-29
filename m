@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lexbor: 2.6.0-unstable-2025-11-24 -> 2.7.0; python3Packages.selectolax: 0.4.6 -> 0.4.7
-Date: Sun, 29 Mar 2026 18:57:00 +0000
-Message-ID: <504769.r4027135338@nixpkgs.nixlore.dev>
-In-Reply-To: <504769@nixpkgs.nixlore.dev>
-References: <504769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.15.0 -> 11.15.1
+Date: Sun, 29 Mar 2026 19:01:16 +0000
+Message-ID: <504773.c4150870097@nixpkgs.nixlore.dev>
+In-Reply-To: <504773@nixpkgs.nixlore.dev>
+References: <504773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769#pullrequestreview-4027135338
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504773#issuecomment-4150870097
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
