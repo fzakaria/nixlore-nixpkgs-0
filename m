@@ -1,19 +1,27 @@
-From: "maj0e" <maj0e@users.noreply.github.com>
+From: "suree33" <suree33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 4.2.1 -> 4.3.0
-Date: Sun, 29 Mar 2026 08:46:00 +0000
-Message-ID: <504345.r4026527600@nixpkgs.nixlore.dev>
-In-Reply-To: <504345@nixpkgs.nixlore.dev>
-References: <504345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-pr-todo: init at 0.4.0
+Date: Sun, 29 Mar 2026 08:47:20 +0000
+Message-ID: <504436.rc3005904971@nixpkgs.nixlore.dev>
+In-Reply-To: <504436.rc3005799218@nixpkgs.nixlore.dev>
+References: <504436@nixpkgs.nixlore.dev> <504436.rc3005799218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504345#pullrequestreview-4026527600
-X-GitHub-Login: maj0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504436#discussion_r3005904971
+X-GitHub-Login: suree33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gh/gh-pr-todo/package.nix b/pkgs/by-name/gh/gh-pr-todo/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "gh-pr-todo";
+> +  version = "0.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Suree33";
+> +    repo = "gh-pr-todo";
+> +    rev = "v${finalAttrs.version}";
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: maj0e <maj0e@users.noreply.github.com>
+Fixed it. Thank you.
