@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: remove redundant conditional
-Date: Sun, 29 Mar 2026 09:55:47 +0000
-Message-ID: <504534.merged.1774778147@nixpkgs.nixlore.dev>
-In-Reply-To: <504534@nixpkgs.nixlore.dev>
-References: <504534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] wolfssl: drop
+Date: Sun, 29 Mar 2026 10:10:30 +0000
+Message-ID: <504471.c4149842879@nixpkgs.nixlore.dev>
+In-Reply-To: <504471@nixpkgs.nixlore.dev>
+References: <504471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504534
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504471#issuecomment-4149842879
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 287a69432afb3eb40cc86233372c247f321cec4b.
+I am not aware of any consumers of the wolfssl backend for curl. A naive GitHub code search for [`"wolfsslSupport = true"`](https://github.com/search?q=%22wolfsslSupport+%3D+true%22&type=code) yields zero results (where `= false` yields two!)
+
+Therefore, I think it's okay to drop it for curl.
+
+Edit: the PR that added wolfssl support only mentioned a smaller closure size as the reason: https://github.com/NixOS/nixpkgs/pull/74484
