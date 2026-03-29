@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tor: Add example to onionServices.name.map
-Date: Sun, 29 Mar 2026 15:24:02 +0000
-Message-ID: <500118.closed.1774797842@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 15:24:07 +0000
+Message-ID: <500118.reopened.1774797847@nixpkgs.nixlore.dev>
 In-Reply-To: <500118@nixpkgs.nixlore.dev>
 References: <500118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
