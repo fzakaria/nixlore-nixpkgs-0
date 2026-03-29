@@ -1,10 +1,10 @@
 From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-systemd: update github owner of src
+Subject: [PATCH 0/1] quill-qr: update github owner of src
 Date: Sun, 29 Mar 2026 20:57:15 +0000
-Message-ID: <504806@nixpkgs.nixlore.dev>
+Message-ID: <504807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504807
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 Update `fetchFromGitHub.owner` and `meta.homepage` to use the current GitHub owner, `colonelpanic8`.
 
-This is the `rofi-systemd` split-out requested in https://github.com/NixOS/nixpkgs/pull/251867. The maintainer-account part from that PR is already present on `master`.
+This is the `quill-qr` split-out requested in https://github.com/NixOS/nixpkgs/pull/251867. The maintainer-account part from that PR is already present on `master`.
 
 ## Things done
 
@@ -48,5 +48,5 @@ This is the `rofi-systemd` split-out requested in https://github.com/NixOS/nixpk
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504806
+GitHub: https://github.com/NixOS/nixpkgs/pull/504807
 base-commit: cdc01d19643bc9280921ff61dfb4a5d481abbfb1
