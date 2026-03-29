@@ -1,92 +1,110 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.subtitle-parser: init at 2.0.1
-Date: Sun, 29 Mar 2026 20:49:40 +0000
-Message-ID: <504804.patch.3aac71b41df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lute3: init at 3.10.1
+Date: Sun, 29 Mar 2026 20:49:41 +0000
+Message-ID: <504804.patch.dcca81dcf5db@nixpkgs.nixlore.dev>
 In-Reply-To: <504804@nixpkgs.nixlore.dev>
 References: <504804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504804/commits/3aac71b41df07a87f50047a536b3b257a5591a87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504804/commits/dcca81dcf5db3abfb42a60603d326c6e51db8993
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A parser for SRT and WebVTT subtitle files.
+Lute (Learning Using Texts) is a standalone web application for learning
+languages through reading.
 ---
- .../subtitle-parser/default.nix               | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/subtitle-parser/default.nix
+ pkgs/by-name/lu/lute3/package.nix | 83 +++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lute3/package.nix
 
-diff --git a/pkgs/development/python-modules/subtitle-parser/default.nix b/pkgs/development/python-modules/subtitle-parser/default.nix
+diff --git a/pkgs/by-name/lu/lute3/package.nix b/pkgs/by-name/lu/lute3/package.nix
 new file mode 100644
-index 000000000000..848eb50ee131
+index 000000000000..a20c14899c23
 --- /dev/null
-+++ b/pkgs/development/python-modules/subtitle-parser/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/lu/lute3/package.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  poetry-core,
-+  chardet,
-+  pytestCheckHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "subtitle-parser";
-+  version = "2.0.1";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "lute3";
++  version = "3.10.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "remram44";
-+    repo = "subtitle-parser";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uqMedb/WSUaXUHccNTiin3S7V5dDMEaAxla/evIKU1E=";
++    owner = "LuteOrg";
++    repo = "lute-v3";
++    tag = finalAttrs.version;
++    hash = "sha256-ZeMXFky/MBW/nce+aUDYerh/9LHBDjl/Eh4f/4obXs8=";
++    fetchSubmodules = true;
++    # The submodule is registered with an SSH URL, which the fetcher cannot
++    # resolve inside the sandbox. Rewrite it to HTTPS.
++    preFetch = ''
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
 +  };
 +
-+  build-system = [
-+    poetry-core
++  build-system = with python3Packages; [ flit-core ];
++
++  # Upstream caps platformdirs at <4 and waitress at <3, but it only calls
++  # PlatformDirs() and waitress.serve(), neither of which changed in those
++  # major releases.
++  pythonRelaxDeps = [
++    "platformdirs"
++    "waitress"
 +  ];
 +
-+  # Upstream caps chardet at <6; only chardet.UniversalDetector is used and it
-+  # is unchanged in 6.x.
-+  pythonRelaxDeps = [ "chardet" ];
-+
-+  dependencies = [
-+    chardet
++  dependencies = with python3Packages; [
++    ahocorapy
++    beautifulsoup4
++    flask-sqlalchemy
++    flask-wtf
++    jaconv
++    natto-py
++    openepub
++    platformdirs
++    pyparsing
++    pypdf
++    pyyaml
++    requests
++    subtitle-parser
++    toml
++    waitress
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
++    pytest-bdd
 +    pytestCheckHook
 +  ];
 +
-+  enabledTestPaths = [
-+    "tests.py"
-+  ];
-+
-+  pythonImportsCheck = [ "subtitle_parser" ];
++  preCheck = ''
++    echo "ENV: prod
++    DBNAME: test_lute.db
++    DATAPATH: $(mktemp -d)" > lute/config/config.yml;
++  '';
 +
 +  meta = {
-+    homepage = "https://github.com/remram44/subtitle-parser";
-+    changelog = "https://raw.githubusercontent.com/remram44/subtitle-parser/refs/tags/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Parser for SRT and WebVTT subtitle files";
-+    longDescription = "This is a simple Python library for parsing subtitle files in SRT or WebVTT format.";
++    homepage = "https://github.com/LuteOrg/lute-v3";
++    description = "Learn languages through reading";
++    longDescription = ''
++      LUTE (Learning Using Texts) is a standalone web application that you install on your computer and read texts with.
++
++      Lute contains the core features you need for learning through reading:
++
++      * defining languages and dictionaries
++      * creating and editing texts
++      * creating terms and multi-word terms
++    '';
++    changelog = "https://raw.githubusercontent.com/LuteOrg/lute-v3/${finalAttrs.src.tag}/docs/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.imalison ];
++    mainProgram = "lute";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5224eda2e7d9..b92cec1dc7b5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19697,6 +19697,8 @@ self: super: with self; {
- 
-   subprocess4 = callPackage ../development/python-modules/subprocess4 { };
- 
-+  subtitle-parser = callPackage ../development/python-modules/subtitle-parser { };
-+
-   subzerod = callPackage ../development/python-modules/subzerod { };
- 
-   succulent = callPackage ../development/python-modules/succulent { };
