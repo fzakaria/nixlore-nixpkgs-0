@@ -1,15 +1,18 @@
-From: "cursedUs64-git" <cursedUs64-git@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rmg
-Date: Sun, 29 Mar 2026 15:27:09 +0000
-Message-ID: <504723.c4150374592@nixpkgs.nixlore.dev>
-In-Reply-To: <504723@nixpkgs.nixlore.dev>
-References: <504723@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server: does not include hlint plugin
+Date: Sun, 29 Mar 2026 15:28:24 +0000
+Message-ID: <504690.c4150376796@nixpkgs.nixlore.dev>
+In-Reply-To: <504690@nixpkgs.nixlore.dev>
+References: <504690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504723#issuecomment-4150374592
-X-GitHub-Login: cursedUs64-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504690#issuecomment-4150376796
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Rosalie241/RMG/commit/7e4e402f277803d3a998e96ea04064063bd1551a This commit solves it. Yet, it is not released as a version yet.
+This is sadly on purpose. As you can see in [this table](https://haskell-language-server.readthedocs.io/en/latest/support/plugin-support.html#current-plugin-support-tiers) and 
+- this issue https://github.com/haskell/haskell-language-server/issues/4674
+
+the HLS hlint plugin is not supported for ghc 9.10. If you are using e.g. HLS with ghc 9.12 the hlint plugin should work. If not that would in fact be a mistake on our side.
