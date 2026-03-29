@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim[-unwrapped]: 0.11.6 -> 0.12.0
-Date: Sun, 29 Mar 2026 21:51:31 +0000
-Message-ID: <504078.rc3006823435@nixpkgs.nixlore.dev>
-In-Reply-To: <504078.rc3006572396@nixpkgs.nixlore.dev>
-References: <504078@nixpkgs.nixlore.dev> <504078.rc3006572396@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 21:54:16 +0000
+Message-ID: <504078.c4151163556@nixpkgs.nixlore.dev>
+In-Reply-To: <504078@nixpkgs.nixlore.dev>
+References: <504078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504078#discussion_r3006823435
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504078#issuecomment-4151163556
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+> Issue exists: [nvim-neotest/neotest#590](https://github.com/nvim-neotest/neotest/issues/590)
+> 
+> Fix: [nvim-neotest/neotest#594](https://github.com/nvim-neotest/neotest/pull/594)
+> 
+> Not merged so possibly disable checks?
 
-Reverted this, and updated the proper grammars.
+Disabling checks would result in us shipping a neotest that breaks at runtime.
+We should either add the fix as a patch (if it doesn't get merged soon) or mark neotest as broken.
