@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Remove aes_generic usage
-Date: Sun, 29 Mar 2026 21:20:26 +0000
-Message-ID: <504812.closed.1774819226@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 21:20:28 +0000
+Message-ID: <504812.reopened.1774819228@nixpkgs.nixlore.dev>
 In-Reply-To: <504812@nixpkgs.nixlore.dev>
 References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
