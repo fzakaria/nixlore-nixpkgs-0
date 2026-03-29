@@ -1,79 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] various: maintain more figsoda packages
-Date: Sun, 29 Mar 2026 15:53:17 +0000
-Message-ID: <504682.c4150422475@nixpkgs.nixlore.dev>
-In-Reply-To: <504682@nixpkgs.nixlore.dev>
-References: <504682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry: 2.3.2 -> 2.3.3
+Date: Sun, 29 Mar 2026 16:01:56 +0000
+Message-ID: <504735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504682#issuecomment-4150422475
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504735
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/python-poetry/poetry/compare/2.3.2...2.3.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/python-poetry/poetry/blob/2.3.3/CHANGELOG.md
 
-Command: `nixpkgs-review pr 504682`
-Commit: `bc526ff7cb33cfd1058311f1ce3dfe11da7213b3`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 9 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- backdown
-- binocle
-- crabz
-- csview
-- ezno
-- imagineer
-- macchina
-- nomino
-- wasmer-pack
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- backdown
-- binocle
-- crabz
-- csview
-- ezno
-- imagineer
-- macchina
-- nomino
-- wasmer-pack
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- backdown
-- binocle
-- crabz
-- csview
-- ezno
-- macchina
-- nomino
-- wasmer-pack
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- backdown
-- binocle
-- crabz
-- csview
-- ezno
-- imagineer
-- macchina
-- nomino
-- wasmer-pack
+GitHub: https://github.com/NixOS/nixpkgs/pull/504735
+base-commit: fca21eb04c4bab17d811247bdbde4684d49b216f
