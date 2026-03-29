@@ -1,59 +1,48 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kermit: fix build
-Date: Sun, 29 Mar 2026 05:56:59 +0000
-Message-ID: <504607.c4149510954@nixpkgs.nixlore.dev>
-In-Reply-To: <504607@nixpkgs.nixlore.dev>
-References: <504607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khard: fix build failure caused by sphinx
+Date: Sun, 29 Mar 2026 05:57:58 +0000
+Message-ID: <504616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607#issuecomment-4149510954
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504616
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+reference: https://github.com/sphinx-doc/sphinx/issues/14333#issuecomment-4124118458
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 504607`
-Commit: [`6e78440be181b22d2aa233c92bb30308f2ad36bb`](https://github.com/NixOS/nixpkgs/commit/6e78440be181b22d2aa233c92bb30308f2ad36bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e78440be181b22d2aa233c92bb30308f2ad36bb..pull/504607/head))
-Merge: [`8208fb8722f9b57f411b1cf7c8a0f811d0f25763`](https://github.com/NixOS/nixpkgs/commit/8208fb8722f9b57f411b1cf7c8a0f811d0f25763)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23702620258
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504607-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/875j8i6zj92cjnnyp8dcdpy9bn6qgpdl-kermit-9.0.302
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-504607-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/f8l3q6xb70bs8v0gz0njdyzqwylyyjzr-kermit-9.0.302
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kermit
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kermit
+GitHub: https://github.com/NixOS/nixpkgs/pull/504616
+base-commit: 7774438bb6be1008c670437a4e1999b00d60cfc9
