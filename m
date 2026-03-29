@@ -1,40 +1,38 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rakudo: 2026.02 -> 2026.03
-Date: Sun, 29 Mar 2026 04:32:50 +0000
-Message-ID: <504598.patch.bb9592dd0664@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zef: 1.0.0 -> 1.1.1
+Date: Sun, 29 Mar 2026 04:32:51 +0000
+Message-ID: <504598.patch.432b0e1c7ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <504598@nixpkgs.nixlore.dev>
 References: <504598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504598/commits/bb9592dd0664745169ba13102a9555bb11bc704b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504598/commits/432b0e1c7ef225c73bf435f77bcb8668a5900832
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/default.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index 8debce1f98c2..2252a6187309 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
+index c7e1c11d3ae5..310789c1a59b 100644
+--- a/pkgs/development/interpreters/rakudo/zef.nix
++++ b/pkgs/development/interpreters/rakudo/zef.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rakudo";
--  version = "2026.02";
-+  version = "2026.03";
+   pname = "zef";
+-  version = "1.0.0";
++  version = "1.1.1";
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "rakudo";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-CqDZ+izOHNxi7sTt6jYqeF/ql5+2WdWBHvkS3N4JjNc=";
-+    hash = "sha256-0vxIc4ROBP/btIT0mc7BsIsYiFDRakfz1nMRRdC1SFI=";
+     owner = "ugexe";
+     repo = "zef";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-TUsEevaxB8DYMNhAsF8qFf1owv5ML8xSyGS9C0IkfbI=";
++    hash = "sha256-7lt/nuhCDnxuhMe860wbkY4L38yI4qIwCtLV1on7u8w=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
