@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: configure update script properly
-Date: Sun, 29 Mar 2026 20:40:01 +0000
-Message-ID: <503895.merged.1774816801@nixpkgs.nixlore.dev>
-In-Reply-To: <503895@nixpkgs.nixlore.dev>
-References: <503895@nixpkgs.nixlore.dev>
+Subject: Re: Stack overflow in Kea daemons
+Date: Sun, 29 Mar 2026 20:58:58 +0000
+Message-ID: <503637.closed.1774817938@nixpkgs.nixlore.dev>
+In-Reply-To: <503637@nixpkgs.nixlore.dev>
+References: <503637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503895
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503637
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eecb59ef766c01f4c06a8058d1583d90fdf26ade.
+Closed.
