@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] workflows/test: run when updating pinned.json
-Date: Sun, 29 Mar 2026 19:38:09 +0000
-Message-ID: <504785.merged.1774813089@nixpkgs.nixlore.dev>
-In-Reply-To: <504785@nixpkgs.nixlore.dev>
-References: <504785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix nmbd crash by disabling strictflexarrays1 hardening
+Date: Sun, 29 Mar 2026 19:39:32 +0000
+Message-ID: <504784.c4150946099@nixpkgs.nixlore.dev>
+In-Reply-To: <504784@nixpkgs.nixlore.dev>
+References: <504784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504785
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504784#issuecomment-4150946099
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 458d6e0ac87827da0a95b20e91222f774ce3b528.
+Not necessarily - most likely it just means that this project still uses >1-lengthed trailing array members as its flexible arrays.
