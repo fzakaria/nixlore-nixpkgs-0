@@ -1,135 +1,50 @@
-From: "Yus314" <shizhaoyoujie@gmail.com>
+From: "aslibman" <aslibman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kasane: init at 0.3.0
-Date: Sat, 28 Mar 2026 23:57:22 +0000
-Message-ID: <504543.patch.ae5e379ad6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <504543@nixpkgs.nixlore.dev>
-References: <504543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: genericize shell init for bat-extras packages
+Date: Sun, 29 Mar 2026 00:07:10 +0000
+Message-ID: <504544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504543/commits/ae5e379ad6acd4e76e4d616180be9ec014ff314c
-X-GitHub-Login: Yus314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544
+X-GitHub-Login: aslibman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative frontend for the Kakoune text editor. Communicates with
-Kakoune via JSON-RPC (kak -ui json) and provides a TUI backend
-(crossterm) with an optional GPU backend (wgpu, feature-gated).
+Moves shell init logic specific to bat-extras packages into the extras packages themselves. The bat package itself is now only reponsible for registering the bat-extras shell inits. Also uses `finalAttrs.finalPackage` to correctly handle overlays on bat-extra packages (if an overlay package was used, it would not be installed with the previous `isElem` checks).
 
-Includes WASM plugin runtime (wasmtime) for sandboxed, composable
-editor plugins.
+This genericization helps avoid duplicated / 'magic' logic in `bat.nix` here as well as in [home-manager](https://github.com/nix-community/home-manager/pull/8966#discussion_r3004035208).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ka/kasane/package.nix | 104 +++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ka/kasane/package.nix
-
-diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
-new file mode 100644
-index 000000000000..7baa2675fdc6
---- /dev/null
-+++ b/pkgs/by-name/ka/kasane/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  kakoune,
-+  makeWrapper,
-+  testers,
-+  withGui ? false,
-+  vulkan-loader,
-+  wayland,
-+  wayland-protocols,
-+  libxkbcommon,
-+  libX11,
-+  libXcursor,
-+  libXrandr,
-+  libXi,
-+  fontconfig,
-+  freetype,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "kasane";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Yus314";
-+    repo = "kasane";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Vc7gG9xHaKujv7jb2Gn+NDpRaQPDpNLa4e7dr79LbFI=";
-+  };
-+
-+  cargoHash = "sha256-GLl/7PHmsN3cqqTbkN/wFgccQsuV8vqg4iSxh3ihXw4=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "kasane"
-+  ];
-+  buildFeatures = lib.optionals withGui [ "gui" ];
-+
-+  doCheck = true;
-+  cargoTestFlags = [
-+    "-p"
-+    "kasane-core"
-+    "-p"
-+    "kasane-tui"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  buildInputs = lib.optionals (withGui && stdenv.hostPlatform.isLinux) [
-+    vulkan-loader
-+    wayland
-+    wayland-protocols
-+    libxkbcommon
-+    libX11
-+    libXcursor
-+    libXrandr
-+    libXi
-+    fontconfig
-+    freetype
-+  ];
-+
-+  postInstall =
-+    let
-+      wrapArgs = lib.concatStringsSep " " (
-+        [
-+          "--prefix PATH : ${lib.makeBinPath [ kakoune ]}"
-+        ]
-+        ++ lib.optionals (withGui && stdenv.hostPlatform.isLinux) [
-+          "--prefix LD_LIBRARY_PATH : ${
-+            lib.makeLibraryPath [
-+              vulkan-loader
-+              wayland
-+              libxkbcommon
-+            ]
-+          }"
-+        ]
-+      );
-+    in
-+    ''
-+      wrapProgram $out/bin/kasane ${wrapArgs}
-+    '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-+  meta = {
-+    description = "Alternative frontend for the Kakoune text editor";
-+    homepage = "https://github.com/Yus314/kasane";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ yus314 ];
-+    mainProgram = "kasane";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/504544
+base-commit: f3a12a51b96a2404139d1e8635561082ca753190
