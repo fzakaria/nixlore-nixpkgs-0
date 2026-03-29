@@ -1,13 +1,13 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-03-19 -> 0-unstable-2026-03-28
-Date: Sun, 29 Mar 2026 00:45:53 +0000
-Message-ID: <504546.closed.1774745153@nixpkgs.nixlore.dev>
-In-Reply-To: <504546@nixpkgs.nixlore.dev>
-References: <504546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: 3.0.1 -> 2.4.5
+Date: Sun, 29 Mar 2026 00:47:33 +0000
+Message-ID: <504542.closed.1774745253@nixpkgs.nixlore.dev>
+In-Reply-To: <504542@nixpkgs.nixlore.dev>
+References: <504542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504546
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504542
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
