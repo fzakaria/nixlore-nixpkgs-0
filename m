@@ -1,32 +1,17 @@
-From: "Giacomo" <giacomogiorgianni@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cortex-command-community-project
-Date: Sun, 29 Mar 2026 18:14:19 +0000
-Message-ID: <504771.patch.653af57f9164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cortex-command-community-project: fix build
+Date: Sun, 29 Mar 2026 18:14:29 +0000
+Message-ID: <504771.r4027095105@nixpkgs.nixlore.dev>
 In-Reply-To: <504771@nixpkgs.nixlore.dev>
 References: <504771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504771/commits/653af57f9164304bc2d37d3b08ddc12b10aec199
-X-GitHub-Login: mrbitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504771#pullrequestreview-4027095105
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cortex-command-community-project/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
-index 8d0fb953512e..92bb8731fae9 100644
---- a/pkgs/by-name/co/cortex-command-community-project/package.nix
-+++ b/pkgs/by-name/co/cortex-command-community-project/package.nix
-@@ -38,8 +38,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+# bug's not found unzip.h
-   postPatch = ''
--      # bug's not found unzip.h
-     substituteInPlace ./Source/System/System.cpp \
-       --replace-fail '#include "unzip.h"' '#include "minizip/unzip.h"'
-    '';
+Please target `master` instead.
