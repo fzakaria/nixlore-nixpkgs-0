@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] happy-coder: migrate to monorepo source
-Date: Sun, 29 Mar 2026 20:55:27 +0000
-Message-ID: <492656.closed.1774817727@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 20:55:30 +0000
+Message-ID: <492656.reopened.1774817730@nixpkgs.nixlore.dev>
 In-Reply-To: <492656@nixpkgs.nixlore.dev>
 References: <492656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
