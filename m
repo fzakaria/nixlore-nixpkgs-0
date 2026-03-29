@@ -1,15 +1,23 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.30.11 -> 1.30.12
-Date: Sun, 29 Mar 2026 04:24:55 +0000
-Message-ID: <504501.merged.1774758295@nixpkgs.nixlore.dev>
-In-Reply-To: <504501@nixpkgs.nixlore.dev>
-References: <504501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: ensure config file exists initially
+Date: Sun, 29 Mar 2026 05:04:48 +0000
+Message-ID: <504535.rc3005718351@nixpkgs.nixlore.dev>
+In-Reply-To: <504535.patch.ecf281d03f8d@nixpkgs.nixlore.dev>
+References: <504535@nixpkgs.nixlore.dev> <504535.patch.ecf281d03f8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504501
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504535#discussion_r3005718351
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97ebcfc8da3be13c3063c355bdb20c561f09f8d5.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -84,7 +84,7 @@ in
+>        tor = 35;
+>        cups = 36;
+>        foldingathome = 37;
+> -      #sabnzbd = 38; # dropped in 25.11
+> +      #sabnzbd = 38; # dropped in 26.05
+
+Why change this?
