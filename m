@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dl-librescore: fix build
-Date: Sun, 29 Mar 2026 09:03:57 +0000
-Message-ID: <504590.c4149745609@nixpkgs.nixlore.dev>
-In-Reply-To: <504590@nixpkgs.nixlore.dev>
-References: <504590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.19.2 -> 2.20.1
+Date: Sun, 29 Mar 2026 09:04:05 +0000
+Message-ID: <504606.c4149745796@nixpkgs.nixlore.dev>
+In-Reply-To: <504606@nixpkgs.nixlore.dev>
+References: <504606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504590#issuecomment-4149745609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504606#issuecomment-4149745796
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +21,9 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: matthiasbeyer is a maintainer of all touched packages.
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
