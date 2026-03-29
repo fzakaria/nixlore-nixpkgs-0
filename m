@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: fix `can't resolve man7/groff_man.7` error when running `man man`
-Date: Sun, 29 Mar 2026 03:35:04 +0000
-Message-ID: <499732.merged.1774755304@nixpkgs.nixlore.dev>
-In-Reply-To: <499732@nixpkgs.nixlore.dev>
-References: <499732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
+Date: Sun, 29 Mar 2026 09:30:27 +0000
+Message-ID: <499988.rc3005943473@nixpkgs.nixlore.dev>
+In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
+References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499732
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r3005943473
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b791678da5a7c48b16160e6145b41f22db819e3e.
+> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+> +        NoNewPrivileges = true;
+> +        PrivateTmp = true;
+> +      };
+
+Why didn't you add more of the options?
