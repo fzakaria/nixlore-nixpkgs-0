@@ -1,19 +1,17 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.1.62 -> 1.1.65
-Date: Sun, 29 Mar 2026 16:52:47 +0000
-Message-ID: <504744.r4026983250@nixpkgs.nixlore.dev>
-In-Reply-To: <504744@nixpkgs.nixlore.dev>
-References: <504744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypdf{2,3}: mark insecure
+Date: Sun, 29 Mar 2026 16:54:20 +0000
+Message-ID: <504557.c4150562021@nixpkgs.nixlore.dev>
+In-Reply-To: <504557@nixpkgs.nixlore.dev>
+References: <504557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504744#pullrequestreview-4026983250
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504557#issuecomment-4150562021
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think pdf-quench can be dropped. It hasn't been touched upstream for 8 years.
 
-Version change seems alright.
-
-Reviewed-by: 2hexed <2hexed@users.noreply.github.com>
+Feel free to do so in a follow-up PR. This PR is supposed to be backportable.
