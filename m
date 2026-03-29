@@ -1,19 +1,17 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Where should DLLs be installed?
-Date: Sun, 29 Mar 2026 09:24:13 +0000
-Message-ID: <431820.c4149775832@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2026 12:10:12 +0000
+Message-ID: <431820.c4150031631@nixpkgs.nixlore.dev>
 In-Reply-To: <431820@nixpkgs.nixlore.dev>
 References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-4149775832
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-4150031631
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@Notarin](https://github.com/Notarin) Also doing some reaserch, the location changes in different languages, so I think it would be best to read registry values for the locations.
+I think we should 1. leave it how it is in nixpkgs with all the dirs share, lib, bin, etc. 2. symlink the 64 binaries in Programs Folder then 32bits in the respective arm, x86 folders with nix-windows in the registry reading `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion` [^1]. 3. Write to the registry where it is in Program Files (this again could be done in nix-windows). 
 
-Uhhhh, I think that would be signing yourself up for some very unexpected behavior to be honest, but I don't know the purpose so I may be overly cautious here. If this is about installing/deploying/linking packages to windows from the store, then the languages defaults for "installation" shouldn't matter, we can follow the Windows convention and consistently inform windows of the programs entrypoint.
-
-IOW, I think we should be pretty exclusively writing to the registry, not reading, for deploying/installation operations.
+[^1]: You need to read the registry because langauges like german change the folder to Programe. Ref: https://en.wikipedia.org/wiki/Program_Files#Localization
