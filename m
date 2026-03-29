@@ -1,50 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poetryPlugins.poetry-plugin-export: 1.9.0-unstable-2025-09-14 -> 1.10.0
-Date: Sun, 29 Mar 2026 16:01:58 +0000
-Message-ID: <504735.patch.5edc8f4a83ed@nixpkgs.nixlore.dev>
-In-Reply-To: <504735@nixpkgs.nixlore.dev>
-References: <504735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-unwrapped: 0.11.6 -> 0.11.7
+Date: Sun, 29 Mar 2026 16:02:53 +0000
+Message-ID: <504736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504735/commits/5edc8f4a83ed7bfb8fc0b9a65aec469e401a190e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504736
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry-plugin-export/compare/70a2f386a52687adee7353b51e59dd45aa319ee7...1.10.0
+## Things done
 
-Changelog: https://github.com/python-poetry/poetry-plugin-export/blob/1.10.0/CHANGELOG.md
+Diff: https://github.com/neovim/neovim/compare/v0.11.6...v0.11.7
+Changelog: https://github.com/neovim/neovim/releases/tag/v0.11.7
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-index 2e7ed72134c2..f1d0c2b50e52 100644
---- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-+++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "poetry-plugin-export";
--  version = "1.9.0-unstable-2025-09-14";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry-plugin-export";
--    rev = "70a2f386a52687adee7353b51e59dd45aa319ee7";
-+    tag = version;
-     hash = "sha256-KsvkM4hjG+jrdPVauXYdc6E87Gp7srMg/mJHpWRjaEs=";
-   };
- 
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.tag}/CHANGELOG.md";
-     description = "Poetry plugin to export the dependencies to various formats";
-     license = lib.licenses.mit;
-     homepage = "https://github.com/python-poetry/poetry-plugin-export";
+GitHub: https://github.com/NixOS/nixpkgs/pull/504736
+base-commit: fca21eb04c4bab17d811247bdbde4684d49b216f
