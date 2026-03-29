@@ -1,55 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stac-validator: 3.10.2 -> 3.11.0
-Date: Sun, 29 Mar 2026 16:37:24 +0000
-Message-ID: <504708.c4150515059@nixpkgs.nixlore.dev>
-In-Reply-To: <504708@nixpkgs.nixlore.dev>
-References: <504708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: 2.15.0 -> 2.16.0
+Date: Sun, 29 Mar 2026 16:42:51 +0000
+Message-ID: <504697.c4150525336@nixpkgs.nixlore.dev>
+In-Reply-To: <504697@nixpkgs.nixlore.dev>
+References: <504697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504708#issuecomment-4150515059
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504697#issuecomment-4150525336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Dvd-Znf wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Dvd-Znf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Dvd-Znf is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 504708`
-Commit: [`4d72a72c20f524e541115c2b3c0bf0371a3feb9f`](https://github.com/NixOS/nixpkgs/commit/4d72a72c20f524e541115c2b3c0bf0371a3feb9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d72a72c20f524e541115c2b3c0bf0371a3feb9f..pull/504708/head))
-Merge: [`8085a642b8940d3262ccad15aa0c5ad0dcb47efa`](https://github.com/NixOS/nixpkgs/commit/8085a642b8940d3262ccad15aa0c5ad0dcb47efa)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/23713699055
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- stac-validator
-- stac-validator.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- stac-validator
-- stac-validator.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- stac-validator
-- stac-validator.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- stac-validator
-- stac-validator.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
