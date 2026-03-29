@@ -1,27 +1,27 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
-Date: Sun, 29 Mar 2026 05:11:41 +0000
-Message-ID: <502320.rc3005723107@nixpkgs.nixlore.dev>
-In-Reply-To: <502320.rc3005414097@nixpkgs.nixlore.dev>
-References: <502320@nixpkgs.nixlore.dev> <502320.rc3005414097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: bump elisp packages
+Date: Sun, 29 Mar 2026 06:47:51 +0000
+Message-ID: <502084.c4149575036@nixpkgs.nixlore.dev>
+In-Reply-To: <502084@nixpkgs.nixlore.dev>
+References: <502084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#discussion_r3005723107
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502084#issuecomment-4149575036
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tink-tinkey/package.nix b/pkgs/by-name/ti/tink-tinkey/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  };
-> +in
-> +buildBazelPackage rec {
-> +  pname = "tink-tinkey";
-> +  version = "1.13.0";
-> +
-> +  env = {
-> +    JAVA_HOME = jdk_headless.home;
+@arunisaac  TIL thunk.el and `thunk-let` indeed looks better.  Let's push it!
 
-Got it now. Bazel has it as dep. Thank you!
+---
+
+My self-hosted postfix failed to deliver my last email (the one attaching my patch) to you.  It showed this error, kept retrying.  After a few days, my postfix eventually gave up.
+
+```
+warning: DNSSEC status lookup error for mail.systemreboot.net: Host or domain name not found. Name service error for name=mail.systemreboot.net type=CNAME: Host not found, try again
+```
+
+After I got notified by postfix about this, I re-sent the email and it got sent correctly.
+
+My latest email reply has the same issue, according to my postfix log.  So I sent this GitHub message.
