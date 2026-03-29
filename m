@@ -1,33 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gws: add miniharinn as a maintainer
-Date: Sun, 29 Mar 2026 11:54:03 +0000
-Message-ID: <504669.patch.55230ef40a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <504669@nixpkgs.nixlore.dev>
-References: <504669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsidp: 0.0.11 -> 0.0.12
+Date: Sun, 29 Mar 2026 11:54:36 +0000
+Message-ID: <504601.r4026683629@nixpkgs.nixlore.dev>
+In-Reply-To: <504601@nixpkgs.nixlore.dev>
+References: <504601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504669/commits/55230ef40a1faee5acb647c26d9d2fa355f49ed1
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504601#pullrequestreview-4026683629
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gw/gws/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gw/gws/package.nix b/pkgs/by-name/gw/gws/package.nix
-index 20d42ec07c66..eaebb821b0fb 100644
---- a/pkgs/by-name/gw/gws/package.nix
-+++ b/pkgs/by-name/gw/gws/package.nix
-@@ -39,6 +39,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/googleworkspace/cli/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     mainProgram = "gws";
--    maintainers = with lib.maintainers; [ imalison ];
-+    maintainers = with lib.maintainers; [
-+      imalison
-+      miniharinn
-+    ];
-   };
- })
+Reviewed-by: akotro <akotro@users.noreply.github.com>
