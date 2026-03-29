@@ -1,23 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/pinned: update
-Date: Sun, 29 Mar 2026 20:31:09 +0000
-Message-ID: <504253.c4151034561@nixpkgs.nixlore.dev>
-In-Reply-To: <504253@nixpkgs.nixlore.dev>
-References: <504253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-pr-todo: init at 0.4.0
+Date: Sun, 29 Mar 2026 20:31:36 +0000
+Message-ID: <504436.rc3006734255@nixpkgs.nixlore.dev>
+In-Reply-To: <504436.patch.b30065a1b8a3@nixpkgs.nixlore.dev>
+References: <504436@nixpkgs.nixlore.dev> <504436.patch.b30065a1b8a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504253#issuecomment-4151034561
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504436#discussion_r3006734255
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. All of the failures I had seen were because of transient errors in the "Checkout the merge commit" step of the build workflow:
+> diff --git a/pkgs/by-name/gh/gh-pr-todo/package.nix b/pkgs/by-name/gh/gh-pr-todo/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "Suree33";
+> +    repo = "gh-pr-todo";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-F1gPI2Qoebm3GdtsV4JyZqBQyJtjgNWV1IjA5RzK04s=";
+> +  };
+> +
+> +  vendorHash = "sha256-a+WKEWXC917SAOuOM6bGZuGHkvbwehNbo1tjhsjoAhE=";
+> +
 
-* https://github.com/NixOS/nixpkgs/actions/runs/23714760249/job/69080013097#step:3:641
-* https://github.com/NixOS/nixpkgs/actions/runs/23714767235/job/69080034310#step:3:577
-* https://github.com/NixOS/nixpkgs/actions/runs/23714794801/job/69081378775#step:3:619
+```suggestion
 
-PRs without that error were fine: e.g. https://github.com/NixOS/nixpkgs/actions/runs/23714835289/job/69081133228
+  passthru.updateScript = nix-update-script { };
 
-I'll just reapply this and monitor, then.
+```
