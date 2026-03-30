@@ -1,34 +1,44 @@
 From: "Willy" <jemand771@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dartsim: fix build with newer imgui
-Date: Mon, 30 Mar 2026 19:51:41 +0000
-Message-ID: <505089.patch.acd006354fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] imtui: patch for imgui >= 1.91.5
+Date: Mon, 30 Mar 2026 19:51:42 +0000
+Message-ID: <505089.patch.ffd6024e02f4@nixpkgs.nixlore.dev>
 In-Reply-To: <505089@nixpkgs.nixlore.dev>
 References: <505089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505089/commits/acd006354fb16c01ff24f65bda97623635c99127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505089/commits/ffd6024e02f473464242841d7c02f9d1af32f194
 X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/dartsim/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/im/imtui/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/da/dartsim/package.nix b/pkgs/by-name/da/dartsim/package.nix
-index c1c120016c29..26200383224e 100644
---- a/pkgs/by-name/da/dartsim/package.nix
-+++ b/pkgs/by-name/da/dartsim/package.nix
-@@ -73,6 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/dartsim/dart/commit/6f3d6086780a311ef6e1928697f56a4d845ae028.patch";
-       hash = "sha256-sfbTm9C74fl7lVnGPZ1h3cvKXILHhkeNYxd/BpSQvg8=";
-     })
-+    # ref. https://github.com/dartsim/dart/pull/2525 (for v7)
-+    (fetchpatch {
-+      url = "https://github.com/dartsim/dart/commit/7c3279ecef0ee27dbd76da8562b71407928996be.patch";
-+      hash = "sha256-0jMy55FCN8mU3Mp2IFiczxnTCjlF3tufWqz1QHeOAyk=";
-+    })
-   ];
+diff --git a/pkgs/by-name/im/imtui/package.nix b/pkgs/by-name/im/imtui/package.nix
+index 3236fe0a0cbf..2c9b844f2adb 100644
+--- a/pkgs/by-name/im/imtui/package.nix
++++ b/pkgs/by-name/im/imtui/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   imgui,
+   ninja,
+@@ -35,6 +36,13 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withCurl curl
+     ++ lib.optional withNcurses ncurses;
  
-   # Install python bindings
++  patches = [
++    # update for keyboard interaction in imgui >=1.91.5
++    (fetchpatch {
++      url = "https://github.com/ggerganov/imtui/commit/54e92c15176cfe05d854ccc1d1f071111c80de7f.patch";
++      hash = "sha256-qEdprfmierPn1K2jAJkoMs1agla7Ra1Xk0MhYHnUXu0=";
++    })
++  ];
+   postPatch = ''
+     cp -r ${imgui.src}/* third-party/imgui/imgui
+     chmod -R u+w third-party/imgui
