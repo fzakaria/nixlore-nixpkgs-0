@@ -1,61 +1,81 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pnpm_11: init at 11.1.0
-Date: Mon, 30 Mar 2026 20:58:07 +0000
-Message-ID: <505103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pnpm: refactor derivation
+Date: Mon, 30 Mar 2026 20:58:08 +0000
+Message-ID: <505103.patch.dfa7f5b994c7@nixpkgs.nixlore.dev>
+In-Reply-To: <505103@nixpkgs.nixlore.dev>
+References: <505103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103/commits/dfa7f5b994c72763cb533f24fc85a3d1cb2141bc
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Hints for reviewers
-
-- Make sure no package is using `pnpm` as an input (I used `rg "pnpm,"`), but not sure if that missed anything.
-- I split up the commits to make reviews easy
-- The way I am passing nodejs from `pnpm` to `pnpm-fixup-state-db` might break splicing? Not sure.
-- Should we move the test for pnpm_11 in-tree?
-
-## Wishlist
-
-- More tests
-  - I think we should have more tests across different versions of pnpm so we can always test for regressions
-  - We should also test some edge cases like how pnpm behaves when its called within a package script (see https://github.com/NixOS/nixpkgs/pull/505103#discussion_r3162502523)
-- Create a setup hook that adds some pnpm helper functions
-  - At the moment we use `versionAtLeast` both in the fetcher and config hook to set pnpm config values based on versions. What if we create a setup hook for some helper functions like a `pnpm-set-config <key> <value>` that handles these version differences for us.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505103
-base-commit: 23fb03c94862a66b77de3bc8ac14d3282b2b8e61
+ pkgs/development/tools/pnpm/generic.nix | 28 ++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index 1dbdec7c5c8b..82253bf52d46 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -8,10 +8,12 @@
+   installShellFiles,
+   nodejs,
+   testers,
++  buildPackages,
++  bashNonInteractive,
++
+   withNode ? true,
+   version,
+   hash,
+-  buildPackages,
+ }:
+ let
+   majorVersion = lib.versions.major version;
+@@ -24,19 +26,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     url = "https://registry.npmjs.org/pnpm/-/pnpm-${finalAttrs.version}.tgz";
+     inherit hash;
+   };
+-  # Remove binary files from src, we don't need them, and this way we make sure
+-  # our distribution is free of binaryNativeCode
+-  preConfigure = ''
+-    rm -r dist/reflink.*node dist/vendor
+-  '';
+-
+-  buildInputs = lib.optionals withNode [ nodejs ];
+ 
+   nativeBuildInputs = [
+     installShellFiles
+     nodejs
+   ];
+ 
++  buildInputs = [
++    bashNonInteractive # needed for node-gyp wrapper script
++  ]
++  ++ lib.optionals withNode [ nodejs ];
++
++  # Remove binary files from src, we don't need them, and this way we make sure
++  # our distribution is free of binaryNativeCode
++  postUnpack = ''
++    rm -r package/dist/reflink.*node package/dist/vendor
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -129,6 +135,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       '';
+     };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontBuild = true;
++  dontConfigure = true;
++
+   meta = {
+     description = "Fast, disk space efficient package manager for JavaScript";
+     homepage = "https://pnpm.io/";
