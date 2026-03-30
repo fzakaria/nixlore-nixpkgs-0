@@ -1,50 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.47.0 -> 2.48.0
-Date: Mon, 30 Mar 2026 19:23:24 +0000
-Message-ID: <505086.patch.5dfbe3ff1f97@nixpkgs.nixlore.dev>
-In-Reply-To: <505086@nixpkgs.nixlore.dev>
-References: <505086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tandoor-recipes: 2.6.0 -> 2.6.4
+Date: Mon, 30 Mar 2026 19:32:22 +0000
+Message-ID: <505070.c4157626021@nixpkgs.nixlore.dev>
+In-Reply-To: <505070@nixpkgs.nixlore.dev>
+References: <505070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505086/commits/5dfbe3ff1f97ed76faaa32d8fd11a01b0148a363
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505070#issuecomment-4157626021
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.47.0...v2.48.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/chatmail/core/blob/v2.48.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package tandoor-recipes.passthru.tests`
+Commit: `af27681762933925be7d1d5069be8fed72983aaf`
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 8d6b8d14e1a7..46fc20e3b867 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.47.0";
-+  version = "2.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EF86Jl6rP46UMlWCPJ607akWZYDictH6vGptAuSc6NQ=";
-+    hash = "sha256-9qrxzAoBdCzDaMWZnCPxKy9bISd19aI4U1kRcK85Mzg=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-slzAUiOmCsUv9yGhFMeEyZ6+kmPNUOsiwZXiF0j+Roc=";
-+    hash = "sha256-UcQoY2NvnvWmGjHn1xwi0deyPZjtnbfQJJo32K7TX38=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 3 packages built:
+
+- tandoor-recipes.passthru.tests.tandoor-recipes
+- tandoor-recipes.passthru.tests.tandoor-recipes-media
+- tandoor-recipes.passthru.tests.tandoor-recipes-script-name
