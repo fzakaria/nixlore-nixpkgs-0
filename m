@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai: 1.11.0 -> 1.13.0a2
-Date: Mon, 30 Mar 2026 11:25:13 +0000
-Message-ID: <504966.patch.7920422bb955@nixpkgs.nixlore.dev>
-In-Reply-To: <504966@nixpkgs.nixlore.dev>
-References: <504966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 30 Mar 2026 11:27:11 +0000
+Message-ID: <504935.c4154296260@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504966/commits/7920422bb95517a3a1b0b06977b19b5f133fa461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4154296260
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/crewai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On the COSMIC side: We've had no releases for the past several weeks because upstream is in the process of upgrading libcosmic (basically the entire DE) from iced v0.13 to v0.14 which will take an unspecified amount of time. I would like to get the ISO module merged but there are other blockers, which I don't think will be unblocked before 2026-04-13 so that is not an issue either.
 
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 52031bac1414..ee6113498727 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -54,14 +54,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.11.0";
-+  version = "1.13.0a2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crewAIInc";
-     repo = "crewAI";
-     tag = finalAttrs.version;
--    hash = "sha256-i2UBgni0XRRBijidLVvSDUljnXwgGy52L8bc5WJkV64=";
-+    hash = "sha256-he726zOEkzSDa4RfGbaKM4Y1Ru2e7MzLg+pMiyEpO1U=";
-   };
- 
-   postPatch = ''
+**In my personal capacity**, if there are any non-security updates after 2026-04-27, I will just let it stay as-is and update once `nixos-unstable` is open for "breaking changes."
