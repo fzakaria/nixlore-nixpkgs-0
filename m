@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pragtical: 3.8.2 -> 3.8.3
-Date: Mon, 30 Mar 2026 02:17:16 +0000
-Message-ID: <504861.patch.f48d7d38c6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <504861@nixpkgs.nixlore.dev>
-References: <504861@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rmg
+Date: Mon, 30 Mar 2026 02:25:11 +0000
+Message-ID: <504723.c4151725339@nixpkgs.nixlore.dev>
+In-Reply-To: <504723@nixpkgs.nixlore.dev>
+References: <504723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504861/commits/f48d7d38c6f30b3c9834f155920b9d18ed730445
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504723#issuecomment-4151725339
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pragtical/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/pragtical/package.nix b/pkgs/by-name/pr/pragtical/package.nix
-index a4f9a0ac7fa5..ba823b5ba91d 100644
---- a/pkgs/by-name/pr/pragtical/package.nix
-+++ b/pkgs/by-name/pr/pragtical/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pragtical";
--  version = "3.8.2";
-+  version = "3.8.3";
-   pluginManagerVersion = "1.4.7.1";
-   linenoiseRev = "e78e236c8d85c078fdd9fc4e1f08716058aa1a42";
- 
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-       find subprojects -type d -name .git -prune -execdir rm -r {} +
-     '';
- 
--    hash = "sha256-qdOiwn9ThF5LXFNVzvr3MXVRax57bB5T5jDkm/NpgkA=";
-+    hash = "sha256-/rCDtUSBQaNsmzcIwWy+VBuMJHEbVXpn+a1Gz3bC6DU=";
-   };
- 
-   strictDeps = true;
+https://github.com/NixOS/nixpkgs/pull/503038
