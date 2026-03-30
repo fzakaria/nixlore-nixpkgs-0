@@ -1,17 +1,17 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] [Backport release-25.11] Gnome updates 2026-02-14
-Date: Mon, 30 Mar 2026 11:22:17 +0000
-Message-ID: <495324.c4154248219@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 12:26:40 +0000
+Message-ID: <495324.c4154658116@nixpkgs.nixlore.dev>
 In-Reply-To: <495324@nixpkgs.nixlore.dev>
 References: <495324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4154248219
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4154658116
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there! Sorry for the delay. My commit (96039667f40b4f16b8ee1d71b1cb9b283d6abdaf) is not needed for 25.11 because 25.11 is still using wireplumber 0.5.12 (https://search.nixos.org/packages?channel=25.11&query=wireplumber) and the bug only happens with wireplumber 0.5.13. But if you need to cherry-pick it to make the bot happy, I don't see a problem with it!
+@limwa, I did not know that the problem was connected to the newer wireplumber version, I think I just tried backporting all the changes from master, that made sense to me by reading the commit message. But I seem to have overlooked the other two commits of that PR.
 
-EDIT: another thing I noticed is that you didn't cherry-pick the changes I made to the gnome-settings-daemon and gnome-control-center. Is there any specific reason for this?
+Personally I would say backporting those is still better, even when not relevant, just to be consistent with the master branch. But I am open to other opinions!
