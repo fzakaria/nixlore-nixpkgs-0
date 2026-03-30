@@ -1,21 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: add updateScript
-Date: Mon, 30 Mar 2026 14:23:28 +0000
-Message-ID: <504995.r4030989987@nixpkgs.nixlore.dev>
-In-Reply-To: <504995@nixpkgs.nixlore.dev>
-References: <504995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] radicle-node: 1.7.1 -> 1.8.0; radicle-node-unstable: 1.8.0-rc.3 -> 1.8.0
+Date: Mon, 30 Mar 2026 14:24:01 +0000
+Message-ID: <504984.merged.1774880641@nixpkgs.nixlore.dev>
+In-Reply-To: <504984@nixpkgs.nixlore.dev>
+References: <504984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504995#pullrequestreview-4030989987
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504984
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM!
-
-FYI: r-ryantm can actually update packages even without `passthru.updateScript`. But having `passthru.updateScript` gives r-ryantm an alternative way to use `nix-update` instead of its built-in update mechanism.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into release-25.11 as e43bb8aecfe5422cf9213e08715afe4728af5fad.
