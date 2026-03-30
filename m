@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/76] python3Packages.aioesphomeapi: 44.2.0 -> 44.8.0
-Date: Mon, 30 Mar 2026 05:26:40 +0000
-Message-ID: <504899.patch.de8a999f65d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/76] python3Packages.librehardwaremonitor-api: 1.10.1 -> 1.11.1
+Date: Mon, 30 Mar 2026 05:26:41 +0000
+Message-ID: <504899.patch.435a99b5107a@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/de8a999f65d21fe4d71d5a2913dad8ca1fbca31c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/435a99b5107a171f312d8caa455589dca37bc3c9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ .../python-modules/librehardwaremonitor-api/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 8ae3ade2e6c5..965b92c7cd61 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
+index fa46516f19e6..c28de0228210 100644
+--- a/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
++++ b/pkgs/development/python-modules/librehardwaremonitor-api/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aioesphomeapi";
--  version = "44.2.0";
-+  version = "44.8.0";
+ buildPythonPackage rec {
+   pname = "librehardwaremonitor-api";
+-  version = "1.10.1";
++  version = "1.11.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YJhNHNeY6952XrNthhLEzo/GVkKQC5QOcvTpAVbgRic=";
-+    hash = "sha256-8vc9efKFXTQ1or4uAIMo7ElHc7gaaxKheWGb2RcppbQ=";
+     owner = "Sab44";
+     repo = "librehardwaremonitor-api";
+     tag = "v${version}";
+-    hash = "sha256-l9xfO6PzJSYCoZWLdYpeZFpVK0x3ysvS+VM/9BPKlFs=";
++    hash = "sha256-GAJgLrfYhkdafk0DSgcNgXQ2vjtBf/kOEkkRw7i9rlE=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
