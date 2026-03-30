@@ -1,24 +1,79 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luke Sandell" <lasandell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gnome-shell: fix gnome-shell-portal-helper
-Date: Mon, 30 Mar 2026 13:06:06 +0000
-Message-ID: <504990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell: fix gnome-shell-portal-helper
+Date: Mon, 30 Mar 2026 13:06:07 +0000
+Message-ID: <504990.patch.202c82f5a256@nixpkgs.nixlore.dev>
+In-Reply-To: <504990@nixpkgs.nixlore.dev>
+References: <504990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504990/commits/202c82f5a2563b63478d68eb6b8d3e4a28e8816d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485764.
+Add `webkitgtk_6_0` typelib needed by `gnome-shell-portal-helper`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+When NetworkManager connectivity check is enabled, GNOME will pop up a notification when a captive portal is detected. Clicking the notification _should_ launch a WebKit browser window allowing you to log in to the network. Without including the typelib, this fails with the following error in the journal: `JS ERROR: Error: Requiring WebKit, version 6.0: Typelib file for namespace 'WebKit', version '6.0' not found`.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+You can enable NetworkManager connectivity checks with the following NixOS config:
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+```nix
+networking = {
+  networkmanager = {
+    enable = true;
+    settings = {
+      connectivity = {
+        enabled = true;
+        uri = "http://nmcheck.gnome.org/check_network_status.txt";
+        interval = 300;
+      };
+    };
+  };
+};
+```
 
+To test this, you need to connect to a public WiFi that requires clicking through a log in page or simulate a captive portal in some other way. You can also test launching the authentication window directly with a script similar to the following. This will not work prior to the fix.
+
+```bash
+
+gdbus call --session \
+  --dest org.gnome.Shell.PortalHelper \
+  --object-path /org/gnome/Shell/PortalHelper \
+  --method org.gnome.Shell.PortalHelper.Close \
+  "/org/freedesktop/NetworkManager/ActiveConnection/1"
+
+gdbus call --session \
+  --dest org.gnome.Shell.PortalHelper \
+  --object-path /org/gnome/Shell/PortalHelper \
+  --method org.gnome.Shell.PortalHelper.Authenticate \
+  "/org/freedesktop/NetworkManager/ActiveConnection/1" \
+  "http://example.com" \
+  0
+```
+
+(cherry picked from commit 770d2796ed74894cb837d8281def27f36f3870a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504990
-base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
+ pkgs/by-name/gn/gnome-shell/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index 6feb12c5cf55..78aea8a8b95d 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -66,6 +66,7 @@
+   libxkbcommon,
+   libsoup_3,
+   libxml2,
++  webkitgtk_6_0,
+ }:
+ 
+ let
+@@ -174,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # not declared at build time, but typelib is needed at runtime
+     libgweather
+     libnma-gtk4
++    webkitgtk_6_0 # for gnome-shell-portal-helper
+ 
+     # for gnome-extension tool
+     bash-completion
