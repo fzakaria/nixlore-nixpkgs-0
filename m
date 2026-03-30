@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_23.0.0-unstable-2026-03-22_?= =?utf-8?q?->_23.0.0-unstable-2026-=E2=80=A6?=
-Date: Mon, 30 Mar 2026 13:42:48 +0000
-Message-ID: <504883.c4155149864@nixpkgs.nixlore.dev>
-In-Reply-To: <504883@nixpkgs.nixlore.dev>
-References: <504883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.10.2 -> 1.11.0
+Date: Mon, 30 Mar 2026 13:42:51 +0000
+Message-ID: <505000.r4030667061@nixpkgs.nixlore.dev>
+In-Reply-To: <505000@nixpkgs.nixlore.dev>
+References: <505000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504883#issuecomment-4155149864
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505000#pullrequestreview-4030667061
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #505005
+The PR's base branch is set to `master`, but this PR causes 64279 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
