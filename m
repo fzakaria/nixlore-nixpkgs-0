@@ -1,42 +1,24 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_nautilus:_49.2_=E2=86=92_49.3?=
-Date: Mon, 30 Mar 2026 12:59:02 +0000
-Message-ID: <504985.patch.9a5b294213ab@nixpkgs.nixlore.dev>
-In-Reply-To: <504985@nixpkgs.nixlore.dev>
-References: <504985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cyrus-imapd: 3.12.1 -> 3.12.2
+Date: Mon, 30 Mar 2026 13:00:15 +0000
+Message-ID: <504986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504985/commits/9a5b294213ab2e12d226a1871fad76f34776947e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504986
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/49.2...49.3
-(cherry picked from commit 677012813b02777f20e30997c851cea8aba4d318)
----
- pkgs/by-name/na/nautilus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #504851.
 
-diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
-index e41b49201b46..a4b4851f9ded 100644
---- a/pkgs/by-name/na/nautilus/package.nix
-+++ b/pkgs/by-name/na/nautilus/package.nix
-@@ -41,7 +41,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "49.2";
-+  version = "49.3";
- 
-   outputs = [
-     "out"
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    hash = "sha256-JXazS+0ngaifCQUeyfyuOuF+txcs175nj1kqoU5MJrE=";
-+    hash = "sha256-qmvzdvCJkjYoBergGJCxv1rRSPNWqnzP4fZk7aiNQT4=";
-   };
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504986
+base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
