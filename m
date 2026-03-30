@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: init at 0.9.12
-Date: Mon, 30 Mar 2026 10:06:11 +0000
-Message-ID: <503623.c4153808674@nixpkgs.nixlore.dev>
-In-Reply-To: <503623@nixpkgs.nixlore.dev>
-References: <503623@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.aria2p (darwin)
+Date: Mon, 30 Mar 2026 10:10:06 +0000
+Message-ID: <503595.c4153833740@nixpkgs.nixlore.dev>
+In-Reply-To: <503595@nixpkgs.nixlore.dev>
+References: <503595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503623#issuecomment-4153808674
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503595#issuecomment-4153833740
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think that is expected since darwin is `badPlatform` for `aria2p`. (#419979)
+Although I do not have Mac either, I cannot test it.
+ 
+https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-badPlatforms
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503623`
-Commit: `9b362b3d627e1bc6327a5d634176b333172cf73a`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tabularis
+> Hydra will never create prebuilt binaries for these platform types, even if they are in [meta.platforms](https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-platforms).
