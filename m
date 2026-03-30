@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.numpy: 2.4.3 -> 2.4.4
-Date: Mon, 30 Mar 2026 01:32:31 +0000
-Message-ID: <504855.closed.1774834351@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 01:32:32 +0000
+Message-ID: <504855.reopened.1774834352@nixpkgs.nixlore.dev>
 In-Reply-To: <504855@nixpkgs.nixlore.dev>
 References: <504855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
