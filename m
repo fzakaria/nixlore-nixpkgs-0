@@ -1,28 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.torch: fetch upstream patch to allow gcc 14 with cuda 12.9
-Date: Mon, 30 Mar 2026 20:42:29 +0000
-Message-ID: <504339.c4158052532@nixpkgs.nixlore.dev>
-In-Reply-To: <504339@nixpkgs.nixlore.dev>
-References: <504339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.triton-bin: revisit cuda & rocm patching
+Date: Mon, 30 Mar 2026 21:00:33 +0000
+Message-ID: <504354.rc3012181527@nixpkgs.nixlore.dev>
+In-Reply-To: <504354.patch.f012a712b457@nixpkgs.nixlore.dev>
+References: <504354@nixpkgs.nixlore.dev> <504354.patch.f012a712b457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504339#issuecomment-4158052532
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504354#discussion_r3012181527
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect claims that 1b84b0eca01ab624115a3de1a0ef1d40f3588c57 `python3Packages.torch: refactor passthru.tests` broke `python3Packages.torch-bin.tests` eval as:
+> diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
+> @@ -37,11 +32,20 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    ''
+> +    # FileNotFoundError: [Errno 2] No such file or directory: '/sbin/ldconfig'
+> +    + ''
+> +      BACKENDS_DIR="$out/${python.sitePackages}/triton/backends"
+> +      substituteInPlace \
+> +        $BACKENDS_DIR/amd/driver.py \
+> +        $BACKENDS_DIR/nvidia/driver.py \
+> +        --replace-fail "/sbin/ldconfig" "${lib.getExe' glibc "ldconfig"}"
 
-```
-$ nix-instantiate -A python3Packages.torch-bin.tests
-error:
-       … while calling the 'abort' builtin
-         at lib/customisation.nix:339:7:
-          338|     else
-          339|       abort "lib.customisation.callPackageWith: ${error}";
-             |       ^
-          340|
-
-       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "cudaSupport" at pkgs/development/python-modules/torch/tests/default.nix:10'
-```
+ldconfig is used to search for libcuda.so.1 (and it's counterpart in rocm), can we take this into consideration and patch accordingly? e.g. I don't think ldconfig is smart enough to search addDriverRunpath.driverLink by default?
