@@ -1,15 +1,16 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoc: 0.51.0 -> 0.52.0
-Date: Sat, 28 Mar 2026 19:16:55 +0000
-Message-ID: <476668.closed.1774725415@nixpkgs.nixlore.dev>
-In-Reply-To: <476668@nixpkgs.nixlore.dev>
-References: <476668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-calculator: Fix TLS support for currency conversion
+Date: Mon, 30 Mar 2026 13:01:20 +0000
+Message-ID: <476875.c4154873904@nixpkgs.nixlore.dev>
+In-Reply-To: <476875@nixpkgs.nixlore.dev>
+References: <476875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476668
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476875#issuecomment-4154873904
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.11`:
+- #504987
