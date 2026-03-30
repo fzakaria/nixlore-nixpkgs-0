@@ -1,49 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.griffelib: 2.0.1 -> 2.0.2; python3Packages.pydantic-graph: 1.70.0 -> 1.73.0; python3Packages.pydantic-ai-slim: 1.70.0 -> 1.73.0
-Date: Mon, 30 Mar 2026 13:13:51 +0000
-Message-ID: <504991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.griffelib: 2.0.1 -> 2.0.2
+Date: Mon, 30 Mar 2026 13:13:52 +0000
+Message-ID: <504991.patch.347dd1a6123d@nixpkgs.nixlore.dev>
+In-Reply-To: <504991@nixpkgs.nixlore.dev>
+References: <504991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504991/commits/347dd1a6123d4d7a2de9fab45bc803719a203f58
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mkdocstrings/griffe/releases/tag/2.0.2
-https://github.com/pydantic/pydantic-ai/compare/v1.70.0...v1.73.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (lasuite-docs)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504991
-base-commit: f0d1e98253dadcb88b7336c320b1d3e4957cdc78
+ pkgs/development/python-modules/griffelib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/griffelib/default.nix b/pkgs/development/python-modules/griffelib/default.nix
+index c6ae46c79274..5ebee7b09a85 100644
+--- a/pkgs/development/python-modules/griffelib/default.nix
++++ b/pkgs/development/python-modules/griffelib/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "griffelib";
+-  version = "2.0.1";
++  version = "2.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mkdocstrings";
+     repo = "griffe";
+     tag = finalAttrs.version;
+-    hash = "sha256-8lrpIlWuf9/4Lm+YWLC6GHKwRE7vh+lqBIJIO/WnnSg=";
++    hash = "sha256-Fxa9lrBVQ/enVLiU7hUc0d5x9ItI19EGnbxa7MX6Plc=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/packages/griffelib";
