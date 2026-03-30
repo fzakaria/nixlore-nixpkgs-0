@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202603271 -> 0.1.202603291
-Date: Mon, 30 Mar 2026 19:46:45 +0000
-Message-ID: <504610.closed.1774900005@nixpkgs.nixlore.dev>
-In-Reply-To: <504610@nixpkgs.nixlore.dev>
-References: <504610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Mon, 30 Mar 2026 19:47:04 +0000
+Message-ID: <504812.c4157716564@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504610
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4157716564
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Given that
+
+> The `aes` module alias has existed since at least 5.10 (the oldest kernel currently in nixpkgs)
+
+I don’t think that we need any special handling here for an upgrade path, and this PR’s approach seems simpler.
