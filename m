@@ -1,19 +1,17 @@
-From: "sjcobb2022" <sjcobb2022@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-facter-modules: NVIDIA driver incorrectly added to initrd modules, causing build failure
-Date: Mon, 30 Mar 2026 16:48:24 +0000
-Message-ID: <485579.c4156531920@nixpkgs.nixlore.dev>
-In-Reply-To: <485579@nixpkgs.nixlore.dev>
-References: <485579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musicpresence: init at 2.3.6
+Date: Mon, 30 Mar 2026 17:51:06 +0000
+Message-ID: <485766.r4032316223@nixpkgs.nixlore.dev>
+In-Reply-To: <485766@nixpkgs.nixlore.dev>
+References: <485766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485579#issuecomment-4156531920
-X-GitHub-Login: sjcobb2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485766#pullrequestreview-4032316223
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-current (kinda) workaround:
+Approved.
 
-```nix
-hardware.facter.detected.boot.graphics.kernelModules = lib.mkForce ["amdgpu"]; # my iGPU
-```
+Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
