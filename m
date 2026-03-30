@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 30 Mar 2026 16:10:13 +0000
-Message-ID: <504935.c4156236077@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: plasma-login-manager: Plasma Login Manager -> Plasma Login
+Date: Mon, 30 Mar 2026 16:10:29 +0000
+Message-ID: <505031.c4156237986@nixpkgs.nixlore.dev>
+In-Reply-To: <505031@nixpkgs.nixlore.dev>
+References: <505031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4156236077
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505031#issuecomment-4156237986
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know everything is fine on the OCaml side but I joined recently. @vbgl may be able to confirm.
+We follow upstream tarball naming.
