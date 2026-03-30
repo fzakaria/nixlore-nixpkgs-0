@@ -1,56 +1,95 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gst-thumbnailers: 1.0.alpha.1 -> 1.0.0; several improvements
-Date: Mon, 30 Mar 2026 22:37:20 +0000
-Message-ID: <505128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gst-thumbnailers: add package test
+Date: Mon, 30 Mar 2026 22:37:21 +0000
+Message-ID: <505128.patch.f50949a32749@nixpkgs.nixlore.dev>
+In-Reply-To: <505128@nixpkgs.nixlore.dev>
+References: <505128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505128/commits/f50949a327495be99107ed32c1dbf4e65cf73fee
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update from 1.0.alpha.1 to 1.0.0
-  - Changelog: https://gitlab.gnome.org/GNOME/gst-thumbnailers/-/blob/1.0.0/NEWS
-  - Diff: https://gitlab.gnome.org/GNOME/gst-thumbnailers/-/compare/1.0.alpha.1...1.0.0
-- Enable vendored tests
-- Add a package test
-  - I believe that's nice to have because failing thumbnailers are usually not something you immediately notice.
-- Add `meta.changelog`
-- Add `passthru.updateScript`
-- Add myself to maintainers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505128
-base-commit: 5e55c605489e1b48e312737f1d29fb8cdb498f2a
+ pkgs/by-name/gs/gst-thumbnailers/package.nix |  5 +++
+ pkgs/by-name/gs/gst-thumbnailers/tests.nix   | 46 ++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/gs/gst-thumbnailers/tests.nix
+
+diff --git a/pkgs/by-name/gs/gst-thumbnailers/package.nix b/pkgs/by-name/gs/gst-thumbnailers/package.nix
+index 2ae9a3cd9b18..618a06b4b513 100644
+--- a/pkgs/by-name/gs/gst-thumbnailers/package.nix
++++ b/pkgs/by-name/gs/gst-thumbnailers/package.nix
+@@ -13,6 +13,7 @@
+   fontconfig,
+   libglycin,
+   glycin-loaders,
++  callPackage,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -52,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
+     glycin-loaders
+   ];
+ 
++  passthru = {
++    tests.thumbnailers = callPackage ./tests.nix { };
++  };
++
+   meta = {
+     description = "Generate thumbnailer for video and audio files";
+     homepage = "https://gitlab.gnome.org/GNOME/gst-thumbnailers";
+diff --git a/pkgs/by-name/gs/gst-thumbnailers/tests.nix b/pkgs/by-name/gs/gst-thumbnailers/tests.nix
+new file mode 100644
+index 000000000000..f66fd6bf764d
+--- /dev/null
++++ b/pkgs/by-name/gs/gst-thumbnailers/tests.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  gst-thumbnailers,
++  shared-mime-info,
++  writableTmpDirAsHomeHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gst-thumbnailers-test";
++  inherit (gst-thumbnailers) version src;
++
++  sourceRoot = "${finalAttrs.src.name}/tests";
++
++  nativeBuildInputs = [
++    # fontconfig tries to write to `~/.cache/fontconfig`
++    writableTmpDirAsHomeHook
++  ];
++
++  # Fix incorrectly detected MIME types
++  preBuild = ''
++    export XDG_DATA_DIRS=${shared-mime-info}/share:$XDG_DATA_DIRS
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir -p $out
++
++    for file in *.{flac,mp3,mkv,webm}; do
++      case "$file" in
++        *.flac|*.mp3) thumbnailer=gst-audio-thumbnailer ;;
++        *.mkv|*.webm) thumbnailer=gst-video-thumbnailer ;;
++      esac
++
++      for size in 128 256 512 1024; do
++        input="file://$(realpath "$file")"
++        output="$out/$(basename "$file")-$size.png"
++
++        ${gst-thumbnailers}/bin/$thumbnailer -i "$input" -o "$output" -s $size
++        file -E "$output"
++      done
++    done
++
++    runHook postBuild
++  '';
++})
