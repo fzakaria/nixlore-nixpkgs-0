@@ -1,15 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
-Date: Mon, 30 Mar 2026 01:08:25 +0000
-Message-ID: <504588.r4027573822@nixpkgs.nixlore.dev>
-In-Reply-To: <504588@nixpkgs.nixlore.dev>
-References: <504588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.18 -> 0.2.19
+Date: Mon, 30 Mar 2026 01:14:54 +0000
+Message-ID: <504850.r4027584478@nixpkgs.nixlore.dev>
+In-Reply-To: <504850@nixpkgs.nixlore.dev>
+References: <504850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#pullrequestreview-4027573822
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504850#pullrequestreview-4027584478
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: theobori <theobori@users.noreply.github.com>
