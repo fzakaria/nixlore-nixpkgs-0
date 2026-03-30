@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dustinfarris" <dustinfarris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] easyeffects: fix wrapper for non-gnome environments
-Date: Mon, 30 Mar 2026 16:44:19 +0000
-Message-ID: <504994.merged.1774889059@nixpkgs.nixlore.dev>
-In-Reply-To: <504994@nixpkgs.nixlore.dev>
-References: <504994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] beamPackages.expert: init at 0.1.0
+Date: Mon, 30 Mar 2026 16:44:29 +0000
+Message-ID: <505045.c4156508477@nixpkgs.nixlore.dev>
+In-Reply-To: <505045@nixpkgs.nixlore.dev>
+References: <505045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505045#issuecomment-4156508477
+X-GitHub-Login: dustinfarris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8bb41805823d2de3df19dd8085258d86168d3fc8.
+does this update unstable as well?
