@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wcslib: 8.5 -> 8.6
-Date: Mon, 30 Mar 2026 01:39:34 +0000
-Message-ID: <504858.patch.418424fff590@nixpkgs.nixlore.dev>
-In-Reply-To: <504858@nixpkgs.nixlore.dev>
-References: <504858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.18 -> 0.2.19
+Date: Mon, 30 Mar 2026 01:47:13 +0000
+Message-ID: <504850.c4151627767@nixpkgs.nixlore.dev>
+In-Reply-To: <504850@nixpkgs.nixlore.dev>
+References: <504850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504858/commits/418424fff590dee0717eab3ab725fb2cc1e57494
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504850#issuecomment-4151627767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wc/wcslib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@theobori wants to merge this PR.
 
-diff --git a/pkgs/by-name/wc/wcslib/package.nix b/pkgs/by-name/wc/wcslib/package.nix
-index f91ac3587369..d662a74a2907 100644
---- a/pkgs/by-name/wc/wcslib/package.nix
-+++ b/pkgs/by-name/wc/wcslib/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wcslib";
--  version = "8.5";
-+  version = "8.6";
- 
-   src = fetchurl {
-     url = "ftp://ftp.atnf.csiro.au/pub/software/wcslib/wcslib-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-8f0bePv9ur2jY/gEXgxZ4yc17KRUgqUwIZHlb+Bi6s4=";
-+    hash = "sha256-4DBCNgWhme8JD+dCvJAagtnms6d+AQ4hHN1tLNBnzVo=";
-   };
- 
-   nativeBuildInputs = [ flex ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
