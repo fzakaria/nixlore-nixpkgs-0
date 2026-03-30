@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aasvg-rs: init at 1.0.0
+Subject: Re: [PATCH 0/1] aasvg: init at 0.5.2
 Date: Mon, 30 Mar 2026 03:43:44 +0000
-Message-ID: <488607.c4151955329@nixpkgs.nixlore.dev>
-In-Reply-To: <488607@nixpkgs.nixlore.dev>
-References: <488607@nixpkgs.nixlore.dev>
+Message-ID: <488951.c4151955295@nixpkgs.nixlore.dev>
+In-Reply-To: <488951@nixpkgs.nixlore.dev>
+References: <488951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488607#issuecomment-4151955329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488951#issuecomment-4151955295
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
