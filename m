@@ -1,49 +1,88 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] GNOME update 2026-01-27
-Date: Mon, 30 Mar 2026 13:45:11 +0000
-Message-ID: <505006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_libcloudproviders:_0.3.6_=E2=86=92_0.4.0?=
+Date: Mon, 30 Mar 2026 13:45:12 +0000
+Message-ID: <505006.patch.230b3263bc9e@nixpkgs.nixlore.dev>
+In-Reply-To: <505006@nixpkgs.nixlore.dev>
+References: <505006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505006/commits/230b3263bc9eeec7f7afd61328532460227caf4f
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of
-- https://github.com/NixOS/nixpkgs/pull/484316
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.gnome.org/GNOME/libcloudproviders/-/compare/0.3.6...0.4.0
+(cherry picked from commit 808164c10c7308624b2505b791c535542f98c0d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505006
-base-commit: f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7
+ pkgs/by-name/li/libcloudproviders/package.nix | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcloudproviders/package.nix b/pkgs/by-name/li/libcloudproviders/package.nix
+index 057acdc377a1..ee1dda3ea8b1 100644
+--- a/pkgs/by-name/li/libcloudproviders/package.nix
++++ b/pkgs/by-name/li/libcloudproviders/package.nix
+@@ -7,8 +7,7 @@
+   pkg-config,
+   gobject-introspection,
+   vala,
+-  gtk-doc,
+-  docbook_xsl,
++  gi-docgen,
+   glib,
+   mesonEmulatorHook,
+   gnome,
+@@ -18,11 +17,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcloudproviders";
+-  version = "0.3.6";
++  version = "0.4.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libcloudproviders/${lib.versions.majorMinor version}/libcloudproviders-${version}.tar.xz";
+-    hash = "sha256-O3URCzpP3vTFxaRA5IcB/gVNKuBh0VbIkTa7W6BedLc=";
++    hash = "sha256-JHsijRAnsmg4aOfXCA04aTpFfpCKrdDBGdUt5Zo5gGQ=";
+   };
+ 
+   outputs = [
+@@ -32,24 +31,35 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Denable-gtk-doc=true"
++    "-Ddocumentation=true"
+   ];
+ 
+   strictDeps = true;
++
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+     gobject-introspection
+     vala
+-    gtk-doc
+-    docbook_xsl
++    gi-docgen
+   ]
+   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     mesonEmulatorHook
+   ];
+ 
+-  buildInputs = [ glib ];
++  buildInputs = [
++    glib
++  ];
++
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
