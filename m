@@ -1,75 +1,83 @@
 From: "agentelement" <agentelement@agentelement.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 03:17:04 +0000
-Message-ID: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/jai-jail: init jai-jail
+Date: Mon, 30 Mar 2026 03:17:05 +0000
+Message-ID: <504873.patch.af7dd49a512b@nixpkgs.nixlore.dev>
 In-Reply-To: <504873@nixpkgs.nixlore.dev>
 References: <504873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873/commits/8a642ae706d078d47fb49ce21e570478e1574704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873/commits/af7dd49a512b3c95f3c6a3b55a6697524bab0c2c
 X-GitHub-Login: AgentElement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jai-jail/package.nix | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/ja/jai-jail/package.nix
+ nixos/modules/module-list.nix       |  1 +
+ nixos/modules/programs/jai-jail.nix | 45 +++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/programs/jai-jail.nix
 
-diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e54775639040..11abab072d37 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -245,6 +245,7 @@
+   ./programs/iio-hyprland.nix
+   ./programs/immersed.nix
+   ./programs/iotop.nix
++  ./programs/jai-jail.nix
+   ./programs/java.nix
+   ./programs/joycond-cemuhook.nix
+   ./programs/k3b.nix
+diff --git a/nixos/modules/programs/jai-jail.nix b/nixos/modules/programs/jai-jail.nix
 new file mode 100644
-index 000000000000..ba62001d368c
+index 000000000000..aa493a9ccfcf
 --- /dev/null
-+++ b/pkgs/by-name/ja/jai-jail/package.nix
-@@ -0,0 +1,50 @@
++++ b/nixos/modules/programs/jai-jail.nix
+@@ -0,0 +1,45 @@
 +{
++  config,
 +  lib,
-+  gcc15Stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  pandoc,
-+  systemd,
-+  util-linux,
-+  acl,
++  pkgs,
++  ...
 +}:
 +
-+gcc15Stdenv.mkDerivation (finalAttrs: {
-+  pname = "jai-jail";
-+  version = "0.3";
++let
++  cfg = config.programs.jai-jail;
 +
-+  src = fetchFromGitHub {
-+    owner = "stanford-scs";
-+    repo = "jai";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AByC7Xh1FYbQ/4Au396m2zYUxsLqcF1PEbpdz7x6LaQ=";
++in
++{
++  options.programs.jai-jail = {
++    enable = lib.mkEnableOption "jai, a sandbox for AI agents";
++
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.jai-jail;
++      defaultText = lib.literalExpression "pkgs.jai-jail";
++      description = "The jai package to use.";
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    pandoc
-+    systemd
-+  ];
++  config = lib.mkIf cfg.enable {
++    security.wrappers.jai = {
++      setuid = true;
++      owner = "root";
++      group = "root";
++      source = "${cfg.package}/bin/jai";
++    };
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++    users.users.jai = {
++      isSystemUser = true;
++      group = "jai";
++      home = "/";
++      description = "JAI sandbox untrusted user";
++    };
 +
-+  buildInputs = [
-+    util-linux # libmount
-+    acl
-+  ];
++    users.groups.jai = { };
 +
-+  configureFlags = [ "--with-untrusted-user=jai" ];
-+
-+  meta = {
-+    description = "Lightweight jail for AI CLIs";
-+    mainProgram = "jai";
-+    homepage = "https://jai.scs.stanford.edu";
-+    changelog = "https://github.com/stanford-scs/jai/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ agentelement ];
-+    platforms = lib.platforms.linux;
++    environment.systemPackages = [ cfg.package ];
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ agentelement ];
++}
