@@ -1,13 +1,13 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
-Date: Mon, 30 Mar 2026 15:51:50 +0000
-Message-ID: <498942.rc3010690635@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 17:36:04 +0000
+Message-ID: <498942.rc3011247867@nixpkgs.nixlore.dev>
 In-Reply-To: <498942.rc3007200584@nixpkgs.nixlore.dev>
 References: <498942@nixpkgs.nixlore.dev> <498942.rc3007200584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r3010690635
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r3011247867
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --set PYTHONPATH "$out/share:$program_PYTHONPATH" \
 > +      --set USING_EXTERNAL_BYPASSER true \
 
-We don't package the built-in Chromium/SeleniumBase Cloudflare bypass, so without this flag Shelfmark tries to download it at runtime and fails. It belongs in the package rather than the module so `nix run nixpkgs#shelfmark` works too.
+Why does it fail to download them at runtime? Does it try to write to the Nix store?
