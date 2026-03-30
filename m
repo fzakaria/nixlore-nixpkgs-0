@@ -1,15 +1,15 @@
-From: "nitinbhat972" <nitinbhat972@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cwal: 0.7.0 -> 0.8.2
-Date: Mon, 30 Mar 2026 06:58:33 +0000
-Message-ID: <504615.c4152721109@nixpkgs.nixlore.dev>
-In-Reply-To: <504615@nixpkgs.nixlore.dev>
-References: <504615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: 0.10.2 -> 0.11.0
+Date: Mon, 30 Mar 2026 06:58:45 +0000
+Message-ID: <504890.merged.1774853925@nixpkgs.nixlore.dev>
+In-Reply-To: <504890@nixpkgs.nixlore.dev>
+References: <504890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504615#issuecomment-4152721109
-X-GitHub-Login: nitinbhat972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done @yzhou216. Thanks for your time and help. This is my first time contributing here.
+Merged into master as 0322105098ab9d27739b5bb1d542b1734f2b03bb.
