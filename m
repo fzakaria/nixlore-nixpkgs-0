@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/76] python3Packages.homeassistant-stubs: 2026.3.4 -> 2026.4.0
-Date: Mon, 30 Mar 2026 05:27:05 +0000
-Message-ID: <504899.patch.e2fe5ef21491@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/76] home-assistant-custom-components.waste_collection_schedule: 2.11.0 -> 2.12.1
+Date: Mon, 30 Mar 2026 05:27:06 +0000
+Message-ID: <504899.patch.b7f290fffafb@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/e2fe5ef2149118e9a4e379f325cf0f5d2aa0bbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/b7f290fffafb1ee5a23c746a9e977fd2086e3b38
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.3.4...2026.4.0
+Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/2.11.0...2.12.1
 
-Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.4.0
+Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/2.12.1
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 9842f43cc811..1d55b1308db5 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+index 496225940afc..cb65fb41b95e 100644
+--- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+@@ -14,13 +14,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "mampfes";
+   domain = "waste_collection_schedule";
+-  version = "2.11.0";
++  version = "2.12.1";
  
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2026.3.4";
-+  version = "2026.4.0";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = "hacs_waste_collection_schedule";
      tag = version;
--    hash = "sha256-yqp/KNhMIfFTlXYWv8lgALNB6soaHOyZvA1gFExYowo=";
-+    hash = "sha256-uD9+WkhRwwr5l4pKpg7GosTsLqgGCTQA6u3mN+XBhio=";
+-    hash = "sha256-+yt6kjUV+fqbOa7jj603XdGX7XtI8mXnCnmUjYFNA7c=";
++    hash = "sha256-mR8UCDQDQBMYCxIA8DKLhD+u9utfMx+woS5L2E7mxXM=";
    };
  
-   build-system = [
+   dependencies = [
