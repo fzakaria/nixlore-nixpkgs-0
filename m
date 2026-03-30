@@ -1,15 +1,17 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.22 -> 2.16.30
-Date: Mon, 30 Mar 2026 12:31:42 +0000
-Message-ID: <504971.c4154690154@nixpkgs.nixlore.dev>
-In-Reply-To: <504971@nixpkgs.nixlore.dev>
-References: <504971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store: 2.21.45 -> 2.21.64
+Date: Mon, 30 Mar 2026 12:32:39 +0000
+Message-ID: <504865.r4030228182@nixpkgs.nixlore.dev>
+In-Reply-To: <504865@nixpkgs.nixlore.dev>
+References: <504865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504971#issuecomment-4154690154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504865#pullrequestreview-4030228182
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
