@@ -1,17 +1,19 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wolfssl: drop
-Date: Mon, 30 Mar 2026 09:30:30 +0000
-Message-ID: <504471.c4153577839@nixpkgs.nixlore.dev>
-In-Reply-To: <504471@nixpkgs.nixlore.dev>
-References: <504471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icingaweb2: 2.12.6 -> 2.14.0
+Date: Mon, 30 Mar 2026 10:26:05 +0000
+Message-ID: <504551.r4029573275@nixpkgs.nixlore.dev>
+In-Reply-To: <504551@nixpkgs.nixlore.dev>
+References: <504551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504471#issuecomment-4153577839
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504551#pullrequestreview-4029573275
+X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jeez. I did not see them switching and don't think that is legally okay, but I am not a lawyer. The licensing exceptions... What a mess.
+Changes requested.
 
-HAProxy is GPL 2 or later, so it should be fine for that. WolfSSL has better performance and footprint compared to OpenSSL in my testing and since I use it and don't consider the maintainance burden on the HAProxy packaging side very high, I'd like to keep it, at least while it stays that way.
+The license was also updated!
+
+* https://github.com/r-ryantm/nixpkgs/pull/15
