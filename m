@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: xcbuild not required
-Date: Mon, 30 Mar 2026 02:05:07 +0000
-Message-ID: <502961.merged.1774836307@nixpkgs.nixlore.dev>
-In-Reply-To: <502961@nixpkgs.nixlore.dev>
-References: <502961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libldac-dec: fix decoder initialization failure
+Date: Mon, 30 Mar 2026 02:09:19 +0000
+Message-ID: <502690.c4151680010@nixpkgs.nixlore.dev>
+In-Reply-To: <502690@nixpkgs.nixlore.dev>
+References: <502690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502961
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502690#issuecomment-4151680010
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef82adc5b16db4c313f44b83ff2b72d2aeee0d97.
+Yeah I would love if we can use another library, but right now that's the only compatible with pipewire decoder I found. Pulling it directly form android source seems excessive
