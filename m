@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.semchunk: 3.2.5 -> 4.0.0
-Date: Mon, 30 Mar 2026 19:14:22 +0000
-Message-ID: <503932.merged.1774898062@nixpkgs.nixlore.dev>
-In-Reply-To: <503932@nixpkgs.nixlore.dev>
-References: <503932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.falconpy: 1.6.0 -> 1.6.1
+Date: Mon, 30 Mar 2026 19:14:56 +0000
+Message-ID: <503944.merged.1774898096@nixpkgs.nixlore.dev>
+In-Reply-To: <503944@nixpkgs.nixlore.dev>
+References: <503944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503944
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a22da2cd51aa0785089c7902bec73ead3293c15b.
+Merged into master as e1a53f1845be4d6dd91ec9848d21125c106bd73d.
