@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 16.0.0 -> 16.0.2
-Date: Mon, 30 Mar 2026 07:01:41 +0000
-Message-ID: <504891.merged.1774854101@nixpkgs.nixlore.dev>
-In-Reply-To: <504891@nixpkgs.nixlore.dev>
-References: <504891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cwal: 0.7.0 -> 0.8.2
+Date: Mon, 30 Mar 2026 07:01:44 +0000
+Message-ID: <504615.c4152734966@nixpkgs.nixlore.dev>
+In-Reply-To: <504615@nixpkgs.nixlore.dev>
+References: <504615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504615#issuecomment-4152734966
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de2caaec7bdfcdb5ef63c422dfb5ce3057216b21.
+> This is my first time contributing here.
+
+Welcome!  I hope you find this fun.
