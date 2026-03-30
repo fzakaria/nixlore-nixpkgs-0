@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vpl-gpu-rt: 26.1.4 -> 26.1.6
-Date: Mon, 30 Mar 2026 11:02:50 +0000
-Message-ID: <504960.patch.0d20d14c0ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <504960@nixpkgs.nixlore.dev>
-References: <504960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-native-ci: 0.13.0 -> 0.14.0
+Date: Mon, 30 Mar 2026 11:06:40 +0000
+Message-ID: <504895.c4154152897@nixpkgs.nixlore.dev>
+In-Reply-To: <504895@nixpkgs.nixlore.dev>
+References: <504895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504960/commits/0d20d14c0ae071c29220ef7cf1483150fe18829d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504895#issuecomment-4154152897
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vp/vpl-gpu-rt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vp/vpl-gpu-rt/package.nix b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-index 1ba0a20c6592..83bb7cac0df3 100644
---- a/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-+++ b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vpl-gpu-rt";
--  version = "26.1.4";
-+  version = "26.1.6";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "intel";
-     repo = "vpl-gpu-rt";
-     rev = "intel-onevpl-${finalAttrs.version}";
--    hash = "sha256-DqEg7GClyWdy9Clop7nIJSllN5gLTSZujgBwN2WmBds=";
-+    hash = "sha256-E8CQC2jHSo2ZHp8drXXTgcOOHru3kDJtoLNKwm++YG8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504895 -a nixosTests.radicle-ci-broker`
+Commit: [`4f1680d4019d8f112bf1727ec335005cbe285c33`](https://github.com/NixOS/nixpkgs/commit/4f1680d4019d8f112bf1727ec335005cbe285c33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f1680d4019d8f112bf1727ec335005cbe285c33..pull/504895/head))
+Merge: [`9ab23a464481b8738afee3e6390802e5a78ce14d`](https://github.com/NixOS/nixpkgs/commit/9ab23a464481b8738afee3e6390802e5a78ce14d)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/23741189961
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-504895-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/fwc4h7h7p1z2sfxf5z1hvy69pjfls5pl-vm-test-run-radicle-ci-broker \
+  /nix/store/scah23g19j23sx1qibriq5j377brksqj-radicle-native-ci-0.14.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radicle-ci-broker
+
+  :white_check_mark: 1 package built:
+
+- radicle-native-ci
