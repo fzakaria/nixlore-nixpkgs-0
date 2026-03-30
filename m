@@ -1,27 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webeep-sync: init at 1.0.3-unstable-2024-04-30
-Date: Mon, 30 Mar 2026 15:29:23 +0000
-Message-ID: <501366.rc3010563601@nixpkgs.nixlore.dev>
-In-Reply-To: <501366.rc3008213018@nixpkgs.nixlore.dev>
-References: <501366@nixpkgs.nixlore.dev> <501366.rc3008213018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 15.2.0 -> 15.4.0
+Date: Mon, 30 Mar 2026 16:11:57 +0000
+Message-ID: <501269.c4156248998@nixpkgs.nixlore.dev>
+In-Reply-To: <501269@nixpkgs.nixlore.dev>
+References: <501269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501366#discussion_r3010563601
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501269#issuecomment-4156248998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webeep-sync/package.nix b/pkgs/by-name/we/webeep-sync/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    ${lib.optionalString (!withDebug) ''
-> +    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-> +    rm -rf node_modules/.pnpm/{*electron*,*typescript*,prettier*,eslint*,@babel*,react-icons*}
-> +    # remove symlinks to the previously deleted packages
-> +    find node_modules packages/**/node_modules -xtype l -delete
-> +    ''}
+@rc-zb wants to merge this PR.
 
-Yes, it was typo, good catch :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
