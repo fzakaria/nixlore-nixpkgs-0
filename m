@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.28 -> 0.9.3.11.29
-Date: Mon, 30 Mar 2026 07:59:08 +0000
-Message-ID: <504562.c4153019583@nixpkgs.nixlore.dev>
-In-Reply-To: <504562@nixpkgs.nixlore.dev>
-References: <504562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.51.2 -> 0.54.0
+Date: Mon, 30 Mar 2026 08:00:08 +0000
+Message-ID: <504893.r4028739313@nixpkgs.nixlore.dev>
+In-Reply-To: <504893@nixpkgs.nixlore.dev>
+References: <504893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504562#issuecomment-4153019583
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504893#pullrequestreview-4028739313
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-504562-to-release-25.11 origin/release-25.11
-cd .worktree/backport-504562-to-release-25.11
-git switch --create backport-504562-to-release-25.11
-git cherry-pick -x adabc7f62958db2d654ebe517a1d8e4c89ea7412
-```
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
