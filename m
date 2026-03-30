@@ -1,38 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/10]_gnome-sudoku:_49.3_=E2=86=92_49.4?=
-Date: Mon, 30 Mar 2026 20:50:53 +0000
-Message-ID: <505099.patch.c44a0f0c5f5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/10]_gnome-maps:_49.2_=E2=86=92_49.3?=
+Date: Mon, 30 Mar 2026 20:50:54 +0000
+Message-ID: <505099.patch.b281dbf3d7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <505099@nixpkgs.nixlore.dev>
 References: <505099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505099/commits/c44a0f0c5f5cfef8cf7424049b0afd436a3289ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505099/commits/b281dbf3d7e154edf122f492c5547e5af94b4790
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/49.3...49.4
-(cherry picked from commit d8e13d73e7ed40a967b594ccfe553a2b8b57dc91)
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/49.2...49.3
+(cherry picked from commit 123bf10697a408f05b734c25ddba78c1fe8fe4c3)
 ---
- pkgs/by-name/gn/gnome-sudoku/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-sudoku/package.nix b/pkgs/by-name/gn/gnome-sudoku/package.nix
-index 81230546e173..6237eec60d1e 100644
---- a/pkgs/by-name/gn/gnome-sudoku/package.nix
-+++ b/pkgs/by-name/gn/gnome-sudoku/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index f4545d544b9e..c44bb9729bfa 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -30,11 +30,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "49.3";
-+  version = "49.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-maps";
+-  version = "49.2";
++  version = "49.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/gnome-sudoku-${version}.tar.xz";
--    hash = "sha256-ybVGyN/pcWHfXVD1U4GCp0FTYmy8NoBbB4FSjvM7xZU=";
-+    hash = "sha256-nIzQZ6RSOHiq/zBHovvYb4izGYQkPw1CorHk8+ZFH1A=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-dd4/kCjDInLTbgnbqhG/3myFz3USCGVdO6RIJo08PzA=";
++    hash = "sha256-v8jpNxGOWWNnC8Pvkcdmn6wV7b1r9rIU+K2IFxkovd8=";
    };
  
-   nativeBuildInputs = [
+   doCheck = !stdenv.hostPlatform.isDarwin;
