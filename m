@@ -1,50 +1,254 @@
-From: "Thieso" <Thieso@users.noreply.github.com>
+From: "Thies Oelerich" <thies.oelerich@tuwien.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Plotjuggler: init at 3.16.0
-Date: Mon, 30 Mar 2026 14:11:41 +0000
-Message-ID: <505016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] plotjuggler: Building works, binary runs successfully
+Date: Mon, 30 Mar 2026 14:11:42 +0000
+Message-ID: <505016.patch.5feec808a62e@nixpkgs.nixlore.dev>
+In-Reply-To: <505016@nixpkgs.nixlore.dev>
+References: <505016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505016/commits/5feec808a62e6edbecb42237050ae382e46f0f34
 X-GitHub-Login: Thieso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [plotjuggler](https://www.plotjuggler.io/) package. Some dependencies are not in nixpkgs (data_tamer). They are currently downloaded in this derivation. Eventually it would likely be better to also create a package for them.
-
-Updated version of #201492.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505016
-base-commit: ebc4a6af7774139ab4f746b35308781155dd9ada
+ .../science/robotics/plotjuggler/default.nix  | 215 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 217 insertions(+)
+ create mode 100644 pkgs/applications/science/robotics/plotjuggler/default.nix
+
+diff --git a/pkgs/applications/science/robotics/plotjuggler/default.nix b/pkgs/applications/science/robotics/plotjuggler/default.nix
+new file mode 100644
+index 000000000000..5a0bac83a2ab
+--- /dev/null
++++ b/pkgs/applications/science/robotics/plotjuggler/default.nix
+@@ -0,0 +1,215 @@
++{
++  lib,
++  cmake,
++  extra-cmake-modules,
++  fetchFromGitHub,
++  fetchurl,
++  mkDerivation,
++  mosquitto,
++  protobuf,
++  qtbase,
++  qtsvg,
++  qtwebsockets,
++  qtx11extras,
++  zeromq,
++  zstd,
++  lz4,
++  lua5_4,
++  fmt,
++  nlohmann_json,
++  stdenv,
++  libglvnd,
++}:
++
++mkDerivation rec {
++  pname = "plotjuggler";
++  version = "3.16.0";
++
++  src = fetchFromGitHub {
++    owner = "facontidavide";
++    repo = "PlotJuggler";
++    rev = version;
++    sha256 = "sha256-Bifhh/8C1ltvtpV/zRQabY4celNmHiD57hrCm8B8Bvg=";
++  };
++
++  # Fetch wasmer separately since it's a prebuilt binary
++  wasmer = fetchurl {
++    url = "https://github.com/wasmerio/wasmer/releases/download/v7.0.1/wasmer-linux-amd64.tar.gz";
++    sha256 = "sha256-EKVYhbEetRsGuyT/GE+s3owqg8JSeCoMBOekaSZjDXI=";
++  };
++
++  # Fetch data_tamer since it's not packaged in nixpkgs
++  dataTamer = fetchFromGitHub {
++    owner = "PickNikRobotics";
++    repo = "data_tamer";
++    rev = "1.0.3";
++    sha256 = "sha256-hGfoU6oK7vh39TRCBTYnlqEsvGLWCsLVRBXh3RDrmnY=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    mosquitto
++    protobuf
++    qtbase
++    qtsvg
++    qtwebsockets
++    qtx11extras
++    zeromq
++    zstd
++    lz4
++    lua5_4
++    fmt
++    nlohmann_json
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    # OpenGL support on Linux
++    libglvnd
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
++    "-DCPM_USE_LOCAL_PACKAGES=ON"
++    # Provide system dependencies
++    "-DLua_FOUND=TRUE"
++    "-DLUA_INCLUDE_DIR=${lua5_4}/include"
++    "-DLUA_LIBRARIES=${lua5_4}/lib/liblua.so"
++    "-Dfmt_FOUND=TRUE"
++    "-Dfmt_DIR=${fmt}/lib/cmake/fmt"
++    "-DNLOHMANN_JSON_INCLUDE_DIR=${nlohmann_json}/include"
++  ];
++
++  # Extract wasmer and setup data_tamer before building
++  preConfigure = ''
++    # Extract wasmer
++    mkdir -p wasmer_dir
++    tar -xzf ${wasmer} -C wasmer_dir
++    export WASMER_DIR=$PWD/wasmer_dir
++
++    # Setup data_tamer
++    mkdir -p $NIX_BUILD_TOP/data_tamer
++    cp -r ${dataTamer}/* $NIX_BUILD_TOP/data_tamer/
++    chmod -R u+w $NIX_BUILD_TOP/data_tamer
++
++    # Add WASMER_DIR to cmake flags
++    cmakeFlags="$cmakeFlags -DWASMER_DIR=$WASMER_DIR"
++  '';
++
++  # Rewrite cmake files to use system libraries
++  postPatch = ''
++        # Rewrite lz4 cmake to use system library
++        cat > cmake/find_or_download_lz4.cmake <<'CMAKEEOF'
++    function(find_or_download_lz4)
++      if(TARGET LZ4::lz4_static)
++        message(STATUS "LZ4 targets already defined")
++        return()
++      endif()
++
++      # Use system lz4
++      find_library(LZ4_LIBRARY NAMES lz4 REQUIRED)
++      find_path(LZ4_INCLUDE_DIR NAMES lz4.h REQUIRED)
++
++      add_library(lz4_static UNKNOWN IMPORTED)
++      set_target_properties(lz4_static PROPERTIES
++        IMPORTED_LOCATION "''${LZ4_LIBRARY}"
++        INTERFACE_INCLUDE_DIRECTORIES "''${LZ4_INCLUDE_DIR}")
++
++      add_library(LZ4::lz4_static ALIAS lz4_static)
++      set(LZ4_FOUND TRUE CACHE BOOL "LZ4 found")
++    endfunction()
++    CMAKEEOF
++
++        # Rewrite zstd cmake to use system library
++        cat > cmake/find_or_download_zstd.cmake <<'CMAKEEOF'
++    function(find_or_download_zstd)
++      if(TARGET zstd::libzstd_static)
++        message(STATUS "ZSTD targets already defined")
++        return()
++      endif()
++
++      # Use system zstd
++      find_library(ZSTD_LIBRARY NAMES zstd REQUIRED)
++      find_path(ZSTD_INCLUDE_DIR NAMES zstd.h REQUIRED)
++
++      add_library(libzstd_static UNKNOWN IMPORTED)
++      set_target_properties(libzstd_static PROPERTIES
++        IMPORTED_LOCATION "''${ZSTD_LIBRARY}"
++        INTERFACE_INCLUDE_DIRECTORIES "''${ZSTD_INCLUDE_DIR}")
++
++      add_library(zstd::libzstd_static ALIAS libzstd_static)
++      set(ZSTD_FOUND TRUE CACHE BOOL "ZSTD found")
++    endfunction()
++    CMAKEEOF
++
++        # Rewrite data_tamer cmake to use our downloaded copy
++        cat > cmake/find_or_download_data_tamer.cmake <<'CMAKEEOF'
++    function(find_or_download_data_tamer)
++      if(NOT TARGET data_tamer_parser AND NOT TARGET data_tamer::parser)
++        add_library(data_tamer_parser INTERFACE)
++        target_include_directories(
++          data_tamer_parser
++          INTERFACE "$ENV{NIX_BUILD_TOP}/data_tamer/data_tamer_cpp/include")
++        add_library(data_tamer::parser ALIAS data_tamer_parser)
++      endif()
++    endfunction()
++    CMAKEEOF
++
++        # Rewrite wasmer cmake to use our downloaded copy
++        cat > cmake/download_wasmer.cmake <<'CMAKEEOF'
++    function(download_wasmer)
++      if(TARGET wasmer::wasmer)
++        return()
++      endif()
++
++      set(wasmer_SOURCE_DIR ''${WASMER_DIR})
++
++      set(WASMER_STATIC_LIBRARY_NAME ''${CMAKE_STATIC_LIBRARY_PREFIX}wasmer''${CMAKE_STATIC_LIBRARY_SUFFIX})
++
++      if(WIN32 AND NOT MINGW)
++        add_library(wasmer::wasmer SHARED IMPORTED GLOBAL)
++        set_target_properties(wasmer::wasmer PROPERTIES
++            IMPORTED_IMPLIB   "''${wasmer_SOURCE_DIR}/lib/wasmer.dll.lib"
++            IMPORTED_LOCATION "''${wasmer_SOURCE_DIR}/lib/wasmer.dll"
++            INTERFACE_INCLUDE_DIRECTORIES "''${wasmer_SOURCE_DIR}/include"
++            INTERFACE_LINK_LIBRARIES "ws2_32;advapi32;userenv;ntdll;bcrypt")
++      else()
++        if(NOT EXISTS "''${wasmer_SOURCE_DIR}/lib/''${WASMER_STATIC_LIBRARY_NAME}")
++          message(FATAL_ERROR "wasmer library not found: ''${wasmer_SOURCE_DIR}/lib/''${WASMER_STATIC_LIBRARY_NAME}")
++        endif()
++        add_library(wasmer::wasmer UNKNOWN IMPORTED GLOBAL)
++        set_target_properties(wasmer::wasmer PROPERTIES
++            IMPORTED_LOCATION "''${wasmer_SOURCE_DIR}/lib/''${WASMER_STATIC_LIBRARY_NAME}"
++            INTERFACE_INCLUDE_DIRECTORIES "''${wasmer_SOURCE_DIR}/include")
++        if(WIN32)
++          set_property(TARGET wasmer::wasmer APPEND PROPERTY
++              INTERFACE_LINK_LIBRARIES "ws2_32;advapi32;userenv;ntdll;bcrypt")
++          set_property(TARGET wasmer::wasmer APPEND PROPERTY
++              INTERFACE_COMPILE_DEFINITIONS "WASM_API_EXTERN=;WASI_API_EXTERN=")
++        else()
++          set_property(TARGET wasmer::wasmer APPEND PROPERTY
++              INTERFACE_LINK_LIBRARIES "pthread;dl;m")
++        endif()
++      endif()
++
++      set(wasmer_FOUND TRUE CACHE BOOL "Whether wasmer was found or downloaded")
++    endfunction()
++    CMAKEEOF
++  '';
++
++  # Remove executable bit from libraries so they don't get wrapped in wrap-qt-apps-hook
++  preFixup = ''
++    chmod -x $out/bin/*.dylib $out/bin/*.so 2>/dev/null || true
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.plotjuggler.io/";
++    description = "Fast, intuitive and extensible time series visualization tool.";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ bouk ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a5b07f5deb6..bc7a65f6b2b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11818,6 +11818,8 @@ with pkgs;
+ 
+   apmplanner2 = libsForQt5.callPackage ../applications/science/robotics/apmplanner2 { };
+ 
++  plotjuggler = libsForQt5.callPackage ../applications/science/robotics/plotjuggler { };
++
+   ### MISC
+ 
+   antimicrox = libsForQt5.callPackage ../tools/misc/antimicrox { };
