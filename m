@@ -1,63 +1,44 @@
-From: "loginreward" <loginreward@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Neovim_0.11.6_=E2=86=92_0.12.0?=
-Date: Mon, 30 Mar 2026 19:40:34 +0000
-Message-ID: <505087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: 25.09.00 -> 26.07.00, remove kernel module, remove pcre
+Date: Mon, 30 Mar 2026 19:45:48 +0000
+Message-ID: <505060.c4157708987@nixpkgs.nixlore.dev>
+In-Reply-To: <505060@nixpkgs.nixlore.dev>
+References: <505060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505087
-X-GitHub-Login: loginreward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060#issuecomment-4157708987
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-Neovim
-
-### Upstream version
-
-0.12.0
-
-### Nixpkgs version
-
-0.11.6
-
-### Changelog
-
-https://github.com/neovim/neovim/commit/fc7e5cf6c93fef08effc183087a2c8cc9bf0d75a
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@GaetanLepage
-@PerchunPak
-@khaneliman 
-@mrcjkb 
+Command: `nixpkgs-review pr 505060`
+Commit: `eeedb96c571461732cb8d55e16a0b92d7599d56d`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 1 package blacklisted:
 
+- tests.nixos-functions.nixos-test
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 2 packages built:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- fwts
+- nixpkgs-manual
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505087
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- fwts
+- nixpkgs-manual
