@@ -1,17 +1,27 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compress-pptx: init at 1.3.1
-Date: Mon, 30 Mar 2026 19:04:09 +0000
-Message-ID: <496652.c4157453238@nixpkgs.nixlore.dev>
-In-Reply-To: <496652@nixpkgs.nixlore.dev>
-References: <496652@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 21:52:13 +0000
+Message-ID: <496652.rc3012376227@nixpkgs.nixlore.dev>
+In-Reply-To: <496652.rc3006455146@nixpkgs.nixlore.dev>
+References: <496652@nixpkgs.nixlore.dev> <496652.rc3006455146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496652#issuecomment-4157453238
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496652#discussion_r3012376227
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version is released now with the fix for `uv-build` now: https://github.com/slhck/compress-pptx/releases/tag/v1.3.1
+> diff --git a/pkgs/by-name/co/compress-pptx/package.nix b/pkgs/by-name/co/compress-pptx/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  # Better with a patch or just submit an upstream PR?
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace 'uv_build>=0.8.14,<0.9.0' 'uv_build>=0.8.14,<1.0.0'
+> +  '';
+> +
+> +  meta = with lib; {
 
-The package does not include `--version` command, so ` versionCheckHook` will fail, but now it should also run all tests with `imagemagick`.
+Still relevant.
