@@ -1,34 +1,29 @@
-From: "Kevin Pita" <gitkevin@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add kevinpita
-Date: Mon, 30 Mar 2026 16:11:37 +0000
-Message-ID: <505040.patch.aeb8db1cd441@nixpkgs.nixlore.dev>
-In-Reply-To: <505040@nixpkgs.nixlore.dev>
-References: <505040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: 4.2.1 -> 4.2.2
+Date: Mon, 30 Mar 2026 16:13:09 +0000
+Message-ID: <505022.c4156260752@nixpkgs.nixlore.dev>
+In-Reply-To: <505022@nixpkgs.nixlore.dev>
+References: <505022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040/commits/aeb8db1cd441accd2c3d79c1dd3471e74a99b08b
-X-GitHub-Login: kevinpita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505022#issuecomment-4156260752
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@ryneeverett wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 07748eb80747..b521e4fcb731 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13775,6 +13775,11 @@
-     githubId = 8211181;
-     name = "Kevin Kandlbinder";
-   };
-+  kevinpita = {
-+    github = "kevinpita";
-+    githubId = 69063372;
-+    name = "Kevin Pita";
-+  };
-   keyruu = {
-     name = "Lucas";
-     email = "me@keyruu.de";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryneeverett is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryneeverett is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
