@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] healthchecks: 4.0 -> 4.1.1
-Date: Mon, 30 Mar 2026 19:18:06 +0000
-Message-ID: <503988.merged.1774898286@nixpkgs.nixlore.dev>
-In-Reply-To: <503988@nixpkgs.nixlore.dev>
-References: <503988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unblob: 25.5.26 -> 26.3.30
+Date: Mon, 30 Mar 2026 19:27:13 +0000
+Message-ID: <504017.rc3011762568@nixpkgs.nixlore.dev>
+In-Reply-To: <504017.patch.f260d101a4ce@nixpkgs.nixlore.dev>
+References: <504017@nixpkgs.nixlore.dev> <504017.patch.f260d101a4ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503988
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504017#discussion_r3011762568
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ca603a15a54d2550feb640f427e0d7ea06444ea.
+> diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
+> @@ -3,7 +3,7 @@
+>    libiconv,
+>    python3,
+>    fetchFromGitHub,
+> -  gitUpdater,
+> +  nix-update-script,
+
+```suggestion
+```
