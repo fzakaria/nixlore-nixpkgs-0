@@ -1,17 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] GNOME updates 2026-01-05
-Date: Mon, 30 Mar 2026 23:03:42 +0000
-Message-ID: <504982.r4033729258@nixpkgs.nixlore.dev>
-In-Reply-To: <504982@nixpkgs.nixlore.dev>
-References: <504982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.78.1 -> 1.80.0
+Date: Mon, 30 Mar 2026 23:17:47 +0000
+Message-ID: <505044.merged.1774912667@nixpkgs.nixlore.dev>
+In-Reply-To: <505044@nixpkgs.nixlore.dev>
+References: <505044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504982#pullrequestreview-4033729258
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505044
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Merged into staging as dcd3a5c39ef8e123a20ffc1bbc8dd3af6863fc4c.
