@@ -1,95 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cryptolyzer: 1.0.2 -> 1.1.0
-Date: Mon, 30 Mar 2026 09:23:49 +0000
-Message-ID: <504919.c4153536537@nixpkgs.nixlore.dev>
-In-Reply-To: <504919@nixpkgs.nixlore.dev>
-References: <504919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.3.6 -> 0.3.8
+Date: Mon, 30 Mar 2026 09:26:49 +0000
+Message-ID: <504825.c4153555240@nixpkgs.nixlore.dev>
+In-Reply-To: <504825@nixpkgs.nixlore.dev>
+References: <504825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504919#issuecomment-4153536537
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504825#issuecomment-4153555240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@knl wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: knl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: knl is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 504919`
-Commit: [`fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae`](https://github.com/NixOS/nixpkgs/commit/fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae..pull/504919/head))
-Merge: [`c1a2b390d37b81f2e8b6e6c498fc33a0da502851`](https://github.com/NixOS/nixpkgs/commit/c1a2b390d37b81f2e8b6e6c498fc33a0da502851)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23737150628
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- cryptolyzer (python313Packages.cryptolyzer)
-- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
-- python313Packages.cryptodatahub
-- python313Packages.cryptodatahub.dist
-- python313Packages.cryptoparser
-- python313Packages.cryptoparser.dist
-- python314Packages.cryptodatahub
-- python314Packages.cryptodatahub.dist
-- python314Packages.cryptolyzer
-- python314Packages.cryptolyzer.dist
-- python314Packages.cryptoparser
-- python314Packages.cryptoparser.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- cryptolyzer (python313Packages.cryptolyzer)
-- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
-- python313Packages.cryptodatahub
-- python313Packages.cryptodatahub.dist
-- python313Packages.cryptoparser
-- python313Packages.cryptoparser.dist
-- python314Packages.cryptodatahub
-- python314Packages.cryptodatahub.dist
-- python314Packages.cryptolyzer
-- python314Packages.cryptolyzer.dist
-- python314Packages.cryptoparser
-- python314Packages.cryptoparser.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 12 packages built:
-
-- cryptolyzer (python313Packages.cryptolyzer)
-- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
-- python313Packages.cryptodatahub
-- python313Packages.cryptodatahub.dist
-- python313Packages.cryptoparser
-- python313Packages.cryptoparser.dist
-- python314Packages.cryptodatahub
-- python314Packages.cryptodatahub.dist
-- python314Packages.cryptolyzer
-- python314Packages.cryptolyzer.dist
-- python314Packages.cryptoparser
-- python314Packages.cryptoparser.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 12 packages built:
-
-- cryptolyzer (python313Packages.cryptolyzer)
-- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
-- python313Packages.cryptodatahub
-- python313Packages.cryptodatahub.dist
-- python313Packages.cryptoparser
-- python313Packages.cryptoparser.dist
-- python314Packages.cryptodatahub
-- python314Packages.cryptodatahub.dist
-- python314Packages.cryptolyzer
-- python314Packages.cryptolyzer.dist
-- python314Packages.cryptoparser
-- python314Packages.cryptoparser.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
