@@ -1,32 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: 0.30.1 -> 0.33.0
-Date: Mon, 30 Mar 2026 08:12:03 +0000
-Message-ID: <504565.c4153110758@nixpkgs.nixlore.dev>
-In-Reply-To: <504565@nixpkgs.nixlore.dev>
-References: <504565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 08:14:25 +0000
+Message-ID: <504873.rc3008242007@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.rc3008216306@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.rc3008216306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504565#issuecomment-4153110758
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3008242007
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siriobalmelli wants to merge this PR.
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  # Create the sysusers config in the output
+> +  postInstall = ''
+> +    mkdir -p $out/lib/sysusers.d
+> +    cat > $out/lib/sysusers.d/jai.conf <<EOF
+> +    u! ${finalAttrs.jaiUser} - "JAI sandbox untrusted user"
+> +    EOF
+> +  '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: siriobalmelli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: siriobalmelli is a maintainer of all touched packages.
+If I understand this correctly, the upstream Automake is already handled this as:
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+```Makefile
+sysusersdir = $(prefix)/lib/sysusers.d
+sysusers_DATA = jai.conf
+```
+While `jai.conf` is being generated in `configure.ac` with our `configureFlags`:
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+```Makefile
+AC_CONFIG_FILES([Makefile tests/Makefile jai.conf tests/common.sh tests/setup-setuid.sh])
+```
+
+Correct me if I am wrong.
