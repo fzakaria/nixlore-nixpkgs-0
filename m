@@ -1,27 +1,20 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
-Date: Mon, 30 Mar 2026 08:32:58 +0000
-Message-ID: <499988.rc3008329370@nixpkgs.nixlore.dev>
-In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
-References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: use installFonts hook
+Date: Mon, 30 Mar 2026 08:33:21 +0000
+Message-ID: <500040.r4028849305@nixpkgs.nixlore.dev>
+In-Reply-To: <500040@nixpkgs.nixlore.dev>
+References: <500040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r3008329370
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500040#pullrequestreview-4028849305
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        ExecStart = lib.getExe cfg.package;
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +      };
+Changes requested.
 
-I'd like to see `DynamicUser=true` at least to be set if possible.
+Nice effort, bringing good code cleanup.
+Some minor clarifications need to be done.
+
+Regarding my comment  on missing $webfonts, would be nice to add check into installfont to explicit fail build, if `$webfonts output missed.
