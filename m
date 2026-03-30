@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/76] home-assistant-custom-components.waste_collection_schedule: 2.11.0 -> 2.12.1
-Date: Mon, 30 Mar 2026 05:27:06 +0000
-Message-ID: <504899.patch.b7f290fffafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/76] Revert "python3Packages.growattserver: 1.9.0 -> 2.0.0"
+Date: Mon, 30 Mar 2026 05:27:07 +0000
+Message-ID: <504899.patch.6aa4047ef2c6@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/b7f290fffafb1ee5a23c746a9e977fd2086e3b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/6aa4047ef2c6c88c5997a515ce1eceeafc430926
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/2.11.0...2.12.1
-
-Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/2.12.1
+This reverts commit 1fb40aab2c4badcfc8ef43ba271841de1466b507 because it
+breaks home-assistant.tests.components.growatt_server.
 ---
- .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
+ pkgs/development/python-modules/growattserver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index 496225940afc..cb65fb41b95e 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.11.0";
-+  version = "2.12.1";
+diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
+index ce1dc8e38d90..58c2666c18e2 100644
+--- a/pkgs/development/python-modules/growattserver/default.nix
++++ b/pkgs/development/python-modules/growattserver/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "growattserver";
+-  version = "2.0.0";
++  version = "1.9.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     tag = version;
--    hash = "sha256-+yt6kjUV+fqbOa7jj603XdGX7XtI8mXnCnmUjYFNA7c=";
-+    hash = "sha256-mR8UCDQDQBMYCxIA8DKLhD+u9utfMx+woS5L2E7mxXM=";
+     owner = "indykoning";
+     repo = "PyPi_GrowattServer";
+     tag = finalAttrs.version;
+-    hash = "sha256-HsBNxE1iHdZbyzGF1rKqiftDXKbOXy8Wf2rQ17kWz6k=";
++    hash = "sha256-CTIc+LROas7RGf9BzGl8hasS512LsNXcDnzLu0DD+Bk=";
    };
  
-   dependencies = [
+   build-system = [ setuptools ];
