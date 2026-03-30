@@ -1,31 +1,84 @@
-From: "Thies Oelerich" <thies.oelerich@tuwien.ac.at>
+From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] plotjuggler: set maintainer to toel
+Subject: [PATCH 1/1] taskexplorer: init at 2.1.0
 Date: Mon, 30 Mar 2026 14:11:44 +0000
-Message-ID: <505016.patch.2a4cf4d7522e@nixpkgs.nixlore.dev>
-In-Reply-To: <505016@nixpkgs.nixlore.dev>
-References: <505016@nixpkgs.nixlore.dev>
+Message-ID: <505017.patch.f18f3898bf0d@nixpkgs.nixlore.dev>
+In-Reply-To: <505017@nixpkgs.nixlore.dev>
+References: <505017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505016/commits/2a4cf4d7522e15a635bedecebf40d0693bbc773e
-X-GitHub-Login: Thieso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505017/commits/f18f3898bf0d345917f6d5d070ad472711388dad
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
- pkgs/applications/science/robotics/plotjuggler/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ta/taskexplorer/package.nix | 58 ++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ta/taskexplorer/package.nix
 
-diff --git a/pkgs/applications/science/robotics/plotjuggler/default.nix b/pkgs/applications/science/robotics/plotjuggler/default.nix
-index 5a0bac83a2ab..7bef5f50fe43 100644
---- a/pkgs/applications/science/robotics/plotjuggler/default.nix
-+++ b/pkgs/applications/science/robotics/plotjuggler/default.nix
-@@ -209,7 +209,7 @@ mkDerivation rec {
-     homepage = "https://www.plotjuggler.io/";
-     description = "Fast, intuitive and extensible time series visualization tool.";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ bouk ];
-+    maintainers = with maintainers; [ toel ];
-     platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/by-name/ta/taskexplorer/package.nix b/pkgs/by-name/ta/taskexplorer/package.nix
+new file mode 100644
+index 000000000000..599cd2f047b1
+--- /dev/null
++++ b/pkgs/by-name/ta/taskexplorer/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  unzip,
++  nix-update-script,
++  runCommand,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "taskexplorer";
++  version = "2.1.0";
++
++  src = fetchurl {
++    url = "https://github.com/objective-see/TaskExplorer/releases/download/v${finalAttrs.version}/TaskExplorer_${finalAttrs.version}.zip";
++    hash = "sha256-v1CfFMq9raqBvDUJ0ZW4ZG7iA866FauibSbGuIJCLM0=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  sourceRoot = ".";
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    cp -R TaskExplorer.app $out/Applications/
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.has-app = runCommand "taskexplorer-has-app" { } ''
++      test -d "${finalAttrs.finalPackage}/Applications/TaskExplorer.app"
++      test -x "${finalAttrs.finalPackage}/Applications/TaskExplorer.app/Contents/MacOS/TaskExplorer"
++      touch $out
++    '';
++  };
++
++  meta = {
++    description = "macOS task and process monitor with VirusTotal integration";
++    homepage = "https://objective-see.org/products/taskexplorer.html";
++    changelog = "https://github.com/objective-see/TaskExplorer/releases/tag/v${finalAttrs.version}";
++    downloadPage = "https://github.com/objective-see/TaskExplorer/releases";
++    license = lib.licenses.gpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kaynetik ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    mainProgram = "TaskExplorer";
++  };
++})
