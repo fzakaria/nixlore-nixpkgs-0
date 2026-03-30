@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hf-xet: 1.4.2 -> 1.4.3; python3Packages.huggingface-hub: 1.5.0 -> 1.8.0; python3Packages.transformers: 5.3.0 -> 5.5.0
-Date: Mon, 30 Mar 2026 22:08:23 +0000
-Message-ID: <504839.rc3012436351@nixpkgs.nixlore.dev>
-In-Reply-To: <504839.patch.7a1cb48016fe@nixpkgs.nixlore.dev>
-References: <504839@nixpkgs.nixlore.dev> <504839.patch.7a1cb48016fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Mon, 30 Mar 2026 22:08:45 +0000
+Message-ID: <504812.c4158470461@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504839#discussion_r3012436351
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4158470461
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-
-New test dep duckdb?
+Is there anything else we'd like to see in this PR?
