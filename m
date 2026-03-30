@@ -1,76 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/76] python3Packages.satel-integra: 0.3.7 -> 1.0.0
-Date: Mon, 30 Mar 2026 05:26:51 +0000
-Message-ID: <504899.patch.8ecedeb72401@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/76] python3Packages.victron-ble-ha-parser: 0.4.10 -> 0.6.2
+Date: Mon, 30 Mar 2026 05:26:52 +0000
+Message-ID: <504899.patch.1aa4b61ead25@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/8ecedeb724013ea5cbe19d8da02678b4c2780f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/1aa4b61ead25aaf2ad9629bca56b22c052c6ba02
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/c-soft/satel_integra/compare/0.3.7...1.0.0
+Diff: https://github.com/rajlaud/victron-ble-ha-parser/compare/v0.4.10...v0.6.2
 
-Changelog: https://github.com/c-soft/satel_integra/releases/tag/1.0.0
+Changelog: https://github.com/rajlaud/victron-ble-ha-parser/releases/tag/v0.6.2
 ---
- .../python-modules/satel-integra/default.nix  | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ .../python-modules/victron-ble-ha-parser/default.nix      | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
-index e6d7d4650fd0..0db8234d8d8b 100644
---- a/pkgs/development/python-modules/satel-integra/default.nix
-+++ b/pkgs/development/python-modules/satel-integra/default.nix
-@@ -3,32 +3,39 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  click,
-+  setuptools-scm,
-+  cryptography,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+index 8967675c5135..9b33483ae634 100644
+--- a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
++++ b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+@@ -10,18 +10,22 @@
  
  buildPythonPackage rec {
-   pname = "satel-integra";
--  version = "0.3.7";
-+  version = "1.0.0";
+   pname = "victron-ble-ha-parser";
+-  version = "0.4.10";
++  version = "0.6.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "c-soft";
-     repo = "satel_integra";
-     tag = version;
--    hash = "sha256-nCFb8NaZQ6TO4aXCSpbbHGkJr3nJVkt1R4hi9mts070=";
-+    hash = "sha256-KMbNa/XSyLF1rAB5qm/Sw2GLgigNGaj8g94Np9FSvhY=";
+     owner = "rajlaud";
+     repo = "victron-ble-ha-parser";
+     tag = "v${version}";
+-    hash = "sha256-mvQrY1f3Da621yMgTzxduZQ0pxCJN6j7+6pgFwgl4Rs=";
++    hash = "sha256-CwixmpjLxZX858u/JRt6UtJQNh8wFAZd9g/xgqZzrEs=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "'pytest-runner'," ""
--  '';
-+  build-system = [
-+    setuptools
-+    setuptools-scm
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "victron-ble"
 +  ];
- 
--  build-system = [ setuptools ];
-+  dependencies = [
-+    cryptography
-+  ];
- 
--  dependencies = [ click ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "satel_integra" ];
- 
++
+   dependencies = [
+     bluetooth-sensor-state-data
+     sensor-state-data
