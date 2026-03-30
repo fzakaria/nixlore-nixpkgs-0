@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aioamazondevices: 13.0.1 -> 13.3.1
-Date: Mon, 30 Mar 2026 06:27:12 +0000
-Message-ID: <503300.closed.1774852032@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 06:27:14 +0000
+Message-ID: <503300.reopened.1774852034@nixpkgs.nixlore.dev>
 In-Reply-To: <503300@nixpkgs.nixlore.dev>
 References: <503300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
