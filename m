@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pretix.plugins.worldlinedirect: 1.1.0 -> 1.1.1
-Date: Mon, 30 Mar 2026 14:31:48 +0000
-Message-ID: <505020.patch.944a98b671bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pretix.plugins.zugferd: 2.6.2 -> 2.6.3
+Date: Mon, 30 Mar 2026 14:31:49 +0000
+Message-ID: <505020.patch.82839c1e61d4@nixpkgs.nixlore.dev>
 In-Reply-To: <505020@nixpkgs.nixlore.dev>
 References: <505020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505020/commits/944a98b671bd990a0372043e9c1f3260d477ec76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505020/commits/82839c1e61d4b29f143b0e6f91dd9da2971ec08a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-worldlinedirect/compare/v1.1.0...v1.1.1
+https://github.com/pretix/pretix-zugferd/compare/v2.6.2...v2.6.3
 ---
- pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix | 4 ++--
+ pkgs/by-name/pr/pretix/plugins/zugferd/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
-index d2de73989ff0..2933279afd2f 100644
---- a/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+index 3380a91b0690..50d4dc179d88 100644
+--- a/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/zugferd/package.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "pretix-worldlinedirect";
--  version = "1.1.0";
-+  version = "1.1.1";
+   pname = "pretix-zugferd";
+-  version = "2.6.2";
++  version = "2.6.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix-worldlinedirect";
+     repo = "pretix-zugferd";
      rev = "v${version}";
--    hash = "sha256-ofDGbRYTA2GTnVexn0dE6Iftq6+MkigOXWVR4kPUJzY=";
-+    hash = "sha256-SqXXnYetz52OFPKM61mANA71hrCEK7FgsdEoxskR5bk=";
+-    hash = "sha256-C2Z/S3lEKmdi6fch/erjPc9evnKc69tBRTInXRgi24E=";
++    hash = "sha256-HE3L5VS0n1NL/jprcnMwaNriFKIN1pogPM2cDw2ZPdk=";
    };
  
-   build-system = [
+   postPatch = ''
