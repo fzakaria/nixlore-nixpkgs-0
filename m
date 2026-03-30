@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak-config-cli: move to top-level package
-Date: Mon, 30 Mar 2026 22:38:36 +0000
-Message-ID: <504480.merged.1774910316@nixpkgs.nixlore.dev>
-In-Reply-To: <504480@nixpkgs.nixlore.dev>
-References: <504480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybase91: init at 0.3.2
+Date: Mon, 30 Mar 2026 22:49:56 +0000
+Message-ID: <504526.rc3012569983@nixpkgs.nixlore.dev>
+In-Reply-To: <504526.patch.201e2f3d10ab@nixpkgs.nixlore.dev>
+References: <504526@nixpkgs.nixlore.dev> <504526.patch.201e2f3d10ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504480
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504526#discussion_r3012569983
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9064fb5d636d62d6945ac208ade42d2e626458c.
+> diff --git a/pkgs/development/python-modules/pybase91/default.nix b/pkgs/development/python-modules/pybase91/default.nix
+> @@ -0,0 +1,56 @@
+> +{
+
+You need to add an entry within `top-level/python-packages.nix` in order for this package to be accessible
