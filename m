@@ -1,17 +1,15 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.18.2 -> 0.19.0
-Date: Mon, 30 Mar 2026 18:47:25 +0000
-Message-ID: <504492.c4157338132@nixpkgs.nixlore.dev>
-In-Reply-To: <504492@nixpkgs.nixlore.dev>
-References: <504492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: 5.0.1 -> 5.0.2
+Date: Mon, 30 Mar 2026 18:52:07 +0000
+Message-ID: <504553.merged.1774896727@nixpkgs.nixlore.dev>
+In-Reply-To: <504553@nixpkgs.nixlore.dev>
+References: <504553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504492#issuecomment-4157338132
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504553
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can this be updated to 0.19.0? I tried building but got a few failures in the checkPhase.
-
-indeed. I will need to look at it more closely. This is currently not working
+Merged into master as 62a6ccfef1671c94b678d7ac8d77d06aba2af56c.
