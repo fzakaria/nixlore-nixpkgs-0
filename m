@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typecode: 30.1.0 -> 30.2.0
-Date: Mon, 30 Mar 2026 18:58:32 +0000
-Message-ID: <504195.r4032677545@nixpkgs.nixlore.dev>
-In-Reply-To: <504195@nixpkgs.nixlore.dev>
-References: <504195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-storage: 24.0.0 -> 24.0.1
+Date: Mon, 30 Mar 2026 18:58:58 +0000
+Message-ID: <504205.r4032679434@nixpkgs.nixlore.dev>
+In-Reply-To: <504205@nixpkgs.nixlore.dev>
+References: <504205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504195#pullrequestreview-4032677545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504205#pullrequestreview-4032679434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
