@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.34 -> LTS 24.36
-Date: Mon, 30 Mar 2026 07:23:36 +0000
-Message-ID: <504509.c4152841440@nixpkgs.nixlore.dev>
-In-Reply-To: <504509@nixpkgs.nixlore.dev>
-References: <504509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak-config-cli: move to top-level package
+Date: Mon, 30 Mar 2026 08:23:16 +0000
+Message-ID: <504480.c4153181333@nixpkgs.nixlore.dev>
+In-Reply-To: <504480@nixpkgs.nixlore.dev>
+References: <504480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509#issuecomment-4152841440
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504480#issuecomment-4153181333
+X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the team calendar, I am taking over from @maralorn for the next two weeks. Thanks @sternenseemann for creating the PR. We're currently on Stackage 24.34, but there is https://www.stackage.org/lts-24.35, so we should do that first.
+Hi @jefferyoo @anish 👋
 
-@sternenseemann you mentioned in https://github.com/NixOS/nixpkgs/pull/500056#issuecomment-4064172790 we should try to update to Stackage Nightly - is there any indication for when Stackage will do Stackage 25?
+Just a heads-up that this PR was cleaned up — it originally had unrelated GNOME 50 commits in the branch which inflated the rebuild count to 23k. That's been fixed; the branch now contains exactly one commit.
+
+**Why this is low-risk:**
+- **1 package rebuilt** (linux + darwin) — nothing downstream depends on `keycloak-config-cli`
+- **No logic changes** — same `src`, same `mvnHash`, same version (`6.4.0`). The derivation produces an identical output
+- **Pure structural move**: `pkgs.keycloak.plugins.keycloak-config-cli` → top-level `pkgs.keycloak-config-cli`
+- `pkgs.keycloak.plugins` passthru is untouched — existing users aren't broken
+- Adds `makeWrapper` (proper `$PATH` binary), `meta.mainProgram`, `meta.platforms`, `passthru.updateScript` — all additive
+
+nixpkgs-review already built it successfully (thanks to @ap-1's approval). Happy to address any feedback!
+
+If you're satisfied, you can merge with: `@NixOS/nixpkgs-merge-bot merge`
