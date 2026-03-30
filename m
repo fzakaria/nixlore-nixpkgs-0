@@ -1,40 +1,50 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fwts: remove pcre
-Date: Mon, 30 Mar 2026 17:57:41 +0000
-Message-ID: <505060.patch.7f5c1b254d4f@nixpkgs.nixlore.dev>
-In-Reply-To: <505060@nixpkgs.nixlore.dev>
-References: <505060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-insta: 1.47.0 -> 1.47.1
+Date: Mon, 30 Mar 2026 18:02:45 +0000
+Message-ID: <505061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060/commits/7f5c1b254d4f97349bd5e664d33a022180c196b9
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505061
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fines and usage seems fine too
-see #356387 for deprecation
----
- pkgs/os-specific/linux/fwts/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Diff: https://github.com/mitsuhiko/insta/compare/1.47.0...1.47.1
 
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-index 1b71fd352576..c1a893b72b24 100644
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ b/pkgs/os-specific/linux/fwts/default.nix
-@@ -5,7 +5,6 @@
-   autoreconfHook,
-   pkg-config,
-   glib,
--  pcre,
-   json_c,
-   flex,
-   bison,
-@@ -35,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     glib
--    pcre
-     json_c
-     flex
-     bison
+Changelog: https://github.com/mitsuhiko/insta/blob/1.47.1/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505061
+base-commit: 8ecf04ecbae141337bb44dc2042e74485daf7b47
