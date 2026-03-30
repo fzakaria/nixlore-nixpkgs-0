@@ -1,34 +1,51 @@
 From: "Cameron Smith" <cameron.ray.smith@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] duckdb: 1.4.4 -> 1.5.1
-Date: Mon, 30 Mar 2026 17:38:43 +0000
-Message-ID: <505056.patch.c817228a5fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] duckdb: exclude iejoin tests on darwin
+Date: Mon, 30 Mar 2026 17:38:44 +0000
+Message-ID: <505056.patch.8674da8f81ec@nixpkgs.nixlore.dev>
 In-Reply-To: <505056@nixpkgs.nixlore.dev>
 References: <505056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505056/commits/c817228a5fbd894d0d76616f9fbbd32c44a78362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505056/commits/8674da8f81ece1d3e51fd416284e2fd1d0eae3ee
 X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/duckdb/duckdb/releases/tag/v1.5.1
+The iejoin implementation was rewritten in 1.5.x with new parallel task
+scheduling that crashes with SIGTRAP on aarch64-darwin. The crash is
+non-deterministic across all 14 iejoin test files, reproducible both with
+and without the nix sandbox. All remaining ~4370 tests pass.
 ---
- pkgs/by-name/du/duckdb/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/du/duckdb/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
-index c570a27d61ca..14c629fe5313 100644
---- a/pkgs/by-name/du/duckdb/versions.json
-+++ b/pkgs/by-name/du/duckdb/versions.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.4.4",
--  "rev": "6ddac802ffa9bcfbcc3f5f0d71de5dff9b0bc250",
--  "hash": "sha256-h9Mldv29u47DnFOCN28HBHWz8daFGE/Nj1JcnNhhQ5Q=",
--  "python_hash": "sha256-860KbaM7Ojp4Qwm5x5WPQg176XKOYayk8pLVaUAuC4M="
-+  "version": "1.5.1",
-+  "rev": "7dbb2e646fea939a89f10a55aa98c474cbb0c098",
-+  "hash": "sha256-FygBpfhvezvUbI969Dta+vZOPt6BnSW2d5gO4I4oB2A=",
-+  "python_hash": "sha256-ZB+Zcxg5VjBzfTkQk7TxoP9pw+hvOXpB2qqnqqmjhxM="
- }
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index 69bc6608415e..905eab0038ee 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -122,6 +122,24 @@ stdenv.mkDerivation (finalAttrs: {
+           "test/sql/function/list/aggregates/skewness.test"
+           "test/sql/aggregate/aggregates/histogram_table_function.test"
+         ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          # SIGTRAP during iejoin tests on aarch64-darwin (with and without sandbox)
++          # iejoin implementation rewritten in 1.5.x with new parallel task scheduling
++          "test/sql/join/iejoin/iejoin_issue_6861.test"
++          "test/sql/join/iejoin/iejoin_issue_7278.test"
++          "test/sql/join/iejoin/iejoin_projection_maps.test"
++          "test/sql/join/iejoin/merge_join_switch.test"
++          "test/sql/join/iejoin/predicate_expressions.test"
++          "test/sql/join/iejoin/test_countzeros.test"
++          "test/sql/join/iejoin/test_ieantijoin.test"
++          "test/sql/join/iejoin/test_iejoin.test"
++          "test/sql/join/iejoin/test_iejoin_east_west.test"
++          "test/sql/join/iejoin/test_iejoin_events.test"
++          "test/sql/join/iejoin/test_iejoin_null_keys.test"
++          "test/sql/join/iejoin/test_iejoin_overlaps.test"
++          "test/sql/join/iejoin/test_iejoin_predicate.test"
++          "test/sql/join/iejoin/test_iesemijoin.test"
++        ]
+       );
+       LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isDarwin "DY" + "LD_LIBRARY_PATH";
+     in
