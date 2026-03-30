@@ -1,22 +1,17 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seconlay: init at 0-unstable-2026-03-30
-Date: Mon, 30 Mar 2026 12:19:14 +0000
-Message-ID: <502716.c4154615317@nixpkgs.nixlore.dev>
-In-Reply-To: <502716@nixpkgs.nixlore.dev>
-References: <502716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] teams/radicle: init
+Date: Mon, 30 Mar 2026 12:38:06 +0000
+Message-ID: <503028.r4030258723@nixpkgs.nixlore.dev>
+In-Reply-To: <503028@nixpkgs.nixlore.dev>
+References: <503028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502716#issuecomment-4154615317
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503028#pullrequestreview-4030258723
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @malikwirin Thanks for upstreaming this!
-Indeed I can help maintaining this.
+Approved.
 
-The SCL project was renamed to `seconlay`, recently.
-Can you address this in your request? 
-
-The new Homepage is:  https://alasca.cloud/projects/seconlay/
-The link to the repository remains the same.
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
