@@ -1,28 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: add updateScript
-Date: Mon, 30 Mar 2026 16:20:33 +0000
-Message-ID: <504995.c4156314547@nixpkgs.nixlore.dev>
-In-Reply-To: <504995@nixpkgs.nixlore.dev>
-References: <504995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helm-tui: init at 0.5.2
+Date: Mon, 30 Mar 2026 16:20:49 +0000
+Message-ID: <505040.rc3010843128@nixpkgs.nixlore.dev>
+In-Reply-To: <505040.patch.cb507eb1ce1f@nixpkgs.nixlore.dev>
+References: <505040@nixpkgs.nixlore.dev> <505040.patch.cb507eb1ce1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504995#issuecomment-4156314547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040#discussion_r3010843128
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/he/helm-tui/package.nix b/pkgs/by-name/he/helm-tui/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-MgpUIfSjljPGtvnNTOv2ZxDb8LYs/YFuWgWevmSyhQk=";
+> +  };
+> +
+> +  vendorHash = "sha256-2uQswNCcJ+jtxEy3Nk3VWENCPOaGK8rhvbH9bHQfClE=";
+> +
+> +  # upstream tests are broken: keybinding assertions don't match actual keymaps
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504995`
-Commit: `6e5f275bcc29a6a860f89f96ffef504b26ca62ef`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- prowler
-- prowler.dist
+Did all the tests fail? If not, consider skipping the broken/flaky one instead of disabling all the tests altogether.
