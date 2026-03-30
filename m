@@ -1,21 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kevinpita" <kevinpita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
-Date: Mon, 30 Mar 2026 22:49:08 +0000
-Message-ID: <505029.c4158635700@nixpkgs.nixlore.dev>
-In-Reply-To: <505029@nixpkgs.nixlore.dev>
-References: <505029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helm-tui: init at 0.5.2
+Date: Mon, 30 Mar 2026 22:52:30 +0000
+Message-ID: <505040.rc3012577105@nixpkgs.nixlore.dev>
+In-Reply-To: <505040.rc3010843128@nixpkgs.nixlore.dev>
+References: <505040@nixpkgs.nixlore.dev> <505040.rc3010843128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#issuecomment-4158635700
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040#discussion_r3012577105
+X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Unfortunately no, 7.5 is not supported. And <9.0 support is best-effort.
->
-> Then default to torch.cudaCap minus 7.5?
+> diff --git a/pkgs/by-name/he/helm-tui/package.nix b/pkgs/by-name/he/helm-tui/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-MgpUIfSjljPGtvnNTOv2ZxDb8LYs/YFuWgWevmSyhQk=";
+> +  };
+> +
+> +  vendorHash = "sha256-2uQswNCcJ+jtxEy3Nk3VWENCPOaGK8rhvbH9bHQfClE=";
+> +
+> +  # upstream tests are broken: keybinding assertions don't match actual keymaps
+> +  doCheck = false;
 
-I'm not too keen on this:
-- Some features are disabled when you build deepEP with capabilities older than 9.0, so we would give a subpar package by default
-- I expect all users of this package to be overriding (and in general paying close attention to) their `cudaCapabilities`.
+You are right, I have just pushed a commit skipping only the failing ones. Thanks!
