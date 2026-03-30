@@ -1,24 +1,18 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "eiis1000" <eiis1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
-Date: Mon, 30 Mar 2026 18:38:37 +0000
-Message-ID: <504978.r4032390318@nixpkgs.nixlore.dev>
-In-Reply-To: <504978@nixpkgs.nixlore.dev>
-References: <504978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Mon, 30 Mar 2026 18:39:32 +0000
+Message-ID: <504812.c4157289451@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#pullrequestreview-4032390318
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4157289451
+X-GitHub-Login: eiis1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm inclined to agree with @jmbaur here - my impression is that `aes` is generally the right thing to request as it allows the kernel to decide the correct optimized implementation, whereas `aes-generic` is a specific generic C implementation - but I also don't know what best practices are. Regardless, as is, the 7.0-rc kernels simply don't work with the standard LUKS setups, so IMO this should have priority tags added to it.
 
-This bash is not syntactically correct, the following error occurs when removing the webfont output from `fira-go` to trigger the warning:
-
-```
-building '/nix/store/3ridgbszh96h9q7sfrlpk8a4q0x20bvg-fira-go-1.001.drv'...
-/nix/store/3aliy5d1pgrrmkyv8dj7ydy2ad5k6ar0-install-fonts-hook/nix-support/setup-hook: line 67: warning: here-document at line 50 delimited by end-of-file (wanted `EOF')
-/nix/store/3aliy5d1pgrrmkyv8dj7ydy2ad5k6ar0-install-fonts-hook/nix-support/setup-hook: line 68: syntax error: unexpected end of file from `if' command on line 46
-```
-Please make sure to test your work thoroughly
+Linking issue: 
+Resolves #501777
