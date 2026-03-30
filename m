@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultralytics: 8.4.26 -> 8.4.31
-Date: Mon, 30 Mar 2026 19:47:27 +0000
-Message-ID: <504733.merged.1774900047@nixpkgs.nixlore.dev>
-In-Reply-To: <504733@nixpkgs.nixlore.dev>
-References: <504733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asdf-astropy: 0.10.0 -> 0.11.0
+Date: Mon, 30 Mar 2026 19:47:32 +0000
+Message-ID: <504636.r4032933280@nixpkgs.nixlore.dev>
+In-Reply-To: <504636@nixpkgs.nixlore.dev>
+References: <504636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504636#pullrequestreview-4032933280
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9099f19bca113c530366cf162e37f1dc449ac3a1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
