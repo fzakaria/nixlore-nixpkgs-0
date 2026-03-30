@@ -1,62 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.groq: 1.1.1 -> 1.1.2
-Date: Mon, 30 Mar 2026 00:36:04 +0000
-Message-ID: <504826.c4151464157@nixpkgs.nixlore.dev>
-In-Reply-To: <504826@nixpkgs.nixlore.dev>
-References: <504826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mprisence: 1.4.3 -> 1.4.5
+Date: Mon, 30 Mar 2026 00:39:21 +0000
+Message-ID: <504797.c4151472702@nixpkgs.nixlore.dev>
+In-Reply-To: <504797@nixpkgs.nixlore.dev>
+References: <504797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504826#issuecomment-4151464157
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504797#issuecomment-4151472702
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 504826`
-Commit: `a83fc661d44e50b5b2b87da35aca5585308e8baa`
+Command: `nixpkgs-review pr 504797`
+Commit: [`217b40be392a0a0d22d195d0170bc98f770f3abe`](https://github.com/NixOS/nixpkgs/commit/217b40be392a0a0d22d195d0170bc98f770f3abe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/217b40be392a0a0d22d195d0170bc98f770f3abe..pull/504797/head))
+Merge: [`d2599c4c5071c57e8d0c422dae1d1089775fdf47`](https://github.com/NixOS/nixpkgs/commit/d2599c4c5071c57e8d0c422dae1d1089775fdf47)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23722715929
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 36 packages built:
+  :white_check_mark: 1 package built:
 
-- lacus
-- lacus.dist
-- markitdown-mcp
-- markitdown-mcp.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
-- python314Packages.groq
-- python314Packages.groq.dist
-- python314Packages.lacuscore
-- python314Packages.lacuscore.dist
-- python314Packages.langchain-groq
-- python314Packages.langchain-groq.dist
-- python314Packages.llm-groq
-- python314Packages.llm-groq.dist
-- python314Packages.markitdown
-- python314Packages.markitdown.dist
-- python314Packages.pypasser
-- python314Packages.pypasser.dist
-- python314Packages.speechrecognition
-- python314Packages.speechrecognition.dist
-- python314Packages.tami4edgeapi
-- python314Packages.tami4edgeapi.dist
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
