@@ -1,17 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.332.0 -> 2.333.0
-Date: Mon, 30 Mar 2026 08:45:14 +0000
-Message-ID: <501561.r4028991747@nixpkgs.nixlore.dev>
-In-Reply-To: <501561@nixpkgs.nixlore.dev>
-References: <501561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirial: init at 1.1.1
+Date: Mon, 30 Mar 2026 09:21:10 +0000
+Message-ID: <501682.rc3008569703@nixpkgs.nixlore.dev>
+In-Reply-To: <501682.rc3006740763@nixpkgs.nixlore.dev>
+References: <501682@nixpkgs.nixlore.dev> <501682.rc3006740763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501561#pullrequestreview-4028991747
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501682#discussion_r3008569703
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/si/sirial/package.nix b/pkgs/by-name/si/sirial/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "tiagolr";
+> +    repo = "sirial";
+> +    tag = "v${finalAttrs.version}";
+> +    # fetchSubmodules = true;
+> +    hash = "sha256-Mx+DzNaj+oS9piQvBgMVMJl3+ZVg8NjJkh/WU/fMZ7r=";
+> +  };
+> +
 
-Thanks for getting this update started. In the meantime, another patch release 2.333.1 has been made, so I suggest we target that version right away.
+Thanks, my bad.
