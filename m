@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nitinbhat972" <nitinbhat972@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 0.8.0 -> 0.8.5
-Date: Mon, 30 Mar 2026 06:56:01 +0000
-Message-ID: <504775.c4152709471@nixpkgs.nixlore.dev>
-In-Reply-To: <504775@nixpkgs.nixlore.dev>
-References: <504775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cwal: 0.7.0 -> 0.8.2
+Date: Mon, 30 Mar 2026 06:58:33 +0000
+Message-ID: <504615.c4152721109@nixpkgs.nixlore.dev>
+In-Reply-To: <504615@nixpkgs.nixlore.dev>
+References: <504615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504775#issuecomment-4152709471
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504615#issuecomment-4152721109
+X-GitHub-Login: nitinbhat972
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Done @yzhou216. Thanks for your time and help. This is my first time contributing here.
