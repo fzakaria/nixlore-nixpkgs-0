@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-cts: 1.4.5.2 -> 1.4.5.3
-Date: Mon, 30 Mar 2026 09:17:57 +0000
-Message-ID: <504937.patch.324f117c3388@nixpkgs.nixlore.dev>
-In-Reply-To: <504937@nixpkgs.nixlore.dev>
-References: <504937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 30 Mar 2026 09:20:13 +0000
+Message-ID: <504935.c4153515126@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504937/commits/324f117c3388b25082cd6856d4bc6e57eeeef907
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4153515126
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vulkan-cts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/vu/vulkan-cts/package.nix b/pkgs/by-name/vu/vulkan-cts/package.nix
-index 1b3019575943..54d512b6f50d 100644
---- a/pkgs/by-name/vu/vulkan-cts/package.nix
-+++ b/pkgs/by-name/vu/vulkan-cts/package.nix
-@@ -53,13 +53,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-cts";
--  version = "1.4.5.2";
-+  version = "1.4.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "VK-GL-CTS";
-     rev = "vulkan-cts-${finalAttrs.version}";
--    hash = "sha256-VlnKeZlf6oMROHfJ5cnvUXSQequosul6BhrjBP/IoUU=";
-+    hash = "sha256-UZktBlSADFowMuGoWH98Dhg9nD5hYjs19melnx996gg=";
-   };
- 
-   prePatch = ''
+https://discourse.nixos.org/t/26-05-feature-freeze-release-blockers/76704/1
