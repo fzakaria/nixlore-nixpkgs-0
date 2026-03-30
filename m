@@ -1,30 +1,17 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miasma: init at 0.4.3
-Date: Mon, 30 Mar 2026 10:41:36 +0000
-Message-ID: <504917.rc3008978615@nixpkgs.nixlore.dev>
-In-Reply-To: <504917.patch.71957011e373@nixpkgs.nixlore.dev>
-References: <504917@nixpkgs.nixlore.dev> <504917.patch.71957011e373@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 30 Mar 2026 10:41:47 +0000
+Message-ID: <504935.c4154012260@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917#discussion_r3008978615
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4154012260
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      for the slop machines.
-> +
-> +      Miasma is very fast and has a minimal memory footprint - you
-> +      should not have to waste compute resources fending off the
-> +      internet's leeches.
-> +    '';
-> +    homepage = "https://github.com/austin-weeks/miasma";
-> +    license = lib.licenses.gpl3Plus;
+On the nim side, we currently have a pr that introduces breaking changes to nim like removing subversion aliases nim 1 2.0 and 2.2, packages, invalid patches and updated to the latest version. ~~However there is an issue with using nim_lk from the pr, so it would be best to have some more people trying to reproduce the issue: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4089449005.~~
 
-```suggestion
-    changelog = "https://github.com/austin-weeks/miasma/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3Plus;
-```
+Link to pr: https://github.com/NixOS/nixpkgs/pull/496960
