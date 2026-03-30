@@ -1,54 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 9.5.0 -> 9.6.0
-Date: Mon, 30 Mar 2026 16:39:13 +0000
-Message-ID: <505019.c4156476501@nixpkgs.nixlore.dev>
-In-Reply-To: <505019@nixpkgs.nixlore.dev>
-References: <505019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ren-find: 0-unstable-2024-01-11 -> 0.0.4
+Date: Mon, 30 Mar 2026 16:41:59 +0000
+Message-ID: <505046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505019#issuecomment-4156476501
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505046
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/robenkleene/ren-find/releases/tag/0.0.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Also moved to finalAttrs.
 
-Command: `nixpkgs-review pr 505019`
-Commit: [`4c860b11fd4ebef9567f22f4afd56ebdebb316b1`](https://github.com/NixOS/nixpkgs/commit/4c860b11fd4ebef9567f22f4afd56ebdebb316b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c860b11fd4ebef9567f22f4afd56ebdebb316b1..pull/505019/head))
-Merge: [`4d562610f04e97049634363a76c3b7c9128e4ec5`](https://github.com/NixOS/nixpkgs/commit/4d562610f04e97049634363a76c3b7c9128e4ec5)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23755679886
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 4 packages built:
-
-- calibre
-- calibre-no-speech
-- convertx
-- unbook
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- convertx
-
-  :white_check_mark: 3 packages built:
-
-- calibre
-- calibre-no-speech
-- unbook
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/505046
+base-commit: d4a4fe482855128560e1d11f2db08057c36960c0
