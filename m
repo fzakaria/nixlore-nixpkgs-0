@@ -1,17 +1,15 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: 12.0.2 -> 12.0.4
-Date: Mon, 30 Mar 2026 09:34:41 +0000
-Message-ID: <502853.c4153604159@nixpkgs.nixlore.dev>
-In-Reply-To: <502853@nixpkgs.nixlore.dev>
-References: <502853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: 1.6.16 -> 1.6.17
+Date: Mon, 30 Mar 2026 11:18:53 +0000
+Message-ID: <503039.merged.1774869533@nixpkgs.nixlore.dev>
+In-Reply-To: <503039@nixpkgs.nixlore.dev>
+References: <503039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502853#issuecomment-4153604159
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503039
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This needs a manual backport.
-
-Am I correct in my understanding that this would be a backport of that singular security-relevant patch or patch series then? The release branches are on Ghidra 11 or earlier, we _cannot_ backport 12.x as a whole. And what to do about `ghidra-bin`?
+Merged into master as cc2e753f740f9035614db79a047cb66175db61e8.
