@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eriedaberrie" <eriedaberrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-02-19 -> 0-unstable-2026-03-01
-Date: Mon, 30 Mar 2026 19:45:36 +0000
-Message-ID: <504289.merged.1774899936@nixpkgs.nixlore.dev>
-In-Reply-To: <504289@nixpkgs.nixlore.dev>
-References: <504289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] syncyomi: 1.1.4 -> 1.1.7
+Date: Mon, 30 Mar 2026 20:37:07 +0000
+Message-ID: <504447.r4033179512@nixpkgs.nixlore.dev>
+In-Reply-To: <504447@nixpkgs.nixlore.dev>
+References: <504447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504447#pullrequestreview-4033179512
+X-GitHub-Login: eriedaberrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37bbc417bba380a4ef36996c2782edc189d2470.
+Approved.
+
+Reviewed-by: eriedaberrie <eriedaberrie@users.noreply.github.com>
