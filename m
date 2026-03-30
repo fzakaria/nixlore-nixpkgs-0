@@ -1,27 +1,70 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: exclude aes_generic module for kernel >=7.0
-Date: Mon, 30 Mar 2026 20:46:07 +0000
-Message-ID: <501802.rc3012119106@nixpkgs.nixlore.dev>
-In-Reply-To: <501802.rc3011867219@nixpkgs.nixlore.dev>
-References: <501802@nixpkgs.nixlore.dev> <501802.rc3011867219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.21-unstable-2026-03-29
+Date: Mon, 30 Mar 2026 21:26:27 +0000
+Message-ID: <502044.c4158288655@nixpkgs.nixlore.dev>
+In-Reply-To: <502044@nixpkgs.nixlore.dev>
+References: <502044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501802#discussion_r3012119106
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502044#issuecomment-4158288655
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -1126,13 +1128,41 @@ in
-> [...]
->      # actually, sbp2 driver is the one enabling the DMA attack, but this needs to be tested
->      boot.blacklistedKernelModules = optionals luks.mitigateDMAAttacks [
->        "firewire_ohci"
->        "firewire_core"
->        "firewire_sbp2"
->      ];
->  
-> +    boot.initrd.luks.cryptoModules = [
+## `nixpkgs-review` result
 
-Good call. Could change that but sounds like the other implementation may be better.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 502044 --checkout commit --package libsodium.passthru.tests --package libsodium --package python313Packages.pynacl`
+Commit: `6a61eb895798793e66d6a433f05af4e44206472a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libsodium
+- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
+- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libsodium
+- libsodium.debug (libsodium.debug.debug, libsodium.debug.dev)
+- libsodium.dev (libsodium.dev.debug, libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libsodium
+- libsodium.dev (libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- libsodium
+- libsodium.dev (libsodium.dev.dev)
+- libsodium.passthru.tests.pkg-config
+- python313Packages.pynacl
+- python313Packages.pynacl.dist (python313Packages.pynacl.dist.dist, python313Packages.pynacl.dist.doc)
+- python313Packages.pynacl.doc (python313Packages.pynacl.doc.dist, python313Packages.pynacl.doc.doc)
