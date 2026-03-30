@@ -1,48 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Jo" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] installFontsHook: install `psfu` fonts
-Date: Mon, 30 Mar 2026 20:39:42 +0000
-Message-ID: <505097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] installFontsHook: install `psfu` fonts
+Date: Mon, 30 Mar 2026 20:39:43 +0000
+Message-ID: <505097.patch.1d100db921bd@nixpkgs.nixlore.dev>
+In-Reply-To: <505097@nixpkgs.nixlore.dev>
+References: <505097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505097/commits/1d100db921bd4d75be7469554920e7da3e3273eb
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also install `psfu` fonts which are the unicode variant of `psf` fonts.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505097
-base-commit: cc9145fbd7bedb3f8944c09c879560a457ca9966
+ pkgs/build-support/setup-hooks/install-fonts.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
+index 15edd18c9a36..619a11fc6ccb 100644
+--- a/pkgs/build-support/setup-hooks/install-fonts.sh
++++ b/pkgs/build-support/setup-hooks/install-fonts.sh
+@@ -41,6 +41,7 @@ installFonts() {
+   installFont 'bdf' "$out/share/fonts/misc"
+   installFont 'otb' "$out/share/fonts/misc"
+   installFont 'psf' "$out/share/consolefonts"
++  installFont 'psfu' "$out/share/consolefonts"
+ 
+   if [ -n "${webfont-}" ]; then
+     installFont 'woff' "$webfont/share/fonts/woff"
