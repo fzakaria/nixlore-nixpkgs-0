@@ -1,36 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci: update pinned
-Date: Mon, 30 Mar 2026 22:02:02 +0000
-Message-ID: <505118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci: update pinned
+Date: Mon, 30 Mar 2026 22:02:03 +0000
+Message-ID: <505118.patch.590c1ed2e3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <505118@nixpkgs.nixlore.dev>
+References: <505118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505118/commits/590c1ed2e3d73bd6d493b2538901f9fcddbd99bb
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried a few times and haven't been able to get `Test / PR / Build / darwin: shell` to fail, which had happened on a previous PR (one of #504253 or #504786).
-
-Not quite sure what would have fixed it, but it could have been the fact that we are updating to newer versions now.
-
-Definitely would watch very carefully still :).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505118
-base-commit: 292ff1e6e4f24937ef595d25848be27214b649bf
+ ci/pinned.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 9e039136a160..5f4203d1ffa2 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "bde09022887110deb780067364a0818e89258968",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/bde09022887110deb780067364a0818e89258968.tar.gz",
+-      "hash": "13mi187zpa4rw680qbwp7pmykjia8cra3nwvjqmsjba3qhlzif5l"
++      "revision": "106eb93cbb9d4e4726bf6bc367a3114f7ed6b32f",
++      "url": "https://github.com/NixOS/nixpkgs/archive/106eb93cbb9d4e4726bf6bc367a3114f7ed6b32f.tar.gz",
++      "hash": "0wyyhddz2mqhmq938d337223675jpd83dd5lsks2nhz0hs4r3jha"
+     },
+     "treefmt-nix": {
+       "type": "Git",
+@@ -22,9 +22,9 @@
+       },
+       "branch": "main",
+       "submodules": false,
+-      "revision": "e96d59dff5c0d7fddb9d113ba108f03c3ef99eca",
+-      "url": "https://github.com/numtide/treefmt-nix/archive/e96d59dff5c0d7fddb9d113ba108f03c3ef99eca.tar.gz",
+-      "hash": "02gqyxila3ghw8gifq3mns639x86jcq079kvfvjm42mibx7z5fzb"
++      "revision": "75925962939880974e3ab417879daffcba36c4a3",
++      "url": "https://github.com/numtide/treefmt-nix/archive/75925962939880974e3ab417879daffcba36c4a3.tar.gz",
++      "hash": "118zlbyzmh21x6rad2vrxjkdfyicd8lx3s0if8b791n51hz1r9ns"
+     }
+   },
+   "version": 5
