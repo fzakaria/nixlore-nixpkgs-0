@@ -1,12 +1,12 @@
 From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wlroots_0_20: init at 0.20.0
-Date: Mon, 30 Mar 2026 13:48:50 +0000
-Message-ID: <493519.rc3009928196@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 23:32:54 +0000
+Message-ID: <493519.rc3012683658@nixpkgs.nixlore.dev>
 In-Reply-To: <493519.rc3007630233@nixpkgs.nixlore.dev>
 References: <493519@nixpkgs.nixlore.dev> <493519.rc3007630233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493519#discussion_r3009928196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493519#discussion_r3012683658
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extraBuildInputs = [
 > +      lcms2
 
-Oops, very sorry. I think this was a mistake caused by not checking the rebase results carefully enough :(
-
-I will try to get to patching this later today after work.
+Addressed in #505136.
