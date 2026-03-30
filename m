@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 8.1.1 -> 8.2.1
-Date: Mon, 30 Mar 2026 17:49:35 +0000
-Message-ID: <504926.merged.1774892975@nixpkgs.nixlore.dev>
-In-Reply-To: <504926@nixpkgs.nixlore.dev>
-References: <504926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc: fix pandoc server
+Date: Mon, 30 Mar 2026 17:49:59 +0000
+Message-ID: <505036.closed.1774892999@nixpkgs.nixlore.dev>
+In-Reply-To: <505036@nixpkgs.nixlore.dev>
+References: <505036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504926
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d983847f0c19127319281055f1e086a04384de5.
+Closed without merging.
