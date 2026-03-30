@@ -1,88 +1,54 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_libcloudproviders:_0.3.6_=E2=86=92_0.4.0?=
-Date: Mon, 30 Mar 2026 13:45:12 +0000
-Message-ID: <505006.patch.230b3263bc9e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_folks:_0.15.9_=E2=86=92_0.15.12?=
+Date: Mon, 30 Mar 2026 13:45:13 +0000
+Message-ID: <505006.patch.981745756d99@nixpkgs.nixlore.dev>
 In-Reply-To: <505006@nixpkgs.nixlore.dev>
 References: <505006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505006/commits/230b3263bc9eeec7f7afd61328532460227caf4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505006/commits/981745756d99d72087765a881d01218dc20ac145
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libcloudproviders/-/compare/0.3.6...0.4.0
-(cherry picked from commit 808164c10c7308624b2505b791c535542f98c0d5)
+https://gitlab.gnome.org/GNOME/folks/-/compare/0.15.9...0.15.12
+(cherry picked from commit 2e4265618bd6af7c1665b998e009bc9a4ed1b21a)
 ---
- pkgs/by-name/li/libcloudproviders/package.nix | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ pkgs/by-name/fo/folks/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libcloudproviders/package.nix b/pkgs/by-name/li/libcloudproviders/package.nix
-index 057acdc377a1..ee1dda3ea8b1 100644
---- a/pkgs/by-name/li/libcloudproviders/package.nix
-+++ b/pkgs/by-name/li/libcloudproviders/package.nix
-@@ -7,8 +7,7 @@
-   pkg-config,
-   gobject-introspection,
-   vala,
--  gtk-doc,
--  docbook_xsl,
-+  gi-docgen,
-   glib,
-   mesonEmulatorHook,
-   gnome,
-@@ -18,11 +17,11 @@
+diff --git a/pkgs/by-name/fo/folks/package.nix b/pkgs/by-name/fo/folks/package.nix
+index 92b656c51b47..25e649f26753 100644
+--- a/pkgs/by-name/fo/folks/package.nix
++++ b/pkgs/by-name/fo/folks/package.nix
+@@ -28,7 +28,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "libcloudproviders";
--  version = "0.3.6";
-+  version = "0.4.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libcloudproviders/${lib.versions.majorMinor version}/libcloudproviders-${version}.tar.xz";
--    hash = "sha256-O3URCzpP3vTFxaRA5IcB/gVNKuBh0VbIkTa7W6BedLc=";
-+    hash = "sha256-JHsijRAnsmg4aOfXCA04aTpFfpCKrdDBGdUt5Zo5gGQ=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "folks";
+-  version = "0.15.9";
++  version = "0.15.12";
  
    outputs = [
-@@ -32,24 +31,35 @@ stdenv.mkDerivation rec {
-   ];
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   mesonFlags = [
--    "-Denable-gtk-doc=true"
-+    "-Ddocumentation=true"
-   ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/folks/${lib.versions.majorMinor finalAttrs.version}/folks-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-IxGzc1XDUfM/Fj/cOUh0oioKBoLDGUk9bYpuQgcRQV8=";
++    hash = "sha256-IfROK9q7Huf45Bu5ltEKx9rzXHjEmBd9sMAPWAogqRQ=";
+   };
  
-   strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
    nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-     gobject-introspection
-     vala
--    gtk-doc
--    docbook_xsl
-+    gi-docgen
-   ]
-   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     mesonEmulatorHook
+@@ -90,11 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dtests=${lib.boolToString (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform.isLinux)}"
    ];
  
--  buildInputs = [ glib ];
-+  buildInputs = [
-+    glib
-+  ];
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
- 
-   passthru = {
-     updateScript = gnome.updateScript {
+-  # backends/eds/lib/libfolks-eds.so.26.0.0.p/edsf-persona-store.c:10697:4:
+-  # error: call to undeclared function 'folks_persona_store_set_is_user_set_default';
+-  # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+-
+   # Checks last re-enabled in https://github.com/NixOS/nixpkgs/pull/279843, but timeouts in tests still
+   # occur inconsistently
+   doCheck = false;
