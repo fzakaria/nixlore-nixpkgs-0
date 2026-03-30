@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/76] home-assistant-custom-components.powercalc: 1.20.9 -> 1.20.11
-Date: Mon, 30 Mar 2026 05:27:18 +0000
-Message-ID: <504899.patch.1864af7b6873@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/76] home-assistant-custom-components.sensi: 2.1.3 -> 2.1.4
+Date: Mon, 30 Mar 2026 05:27:19 +0000
+Message-ID: <504899.patch.152e39a4707f@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/1864af7b68739ef9585d5d8f25f4a6cebd97b126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/152e39a4707fbface7e2a50f694d82e0880c6ae1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bramstroker/homeassistant-powercalc/compare/v1.20.9...v1.20.11
+Diff: https://github.com/iprak/sensi/compare/v2.1.3...v2.1.4
 
-Changelog: https://github.com/bramstroker/homeassistant-powercalc/releases/tag/v1.20.11
+Changelog: https://github.com/iprak/sensi/releases/tag/v2.1.4
 ---
- .../home-assistant/custom-components/powercalc/package.nix    | 4 ++--
+ .../home-assistant/custom-components/sensi/package.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-index b1e39e584448..8c2b2f6364b3 100644
---- a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/sensi/package.nix b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
+index 07bde216193c..846e086699da 100644
+--- a/pkgs/servers/home-assistant/custom-components/sensi/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "bramstroker";
-   domain = "powercalc";
--  version = "1.20.9";
-+  version = "1.20.11";
+   owner = "iprak";
+   domain = "sensi";
+-  version = "2.1.3";
++  version = "2.1.4";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "homeassistant-powercalc";
+     repo = domain;
      tag = "v${version}";
--    hash = "sha256-0B7C4WBYgfS1M838kcc57gIIkH6ufozAelKF0IKzFi8=";
-+    hash = "sha256-FDCdB0Un7B51yJNGaRi1sCY/XNurGbySwxe6mZtkH60=";
+-    hash = "sha256-dyA4L/2FjyI4BM3IZHKE4UD+jUbrNs5dGKZGD1a1duY=";
++    hash = "sha256-FTyFxQd2upNUKhfSfd5rEr5BLpu6veYHrExHUazTamU=";
    };
  
-   dependencies = [ numpy ];
+   postPatch = ''
