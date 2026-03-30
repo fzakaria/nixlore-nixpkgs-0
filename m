@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bine: init at 0.10.2
-Date: Mon, 30 Mar 2026 13:45:18 +0000
-Message-ID: <504918.rc3009906378@nixpkgs.nixlore.dev>
-In-Reply-To: <504918.patch.d0609b03d871@nixpkgs.nixlore.dev>
-References: <504918@nixpkgs.nixlore.dev> <504918.patch.d0609b03d871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_rusty-path-of-building:_0.2.15_=E2=86=92_0.2.16?= =?utf-8?q?,_init_updateScript?=
+Date: Mon, 30 Mar 2026 13:45:51 +0000
+Message-ID: <505001.c4155171472@nixpkgs.nixlore.dev>
+In-Reply-To: <505001@nixpkgs.nixlore.dev>
+References: <505001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504918#discussion_r3009906378
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505001#issuecomment-4155171472
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bine/package.nix b/pkgs/by-name/bi/bine/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    changelog = "https://github.com/hymkor/bine/blob/${finalAttrs.src.tag}/CHANGELOG_ja.md";
-
-Any reason why you're using the Japanese changelog?
+Update script isn't necessary, r-ryantm can already handle this.
