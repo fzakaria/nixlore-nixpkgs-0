@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Take over packages from amesgen, remove them from maintainers
-Date: Mon, 30 Mar 2026 18:32:22 +0000
-Message-ID: <503400.r4032549930@nixpkgs.nixlore.dev>
-In-Reply-To: <503400@nixpkgs.nixlore.dev>
-References: <503400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
+Date: Mon, 30 Mar 2026 18:36:23 +0000
+Message-ID: <503199.c4157266602@nixpkgs.nixlore.dev>
+In-Reply-To: <503199@nixpkgs.nixlore.dev>
+References: <503199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503400#pullrequestreview-4032549930
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199#issuecomment-4157266602
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+@yzhou216 thank you for your patience 🙇🏻‍♂️
