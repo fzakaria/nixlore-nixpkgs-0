@@ -1,33 +1,22 @@
 From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 22:21:46 +0000
-Message-ID: <504873.rc3012480975@nixpkgs.nixlore.dev>
-In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 22:24:26 +0000
+Message-ID: <504873.c4158532005@nixpkgs.nixlore.dev>
+In-Reply-To: <504873@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3012480975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#issuecomment-4158532005
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  configureFlags = [ "--with-untrusted-user=${finalAttrs.jaiUser}" ];
-> +
-> +  meta = {
-> +    description = "Lightweight jail for AI CLIs";
-> +    homepage = "https://jai.scs.stanford.edu";
-> +    changelog = "https://github.com/stanford-scs/jai/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.gpl3Only;
+I set `programs.jai-jail.enable = true` to try this out, but it doesn’t work:
 
-Upstream says GPL 3 or later:
-
-https://github.com/stanford-scs/jai/blob/v0.2/COPYING#L4
-
-```suggestion
-    license = lib.licenses.gpl3Plus;
+```console
+$ jai ls
+jai: Ignoring user jai because uid is 0, home dir is not "/", or
+GECOS field is not "JAI sandbox untrusted user"
+jai: setns(mnt:[4026531832], CLONE_NEWNS): Operation not permitted
 ```
