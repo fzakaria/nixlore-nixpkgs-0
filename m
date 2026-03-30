@@ -1,13 +1,13 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: fix jsPlugins support
-Date: Mon, 30 Mar 2026 13:55:38 +0000
-Message-ID: <504996.c4155238690@nixpkgs.nixlore.dev>
-In-Reply-To: <504996@nixpkgs.nixlore.dev>
-References: <504996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] KnockKnock: init at 4.0.3 [objective-see]
+Date: Mon, 30 Mar 2026 13:56:09 +0000
+Message-ID: <505004.c4155242542@nixpkgs.nixlore.dev>
+In-Reply-To: <505004@nixpkgs.nixlore.dev>
+References: <505004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504996#issuecomment-4155238690
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505004#issuecomment-4155242542
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 504996`
-Commit: [`22dc62a05ba1ba15525e0091faa6a4c45d8e750e`](https://github.com/NixOS/nixpkgs/commit/22dc62a05ba1ba15525e0091faa6a4c45d8e750e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22dc62a05ba1ba15525e0091faa6a4c45d8e750e..pull/504996/head))
-Merge: [`b95921b38dc7d789e50bd720145d03da44f690c6`](https://github.com/NixOS/nixpkgs/commit/b95921b38dc7d789e50bd720145d03da44f690c6)
+Command: `nixpkgs-review pr 505004`
+Commit: [`9480e4276a0c95a597df9029c5f7d688e8ed9e06`](https://github.com/NixOS/nixpkgs/commit/9480e4276a0c95a597df9029c5f7d688e8ed9e06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9480e4276a0c95a597df9029c5f7d688e8ed9e06..pull/505004/head))
+Merge: [`35ec144d85f933496afd196c39129339f03ef6b2`](https://github.com/NixOS/nixpkgs/commit/35ec144d85f933496afd196c39129339f03ef6b2)
 
-Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/23747274532
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/23748255754
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin` (sandbox = false)
 
   :white_check_mark: 1 package built:
 
-- oxlint
+- knockknock
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin` (sandbox = false)
 
   :white_check_mark: 1 package built:
 
-- oxlint
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- oxlint
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- oxlint
+- knockknock
