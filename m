@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.stable: 2.31.4 -> 2.34.6
-Date: Mon, 30 Mar 2026 22:13:31 +0000
-Message-ID: <505121.closed.1774908811@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 22:13:33 +0000
+Message-ID: <505121.reopened.1774908813@nixpkgs.nixlore.dev>
 In-Reply-To: <505121@nixpkgs.nixlore.dev>
 References: <505121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
