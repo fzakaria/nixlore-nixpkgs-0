@@ -1,31 +1,51 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sequoia-git: Add myself to maintainers
-Date: Mon, 30 Mar 2026 18:43:49 +0000
-Message-ID: <505071.patch.29f5dd49915e@nixpkgs.nixlore.dev>
-In-Reply-To: <505071@nixpkgs.nixlore.dev>
-References: <505071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecl: 24.5.10 -> 26.3.27
+Date: Mon, 30 Mar 2026 18:44:18 +0000
+Message-ID: <505072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505071/commits/29f5dd49915eef07f6a6a814359ba8f473d2c39f
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505072
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/se/sequoia-git/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://ecl.common-lisp.dev/posts/ECL-26327-release.html
 
-diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
-index 252e82f07553..47ef3dcee3a9 100644
---- a/pkgs/by-name/se/sequoia-git/package.nix
-+++ b/pkgs/by-name/se/sequoia-git/package.nix
-@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     homepage = "https://sequoia-pgp.gitlab.io/sequoia-git";
-     license = lib.licenses.lgpl2Plus;
-+    maintainers = [ lib.maintainers.matthiasbeyer ];
-     mainProgram = "sq-git";
-   };
- }
+- Dropped GCC 15 patches are part of the release.
+- write_error.patch no longer applies, but appears to be intended to resolve an issue that has been fixed years ago according to the bug tracker.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505072
+base-commit: 04003da44db5e769db31609708a2d8d43a3f0df6
