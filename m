@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hyponcloud: init at 0.9.0
-Date: Mon, 30 Mar 2026 02:45:42 +0000
-Message-ID: <502299.merged.1774838742@nixpkgs.nixlore.dev>
-In-Reply-To: <502299@nixpkgs.nixlore.dev>
-References: <502299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
+Date: Mon, 30 Mar 2026 04:42:39 +0000
+Message-ID: <502320.c4152122861@nixpkgs.nixlore.dev>
+In-Reply-To: <502320@nixpkgs.nixlore.dev>
+References: <502320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502299
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#issuecomment-4152122861
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a52afa73afc586e756b9926bc42860821ec7dc31.
+@yzhou216 Thank you for the patience. Can you give me a hint about the failure for x86_64-linux. It does look good when i look at the ofborg logs and also when i do `nixpkgs-review rev HEAD --eval local`
+
+EDIT: i see your github action log - that has a hash mismatch. i'll try to reproduce.
