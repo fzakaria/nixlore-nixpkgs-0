@@ -1,48 +1,24 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Outdated Documentation: `services.displayManager.defaultSession`
-Date: Mon, 30 Mar 2026 15:51:44 +0000
-Message-ID: <505033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dioxus-cli: 0.7.3 -> 0.7.4
+Date: Mon, 30 Mar 2026 15:53:03 +0000
+Message-ID: <505034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505033
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the problem
+Bot-based backport to `release-25.11`, triggered by a label in #504265.
 
-Missing Plasma Login mention in `services.displayManager.defaultSession`'s description :
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-https://github.com/NixOS/nixpkgs/blob/f48449f1e967f54eafec6179b912c3cb41c825ae/nixos/modules/services/display-managers/default.nix#L116-L122
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-### Proposed solution
-
-```markdown
-
-```
-
-### Notify maintainers
-
-Not found
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
-- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+documentation%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/505033
+GitHub: https://github.com/NixOS/nixpkgs/pull/505034
+base-commit: 73dc640d7785b7f31c072e51f9f29c9caf8ee5f4
