@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oklch-color-picker: 2.3.0 -> 2.3.3
-Date: Mon, 30 Mar 2026 10:41:02 +0000
-Message-ID: <504680.c4154008107@nixpkgs.nixlore.dev>
-In-Reply-To: <504680@nixpkgs.nixlore.dev>
-References: <504680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-tree: 0.5.0 -> 0.6.0
+Date: Mon, 30 Mar 2026 10:41:03 +0000
+Message-ID: <504888.c4154008176@nixpkgs.nixlore.dev>
+In-Reply-To: <504888@nixpkgs.nixlore.dev>
+References: <504888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504680#issuecomment-4154008107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504888#issuecomment-4154008176
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Videl wants to merge this PR.
+@ivankovnatsky wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Videl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Videl is a maintainer of all touched packages.
+- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
