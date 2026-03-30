@@ -1,38 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webeep-sync: init at 1.0.3-unstable-2024-04-30
-Date: Mon, 30 Mar 2026 08:08:48 +0000
-Message-ID: <501366.rc3008213018@nixpkgs.nixlore.dev>
-In-Reply-To: <501366.patch.26e9b1967982@nixpkgs.nixlore.dev>
-References: <501366@nixpkgs.nixlore.dev> <501366.patch.26e9b1967982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: add password file option to webui
+Date: Mon, 30 Mar 2026 09:17:24 +0000
+Message-ID: <501463.c4153498597@nixpkgs.nixlore.dev>
+In-Reply-To: <501463@nixpkgs.nixlore.dev>
+References: <501463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501366#discussion_r3008213018
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501463#issuecomment-4153498597
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webeep-sync/package.nix b/pkgs/by-name/we/webeep-sync/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    ${lib.optionalString (!withDebug) ''
-> +    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-> +    rm -rf node_modules/.pnpm/{*electron*,*typescript*,prettier*,eslint*,@babel*,react-icons*}
-> +    # remove symlinks to the previously deleted packages
-> +    find node_modules packages/**/node_modules -xtype l -delete
-> +    ''}
+## `nixpkgs-review` result
 
-Would it be enough if `withDebug` only controls deleting the `*.map` and `*.ts` files?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 501463 --package nixosTests.qbittorrent`
+Commit: `d50f3527b5b83828875e0cc0433391ad5763c845`
 
-```suggestion
-    ${lib.optionalString (!withDebug) ''
-      find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-    ''}
-    find -type f \(-name "*.map" \) -exec rm -rf {} +
-    rm -rf node_modules/.pnpm/{*electron*,*typescript*,prettier*,eslint*,@babel*,react-icons*}
-    # remove symlinks to the previously deleted packages
-    find node_modules packages/**/node_modules -xtype l -delete
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.qbittorrent
