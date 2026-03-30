@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: 1.8.3 -> 1.8.4
-Date: Mon, 30 Mar 2026 21:24:41 +0000
-Message-ID: <505110.patch.5f298cd77de0@nixpkgs.nixlore.dev>
-In-Reply-To: <505110@nixpkgs.nixlore.dev>
-References: <505110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 12.2.1 -> 13.0.1
+Date: Mon, 30 Mar 2026 21:27:39 +0000
+Message-ID: <505064.r4033397889@nixpkgs.nixlore.dev>
+In-Reply-To: <505064@nixpkgs.nixlore.dev>
+References: <505064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505110/commits/5f298cd77de05f3acda2448c74ab87ea00b011c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505064#pullrequestreview-4033397889
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't get why [`test_java_server_with_query_port_async`](https://github.com/py-mine/mcstatus/blob/92acd1973c83d1d6faf4420824e95a662c538042/tests/test_server.py#L150) didn't fail, but whatever, I guess. LGTM
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index da12d4c73181..d2d392071d73 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libblake3";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "BLAKE3-team";
-     repo = "BLAKE3";
-     tag = finalAttrs.version;
--    hash = "sha256-aj+fru2saqWxDDiV3mNCZZeZIGTxSgta/X50R87hoko=";
-+    hash = "sha256-Xz0LH0YpUjDishvXsW6VNK8msFlPXg08wFoSfbgws0g=";
-   };
- 
-   sourceRoot = finalAttrs.src.name + "/c";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505064`
+Commit: `d73d2bd74e9becc162007be90be5ecbadb5b8621`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+- tests.home-assistant-component-tests.minecraft_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+- tests.home-assistant-component-tests.minecraft_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
