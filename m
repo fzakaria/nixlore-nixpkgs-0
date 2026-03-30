@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luaPackages.teal-language-server: 0.0.5-1-main -> 0.1.1-1
-Date: Mon, 30 Mar 2026 13:45:05 +0000
-Message-ID: <494596.c4155166190@nixpkgs.nixlore.dev>
-In-Reply-To: <494596@nixpkgs.nixlore.dev>
-References: <494596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] listenbrainz-mpd: add self as maintainer, add update script, 2.3.9 -> 2.5.1
+Date: Mon, 30 Mar 2026 19:32:32 +0000
+Message-ID: <494838.r4032855944@nixpkgs.nixlore.dev>
+In-Reply-To: <494838@nixpkgs.nixlore.dev>
+References: <494838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596#issuecomment-4155166190
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494838#pullrequestreview-4032855944
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if it's currently not working we are LGTM to package the unreleased version .
+Approved.
+
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
