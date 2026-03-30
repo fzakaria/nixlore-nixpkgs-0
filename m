@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copybara: 20260316 -> 20260323
-Date: Mon, 30 Mar 2026 19:26:45 +0000
-Message-ID: <504372.merged.1774898805@nixpkgs.nixlore.dev>
-In-Reply-To: <504372@nixpkgs.nixlore.dev>
-References: <504372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-pi: 3.1.10 -> 3.1.11
+Date: Mon, 30 Mar 2026 19:27:25 +0000
+Message-ID: <504377.merged.1774898845@nixpkgs.nixlore.dev>
+In-Reply-To: <504377@nixpkgs.nixlore.dev>
+References: <504377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504377
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67ab55dfbe4fb1e31ccff6159f4d67776b21c64c.
+Merged into master as 16d43d8a444c2f6143a3a0c24a919bb56b19d3f3.
