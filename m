@@ -1,15 +1,27 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warpd: drop
-Date: Sun, 29 Mar 2026 09:48:15 +0000
-Message-ID: <493120.c4149809888@nixpkgs.nixlore.dev>
-In-Reply-To: <493120@nixpkgs.nixlore.dev>
-References: <493120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.modal: init at 1.3.5
+Date: Mon, 30 Mar 2026 22:47:59 +0000
+Message-ID: <493089.rc3012564427@nixpkgs.nixlore.dev>
+In-Reply-To: <493089.patch.146fb01d7d77@nixpkgs.nixlore.dev>
+References: <493089@nixpkgs.nixlore.dev> <493089.patch.146fb01d7d77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493120#issuecomment-4149809888
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493089#discussion_r3012564427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project is in a perfectly usable state. I am not sure about this nixpkgs policy, but do we drop not only brokenly unmaintained packages?
+> diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ hatchling ];
+> +  dependencies = [ typing-extensions ];
+> +  optional-dependencies.compile = [ sigtools ];
+> +
+> +  nativeCheckInputs = [
+> +    gevent
+
+Only on python_version < '3.13'?
