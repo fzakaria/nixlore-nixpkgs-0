@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Mon, 30 Mar 2026 05:18:13 +0000
-Message-ID: <478109.c4152286045@nixpkgs.nixlore.dev>
-In-Reply-To: <478109@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.22.1 -> 0.31.0
+Date: Mon, 30 Mar 2026 07:43:49 +0000
+Message-ID: <478168.c4152941457@nixpkgs.nixlore.dev>
+In-Reply-To: <478168@nixpkgs.nixlore.dev>
+References: <478168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-4152286045
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478168#issuecomment-4152941457
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering that this is a major change, I'd rather not. I'd argue that the point of release branches is to not have large changes with several iterations backported, but stabilized on unstable for the next release.
+Obsolete since #485084 is merged. 
+
+I am sorry that we have to close this PR, but future PRs and contributions are always welcome. Hope to see you again!
