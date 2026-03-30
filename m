@@ -1,27 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
-Date: Mon, 30 Mar 2026 22:29:43 +0000
-Message-ID: <505029.rc3012505093@nixpkgs.nixlore.dev>
-In-Reply-To: <505029.rc3012476614@nixpkgs.nixlore.dev>
-References: <505029@nixpkgs.nixlore.dev> <505029.rc3012476614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rmg: patch includes that cause errors
+Date: Mon, 30 Mar 2026 22:32:11 +0000
+Message-ID: <504878.c4158565137@nixpkgs.nixlore.dev>
+In-Reply-To: <504878@nixpkgs.nixlore.dev>
+References: <504878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#discussion_r3012505093
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878#issuecomment-4158565137
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +        if disableSm90Features then
-> +          lib.warn ''
-> +            python3Packages.deepep: Disabling SM90 features as the provided `cudaCapabilities` list include '${minCudaCapability}'
-> +          '' "1"
-> +        else
-> +          "0";
-> +
-> +      CUDA_HOME = symlinkJoin {
+## `nixpkgs-review` result
 
-In this case it doesn't work unfortunately. It looks for those libraries in `CUDA_HOME` directly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504878`
+Commit: `87c1819bc64de6d5f1b32dff9abb4fead2162944`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- rmg
+- rmg-wayland
