@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-bin: fix tests evaluation
-Date: Mon, 30 Mar 2026 22:30:13 +0000
-Message-ID: <505112.merged.1774909813@nixpkgs.nixlore.dev>
-In-Reply-To: <505112@nixpkgs.nixlore.dev>
-References: <505112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gs1200-exporter: init at 2.11.12
+Date: Mon, 30 Mar 2026 22:30:51 +0000
+Message-ID: <505127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505112
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505127
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feda48f74115eeb7a1d0fec6e16e18d3df3f1781.
+New package: gs1200-exporter — Prometheus exporter for Zyxel GS1200 series switches.
+Homepage: https://github.com/robinelfrink/gs1200-exporter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505127
+base-commit: 19e3596429867ab757d6551e5328555d7ba6a079
