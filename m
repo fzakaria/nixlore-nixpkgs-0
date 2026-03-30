@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.anyio: 4.12.1 -> 4.13.0
-Date: Mon, 30 Mar 2026 13:48:48 +0000
-Message-ID: <505008.patch.cf93a1c13d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.importlib-metadata: 8.7.1 -> 9.0.0
+Date: Mon, 30 Mar 2026 13:48:49 +0000
+Message-ID: <505008.patch.99f9a99bab43@nixpkgs.nixlore.dev>
 In-Reply-To: <505008@nixpkgs.nixlore.dev>
 References: <505008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505008/commits/cf93a1c13d9eb938959768466cc1e22907b7c23f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505008/commits/99f9a99bab43c4b3de21cfb382e864646fd9cde8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/4.13.0/docs/versionhistory.rst
 ---
- pkgs/development/python-modules/anyio/default.nix | 4 ++--
+ .../development/python-modules/importlib-metadata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 84be3d90c8cd..822bc7b0b484 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -31,14 +31,14 @@
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 106bd1735764..41e0fdb0ca17 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "anyio";
--  version = "4.12.1";
-+  version = "4.13.0";
+   pname = "importlib-metadata";
+-  version = "8.7.1";
++  version = "9.0.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "agronholm";
-     repo = "anyio";
-     tag = version;
--    hash = "sha256-7rfQ6mwB2sNKc28ZPMZNgVs7TFgBUBzH6xGXmtfzX9k=";
-+    hash = "sha256-W2uR1VwI9u4QIPmbcYp8jDatEdya97NaJwAABlaRHzM=";
+   src = fetchPypi {
+     pname = "importlib_metadata";
+     inherit version;
+-    hash = "sha256-Sf7xrmRAwYIFL0B8jTSmj3Lvw225ypDcARM5jy/d6Ls=";
++    hash = "sha256-pPV6tZnmouMBbXWVz9cutGYaUQbnh6lbzJDHEFuDHvw=";
    };
  
-   build-system = [ setuptools-scm ];
+   postPatch = ''
