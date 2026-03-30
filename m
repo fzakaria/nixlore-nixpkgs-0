@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-tree: 0.5.0 -> 0.6.0
-Date: Mon, 30 Mar 2026 10:41:03 +0000
-Message-ID: <504888.c4154008176@nixpkgs.nixlore.dev>
-In-Reply-To: <504888@nixpkgs.nixlore.dev>
-References: <504888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miasma: init at 0.4.3
+Date: Mon, 30 Mar 2026 10:41:36 +0000
+Message-ID: <504917.rc3008978615@nixpkgs.nixlore.dev>
+In-Reply-To: <504917.patch.71957011e373@nixpkgs.nixlore.dev>
+References: <504917@nixpkgs.nixlore.dev> <504917.patch.71957011e373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504888#issuecomment-4154008176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917#discussion_r3008978615
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivankovnatsky wants to merge this PR.
+> diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      for the slop machines.
+> +
+> +      Miasma is very fast and has a minimal memory footprint - you
+> +      should not have to waste compute resources fending off the
+> +      internet's leeches.
+> +    '';
+> +    homepage = "https://github.com/austin-weeks/miasma";
+> +    license = lib.licenses.gpl3Plus;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    changelog = "https://github.com/austin-weeks/miasma/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.gpl3Plus;
+```
