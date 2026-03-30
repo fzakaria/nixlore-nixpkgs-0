@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] easyeffects: fix wrapper for non-gnome environments
-Date: Mon, 30 Mar 2026 13:28:46 +0000
-Message-ID: <504994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: fix wrapper for non-gnome environments
+Date: Mon, 30 Mar 2026 13:28:47 +0000
+Message-ID: <504994.patch.1ebe3e0abcbf@nixpkgs.nixlore.dev>
+In-Reply-To: <504994@nixpkgs.nixlore.dev>
+References: <504994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994/commits/1ebe3e0abcbfc20d53c0867ea2c70db94d35d7f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #493433.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 40a40fe335de5de3018d328213909521e62c2934)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504994
-base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
+ pkgs/by-name/ea/easyeffects/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index c8404e721196..2eba33c9a98d 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -35,7 +35,7 @@
+   webrtc-audio-processing,
+   zam-plugins,
+   zita-convolver,
+-  wrapGAppsNoGuiHook,
++  wrapGAppsHook3,
+ }:
+ 
+ let
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+     intltool
+     ninja
+     pkg-config
+-    wrapGAppsNoGuiHook
++    wrapGAppsHook3
+     wrapQtAppsHook
+   ];
+ 
