@@ -1,31 +1,38 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-rtoml: 0.2 -> 0.3
-Date: Mon, 30 Mar 2026 13:57:34 +0000
-Message-ID: <505007.c4155253385@nixpkgs.nixlore.dev>
-In-Reply-To: <505007@nixpkgs.nixlore.dev>
-References: <505007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave-search-cli: init at 1.2.0
+Date: Mon, 30 Mar 2026 13:59:06 +0000
+Message-ID: <505010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505007#issuecomment-4155253385
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505010
+X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Adds `brave-search-cli` (`bx`), a zero-dependency, token-efficient CLI for the [Brave Search API](https://brave.com/search/api/), built for AI agents and LLMs.
 
-Command: `nixpkgs-review pr 505007`
-Commit: `52529f17f8a0a8e7094cb4d62ecf162ca1d1c7a1`
+- Language: Rust
+- Binary: `bx`
+- License: MPL-2.0
+- Upstream: https://github.com/brave/brave-search-cli
+
+## Checklist
+
+- [x] package path fits guidelines (`pkgs/by-name/br/brave-search-cli/package.nix`)
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license (MPL-2.0)
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set (`bx`)
+- [x] `nix-instantiate --eval -A brave-search-cli.name` evaluates cleanly
+- [ ] package builds on x86_64-linux
+- [ ] executables tested
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.lua-rtoml
-- luaPackages.lua-rtoml (lua52Packages.lua-rtoml)
-- lua53Packages.lua-rtoml
-- lua54Packages.lua-rtoml
-- luajitPackages.lua-rtoml
+GitHub: https://github.com/NixOS/nixpkgs/pull/505010
+base-commit: 877c92aed14f7355d93280fc095eaae6072b7b62
