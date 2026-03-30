@@ -1,17 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-drive: 0.5.0 -> 0.6.1
-Date: Mon, 30 Mar 2026 08:01:06 +0000
-Message-ID: <504095.c4153032646@nixpkgs.nixlore.dev>
-In-Reply-To: <504095@nixpkgs.nixlore.dev>
-References: <504095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.25 -> 1.6.28
+Date: Mon, 30 Mar 2026 08:45:36 +0000
+Message-ID: <504121.r4028993920@nixpkgs.nixlore.dev>
+In-Reply-To: <504121@nixpkgs.nixlore.dev>
+References: <504121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504095#issuecomment-4153032646
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504121#pullrequestreview-4028993920
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, this breaks basically the entire fortran ecosystem that depends on this package. Let's postpone this update, until the other packages catch up.
+Approved.
 
-cc @markuskowa
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
