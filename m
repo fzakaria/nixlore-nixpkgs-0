@@ -1,43 +1,37 @@
-From: "jrolfs" <jrolfs@users.noreply.github.com>
+From: "Jamie Rolfs" <jamie.rolfs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atuin: enable ai and hex build features
-Date: Mon, 30 Mar 2026 20:13:25 +0000
-Message-ID: <505093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atuin: enable `ai` and `hex` build features
+Date: Mon, 30 Mar 2026 20:13:26 +0000
+Message-ID: <505093.patch.75b2cbd0ddf5@nixpkgs.nixlore.dev>
+In-Reply-To: <505093@nixpkgs.nixlore.dev>
+References: <505093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505093/commits/75b2cbd0ddf55bbd76fc673a8e61a739343b02a5
 X-GitHub-Login: jrolfs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+These features were added to atuin's defaults upstream but were missed
+when the nixpkgs package was last updated. Since `buildNoDefaultFeatures`
+is set and features are listed explicitly (to exclude `check-update`),
+new default features need to be added here manually.
 
-- Enable `ai` and `hex` build features for atuin, which were added to upstream defaults but are missing from the nixpkgs package
-- Since `buildNoDefaultFeatures = true` is set (to exclude `check-update`), new default features need to be added to `buildFeatures` manually
-
-### AI
-
-LLM-powered English-to-shell command generation via Atuin Hub (opt-in, disabled by default in atuin config).
-
-- [Docs: AI introduction](https://docs.atuin.sh/cli/ai/introduction/)
-- [Docs: AI settings](https://docs.atuin.sh/cli/ai/settings/)
-
-### Hex
-
-Lightweight PTY proxy that renders the TUI search overlay on top of previous terminal output without entering fullscreen.
-
-- [Docs: Hex reference](https://docs.atuin.sh/cli/reference/hex/)
-
-Both features were introduced in [Atuin v18.13](https://blog.atuin.sh/atuin-v18-13/).
-
-> **Note:** `ai` and `hex` are the only default upstream features currently missing from `buildFeatures` (beyond the intentionally excluded `check-update`). The full upstream default list is: `client`, `sync`, `clipboard`, `check-update`, `daemon`, `ai`, `hex`.
-
-## Test plan
-
-- [x] Built locally with nix-darwin and verified `atuin hex` and `atuin ai` subcommands are available
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505093
-base-commit: 9c45cb79ec1f697ea29f210865460b5eb567e309
+ pkgs/by-name/at/atuin/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index a4c9eb14f64b..83621305b800 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "sync"
+     "clipboard"
+     "daemon"
++    "ai"
++    "hex"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
