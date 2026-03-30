@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_gnome-calendar:_49.0.1_=E2=86=92_49.1?=
-Date: Mon, 30 Mar 2026 12:58:59 +0000
-Message-ID: <504985.patch.ab7166c773c5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_gnome-control-center:_49.2.2_=E2=86=92_49.3?=
+Date: Mon, 30 Mar 2026 12:59:00 +0000
+Message-ID: <504985.patch.3ad17a5f5c60@nixpkgs.nixlore.dev>
 In-Reply-To: <504985@nixpkgs.nixlore.dev>
 References: <504985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504985/commits/ab7166c773c53ba694d5db4f8faf152b7270d708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504985/commits/3ad17a5f5c60681e0e1fe423a72dfd3826c7ab78
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/49.0.1...49.1
-(cherry picked from commit c441227d00420709e2e5ad5c63e665c8fecf3837)
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.2.2...49.3
+(cherry picked from commit b9bc1d2774fdb2266f5212d9711fcaaa0751b0f7)
 ---
- pkgs/by-name/gn/gnome-calendar/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-calendar/package.nix b/pkgs/by-name/gn/gnome-calendar/package.nix
-index 2c4a5257766e..cd6ba535c79d 100644
---- a/pkgs/by-name/gn/gnome-calendar/package.nix
-+++ b/pkgs/by-name/gn/gnome-calendar/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 4c71dd94d222..14b6b49245a3 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -76,11 +76,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "49.0.1";
-+  version = "49.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-control-center";
+-  version = "49.2.2";
++  version = "49.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-calendar/${lib.versions.major version}/gnome-calendar-${version}.tar.xz";
--    hash = "sha256-4L/k6hCUItraB0Xdj4wOAjCriCB3ENHAfiRTIs+RP/I=";
-+    hash = "sha256-DBEVqylNUyxMGfVs4Neu5T+OoysUMCCd0dntpHqD0sI=";
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-wjriINbBI30oWSXeeAHg42M4ucwai7UcLjfnFea1A60=";
++    hash = "sha256-z5PTcWT6LhC+bwjxXrkXsfHqf53Zusfen/3YEvqNnPw=";
    };
  
-   nativeBuildInputs = [
+   patches = [
