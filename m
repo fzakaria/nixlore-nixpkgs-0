@@ -1,48 +1,31 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: fix matrix for azban
-Date: Mon, 30 Mar 2026 00:01:44 +0000
-Message-ID: <504846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix matrix for azban
+Date: Mon, 30 Mar 2026 00:01:45 +0000
+Message-ID: <504846.patch.9191694d5636@nixpkgs.nixlore.dev>
+In-Reply-To: <504846@nixpkgs.nixlore.dev>
+References: <504846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504846/commits/9191694d5636327a4012ee9c6c88eff767cffe8a
 X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @bobby285271
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504846
-base-commit: 748c0537bc4bd29fed32204194418303f26c1943
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5180004b9172..611bab3b36c7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2809,7 +2809,7 @@
+   };
+   azban = {
+     name = "azban";
+-    matrix = "azban@matrix.org";
++    matrix = "@azban:matrix.org";
+     github = "azban";
+     githubId = 714931;
+   };
