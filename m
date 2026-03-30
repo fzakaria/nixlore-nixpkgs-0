@@ -1,38 +1,38 @@
 From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.grpcio-health-checking: 1.78.1 -> 1.80.0
-Date: Mon, 30 Mar 2026 16:34:06 +0000
-Message-ID: <505044.patch.65506b1062b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.grpcio-reflection: 1.78.1 -> 1.80.0
+Date: Mon, 30 Mar 2026 16:34:07 +0000
+Message-ID: <505044.patch.759bc7870659@nixpkgs.nixlore.dev>
 In-Reply-To: <505044@nixpkgs.nixlore.dev>
 References: <505044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505044/commits/65506b1062b694a4ac1a940d0b3fa5097fec376f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505044/commits/759bc787065933a78ced9579df9d549f25563365
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/grpcio-health-checking/default.nix         | 4 ++--
+ pkgs/development/python-modules/grpcio-reflection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-health-checking/default.nix b/pkgs/development/python-modules/grpcio-health-checking/default.nix
-index 2297b49fa7b2..2db14472125a 100644
---- a/pkgs/development/python-modules/grpcio-health-checking/default.nix
-+++ b/pkgs/development/python-modules/grpcio-health-checking/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/grpcio-reflection/default.nix b/pkgs/development/python-modules/grpcio-reflection/default.nix
+index fd1df1dd458d..914cffe15618 100644
+--- a/pkgs/development/python-modules/grpcio-reflection/default.nix
++++ b/pkgs/development/python-modules/grpcio-reflection/default.nix
+@@ -12,13 +12,13 @@
  # nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-health-checking";
+   pname = "grpcio-reflection";
 -  version = "1.78.1";
 +  version = "1.80.0";
-   format = "setuptools";
+   pyproject = true;
  
    src = fetchPypi {
-     pname = "grpcio_health_checking";
+     pname = "grpcio_reflection";
      inherit version;
--    hash = "sha256-Vjy6PPp3auc5FT3ImxTd111J26MX+Cwj6vIOWzoB9VQ=";
-+    hash = "sha256-LMXwi8i4FrhlWrb1nHFFAGO6IHZtMeIaST6RLjVgyLE=";
+-    hash = "sha256-IkwNYEIHlUkj/W+NvsVB4JdqZKsb5l0u5AhEzhbHYqs=";
++    hash = "sha256-6cdqq8QyQnmUW3C8dqPUG8T5OWv/zxz8EBGlccLFYiE=";
    };
  
-   propagatedBuildInputs = [
+   build-system = [ setuptools ];
