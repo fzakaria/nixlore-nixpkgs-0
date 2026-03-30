@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 22:18:24 +0000
-Message-ID: <504873.c4158509798@nixpkgs.nixlore.dev>
-In-Reply-To: <504873@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytorch-lightning: 2.6.1 -> 2.6.2
+Date: Mon, 30 Mar 2026 22:18:56 +0000
+Message-ID: <504721.merged.1774909136@nixpkgs.nixlore.dev>
+In-Reply-To: <504721@nixpkgs.nixlore.dev>
+References: <504721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#issuecomment-4158509798
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504721
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be “jai-**jail**: init at 0.2”.
+Merged into master as 63b61a65c06421592f175bf2cf39a5b5ef13c9f0.
