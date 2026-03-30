@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trillian: 1.7.2 -> 1.7.3
-Date: Mon, 30 Mar 2026 18:53:27 +0000
-Message-ID: <505076.patch.b84fba128b85@nixpkgs.nixlore.dev>
-In-Reply-To: <505076@nixpkgs.nixlore.dev>
-References: <505076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: 24.5.10 -> 26.3.27
+Date: Mon, 30 Mar 2026 18:53:36 +0000
+Message-ID: <505072.closed.1774896816@nixpkgs.nixlore.dev>
+In-Reply-To: <505072@nixpkgs.nixlore.dev>
+References: <505072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505076/commits/b84fba128b85d8f8f157f272ad448b095329d34f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trillian/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trillian/package.nix b/pkgs/by-name/tr/trillian/package.nix
-index 0d6ff5e3bd22..eba2bd270803 100644
---- a/pkgs/by-name/tr/trillian/package.nix
-+++ b/pkgs/by-name/tr/trillian/package.nix
-@@ -6,14 +6,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trillian";
--  version = "1.7.2";
--  vendorHash = "sha256-5SG9CVugHIkDcpjGuZb5wekYzCj5fKyC/YxzmeptkR4=";
-+  version = "1.7.3";
-+  vendorHash = "sha256-PomzPYtLEDx0mjTTidfp9dlvnW4mcVIka5AekPNYU2g=";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "trillian";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-DFSG67MMpGzTlvQlW9DttLqqDkS8d8wMkeOlLQuElxU=";
-+    sha256 = "sha256-QOR98Xpf2iwGpqzEuB58gMsbYITiksMX4JmfqiKjeVw=";
-   };
- 
-   subPackages = [
+Closed without merging.
