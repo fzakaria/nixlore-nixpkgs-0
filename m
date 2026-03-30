@@ -1,17 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] easyeffects: fix wrapper for non-gnome environments
-Date: Mon, 30 Mar 2026 15:25:47 +0000
-Message-ID: <504994.r4031420575@nixpkgs.nixlore.dev>
-In-Reply-To: <504994@nixpkgs.nixlore.dev>
-References: <504994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 30 Mar 2026 15:28:15 +0000
+Message-ID: <504935.c4155931101@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994#pullrequestreview-4031420575
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4155931101
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+No blockers for Dhall
