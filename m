@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shelfmark: init at 1.2.0, add NixOS module and test
-Date: Mon, 30 Mar 2026 01:47:05 +0000
-Message-ID: <498942.rc3007149284@nixpkgs.nixlore.dev>
-In-Reply-To: <498942.patch.a469aa29b0e2@nixpkgs.nixlore.dev>
-References: <498942@nixpkgs.nixlore.dev> <498942.patch.a469aa29b0e2@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 02:00:01 +0000
+Message-ID: <498942.rc3007170833@nixpkgs.nixlore.dev>
+In-Reply-To: <498942.rc3007149284@nixpkgs.nixlore.dev>
+References: <498942@nixpkgs.nixlore.dev> <498942.rc3007149284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r3007149284
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498942#discussion_r3007170833
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      makeWrapper ${gunicornScript} $out/bin/shelfmark \
 
-Now that I read it again, why not
-```suggestion
-      makeWrapper ${python3Packages.python.interpreter} $out/bin/shelfmark \
-        --add-flags "-m gunicorn.app.wsgiapp --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker ..."
-```
+Okay, I've moved the whole script inline.
