@@ -1,46 +1,58 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inlyne: fix build on linux
-Date: Mon, 30 Mar 2026 18:29:52 +0000
-Message-ID: <505067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inlyne: fix build on linux
+Date: Mon, 30 Mar 2026 18:29:53 +0000
+Message-ID: <505067.patch.e438f4724e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <505067@nixpkgs.nixlore.dev>
+References: <505067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505067/commits/e438f4724e8c3c379d9cd0dbdec26a13f170e34c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505067
-base-commit: 10254dfa93eef150de1f546f9c23299a69cc9afa
+ pkgs/by-name/in/inlyne/package.nix          |  7 ++++++-
+ pkgs/by-name/in/inlyne/update-metrics.patch | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/in/inlyne/update-metrics.patch
+
+diff --git a/pkgs/by-name/in/inlyne/package.nix b/pkgs/by-name/in/inlyne/package.nix
+index bef78dac84be..5c56664215a4 100644
+--- a/pkgs/by-name/in/inlyne/package.nix
++++ b/pkgs/by-name/in/inlyne/package.nix
+@@ -30,7 +30,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-ueE1NKbCMBUBrrdsHkwZ5Yv6LD3tQL3ZAk2O4xoYOcw=";
+   };
+ 
+-  cargoHash = "sha256-jSUqpryUgOL0qo0gbbH4s24krrPsLOSNc6FQUEUeeUQ=";
++  cargoHash = "sha256-6TwMZNYvW1bBE+9PJUXQxP5Uz7VYsjyLabmaxcX9Mbk=";
++
++  cargoPatches = [
++    # update metrics dependency to fix Rust 1.94 compatibility
++    ./update-metrics.patch
++  ];
+ 
+   nativeBuildInputs = [
+     installShellFiles
+diff --git a/pkgs/by-name/in/inlyne/update-metrics.patch b/pkgs/by-name/in/inlyne/update-metrics.patch
+new file mode 100644
+index 000000000000..7bfc10569354
+--- /dev/null
++++ b/pkgs/by-name/in/inlyne/update-metrics.patch
+@@ -0,0 +1,14 @@
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -2409,9 +2409,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "metrics"
++-version = "0.24.0"
+++version = "0.24.3"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "8ae428771d17306715c5091d446327d1cfdedc82185c65ba8423ab404e45bf10"
+++checksum = "5d5312e9ba3771cfa961b585728215e3d972c950a3eed9252aa093d6301277e8"
++ dependencies = [
++  "ahash 0.8.11",
++  "portable-atomic",
