@@ -1,75 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/76] python3Packages.universal-silabs-flasher: 0.1.3 -> 1.0.3
-Date: Mon, 30 Mar 2026 05:26:54 +0000
-Message-ID: <504899.patch.9e548e98638a@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/76] python3Packages.victron-ble-ha-parser: 0.6.2 -> 0.6.3
+Date: Mon, 30 Mar 2026 05:26:55 +0000
+Message-ID: <504899.patch.7f3df3dc4251@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/9e548e98638a6a072a16b39757eef2a46f27e0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/7f3df3dc42511d544f7163c178c2af9c911833f2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/universal-silabs-flasher/compare/v0.1.3...v1.0.3
+Diff: https://github.com/rajlaud/victron-ble-ha-parser/compare/v0.6.2...v0.6.3
 
-Changelog: https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v1.0.3
+Changelog: https://github.com/rajlaud/victron-ble-ha-parser/releases/tag/v0.6.3
 ---
- .../universal-silabs-flasher/default.nix             | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/victron-ble-ha-parser/default.nix      | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 9b2a23664e2b..6b8275cec207 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -14,26 +14,26 @@
-   crc,
-   gpiod,
-   pyserial-asyncio-fast,
-+  tqdm,
-   typing-extensions,
-   zigpy,
- 
-   # tests
-+  aioresponses,
-   pytestCheckHook,
-   pytest-asyncio,
--  pytest-mock,
--  pytest-timeout,
- }:
+diff --git a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+index 9b33483ae634..e8cd7406c3d8 100644
+--- a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
++++ b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+@@ -10,22 +10,18 @@
  
  buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "0.1.3";
-+  version = "1.0.3";
+   pname = "victron-ble-ha-parser";
+-  version = "0.6.2";
++  version = "0.6.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
+     owner = "rajlaud";
+     repo = "victron-ble-ha-parser";
      tag = "v${version}";
--    hash = "sha256-VBMxm953xp0qt4MIfOSjFNQu2jOh52uQ9Zz94NWy3dY=";
-+    hash = "sha256-6rdWi+un85YWSann2zHFFnWvAZF6V8wXBP1VunaiZMo=";
+-    hash = "sha256-CwixmpjLxZX858u/JRt6UtJQNh8wFAZd9g/xgqZzrEs=";
++    hash = "sha256-wSkTIX1TTP2geU7bgsdJj6Nv5SIGgd6k84G7tRCo3O0=";
    };
  
-   postPatch = ''
-@@ -50,16 +50,16 @@ buildPythonPackage rec {
-     coloredlogs
-     crc
-     pyserial-asyncio-fast
-+    tqdm
-     typing-extensions
-     zigpy
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux) [ gpiod ];
+   build-system = [ setuptools ];
  
-   nativeCheckInputs = [
-+    aioresponses
-     pytestCheckHook
-     pytest-asyncio
--    pytest-mock
--    pytest-timeout
-   ];
- 
-   disabledTests = [
+-  pythonRelaxDeps = [
+-    "victron-ble"
+-  ];
+-
+   dependencies = [
+     bluetooth-sensor-state-data
+     sensor-state-data
