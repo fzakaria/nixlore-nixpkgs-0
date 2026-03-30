@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msolve: guard SIMD instructions
-Date: Mon, 30 Mar 2026 00:17:46 +0000
-Message-ID: <504843.merged.1774829866@nixpkgs.nixlore.dev>
-In-Reply-To: <504843@nixpkgs.nixlore.dev>
-References: <504843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: fix matrix for azban
+Date: Mon, 30 Mar 2026 00:23:37 +0000
+Message-ID: <504846.c4151423700@nixpkgs.nixlore.dev>
+In-Reply-To: <504846@nixpkgs.nixlore.dev>
+References: <504846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504843
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504846#issuecomment-4151423700
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a977b683fb714d2a10ff719633dc1094de4cc79b.
+Thanks @bobby285271
