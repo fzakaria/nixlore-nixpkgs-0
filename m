@@ -1,19 +1,15 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: 2.12.6 -> 2.14.0
-Date: Mon, 30 Mar 2026 10:26:05 +0000
-Message-ID: <504551.r4029573275@nixpkgs.nixlore.dev>
-In-Reply-To: <504551@nixpkgs.nixlore.dev>
-References: <504551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: add kasifrasi as maintainer
+Date: Mon, 30 Mar 2026 11:44:26 +0000
+Message-ID: <504520.merged.1774871066@nixpkgs.nixlore.dev>
+In-Reply-To: <504520@nixpkgs.nixlore.dev>
+References: <504520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504551#pullrequestreview-4029573275
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504520
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The license was also updated!
-
-* https://github.com/r-ryantm/nixpkgs/pull/15
+Merged into master as d86da6ff1a3db2d1e667684c6f34c21896767b3e.
