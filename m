@@ -1,27 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 22:39:50 +0000
-Message-ID: <504873.rc3012539545@nixpkgs.nixlore.dev>
-In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
+Date: Mon, 30 Mar 2026 22:45:01 +0000
+Message-ID: <505029.c4158621030@nixpkgs.nixlore.dev>
+In-Reply-To: <505029@nixpkgs.nixlore.dev>
+References: <505029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3012539545
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#issuecomment-4158621030
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  ];
-> +
-> +  # The untrusted user that jai uses for strict sandboxes
-> +  jaiUser = "jai";
-> +
-> +  configureFlags = [ "--with-untrusted-user=${finalAttrs.jaiUser}" ];
-> +
-> +  meta = {
+> Unfortunately no, 7.5 is not supported. And <9.0 support is best-effort.
 
-Set [`mainProgram = "jai"`](https://nixos.org/manual/nixpkgs/stable/#var-meta-mainProgram).
+Then default to torch.cudaCap minus 7.5?
