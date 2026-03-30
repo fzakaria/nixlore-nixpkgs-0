@@ -1,68 +1,57 @@
-From: "Daste" <stefankar1000@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prisma_7, prisma-engines_7: 7.5.0 -> 7.6.0
-Date: Mon, 30 Mar 2026 17:01:28 +0000
-Message-ID: <505051.patch.415730d7fa98@nixpkgs.nixlore.dev>
-In-Reply-To: <505051@nixpkgs.nixlore.dev>
-References: <505051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkrunfw: 5.1.0 -> 5.3.0, libkrun: 1.17.0 -> 1.17.4
+Date: Mon, 30 Mar 2026 17:04:39 +0000
+Message-ID: <505042.c4156645630@nixpkgs.nixlore.dev>
+In-Reply-To: <505042@nixpkgs.nixlore.dev>
+References: <505042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505051/commits/415730d7fa98556df3a1ce62a9ef0dfcffce012e
-X-GitHub-Login: Daste745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505042#issuecomment-4156645630
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prisma-engines_7/package.nix | 4 ++--
- pkgs/by-name/pr/prisma_7/package.nix         | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
-index 743cdf5ae40c..ffe7c96cb2d8 100644
---- a/pkgs/by-name/pr/prisma-engines_7/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
-@@ -11,13 +11,13 @@
- # function correctly.
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prisma-engines_7";
--  version = "7.5.0";
-+  version = "7.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma-engines";
-     tag = finalAttrs.version;
--    hash = "sha256-1hvIgTqqCN20VQny/4rTr2d5LP0Tt9lYa8ugsIY0CqY=";
-+    hash = "sha256-NMoAaiTa68i51lR6iMCyHyCAsFuuhPx2+tHFSSoqWqA=";
-   };
- 
-   cargoHash = "sha256-uiFvzxwVJXCW9LUDFRC6ZkzSa7LQk+9ZJcaJw8mrBX4=";
-diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
-index 096497edfe48..9a7933347494 100644
---- a/pkgs/by-name/pr/prisma_7/package.nix
-+++ b/pkgs/by-name/pr/prisma_7/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prisma_7";
--  version = "7.5.0";
-+  version = "7.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma";
-     tag = finalAttrs.version;
--    hash = "sha256-afUbvr3O4ipw2e+SSFpTsE4YCP32M48YepRYI+gs++Y=";
-+    hash = "sha256-BesX2ySfgew6+9Q6fnhZ8gMnnxh4D4fefaA5BhehlHE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-g++JoJ4UnLdfSyFBYZyx1vzcpPRe7FTIdpCjNuGhDeY=";
-+    hash = "sha256-ZOpNt+W5b1troicfkCi4wCCDtwhTB4VlPgxYMZetcs0=";
-   };
- 
-   patchPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505042`
+Commit: [`f7402854717e287d2405933d7a3d478d9f9ba4e9`](https://github.com/NixOS/nixpkgs/commit/f7402854717e287d2405933d7a3d478d9f9ba4e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7402854717e287d2405933d7a3d478d9f9ba4e9..pull/505042/head))
+Merge: [`6d57004b7027aec5bb47fb693d91402d537d721f`](https://github.com/NixOS/nixpkgs/commit/6d57004b7027aec5bb47fb693d91402d537d721f)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23755627207
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- krunvm
+- libkrun
+- libkrun-sev
+- libkrun-sev.dev
+- libkrun-tdx
+- libkrun-tdx.dev
+- libkrun.dev
+- libkrunfw
+- muvm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- krunvm
+- libkrun
+- libkrun.dev
+- libkrunfw
+- muvm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
