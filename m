@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.hell: unbreak
-Date: Mon, 30 Mar 2026 07:48:41 +0000
-Message-ID: <504836.closed.1774856921@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 07:48:44 +0000
+Message-ID: <504836.reopened.1774856924@nixpkgs.nixlore.dev>
 In-Reply-To: <504836@nixpkgs.nixlore.dev>
 References: <504836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
