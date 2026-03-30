@@ -1,38 +1,53 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actool: 1.3.0 -> 1.3.2
+Subject: [PATCH 00/76] home-assistant: 2026.3.4 -> 2026.4.0
 Date: Mon, 30 Mar 2026 05:26:19 +0000
-Message-ID: <504838.c4152323934@nixpkgs.nixlore.dev>
-In-Reply-To: <504838@nixpkgs.nixlore.dev>
-References: <504838@nixpkgs.nixlore.dev>
+Message-ID: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504838#issuecomment-4152323934
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result (local `aarch64-darwin`)
+https://www.home-assistant.io/blog/2026/04/01/release-20264/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+closes https://github.com/NixOS/nixpkgs/pull/505163
+closes https://github.com/NixOS/nixpkgs/pull/495670
+closes https://github.com/NixOS/nixpkgs/pull/504876
+closes https://github.com/NixOS/nixpkgs/pull/505569
 
-Command: `nixpkgs-review pr 504838`
-Commit: `49decf88a822ff5b43b7e56a1fc2b5c1f686ae4d`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- actool
-- actool.dist
-- element-desktop
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- actool
-- actool.dist
-- element-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/504899
+base-commit: e7e1c11187440f292fcc314613d60cbaae0778e8
