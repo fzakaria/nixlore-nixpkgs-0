@@ -1,72 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/76] python3Packages.aiotedee: 0.2.27 -> 0.3.0
-Date: Mon, 30 Mar 2026 05:26:21 +0000
-Message-ID: <504899.patch.e753018af739@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/76] python3Packages.aiomealie: 1.2.1 -> 1.2.2
+Date: Mon, 30 Mar 2026 05:26:22 +0000
+Message-ID: <504899.patch.3e22b087da62@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/e753018af73996344e1e397a26e054f551a2cc96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/3e22b087da62f086a01178440f163db70344aad3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/aiotedee/compare/v0.2.27...v0.3.0
-
-Changelog: https://github.com/zweckj/aiotedee/releases/tag/v0.3.0
 ---
- .../python-modules/aiotedee/default.nix       | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiomealie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiotedee/default.nix b/pkgs/development/python-modules/aiotedee/default.nix
-index 51e9fa355e31..e1493f5d2261 100644
---- a/pkgs/development/python-modules/aiotedee/default.nix
-+++ b/pkgs/development/python-modules/aiotedee/default.nix
-@@ -1,31 +1,41 @@
- {
-   lib,
-   aiohttp,
-+  aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  mashumaro,
-+  pytest-asyncio,
-+  pytestCheckHook,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index 77cd080a7e08..fbff112528b5 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -17,14 +17,14 @@
  
- buildPythonPackage rec {
-   pname = "aiotedee";
--  version = "0.2.27";
-+  version = "0.3.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "aiomealie";
+-  version = "1.2.1";
++  version = "1.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "aiotedee";
-     tag = "v${version}";
--    hash = "sha256-yN5v/kZ3oX3HYqgQR33gyCkGkHaAdPpP1Q9Q0eavJJs=";
-+    hash = "sha256-0+wUQRsMb9y8XUwwUX3exIzkaAFLYNUpsAr0MgnkMIo=";
+     owner = "joostlek";
+     repo = "python-mealie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TwzE5GAP4DNxj3DZdu83eSobcYYbrOn9tPb+8904a/8=";
++    hash = "sha256-2244R2r+b08UG58Amd94Dsn6d59oAiJLL6jOd4ZOqro=";
    };
  
-   build-system = [ setuptools ];
- 
--  dependencies = [ aiohttp ];
-+  dependencies = [
-+    aiohttp
-+    mashumaro
-+  ];
- 
-   pythonImportsCheck = [ "aiotedee" ];
- 
--  # Module has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   meta = {
-     description = "Module to interact with Tedee locks";
+   build-system = [ poetry-core ];
