@@ -1,75 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/76] python3Packages.infrared-protocols: init at 1.1.0
-Date: Mon, 30 Mar 2026 05:26:35 +0000
-Message-ID: <504899.patch.392ae78a10a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/76] python3Packages.bleak-retry-connector: 4.5.0 -> 4.6.0
+Date: Mon, 30 Mar 2026 05:26:36 +0000
+Message-ID: <504899.patch.6e86f14c742c@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/392ae78a10a78ff775dbbed1af04c43f5a8e1939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/6e86f14c742c2d764e5ae7ab6683fb890a40ba25
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../infrared-protocols/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/infrared-protocols/default.nix
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/v4.5.0...v4.6.0
 
-diff --git a/pkgs/development/python-modules/infrared-protocols/default.nix b/pkgs/development/python-modules/infrared-protocols/default.nix
-new file mode 100644
-index 000000000000..a76c6f7bc8fe
---- /dev/null
-+++ b/pkgs/development/python-modules/infrared-protocols/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "infrared-protocols";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "home-assistant-libs";
-+    repo = "infrared-protocols";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Sw9N8vdmdR13itUtx3Vcmc0DJN8IcIub+mzEWms/fpE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "infrared_protocols" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/home-assistant-libs/infrared-protocols/releases/tag/${finalAttrs.src.tag}";
-+    description = "Library to decode and encode infrared signals";
-+    homepage = "https://github.com/home-assistant-libs/infrared-protocols";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba92ec60036e..d104d96fd7b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7529,6 +7529,8 @@ self: super: with self; {
+Changelog: https://github.com/Bluetooth-Devices/bleak-retry-connector/releases/tag/v4.6.0
+---
+ .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index 2213d3d9c737..d9922f1a4d0e 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -14,14 +14,14 @@
  
-   inform = callPackage ../development/python-modules/inform { };
+ buildPythonPackage rec {
+   pname = "bleak-retry-connector";
+-  version = "4.5.0";
++  version = "4.6.0";
+   pyproject = true;
  
-+  infrared-protocols = callPackage ../development/python-modules/infrared-protocols { };
-+
-   ingredient-parser-nlp = callPackage ../development/python-modules/ingredient-parser-nlp { };
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "bleak-retry-connector";
+     tag = "v${version}";
+-    hash = "sha256-aGk5wNrQ8ti2qu1FxmOqPtDpivm5DRaKvwzDNz9rFmQ=";
++    hash = "sha256-wUfIP0UHL60AAq38j4Kc2enTccdhT7aaSrXWJ1y5+7I=";
+   };
  
-   iniconfig = callPackage ../development/python-modules/iniconfig { };
+   build-system = [ poetry-core ];
