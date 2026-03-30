@@ -1,50 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/76] python3Packages.victron-ble-ha-parser: 0.6.2 -> 0.6.3
-Date: Mon, 30 Mar 2026 05:26:55 +0000
-Message-ID: <504899.patch.7f3df3dc4251@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/76] python3Packages.zigpy: 1.1.1 -> 1.2.2
+Date: Mon, 30 Mar 2026 05:26:56 +0000
+Message-ID: <504899.patch.e3847feb8383@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/7f3df3dc42511d544f7163c178c2af9c911833f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/e3847feb83837992578756b263c72c5642beabc0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rajlaud/victron-ble-ha-parser/compare/v0.6.2...v0.6.3
+Diff: https://github.com/zigpy/zigpy/compare/1.1.1...1.2.2
 
-Changelog: https://github.com/rajlaud/victron-ble-ha-parser/releases/tag/v0.6.3
+Changelog: https://github.com/zigpy/zigpy/releases/tag/1.2.2
 ---
- .../python-modules/victron-ble-ha-parser/default.nix      | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
-index 9b33483ae634..e8cd7406c3d8 100644
---- a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
-+++ b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
-@@ -10,22 +10,18 @@
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index d82ef94cfa61..f6f0f32b18c1 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "victron-ble-ha-parser";
--  version = "0.6.2";
-+  version = "0.6.3";
+   pname = "zigpy";
+-  version = "1.1.1";
++  version = "1.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "rajlaud";
-     repo = "victron-ble-ha-parser";
-     tag = "v${version}";
--    hash = "sha256-CwixmpjLxZX858u/JRt6UtJQNh8wFAZd9g/xgqZzrEs=";
-+    hash = "sha256-wSkTIX1TTP2geU7bgsdJj6Nv5SIGgd6k84G7tRCo3O0=";
+     owner = "zigpy";
+     repo = "zigpy";
+     tag = version;
+-    hash = "sha256-/KbWpXo+IsK2AdPN18aNorVtvcFHFx/Igg/0Mn8NsRM=";
++    hash = "sha256-xCgQJYZJTjt81RC6rLb5hEyauJD3qxMK5TXTxTgXwT4=";
    };
  
-   build-system = [ setuptools ];
- 
--  pythonRelaxDeps = [
--    "victron-ble"
--  ];
--
-   dependencies = [
-     bluetooth-sensor-state-data
-     sensor-state-data
+   postPatch = ''
