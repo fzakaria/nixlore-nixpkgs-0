@@ -1,48 +1,153 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
-Date: Mon, 30 Mar 2026 15:28:49 +0000
-Message-ID: <505029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deep-ep: init at 1.2.1
+Date: Mon, 30 Mar 2026 15:28:50 +0000
+Message-ID: <505029.patch.fb9f4fc9ddbf@nixpkgs.nixlore.dev>
+In-Reply-To: <505029@nixpkgs.nixlore.dev>
+References: <505029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029/commits/fb9f4fc9ddbf92119939c0dc2812082ef8e05ecd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [DeepEP](https://github.com/deepseek-ai/DeepEP), a communication library tailored for Mixture-of-Experts (MoE) and expert parallelism (EP).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505029
-base-commit: 389a39c40e0368903aef0db781807bb9f6bced8b
+ .../python-modules/deep-ep/default.nix        | 114 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 116 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deep-ep/default.nix
+
+diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+new file mode 100644
+index 000000000000..a26eafdd22e9
+--- /dev/null
++++ b/pkgs/development/python-modules/deep-ep/default.nix
+@@ -0,0 +1,114 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  torch,
++  setuptools,
++
++  # env
++  symlinkJoin,
++  cudaPackages,
++
++  # buildInputs
++  pybind11,
++  rdma-core,
++
++  config,
++  cudaCapabilities ? torch.cudaCapabilities,
++  cudaSupport ? config.cudaSupport,
++}:
++let
++  inherit (lib)
++    getBin
++    getInclude
++    ;
++
++  minSupportedCudaCapability = "8.0"; # build fails with 7.5
++
++  minCudaCapability = builtins.head (
++    builtins.sort (a: b: builtins.compareVersions a b < 0) cudaCapabilities
++  );
++
++  cudaCapabilities' =
++    if lib.versionOlder minCudaCapability minSupportedCudaCapability then
++      throw ''
++        CUDA capability "${minCudaCapability}" from `cudaCapabilities` is incompatible with DeepEP.
++        Only CUDA capabilities must be "${minSupportedCudaCapability}" or newer.
++        Build `python3Packages.deep-ep` with a compatible `cudaCapabilities` list.
++      ''
++    else
++      cudaCapabilities;
++
++  disableSm90Features = lib.versionOlder minCudaCapability "9.0";
++in
++buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
++  pname = "deep-ep";
++  version = "1.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "deepseek-ai";
++    repo = "DeepEP";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xURR3uBAwKjDTNEG9p/vRRhH4Ldiz/u6kD/a+DPn5/Q=";
++  };
++
++  build-system = [
++    setuptools
++    torch
++  ];
++
++  env = lib.optionalAttrs cudaSupport (
++    {
++      TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep " " cudaCapabilities'}";
++
++      DISABLE_SM90_FEATURES =
++        if disableSm90Features then
++          lib.warn ''
++            python3Packages.deepep: Disabling SM90 features as the provided `cudaCapabilities` list include '${minCudaCapability}'
++          '' "1"
++        else
++          "0";
++
++      CUDA_HOME = symlinkJoin {
++        name = "cuda-redist";
++        paths = with cudaPackages; [
++          (getBin cuda_nvcc)
++
++          (getInclude cuda_cccl) # <nv/target>
++          (getInclude cuda_cudart) # cuda_runtime.h
++          (getInclude libcublas) # cublas_v2.h
++          (getInclude libcusolver) # cusolverDn.h
++          (getInclude libcusparse) # cusparse.h
++        ];
++      };
++    }
++
++    # nvshmem must be disabled (unsetting NVSHMEM_DIR) when supporting <9.0 capabilities
++    # https://github.com/deepseek-ai/DeepEP/blob/v1.2.1/setup.py#L65
++    // lib.optionalAttrs (!disableSm90Features) {
++      NVSHMEM_DIR = (getInclude cudaPackages.libnvshmem).outPath;
++    }
++  );
++
++  buildInputs = [
++    pybind11
++    rdma-core
++  ];
++
++  pythonImportsCheck = [ "deep_ep" ];
++
++  # Tests check internode communications which is not possible in the sandbox
++  doCheck = false;
++
++  meta = {
++    description = "Efficient expert-parallel communication library";
++    homepage = "https://github.com/deepseek-ai/DeepEP";
++    changelog = "https://github.com/deepseek-ai/DeepEP/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    broken = !cudaSupport;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 115f36295c15..fc5a11fe7acb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3756,6 +3756,8 @@ self: super: with self; {
+ 
+   deep-chainmap = callPackage ../development/python-modules/deep-chainmap { };
+ 
++  deep-ep = callPackage ../development/python-modules/deep-ep { };
++
+   deep-translator = callPackage ../development/python-modules/deep-translator { };
+ 
+   deepdiff = callPackage ../development/python-modules/deepdiff { };
