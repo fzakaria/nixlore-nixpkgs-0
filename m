@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openboard: 1.7.6 -> 1.7.7
-Date: Mon, 30 Mar 2026 09:43:00 +0000
-Message-ID: <504943.patch.b94d72d6caed@nixpkgs.nixlore.dev>
-In-Reply-To: <504943@nixpkgs.nixlore.dev>
-References: <504943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.ExtLib:_0.13.0_=E2=86=92_0.13.1?=
+Date: Mon, 30 Mar 2026 09:43:57 +0000
+Message-ID: <504908.merged.1774863837@nixpkgs.nixlore.dev>
+In-Reply-To: <504908@nixpkgs.nixlore.dev>
+References: <504908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504943/commits/b94d72d6caed37af077c19f3ad4bfef8cad1722d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504908
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openboard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/openboard/package.nix b/pkgs/by-name/op/openboard/package.nix
-index 34264ff9a92f..c68a6034eb91 100644
---- a/pkgs/by-name/op/openboard/package.nix
-+++ b/pkgs/by-name/op/openboard/package.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openboard";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "OpenBoard-org";
-     repo = "OpenBoard";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Jx6UKPOkFucmeeWx3XR0p2bAvRG6VNlVGU/YNLu4NEY=";
-+    hash = "sha256-MjUbfv+3o3f4qsLPxLDeUn+/h5YupMMhC/SecwmCR8Q=";
-   };
- 
-   postPatch = ''
+Merged into master as f8dc457643e46830c850cab9e451ab3bbfbbee1b.
