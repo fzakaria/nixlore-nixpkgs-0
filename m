@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 30 Mar 2026 15:25:33 +0000
-Message-ID: <504935.c4155908890@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] easyeffects: fix wrapper for non-gnome environments
+Date: Mon, 30 Mar 2026 15:25:37 +0000
+Message-ID: <504994.c4155909313@nixpkgs.nixlore.dev>
+In-Reply-To: <504994@nixpkgs.nixlore.dev>
+References: <504994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4155908890
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994#issuecomment-4155909313
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm also looking at removing a big chunk of KF5 stuff, now that its biggest dependent (Krita) is switched to Qt6.
+## `nixpkgs-review` result
 
-which is still considered beta https://github.com/KDE/krita/blob/c77025f8658e80a8b00142502e4f99c97d0426af/CMakeLists.txt#L389-L392 and they ask to not ship it, yet. https://github.com/KDE/krita/blob/c77025f8658e80a8b00142502e4f99c97d0426af/CMakeLists.txt#L367-L370
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Lets see how that evolves and how stable it will be until Mai.
+Command: `nixpkgs-review pr 504994`
+Commit: `1ebe3e0abcbfc20d53c0867ea2c70db94d35d7f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
