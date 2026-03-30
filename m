@@ -1,50 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/76] home-assistant-custom-components.browser-mod: 2.10.0 -> 2.10.2
-Date: Mon, 30 Mar 2026 05:27:11 +0000
-Message-ID: <504899.patch.95ae0cc335ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/76] home-assistant-custom-components.elegoo_printer: 2.7.5 -> 2.8.0
+Date: Mon, 30 Mar 2026 05:27:12 +0000
+Message-ID: <504899.patch.7389d232def9@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/95ae0cc335ff52cc0db92b263d05006e67c6bb35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/7389d232def975b1fd9da1ccf7d33660e3495f40
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thomasloven/hass-browser_mod/compare/v2.10.0...v2.10.2
+Diff: https://github.com/danielcherubini/elegoo-homeassistant/compare/v2.7.5...v2.8.0
 
-Changelog: https://github.com/thomasloven/hass-browser_mod/blob/v2.10.2/CHANGELOG.md
+Changelog: https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v2.8.0
 ---
- .../custom-components/browser-mod/package.nix               | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-components/elegoo_printer/package.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-index c63b895025d2..3fa321bee017 100644
---- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+index 75fdcff27b0f..8fe569af652e 100644
+--- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+@@ -19,13 +19,13 @@
  buildHomeAssistantComponent rec {
-   owner = "thomasloven";
-   domain = "browser_mod";
--  version = "2.10.0";
-+  version = "2.10.2";
+   owner = "danielcherubini";
+   domain = "elegoo_printer";
+-  version = "2.7.5";
++  version = "2.8.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hass-browser_mod";
+     owner = "danielcherubini";
+     repo = "elegoo-homeassistant";
      tag = "v${version}";
--    hash = "sha256-83cwjgS4JsqZrf8sNXz6wjJOF5pGrmOZko+UfMgn70Q=";
-+    hash = "sha256-GUYQlydFxifMR/ASJCTIfMBKh3lrB8lNDqJvHa/eVHs=";
+-    hash = "sha256-kZ5RzK/NbW8yysBKmmAWju41lao1leiHJsFQuheX93c=";
++    hash = "sha256-JyAgBPaj7BQNn+qhBRZPDw0HypRxpBKGvAuKfQk/bn4=";
    };
  
-   nativeBuildInputs = [
-@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-JFfoqhFt1JEM4SsRkJg13QRPsjukUPs5iKpSx6Nvgzs=";
-+    hash = "sha256-ZLWBi1EmqC1MD0O4ZQpie6IRHl6S+qGHhwonvjKGCqo=";
-   };
- 
-   npmBuildScript = "build";
+   dependencies = [
