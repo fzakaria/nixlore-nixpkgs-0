@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnutar: enable strictDeps, cleanup
-Date: Mon, 30 Mar 2026 18:38:07 +0000
-Message-ID: <503199.merged.1774895887@nixpkgs.nixlore.dev>
-In-Reply-To: <503199@nixpkgs.nixlore.dev>
-References: <503199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.4.4 -> 1.5.1
+Date: Mon, 30 Mar 2026 19:02:08 +0000
+Message-ID: <503288.c4157441262@nixpkgs.nixlore.dev>
+In-Reply-To: <503288@nixpkgs.nixlore.dev>
+References: <503288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503199
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503288#issuecomment-4157441262
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 04003da44db5e769db31609708a2d8d43a3f0df6.
+superseded by
+- #505056
