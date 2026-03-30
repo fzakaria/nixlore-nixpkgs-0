@@ -1,37 +1,50 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] BlockBlock: init at 2.4.2 [objective-see]
-Date: Mon, 30 Mar 2026 13:46:44 +0000
-Message-ID: <504997.c4155177564@nixpkgs.nixlore.dev>
-In-Reply-To: <504997@nixpkgs.nixlore.dev>
-References: <504997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.lua-rtoml: 0.2 -> 0.3
+Date: Mon, 30 Mar 2026 13:46:53 +0000
+Message-ID: <505007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504997#issuecomment-4155177564
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505007
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Noticed while etrying to bump luarocks-nix: the update would fail for lua-rtoml because the rockspec was renamed from 0.2 to 0.3 and thus could not be downloaded anymore.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I replaced the url with a sturdier one.
 
-Command: `nixpkgs-review pr 504997`
-Commit: [`4d3f63678245cdeb9b8c49a5b46d9dc994745ece`](https://github.com/NixOS/nixpkgs/commit/4d3f63678245cdeb9b8c49a5b46d9dc994745ece) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d3f63678245cdeb9b8c49a5b46d9dc994745ece..pull/504997/head))
-Merge: [`d00550b1bc5ab23160a77c1ab45906112f7c91f8`](https://github.com/NixOS/nixpkgs/commit/d00550b1bc5ab23160a77c1ab45906112f7c91f8)
+## Things done
 
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/23747816361
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- blockblock
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- blockblock
+GitHub: https://github.com/NixOS/nixpkgs/pull/505007
+base-commit: 877c92aed14f7355d93280fc095eaae6072b7b62
