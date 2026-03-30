@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 17.2.1 -> 18.1.0
-Date: Mon, 30 Mar 2026 15:49:42 +0000
-Message-ID: <504594.merged.1774885782@nixpkgs.nixlore.dev>
-In-Reply-To: <504594@nixpkgs.nixlore.dev>
-References: <504594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.1.50 -> 0.1.52
+Date: Mon, 30 Mar 2026 15:50:07 +0000
+Message-ID: <504974.r4031586289@nixpkgs.nixlore.dev>
+In-Reply-To: <504974@nixpkgs.nixlore.dev>
+References: <504974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504594
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504974#pullrequestreview-4031586289
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99ad14114e25575f696364e9f006768b66115420.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
