@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethercat: 1.6.8 -> 1.6.9
-Date: Mon, 30 Mar 2026 07:02:52 +0000
-Message-ID: <504912.patch.2e1499807f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <504912@nixpkgs.nixlore.dev>
-References: <504912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcdreforged: fix build
+Date: Mon, 30 Mar 2026 07:04:19 +0000
+Message-ID: <504572.rc3007936087@nixpkgs.nixlore.dev>
+In-Reply-To: <504572.rc3005758113@nixpkgs.nixlore.dev>
+References: <504572@nixpkgs.nixlore.dev> <504572.rc3005758113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504912/commits/2e1499807f8adc58629236d49c464c6abee23f06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#discussion_r3007936087
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/ethercat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+> @@ -38,28 +37,41 @@ buildPythonPackage rec {
+> [...]
+>      versionCheckHook
+>    ];
+> 
+> -  passthru.updateScript = nix-update-script { };
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace-fail 'ruamel.yaml~=0.17,<0.19' 'ruamel.yaml==${ruamel-yaml.version}'
+> +  '';
 
-diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
-index 197180f5639c..b0734d3a7745 100644
---- a/pkgs/by-name/et/ethercat/package.nix
-+++ b/pkgs/by-name/et/ethercat/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ethercat";
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   src = fetchFromGitLab {
-     owner = "etherlab.org";
-     repo = "ethercat";
-     tag = finalAttrs.version;
--    hash = "sha256-yIlaAjPNcA7yIiCe+2kwk5IHIkwUv8bTxK0H3hu91MI=";
-+    hash = "sha256-Msx0i1SAwlSMD3+vjGRNe36Yx9qdUYokVekGytZptqk=";
-   };
- 
-   separateDebugInfo = true;
+I'd also prefer `pythonRelaxDeps`, especially since with your current approach it's likely that the process of adding/removing patches will repeat in the future and it's meaningless as we can never always provide what upstream wants.
