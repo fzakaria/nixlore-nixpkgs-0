@@ -1,41 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/76] home-assistant-custom-components.ha_mcp_tools: 6.7.1 -> 7.2.0
-Date: Mon, 30 Mar 2026 05:27:14 +0000
-Message-ID: <504899.patch.26d0f42f0689@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/76] python3Packages.home-connect-async: 0.8.3 -> 0.8.5
+Date: Mon, 30 Mar 2026 05:27:15 +0000
+Message-ID: <504899.patch.7850e8a882a7@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/26d0f42f0689ef53584119e705c3420811563f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/7850e8a882a7ca5a21ee1593ee6a45530e9f7200
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/homeassistant-ai/ha-mcp/compare/v6.7.1...v7.2.0
-
-Changelog: https://github.com/homeassistant-ai/ha-mcp/releases/tag/v7.2.0
 ---
- .../home-assistant/custom-components/ha_mcp_tools/package.nix | 4 ++--
+ .../development/python-modules/home-connect-async/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-index 3b95b0649e0d..b4d17511ed30 100644
---- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "homeassistant-ai";
-   domain = "ha_mcp_tools";
--  version = "6.7.1";
-+  version = "7.2.0";
+diff --git a/pkgs/development/python-modules/home-connect-async/default.nix b/pkgs/development/python-modules/home-connect-async/default.nix
+index 283eae7a23a4..a149c84cbfd7 100644
+--- a/pkgs/development/python-modules/home-connect-async/default.nix
++++ b/pkgs/development/python-modules/home-connect-async/default.nix
+@@ -13,13 +13,13 @@
  
-   src = fetchFromGitHub {
-     owner = "homeassistant-ai";
-     repo = "ha-mcp";
-     tag = "v${version}";
--    hash = "sha256-CQbjPEtCos0Fi6aAaIWSRMCUQKmjYviYkvJZzbCZg6Y=";
-+    hash = "sha256-1SiWrrUSMU/Pe3vXZIPdUwpVhZM41avmjhO+PFLWmUE=";
+ buildPythonPackage rec {
+   pname = "home-connect-async";
+-  version = "0.8.3";
++  version = "0.8.5";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "home_connect_async";
+     inherit version;
+-    hash = "sha256-G+mHXNbqU0pgqpvGfKmn6CrwZOhRG76m57eHimgN17s=";
++    hash = "sha256-LiBBE9AiyMWipQKtHsOZ5rfqOgB75flrJYtU1oAw+hs=";
    };
  
-   passthru.updateScript = nix-update-script {
+   build-system = [
