@@ -1,13 +1,13 @@
-From: "aslibman" <aslibman@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bat: genericize shell init for bat-extras packages
-Date: Mon, 30 Mar 2026 01:51:06 +0000
-Message-ID: <504544.rc3007155862@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 01:52:39 +0000
+Message-ID: <504544.rc3007158515@nixpkgs.nixlore.dev>
 In-Reply-To: <504544.rc3007149424@nixpkgs.nixlore.dev>
 References: <504544@nixpkgs.nixlore.dev> <504544.rc3007149424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544#discussion_r3007155862
-X-GitHub-Login: aslibman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544#discussion_r3007158515
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          shell:
 > +          if shellInitFlags == null then
 
-Maybe I misunderstood [your comment](https://github.com/NixOS/nixpkgs/pull/504544#discussion_r3007035416) in the other thread, but I thought we wanted to remove the check from `bat.nix`, which would necessitate pushing the handling for no shell init code to the extras package itself.
+I don't mean that, I just don't understand what the purpose of `shellInitFlags` is.
