@@ -1,18 +1,16 @@
-From: "Awakened-Redstone" <Awakened-Redstone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Sun, 29 Mar 2026 22:09:33 +0000
-Message-ID: <485812.c4151186931@nixpkgs.nixlore.dev>
-In-Reply-To: <485812@nixpkgs.nixlore.dev>
-References: <485812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell: fix gnome-shell-portal-helper
+Date: Mon, 30 Mar 2026 13:06:08 +0000
+Message-ID: <485764.c4154904197@nixpkgs.nixlore.dev>
+In-Reply-To: <485764@nixpkgs.nixlore.dev>
+References: <485764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4151186931
-X-GitHub-Login: Awakened-Redstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485764#issuecomment-4154904197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I almost forgot, there is one package I wanted to ask if it could be tested for this PR
-`animeko` uses JBR, and the source repository uses Java 21. 
-
-I have a local branch holding the commit to fix it if it needs to stay on JBR 21.
+Successfully created backport PR for `release-25.11`:
+- #504990
