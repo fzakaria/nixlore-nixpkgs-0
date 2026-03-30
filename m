@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.0.2 -> 1.1.0
-Date: Mon, 30 Mar 2026 06:58:47 +0000
-Message-ID: <503302.c4152722096@nixpkgs.nixlore.dev>
-In-Reply-To: <503302@nixpkgs.nixlore.dev>
-References: <503302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-bsblan: 5.1.2 -> 5.1.3
+Date: Mon, 30 Mar 2026 07:17:02 +0000
+Message-ID: <503482.closed.1774855022@nixpkgs.nixlore.dev>
+In-Reply-To: <503482@nixpkgs.nixlore.dev>
+References: <503482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503302#issuecomment-4152722096
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably not important—the nix code looks correct—but I wonder why the About dialog says version 1.2.0dev. Must be an upstream behavior.
-
-I don't use freecad personally, but could you please open an issue with upstream?
+Closed without merging.
