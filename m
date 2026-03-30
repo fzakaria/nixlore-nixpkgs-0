@@ -1,15 +1,47 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages_5.chickenEggs.{fuse,isaac,mdh,xlib}: fix build with gcc15
-Date: Mon, 30 Mar 2026 21:42:52 +0000
-Message-ID: <504810.merged.1774906972@nixpkgs.nixlore.dev>
-In-Reply-To: <504810@nixpkgs.nixlore.dev>
-References: <504810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
+Date: Mon, 30 Mar 2026 21:45:42 +0000
+Message-ID: <504949.c4158373979@nixpkgs.nixlore.dev>
+In-Reply-To: <504949@nixpkgs.nixlore.dev>
+References: <504949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504810
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#issuecomment-4158373979
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf511ff7b6b9cbc7d031c6920e6f74971530d85a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504949`
+Commit: [`3befe34462cb806fa6ab9dc146e90f8acd2e6a7e`](https://github.com/NixOS/nixpkgs/commit/3befe34462cb806fa6ab9dc146e90f8acd2e6a7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3befe34462cb806fa6ab9dc146e90f8acd2e6a7e..pull/504949/head))
+Merge: [`396bdf9e1fc10c9f24457458559547af7d6b2e16`](https://github.com/NixOS/nixpkgs/commit/396bdf9e1fc10c9f24457458559547af7d6b2e16)
+
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23769122172
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gnome-plots
+- gnome-plots.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gnome-plots
+- gnome-plots.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
