@@ -1,27 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
+Subject: [PATCH 1/1] cyrus-imapd: 3.12.1 -> 3.12.2
 Date: Mon, 30 Mar 2026 01:08:12 +0000
-Message-ID: <504588.rc3007089905@nixpkgs.nixlore.dev>
-In-Reply-To: <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
-References: <504588@nixpkgs.nixlore.dev> <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
+Message-ID: <504851.patch.7636ad0e609a@nixpkgs.nixlore.dev>
+In-Reply-To: <504851@nixpkgs.nixlore.dev>
+References: <504851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3007089905
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504851/commits/7636ad0e609a33c3c237e50683ae62164066a474
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +          "--prefix PATH : ${lib.makeBinPath [ kakoune ]}"
-> +        ]
-> +        ++ lib.optionals (withGui && stdenvNoCC.hostPlatform.isLinux) [
-> +          "--prefix LD_LIBRARY_PATH : ${
-> +            lib.makeLibraryPath [
-> +              vulkan-loader
-> +              wayland
-> +              libxkbcommon
+---
+ pkgs/by-name/cy/cyrus-imapd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I'm pretty sure that these need to be in `runtimeDependencies` instead.
+diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
+index 1850b328def1..8e95b5a449a5 100644
+--- a/pkgs/by-name/cy/cyrus-imapd/package.nix
++++ b/pkgs/by-name/cy/cyrus-imapd/package.nix
+@@ -66,13 +66,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cyrus-imapd";
+-  version = "3.12.1";
++  version = "3.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cyrusimap";
+     repo = "cyrus-imapd";
+     tag = "cyrus-imapd-${finalAttrs.version}";
+-    hash = "sha256-fwt8ierxM4bMp+ZfYINXUIcKNMnkTIWJTNWyv8GyX0c=";
++    hash = "sha256-zPEaxETzG4Aj8JYP/aZpN2xXrD+O22io/HzI4LK+s/o=";
+   };
+ 
+   nativeBuildInputs = [
