@@ -1,51 +1,59 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] beamPackages.expert: 0.1.0-rc.4 -> 0.1.0-rc.5
-Date: Mon, 30 Mar 2026 16:34:59 +0000
-Message-ID: <505045.patch.f9b4ebbd6bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] beamPackages.expert: 0.1.0-rc.5 -> 0.1.0-rc.6
+Date: Mon, 30 Mar 2026 16:35:00 +0000
+Message-ID: <505045.patch.fb94187d686f@nixpkgs.nixlore.dev>
 In-Reply-To: <505045@nixpkgs.nixlore.dev>
 References: <505045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505045/commits/f9b4ebbd6bfd357d106e4f8d060a63305607c6e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505045/commits/fb94187d686f46dbab88459d2bd392b6c3c9b6c6
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elixir-lang/expert/compare/v0.1.0-rc.4...v0.1.0-rc.5
+Diff: https://github.com/elixir-lang/expert/compare/v0.1.0-rc.5...v0.1.0-rc.6
 
-Changelog: https://github.com/elixir-lang/expert/blob/v0.1.0-rc.5/CHANGELOG.md
-(cherry picked from commit d075fb4ebe792e8dd8d8411b908f64260da1b2fa)
+Changelog: https://github.com/elixir-lang/expert/blob/v0.1.0-rc.6/CHANGELOG.md
+(cherry picked from commit e85e04f8aec3ebe28a5d45987f52b6890f819558)
 ---
- pkgs/development/beam-modules/expert/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/beam-modules/expert/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
-index 8448f51e6045..a04d967638eb 100644
+index a04d967638eb..e10ba9ec50a9 100644
 --- a/pkgs/development/beam-modules/expert/default.nix
 +++ b/pkgs/development/beam-modules/expert/default.nix
-@@ -6,13 +6,13 @@
+@@ -6,20 +6,20 @@
    fetchMixDeps,
  }:
  let
--  version = "0.1.0-rc.4";
-+  version = "0.1.0-rc.5";
+-  version = "0.1.0-rc.5";
++  version = "0.1.0-rc.6";
  
    src = fetchFromGitHub {
      owner = "elixir-lang";
      repo = "expert";
      tag = "v${version}";
--    hash = "sha256-DghNlNbGUTMX859Y9HYRowCXvAxZKJffodTzy94Mb5Q=";
-+    hash = "sha256-7e8zi3AFHESXyxTA0/YRmzR4L4tl19L0LHKaEM1l0P4=";
+-    hash = "sha256-7e8zi3AFHESXyxTA0/YRmzR4L4tl19L0LHKaEM1l0P4=";
++    hash = "sha256-w3jRpQLbigQVNuuPlyoOHp6wO0gPsgdR0kwHP6Zul6Y=";
    };
  
    engineDeps = fetchMixDeps {
-@@ -62,7 +62,7 @@ mixRelease rec {
+     pname = "mix-deps-expert-engine";
  
-   meta = {
-     homepage = "https://github.com/elixir-lang/expert";
--    changelog = "https://github.com/elixir-lang/expert/releases/tag/v${version}";
-+    changelog = "https://github.com/elixir-lang/expert/blob/v${version}/CHANGELOG.md";
-     description = "Official Elixir Language Server Protocol implementation";
-     longDescription = ''
-       Expert is the official language server implementation for the Elixir programming language.
+     inherit src version;
+-    hash = "sha256-PTyPLyo85N0BltX9oIRhHDGKgmNScb10N129wC8o6Q4=";
++    hash = "sha256-2QCaY4TlscRmklPQ897xjjree7N8cLl7O83syfqPmng=";
+ 
+     preConfigure = ''
+       cd apps/engine
+@@ -33,7 +33,7 @@ mixRelease rec {
+   mixFodDeps = fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-T5OSjoglZfQa1lMO2lOZJ7yWoyxf6m33rKGuy4zq2AE=";
++    hash = "sha256-Rx5O77UEIDKcCz967h/8z1MAdaw0syzvLG5JOSaqgLE=";
+ 
+     preConfigure = ''
+       cd apps/expert
