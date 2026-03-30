@@ -1,17 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hayagriva: add trespaul as maintainer
-Date: Mon, 30 Mar 2026 09:30:36 +0000
-Message-ID: <502492.r4029252935@nixpkgs.nixlore.dev>
-In-Reply-To: <502492@nixpkgs.nixlore.dev>
-References: <502492@nixpkgs.nixlore.dev>
+Subject: Re: gethostbyaddr and gethostbyaddr_r return invalid DNS hostnames
+Date: Mon, 30 Mar 2026 10:24:03 +0000
+Message-ID: <502536.c4153913380@nixpkgs.nixlore.dev>
+In-Reply-To: <502536@nixpkgs.nixlore.dev>
+References: <502536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502492#pullrequestreview-4029252935
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502536#issuecomment-4153913380
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
+will probably do so tonight, now that the fix got backported to 2.40.
