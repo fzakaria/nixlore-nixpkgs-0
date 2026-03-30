@@ -1,17 +1,28 @@
-From: "eriedaberrie" <eriedaberrie@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syncyomi: 1.1.4 -> 1.1.7
-Date: Mon, 30 Mar 2026 20:37:07 +0000
-Message-ID: <504447.r4033179512@nixpkgs.nixlore.dev>
-In-Reply-To: <504447@nixpkgs.nixlore.dev>
-References: <504447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: fetch upstream patch to allow gcc 14 with cuda 12.9
+Date: Mon, 30 Mar 2026 20:42:29 +0000
+Message-ID: <504339.c4158052532@nixpkgs.nixlore.dev>
+In-Reply-To: <504339@nixpkgs.nixlore.dev>
+References: <504339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504447#pullrequestreview-4033179512
-X-GitHub-Login: eriedaberrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504339#issuecomment-4158052532
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bisect claims that 1b84b0eca01ab624115a3de1a0ef1d40f3588c57 `python3Packages.torch: refactor passthru.tests` broke `python3Packages.torch-bin.tests` eval as:
 
-Reviewed-by: eriedaberrie <eriedaberrie@users.noreply.github.com>
+```
+$ nix-instantiate -A python3Packages.torch-bin.tests
+error:
+       … while calling the 'abort' builtin
+         at lib/customisation.nix:339:7:
+          338|     else
+          339|       abort "lib.customisation.callPackageWith: ${error}";
+             |       ^
+          340|
+
+       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "cudaSupport" at pkgs/development/python-modules/torch/tests/default.nix:10'
+```
