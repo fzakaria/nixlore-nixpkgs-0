@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: 13.0 -> 14.2
-Date: Mon, 30 Mar 2026 09:55:53 +0000
-Message-ID: <504948.patch.31eda81b18e6@nixpkgs.nixlore.dev>
-In-Reply-To: <504948@nixpkgs.nixlore.dev>
-References: <504948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust-physicalmodeling: 2.83.1 -> 2.85.5
+Date: Mon, 30 Mar 2026 10:00:37 +0000
+Message-ID: <504809.c4153773967@nixpkgs.nixlore.dev>
+In-Reply-To: <504809@nixpkgs.nixlore.dev>
+References: <504809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504948/commits/31eda81b18e67d44aa7fedaf9b18df76e01d6cc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504809#issuecomment-4153773967
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapraid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/pkgs/by-name/sn/snapraid/package.nix b/pkgs/by-name/sn/snapraid/package.nix
-index b280e5b6b68c..a6b2720d4088 100644
---- a/pkgs/by-name/sn/snapraid/package.nix
-+++ b/pkgs/by-name/sn/snapraid/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snapraid";
--  version = "13.0";
-+  version = "14.2";
- 
-   src = fetchFromGitHub {
-     owner = "amadvance";
-     repo = "snapraid";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IoK37ZXlMRLDPjzsLUqcfcu4asdstFJYgHc2wAg9lno=";
-+    hash = "sha256-IX1vvARLCJf/iK0TpE2d5cCdRWP2ou/n2gST/tp+fqs=";
-   };
- 
-   env.VERSION = finalAttrs.version;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
