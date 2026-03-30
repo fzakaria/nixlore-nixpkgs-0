@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust-physicalmodeling: 2.83.1 -> 2.85.5
-Date: Mon, 30 Mar 2026 10:06:04 +0000
-Message-ID: <504809.merged.1774865164@nixpkgs.nixlore.dev>
-In-Reply-To: <504809@nixpkgs.nixlore.dev>
-References: <504809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.26.3 -> 0.26.4
+Date: Mon, 30 Mar 2026 10:07:45 +0000
+Message-ID: <504941.r4029460071@nixpkgs.nixlore.dev>
+In-Reply-To: <504941@nixpkgs.nixlore.dev>
+References: <504941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504809
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504941#pullrequestreview-4029460071
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7a12b31049276dcccb94571d77af89c408e1a29.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
