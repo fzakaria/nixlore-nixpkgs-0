@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qcs-sdk-python: 0.21.22 -> 0.26.0
-Date: Mon, 30 Mar 2026 05:12:28 +0000
-Message-ID: <500086.merged.1774847548@nixpkgs.nixlore.dev>
-In-Reply-To: <500086@nixpkgs.nixlore.dev>
-References: <500086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 2.4.5 -> 2.4.6
+Date: Mon, 30 Mar 2026 06:15:45 +0000
+Message-ID: <500105.closed.1774851345@nixpkgs.nixlore.dev>
+In-Reply-To: <500105@nixpkgs.nixlore.dev>
+References: <500105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500086
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b584523193e892d7261a7fe6520fb6021896cac1.
+Closed without merging.
