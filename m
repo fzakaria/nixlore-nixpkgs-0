@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 5.2.0 -> 5.3.dev3
-Date: Mon, 30 Mar 2026 06:47:15 +0000
-Message-ID: <504910.patch.fa71fb9bb04f@nixpkgs.nixlore.dev>
-In-Reply-To: <504910@nixpkgs.nixlore.dev>
-References: <504910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: 0.10.2 -> 0.11.0
+Date: Mon, 30 Mar 2026 06:53:13 +0000
+Message-ID: <504890.c4152695538@nixpkgs.nixlore.dev>
+In-Reply-To: <504890@nixpkgs.nixlore.dev>
+References: <504890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504910/commits/fa71fb9bb04faf18e3ee9d40ed3ce01c1279c0f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504890#issuecomment-4152695538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esptool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
-index d34418f9f0d3..84ab432bb60e 100644
---- a/pkgs/by-name/es/esptool/package.nix
-+++ b/pkgs/by-name/es/esptool/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "esptool";
--  version = "5.2.0";
-+  version = "5.3.dev3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     tag = "v${version}";
--    hash = "sha256-jXH1T/ey61eFcev4cuLQEVynO+/+BIqRndz+GutR/GU=";
-+    hash = "sha256-IuyyiGqCQBnjJIKysLugz50T/s78UPMliSUrP7Effv8=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
