@@ -1,46 +1,84 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WhatsYourSign: init at 3.2.1 [objective-see]
-Date: Mon, 30 Mar 2026 14:08:25 +0000
-Message-ID: <505014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsyoursign: init at 3.2.1
+Date: Mon, 30 Mar 2026 14:08:26 +0000
+Message-ID: <505014.patch.ae8242e65add@nixpkgs.nixlore.dev>
+In-Reply-To: <505014@nixpkgs.nixlore.dev>
+References: <505014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505014/commits/ae8242e65add0dd812c83ad6c3f0afd634bc436a
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505014
-base-commit: 877c92aed14f7355d93280fc095eaae6072b7b62
+ pkgs/by-name/wh/whatsyoursign/package.nix | 58 +++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/wh/whatsyoursign/package.nix
+
+diff --git a/pkgs/by-name/wh/whatsyoursign/package.nix b/pkgs/by-name/wh/whatsyoursign/package.nix
+new file mode 100644
+index 000000000000..b5110264f6f2
+--- /dev/null
++++ b/pkgs/by-name/wh/whatsyoursign/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  unzip,
++  nix-update-script,
++  runCommand,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "whatsyoursign";
++  version = "3.2.1";
++
++  src = fetchurl {
++    url = "https://github.com/objective-see/WhatsYourSign/releases/download/v${finalAttrs.version}/WhatsYourSign_${finalAttrs.version}.zip";
++    hash = "sha256-lO4c3MWbWkTgaA3bzn0HDZXewx5QLfs5zOhh5nan+Tg=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  sourceRoot = ".";
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    cp -R "WhatsYourSign Installer.app" $out/Applications/
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.has-app = runCommand "whatsyoursign-has-app" { } ''
++      test -d "${finalAttrs.finalPackage}/Applications/WhatsYourSign Installer.app"
++      test -x "${finalAttrs.finalPackage}/Applications/WhatsYourSign Installer.app/Contents/MacOS/WhatsYourSign Installer"
++      touch $out
++    '';
++  };
++
++  meta = {
++    description = "macOS Finder extension that shows code signing and hash info for files";
++    homepage = "https://objective-see.org/products/whatsyoursign.html";
++    changelog = "https://github.com/objective-see/WhatsYourSign/releases/tag/v${finalAttrs.version}";
++    downloadPage = "https://github.com/objective-see/WhatsYourSign/releases";
++    license = lib.licenses.gpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kaynetik ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    mainProgram = "WhatsYourSign Installer";
++  };
++})
