@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-mo: 6.25.0-mo1 -> 6.26.0-mo1
-Date: Mon, 30 Mar 2026 18:34:41 +0000
-Message-ID: <504953.c4157256262@nixpkgs.nixlore.dev>
-In-Reply-To: <504953@nixpkgs.nixlore.dev>
-References: <504953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
+Date: Mon, 30 Mar 2026 18:38:37 +0000
+Message-ID: <504978.r4032390318@nixpkgs.nixlore.dev>
+In-Reply-To: <504978@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504953#issuecomment-4157256262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#pullrequestreview-4032390318
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Redhawk18 wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Redhawk18 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Redhawk18 is a maintainer of all touched packages.
+This bash is not syntactically correct, the following error occurs when removing the webfont output from `fira-go` to trigger the warning:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+building '/nix/store/3ridgbszh96h9q7sfrlpk8a4q0x20bvg-fira-go-1.001.drv'...
+/nix/store/3aliy5d1pgrrmkyv8dj7ydy2ad5k6ar0-install-fonts-hook/nix-support/setup-hook: line 67: warning: here-document at line 50 delimited by end-of-file (wanted `EOF')
+/nix/store/3aliy5d1pgrrmkyv8dj7ydy2ad5k6ar0-install-fonts-hook/nix-support/setup-hook: line 68: syntax error: unexpected end of file from `if' command on line 46
+```
+Please make sure to test your work thoroughly
