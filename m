@@ -1,49 +1,32 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnucash: 5.14 -> 5.15
-Date: Mon, 30 Mar 2026 17:19:29 +0000
-Message-ID: <505054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnucash: fix update-script
+Date: Mon, 30 Mar 2026 17:19:30 +0000
+Message-ID: <505054.patch.a2089c8cb947@nixpkgs.nixlore.dev>
+In-Reply-To: <505054@nixpkgs.nixlore.dev>
+References: <505054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505054/commits/a2089c8cb9479381e7353951d30a206f33b355ab
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update-script broke after moving to by-name, fixed.
-- Upstream release: https://github.com/Gnucash/gnucash/releases/tag/5.15
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505054
-base-commit: 1987e895a159f35484d162f1e9effb9c3eb42d05
+ pkgs/by-name/gn/gnucash/update.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnucash/update.sh b/pkgs/by-name/gn/gnucash/update.sh
+index b339fd4a7c7c..75621a04d8dd 100755
+--- a/pkgs/by-name/gn/gnucash/update.sh
++++ b/pkgs/by-name/gn/gnucash/update.sh
+@@ -19,6 +19,6 @@ src_doc_hash=$(nix-prefetch-github Gnucash gnucash-docs --rev "$latest_version"
+ src_doc_hash=$(nix-hash --to-sri --type sha256 "$src_doc_hash")
+ 
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+-sed -i default.nix -e "s|$old_src_hash|$src_hash|"
+-sed -i default.nix -e "s|$old_src_doc_hash|$src_doc_hash|"
+-sed -i default.nix -e "/ version =/s|\"${UPDATE_NIX_OLD_VERSION}\"|\"${latest_version}\"|"
++sed -i package.nix -e "s|$old_src_hash|$src_hash|"
++sed -i package.nix -e "s|$old_src_doc_hash|$src_doc_hash|"
++sed -i package.nix -e "/ version =/s|\"${UPDATE_NIX_OLD_VERSION}\"|\"${latest_version}\"|"
