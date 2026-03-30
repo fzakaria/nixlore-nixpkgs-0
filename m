@@ -1,46 +1,33 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <jarnold@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prosody: bump community modules to ce716e5e0fee
-Date: Mon, 30 Mar 2026 19:15:29 +0000
-Message-ID: <505082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prosody: bump community modules to ce716e5e0fee
+Date: Mon, 30 Mar 2026 19:15:30 +0000
+Message-ID: <505082.patch.ae298616dbee@nixpkgs.nixlore.dev>
+In-Reply-To: <505082@nixpkgs.nixlore.dev>
+References: <505082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505082/commits/ae298616dbee6a532ee3086e47410f390f88a568
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505082
-base-commit: e1a53f1845be4d6dd91ec9848d21125c106bd73d
+ pkgs/by-name/pr/prosody/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prosody/package.nix b/pkgs/by-name/pr/prosody/package.nix
+index 6132bb9f901e..a84c062d03ec 100644
+--- a/pkgs/by-name/pr/prosody/package.nix
++++ b/pkgs/by-name/pr/prosody/package.nix
+@@ -56,8 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # version.
+   communityModules = fetchhg {
+     url = "https://hg.prosody.im/prosody-modules";
+-    rev = "83355cfcad1d";
+-    hash = "sha256-v8o2FMUY2dQEQ+G81Ec4RJ7J5Mz5CkXc4iabAAb13L4=";
++    rev = "ce716e5e0fee";
++    hash = "sha256-jjsHL9+lLwhFXO61h6SmQjwEdRJQ/zKgc1PDnH+wHxs=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
