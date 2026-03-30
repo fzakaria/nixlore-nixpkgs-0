@@ -1,15 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
-Date: Mon, 30 Mar 2026 16:28:31 +0000
-Message-ID: <498106.c4156396759@nixpkgs.nixlore.dev>
-In-Reply-To: <498106@nixpkgs.nixlore.dev>
-References: <498106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: init at 0.23.3
+Date: Mon, 30 Mar 2026 20:38:12 +0000
+Message-ID: <498228.rc3012085113@nixpkgs.nixlore.dev>
+In-Reply-To: <498228.patch.7e5373f9a7e0@nixpkgs.nixlore.dev>
+References: <498228@nixpkgs.nixlore.dev> <498228.patch.7e5373f9a7e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#issuecomment-4156396759
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498228#discussion_r3012085113
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DeimElias Everyone can review. So If you don't see any issues and if it works for you, then please leave your approval here. (Files changed -> Submit review -> Approve)
+> diff --git a/pkgs/by-name/ag/agent-browser/package.nix b/pkgs/by-name/ag/agent-browser/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+> +
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  # skills/ contains SKILL.md for tools like Claude Code
+> +  postInstall = ''
+> +    mkdir -p $out/lib/agent-browser
+
+Nitpick, maybe in `$out/share`? These are more like data files, not libraries.
