@@ -1,60 +1,87 @@
-From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rusty-path-of-building_0.2.15_=E2=86=92_0.2.16?=
-Date: Mon, 30 Mar 2026 13:16:19 +0000
-Message-ID: <504992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gnome-shell: fix gnome-shell-portal-helper
+Date: Mon, 30 Mar 2026 13:17:53 +0000
+Message-ID: <504990.c4154981462@nixpkgs.nixlore.dev>
+In-Reply-To: <504990@nixpkgs.nixlore.dev>
+References: <504990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504992
-X-GitHub-Login: VitorCBSB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504990#issuecomment-4154981462
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 504990`
+Commit: [`202c82f5a2563b63478d68eb6b8d3e4a28e8816d`](https://github.com/NixOS/nixpkgs/commit/202c82f5a2563b63478d68eb6b8d3e4a28e8816d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/202c82f5a2563b63478d68eb6b8d3e4a28e8816d..pull/504990/head))
+Merge: [`509fae5badf68031b09302c55c28667168b44126`](https://github.com/NixOS/nixpkgs/commit/509fae5badf68031b09302c55c28667168b44126)
 
-rusty-path-of-building
-
-### Upstream version
-
-0.2.16
-
-### Nixpkgs version
-
-0.2.15
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@K900 @cholli
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23746287951
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 22 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- adapta-gtk-theme
+- gnome-browser-connector
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- marble-shell-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- pantheon.elementary-session-settings
+- phosh
+- phosh-mobile-settings
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/504992
+### `aarch64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- adapta-gtk-theme
+- gnome-browser-connector
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- marble-shell-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- pantheon.elementary-session-settings
+- phosh
+- phosh-mobile-settings
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
