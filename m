@@ -1,76 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/76] python3Packages.aioairctrl: 0.2.6 -> 0.3.1
-Date: Mon, 30 Mar 2026 05:27:27 +0000
-Message-ID: <504899.patch.53bf1a551d10@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/76] home-assistant-custom-components.philips_airpurifier_coap: 0.35.0 -> 0.36.2
+Date: Mon, 30 Mar 2026 05:27:28 +0000
+Message-ID: <504899.patch.ff7b9f400198@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/53bf1a551d109b88d02945b2c08fd4ac4a2309b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/ff7b9f40019895e8279fa3b272550ba0f08ede4b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kongo09/aioairctrl/compare/v0.2.6...v0.3.1
-
-Changelog: https://github.com/kongo09/aioairctrl/releases/tag/v0.3.1
+Diff: https://github.com/kongo09/philips-airpurifier-coap/compare/v0.35.0...v0.36.2
 ---
- .../python-modules/aioairctrl/default.nix     | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../custom-components/philips_airpurifier_coap/package.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioairctrl/default.nix b/pkgs/development/python-modules/aioairctrl/default.nix
-index 133027b1b527..6c1a6abbcc3f 100644
---- a/pkgs/development/python-modules/aioairctrl/default.nix
-+++ b/pkgs/development/python-modules/aioairctrl/default.nix
-@@ -1,26 +1,29 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
--  wheel,
-+  setuptools-scm,
-   aiocoap,
-   pycryptodomex,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/servers/home-assistant/custom-components/philips_airpurifier_coap/package.nix b/pkgs/servers/home-assistant/custom-components/philips_airpurifier_coap/package.nix
+index 01b0136bd3d7..f59856bcf4f5 100644
+--- a/pkgs/servers/home-assistant/custom-components/philips_airpurifier_coap/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/philips_airpurifier_coap/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "kongo09";
+   domain = "philips_airpurifier_coap";
+-  version = "0.35.0";
++  version = "0.36.2";
  
- buildPythonPackage rec {
-   pname = "aioairctrl";
--  version = "0.2.6";
-+  version = "0.3.1";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-mQNgkgQ83GOSc0g0ATctlr4ZeB7g8iGd4qTZfyoO8DM=";
-+  src = fetchFromGitHub {
-+    owner = "kongo09";
-+    repo = "aioairctrl";
-+    tag = "v${version}";
-+    hash = "sha256-Ea5OMbpwDubhnpY5K0CVXZneEGtNWkqkQQ7JwVa/JNU=";
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = "philips-airpurifier-coap";
+     rev = "v${version}";
+-    hash = "sha256-PE2FmeqxX0xFlkHC8oZ09md5lBXgpkdlwIRhCVHm4+k=";
++    hash = "sha256-aVCfUuwPW+0L+OuOoLV0cPezZVKHtO39p/TK/gy2jdg=";
    };
  
-   build-system = [
-     setuptools
--    wheel
-+    setuptools-scm
-   ];
- 
    dependencies = [
-@@ -30,9 +33,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aioairctrl" ];
- 
--  doCheck = false; # no tests
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = {
-+    changelog = "https://github.com/kongo09/aioairctrl/releases/tag/${src.tag}";
-     description = "Library for controlling Philips air purifiers (using encrypted CoAP)";
-     homepage = "https://github.com/kongo09/aioairctrl";
-     license = lib.licenses.mit;
