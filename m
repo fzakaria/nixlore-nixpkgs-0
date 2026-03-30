@@ -1,90 +1,24 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode{,-desktop}: 1.3.2 -> 1.3.7
-Date: Mon, 30 Mar 2026 13:02:21 +0000
-Message-ID: <504988.patch.15b9a7f5872c@nixpkgs.nixlore.dev>
-In-Reply-To: <504988@nixpkgs.nixlore.dev>
-References: <504988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] gnome-{settings-daemon,control-center,shell}: fix crash with hands-free profile
+Date: Mon, 30 Mar 2026 13:03:27 +0000
+Message-ID: <504989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504988/commits/15b9a7f5872cb6a7819b165f3d4789f11cfef13c
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504989
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/anomalyco/opencode/releases/tag/v1.3.3
-- https://github.com/anomalyco/opencode/releases/tag/v1.3.4
-- https://github.com/anomalyco/opencode/releases/tag/v1.3.5
-- https://github.com/anomalyco/opencode/releases/tag/v1.3.6
-- https://github.com/anomalyco/opencode/releases/tag/v1.3.7
+Bot-based backport to `release-25.11`, triggered by a label in #482791.
 
-Diff: https://github.com/anomalyco/opencode/compare/v1.3.2...v1.3.7
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/op/opencode/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 51df68568128..e13b41819e8c 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   makeBinaryWrapper,
-   models-dev,
-+  nodejs,
-   nix-update-script,
-   ripgrep,
-   sysctl,
-@@ -15,13 +16,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.3.2";
-+  version = "1.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-04eOIBHX9e8Brwn+uL/7q8szvRUilr4G0B8eB76dhKU=";
-+    hash = "sha256-DL/3AFyYevK4SD3pC+goTHLrlD29dRoyL0QAlxZDLcU=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -46,8 +47,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       bun install \
-         --cpu="*" \
-         --frozen-lockfile \
--        --filter ./packages/opencode \
-+        --filter ./packages/app \
-         --filter ./packages/desktop \
-+        --filter ./packages/opencode \
-         --ignore-scripts \
-         --no-progress \
-         --os="*"
-@@ -70,13 +72,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-LRLKvI1tfIebiVP6SQIs7heoOqAsB+FaCnrpFE0VLe4=";
-+    outputHash = "sha256-//yE+ngjobja2Y5yIcvW0oEVSu85nqNAvjWu5OyISGU=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
- 
-   nativeBuildInputs = [
-     bun
-+    nodejs
-     installShellFiles
-     makeBinaryWrapper
-     models-dev
-@@ -94,6 +97,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preConfigure
- 
-     cp -R ${finalAttrs.node_modules}/. .
-+    patchShebangs node_modules
-+    patchShebangs packages/*/node_modules
- 
-     runHook postConfigure
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/504989
+base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
