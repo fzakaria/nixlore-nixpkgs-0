@@ -1,48 +1,34 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [25.11] teams/radicle: init
-Date: Mon, 30 Mar 2026 18:07:05 +0000
-Message-ID: <505062@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] teams/radicle: init
+Date: Mon, 30 Mar 2026 18:07:06 +0000
+Message-ID: <505062.patch.4e7d8c4bf011@nixpkgs.nixlore.dev>
+In-Reply-To: <505062@nixpkgs.nixlore.dev>
+References: <505062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505062/commits/4e7d8c4bf0113c42109bf0362a350de6c4b9e395
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #503028
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 0f1494af7f5d5ec076e75450f3d3e2f95b3a7549)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505062
-base-commit: 8bb41805823d2de3df19dd8085258d86168d3fc8
+ maintainers/team-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 3c791e8a9edf..e5c0bdf1578d 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -849,6 +849,10 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  radicle = {
++    github = "radicle";
++  };
++
+   redcodelabs = {
+     members = [
+       unrooted
