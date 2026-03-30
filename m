@@ -1,27 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msedgedriver: 130.0.2849.1 -> 146.0.3856.84
-Date: Mon, 30 Mar 2026 22:05:52 +0000
-Message-ID: <502731.c4158458902@nixpkgs.nixlore.dev>
-In-Reply-To: <502731@nixpkgs.nixlore.dev>
-References: <502731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[Backport_release-25.11]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?0.6_=E2=86=92_2.52.1?=
+Date: Mon, 30 Mar 2026 23:41:04 +0000
+Message-ID: <502692.merged.1774914064@nixpkgs.nixlore.dev>
+In-Reply-To: <502692@nixpkgs.nixlore.dev>
+References: <502692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502731#issuecomment-4158458902
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502692
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502731`
-Commit: `a489471b6f6c6d78983550f20d90e0268d86b934`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- msedgedriver
+Merged into release-25.11 as 9e161d92935ef625e3e0e88c36334821865262f9.
