@@ -1,37 +1,29 @@
 From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnome-control-center: fix crash with hands-free profile
-Date: Mon, 30 Mar 2026 13:03:29 +0000
-Message-ID: <504989.patch.269de286001a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gnome-shell: fix crash with hands-free profile
+Date: Mon, 30 Mar 2026 13:03:30 +0000
+Message-ID: <504989.patch.fcc9e142f45c@nixpkgs.nixlore.dev>
 In-Reply-To: <504989@nixpkgs.nixlore.dev>
 References: <504989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504989/commits/269de286001a10a4e4684ba7685b196a646d652d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504989/commits/fcc9e142f45cb0280dc94c927d8bd898e534e762
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ea5d2382dedf58a9c13e9e92aca6e3606b90db1)
+(cherry picked from commit f6375b5135bc913580bb50c2c0736fd808aea24a)
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/gn/gnome-shell/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 4c71dd94d222..8f5d3e653eb6 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   stdenv,
-   replaceVars,
-+  fetchpatch,
-   accountsservice,
-   adwaita-icon-theme,
-   blueprint-compiler,
-@@ -89,6 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit glibc tzdata shadow;
-       inherit cups networkmanagerapplet;
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index 6feb12c5cf55..147c87770256 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -111,6 +111,15 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/dcd112d9708954187e7490564c2229d82ba5326f/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
+       hash = "sha256-mgXty5HhiwUO1UV3/eDgWtauQKM0cRFQ0U7uocST25s=";
      })
 +
 +    # Fix crash when switching to hands-free mode on a bluetooth headset
