@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mcstatus: 12.2.1 -> 13.0.1
-Date: Mon, 30 Mar 2026 18:17:30 +0000
-Message-ID: <505064.patch.d73d2bd74e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <505064@nixpkgs.nixlore.dev>
-References: <505064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graphviz: fix missing `lib/graphviz/config6`, enable strictDeps
+Date: Mon, 30 Mar 2026 18:19:22 +0000
+Message-ID: <505065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505064/commits/d73d2bd74e9becc162007be90be5ecbadb5b8621
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505065
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes `$(nix-build -A pkgsCross.musl64.graphviz)/bin/dot < /dev/null)`
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index ec76fdc9e934..1eeb2ea73ccc 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mcstatus";
--  version = "12.2.1";
-+  version = "13.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = "mcstatus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-twgFGeJfeKZSWbBui/zmtF/7aZ5Kw8k1K81Bj3Nm2ZY=";
-+    hash = "sha256-Btnv5caqZXh7aLGHH7WBduX4CJ+OhcCKgvD0uLC0mPg=";
-   };
- 
-   build-system = [
+without `$out/lib/graphviz/config6`, a cross-compiled graphviz wouldn't know which plugins it had available, and so any `dot` command would fail like:
+```
+$ dot
+There is no layout engine support for "dot"
+Perhaps "dot -c" needs to be run (with installer's privileges) to register the plugins?
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505065
+base-commit: 519e2c40ec7deded8a1827b46289731ce9a49597
