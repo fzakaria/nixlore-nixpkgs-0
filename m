@@ -1,25 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
-Date: Sun, 29 Mar 2026 23:07:12 +0000
-Message-ID: <441878.rc3006906871@nixpkgs.nixlore.dev>
-In-Reply-To: <441878.rc2508251502@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev> <441878.rc2508251502@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 02:33:09 +0000
+Message-ID: <441878.rc3007228763@nixpkgs.nixlore.dev>
+In-Reply-To: <441878@nixpkgs.nixlore.dev>
+References: <441878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#discussion_r3006906871
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#discussion_r3007228763
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/home-assistant/custom-themes/material-you-theme/package.nix b/pkgs/servers/home-assistant/custom-themes/material-you-theme/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +}:
+> @@ -0,0 +1,44 @@
+> [...]
+> +  passthru.isHomeAssistantTheme = true;
 > +
-> +stdenv.mkDerivation rec {
+> +  meta = {
+> +    description = "Material Design 3 Theme for Home Assistant";
+> +    homepage = "https://github.com/Nerwyn/material-you-theme";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ jpinz ];
+> +    platforms = lib.platforms.all;
 
-Makes sense. I dropped `buildHomeAssistantTheme` entirely. The package just sets `passthru.isHomeAssistantTheme = true` directly, same as lovelace modules.
+```suggestion
+```
+It's automatically set to `nodejs.meta.platforms` by `buildNpmPackage`
