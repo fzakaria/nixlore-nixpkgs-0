@@ -1,31 +1,35 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Mon, 30 Mar 2026 08:34:55 +0000
-Message-ID: <500971.rc3008338752@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc3007292185@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc3007292185@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 08:39:38 +0000
+Message-ID: <500971.rc3008361145@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc3007287383@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc3007287383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3008338752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3008361145
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/test_nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/test_nix_required_mounts.py
-> @@ -0,0 +1,226 @@
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py
+> @@ -0,0 +1,325 @@
 > [...]
-> +    a = {
-> +        "onFeatures": ["feature_a", "feature_a1"],
-> +        "paths": [str(root / "c")],
-> +        "storePaths": [],
-> +        "unsafeFollowSymlinks": True,
-> +    }
-> +
-> +    assert path_closure(a) == pairs([root / "a", root / "b", root / "c"])
+> +    those paths. Most of them are 1:1.
+> +    """
+> +    # All nix store paths have been statically calculated before.
+> +    # There is no need to look into them or add anything
+> +    store_paths = [
+> +        p
+> +        for p in pattern["paths"]
+> +        if isinstance(p, PathString) and p.startswith("/nix/store")
 
-All the closure calculation is already relevant before even mentioning the concept of a "mount". Its domain is finding out what paths belong to a path when respecting all symlinks that are reachable/part of the folder structure.
+At first i thought the code would be prettier when we have `paths` and `storePaths`, but i have seen problems with that:
 
-Then, after we found that, we use it to mount it somewhere else.
+- it was too easy to enter paths incorrectly and get a bad user experience
+- the closure calculation that happens at build time tended to mix up non-nix-store paths and nix-store-paths (not a fault here, it's just that this path splitting as a retrospectively integrated idea did not integrate well)
 
-However, i renamed it to `mount_closure` now, because the current implementation of htis function is inherently connected with host-guest translation functionality, which is only useful with concepts of mounts.
+so i decided to go back to a single list of paths and filter them out. everything that starts with `/nix/store` is already part of a big pre-calculated closure. we don't need to walk any symlinks from those paths. so the current implementation filters them out.
+
+You are right that we should not hardcode `/nix/store` as a prefix. before i fix that, i would like to resolve the discussion how to do this properly because i would like to make sure we have the same idea in mind.
+by "explicit flag in the config", what exactly do you mean?
