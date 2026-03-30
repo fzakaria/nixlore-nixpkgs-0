@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meson: 1.10.2 -> 1.11.0
-Date: Mon, 30 Mar 2026 15:50:36 +0000
-Message-ID: <505000.closed.1774885836@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 15:50:37 +0000
+Message-ID: <505000.reopened.1774885837@nixpkgs.nixlore.dev>
 In-Reply-To: <505000@nixpkgs.nixlore.dev>
 References: <505000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
