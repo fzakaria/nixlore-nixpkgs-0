@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 07:19:44 +0000
-Message-ID: <504873.rc3007997668@nixpkgs.nixlore.dev>
-In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 07:20:57 +0000
+Message-ID: <504873.rc3008002943@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.rc3007997668@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.rc3007997668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3007997668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3008002943
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/stanford-scs/jai/blob/master/README.md";
 > +    license = lib.licenses.gpl3;
 
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
+`lib.licenses.gpl3` is deprecated, use `lib.licenses.gpl3Only` instead.
