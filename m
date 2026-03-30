@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.9.2 -> 3.12.0
-Date: Mon, 30 Mar 2026 10:34:33 +0000
-Message-ID: <495881.rc3008946814@nixpkgs.nixlore.dev>
-In-Reply-To: <495881.rc3008926461@nixpkgs.nixlore.dev>
-References: <495881@nixpkgs.nixlore.dev> <495881.rc3008926461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tvheadend: re-add package and NixOS module
+Date: Mon, 30 Mar 2026 14:22:06 +0000
+Message-ID: <495752.c4155446567@nixpkgs.nixlore.dev>
+In-Reply-To: <495752@nixpkgs.nixlore.dev>
+References: <495752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495881#discussion_r3008946814
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495752#issuecomment-4155446567
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -11,18 +12,26 @@
-> [...]
-> +    hash = "sha256-HjXEoLrjmf4ZfBm6/7f5SJzH7nHSKiMOOMRVrYW0vKY=";
->    };
->  
->    frontend = callPackage (import ./mealie-frontend.nix src version) { };
->  
->    pythonpkgs = python3Packages;
->    python = pythonpkgs.python;
-> +  pyhumps38 = python3Packages.pyhumps.overrideAttrs (oldAttrs: {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Opened #504956.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6655
