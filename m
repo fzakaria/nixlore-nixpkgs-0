@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mixing-station: init at 2.8.0
-Date: Sun, 29 Mar 2026 14:04:16 +0000
-Message-ID: <501143.merged.1774793056@nixpkgs.nixlore.dev>
-In-Reply-To: <501143@nixpkgs.nixlore.dev>
-References: <501143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.nix-required-mounts.presets.zluda.enable: init
+Date: Mon, 30 Mar 2026 03:12:46 +0000
+Message-ID: <501095.rc3007300448@nixpkgs.nixlore.dev>
+In-Reply-To: <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
+References: <501095@nixpkgs.nixlore.dev> <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501143
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501095#discussion_r3007300448
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2569dd05e348bf04241a7ca30211e0900f03113c.
+> diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+> @@ -62,21 +62,48 @@ let
+> [...]
+>    options.programs.nix-required-mounts = {
+>      enable = lib.mkEnableOption "Expose extra paths to the sandbox depending on derivations' requiredSystemFeatures";
+> -    presets.nvidia-gpu.enable = lib.mkEnableOption ''
+> -      Declare the support for derivations that require an Nvidia GPU to be
+> -      available, e.g. derivations with `requiredSystemFeatures = [ "cuda" ]`.
+> -      This mounts the corresponding userspace drivers and device nodes in the
+> -      sandbox, but only for derivations that request these special features.
+> +    presets = {
+
+Just `presets.zluda.enable = ...` and you don't break the blame?
