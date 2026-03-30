@@ -1,17 +1,20 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "gregorburger" <gregorburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: Declare runtime dependencies
-Date: Mon, 30 Mar 2026 09:11:42 +0000
-Message-ID: <500949.r4029144940@nixpkgs.nixlore.dev>
-In-Reply-To: <500949@nixpkgs.nixlore.dev>
-References: <500949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwebp: fix mingw build
+Date: Mon, 30 Mar 2026 09:17:53 +0000
+Message-ID: <500981.c4153501413@nixpkgs.nixlore.dev>
+In-Reply-To: <500981@nixpkgs.nixlore.dev>
+References: <500981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500949#pullrequestreview-4029144940
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500981#issuecomment-4153501413
+X-GitHub-Login: gregorburger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: knl <knl@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500981`
+Commit: `b23840cb1dde859a5c0ec27a14d6805c92b3d296`
