@@ -1,48 +1,39 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_rusty-path-of-building:_0.2.15_=E2=86=92_0.2.16,_in?= =?utf-8?q?it_updateScript?=
-Date: Mon, 30 Mar 2026 13:38:25 +0000
-Message-ID: <505001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rusty-path-of-building: add updateScript
+Date: Mon, 30 Mar 2026 13:38:26 +0000
+Message-ID: <505001.patch.cc04553420bf@nixpkgs.nixlore.dev>
+In-Reply-To: <505001@nixpkgs.nixlore.dev>
+References: <505001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505001/commits/cc04553420bf88b3883b3e40b55672fad4517827
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves: #504992
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505001
-base-commit: d5665878dbfe9b14ea01352b39bb7506a974d465
+ pkgs/by-name/ru/rusty-path-of-building/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+index 1c0287852260..caecf5330efb 100644
+--- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
++++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+@@ -16,6 +16,7 @@
+   libxi,
+   libxcursor,
+   libx11,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rusty-path-of-building";
+@@ -116,6 +117,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     })
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "A cross-platform runtime for Path of Building and Path of Building 2.";
+     homepage = "https://github.com/meehl/rusty-path-of-building";
