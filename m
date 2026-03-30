@@ -1,15 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 7.24.0 -> 7.25.0
-Date: Mon, 30 Mar 2026 07:31:24 +0000
-Message-ID: <504901.merged.1774855884@nixpkgs.nixlore.dev>
-In-Reply-To: <504901@nixpkgs.nixlore.dev>
-References: <504901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.30.1 -> 0.33.0
+Date: Mon, 30 Mar 2026 07:31:55 +0000
+Message-ID: <504565.c4152881452@nixpkgs.nixlore.dev>
+In-Reply-To: <504565@nixpkgs.nixlore.dev>
+References: <504565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504901
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504565#issuecomment-4152881452
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15c6719d8c604779cf59e03c245ea61d3d7ab69b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504565`
+Commit: `b66f82d4f0b476ba3dc178722073e2e2a9200627`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
