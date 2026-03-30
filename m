@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.42.9 -> 0.42.12
-Date: Mon, 30 Mar 2026 05:28:20 +0000
-Message-ID: <504892.c4152330845@nixpkgs.nixlore.dev>
-In-Reply-To: <504892@nixpkgs.nixlore.dev>
-References: <504892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 10.2.2 -> 10.2.3
+Date: Mon, 30 Mar 2026 05:30:15 +0000
+Message-ID: <504898.c4152337183@nixpkgs.nixlore.dev>
+In-Reply-To: <504898@nixpkgs.nixlore.dev>
+References: <504898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504892#issuecomment-4152330845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504898#issuecomment-4152337183
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 504892`
-Commit: `d30f86e69c3f33e40536fbd754b2461648968d8a`
+Command: `nixpkgs-review pr 504898`
+Commit: `b0da3198cbceca315d8aa2e8794186c84952c439`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 7 packages built:
 
-- open-webui
-- open-webui.dist
-- python313Packages.unstructured
-- python313Packages.unstructured-client
-- python313Packages.unstructured-client.dist
-- python313Packages.unstructured.dist
-- python314Packages.unstructured
-- python314Packages.unstructured-client
-- python314Packages.unstructured-client.dist
-- python314Packages.unstructured.dist
-- unstructured-api
+- python313Packages.uiprotect
+- python313Packages.uiprotect.dist
+- python314Packages.uiprotect
+- python314Packages.uiprotect.dist
+- tests.home-assistant-component-tests.unifiprotect
+- unifi-protect-backup
+- unifi-protect-backup.dist
