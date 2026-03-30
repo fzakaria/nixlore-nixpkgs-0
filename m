@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkrunfw: 5.1.0 -> 5.3.0, libkrun: 1.17.0 -> 1.17.4
-Date: Mon, 30 Mar 2026 17:12:25 +0000
-Message-ID: <505042.r4032091758@nixpkgs.nixlore.dev>
-In-Reply-To: <505042@nixpkgs.nixlore.dev>
-References: <505042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ren-find: 0-unstable-2024-01-11 -> 0.0.4
+Date: Mon, 30 Mar 2026 17:13:49 +0000
+Message-ID: <505046.merged.1774890829@nixpkgs.nixlore.dev>
+In-Reply-To: <505046@nixpkgs.nixlore.dev>
+References: <505046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505042#pullrequestreview-4032091758
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505046
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Merged into master as 9ec1f2c3f21fa21b8cf1bd47bb0ea40ac1fd6140.
