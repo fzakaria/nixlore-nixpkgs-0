@@ -1,91 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miasma: init at 0.4.3
-Date: Mon, 30 Mar 2026 07:36:17 +0000
-Message-ID: <504917.patch.71957011e373@nixpkgs.nixlore.dev>
-In-Reply-To: <504917@nixpkgs.nixlore.dev>
-References: <504917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.490 -> 0.0.491
+Date: Mon, 30 Mar 2026 07:37:12 +0000
+Message-ID: <504566.merged.1774856232@nixpkgs.nixlore.dev>
+In-Reply-To: <504566@nixpkgs.nixlore.dev>
+References: <504566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917/commits/71957011e3732741c40a2f27c80656fe6ae024e0
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miasma/package.nix | 66 ++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/mi/miasma/package.nix
-
-diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
-new file mode 100644
-index 000000000000..257562658b7c
---- /dev/null
-+++ b/pkgs/by-name/mi/miasma/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+
-+  cacert,
-+  pkg-config,
-+  sqlite,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "miasma";
-+  version = "0.4.3";
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "austin-weeks";
-+    repo = "miasma";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Jv0nKOdynhRiWcMX9uh1BZYmRJ1c9PXWxPr+yDq7XvQ=";
-+  };
-+
-+  cargoHash = "sha256-PddTPwQNrLn64CJkPxSsk8N/JVA2Kw7VFCzGt36Virk=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ sqlite ];
-+
-+  nativeCheckInputs = [ cacert ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Trap AI web scrapers in an endless poison pit";
-+    longDescription = ''
-+      AI companies continually scrape the internet at an enormous
-+      scale, swallowing up all of its contents to use as training data
-+      for their next models.  If you have a public website, they are
-+      already stealing your work.
-+
-+      Miasma is here to help you fight back!  Spin up the server and
-+      point any malicious traffic towards it.  Miasma will send
-+      poisoned training data from the poison fountain alongside
-+      multiple self-referential links.  It's an endless buffet of slop
-+      for the slop machines.
-+
-+      Miasma is very fast and has a minimal memory footprint - you
-+      should not have to waste compute resources fending off the
-+      internet's leeches.
-+    '';
-+    homepage = "https://github.com/austin-weeks/miasma";
-+    changelog = "https://github.com/austin-weeks/miasma/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "miasma";
-+    maintainers = with lib.maintainers; [
-+      yiyu
-+      jackr
-+    ];
-+  };
-+})
+Merged into master as e1a491dff857854c91362215c873ed0301a3e56b.
