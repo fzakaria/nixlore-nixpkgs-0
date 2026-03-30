@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.11.0 -> 2.12.0
-Date: Mon, 30 Mar 2026 22:02:30 +0000
-Message-ID: <504380.merged.1774908150@nixpkgs.nixlore.dev>
-In-Reply-To: <504380@nixpkgs.nixlore.dev>
-References: <504380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: build torch-c-dlpack-ext C extension
+Date: Mon, 30 Mar 2026 22:15:48 +0000
+Message-ID: <504334.rc3012462455@nixpkgs.nixlore.dev>
+In-Reply-To: <504334.patch.b65287f416d2@nixpkgs.nixlore.dev>
+References: <504334@nixpkgs.nixlore.dev> <504334.patch.b65287f416d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504380
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504334#discussion_r3012462455
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6464f54b030e9be4571fd6b0f98c17b1cf7dd404.
+> diff --git a/pkgs/development/python-modules/apache-tvm-ffi/default.nix b/pkgs/development/python-modules/apache-tvm-ffi/default.nix
+> @@ -59,6 +64,19 @@ buildPythonPackage (finalAttrs: {
+>      writableTmpDirAsHomeHook
+>    ];
+>  
+> +  nativeBuildInputs = [
+> +    build
+> +  ];
+> +
+> +  # The torch_c_dlpack_ext extension requires tvm-ffi to be installed
+
+We shall make it a separate package then?
