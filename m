@@ -1,84 +1,53 @@
-From: "kaynetik" <aleksandar@nesovic.dev>
+From: "Thies Oelerich" <thies.oelerich@tuwien.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskexplorer: init at 2.1.0
-Date: Mon, 30 Mar 2026 14:11:44 +0000
-Message-ID: <505017.patch.f18f3898bf0d@nixpkgs.nixlore.dev>
-In-Reply-To: <505017@nixpkgs.nixlore.dev>
-References: <505017@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] plotjuggler: Added libraries to make drag and drop work on linux wayland
+Date: Mon, 30 Mar 2026 14:11:45 +0000
+Message-ID: <505016.patch.9aa49aa34f73@nixpkgs.nixlore.dev>
+In-Reply-To: <505016@nixpkgs.nixlore.dev>
+References: <505016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505017/commits/f18f3898bf0d345917f6d5d070ad472711388dad
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505016/commits/9aa49aa34f73ec202d9120a2af4388f1c5de4c1c
+X-GitHub-Login: Thieso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
- pkgs/by-name/ta/taskexplorer/package.nix | 58 ++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ta/taskexplorer/package.nix
+ .../science/robotics/plotjuggler/default.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ta/taskexplorer/package.nix b/pkgs/by-name/ta/taskexplorer/package.nix
-new file mode 100644
-index 000000000000..599cd2f047b1
---- /dev/null
-+++ b/pkgs/by-name/ta/taskexplorer/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  unzip,
-+  nix-update-script,
-+  runCommand,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "taskexplorer";
-+  version = "2.1.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/objective-see/TaskExplorer/releases/download/v${finalAttrs.version}/TaskExplorer_${finalAttrs.version}.zip";
-+    hash = "sha256-v1CfFMq9raqBvDUJ0ZW4ZG7iA866FauibSbGuIJCLM0=";
-+  };
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  sourceRoot = ".";
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications
-+    cp -R TaskExplorer.app $out/Applications/
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.has-app = runCommand "taskexplorer-has-app" { } ''
-+      test -d "${finalAttrs.finalPackage}/Applications/TaskExplorer.app"
-+      test -x "${finalAttrs.finalPackage}/Applications/TaskExplorer.app/Contents/MacOS/TaskExplorer"
-+      touch $out
-+    '';
-+  };
-+
-+  meta = {
-+    description = "macOS task and process monitor with VirusTotal integration";
-+    homepage = "https://objective-see.org/products/taskexplorer.html";
-+    changelog = "https://github.com/objective-see/TaskExplorer/releases/tag/v${finalAttrs.version}";
-+    downloadPage = "https://github.com/objective-see/TaskExplorer/releases";
-+    license = lib.licenses.gpl3Plus;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ kaynetik ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+    ];
-+    mainProgram = "TaskExplorer";
-+  };
-+})
+diff --git a/pkgs/applications/science/robotics/plotjuggler/default.nix b/pkgs/applications/science/robotics/plotjuggler/default.nix
+index 7bef5f50fe43..856908311a5e 100644
+--- a/pkgs/applications/science/robotics/plotjuggler/default.nix
++++ b/pkgs/applications/science/robotics/plotjuggler/default.nix
+@@ -19,6 +19,8 @@
+   nlohmann_json,
+   stdenv,
+   libglvnd,
++  wrapQtAppsHook,
++  xorg,
+ }:
+ 
+ mkDerivation rec {
+@@ -49,6 +51,7 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -68,6 +71,13 @@ mkDerivation rec {
+   ++ lib.optionals stdenv.isLinux [
+     # OpenGL support on Linux
+     libglvnd
++    # XCB libraries for drag and drop support
++    xorg.libxcb
++    xorg.xcbutil
++    xorg.xcbutilwm
++    xorg.xcbutilimage
++    xorg.xcbutilkeysyms
++    xorg.xcbutilrenderutil
+   ];
+ 
+   cmakeFlags = [
