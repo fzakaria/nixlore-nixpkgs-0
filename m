@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 2.25.0 -> 2.29.0
-Date: Mon, 30 Mar 2026 09:13:49 +0000
-Message-ID: <504936.patch.124d4ce89cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <504936@nixpkgs.nixlore.dev>
-References: <504936@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 30 Mar 2026 09:14:10 +0000
+Message-ID: <504935.c4153480576@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504936/commits/124d4ce89cc5db680750f01cd90d3f71ad32252f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4153480576
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index 6ea51ee3b663..8b61f42fba52 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "2.25.0";
-+  version = "2.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hlzg4BFivmicON4llXDzBT2c0B8ic/orSi7MXFZ6sDg=";
-+    hash = "sha256-46NUvbXb+0hxQ0NCwZtfrhFG69Rn8HAPQb9XGcsP/9Q=";
-   };
- 
--  cargoHash = "sha256-syCoLhxZduTLXjsKFoZulSrFUBjmP4HJwEIO/PpMIiw=";
-+  cargoHash = "sha256-9sIEjGoowT54YEQPYCt7KBXiTlsGtnanN+t3WVPWWKE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+On the Qt/KDE side, Qt 6.11 is now in staging, which is the biggest change, we'll have another Frameworks and Gear update in mid-April, and Plasma 6.7 will not make it in time (which is fine). I'm also looking at removing a big chunk of KF5 stuff, now that its biggest dependent (Krita) is switched to Qt6.
