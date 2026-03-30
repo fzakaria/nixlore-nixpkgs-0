@@ -1,57 +1,27 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.133.0 -> 1.133.1
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
 Date: Mon, 30 Mar 2026 18:25:36 +0000
-Message-ID: <504600.c4157193051@nixpkgs.nixlore.dev>
-In-Reply-To: <504600@nixpkgs.nixlore.dev>
-References: <504600@nixpkgs.nixlore.dev>
+Message-ID: <504978.rc3011480352@nixpkgs.nixlore.dev>
+In-Reply-To: <504978.patch.3a1d1f70cec3@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev> <504978.patch.3a1d1f70cec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504600#issuecomment-4157193051
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#discussion_r3011480352
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
+> @@ -41,10 +41,27 @@ installFonts() {
+> [...]
+>    installFont 'psf' "$out/share/consolefonts"
+> +  installFont 'conf' "$out/etc/fonts/conf.d"
+> 
+>    if [ -n "${webfont-}" ]; then
+>      installFont 'woff' "$webfont/share/fonts/woff"
+>      installFont 'woff2' "$webfont/share/fonts/woff2"
+> +  elif [[ -n "$(find -iname "*.{woff, woff2}")" ]]; then
+> +    nixWarnLog read -r -d '' MY_STRING <<EOF
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 504600`
-Commit: [`d294ee362469f4312c6b6ce78d24348b5762a85e`](https://github.com/NixOS/nixpkgs/commit/d294ee362469f4312c6b6ce78d24348b5762a85e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d294ee362469f4312c6b6ce78d24348b5762a85e..pull/504600/head))
-Merge: [`cf8c53fcbeacb777d28e94cfffacc44e0779a877`](https://github.com/NixOS/nixpkgs/commit/cf8c53fcbeacb777d28e94cfffacc44e0779a877)
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/23760607993
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+It seems odd to me to phrase this as a suggestion and warning when this PR provides no way for the package author to acknowledge and silence the warning, if they choose.
