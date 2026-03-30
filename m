@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodePackages{,_latest}: drop and throw
-Date: Mon, 30 Mar 2026 01:22:31 +0000
-Message-ID: <496365.c4151569889@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 02:14:14 +0000
+Message-ID: <496365.c4151691931@nixpkgs.nixlore.dev>
 In-Reply-To: <496365@nixpkgs.nixlore.dev>
 References: <496365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496365#issuecomment-4151569889
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496365#issuecomment-4151691931
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, Philip!
+hopefully we can do that for python2 too :o ([only one blocker away](https://github.com/NixOS/nixpkgs/issues/479927) :eyes:)
