@@ -1,29 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rmg: patch includes that cause errors
-Date: Mon, 30 Mar 2026 22:32:11 +0000
-Message-ID: <504878.c4158565137@nixpkgs.nixlore.dev>
-In-Reply-To: <504878@nixpkgs.nixlore.dev>
-References: <504878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 22:32:43 +0000
+Message-ID: <504873.rc3012515051@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.patch.af7dd49a512b@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.patch.af7dd49a512b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878#issuecomment-4158565137
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3012515051
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/jai-jail.nix b/nixos/modules/programs/jai-jail.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      default = pkgs.jai-jail;
+> +      defaultText = lib.literalExpression "pkgs.jai-jail";
+> +      description = "The jai package to use.";
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    security.wrappers.jai-jail = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    security.wrappers.jai = {
+```
 
-Command: `nixpkgs-review pr 504878`
-Commit: `87c1819bc64de6d5f1b32dff9abb4fead2162944`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- rmg
-- rmg-wayland
+Needs to be the command name the user will actually type.
