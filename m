@@ -1,38 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstpd: 0.1.1 -> 0.2.0
-Date: Mon, 30 Mar 2026 09:22:51 +0000
-Message-ID: <504938.patch.cb9221c1e167@nixpkgs.nixlore.dev>
-In-Reply-To: <504938@nixpkgs.nixlore.dev>
-References: <504938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cryptolyzer: 1.0.2 -> 1.1.0
+Date: Mon, 30 Mar 2026 09:23:49 +0000
+Message-ID: <504919.c4153536537@nixpkgs.nixlore.dev>
+In-Reply-To: <504919@nixpkgs.nixlore.dev>
+References: <504919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504938/commits/cb9221c1e167215b0794df37d11fdc7fc0c458a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504919#issuecomment-4153536537
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/mstpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ms/mstpd/package.nix b/pkgs/by-name/ms/mstpd/package.nix
-index d77b1654416d..51e10cf64c0b 100644
---- a/pkgs/by-name/ms/mstpd/package.nix
-+++ b/pkgs/by-name/ms/mstpd/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mstpd";
--  version = "0.1.1";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mstpd";
-     repo = "mstpd";
-     rev = finalAttrs.version;
--    hash = "sha256-6Pc7/JnZ04vcLI30/5LBmN+hBmjD2k9kcE8g6127x0M=";
-+    hash = "sha256-G/QScCFUVw0+a3GiiIv7NuAlwNRc6k6USd5dckfeaGQ=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504919`
+Commit: [`fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae`](https://github.com/NixOS/nixpkgs/commit/fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa4ea15ffadbcff944f95e0eed969a5c0c2ffeae..pull/504919/head))
+Merge: [`c1a2b390d37b81f2e8b6e6c498fc33a0da502851`](https://github.com/NixOS/nixpkgs/commit/c1a2b390d37b81f2e8b6e6c498fc33a0da502851)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/23737150628
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- cryptolyzer (python313Packages.cryptolyzer)
+- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
+- python313Packages.cryptodatahub
+- python313Packages.cryptodatahub.dist
+- python313Packages.cryptoparser
+- python313Packages.cryptoparser.dist
+- python314Packages.cryptodatahub
+- python314Packages.cryptodatahub.dist
+- python314Packages.cryptolyzer
+- python314Packages.cryptolyzer.dist
+- python314Packages.cryptoparser
+- python314Packages.cryptoparser.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- cryptolyzer (python313Packages.cryptolyzer)
+- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
+- python313Packages.cryptodatahub
+- python313Packages.cryptodatahub.dist
+- python313Packages.cryptoparser
+- python313Packages.cryptoparser.dist
+- python314Packages.cryptodatahub
+- python314Packages.cryptodatahub.dist
+- python314Packages.cryptolyzer
+- python314Packages.cryptolyzer.dist
+- python314Packages.cryptoparser
+- python314Packages.cryptoparser.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- cryptolyzer (python313Packages.cryptolyzer)
+- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
+- python313Packages.cryptodatahub
+- python313Packages.cryptodatahub.dist
+- python313Packages.cryptoparser
+- python313Packages.cryptoparser.dist
+- python314Packages.cryptodatahub
+- python314Packages.cryptodatahub.dist
+- python314Packages.cryptolyzer
+- python314Packages.cryptolyzer.dist
+- python314Packages.cryptoparser
+- python314Packages.cryptoparser.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- cryptolyzer (python313Packages.cryptolyzer)
+- cryptolyzer.dist (python313Packages.cryptolyzer.dist)
+- python313Packages.cryptodatahub
+- python313Packages.cryptodatahub.dist
+- python313Packages.cryptoparser
+- python313Packages.cryptoparser.dist
+- python314Packages.cryptodatahub
+- python314Packages.cryptodatahub.dist
+- python314Packages.cryptolyzer
+- python314Packages.cryptolyzer.dist
+- python314Packages.cryptoparser
+- python314Packages.cryptoparser.dist
