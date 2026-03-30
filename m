@@ -1,29 +1,27 @@
-From: "aslibman" <aslibman@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bat: genericize shell init for bat-extras packages
-Date: Mon, 30 Mar 2026 00:36:55 +0000
-Message-ID: <504544.rc3007046871@nixpkgs.nixlore.dev>
-In-Reply-To: <504544.rc3006031285@nixpkgs.nixlore.dev>
-References: <504544@nixpkgs.nixlore.dev> <504544.rc3006031285@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 01:47:13 +0000
+Message-ID: <504544.rc3007149424@nixpkgs.nixlore.dev>
+In-Reply-To: <504544.patch.c61c7418d066@nixpkgs.nixlore.dev>
+References: <504544@nixpkgs.nixlore.dev> <504544.patch.c61c7418d066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544#discussion_r3007046871
-X-GitHub-Login: aslibman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544#discussion_r3007149424
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/bat.nix b/nixos/modules/programs/bat.nix
-> @@ -112,17 +85,23 @@ in
+> diff --git a/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix b/pkgs/tools/misc/bat-extras/buildBatExtrasPkg.nix
+> @@ -76,6 +81,36 @@ stdenv.mkDerivation (
 > [...]
-> -    programs = {
-> -      bash = mkIf (!config.programs.fish.enable) {
-> -        interactiveShellInit = shellInit "bash";
-> +    programs =
-> +      let
+> +            ''
+> +              ${lib.getExe program} ${toString flags} | source
+> +            '';
+> +      in
+> +      {
 > +        shellInit =
 > +          shell:
-> +          concatMapStrings (pkg: if pkg ? shellInit then pkg.shellInit shell else "") cfg.extraPackages;
+> +          if shellInitFlags == null then
 
-> assume that bat packages are always supposed to have it and just skip the condition entirely
-
-Lemme just do this - one sec
+I don't know if I like the whole `nullOr list` type we have going on here. Why do we need to specify a way to not have any shell initialisation code?
