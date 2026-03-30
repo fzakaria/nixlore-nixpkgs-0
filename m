@@ -1,20 +1,34 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Mon, 30 Mar 2026 04:02:02 +0000
-Message-ID: <498572.c4152001474@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: 1.105.4 -> 1.110
+Date: Mon, 30 Mar 2026 14:02:58 +0000
+Message-ID: <498881.c4155296070@nixpkgs.nixlore.dev>
+In-Reply-To: <498881@nixpkgs.nixlore.dev>
+References: <498881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4152001474
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498881#issuecomment-4155296070
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have this for the binary release https://github.com/auscyber/dotfiles/blob/master/packages/helium/default.nix
+## `nixpkgs-review` result
 
-as there is high risk to a source package of helium in this as it puts a lot of load on hydra, this current derivation doesn't include darwin but can be merged with the darwin config
-this binary package importantly is not using the AppImage and is based on the aur package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-the appimage has a variety of problems including struggling to work with 1password and other programs that require application paths for nativemessaginghosts
+Command: `nixpkgs-review pr 498881`
+Commit: `d0a9fcb7b6ad89e4b79468db1605469d00be6ba4`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
