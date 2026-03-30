@@ -1,28 +1,21 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: add password file option to webui
-Date: Mon, 30 Mar 2026 19:00:17 +0000
-Message-ID: <501463.rc3011637019@nixpkgs.nixlore.dev>
-In-Reply-To: <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
-References: <501463@nixpkgs.nixlore.dev> <501463.patch.be20a428b830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.31.9 -> 1.31.10
+Date: Mon, 30 Mar 2026 19:35:38 +0000
+Message-ID: <501541.c4157647445@nixpkgs.nixlore.dev>
+In-Reply-To: <501541@nixpkgs.nixlore.dev>
+References: <501541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501463#discussion_r3011637019
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501541#issuecomment-4157647445
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
-> @@ -131,6 +170,17 @@ in
-> [...]
-> +    webuiPasswordFile = mkOption {
-> +      type = nullOr path;
-> +      default = null;
-> +      description = ''
-> +        Path to a file containing the plaintext WebUI password.
-> +        The password will be hashed using PBKDF2-HMAC-SHA512 and
-> +        injected into the config at service startup.
-> +        This is useful with secret management tools like sops-nix.
+3 days ago, the author has decided to rewrite the entire repository history due to a DMCA notice: https://github.com/mikf/gallery-dl/discussions/9304#discussioncomment-16347677
 
-may be biased but this feels common knowledge, or well, I don't believe we need to justify the option here, just explain it.
-up to the PR author though, if you disagree.
+As it currently stands, this version will no longer work and we'd need to wait for them to cut a new release. Testing locally, not only the hash has changed but the application will crash with:
+
+```bash
+ModuleNotFoundError: No module named 'gallery_dl.extractor.exhentai'
+```
