@@ -1,57 +1,34 @@
 From: "Kevin Pita" <gitkevin@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] helm-tui: init at 0.5.2
-Date: Mon, 30 Mar 2026 16:11:36 +0000
-Message-ID: <505040.patch.cb507eb1ce1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add kevinpita
+Date: Mon, 30 Mar 2026 16:11:37 +0000
+Message-ID: <505040.patch.aeb8db1cd441@nixpkgs.nixlore.dev>
 In-Reply-To: <505040@nixpkgs.nixlore.dev>
 References: <505040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040/commits/cb507eb1ce1f50bc9a7bf115db8600e4ffbd5ef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040/commits/aeb8db1cd441accd2c3d79c1dd3471e74a99b08b
 X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helm-tui/package.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/he/helm-tui/package.nix
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/he/helm-tui/package.nix b/pkgs/by-name/he/helm-tui/package.nix
-new file mode 100644
-index 000000000000..261e4bf375ed
---- /dev/null
-+++ b/pkgs/by-name/he/helm-tui/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "helm-tui";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "pidanou";
-+    repo = "helm-tui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VKMDMZnbLsxhSy5YP5wfXdts+4SrZxyDUw0ii0dGe4Q=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 07748eb80747..b521e4fcb731 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13775,6 +13775,11 @@
+     githubId = 8211181;
+     name = "Kevin Kandlbinder";
+   };
++  kevinpita = {
++    github = "kevinpita";
++    githubId = 69063372;
++    name = "Kevin Pita";
 +  };
-+
-+  vendorHash = "sha256-2uQswNCcJ+jtxEy3Nk3VWENCPOaGK8rhvbH9bHQfClE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Simple terminal UI for Helm";
-+    homepage = "https://github.com/pidanou/helm-tui";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kevinpita ];
-+    mainProgram = "helm-tui";
-+  };
-+})
+   keyruu = {
+     name = "Lucas";
+     email = "me@keyruu.de";
