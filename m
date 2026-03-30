@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-cli: remove unnecessary xcbuild
-Date: Mon, 30 Mar 2026 00:03:46 +0000
-Message-ID: <502979.c4151367627@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 00:10:22 +0000
+Message-ID: <502979.c4151382428@nixpkgs.nixlore.dev>
 In-Reply-To: <502979@nixpkgs.nixlore.dev>
 References: <502979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502979#issuecomment-4151367627
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502979#issuecomment-4151382428
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 this feels like an unrelated failure. Does it do the same thing on master?
+Looks like this is a regression: https://hydra.nixos.org/build/324512624
