@@ -1,15 +1,62 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxclocker
-Date: Mon, 30 Mar 2026 00:34:13 +0000
-Message-ID: <504637.c4151459083@nixpkgs.nixlore.dev>
-In-Reply-To: <504637@nixpkgs.nixlore.dev>
-References: <504637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 1.1.1 -> 1.1.2
+Date: Mon, 30 Mar 2026 00:36:04 +0000
+Message-ID: <504826.c4151464157@nixpkgs.nixlore.dev>
+In-Reply-To: <504826@nixpkgs.nixlore.dev>
+References: <504826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504637#issuecomment-4151459083
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504826#issuecomment-4151464157
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Lurkki14/tuxclocker/pull/107
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504826`
+Commit: `a83fc661d44e50b5b2b87da35aca5585308e8baa`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 36 packages built:
+
+- lacus
+- lacus.dist
+- markitdown-mcp
+- markitdown-mcp.dist
+- python313Packages.groq
+- python313Packages.groq.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.pypasser
+- python313Packages.pypasser.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.tami4edgeapi
+- python313Packages.tami4edgeapi.dist
+- python314Packages.groq
+- python314Packages.groq.dist
+- python314Packages.lacuscore
+- python314Packages.lacuscore.dist
+- python314Packages.langchain-groq
+- python314Packages.langchain-groq.dist
+- python314Packages.llm-groq
+- python314Packages.llm-groq.dist
+- python314Packages.markitdown
+- python314Packages.markitdown.dist
+- python314Packages.pypasser
+- python314Packages.pypasser.dist
+- python314Packages.speechrecognition
+- python314Packages.speechrecognition.dist
+- python314Packages.tami4edgeapi
+- python314Packages.tami4edgeapi.dist
