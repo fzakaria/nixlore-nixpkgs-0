@@ -1,36 +1,75 @@
 From: "agentelement" <agentelement@agentelement.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add agentelement
-Date: Mon, 30 Mar 2026 03:17:03 +0000
-Message-ID: <504873.patch.e8a1870dcb8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 03:17:04 +0000
+Message-ID: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
 In-Reply-To: <504873@nixpkgs.nixlore.dev>
 References: <504873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873/commits/e8a1870dcb8af7df1da0cc89056a362d9786797b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873/commits/8a642ae706d078d47fb49ce21e570478e1574704
 X-GitHub-Login: AgentElement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ja/jai-jail/package.nix | 50 ++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jai-jail/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e7b2f6df34fe..0a3982f21b63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -813,6 +813,13 @@
-     githubId = 19290901;
-     name = "Andrew Brooks";
-   };
-+  agentelement = {
-+    email = "agentelement@agentelement.net";
-+    github = "agentelement";
-+    githubId = 38045210;
-+    name = "AgentElement";
-+    keys = [ { fingerprint = "D37E 581D AD71 2378 A622  5BC0 CD13 9E3B 4354 34F1"; } ];
+diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+new file mode 100644
+index 000000000000..ba62001d368c
+--- /dev/null
++++ b/pkgs/by-name/ja/jai-jail/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  gcc15Stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  pandoc,
++  systemd,
++  util-linux,
++  acl,
++}:
++
++gcc15Stdenv.mkDerivation (finalAttrs: {
++  pname = "jai-jail";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "stanford-scs";
++    repo = "jai";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AByC7Xh1FYbQ/4Au396m2zYUxsLqcF1PEbpdz7x6LaQ=";
 +  };
-   agilesteel = {
-     email = "agilesteel@gmail.com";
-     github = "agilesteel";
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    pandoc
++    systemd
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  buildInputs = [
++    util-linux # libmount
++    acl
++  ];
++
++  configureFlags = [ "--with-untrusted-user=jai" ];
++
++  meta = {
++    description = "Lightweight jail for AI CLIs";
++    mainProgram = "jai";
++    homepage = "https://jai.scs.stanford.edu";
++    changelog = "https://github.com/stanford-scs/jai/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ agentelement ];
++    platforms = lib.platforms.linux;
++  };
++})
