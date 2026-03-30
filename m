@@ -1,17 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musicpresence: init at 2.3.6
-Date: Mon, 30 Mar 2026 17:51:06 +0000
-Message-ID: <485766.r4032316223@nixpkgs.nixlore.dev>
-In-Reply-To: <485766@nixpkgs.nixlore.dev>
-References: <485766@nixpkgs.nixlore.dev>
+Subject: Re: nixos-facter-modules: NVIDIA driver incorrectly added to initrd modules, causing build failure
+Date: Mon, 30 Mar 2026 19:33:54 +0000
+Message-ID: <485579.c4157637715@nixpkgs.nixlore.dev>
+In-Reply-To: <485579@nixpkgs.nixlore.dev>
+References: <485579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485766#pullrequestreview-4032316223
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485579#issuecomment-4157637715
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> hardware.facter.detected.boot.graphics.kernelModules = lib.mkForce ["amdgpu"]; # my iGPU
 
-Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
+@sjcobb2022, nice; however, the point is to have nvidia in initrd. We should still investigate the issue, and fix so we can load nvidia into initrd
