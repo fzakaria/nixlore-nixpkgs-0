@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: 24.5.10 -> 26.3.27
-Date: Mon, 30 Mar 2026 18:53:37 +0000
-Message-ID: <505072.reopened.1774896817@nixpkgs.nixlore.dev>
-In-Reply-To: <505072@nixpkgs.nixlore.dev>
-References: <505072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequoia-git: init at 0.5.0
+Date: Mon, 30 Mar 2026 18:58:49 +0000
+Message-ID: <505071.c4157417409@nixpkgs.nixlore.dev>
+In-Reply-To: <505071@nixpkgs.nixlore.dev>
+References: <505071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505072
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505071#issuecomment-4157417409
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I totally missed that the author did not commit their `Cargo.lock`. I will update this PR with their patches as they come in.
