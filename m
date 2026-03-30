@@ -1,13 +1,13 @@
-From: "Marker06" <Marker06@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Extract xiso init
-Date: Mon, 30 Mar 2026 16:41:08 +0000
-Message-ID: <504292.rc3010945216@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 16:50:16 +0000
+Message-ID: <504292.rc3010990048@nixpkgs.nixlore.dev>
 In-Reply-To: <504292.rc3010750487@nixpkgs.nixlore.dev>
 References: <504292@nixpkgs.nixlore.dev> <504292.rc3010750487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292#discussion_r3010945216
-X-GitHub-Login: Marker06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292#discussion_r3010990048
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = true;
 
-where did mention this before?
+i might've mistook it for another Nixpkgs builder, most of which have tests enabled by default
+
+and fair enough, it's not on by default in C builds
