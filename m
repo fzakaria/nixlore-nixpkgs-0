@@ -1,17 +1,17 @@
-From: "andoniaf" <andoniaf@users.noreply.github.com>
+From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: add updateScript
-Date: Mon, 30 Mar 2026 14:47:12 +0000
-Message-ID: <504995.c4155632084@nixpkgs.nixlore.dev>
-In-Reply-To: <504995@nixpkgs.nixlore.dev>
-References: <504995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave-search-cli: init at 1.2.0
+Date: Mon, 30 Mar 2026 14:48:47 +0000
+Message-ID: <505010.c4155644059@nixpkgs.nixlore.dev>
+In-Reply-To: <505010@nixpkgs.nixlore.dev>
+References: <505010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504995#issuecomment-4155632084
-X-GitHub-Login: andoniaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505010#issuecomment-4155644059
+X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI: r-ryantm can actually update packages even without `passthru.updateScript`. But having `passthru.updateScript` gives r-ryantm an alternative way to use `nix-update` instead of its built-in update mechanism.
+> diff lgtm, FYI: your commit appears to be `Unverified`.
 
-Nice, good to know. Thanks!
+Thanks!
