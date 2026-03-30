@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] programs.nix-required-mounts.presets.zluda.enable: init
-Date: Mon, 30 Mar 2026 03:12:46 +0000
-Message-ID: <501095.rc3007300448@nixpkgs.nixlore.dev>
-In-Reply-To: <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
-References: <501095@nixpkgs.nixlore.dev> <501095.patch.a8a1365dd293@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 11:46:56 +0000
+Message-ID: <501095.rc3009281651@nixpkgs.nixlore.dev>
+In-Reply-To: <501095.rc3007300448@nixpkgs.nixlore.dev>
+References: <501095@nixpkgs.nixlore.dev> <501095.rc3007300448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501095#discussion_r3007300448
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501095#discussion_r3009281651
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      sandbox, but only for derivations that request these special features.
 > +    presets = {
 
-Just `presets.zluda.enable = ...` and you don't break the blame?
+sure, i can remove that. although it might increase the readability for people in the future if we at some point also tidy up things?
