@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 29.0.3 -> 29.6.6
-Date: Mon, 30 Mar 2026 15:48:24 +0000
-Message-ID: <504686.merged.1774885704@nixpkgs.nixlore.dev>
-In-Reply-To: <504686@nixpkgs.nixlore.dev>
-References: <504686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] spidermonkey_140: 140.5.0 -> 140.9.0
+Date: Mon, 30 Mar 2026 15:48:43 +0000
+Message-ID: <504740.merged.1774885723@nixpkgs.nixlore.dev>
+In-Reply-To: <504740@nixpkgs.nixlore.dev>
+References: <504740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504686
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504740
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f48449f1e967f54eafec6179b912c3cb41c825ae.
+Merged into staging-25.11 as d5f1f58cb4417ddd54b07ede9180a2650ed8ba88.
