@@ -1,50 +1,52 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ren-find: 0-unstable-2024-01-11 -> 0.0.4
-Date: Mon, 30 Mar 2026 16:41:59 +0000
-Message-ID: <505046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ren-find: 0-unstable-2024-01-11 -> 0.0.4
+Date: Mon, 30 Mar 2026 16:42:00 +0000
+Message-ID: <505046.patch.fad8c4bfd75d@nixpkgs.nixlore.dev>
+In-Reply-To: <505046@nixpkgs.nixlore.dev>
+References: <505046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505046/commits/fad8c4bfd75dbc484b3078d7e077f09474bb1d69
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/robenkleene/ren-find/releases/tag/0.0.4
-
-Also moved to finalAttrs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505046
-base-commit: d4a4fe482855128560e1d11f2db08057c36960c0
+ pkgs/by-name/re/ren-find/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/re/ren-find/package.nix b/pkgs/by-name/re/ren-find/package.nix
+index ce70c4e207f7..1b44187dc4d6 100644
+--- a/pkgs/by-name/re/ren-find/package.nix
++++ b/pkgs/by-name/re/ren-find/package.nix
+@@ -4,18 +4,18 @@
+   fetchFromGitHub,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ren-find";
+-  version = "0-unstable-2024-01-11";
++  version = "0.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "robenkleene";
+     repo = "ren-find";
+-    rev = "50c40172e354caffee48932266edd7c7a76a20f";
+-    hash = "sha256-zVIt6Xp+Mvym6gySvHIZJt1QgzKVP/wbTGTubWk6kzI=";
++    tag = finalAttrs.version;
++    hash = "sha256-DipYEem+Vr6lvnsSMAePjYF3yx0qWMM7CLG9ORcehJk=";
+   };
+ 
+-  cargoHash = "sha256-lSeO/GaJPZ8zosOIJRXVIEuPXaBg1GBvKBIuXtu1xZg=";
++  cargoHash = "sha256-LeYd2FFdzW35ylghEoq6Tqrg7bUXwegmWfxfQi7/tpI=";
+ 
+   meta = {
+     description = "Command-line utility that takes find-formatted lines and batch renames them";
+@@ -24,4 +24,4 @@ rustPlatform.buildRustPackage {
+     maintainers = with lib.maintainers; [ philiptaron ];
+     mainProgram = "ren";
+   };
+-}
++})
