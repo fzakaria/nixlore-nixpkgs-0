@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] radicle-node: 1.7.1 -> 1.8.0; radicle-node-unstable: 1.8.0-rc.3 -> 1.8.0
-Date: Mon, 30 Mar 2026 12:56:32 +0000
-Message-ID: <504984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-node: 1.7.1 -> 1.8.0
+Date: Mon, 30 Mar 2026 12:56:33 +0000
+Message-ID: <504984.patch.17e2bdfd1fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <504984@nixpkgs.nixlore.dev>
+References: <504984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504984/commits/17e2bdfd1fa4c59b192ef4860503f29c6550c0b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #504150.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
+(cherry picked from commit b9decce359499434eaa43c92766a13a0c0b39722)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504984
-base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
+ pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index 873a6b79d720..1dc974f0af67 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -15,9 +15,9 @@
+   xdg-utils,
+   versionCheckHook,
+ 
+-  version ? "1.7.1",
+-  srcHash ? "sha256-MPanUDVKol7mWVJDrGoGUkKqmcje+MsiK0WfqXQ27iI=",
+-  cargoHash ? "sha256-Lru4ps9FYi03NVtRLtwZX9jhozAvBDsJ72ihdIpQcQ8=",
++  version ? "1.8.0",
++  srcHash ? "sha256-QjAdZO5PwJ6FuThzQYnkF+hAeArltXxhEnzIcAePwzA=",
++  cargoHash ? "sha256-m8CqRTJD/1bOqTB2SoUjglZsOWGfv/nBNTOQftNvIqE=",
+   updateScript ? ./update.sh,
+ }:
+ 
