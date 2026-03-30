@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hf-xet: 1.4.2 -> 1.4.3; python3Packages.huggingface-hub: 1.5.0 -> 1.8.0; python3Packages.transformers: 5.3.0 -> 5.5.0
-Date: Mon, 30 Mar 2026 22:36:57 +0000
-Message-ID: <504839.rc3012530992@nixpkgs.nixlore.dev>
-In-Reply-To: <504839.rc3012436351@nixpkgs.nixlore.dev>
-References: <504839@nixpkgs.nixlore.dev> <504839.rc3012436351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
+Date: Mon, 30 Mar 2026 22:37:00 +0000
+Message-ID: <505029.c4158591989@nixpkgs.nixlore.dev>
+In-Reply-To: <505029@nixpkgs.nixlore.dev>
+References: <505029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504839#discussion_r3012530992
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#issuecomment-4158591989
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-
-Why not? Even the version check doesn't work?
+> So this doesn't eval by default?
+>
+> ```
+> python3Packages.torch.cudaCapabilities
+> [
+>   "7.5"
+>   "8.0"
+>   "8.6"
+>   "8.9"
+>   "9.0"
+>   "10.0"
+>   "10.3"
+>   "12.0"
+>   "12.1"
+> ]
+> ```
+Unfortunately no, 7.5 is not supported. And <9.0 support is best-effort.
