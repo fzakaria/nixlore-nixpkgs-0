@@ -1,45 +1,91 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miasma: init at 0.4.3
-Date: Mon, 30 Mar 2026 07:36:16 +0000
-Message-ID: <504917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miasma: init at 0.4.3
+Date: Mon, 30 Mar 2026 07:36:17 +0000
+Message-ID: <504917.patch.71957011e373@nixpkgs.nixlore.dev>
+In-Reply-To: <504917@nixpkgs.nixlore.dev>
+References: <504917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917/commits/71957011e3732741c40a2f27c80656fe6ae024e0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504917
-base-commit: 7db7fcbc9688030c9ff99cfa61b8165f697215e1
+ pkgs/by-name/mi/miasma/package.nix | 66 ++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/mi/miasma/package.nix
+
+diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
+new file mode 100644
+index 000000000000..257562658b7c
+--- /dev/null
++++ b/pkgs/by-name/mi/miasma/package.nix
+@@ -0,0 +1,66 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  rustPlatform,
++  versionCheckHook,
++
++  cacert,
++  pkg-config,
++  sqlite,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "miasma";
++  version = "0.4.3";
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "austin-weeks";
++    repo = "miasma";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Jv0nKOdynhRiWcMX9uh1BZYmRJ1c9PXWxPr+yDq7XvQ=";
++  };
++
++  cargoHash = "sha256-PddTPwQNrLn64CJkPxSsk8N/JVA2Kw7VFCzGt36Virk=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ sqlite ];
++
++  nativeCheckInputs = [ cacert ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Trap AI web scrapers in an endless poison pit";
++    longDescription = ''
++      AI companies continually scrape the internet at an enormous
++      scale, swallowing up all of its contents to use as training data
++      for their next models.  If you have a public website, they are
++      already stealing your work.
++
++      Miasma is here to help you fight back!  Spin up the server and
++      point any malicious traffic towards it.  Miasma will send
++      poisoned training data from the poison fountain alongside
++      multiple self-referential links.  It's an endless buffet of slop
++      for the slop machines.
++
++      Miasma is very fast and has a minimal memory footprint - you
++      should not have to waste compute resources fending off the
++      internet's leeches.
++    '';
++    homepage = "https://github.com/austin-weeks/miasma";
++    changelog = "https://github.com/austin-weeks/miasma/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "miasma";
++    maintainers = with lib.maintainers; [
++      yiyu
++      jackr
++    ];
++  };
++})
