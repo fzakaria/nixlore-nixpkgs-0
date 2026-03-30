@@ -1,25 +1,16 @@
-From: "GodTamIt" <GodTamIt@users.noreply.github.com>
+From: "eiis1000" <eiis1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webull-desktop: fix un-findable .desktop file
-Date: Mon, 30 Mar 2026 17:39:00 +0000
-Message-ID: <502014.rc3011260983@nixpkgs.nixlore.dev>
-In-Reply-To: <502014.patch.356ee9197f29@nixpkgs.nixlore.dev>
-References: <502014@nixpkgs.nixlore.dev> <502014.patch.356ee9197f29@nixpkgs.nixlore.dev>
+Subject: Re: nixos/boot: Unconditional aes_generic kernel module references
+Date: Mon, 30 Mar 2026 17:46:02 +0000
+Message-ID: <501777.c4156930475@nixpkgs.nixlore.dev>
+In-Reply-To: <501777@nixpkgs.nixlore.dev>
+References: <501777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502014#discussion_r3011260983
-X-GitHub-Login: GodTamIt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501777#issuecomment-4156930475
+X-GitHub-Login: eiis1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
-> @@ -61,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
->      ln -s $out/usr/local/WebullDesktop/WebullDesktop $out/bin/webull-desktop
->      substituteInPlace $out/usr/share/applications/WebullDesktop.desktop \
->        --replace-fail Categories=Utiltity Categories=Finance
-
-```suggestion
-      --replace-fail Categories=Utiltity Categories=Finance \
-```
-
-I think there's an escape missing here.
+As is, due to this issue the 7.0-rc kernels simply don't work with the standard LUKS setups, so IMO this issue should have priority tags added to it.
+Would be resolved by #504812 or #501802
