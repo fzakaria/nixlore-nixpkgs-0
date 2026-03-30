@@ -1,46 +1,66 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LuLu: init at v4.3.1 [objective-see]
-Date: Mon, 30 Mar 2026 12:51:34 +0000
-Message-ID: <504981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lulu: init at 4.3.1
+Date: Mon, 30 Mar 2026 12:51:35 +0000
+Message-ID: <504981.patch.84294a2c56d1@nixpkgs.nixlore.dev>
+In-Reply-To: <504981@nixpkgs.nixlore.dev>
+References: <504981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504981/commits/84294a2c56d18aea9605644d46873ba837a6d5f0
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504981
-base-commit: fd3a7ffc50c6eb681ce2707a03099009a64d377e
+ pkgs/by-name/lu/lulu/package.nix | 40 ++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lulu/package.nix
+
+diff --git a/pkgs/by-name/lu/lulu/package.nix b/pkgs/by-name/lu/lulu/package.nix
+new file mode 100644
+index 000000000000..03b4d5b84f02
+--- /dev/null
++++ b/pkgs/by-name/lu/lulu/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lulu";
++  version = "4.3.1";
++
++  src = fetchurl {
++    url = "https://github.com/objective-see/LuLu/releases/download/v${finalAttrs.version}/LuLu_${finalAttrs.version}.dmg";
++    hash = "sha256-zANmUn8fQSMpX9EzKaCAMaZgr9JWB23asD5gdDZc75M=";
++  };
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "LuLu.app";
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications/LuLu.app
++    cp -R . $out/Applications/LuLu.app
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Free open-source macOS firewall that alerts you to outgoing network connections";
++    homepage = "https://objective-see.org/products/lulu.html";
++    changelog = "https://github.com/objective-see/LuLu/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kaynetik ];
++    platforms = lib.platforms.darwin;
++  };
++})
