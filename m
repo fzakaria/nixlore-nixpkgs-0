@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.11] GNOME updates 2025-12-30
-Date: Mon, 30 Mar 2026 13:34:12 +0000
-Message-ID: <504998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_gnome-console:_49.1_=E2=86=92_49.2?=
+Date: Mon, 30 Mar 2026 13:34:13 +0000
+Message-ID: <504998.patch.be547cec8527@nixpkgs.nixlore.dev>
+In-Reply-To: <504998@nixpkgs.nixlore.dev>
+References: <504998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504998/commits/be547cec85277c20ed70f58f11b9c0152d7e089f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475083.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://gitlab.gnome.org/GNOME/console/-/compare/49.1...49.2
+(cherry picked from commit 98eb831a62443a08d5c3d6129e73fe5872527b7f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504998
-base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
+ pkgs/by-name/gn/gnome-console/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-console/package.nix b/pkgs/by-name/gn/gnome-console/package.nix
+index f350b51970b9..b7cad35d66b4 100644
+--- a/pkgs/by-name/gn/gnome-console/package.nix
++++ b/pkgs/by-name/gn/gnome-console/package.nix
+@@ -21,11 +21,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-console";
+-  version = "49.1";
++  version = "49.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-/KOf0EHgXufKbSpcggAZN9Aq4VE/PzZRvTeuDi72bj4=";
++    hash = "sha256-J7As6OiQ/49TyoXbeGsa41kD8LYyeBLwIk3AtUsQiNs=";
+   };
+ 
+   nativeBuildInputs = [
