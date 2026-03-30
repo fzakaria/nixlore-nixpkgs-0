@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.json-timeseries: fetch tag
-Date: Mon, 30 Mar 2026 14:17:36 +0000
-Message-ID: <504871.merged.1774880256@nixpkgs.nixlore.dev>
-In-Reply-To: <504871@nixpkgs.nixlore.dev>
-References: <504871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.224.0 -> 0.225.0
+Date: Mon, 30 Mar 2026 14:20:50 +0000
+Message-ID: <504977.c4155438067@nixpkgs.nixlore.dev>
+In-Reply-To: <504977@nixpkgs.nixlore.dev>
+References: <504977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504977#issuecomment-4155438067
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94ac09978d1ae4f946f3dcf61eca53ae5cef0857.
+@NixOS/nixpkgs-merge-bot merge
