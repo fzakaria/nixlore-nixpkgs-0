@@ -1,27 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
-Date: Mon, 30 Mar 2026 22:20:20 +0000
-Message-ID: <505029.rc3012476614@nixpkgs.nixlore.dev>
-In-Reply-To: <505029.patch.fb9f4fc9ddbf@nixpkgs.nixlore.dev>
-References: <505029@nixpkgs.nixlore.dev> <505029.patch.fb9f4fc9ddbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 22:21:46 +0000
+Message-ID: <504873.rc3012480975@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#discussion_r3012476614
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3012480975
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +        if disableSm90Features then
-> +          lib.warn ''
-> +            python3Packages.deepep: Disabling SM90 features as the provided `cudaCapabilities` list include '${minCudaCapability}'
-> +          '' "1"
-> +        else
-> +          "0";
 > +
-> +      CUDA_HOME = symlinkJoin {
+> +  configureFlags = [ "--with-untrusted-user=${finalAttrs.jaiUser}" ];
+> +
+> +  meta = {
+> +    description = "Lightweight jail for AI CLIs";
+> +    homepage = "https://jai.scs.stanford.edu";
+> +    changelog = "https://github.com/stanford-scs/jai/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
 
-It seems for the majority of packages CUDA_HOME points directly to nvcc, with the rest in buildInputs? Looks cleaner that way.
+Upstream says GPL 3 or later:
+
+https://github.com/stanford-scs/jai/blob/v0.2/COPYING#L4
+
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
