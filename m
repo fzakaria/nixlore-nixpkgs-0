@@ -1,10 +1,12 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode{,-desktop}: 1.3.2 -> 1.3.7
-Date: Mon, 30 Mar 2026 13:02:20 +0000
-Message-ID: <504988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode{,-desktop}: 1.3.2 -> 1.3.7
+Date: Mon, 30 Mar 2026 13:02:21 +0000
+Message-ID: <504988.patch.15b9a7f5872c@nixpkgs.nixlore.dev>
+In-Reply-To: <504988@nixpkgs.nixlore.dev>
+References: <504988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504988/commits/15b9a7f5872cb6a7819b165f3d4789f11cfef13c
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,38 +20,71 @@ Changelogs:
 - https://github.com/anomalyco/opencode/releases/tag/v1.3.7
 
 Diff: https://github.com/anomalyco/opencode/compare/v1.3.2...v1.3.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504988
-base-commit: a960ec33dfb61b491e6c1f694f125a04c969a02d
+ pkgs/by-name/op/opencode/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 51df68568128..e13b41819e8c 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   models-dev,
++  nodejs,
+   nix-update-script,
+   ripgrep,
+   sysctl,
+@@ -15,13 +16,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.3.2";
++  version = "1.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-04eOIBHX9e8Brwn+uL/7q8szvRUilr4G0B8eB76dhKU=";
++    hash = "sha256-DL/3AFyYevK4SD3pC+goTHLrlD29dRoyL0QAlxZDLcU=";
+   };
+ 
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -46,8 +47,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       bun install \
+         --cpu="*" \
+         --frozen-lockfile \
+-        --filter ./packages/opencode \
++        --filter ./packages/app \
+         --filter ./packages/desktop \
++        --filter ./packages/opencode \
+         --ignore-scripts \
+         --no-progress \
+         --os="*"
+@@ -70,13 +72,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-LRLKvI1tfIebiVP6SQIs7heoOqAsB+FaCnrpFE0VLe4=";
++    outputHash = "sha256-//yE+ngjobja2Y5yIcvW0oEVSu85nqNAvjWu5OyISGU=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
+ 
+   nativeBuildInputs = [
+     bun
++    nodejs
+     installShellFiles
+     makeBinaryWrapper
+     models-dev
+@@ -94,6 +97,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preConfigure
+ 
+     cp -R ${finalAttrs.node_modules}/. .
++    patchShebangs node_modules
++    patchShebangs packages/*/node_modules
+ 
+     runHook postConfigure
+   '';
