@@ -1,16 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Neovim_0.11.6_=E2=86=92_0.12.0?=
-Date: Mon, 30 Mar 2026 22:28:10 +0000
-Message-ID: <505087.c4158545283@nixpkgs.nixlore.dev>
-In-Reply-To: <505087@nixpkgs.nixlore.dev>
-References: <505087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFontsHook: install `psfu` fonts
+Date: Mon, 30 Mar 2026 22:29:51 +0000
+Message-ID: <505097.r4033626729@nixpkgs.nixlore.dev>
+In-Reply-To: <505097@nixpkgs.nixlore.dev>
+References: <505097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505087#issuecomment-4158545283
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505097#pullrequestreview-4033626729
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, my bad, skipped over the breaking changes 😅 
-I will open a PR soon, just for now.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
