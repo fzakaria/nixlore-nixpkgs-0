@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oathkeeper: 25.4.0 -> 26.2.0
-Date: Sat, 21 Mar 2026 15:22:15 +0000
-Message-ID: <459548.closed.1774106535@nixpkgs.nixlore.dev>
-In-Reply-To: <459548@nixpkgs.nixlore.dev>
-References: <459548@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: swww rebrand to awww
+Date: Mon, 30 Mar 2026 22:18:40 +0000
+Message-ID: <459434.closed.1774909120@nixpkgs.nixlore.dev>
+In-Reply-To: <459434@nixpkgs.nixlore.dev>
+References: <459434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459548
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459434
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
