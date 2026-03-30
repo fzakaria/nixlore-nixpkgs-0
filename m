@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdevelop: 5.6.261 -> 5.6.262
-Date: Mon, 30 Mar 2026 07:23:53 +0000
-Message-ID: <504608.merged.1774855433@nixpkgs.nixlore.dev>
-In-Reply-To: <504608@nixpkgs.nixlore.dev>
-References: <504608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 07:24:06 +0000
+Message-ID: <504873.r4028512095@nixpkgs.nixlore.dev>
+In-Reply-To: <504873@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504608
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#pullrequestreview-4028512095
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfc3ab4f027e1a3b08ef080fe8302017ab04f889.
+Changes requested.
