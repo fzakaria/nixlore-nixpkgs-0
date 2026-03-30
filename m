@@ -1,40 +1,29 @@
-From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cddlparser: 0.5.0 -> 0.6.0
-Date: Mon, 30 Mar 2026 07:13:29 +0000
-Message-ID: <504913.patch.9f8844f1e286@nixpkgs.nixlore.dev>
-In-Reply-To: <504913@nixpkgs.nixlore.dev>
-References: <504913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 07:14:00 +0000
+Message-ID: <504873.rc3007974930@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504913/commits/9f8844f1e28686d28732cb9e6a6da3c3e737dc94
-X-GitHub-Login: TheNeikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3007974930
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcel Müller <neikos@neikos.email>
----
- pkgs/development/python-modules/cddlparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    mkdir -p $out/lib/sysusers.d
+> +    cat > $out/lib/sysusers.d/jai.conf <<EOF
+> +    u! ${jaiUser} - "JAI sandbox untrusted user"
+> +    EOF
+> +  '';
+> +
+> +  meta = {
+> +    description = "A lightweight jail for AI CLIs";
 
-diff --git a/pkgs/development/python-modules/cddlparser/default.nix b/pkgs/development/python-modules/cddlparser/default.nix
-index 1737f4b85b48..ba7237bcc840 100644
---- a/pkgs/development/python-modules/cddlparser/default.nix
-+++ b/pkgs/development/python-modules/cddlparser/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "cddlparser";
--  version = "0.5.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tidoust";
-     repo = pname;
-     tag = "v${version}";
--    sha256 = "sha256-Hrf6u5HeCICffgPAOcbb1FhybEVhgre7EXzQZhS8D9o=";
-+    sha256 = "sha256-LcIxU77bYpsuE4j1QgzdD3d7CO/EUEA9xwn+uIV68Oc=";
-   };
- 
-   build-system = [
+```suggestion
+    description = "lightweight jail for AI CLIs";
+```
