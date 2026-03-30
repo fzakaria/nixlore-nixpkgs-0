@@ -1,31 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.aionanoleaf2: init at 1.0.2
-Date: Mon, 30 Mar 2026 02:14:04 +0000
-Message-ID: <502419.c4151691405@nixpkgs.nixlore.dev>
-In-Reply-To: <502419@nixpkgs.nixlore.dev>
-References: <502419@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 02:19:46 +0000
+Message-ID: <502419.rc3007204959@nixpkgs.nixlore.dev>
+In-Reply-To: <502419.patch.f18f9892d1aa@nixpkgs.nixlore.dev>
+References: <502419@nixpkgs.nixlore.dev> <502419.patch.f18f9892d1aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502419#issuecomment-4151691405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502419#discussion_r3007204959
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/aionanoleaf2/default.nix b/pkgs/development/python-modules/aionanoleaf2/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  version = "1.0.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "loebi-ch";
+> +    repo = "aionanoleaf2";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-ZiU6IafbnIkpu3RvpbteBszFEnsyDkca5e4WCRJStao=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 502419`
-Commit: `e7cd53936ba0007cc60d45d6cb5c357fa95a4653`
-
----
-### `x86_64-linux`
-
-  :x: 5 packages failed to build:
-
-- python313Packages.aionanoleaf2
-- python313Packages.aionanoleaf2.dist
-- python314Packages.aionanoleaf2
-- python314Packages.aionanoleaf2.dist
-- tests.home-assistant-component-tests.nanoleaf
+```suggestion
+    hash = "sha256-Auh69JY07nnZKRUGPkaqo4DjZNeNkY8FIlsjch3JLu4=";
+```
