@@ -1,108 +1,87 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/76] python3Packages.telnetlib3: init at 4.0.1
-Date: Mon, 30 Mar 2026 05:26:33 +0000
-Message-ID: <504899.patch.22b2d4087016@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/76] python3Packages.pylutron: 0.2.18 -> 0.4.0
+Date: Mon, 30 Mar 2026 05:26:34 +0000
+Message-ID: <504899.patch.f0268f78bcd3@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/22b2d408701670e513577c2b329cb746bc8675fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/f0268f78bcd3098d5e8173e4aa0289703e6c0035
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/telnetlib3/default.nix     | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/telnetlib3/default.nix
+Diff: https://github.com/thecynic/pylutron/compare/0.2.18...0.4.0
 
-diff --git a/pkgs/development/python-modules/telnetlib3/default.nix b/pkgs/development/python-modules/telnetlib3/default.nix
-new file mode 100644
-index 000000000000..2f110d75bba3
---- /dev/null
-+++ b/pkgs/development/python-modules/telnetlib3/default.nix
-@@ -0,0 +1,69 @@
-+{
-+  addBinToPathHook,
-+  blessed,
-+  buildPythonPackage,
+Changelog: https://github.com/thecynic/pylutron/releases/tag/0.4.0
+---
+ .../python-modules/pylutron/default.nix       | 37 +++++++++++++------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylutron/default.nix b/pkgs/development/python-modules/pylutron/default.nix
+index c7403648fd3d..dda87c6d23f2 100644
+--- a/pkgs/development/python-modules/pylutron/default.nix
++++ b/pkgs/development/python-modules/pylutron/default.nix
+@@ -1,35 +1,50 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
 +  fetchFromGitHub,
-+  hatchling,
-+  lib,
-+  pexpect,
-+  prettytable,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytest-timeout,
-+  pytest-xdist,
 +  pytestCheckHook,
-+  trustme,
-+  wcwidth,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "telnetlib3";
-+  version = "4.0.1";
-+  pyproject = true;
-+
+   setuptools,
++  telnetlib3,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pylutron";
+-  version = "0.2.18";
++  version = "0.4.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-7ZnNfa4POUTMi9sDGMyR6gu9Xpg+j/JmyWVnBBSnRSE=";
 +  src = fetchFromGitHub {
-+    owner = "jquast";
-+    repo = "telnetlib3";
-+    tag = finalAttrs.version;
-+    hash = "sha256-dKvdg+1l7qRyc7COR0U6SKbrp5uJRtc4wsDPQEAkXZ8=";
-+  };
++    owner = "thecynic";
++    repo = "pylutron";
++    tag = version;
++    hash = "sha256-y5RDwlIxmwzKihTDFZKoOJL+TPJbY05MKPUMs2hBWiw=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail TEMPLATE_VERSION ${version}
++  '';
 +
-+  build-system = [ hatchling ];
-+
-+  pythonRelaxDeps = [
-+    "wcwidth"
-+  ];
-+
+   build-system = [ setuptools ];
+ 
+-  # Project has no tests
+-  doCheck = false;
 +  dependencies = [
-+    blessed
-+    wcwidth
++    telnetlib3
 +  ];
-+
-+  optional-dependencies = {
-+    extras = [
-+      prettytable
-+      # FIXME package ucs-detect
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "telnetlib3" ];
-+
+ 
+   pythonImportsCheck = [ "pylutron" ];
+ 
 +  nativeCheckInputs = [
-+    addBinToPathHook
-+    pexpect
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytest-timeout
-+    pytest-xdist
 +    pytestCheckHook
-+    trustme
 +  ];
 +
-+  meta = {
-+    changelog = "https://github.com/jquast/telnetlib3/blob/${finalAttrs.src.tag}/docs/history.rst";
-+    description = "Feature-rich Telnet Server, Client, and Protocol library for Python";
-+    homepage = "https://github.com/jquast/telnetlib3";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62f1694ede0a..ba92ec60036e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18994,6 +18994,8 @@ self: super: with self; {
- 
-   tellduslive = callPackage ../development/python-modules/tellduslive { };
- 
-+  telnetlib3 = callPackage ../development/python-modules/telnetlib3 { };
++  enabledTestPaths = [
++    "tests"
++  ];
 +
-   teltasync = callPackage ../development/python-modules/teltasync { };
- 
-   temescal = callPackage ../development/python-modules/temescal { };
+   meta = {
+     description = "Python library for controlling a Lutron RadioRA 2 system";
+     homepage = "https://github.com/thecynic/pylutron";
+     changelog = "https://github.com/thecynic/pylutron/releases/tag/${version}";
+-    license = with lib.licenses; [
+-      mit
+-      psfl
+-    ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
