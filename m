@@ -1,27 +1,27 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: 2025.11.07-2 -> 2026.03.23-5
-Date: Mon, 30 Mar 2026 16:01:15 +0000
-Message-ID: <504172.c4156175841@nixpkgs.nixlore.dev>
-In-Reply-To: <504172@nixpkgs.nixlore.dev>
-References: <504172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Extract xiso init
+Date: Mon, 30 Mar 2026 16:02:40 +0000
+Message-ID: <504292.rc3010748895@nixpkgs.nixlore.dev>
+In-Reply-To: <504292.patch.e9ede67aa919@nixpkgs.nixlore.dev>
+References: <504292@nixpkgs.nixlore.dev> <504292.patch.e9ede67aa919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504172#issuecomment-4156175841
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292#discussion_r3010748895
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16592,6 +16584,13 @@
+> [...]
+>    };
+> +  Marker06 = {
+> +    email = "linuxenjoyerfi@proton.me";
+> +    github = "Marker06";
+> +    githubId = 148945811;
+> +    name = "Marcus";
+> +    matrix = "@marker06:matrix.org";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504172`
-Commit: `02ab4a0319cc246eb7733be949d0f9d87edd0d98`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comaps
+Maintainer entry should be added in a separate commit that _precedes_ newly added content. You shoulda only squash the commits touching `pkgs/by-name/ex/extract-xiso/package.nix`
