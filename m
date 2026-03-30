@@ -1,37 +1,24 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_gthumb:_3.12.8.1_?= =?utf-8?q?=E2=86=92_3.12.8.2?=
-Date: Mon, 30 Mar 2026 13:03:50 +0000
-Message-ID: <504983.c4154889393@nixpkgs.nixlore.dev>
-In-Reply-To: <504983@nixpkgs.nixlore.dev>
-References: <504983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gnome-shell: fix gnome-shell-portal-helper
+Date: Mon, 30 Mar 2026 13:06:06 +0000
+Message-ID: <504990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504983#issuecomment-4154889393
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #485764.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 504983`
-Commit: [`9c4df4d73d35c05a8053bd296913523aa0ecd483`](https://github.com/NixOS/nixpkgs/commit/9c4df4d73d35c05a8053bd296913523aa0ecd483) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c4df4d73d35c05a8053bd296913523aa0ecd483..pull/504983/head))
-Merge: [`5210d0f8acb4cf4f5e20ad3c38e77ef56d861043`](https://github.com/NixOS/nixpkgs/commit/5210d0f8acb4cf4f5e20ad3c38e77ef56d861043)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23745874502
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gthumb
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gthumb
+GitHub: https://github.com/NixOS/nixpkgs/pull/504990
+base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
