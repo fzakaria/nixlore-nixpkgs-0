@@ -1,22 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Mon, 30 Mar 2026 22:24:26 +0000
-Message-ID: <504873.c4158532005@nixpkgs.nixlore.dev>
-In-Reply-To: <504873@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
+Date: Mon, 30 Mar 2026 22:29:43 +0000
+Message-ID: <505029.rc3012505093@nixpkgs.nixlore.dev>
+In-Reply-To: <505029.rc3012476614@nixpkgs.nixlore.dev>
+References: <505029@nixpkgs.nixlore.dev> <505029.rc3012476614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#issuecomment-4158532005
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#discussion_r3012505093
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set `programs.jai-jail.enable = true` to try this out, but it doesn’t work:
+> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        if disableSm90Features then
+> +          lib.warn ''
+> +            python3Packages.deepep: Disabling SM90 features as the provided `cudaCapabilities` list include '${minCudaCapability}'
+> +          '' "1"
+> +        else
+> +          "0";
+> +
+> +      CUDA_HOME = symlinkJoin {
 
-```console
-$ jai ls
-jai: Ignoring user jai because uid is 0, home dir is not "/", or
-GECOS field is not "JAI sandbox untrusted user"
-jai: setns(mnt:[4026531832], CLONE_NEWNS): Operation not permitted
-```
+In this case it doesn't work unfortunately. It looks for those libraries in `CUDA_HOME` directly.
