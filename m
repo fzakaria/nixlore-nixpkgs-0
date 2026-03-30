@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.11.5 -> 3.11.7
-Date: Mon, 30 Mar 2026 06:25:21 +0000
-Message-ID: <504763.merged.1774851921@nixpkgs.nixlore.dev>
-In-Reply-To: <504763@nixpkgs.nixlore.dev>
-References: <504763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] floorp-bin: 12.11.0 -> 12.12.0
+Date: Mon, 30 Mar 2026 06:27:08 +0000
+Message-ID: <504905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504763
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 22fe787957121fb82dbea9160877da04c581a8ae.
+Bot-based backport to `release-25.11`, triggered by a label in #504433.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504905
+base-commit: d3636deb01d7a16424f2df2ab96ed7f97fbada96
