@@ -1,27 +1,35 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.nix-required-mounts.presets.zluda.enable: init
-Date: Mon, 30 Mar 2026 11:46:56 +0000
-Message-ID: <501095.rc3009281651@nixpkgs.nixlore.dev>
-In-Reply-To: <501095.rc3007300448@nixpkgs.nixlore.dev>
-References: <501095@nixpkgs.nixlore.dev> <501095.rc3007300448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscgoesbrrr: init at 2.1.20
+Date: Mon, 30 Mar 2026 16:37:01 +0000
+Message-ID: <501153.rc3010926008@nixpkgs.nixlore.dev>
+In-Reply-To: <501153.rc2971685313@nixpkgs.nixlore.dev>
+References: <501153@nixpkgs.nixlore.dev> <501153.rc2971685313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501095#discussion_r3009281651
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501153#discussion_r3010926008
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
-> @@ -62,21 +62,48 @@ let
+> diff --git a/pkgs/by-name/os/oscgoesbrrr/package.nix b/pkgs/by-name/os/oscgoesbrrr/package.nix
+> @@ -0,0 +1,127 @@
 > [...]
->    options.programs.nix-required-mounts = {
->      enable = lib.mkEnableOption "Expose extra paths to the sandbox depending on derivations' requiredSystemFeatures";
-> -    presets.nvidia-gpu.enable = lib.mkEnableOption ''
-> -      Declare the support for derivations that require an Nvidia GPU to be
-> -      available, e.g. derivations with `requiredSystemFeatures = [ "cuda" ]`.
-> -      This mounts the corresponding userspace drivers and device nodes in the
-> -      sandbox, but only for derivations that request these special features.
-> +    presets = {
+> +  nodejs_24,
+> +  pnpmConfigHook,
+> +  pnpm_10,
+> +  electron_40,
+> +
+> +  nodejs ? nodejs_24,
+> +  pnpm ? pnpm_10.override { nodejs = nodejs; },
+> +  electron ? electron_40,
 
-sure, i can remove that. although it might increase the readability for people in the future if we at some point also tidy up things?
+@isabelroses I think you meant this: (= instead of ?)
+```suggestion
+}:
+let
+  nodejs = nodejs_24;
+  pnpm = pnpm_10.override { nodejs = nodejs; };
+  electron = electron_40;
+in
+```
