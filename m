@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: skip pre-releases on update script
-Date: Mon, 30 Mar 2026 21:13:35 +0000
-Message-ID: <498097.merged.1774905215@nixpkgs.nixlore.dev>
-In-Reply-To: <498097@nixpkgs.nixlore.dev>
-References: <498097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkle: 1.26.2 -> pre-release
+Date: Mon, 30 Mar 2026 21:13:37 +0000
+Message-ID: <498083.closed.1774905217@nixpkgs.nixlore.dev>
+In-Reply-To: <498083@nixpkgs.nixlore.dev>
+References: <498083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498083
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb136b461066fd2e248115d64d830aa73dae3ba.
+Closed without merging.
