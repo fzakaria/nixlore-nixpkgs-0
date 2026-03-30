@@ -1,22 +1,48 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscodium: `vscodium.vscodeVersion` should be set to 1.112.0, not 1.112.01907
-Date: Mon, 30 Mar 2026 20:30:14 +0000
-Message-ID: <505096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installFontsHook: install `psfu` fonts
+Date: Mon, 30 Mar 2026 20:39:42 +0000
+Message-ID: <505097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505096
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505097
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vscodium uses a different version scheme from vscode upstream; for example, vscodium 1.112.01907 is based on vscode 1.112.0. The current version 1.112.01907 is especially inconvenient because the leading 0 prevents it from being parsed as a valid semantic version:
+Also install `psfu` fonts which are the unicode variant of `psf` fonts.
 
-- nix-community/nix-vscode-extensions#182
+## Things done
 
-But even when it’s valid, it’s wrong; e.g., 1.109.21026 (based on 1.109.2) should not compare as a greater version than 1.109.3.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Since `vscodium.vscodeVersion` exists for the purpose of extension compatibility, it should be set to 1.112.0 based on the [corresponding vscode version](https://github.com/VSCodium/vscodium/blob/1.112.01907/upstream/stable.json), not the vscodium version.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505096
+GitHub: https://github.com/NixOS/nixpkgs/pull/505097
+base-commit: cc9145fbd7bedb3f8944c09c879560a457ca9966
