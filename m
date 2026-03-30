@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.griffelib: 2.0.1 -> 2.0.2; python3Packages.pydantic-graph: 1.70.0 -> 1.73.0; python3Packages.pydantic-ai-slim: 1.70.0 -> 1.73.0
-Date: Mon, 30 Mar 2026 13:28:38 +0000
-Message-ID: <504991.merged.1774877318@nixpkgs.nixlore.dev>
-In-Reply-To: <504991@nixpkgs.nixlore.dev>
-References: <504991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] easyeffects: fix wrapper for non-gnome environments
+Date: Mon, 30 Mar 2026 13:28:46 +0000
+Message-ID: <504994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504991
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5665878dbfe9b14ea01352b39bb7506a974d465.
+Bot-based backport to `release-25.11`, triggered by a label in #493433.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/504994
+base-commit: 56ed9a39b84feaee9624111dc86869d19f4c22f3
