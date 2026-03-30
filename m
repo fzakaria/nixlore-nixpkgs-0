@@ -1,8 +1,8 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.evalModules: make finalModules available like extendModules
-Date: Mon, 30 Mar 2026 11:37:14 +0000
-Message-ID: <504968.reopened.1774870634@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 11:39:23 +0000
+Message-ID: <504968.closed.1774870763@nixpkgs.nixlore.dev>
 In-Reply-To: <504968@nixpkgs.nixlore.dev>
 References: <504968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
