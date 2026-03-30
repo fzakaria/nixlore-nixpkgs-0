@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/76] python3Packages.pyloadapi: 1.4.2 -> 2.0.0
-Date: Mon, 30 Mar 2026 05:26:31 +0000
-Message-ID: <504899.patch.665715d4fca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/76] python3Packages.pylitterbot: 2025.1.0 -> 2025.2.0
+Date: Mon, 30 Mar 2026 05:26:32 +0000
+Message-ID: <504899.patch.6f05fa646f40@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/665715d4fca76d397bfc88255772984b0851e8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899/commits/6f05fa646f4023c130f7bcfa60259185edde99dd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/natekspencer/pylitterbot/compare/2025.1.0...2025.2.0
+
+Changelog: https://github.com/natekspencer/pylitterbot/releases/tag/2025.2.0
 ---
- pkgs/development/python-modules/pyloadapi/default.nix | 4 ++--
+ pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyloadapi/default.nix b/pkgs/development/python-modules/pyloadapi/default.nix
-index 286d097c367c..fa936d2aa6b1 100644
---- a/pkgs/development/python-modules/pyloadapi/default.nix
-+++ b/pkgs/development/python-modules/pyloadapi/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index ea704454d4d2..c1cdf476130b 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "pyloadapi";
--  version = "1.4.2";
-+  version = "2.0.0";
+   pname = "pylitterbot";
+-  version = "2025.1.0";
++  version = "2025.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tr4nt0r";
-     repo = "pyloadapi";
-     tag = "v${version}";
--    hash = "sha256-DkYbQB91KYskfm2yDVmR0/MJiixC2C5miHpTq7RpVBU=";
-+    hash = "sha256-+fGrXKS7jomYMJOPneKyAV/nrvqBFrqh3ds4R46lQ48=";
+   src = fetchFromGitHub {
+     owner = "natekspencer";
+     repo = "pylitterbot";
+     tag = version;
+-    hash = "sha256-pQnrmH/mfh7cwEnL/qoG3dN638HsP9w5zK0CgarGstE=";
++    hash = "sha256-o5A4AWil6FeHjUBgbHaA010kszhuncHHzf8+CH4QL0c=";
    };
  
    build-system = [
