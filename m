@@ -1,65 +1,54 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sftpgo-plugin-auth: init at 1.0.14
-Date: Mon, 30 Mar 2026 04:31:20 +0000
-Message-ID: <504886.patch.949b1b2b36c6@nixpkgs.nixlore.dev>
-In-Reply-To: <504886@nixpkgs.nixlore.dev>
-References: <504886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.approvaltests: 17.4.0 -> 17.4.1
+Date: Mon, 30 Mar 2026 04:34:59 +0000
+Message-ID: <504867.c4152096931@nixpkgs.nixlore.dev>
+In-Reply-To: <504867@nixpkgs.nixlore.dev>
+References: <504867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504886/commits/949b1b2b36c67d9907ecf52912dbd24d28fd9b77
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504867#issuecomment-4152096931
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/sf/sftpgo-plugin-auth/package.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/sf/sftpgo-plugin-auth/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sf/sftpgo-plugin-auth/package.nix b/pkgs/by-name/sf/sftpgo-plugin-auth/package.nix
-new file mode 100644
-index 000000000000..27eed8123550
---- /dev/null
-+++ b/pkgs/by-name/sf/sftpgo-plugin-auth/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "sftpgo-plugin-auth";
-+  version = "1.0.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "sftpgo";
-+    repo = "sftpgo-plugin-auth";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Aw9n4CBmsWEqhNol5Ge/Ae5uaZn4zp6sIc8N6L724H4=";
-+  };
-+
-+  vendorHash = "sha256-ZCkKr0hpHx37T9DfaYev9jxkpNcDPF9R0YsCkw2/pA8=";
-+
-+  env.CGO_ENABLED = "0";
-+
-+  ldflags = [
-+    "-s"
-+    "-X github.com/sftpgo/sftpgo-plugin-auth/cmd.commitHash=${finalAttrs.src.rev}"
-+  ];
-+
-+  subPackages = [ "." ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/sftpgo/sftpgo-plugin-auth";
-+    changelog = "https://github.com/sftpgo/sftpgo-plugin-auth/releases/tag/${finalAttrs.src.tag}";
-+    description = "LDAP/Active Directory authentication for SFTPGo";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ connor-grady ];
-+    mainProgram = "sftpgo-plugin-auth";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504867`
+Commit: `7eb98ccddeae3a91c7698cf7ab2f15551e20fb03`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python313Packages.approval-utilities
+- python313Packages.approval-utilities.dist
+- python313Packages.approvaltests
+- python313Packages.approvaltests.dist
+- python313Packages.robotframework-assertion-engine
+- python313Packages.robotframework-assertion-engine.dist
+- python313Packages.robotframework-databaselibrary
+- python313Packages.robotframework-databaselibrary.dist
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-pythonlibcore.dist
+- python313Packages.robotframework-selenium2library
+- python313Packages.robotframework-selenium2library.dist
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-seleniumlibrary.dist
+- python314Packages.approval-utilities
+- python314Packages.approval-utilities.dist
+- python314Packages.approvaltests
+- python314Packages.approvaltests.dist
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-assertion-engine.dist
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-databaselibrary.dist
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-pythonlibcore.dist
+- python314Packages.robotframework-selenium2library
+- python314Packages.robotframework-selenium2library.dist
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotframework-seleniumlibrary.dist
