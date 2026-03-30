@@ -1,39 +1,37 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnome-shell: fix crash with hands-free profile
-Date: Mon, 30 Mar 2026 13:03:30 +0000
-Message-ID: <504989.patch.fcc9e142f45c@nixpkgs.nixlore.dev>
-In-Reply-To: <504989@nixpkgs.nixlore.dev>
-References: <504989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_gthumb:_3.12.8.1_?= =?utf-8?q?=E2=86=92_3.12.8.2?=
+Date: Mon, 30 Mar 2026 13:03:50 +0000
+Message-ID: <504983.c4154889393@nixpkgs.nixlore.dev>
+In-Reply-To: <504983@nixpkgs.nixlore.dev>
+References: <504983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504989/commits/fcc9e142f45cb0280dc94c927d8bd898e534e762
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504983#issuecomment-4154889393
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6375b5135bc913580bb50c2c0736fd808aea24a)
----
- pkgs/by-name/gn/gnome-shell/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index 6feb12c5cf55..147c87770256 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -111,6 +111,15 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/dcd112d9708954187e7490564c2229d82ba5326f/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
-       hash = "sha256-mgXty5HhiwUO1UV3/eDgWtauQKM0cRFQ0U7uocST25s=";
-     })
-+
-+    # Fix crash when switching to hands-free mode on a bluetooth headset
-+    (fetchpatch {
-+      name = "fix-bluetooth-handsfree-crash.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
-+      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/gvc/";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504983`
+Commit: [`9c4df4d73d35c05a8053bd296913523aa0ecd483`](https://github.com/NixOS/nixpkgs/commit/9c4df4d73d35c05a8053bd296913523aa0ecd483) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c4df4d73d35c05a8053bd296913523aa0ecd483..pull/504983/head))
+Merge: [`5210d0f8acb4cf4f5e20ad3c38e77ef56d861043`](https://github.com/NixOS/nixpkgs/commit/5210d0f8acb4cf4f5e20ad3c38e77ef56d861043)
+
+Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/23745874502
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gthumb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gthumb
