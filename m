@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 5.47.0 -> 5.48.0
-Date: Mon, 30 Mar 2026 08:16:21 +0000
-Message-ID: <504923.patch.defefb74a44c@nixpkgs.nixlore.dev>
-In-Reply-To: <504923@nixpkgs.nixlore.dev>
-References: <504923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.51.2 -> 0.54.0
+Date: Mon, 30 Mar 2026 08:16:34 +0000
+Message-ID: <504893.c4153140398@nixpkgs.nixlore.dev>
+In-Reply-To: <504893@nixpkgs.nixlore.dev>
+References: <504893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504923/commits/defefb74a44ca6df34ecfb85fb5c13c2cd5af3cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504893#issuecomment-4153140398
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/v2/v2ray/package.nix b/pkgs/by-name/v2/v2ray/package.nix
-index 34ce771f0317..f053e92d2dbe 100644
---- a/pkgs/by-name/v2/v2ray/package.nix
-+++ b/pkgs/by-name/v2/v2ray/package.nix
-@@ -16,18 +16,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "v2ray-core";
--  version = "5.47.0";
-+  version = "5.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vIBzBqOi59G3LAYgioiYFFXPMlOOuVBn9Ncc7AtRedE=";
-+    hash = "sha256-MPJffUx9RHC7h3H7wzIUQkZ55Lj25pB3z8uMStZwrSs=";
-   };
- 
-   # `nix-update` doesn't support `vendorHash` yet.
-   # https://github.com/Mic92/nix-update/pull/95
--  vendorHash = "sha256-ZI3kUatdBBz1iaA8cNdzGFTscMxCTbobFHRxzdTaBxU=";
-+  vendorHash = "sha256-dHEXhXB/KI3upttmsyT9mNZPCIgFjjKVC8uAEjngAfc=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504893`
+Commit: `9f6b8bbb5cb98f7193b3969dce516e3895c0f700`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
