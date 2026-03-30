@@ -1,82 +1,83 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.odsparsator: init at 1.14.0
-Date: Mon, 30 Mar 2026 10:31:30 +0000
-Message-ID: <504955.patch.0dd3bfc74f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <504955@nixpkgs.nixlore.dev>
-References: <504955@nixpkgs.nixlore.dev>
+Subject: Build failure: `mealie`
+Date: Mon, 30 Mar 2026 10:34:23 +0000
+Message-ID: <504956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504955/commits/0dd3bfc74f3b8d8a1b2b5963fd758f263421b9a0
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504956
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- .../python-modules/odsparsator/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/odsparsator/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/odsparsator/default.nix b/pkgs/development/python-modules/odsparsator/default.nix
-new file mode 100644
-index 000000000000..e07cf0d6f22f
---- /dev/null
-+++ b/pkgs/development/python-modules/odsparsator/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  odfdo,
-+  uv-build,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "odsparsator";
-+  version = "1.14.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jdum";
-+    repo = "odsparsator";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DpVWkspaZYYJHGYOrLte4JevH25xRzu38M2+QdFG22M=";
-+  };
-+
-+  build-system = [ uv-build ];
-+
-+  dependencies = [ odfdo ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
-+    substituteInPlace tests/test_cli.py \
-+      --replace-fail '"odsparsator"' "\"$out/bin/odsparsator\""
-+  '';
-+
-+  meta = {
-+    description = "Generate a json file from an OpenDocument Format .ods file";
-+    homepage = "https://github.com/jdum/odsparsator";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d40aa76fcea..d2ecf5c7b249 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11357,6 +11357,8 @@ self: super: with self; {
- 
-   odsgenerator = callPackage ../development/python-modules/odsgenerator { };
- 
-+  odsparsator = callPackage ../development/python-modules/odsparsator { };
-+
-   oelint-data = callPackage ../development/python-modules/oelint-data { };
- 
-   oelint-parser = callPackage ../development/python-modules/oelint-parser { };
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Build `mealie` on any architecture.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/325237009/
+
+### Relevant log output
+
+```console
+> setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tests/test_separate_words.py"
+       > Running phase: patchPhase
+       > applying patch /nix/store/9690n9g42fdv2q0nq1jvg9dwi3vkdcp8-revert_decamelize_ignore_numeric_characters.patch
+       > patching file humps/main.py
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 1 out of 1 hunk ignored -- saving rejects to file humps/main.py.rej
+       For full logs, run:
+         nix log /nix/store/hhhydc7h8931hvqldc15v2yqpbvfr3c0-python3.13-pyhumps-3.9.0.drv
+```
+
+### Additional context
+
+Looks like it is related to the `pyhumps` override, as that is the package which is failing to build.
+
+Presumably, one of its `patches` only applies on the latest version, not the pinned one in `mealie`.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.62, NixOS, 26.05 (Yarara), 26.05.20260324.46db2e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/fvb3fhm8c193i6692v5223bxpa5w2nv7-source`
+
+### Notify maintainers
+
+@litchipi @anoadragon453 @Eschguy
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504956
