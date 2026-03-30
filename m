@@ -1,48 +1,39 @@
-From: "albe2669" <albe2669@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goland: 2025.3.4 -> 2026.1
-Date: Mon, 30 Mar 2026 08:30:30 +0000
-Message-ID: <504927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.textual: 8.1.1 -> 8.2.1
+Date: Mon, 30 Mar 2026 08:30:31 +0000
+Message-ID: <504926.patch.e7577157e497@nixpkgs.nixlore.dev>
+In-Reply-To: <504926@nixpkgs.nixlore.dev>
+References: <504926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504927
-X-GitHub-Login: albe2669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504926/commits/e7577157e4973120e92a8339d09faf59da20023e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade Jetbrains' Goland from 2025.3.4 to the newest major release 2026.1.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504927
-base-commit: b72f0bb8a68109b65d2f885e1bdd2bccb4266336
+ pkgs/development/python-modules/textual/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index 04df3dbebf33..29e44f719aaf 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -37,14 +37,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "textual";
+-  version = "8.1.1";
++  version = "8.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Textualize";
+     repo = "textual";
+     tag = "v${version}";
+-    hash = "sha256-jYjw4iqJ/CrawQwcwqAfQLc04tfdTqq6ERJsfx4FDMs=";
++    hash = "sha256-GFn+DNpR10G/0qii6wKnh3InbIaDuvriJCCN9M9rsWg=";
+   };
+ 
+   build-system = [ poetry-core ];
