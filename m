@@ -1,26 +1,27 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: use installFonts hook
-Date: Mon, 30 Mar 2026 08:22:17 +0000
-Message-ID: <500040.rc3008279110@nixpkgs.nixlore.dev>
-In-Reply-To: <500040.patch.a3d0205f3944@nixpkgs.nixlore.dev>
-References: <500040@nixpkgs.nixlore.dev> <500040.patch.a3d0205f3944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
+Date: Mon, 30 Mar 2026 08:32:58 +0000
+Message-ID: <499988.rc3008329370@nixpkgs.nixlore.dev>
+In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
+References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500040#discussion_r3008279110
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r3008329370
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
-> @@ -37,12 +38,11 @@ buildPythonPackage rec {
->    # tests are travis-specific
->    doCheck = false;
->  
-> -  postInstall = ''
-> -    install -dm755 "$out/share/fonts/OTF/"
-> -    install -dm755 "$out/etc/fonts/conf.d"
-> -    install -m644 "font/PowerlineSymbols.otf" "$out/share/fonts/OTF/PowerlineSymbols.otf"
-> -    install -m644 "font/10-powerline-symbols.conf" "$out/etc/fonts/conf.d/10-powerline-symbols.conf"
+> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+> +        NoNewPrivileges = true;
+> +        PrivateTmp = true;
+> +      };
 
-`installFonts` hook didn't do anything with `.conf`, would you like to just drop out it?
+I'd like to see `DynamicUser=true` at least to be set if possible.
