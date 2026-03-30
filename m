@@ -1,51 +1,50 @@
-From: "Cameron Smith" <cameron.ray.smith@gmail.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] duckdb: exclude iejoin tests on darwin
-Date: Mon, 30 Mar 2026 17:38:44 +0000
-Message-ID: <505056.patch.8674da8f81ec@nixpkgs.nixlore.dev>
-In-Reply-To: <505056@nixpkgs.nixlore.dev>
-References: <505056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binary: 5.3 -> 5.4
+Date: Mon, 30 Mar 2026 17:47:43 +0000
+Message-ID: <505057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505056/commits/8674da8f81ece1d3e51fd416284e2fd1d0eae3ee
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505057
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The iejoin implementation was rewritten in 1.5.x with new parallel task
-scheduling that crashes with SIGTRAP on aarch64-darwin. The crash is
-non-deterministic across all 14 iejoin test files, reproducible both with
-and without the nix sandbox. All remaining ~4370 tests pass.
----
- pkgs/by-name/du/duckdb/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Backports https://github.com/NixOS/nixpkgs/pull/502737
 
-diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index 69bc6608415e..905eab0038ee 100644
---- a/pkgs/by-name/du/duckdb/package.nix
-+++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -122,6 +122,24 @@ stdenv.mkDerivation (finalAttrs: {
-           "test/sql/function/list/aggregates/skewness.test"
-           "test/sql/aggregate/aggregates/histogram_table_function.test"
-         ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          # SIGTRAP during iejoin tests on aarch64-darwin (with and without sandbox)
-+          # iejoin implementation rewritten in 1.5.x with new parallel task scheduling
-+          "test/sql/join/iejoin/iejoin_issue_6861.test"
-+          "test/sql/join/iejoin/iejoin_issue_7278.test"
-+          "test/sql/join/iejoin/iejoin_projection_maps.test"
-+          "test/sql/join/iejoin/merge_join_switch.test"
-+          "test/sql/join/iejoin/predicate_expressions.test"
-+          "test/sql/join/iejoin/test_countzeros.test"
-+          "test/sql/join/iejoin/test_ieantijoin.test"
-+          "test/sql/join/iejoin/test_iejoin.test"
-+          "test/sql/join/iejoin/test_iejoin_east_west.test"
-+          "test/sql/join/iejoin/test_iejoin_events.test"
-+          "test/sql/join/iejoin/test_iejoin_null_keys.test"
-+          "test/sql/join/iejoin/test_iejoin_overlaps.test"
-+          "test/sql/join/iejoin/test_iejoin_predicate.test"
-+          "test/sql/join/iejoin/test_iesemijoin.test"
-+        ]
-       );
-       LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isDarwin "DY" + "LD_LIBRARY_PATH";
-     in
+[Changelog](https://github.com/fizzyizzy05/binary/releases/tag/5.4)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505057
+base-commit: 8bb41805823d2de3df19dd8085258d86168d3fc8
