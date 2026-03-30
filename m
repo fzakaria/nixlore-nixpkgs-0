@@ -1,17 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gnome-shell: fix gnome-shell-portal-helper
-Date: Mon, 30 Mar 2026 22:17:27 +0000
-Message-ID: <504990.r4033590502@nixpkgs.nixlore.dev>
-In-Reply-To: <504990@nixpkgs.nixlore.dev>
-References: <504990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Mon, 30 Mar 2026 22:18:24 +0000
+Message-ID: <504873.c4158509798@nixpkgs.nixlore.dev>
+In-Reply-To: <504873@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504990#pullrequestreview-4033590502
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#issuecomment-4158509798
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Commit message should be “jai-**jail**: init at 0.2”.
