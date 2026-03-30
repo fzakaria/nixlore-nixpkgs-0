@@ -1,52 +1,52 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "langsjo" <104687438+langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rmg: patch includes that cause errors
-Date: Mon, 30 Mar 2026 03:48:20 +0000
-Message-ID: <504878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmg: patch includes that cause errors
+Date: Mon, 30 Mar 2026 03:48:21 +0000
+Message-ID: <504878.patch.87c1819bc64d@nixpkgs.nixlore.dev>
+In-Reply-To: <504878@nixpkgs.nixlore.dev>
+References: <504878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878/commits/87c1819bc64de6d5f1b32dff9abb4fead2162944
 X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of the build fixing commit from #503038
-
-Closes #504723
-
 (cherry picked from commit 28923d5072f76ef8296ce1165b626ac654ba5a3b)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504878
-base-commit: d3636deb01d7a16424f2df2ab96ed7f97fbada96
+ pkgs/by-name/rm/rmg/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+index fe3fd28bae09..9ea6e2b1fcce 100644
+--- a/pkgs/by-name/rm/rmg/package.nix
++++ b/pkgs/by-name/rm/rmg/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   gitUpdater,
+   boost,
+   cmake,
+@@ -39,6 +40,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-XMYHzPE5h9gD1fpN8b5YwOpY5zYCsYYQnof2MHDHa3E=";
+   };
+ 
++  # Fixes include errors from including minizip libraries
++  patches = [
++    (fetchpatch2 {
++      name = "0000-fix-minizip-include-archive";
++      url = "https://github.com/Rosalie241/RMG/commit/7e4e402f277803d3a998e96ea04064063bd1551a.patch";
++      hash = "sha256-uyEYv2r7J2nou9AHkezEX0LS/mOnIa6lbQqhxHY9ibo=";
++    })
++    (fetchpatch2 {
++      name = "0001-fix-minizip-include-mupen64plus-core";
++      url = "https://github.com/Rosalie241/RMG/commit/8ee3410680c247dcfee806562073626a0b7bf46b.patch";
++      hash = "sha256-29zg90ScPNizWq3BzNuM6yfCwmMXRYFfbjOg3YpCrGI=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     nasm
