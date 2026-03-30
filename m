@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: init at 1.2.1
-Date: Mon, 30 Mar 2026 22:37:00 +0000
-Message-ID: <505029.c4158591989@nixpkgs.nixlore.dev>
-In-Reply-To: <505029@nixpkgs.nixlore.dev>
-References: <505029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rmg: patch includes that cause errors
+Date: Mon, 30 Mar 2026 22:37:14 +0000
+Message-ID: <504878.merged.1774910234@nixpkgs.nixlore.dev>
+In-Reply-To: <504878@nixpkgs.nixlore.dev>
+References: <504878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505029#issuecomment-4158591989
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So this doesn't eval by default?
->
-> ```
-> python3Packages.torch.cudaCapabilities
-> [
->   "7.5"
->   "8.0"
->   "8.6"
->   "8.9"
->   "9.0"
->   "10.0"
->   "10.3"
->   "12.0"
->   "12.1"
-> ]
-> ```
-Unfortunately no, 7.5 is not supported. And <9.0 support is best-effort.
+Merged into release-25.11 as e6ac1b903258e53310268cd10e72f2d465621bdd.
