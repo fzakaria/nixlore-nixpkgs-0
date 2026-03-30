@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.odfdo: init at 3.22.3
-Date: Mon, 30 Mar 2026 10:31:28 +0000
-Message-ID: <504955.patch.ca1a2dfd55d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.odsgenerator: init at 1.12.0
+Date: Mon, 30 Mar 2026 10:31:29 +0000
+Message-ID: <504955.patch.bf4e057ad840@nixpkgs.nixlore.dev>
 In-Reply-To: <504955@nixpkgs.nixlore.dev>
 References: <504955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504955/commits/ca1a2dfd55d92dfe546248ef08e439426062415f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504955/commits/bf4e057ad8409804f460fe7a2446a7460a30de58
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- .../python-modules/odfdo/default.nix          | 37 +++++++++++++++++++
+ .../python-modules/odsgenerator/default.nix   | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/odfdo/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/odsgenerator/default.nix
 
-diff --git a/pkgs/development/python-modules/odfdo/default.nix b/pkgs/development/python-modules/odfdo/default.nix
+diff --git a/pkgs/development/python-modules/odsgenerator/default.nix b/pkgs/development/python-modules/odsgenerator/default.nix
 new file mode 100644
-index 000000000000..288c83a37f63
+index 000000000000..8642be0be7ce
 --- /dev/null
-+++ b/pkgs/development/python-modules/odfdo/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/odsgenerator/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  pytestCheckHook,
-+  lxml,
-+  pillow,
++  odfdo,
++  pyyaml,
 +  uv-build,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "odfdo";
-+  version = "3.22.3";
++  pname = "odsgenerator";
++  version = "1.12.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jdum";
-+    repo = "odfdo";
++    repo = "odsgenerator";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1cOi7aAJ8jWjLuQbhd7aK5s2rJ5IvkTLIl9atKmXKMU=";
++    hash = "sha256-FfwyqNI5Hz2Muoe/VWgQigea6D042UoRbXDV9GNV4w4=";
 +  };
 +
 +  build-system = [ uv-build ];
 +
-+  dependencies = [ lxml ];
++  dependencies = [
++    odfdo
++    pyyaml
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pillow
 +  ];
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
++    substituteInPlace tests/test_cli.py \
++      --replace-fail '"odsgenerator"' "\"$out/bin/odsgenerator\""
++  '';
++
 +  meta = {
-+    description = "OpenDocument Format (ODF, ISO/IEC 26300) library for Python";
-+    homepage = "https://github.com/jdum/odfdo";
-+    license = lib.licenses.asl20;
++    description = "odsgenerator generates an ODF .ods file from json or yaml file";
++    homepage = "https://github.com/jdum/odsgenerator";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62f1694ede0a..afba0799f594 100644
+index afba0799f594..6d40aa76fcea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11349,6 +11349,8 @@ self: super: with self; {
- 
-   oddsprout = callPackage ../development/python-modules/oddsprout { };
- 
-+  odfdo = callPackage ../development/python-modules/odfdo { };
-+
-   odfpy = callPackage ../development/python-modules/odfpy { };
+@@ -11355,6 +11355,8 @@ self: super: with self; {
  
    odp-amsterdam = callPackage ../development/python-modules/odp-amsterdam { };
+ 
++  odsgenerator = callPackage ../development/python-modules/odsgenerator { };
++
+   oelint-data = callPackage ../development/python-modules/oelint-data { };
+ 
+   oelint-parser = callPackage ../development/python-modules/oelint-parser { };
