@@ -1,15 +1,23 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripe-atlas-software-probe: init at 5120
-Date: Fri, 27 Mar 2026 17:17:39 +0000
-Message-ID: <462627.closed.1774631859@nixpkgs.nixlore.dev>
-In-Reply-To: <462627@nixpkgs.nixlore.dev>
-References: <462627@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.riscv64.chromaprint
+Date: Mon, 30 Mar 2026 03:30:28 +0000
+Message-ID: <462793.c4151919383@nixpkgs.nixlore.dev>
+In-Reply-To: <462793@nixpkgs.nixlore.dev>
+References: <462793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462627
-X-GitHub-Login: ananthb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462793#issuecomment-4151919383
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure what fixed this, but it works on `master` now:
+
+```sh
+$ nix build .#pkgsCross.riscv64.chromaprint
+$ ls result
+bin  include  lib
+$ file result/lib/libchromaprint.so.1.6.0
+result/lib/libchromaprint.so.1.6.0: ELF 64-bit LSB shared object, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, not stripped
+```
