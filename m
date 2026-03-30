@@ -1,15 +1,15 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g-ls: 0.31.0 -> 0.31.2
-Date: Mon, 30 Mar 2026 01:20:47 +0000
-Message-ID: <504654.c4151566058@nixpkgs.nixlore.dev>
-In-Reply-To: <504654@nixpkgs.nixlore.dev>
-References: <504654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.6.21 -> 2.6.22
+Date: Mon, 30 Mar 2026 01:21:15 +0000
+Message-ID: <504667.merged.1774833675@nixpkgs.nixlore.dev>
+In-Reply-To: <504667@nixpkgs.nixlore.dev>
+References: <504667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504654#issuecomment-4151566058
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504667
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9f0d842de6a0e7eb942b84cf5f9a77b77e8f3591.
