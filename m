@@ -1,40 +1,60 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pydantic-ai-slim: 1.70.0 -> 1.73.0
-Date: Mon, 30 Mar 2026 13:13:54 +0000
-Message-ID: <504991.patch.3a21356b6a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <504991@nixpkgs.nixlore.dev>
-References: <504991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rusty-path-of-building_0.2.15_=E2=86=92_0.2.16?=
+Date: Mon, 30 Mar 2026 13:16:19 +0000
+Message-ID: <504992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504991/commits/3a21356b6a9eff675d8c6140027dd9822ec281d1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504992
+X-GitHub-Login: VitorCBSB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai/compare/v1.70.0...v1.73.0
----
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index c001a34f2069..b4e3653337ce 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydantic-ai-slim";
--  version = "1.70.0";
-+  version = "1.73.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-ai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eG+v5/v8PxGjTVdUcrwhWfIWHFXwNOLMFHsNK9zH7Wo=";
-+    hash = "sha256-bcL/ZquuJTbaXu1DKzZGNdRluUUhwhakqnYVOqQ84Ts=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
+- Unstable (26.05)
+
+### Package name
+
+rusty-path-of-building
+
+### Upstream version
+
+0.2.16
+
+### Nixpkgs version
+
+0.2.15
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@K900 @cholli
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/504992
