@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenmask: 0.2.17 -> 0.2.18
-Date: Mon, 30 Mar 2026 20:25:20 +0000
-Message-ID: <505095.patch.20abda145916@nixpkgs.nixlore.dev>
-In-Reply-To: <505095@nixpkgs.nixlore.dev>
-References: <505095@nixpkgs.nixlore.dev>
+Subject: vscodium: `vscodium.vscodeVersion` should be set to 1.112.0, not 1.112.01907
+Date: Mon, 30 Mar 2026 20:30:14 +0000
+Message-ID: <505096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505095/commits/20abda145916d37b2f4357201ea3c04699a9b0fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505096
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/greenmask/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+vscodium uses a different version scheme from vscode upstream; for example, vscodium 1.112.01907 is based on vscode 1.112.0. The current version 1.112.01907 is especially inconvenient because the leading 0 prevents it from being parsed as a valid semantic version:
 
-diff --git a/pkgs/by-name/gr/greenmask/package.nix b/pkgs/by-name/gr/greenmask/package.nix
-index 5c33ad6cee71..5a8d3abae55d 100644
---- a/pkgs/by-name/gr/greenmask/package.nix
-+++ b/pkgs/by-name/gr/greenmask/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "greenmask";
--  version = "0.2.17";
-+  version = "0.2.18";
- 
-   src = fetchFromGitHub {
-     owner = "GreenmaskIO";
-     repo = "greenmask";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pH+e+CXC18jpAq/xLV5CE0BicxgPtLF7kBgUusebWDg=";
-+    hash = "sha256-ZFlfX6JgJOaq+8OxSzhulRTkKabGoNsnBxFVpg81RDs=";
-   };
- 
--  vendorHash = "sha256-t2U65GAGBGdMRXPTkCQCuXfLuqohA6erTlvAN/xx/ek=";
-+  vendorHash = "sha256-SB71/Tf9Bw8AlTYGXOaRR8sdiwx8l9wQba93p6vAbAk=";
- 
-   subPackages = [ "cmd/greenmask/" ];
- 
+- nix-community/nix-vscode-extensions#182
+
+But even when it’s valid, it’s wrong; e.g., 1.109.21026 (based on 1.109.2) should not compare as a greater version than 1.109.3.
+
+Since `vscodium.vscodeVersion` exists for the purpose of extension compatibility, it should be set to 1.112.0 based on the [corresponding vscode version](https://github.com/VSCodium/vscodium/blob/1.112.01907/upstream/stable.json), not the vscodium version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505096
