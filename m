@@ -1,33 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.codespaces: 1.18.8 -> 1.18.11
-Date: Mon, 30 Mar 2026 05:37:26 +0000
-Message-ID: <504900.patch.ea9fa4cdeb42@nixpkgs.nixlore.dev>
-In-Reply-To: <504900@nixpkgs.nixlore.dev>
-References: <504900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rmg: patch includes that cause errors
+Date: Mon, 30 Mar 2026 05:41:05 +0000
+Message-ID: <504878.c4152374072@nixpkgs.nixlore.dev>
+In-Reply-To: <504878@nixpkgs.nixlore.dev>
+References: <504878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504900/commits/ea9fa4cdeb42dd4955a7c61ed56843cce2a0f913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504878#issuecomment-4152374072
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 28c6abd6ed72..17fa9876afef 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1902,8 +1902,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "codespaces";
--          version = "1.18.8";
--          hash = "sha256-rhtf1JJMi8eGYmuKFUA1TAnf2gdMbckQ8Vke2owMoyI=";
-+          version = "1.18.11";
-+          hash = "sha256-Jd0J7/8amQ1pLjvk+YXp6GbSrRgWhyKBw1TKr+h4OrI=";
-         };
- 
-         meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504878`
+Commit: [`87c1819bc64de6d5f1b32dff9abb4fead2162944`](https://github.com/NixOS/nixpkgs/commit/87c1819bc64de6d5f1b32dff9abb4fead2162944) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87c1819bc64de6d5f1b32dff9abb4fead2162944..pull/504878/head))
+Merge: [`5f46a4e7810efed438aa04c216bcc6f05410ac0a`](https://github.com/NixOS/nixpkgs/commit/5f46a4e7810efed438aa04c216bcc6f05410ac0a)
+
+Logs: https://github.com/langsjo/nixpkgs-review-gha/actions/runs/23729413399
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rmg
+- rmg-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rmg
+- rmg-wayland
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
