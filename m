@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubelify: 1.25.9 -> 1.25.10
-Date: Mon, 30 Mar 2026 19:33:46 +0000
-Message-ID: <504346.c4157636754@nixpkgs.nixlore.dev>
-In-Reply-To: <504346@nixpkgs.nixlore.dev>
-References: <504346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-02-19 -> 0-unstable-2026-03-01
+Date: Mon, 30 Mar 2026 19:33:56 +0000
+Message-ID: <504289.r4032863094@nixpkgs.nixlore.dev>
+In-Reply-To: <504289@nixpkgs.nixlore.dev>
+References: <504289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504346#issuecomment-4157636754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504289#pullrequestreview-4032863094
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yunfachi wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yunfachi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yunfachi is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
