@@ -1,42 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wcwidth: 0.4.0 -> 0.6.0
-Date: Mon, 30 Mar 2026 05:56:33 +0000
-Message-ID: <504902.patch.fc1ab5da049c@nixpkgs.nixlore.dev>
-In-Reply-To: <504902@nixpkgs.nixlore.dev>
-References: <504902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshwifty: 0.4.3-beta-release -> 0.4.5-beta-release
+Date: Mon, 30 Mar 2026 05:59:16 +0000
+Message-ID: <504659.c4152469769@nixpkgs.nixlore.dev>
+In-Reply-To: <504659@nixpkgs.nixlore.dev>
+References: <504659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504902/commits/fc1ab5da049ce9d496b77ebc5af7360216bcff1f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504659#issuecomment-4152469769
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jquast/wcwidth/compare/0.4.0...0.6.0
+@ungeskriptet wants to merge this PR.
 
-Changelog: https://github.com/jquast/wcwidth/releases/tag/0.6.0
----
- pkgs/development/python-modules/wcwidth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ungeskriptet is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index 8d81d4770def..39e7931da584 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "wcwidth";
--  version = "0.4.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jquast";
-     repo = "wcwidth";
-     tag = version;
--    hash = "sha256-TQFvXmYkcsDojZSPAR76Dyq2vRUO41sII0nhC78Fd7Y=";
-+    hash = "sha256-J1uVqHMbOr9OZK6W7O3ilSgzB4i6R9jLN8RzwOxZZnA=";
-   };
- 
-   build-system = [ hatchling ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
