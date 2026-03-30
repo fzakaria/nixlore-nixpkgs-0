@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: 3.12.1 -> 3.12.2
+Subject: Re: [PATCH 0/1] sub-store: 2.21.45 -> 2.21.64
 Date: Mon, 30 Mar 2026 12:36:46 +0000
-Message-ID: <504851.c4154721610@nixpkgs.nixlore.dev>
-In-Reply-To: <504851@nixpkgs.nixlore.dev>
-References: <504851@nixpkgs.nixlore.dev>
+Message-ID: <504865.c4154721704@nixpkgs.nixlore.dev>
+In-Reply-To: <504865@nixpkgs.nixlore.dev>
+References: <504865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504851#issuecomment-4154721610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504865#issuecomment-4154721704
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
