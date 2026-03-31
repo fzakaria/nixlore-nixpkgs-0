@@ -1,21 +1,28 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/incus: add useACMEHost option
-Date: Tue, 31 Mar 2026 11:37:59 +0000
-Message-ID: <505162.r4036725869@nixpkgs.nixlore.dev>
-In-Reply-To: <505162@nixpkgs.nixlore.dev>
-References: <505162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol-mcp: init at 1.0.0
+Date: Tue, 31 Mar 2026 11:44:16 +0000
+Message-ID: <505277.c4162036184@nixpkgs.nixlore.dev>
+In-Reply-To: <505277@nixpkgs.nixlore.dev>
+References: <505277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505162#pullrequestreview-4036725869
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505277#issuecomment-4162036184
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I don't think this causes any sort of breaking change so it should be fine to backport :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In fact i already tested it on nixos-25.11.
+Command: `nixpkgs-review pr 505277`
+Commit: `4ebb3452625165c9240f9ce9ed93cc14ce4f1158`
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- exegol-mcp
+- exegol-mcp.dist
