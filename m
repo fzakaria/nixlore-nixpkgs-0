@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-texttospeech: 2.34.0 -> 2.35.0
-Date: Tue, 31 Mar 2026 21:13:24 +0000
-Message-ID: <505370.merged.1774991604@nixpkgs.nixlore.dev>
-In-Reply-To: <505370@nixpkgs.nixlore.dev>
-References: <505370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.47.0 -> 2.48.0
+Date: Tue, 31 Mar 2026 21:15:11 +0000
+Message-ID: <505086.merged.1774991711@nixpkgs.nixlore.dev>
+In-Reply-To: <505086@nixpkgs.nixlore.dev>
+References: <505086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505370
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505086
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7054b29c6d808dfd554cc14cd6d6c870bad9ca60.
+Merged into master as de85a33d6c5f1272047d5877cfba789a4d5c49a0.
