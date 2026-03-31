@@ -1,21 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Tue, 31 Mar 2026 05:12:48 +0000
-Message-ID: <500271.c4159939188@nixpkgs.nixlore.dev>
-In-Reply-To: <500271@nixpkgs.nixlore.dev>
-References: <500271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] contracts RFC - alternate implementation using generated options
+Date: Tue, 31 Mar 2026 05:58:47 +0000
+Message-ID: <500287.c4160124781@nixpkgs.nixlore.dev>
+In-Reply-To: <500287@nixpkgs.nixlore.dev>
+References: <500287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4159939188
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500287#issuecomment-4160124781
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, because the default version is currently 2.3. And the defaults will be overridden when building for 2.4.
-> 
-> And you can't override in all-packages.nix for /package.nix because it upsets CI, so we have to provide default for 2.3.
-
-Understood. But something seems to still not be wired up correctly somewhere. I had to add `dovecot_pigeonhole` to `environment.systemPackages` to make `doveconf` accept my 2.4 config. I'm using the current version of this PR ...
-
-Edit: Okay, seems that I always had been doing this but removed it during the transition to 2.4. and somehow forgot about it. Nevermind.
+while this PR was somewhat modest, i've since been on a more invasive reimagining of this making for a nicer API and accounting for use with [modular services](https://nixos.org/manual/nixos/stable/#modular-services). i feel like, given the API changes, pushing that here would go against the more humble spirit of this PR, so i'll try and prepare a new one instead.
