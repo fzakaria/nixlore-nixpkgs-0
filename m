@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks-nix: mark broken for Lua 5.5
-Date: Tue, 31 Mar 2026 20:07:02 +0000
-Message-ID: <504707.c4165154205@nixpkgs.nixlore.dev>
-In-Reply-To: <504707@nixpkgs.nixlore.dev>
-References: <504707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-websecurityscanner: 1.19.0 -> 1.20.0
+Date: Tue, 31 Mar 2026 20:07:53 +0000
+Message-ID: <504880.merged.1774987673@nixpkgs.nixlore.dev>
+In-Reply-To: <504880@nixpkgs.nixlore.dev>
+References: <504880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504707#issuecomment-4165154205
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504880
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How's it going @teto?
+Merged into master as 201e9358f9bdb154855c73bcfd0ae468c3e619b2.
