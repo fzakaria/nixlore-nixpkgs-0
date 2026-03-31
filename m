@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pygments: 2.19.2 -> 2.20.0
-Date: Tue, 31 Mar 2026 23:07:30 +0000
-Message-ID: <504914.c4166222091@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 23:13:08 +0000
+Message-ID: <504914.c4166252714@nixpkgs.nixlore.dev>
 In-Reply-To: <504914@nixpkgs.nixlore.dev>
 References: <504914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504914#issuecomment-4166222091
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504914#issuecomment-4166252714
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which vulnerability does this fix?
+it remove the temporary patch for `CVE-2026-4539`
