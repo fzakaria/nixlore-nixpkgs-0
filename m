@@ -1,52 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.4 -> 1.13.5
-Date: Tue, 31 Mar 2026 00:43:42 +0000
-Message-ID: <505142.c4159060287@nixpkgs.nixlore.dev>
-In-Reply-To: <505142@nixpkgs.nixlore.dev>
-References: <505142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fceux: fix build failure (minizip)
+Date: Tue, 31 Mar 2026 00:44:33 +0000
+Message-ID: <505145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505142#issuecomment-4159060287
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #502759.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 505142 -p sing-box -p nixosTests.sing-box`
-Commit: [`056c9a0bc44f7544cf8a6c603f3eefe23079c3dd`](https://github.com/NixOS/nixpkgs/commit/056c9a0bc44f7544cf8a6c603f3eefe23079c3dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/056c9a0bc44f7544cf8a6c603f3eefe23079c3dd..pull/505142/head))
-Merge: [`a5e98f3815bc09e05945dee42fe6eed0599250d1`](https://github.com/NixOS/nixpkgs/commit/a5e98f3815bc09e05945dee42fe6eed0599250d1)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23774645419
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+GitHub: https://github.com/NixOS/nixpkgs/pull/505145
+base-commit: a4537a600222fe21720edcc6e8e166c33dec9640
