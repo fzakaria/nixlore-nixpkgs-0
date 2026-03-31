@@ -1,27 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "rpmcruz" <rpmcruz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-db: 2.1.3 -> 2.3.3
-Date: Tue, 31 Mar 2026 00:13:05 +0000
-Message-ID: <505030.rc3012797162@nixpkgs.nixlore.dev>
-In-Reply-To: <505030.patch.faf4ca51b2f7@nixpkgs.nixlore.dev>
-References: <505030@nixpkgs.nixlore.dev> <505030.patch.faf4ca51b2f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
+Date: Tue, 31 Mar 2026 00:20:17 +0000
+Message-ID: <504949.c4158968769@nixpkgs.nixlore.dev>
+In-Reply-To: <504949@nixpkgs.nixlore.dev>
+References: <504949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505030#discussion_r3012797162
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#issuecomment-4158968769
+X-GitHub-Login: rpmcruz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix-db/package.nix b/pkgs/by-name/he/helix-db/package.nix
-> @@ -10,21 +10,16 @@
-> [...]
-> +    hash = "sha256-Qr6rrZx9wXQm4l7HqmGz3PXRJHuV3lUZMcGMH+sOPDY=";
->    };
->  
-> -  cargoHash = "sha256-KrrbQwxhqtO8ISq7WWSo67t58dOuI3gS/9nesVCIq+0=";
-> -
-> -  patches = [
-> -    #There are no feature yet
-> -    ./disable-updates.patch
-
-Can you explain why the patch was removed?
+I had some difficulty because I am not very versatile using git, but I think now the commits are all squashed (including @axodentally changes - thanks!) and the addition to the maintainers file.
