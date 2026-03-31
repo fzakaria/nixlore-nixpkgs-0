@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibreChat's IDOR in SSE Stream Subscription Allows Reading Other Users' Chats
-Date: Tue, 31 Mar 2026 11:51:28 +0000
-Message-ID: <505283@nixpkgs.nixlore.dev>
+Subject: OpenBao has Reflected XSS in its OIDC authentication error message
+Date: Tue, 31 Mar 2026 11:51:32 +0000
+Message-ID: <505284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505284
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-31950](https://nvd.nist.gov/vuln/detail/CVE-2026-31950)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0842)
-- affected package maintainers: cc @niklaskorz
+- [CVE-2026-33758](https://nvd.nist.gov/vuln/detail/CVE-2026-33758)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0843)
+- affected package maintainers: cc @emilylange, @brianmay
 
 ## Description
 
-LibreChat is a ChatGPT clone with additional features. In versions 0.8.2-rc2 through 0.8.2-rc3, the SSE streaming endpoint `/api/agents/chat/stream/:streamId` does not verify that the requesting user owns the stream. Any authenticated user who obtains or guesses a valid stream ID can subscribe and read another user's real-time chat content, including messages, AI responses, and tool invocations. Version 0.8.2 patches the issue.
-
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+OpenBao is an open source identity-based secrets management system. Prior to version 2.5.2, OpenBao installations that have an OIDC/JWT authentication method enabled and a role with `callback_mode=direct` configured are vulnerable to XSS via the  `error_description` parameter on the page for a failed authentication. This allows an attacker access to the token used in the Web UI by a victim. The `error_description` parameter has been replaced with a static error message in v2.5.2. The vulnerability can be mitigated by removing any roles with `callback_mode` set to `direct`.
 
 Affected packages
-- `librechat` (0.8.0@nixos-25.11, 0.8.4@nixos-unstable)
+- `openbao` (2.4.4@nixos-25.11, 2.5.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/danny-avila/LibreChat/security/advisories/GHSA-f6rf-vm44-wh5g
+https://github.com/openbao/openbao/security/advisories/GHSA-cpj3-3r2f-xj59
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505283
+GitHub: https://github.com/NixOS/nixpkgs/issues/505284
