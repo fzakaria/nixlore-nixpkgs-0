@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: fix big-endian upb decoding issues
-Date: Mon, 30 Mar 2026 22:07:37 +0000
-Message-ID: <499461.r4033555077@nixpkgs.nixlore.dev>
-In-Reply-To: <499461@nixpkgs.nixlore.dev>
-References: <499461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: init at 0.5.7
+Date: Tue, 31 Mar 2026 10:34:21 +0000
+Message-ID: <499495.c4161617613@nixpkgs.nixlore.dev>
+In-Reply-To: <499495@nixpkgs.nixlore.dev>
+References: <499495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499461#pullrequestreview-4033555077
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499495#issuecomment-4161617613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2901
