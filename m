@@ -1,15 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Tue, 31 Mar 2026 08:13:35 +0000
-Message-ID: <504935.c4160755357@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.10 -> 1.12.14
+Date: Tue, 31 Mar 2026 08:34:20 +0000
+Message-ID: <504814.rc3014360147@nixpkgs.nixlore.dev>
+In-Reply-To: <504814.patch.5d7966d3d48c@nixpkgs.nixlore.dev>
+References: <504814@nixpkgs.nixlore.dev> <504814.patch.5d7966d3d48c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4160755357
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504814#discussion_r3014360147
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers on acme. There was a major change to functionality in lego which will benefit us but requires a big change in our renewal code. That refactor has not been started yet.
+> diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
+> @@ -1,74 +1,66 @@
+> [...]
+> -  pinData = lib.importJSON ./pin.json;
+> -
+> -in
+> -rustPlatform.buildRustPackage (finalAttrs: {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "seshat-node";
+> -  inherit (pinData) version cargoHash;
+> +  version = "unstable";
+
+Upstream pins the version to `4.0.1`, let's use that version, too.
