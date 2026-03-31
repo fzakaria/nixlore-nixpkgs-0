@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-machines: 349.1 -> 351
-Date: Tue, 31 Mar 2026 19:38:50 +0000
-Message-ID: <501986.c4165008700@nixpkgs.nixlore.dev>
-In-Reply-To: <501986@nixpkgs.nixlore.dev>
-References: <501986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-podman: 122 -> 124
+Date: Tue, 31 Mar 2026 19:38:52 +0000
+Message-ID: <501987.c4165008864@nixpkgs.nixlore.dev>
+In-Reply-To: <501987@nixpkgs.nixlore.dev>
+References: <501987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501986#issuecomment-4165008700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501987#issuecomment-4165008864
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
