@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: 1.26.2 -> pre-release
-Date: Mon, 30 Mar 2026 21:13:37 +0000
-Message-ID: <498083.closed.1774905217@nixpkgs.nixlore.dev>
-In-Reply-To: <498083@nixpkgs.nixlore.dev>
-References: <498083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: 1.13.4 -> 1.13.6
+Date: Tue, 31 Mar 2026 00:16:39 +0000
+Message-ID: <498139.r4033939637@nixpkgs.nixlore.dev>
+In-Reply-To: <498139@nixpkgs.nixlore.dev>
+References: <498139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498139#pullrequestreview-4033939637
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
