@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayscriber: 0.9.11 -> 0.9.13
-Date: Tue, 31 Mar 2026 12:01:31 +0000
-Message-ID: <504874.merged.1774958491@nixpkgs.nixlore.dev>
-In-Reply-To: <504874@nixpkgs.nixlore.dev>
-References: <504874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
+Date: Tue, 31 Mar 2026 12:22:43 +0000
+Message-ID: <504583.rc3015542896@nixpkgs.nixlore.dev>
+In-Reply-To: <504583.patch.17c6f78468cf@nixpkgs.nixlore.dev>
+References: <504583@nixpkgs.nixlore.dev> <504583.patch.17c6f78468cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504583#discussion_r3015542896
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49162cc260ba04abd21ff47ee02f2eb88a4aaf09.
+> diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
+> @@ -12,24 +11,25 @@
+> [...]
+>    SDL2,
+>    icu,
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "fooyin";
+> -  version = "0.9.2";
+> +  version = "0.10.1";
+
+```suggestion
+  version = "0.10.2";
+```
