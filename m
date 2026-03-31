@@ -1,64 +1,63 @@
-From: "After-HeavyRain" <After-HeavyRain@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_wechat-uos_4.1.0.12_=E2=86=92_4.1.1?=
-Date: Tue, 31 Mar 2026 16:13:40 +0000
-Message-ID: <505392@nixpkgs.nixlore.dev>
+Subject: Re: Nix builds cannot be done as an unpriviliged user within NixOS tests
+Date: Tue, 31 Mar 2026 16:14:41 +0000
+Message-ID: <505137.c4163802309@nixpkgs.nixlore.dev>
+In-Reply-To: <505137@nixpkgs.nixlore.dev>
+References: <505137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505392
-X-GitHub-Login: After-HeavyRain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505137#issuecomment-4163802309
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Hey @winterqt i am not sure if i am completely off now, but it looks like the problem is we are creating the `result` symlink in a folder without write permissions.
 
-- Stable (25.11)
+When i run the test like this:
 
-### Package name
+```python
+        machine.wait_for_unit("multi-user.target")
+        machine.copy_from_host("${src}", "/home/alice/foo")
+        print(machine.succeed("chown -R alice /home/alice/foo && ls -lahR /home/alice"))
+        machine.succeed("runuser - alice -c 'touch /home/alice/foo/lol'")
+```
 
-wechat-uos
+i get a similar error:
 
-### Upstream version
+```console
+machine: must succeed: chown -R alice /home/alice/foo && ls -lahR /home/alice
+...
+/home/alice:
+total 12K
+drwx------ 3 alice users 4.0K Mar 31 16:09 .
+drwxr-xr-x 3 root  root  4.0K Mar 31 16:09 ..
+dr-xr-xr-x 2 alice root  4.0K Mar 31 16:09 foo
 
-4.1.1
+/home/alice/foo:
+total 12K
+dr-xr-xr-x 2 alice root  4.0K Mar 31 16:09 .
+drwx------ 3 alice users 4.0K Mar 31 16:09 ..
+-r--r--r-- 1 alice root   126 Mar 31 16:09 meow.nix
 
-### Nixpkgs version
+machine: must succeed: runuser - alice -c 'touch /home/alice/foo/lol'
+...
+machine # touch: cannot touch '/home/alice/foo/lol': Permission denied
+```
 
-4.1.0.12
+Looking at the perms in the `foo` folder it is not surprising that we can't create a file there regardless of the owner, or am i missing something?
 
-### Changelog
+we don't need a integration test for this:
 
-https://linux.weixin.qq.com/
+```console
+$ mkdir test
+$ chmod 555 test
+$ touch test/lol
+touch: cannot touch 'test/lol': Permission denied
+$ ll test
+total 8
+4 dr-xr-xr-x  2 tfc users 4096 Mar 31 16:12 .
+4 drwxr-xr-x 13 tfc users 4096 Mar 31 16:12 ..
+```
 
-### Additional context
-
-The current version of WeChat
-
-https://github.com/user-attachments/assets/146ca214-f54c-46f7-a343-ee00000e7ab3
-
- is no longer functional. The app prompts you to update to the latest version to continue logging in and using it.
-
-### Notify maintainers
-
-@pokon548
-@xNWDD
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [ ] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [ ] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [ ] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/505392
+please bear with me if i got something *completely* wrong.
