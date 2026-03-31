@@ -1,32 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: fix modules not building and strip api keys
-Date: Tue, 31 Mar 2026 01:42:55 +0000
-Message-ID: <505155.rc3012999139@nixpkgs.nixlore.dev>
-In-Reply-To: <505155.patch.80d7a8f4b5cc@nixpkgs.nixlore.dev>
-References: <505155@nixpkgs.nixlore.dev> <505155.patch.80d7a8f4b5cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 705 -> 706
+Date: Tue, 31 Mar 2026 01:44:52 +0000
+Message-ID: <505149.c4159241661@nixpkgs.nixlore.dev>
+In-Reply-To: <505149@nixpkgs.nixlore.dev>
+References: <505149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505155#discussion_r3012999139
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505149#issuecomment-4159241661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pay-respects/package.nix b/pkgs/by-name/pa/pay-respects/package.nix
-> @@ -17,6 +17,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    cargoHash = "sha256-dCZGPIipSotcA7DT3VvTCYq8+DxWHi5cp/fwh/44Jwc=";
->  
-> +  _DEF_PR_AI_API_KEY = "";
-> +  _DEF_PR_AI_URL = "";
-> +  _DEF_PR_AI_MODEL = "";
+@hughobrien wants to merge this PR.
 
-Please put these inside the `env` attribute, as arbitrary stdenv attributes will eventually be deprecated.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hughobrien is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hughobrien is a maintainer of all touched packages.
 
-```suggestion
-  env = {
-    _DEF_PR_AI_API_KEY = "";
-    _DEF_PR_AI_URL = "";
-    _DEF_PR_AI_MODEL = "";
-  };
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
