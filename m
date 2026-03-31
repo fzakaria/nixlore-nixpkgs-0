@@ -1,12 +1,12 @@
 From: "Samuel Silva" <samuel@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] renode: 1.16.0 -> 1.16.1
-Date: Tue, 31 Mar 2026 18:46:30 +0000
-Message-ID: <505421.patch.bfb8bb68c74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] renode-unstable: fix update script
+Date: Tue, 31 Mar 2026 18:46:31 +0000
+Message-ID: <505421.patch.73aaaddf0fad@nixpkgs.nixlore.dev>
 In-Reply-To: <505421@nixpkgs.nixlore.dev>
 References: <505421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505421/commits/bfb8bb68c74aa8ce5395ad34262a12f5eaf8ca02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505421/commits/73aaaddf0fad7f4a0a5f3005e95dbdf0129f2a45
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Samuel Silva <samuel@ossystems.com.br>
 ---
- pkgs/by-name/re/renode/deps.json   | 25 +++++++++++++++++++++++++
- pkgs/by-name/re/renode/package.nix |  6 +++---
- 2 files changed, 28 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/renode-unstable/package.nix |  7 +------
+ pkgs/by-name/re/renode-unstable/update.sh   | 23 +++++++++++++++++++++
+ 2 files changed, 24 insertions(+), 6 deletions(-)
+ create mode 100755 pkgs/by-name/re/renode-unstable/update.sh
 
-diff --git a/pkgs/by-name/re/renode/deps.json b/pkgs/by-name/re/renode/deps.json
-index 3ec3cdaf13f6..7dd406f27405 100644
---- a/pkgs/by-name/re/renode/deps.json
-+++ b/pkgs/by-name/re/renode/deps.json
-@@ -39,6 +39,31 @@
-     "version": "3.24.24.95",
-     "hash": "sha256-5THx4af5PghPnQxXdnsC+wtVcoslh+0636WkB1FaPYg="
-   },
-+  {
-+    "pname": "GirCore.GLib-2.0",
-+    "version": "0.7.0",
-+    "hash": "sha256-u3jwn7fQONG4M4i4gX6glR1zKn2JNI05QieFf1Gsays="
-+  },
-+  {
-+    "pname": "GirCore.GObject-2.0",
-+    "version": "0.7.0",
-+    "hash": "sha256-bmCHh0NyjG8YumCCI2zR8lrb6lhD6uF3MsA9tE1aWIA="
-+  },
-+  {
-+    "pname": "GirCore.Gst-1.0",
-+    "version": "0.7.0",
-+    "hash": "sha256-XxUcFgzhtD1YKjP9vF1w/oloZOZRlBPH1AO0cAkoWvk="
-+  },
-+  {
-+    "pname": "GirCore.GstApp-1.0",
-+    "version": "0.7.0",
-+    "hash": "sha256-uKSgmjZ4WwGxptKZKofcXMPa99UO1VHRX7OZdgqEs04="
-+  },
-+  {
-+    "pname": "GirCore.GstBase-1.0",
-+    "version": "0.7.0",
-+    "hash": "sha256-WZC/W/zsRFixjoYb19PttEnKw422n7qZC+dnWLcgCb8="
-+  },
-   {
-     "pname": "GLibSharp",
-     "version": "3.24.24.95",
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index acaab3a39f64..8bf600a1dfd4 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -58,13 +58,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "renode";
--  version = "1.16.0";
-+  version = "1.16.1";
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index a773f819cdb1..2a63f659bf63 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -1,6 +1,5 @@
+ {
+   fetchFromGitHub,
+-  nix-update-script,
+   renode,
+   lib,
+ }:
+@@ -32,10 +31,6 @@ renode.overrideAttrs (old: rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = "renode";
-     repo = "renode";
--    rev = "20ad06d9379997829df309c5724be94ba4effedd";
--    hash = "sha256-I/W3OAzHCN8rEIlDyBwI1ZDvKfHYYBDiqE9XkWHxo7o=";
-+    rev = "d66b0c2aa3d420408eccecfd1d3bab0fd702a6db";
-+    hash = "sha256-HQaMo3qsZvD4uBIsGzyKpTO7gaxjVvurI91pm1UXvjc=";
-     fetchSubmodules = true;
+   passthru = old.passthru // {
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--version=branch"
+-      ];
+-    };
++    updateScript = ./update.sh;
    };
- 
+ })
+diff --git a/pkgs/by-name/re/renode-unstable/update.sh b/pkgs/by-name/re/renode-unstable/update.sh
+new file mode 100755
+index 000000000000..60b7782618e4
+--- /dev/null
++++ b/pkgs/by-name/re/renode-unstable/update.sh
+@@ -0,0 +1,23 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq git nix nix-prefetch-github
++
++set -euo pipefail
++
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++PKG_FILE="$SCRIPT_DIR/package.nix"
++
++latest_rev=$(git ls-remote https://github.com/renode/renode refs/heads/master | awk '{print $1}')
++commit_date=$(curl -s "https://api.github.com/repos/renode/renode/commits/${latest_rev}" | jq -r '.commit.committer.date' | cut -dT -f1)
++
++latest_tag=$(curl -s https://api.github.com/repos/renode/renode/releases/latest | jq -r '.tag_name | ltrimstr("v")')
++
++new_version="${latest_tag}-unstable-${commit_date}"
++
++new_hash=$(nix-prefetch-github renode renode --rev "$latest_rev" --fetch-submodules | jq -r '.hash')
++
++sed -i "s|version = \".*\"|version = \"${new_version}\"|" "$PKG_FILE"
++sed -i "s|rev = \".*\"|rev = \"${latest_rev}\"|" "$PKG_FILE"
++sed -i "s|hash = \".*\"|hash = \"${new_hash}\"|" "$PKG_FILE"
++
++# Regenerate nuget deps in the correct location
++$(nix-build -A renode-unstable.passthru.fetch-deps --no-out-link) "$SCRIPT_DIR/deps.json"
