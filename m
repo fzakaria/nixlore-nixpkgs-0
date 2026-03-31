@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
-Date: Tue, 31 Mar 2026 20:24:20 +0000
-Message-ID: <505122.c4165281512@nixpkgs.nixlore.dev>
-In-Reply-To: <505122@nixpkgs.nixlore.dev>
-References: <505122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.31 -> 8.4.32
+Date: Tue, 31 Mar 2026 20:24:34 +0000
+Message-ID: <505171.merged.1774988674@nixpkgs.nixlore.dev>
+In-Reply-To: <505171@nixpkgs.nixlore.dev>
+References: <505171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#issuecomment-4165281512
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505171
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not bothered by formatting in general. I've spent more time than I thought on bumping luarocks-nix, and I confess I am not excited to spend more just for formatting. It's generated we can improve the formatting later IMO (maybe when porting the nix.lua in luxrocks-nix to nix.tl once we have better teal tooling in nixpkgs).
-
-As an alternative I can remove the `longDescription` but i think it's worth keeping: I am also curious how it appears on nixos website as well.
+Merged into master as 6efea5cb519cecc476c0b96a5828801c0bd30a07.
