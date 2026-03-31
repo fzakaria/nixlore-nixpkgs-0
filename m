@@ -1,398 +1,239 @@
-From: "Taylor Howard" <taylorhoward@me.com>
+From: "Taylor Howard" <taylor.howard@absiko.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] gz-sim: init at 10.5.0
-Date: Tue, 31 Mar 2026 08:55:45 +0000
-Message-ID: <505237.patch.170eac969cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] ogre-next-2: init at 2.3.3
+Date: Tue, 31 Mar 2026 08:55:46 +0000
+Message-ID: <505237.patch.b26b6db1c1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <505237@nixpkgs.nixlore.dev>
 References: <505237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/170eac969cb9bb3efcb2e7024d1fa2aa9219bcef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/b26b6db1c1f25b929c70ff666e2a5436b543f744
 X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
- pkgs/by-name/gz/gz-sim/package.nix            | 306 ++++++++++++++++++
- .../python-modules/gz-sim/default.nix         |  45 +++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 353 insertions(+)
- create mode 100644 pkgs/by-name/gz/gz-sim/package.nix
- create mode 100644 pkgs/development/python-modules/gz-sim/default.nix
+ pkgs/by-name/og/ogre-next-2/package.nix | 213 ++++++++++++++++++++++++
+ 1 file changed, 213 insertions(+)
+ create mode 100644 pkgs/by-name/og/ogre-next-2/package.nix
 
-diff --git a/pkgs/by-name/gz/gz-sim/package.nix b/pkgs/by-name/gz/gz-sim/package.nix
+diff --git a/pkgs/by-name/og/ogre-next-2/package.nix b/pkgs/by-name/og/ogre-next-2/package.nix
 new file mode 100644
-index 000000000000..a2eff875758a
+index 000000000000..68325eacbec3
 --- /dev/null
-+++ b/pkgs/by-name/gz/gz-sim/package.nix
-@@ -0,0 +1,306 @@
++++ b/pkgs/by-name/og/ogre-next-2/package.nix
+@@ -0,0 +1,213 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  fetchpatch2,
-+  cmake,
-+  pkg-config,
-+  gz-cmake,
-+  gz-common,
-+  gz-fuel-tools,
-+  gz-gui,
-+  gz-msgs,
-+  gz-physics,
-+  gz-plugin,
-+  gz-rendering,
-+  gz-sensors,
-+  gz-tools,
-+  gz-transport,
-+  sdformat,
-+  protobuf,
-+  mesa,
-+  qt6,
-+  libwebsockets,
-+  ffmpeg,
-+  python3Packages,
-+  gtest,
-+  ctestCheckHook,
-+  runCommand,
++  testers,
++
 +  autoAddDriverRunpath,
-+  writableTmpDirAsHomeHook,
-+  nix-update-script,
++  apple-sdk_15,
++  cmake,
++  freetype,
++  libGL,
++  libx11,
++  libxaw,
++  libxcb,
++  libxrandr,
++  libxt,
++  ninja,
++  openvr,
++  pkg-config,
++  rapidjson,
++  SDL2,
++  tinyxml,
++  shaderc,
++  vulkan-headers,
++  vulkan-loader,
++  zlib,
++  zziplib,
 +}:
-+stdenv.mkDerivation (
-+  finalAttrs:
-+  let
-+    versionPrefix = "gz-sim${lib.versions.major finalAttrs.version}";
-+  in
-+  {
-+    pname = "gz-sim";
-+    version = "10.5.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ogre-next";
++  version = "2.3.3";
 +
-+    strictDeps = true;
-+    __structuredAttrs = true;
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+    src = fetchFromGitHub {
-+      owner = "gazebosim";
-+      repo = "gz-sim";
-+      tag = "${versionPrefix}_${finalAttrs.version}";
-+      hash = "sha256-Ubs1J3myDRCz6LVBtPlLb3H6jo874OuidfuN+6001hw=";
-+    };
-+
-+    patches = [
-+      # The buoyancy test's baked-in duck volume predates gz-common 7.4.0's
-+      # Volume() fix for meshes offset from the origin; compute it from the
-+      # mesh instead. Merged upstream after 10.5.0:
-+      # https://github.com/gazebosim/gz-sim/pull/3912
-+      (fetchpatch2 {
-+        name = "compute-duck-volume-expectation.patch";
-+        url = "https://github.com/gazebosim/gz-sim/commit/b7b190a53f1e8451e5804fbd2a0636694370271f.patch?full_index=1";
-+        hash = "sha256-+5ycek1FctRqGYNF+0IB/cxHVEGdMVxmkahFbxOiFlc=";
-+      })
-+    ];
-+
-+    nativeBuildInputs = [
-+      cmake
-+      pkg-config
-+      qt6.wrapQtAppsHook
-+      protobuf
-+      python3Packages.python
-+      python3Packages.pybind11
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      # Hardware GL/Vulkan drivers on NixOS; the Mesa defaults below cover
-+      # non-NixOS systems.
-+      autoAddDriverRunpath
-+    ];
-+
-+    cmakeFlags = [
-+      # Nix sets CMAKE_INSTALL_LIBDIR to an absolute store path, which produces
-+      # broken doubled paths in plugin search directories.  Force it to be relative.
-+      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+      (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "libexec")
-+    ];
-+
-+    # Set plugin discovery paths so users don't need to export them manually.
-+    # --set-default allows user overrides (e.g., nixGL for hardware GL/Vulkan).
-+    #
-+    # Joined into a single string as a workaround for wrap-qt6-apps-hook: its
-+    # setup-hook does `qtWrapperArgs=(${qtWrapperArgs-})`, which under
-+    # __structuredAttrs=true sees qtWrapperArgs as a bash array and truncates
-+    # it to element 0.  Pre-joining into one whitespace-separated string makes
-+    # the re-split reproduce the full token list.  Safe because no arg value
-+    # contains whitespace.
-+    qtWrapperArgs = lib.concatStringsSep " " (
-+      [
-+        "--set-default GZ_SIM_SYSTEM_PLUGIN_PATH ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins"
-+        "--set-default GZ_SIM_PHYSICS_ENGINE_PATH ${gz-physics}/lib/gz-physics-${lib.versions.major gz-physics.version}/engine-plugins"
-+        "--set-default GZ_GUI_PLUGIN_PATH ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins/gui:${gz-gui}/lib/gz-gui-${lib.versions.major gz-gui.version}/plugins"
-+        "--prefix NIXPKGS_QT6_QML_IMPORT_PATH : ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins/gui"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isLinux [
-+        # EGL vendor discovery for non-NixOS systems.  Mesa's EGL ICD lets
-+        # libglvnd find an EGL implementation for both GUI and headless
-+        # rendering.  --set-default means users can override (e.g. for NVIDIA).
-+        "--set-default __EGL_VENDOR_LIBRARY_FILENAMES ${mesa}/share/glvnd/egl_vendor.d/50_mesa.json"
-+        # Vulkan ICD discovery for non-NixOS systems.  Mesa's Lavapipe is a
-+        # software Vulkan driver, suitable for headless and VMs without GPU
-+        # Vulkan.  --set-default means nixGL or the user can override for
-+        # hardware Vulkan (e.g. NVIDIA).
-+        "--set-default VK_DRIVER_FILES ${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json"
-+      ]
-+    );
-+
-+    postInstall = ''
-+      # Install a wrapped gz CLI that discovers all gz-* subcommands.
-+      # In Nix, each gz-* package is in its own store path, so the hardcoded
-+      # default in gz-tools' gz script only searches its own (empty) share/gz/.
-+      # GZ_CONFIG_PATH tells the script where to find *.yaml command configs.
-+      mkdir -p $out/bin
-+      makeWrapper ${gz-tools}/bin/gz $out/bin/gz \
-+        --set-default GZ_CONFIG_PATH ${
-+          lib.concatStringsSep ":" [
-+            "${placeholder "out"}/share/gz"
-+            "${gz-msgs}/share/gz"
-+            "${gz-transport}/share/gz"
-+            "${gz-gui}/share/gz"
-+            "${gz-plugin}/share/gz"
-+            "${gz-fuel-tools}/share/gz"
-+          ]
-+        }
-+    '';
-+
-+    buildInputs = [
-+      gz-cmake
-+      libwebsockets
-+      ffmpeg
-+      # gz-sim-main links libpython at runtime for embedded Python plugin support;
-+      # nativeBuildInputs alone leaves it out of the rpath under strictDeps.
-+      python3Packages.python
-+    ];
-+
-+    propagatedBuildInputs = [
-+      gz-common
-+      gz-fuel-tools
-+      gz-gui
-+      gz-msgs
-+      gz-physics
-+      gz-plugin
-+      gz-rendering
-+      gz-sensors
-+      gz-tools
-+      gz-transport
-+      sdformat
-+      qt6.qt5compat
-+      qt6.qtbase
-+      qt6.qtdeclarative
-+      qt6.qtquick3d
-+    ];
-+
-+    nativeCheckInputs = [
-+      ctestCheckHook
-+      python3Packages.python
-+      python3Packages.gz-math
-+      python3Packages.sdformat
-+    ];
-+
-+    checkInputs = [ gtest ];
-+
-+    # gz-sim tests share a single gz-transport partition; running them in
-+    # parallel causes "Another world of the same name is running" errors
-+    # because multiple test binaries advertise the same transport topics.
-+    enableParallelChecking = false;
-+
-+    disabledTests = [
-+      # Requires network access (unavailable in Nix sandbox)
-+      "INTEGRATION_breadcrumbs"
-+      "INTEGRATION_save_world"
-+      "INTEGRATION_spacecraft"
-+      "INTEGRATION_drive_to_pose_controller_system"
-+      "INTEGRATION_sdf_include"
-+      "INTEGRATION_model_photo_shoot_default_joints"
-+      "INTEGRATION_model_photo_shoot_random_joints"
-+      "INTEGRATION_model_photo_shoot_reset"
-+      "UNIT_SdfGenerator_TEST"
-+      "UNIT_Util_TEST"
-+
-+      # Requires gz-sim to be installed (calls find_package during check phase)
-+      "INTEGRATION_examples_build"
-+
-+      # Timing-sensitive under Nix build load
-+      "PERFORMANCE_each"
-+      "PERFORMANCE_ExpectData"
-+
-+      # Physics precision failures
-+      "INTEGRATION_joint_controller_system"
-+      "INTEGRATION_physics_system"
-+      "INTEGRATION_velocity_control_system"
-+      "INTEGRATION_follow_actor_system"
-+      "INTEGRATION_touch_plugin"
-+
-+      # Expects plugins NOT to be found, but GZ_SIM_SYSTEM_PLUGIN_PATH
-+      # (needed by other tests) exposes the build-tree plugins
-+      "UNIT_EntityFeatureMap_TEST"
-+      "UNIT_SystemLoader_TEST"
-+      "UNIT_SimulationRunner_TEST"
-+
-+      # Test overrides GZ_SIM_SYSTEM_PLUGIN_PATH with python/test/plugins,
-+      # clobbering the build-tree lib/ path so all system plugins (physics,
-+      # user-commands, scene-broadcaster, and the loader itself) are unfindable.
-+      "INTEGRATION_python_system_loader"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      # Qt/GUI tests abort or segfault on Linux without a display server
-+      "UNIT_Gui_TEST"
-+      "UNIT_Gui_clean_exit_TEST"
-+      "UNIT_JointPositionController_TEST"
-+      "UNIT_Plot3D_TEST"
-+      "INTEGRATION_user_commands"
-+      "INTEGRATION_log_system"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # Physics precision failures on aarch64-linux (off-diagonal moments tolerance)
-+      "INTEGRATION_mesh_inertia_calculation"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Distributed sim handshake requires UDP multicast (IP_ADD_MEMBERSHIP),
-+      # which the macOS sandbox blocks (no __darwinAllowLocalNetworking)
-+      "INTEGRATION_network_handshake"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      # Physics precision failures on aarch64-darwin
-+      "INTEGRATION_wheel_slip"
-+    ];
-+
-+    preCheck = ''
-+      # Point to the physics engine plugins (dartsim, bullet, etc.) from gz-physics
-+      export GZ_SIM_PHYSICS_ENGINE_PATH=${gz-physics}/lib/gz-physics-${lib.versions.major gz-physics.version}/engine-plugins
-+      export GZ_PHYSICS_INSTALL_PREFIX=${gz-physics}
-+
-+      # Tests call getServerConfigPath() / getMediaInstallDir() which look under
-+      # $out, but install hasn't run yet — stage the needed files manually.
-+      mkdir -p $out/share/gz/gz-sim/media
-+      cp ${finalAttrs.src}/include/gz/sim/server.config $out/share/gz/gz-sim/
-+      cp ${finalAttrs.src}/include/gz/sim/playback_server.config $out/share/gz/gz-sim/
-+      cp ${finalAttrs.src}/src/rendering/MaterialParser/gazebo.material $out/share/gz/gz-sim/media/
-+
-+      # Isolate gz-transport namespace from other concurrent builds
-+      export GZ_PARTITION=nixbld_$$
-+
-+      # ThrustCoefficient publishes a thrust command and then runs a fixed
-+      # number of iterations; under build load the command arrives late and the
-+      # vehicle travels less than the test expects.
-+      export GTEST_FILTER=-ThrusterTest.ThrustCoefficient${
-+        # Same race: the wrench command is published just before a fixed run,
-+        # and on x86_64-linux it arrives after the first checked iteration.
-+        lib.optionalString (
-+          stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
-+        ) ":ApplyLinkWrenchTestFixture.PersistentFromTopic"
-+      }
-+
-+      # Let Python tests find gz-sim system plugins in the build tree
-+      export GZ_SIM_SYSTEM_PLUGIN_PATH=$PWD/lib
-+
-+      # Python tests import gz.sim and gz.common from the pybind11 modules in
-+      # the build tree. gz.math and sdformat come from nativeCheckInputs; `gz`
-+      # is an implicit namespace package, so the portions merge.
-+      local pydir=$(mktemp -d)
-+      mkdir -p $pydir/gz
-+      cp lib/sim* lib/common* $pydir/gz/
-+      export PYTHONPATH=$pydir''${PYTHONPATH:+:$PYTHONPATH}
-+    '';
-+
-+    doCheck = true;
-+
-+    passthru = {
-+      tests.simulation =
-+        runCommand "gz-sim-smoke-test"
-+          {
-+            nativeBuildInputs = [
-+              finalAttrs.finalPackage
-+              writableTmpDirAsHomeHook
-+            ];
-+          }
-+          ''
-+            export GZ_PARTITION=nixtest_$$
-+
-+            gz sim --headless-rendering -s -r --iterations 200 \
-+              ${finalAttrs.finalPackage}/share/gz/gz-sim/worlds/diff_drive.sdf
-+            touch $out
-+          '';
-+      updateScript = nix-update-script {
-+        extraArgs = [ "--version-regex=${versionPrefix}_([\\d\\.]+)" ];
-+      };
-+    };
-+
-+    meta = {
-+      description = "Open-source robotics simulator for testing robot designs";
-+      homepage = "https://gazebosim.org/";
-+      changelog = "https://github.com/gazebosim/gz-sim/blob/${finalAttrs.src.tag}/Changelog.md";
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      mainProgram = "gz";
-+      maintainers = with lib.maintainers; [ taylorhoward92 ];
-+    };
-+  }
-+)
-diff --git a/pkgs/development/python-modules/gz-sim/default.nix b/pkgs/development/python-modules/gz-sim/default.nix
-new file mode 100644
-index 000000000000..849e61d82568
---- /dev/null
-+++ b/pkgs/development/python-modules/gz-sim/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  buildPythonPackage,
-+  python,
-+  pkgs,
-+  gz-math,
-+  gz-msgs,
-+  gz-transport,
-+  sdformat,
-+}:
-+
-+let
-+  gz-sim = pkgs.gz-sim.override { python3Packages = python.pkgs; };
-+in
-+buildPythonPackage {
-+  pname = "gz-sim";
-+  inherit (gz-sim) version;
-+  pyproject = false;
-+
-+  # The bindings are built by the C++ package; this just places them in
-+  # site-packages for the selected interpreter.
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/${python.sitePackages}"
-+    cp -r ${gz-sim}/lib/python/. "$out/${python.sitePackages}/"
-+    runHook postInstall
-+  '';
-+
-+  dependencies = [
-+    gz-math
-+    gz-msgs
-+    gz-transport
-+    sdformat
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gz.sim"
-+    "gz.common"
-+  ];
-+
-+  meta = gz-sim.meta // {
-+    description = "Python bindings for gz-sim";
++  src = fetchFromGitHub {
++    owner = "OGRECave";
++    repo = "ogre-next";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-elSj35LwsLzj1ssDPsk9NW/KSXfiOGYmw9hQSAWdpFM=";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b8eb37205cb..2557a996d24d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7438,6 +7438,8 @@ self: super: with self; {
- 
-   gz-msgs = callPackage ../development/python-modules/gz-msgs { };
- 
-+  gz-sim = callPackage ../development/python-modules/gz-sim { };
 +
-   gz-transport = callPackage ../development/python-modules/gz-transport { };
- 
-   h11 = callPackage ../development/python-modules/h11 { };
++  patches = [
++    # Backport from v2-3 branch: implement STBIImageCodec::magicNumberToFileExt()
++    # so Image2::load() can identify PNG/JPEG files by magic bytes.
++    # Without this, TextureGpuManager texture loading crashes.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/65e6a9bad2a2e8e8839a0b62b8a54d64e368a492.patch?full_index=1";
++      hash = "sha256-Zw6pFjHbDezbO79SLD/yo9tblgph1PKH58PV7r1dcZM=";
++    })
++
++    # Backport from v2-3 branch: fix infinite-loop typo (x << width → x < width)
++    # and wrong source stride in RGB→RGBA conversion in STBICodec::decode().
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/5d2767e201f36e85ce8fb641449b87262e9674df.patch?full_index=1";
++      hash = "sha256-MgqoU9cw0vJcgI7hLuqlVRFdmOTwmQ93FBTgzDl69hg=";
++    })
++
++    # Fix RGB channel swap in STBICodec RGB→RGBA conversion: stb returns
++    # RGB but the code wrote r,g,b (actually B,G,R) into PFG_RGBA8_UNORM.
++    # master (v3-0) already has the correct write order; this backports it.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/e0126edeb3bc442741a8735c7221ae92024a5c14.patch?full_index=1";
++      hash = "sha256-WU/91+H7z8bUzFc0XH2zGc3Yv7Th0beVxdRFy9JWpDo=";
++    })
++
++    # Skip NSWindow creation for hidden (offscreen) Metal windows.
++    # NSWindow must be created on the main thread on macOS; skipping it
++    # makes hidden windows safe to create from any thread, analogous to
++    # VulkanWindowNull in the Vulkan backend.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/pull/566.patch";
++      hash = "sha256-VG3qyVC8QZUe3AmzmIAIsb5Y0rUEqNWRMu5kt30Xllc=";
++    })
++
++    # GCC 15 enforces CWG DR 1518: explicit default constructors cannot be
++    # used in copy-list-initialization. Make STLAllocator's constructors
++    # constexpr (and non-explicit) so STL containers can value-initialize
++    # their allocator.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/8ec6166ea3a6453950edfba8a32d0e3fa5099833.patch?full_index=1";
++      hash = "sha256-Hs+seuQrQZY9G6H4NqV4QVevtDyBzd+qMyvxIK+buBI=";
++    })
++
++    # Guard macOS framework post-build commands (ditto, mkdir) behind
++    # OGRE_BUILD_LIBS_AS_FRAMEWORKS so they are skipped when disabled.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/06c53d072271276e07aef2233114a2dc5fa18ae2.patch?full_index=1";
++      hash = "sha256-tU8V/E2yWVkk7jp29t9oFeNH+sZwMjEdKONdGDcjjP4=";
++    })
++
++    # Respect externally-set CMAKE_OSX_SYSROOT on macOS instead of
++    # unconditionally overriding it via xcodebuild.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/0630ccd923160c4c489d1b8eefe7e39a89807a30.patch?full_index=1";
++      hash = "sha256-pXlBWtsxkFAk/ffRJHv0lZwLYLHOJ5219cnfKJP/+Xk=";
++    })
++
++    # Fix pkgconfig plugindir on macOS: plugins install to lib/ directly,
++    # not lib/OGRE/.
++    # TODO: Remove after update to > 2.3.3
++    (fetchpatch2 {
++      url = "https://github.com/OGRECave/ogre-next/commit/f6b76053837674d879ab1eafca23cab1c1cf10f2.patch?full_index=1";
++      hash = "sha256-lkSLBYg3i144Nj7tcFTXs5wF63LodSy1wEpe/cHRjsk=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    autoAddDriverRunpath
++  ];
++
++  buildInputs = [
++    SDL2
++    freetype
++    rapidjson
++    tinyxml
++    zlib
++    zziplib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libGL
++    libx11
++    libxaw
++    libxcb
++    libxrandr
++    libxt
++    openvr
++    shaderc.dev
++    shaderc.static
++    vulkan-headers
++    vulkan-loader
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_15
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "OGRE_BUILD_COMPONENT_PLANAR_REFLECTIONS" true)
++    # Use STB instead of FreeImage (marked insecure in nixpkgs)
++    (lib.cmakeBool "OGRE_CONFIG_ENABLE_FREEIMAGE" false)
++    (lib.cmakeBool "OGRE_CONFIG_ENABLE_STBI" true)
++    # Framework bundles are incompatible with the Nix store
++    (lib.cmakeBool "OGRE_BUILD_LIBS_AS_FRAMEWORKS" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    # OGRE-Next is a fork of OGRE; use the "OgreNext" library prefix
++    # (e.g. OgreNextMain, OgreNextHlmsPbs) to avoid conflicts with OGRE 1.x.
++    # macOS retains the "OGRE" name by convention (matching Homebrew builds).
++    (lib.cmakeBool "OGRE_USE_NEW_PROJECT_NAME" true)
++    # Render systems: GL3Plus and Vulkan are Linux-only; the GL3Plus window
++    # subsystem is not ported to the 2.x series on macOS, and Vulkan uses
++    # XCB windowing which is Linux-only.
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_GL3PLUS" true)
++    (lib.cmakeBool "OGRE_GLSUPPORT_USE_EGL_HEADLESS" true)
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_VULKAN" true)
++    # Headless Vulkan rendering (no display server required)
++    (lib.cmakeBool "OGRE_VULKAN_WINDOW_NULL" true)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # GL3Plus and Vulkan are not available on macOS; Metal is the
++    # primary render system (built automatically when on Darwin).
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_GL3PLUS" false)
++    (lib.cmakeBool "OGRE_BUILD_RENDERSYSTEM_VULKAN" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # NEON and SSE2 SIMD paths cause build failures on aarch64
++    (lib.cmakeBool "OGRE_SIMD_NEON" false)
++    (lib.cmakeBool "OGRE_SIMD_SSE2" false)
++  ];
++
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    # Module names follow OGRE_USE_NEW_PROJECT_NAME, which cmakeFlags only
++    # enables on Linux (OGRE-Next-*); macOS keeps the default OGRE-* names.
++    moduleNames =
++      if stdenv.hostPlatform.isLinux then
++        [
++          "OGRE-Next"
++          "OGRE-Next-Hlms"
++          "OGRE-Next-MeshLodGenerator"
++          "OGRE-Next-Overlay"
++        ]
++      else
++        [
++          "OGRE"
++          "OGRE-Hlms"
++          "OGRE-MeshLodGenerator"
++          "OGRE-Overlay"
++        ];
++    versionCheck = true;
++  };
++
++  meta = {
++    description = "3D Object-Oriented Graphics Rendering Engine (2.x series)";
++    homepage = "https://www.ogre3d.org/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ taylorhoward92 ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
