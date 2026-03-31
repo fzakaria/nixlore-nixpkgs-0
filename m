@@ -1,18 +1,17 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] auto-rebase: add -f to the filter-branch invocation
-Date: Mon, 30 Mar 2026 18:00:31 +0000
-Message-ID: <432514.c4157026043@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 01:45:18 +0000
+Message-ID: <432514.c4159243064@nixpkgs.nixlore.dev>
 In-Reply-To: <432514@nixpkgs.nixlore.dev>
 References: <432514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432514#issuecomment-4157026043
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432514#issuecomment-4159243064
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't manage to reproduce the issue
+Iirc the script also failed for me when I actually wanted to use it in practice. Pretty disappointing because I even wrote a test for it :/
 
-What's the diff you're actually encountering in the markdown files?
-What branch are you trying to rebase (to and from) ?
+Regardless, this change is fine imo
