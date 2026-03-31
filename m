@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.10 -> 1.12.14
-Date: Tue, 31 Mar 2026 09:08:59 +0000
-Message-ID: <504814.r4035640786@nixpkgs.nixlore.dev>
-In-Reply-To: <504814@nixpkgs.nixlore.dev>
-References: <504814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc: fix pandoc server
+Date: Tue, 31 Mar 2026 09:09:12 +0000
+Message-ID: <505036.c4161087973@nixpkgs.nixlore.dev>
+In-Reply-To: <505036@nixpkgs.nixlore.dev>
+References: <505036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504814#pullrequestreview-4035640786
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505036#issuecomment-4161087973
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for getting this started. Personally, I would prefer to wait for the next upstream element-web release to finalize this packaging refactor. In the meantime we could suggest that upstream seshat adds a Cargo.lock file, maybe even in a PR and use that to patch the source?
+Why are we even using embed_data_files? We should be able to correctly track the sole dependency on the data output. Unless we are in pkgsStatic, there is not really an advantage in the binary being relocatable for us.
