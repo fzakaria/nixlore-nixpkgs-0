@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jademalo" <Jademalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.knx-frontend: 2026.3.2.183756 -> 2026.3.28.223133
-Date: Tue, 31 Mar 2026 01:59:16 +0000
-Message-ID: <505163.patch.0612f83ba234@nixpkgs.nixlore.dev>
-In-Reply-To: <505163@nixpkgs.nixlore.dev>
-References: <505163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: fix modules not building and strip api keys
+Date: Tue, 31 Mar 2026 01:59:27 +0000
+Message-ID: <505155.c4159286934@nixpkgs.nixlore.dev>
+In-Reply-To: <505155@nixpkgs.nixlore.dev>
+References: <505155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505163/commits/0612f83ba234bfeef570f078f098bc8d209a0c3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505155#issuecomment-4159286934
+X-GitHub-Login: Jademalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ok there we go, changes have been made and I've run it through `nixfmt` since it was complaining about that. I had done that already but forgot to save the formatted version, whoops!
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 8557a368d062..76ef8f87c8b1 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2026.3.2.183756";
-+  version = "2026.3.28.223133";
-   pyproject = true;
- 
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-OaY14AY3iaAbs8EDCLDI1LmwjtOcz1NBBWhZEU2apjI=";
-+    hash = "sha256-U/lHc4SZcUEG1yq2sMkSzM9n/n6TuNhbx4U2ZmMqAY0=";
-   };
- 
-   build-system = [ setuptools ];
+Aaah, that makes sense. I was really confused for a while as to why nothing worked, very new to all of this. Thanks for putting me right!
+
+I think I've squashed the commit correctly, not really done that before.
