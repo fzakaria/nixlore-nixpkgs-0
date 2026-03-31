@@ -1,15 +1,16 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: fix `installCheckPhase` on Darwin
-Date: Tue, 31 Mar 2026 09:48:47 +0000
-Message-ID: <504519.c4161326562@nixpkgs.nixlore.dev>
-In-Reply-To: <504519@nixpkgs.nixlore.dev>
-References: <504519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] base91: 0.1.0 -> 0.3.2
+Date: Tue, 31 Mar 2026 12:07:10 +0000
+Message-ID: <504523.c4162158338@nixpkgs.nixlore.dev>
+In-Reply-To: <504523@nixpkgs.nixlore.dev>
+References: <504523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504519#issuecomment-4161326562
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#issuecomment-4162158338
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like there should be a backport to stable - is there a reason this is not possible or am I missing the pull request for it?
+Hi @mdaniels5757 , do you know how many days I should expect until the CI picks up the darwin configurations?
+I'm worrying that maybe the pipeline stalled...
