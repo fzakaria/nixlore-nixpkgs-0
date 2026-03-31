@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-discord: 0.7.5 -> 0.7.6
-Date: Tue, 31 Mar 2026 14:17:21 +0000
-Message-ID: <491146.merged.1774966641@nixpkgs.nixlore.dev>
-In-Reply-To: <491146@nixpkgs.nixlore.dev>
-References: <491146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.12.2 -> 1.12.3
+Date: Tue, 31 Mar 2026 15:46:06 +0000
+Message-ID: <491334.c4163620520@nixpkgs.nixlore.dev>
+In-Reply-To: <491334@nixpkgs.nixlore.dev>
+References: <491334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491146
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491334#issuecomment-4163620520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbc88a8f7553e051a34b280d3eb3e9915cafeb96.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-491334-to-release-25.11 origin/release-25.11
+cd .worktree/backport-491334-to-release-25.11
+git switch --create backport-491334-to-release-25.11
+git cherry-pick -x 7e3e51a239ece1af30cab6cf5de6925045919199
+```
