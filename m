@@ -1,19 +1,28 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: fix mentions for nodejs.python
-Date: Tue, 31 Mar 2026 11:18:41 +0000
-Message-ID: <505274.patch.973970620d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <505274@nixpkgs.nixlore.dev>
-References: <505274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.4.1 -> 0.4.2
+Date: Tue, 31 Mar 2026 11:20:08 +0000
+Message-ID: <505271.c4161904471@nixpkgs.nixlore.dev>
+In-Reply-To: <505271@nixpkgs.nixlore.dev>
+References: <505271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505274/commits/973970620d4bfe929d3d550c378931353ab761ac
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505271#issuecomment-4161904471
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505271`
+Commit: `148c3c2649823f53fd1e2f059d0deacbf29c9beb`
 
 ---
-[nixlore: this commit changes 51861 files, too many to show as a patch.]
+### `x86_64-linux`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/973970620d4bfe929d3d550c378931353ab761ac.patch
+  :white_check_mark: 2 packages built:
+
+- river
+- river.man
