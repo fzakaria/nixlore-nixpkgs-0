@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] libde265: 1.0.16 -> 1.0.18
-Date: Tue, 31 Mar 2026 00:15:43 +0000
-Message-ID: <505141.merged.1774916143@nixpkgs.nixlore.dev>
-In-Reply-To: <505141@nixpkgs.nixlore.dev>
-References: <505141@nixpkgs.nixlore.dev>
+Subject: Re: vscodium: `vscodium.vscodeVersion` should be set to 1.112.0, not 1.112.01907
+Date: Tue, 31 Mar 2026 00:25:53 +0000
+Message-ID: <505096.c4158985779@nixpkgs.nixlore.dev>
+In-Reply-To: <505096@nixpkgs.nixlore.dev>
+References: <505096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505141
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505096#issuecomment-4158985779
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 4975b635815f23380593e1596c14e9b1d632478d.
+I wonder if we can just use `lib.versions.majorMinor vscodium.version` or `"${lib.versions.majorMinor vscodium.version}.0"`, given vscode switched to weekly releases...
