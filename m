@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.18 -> 0.14.19
-Date: Tue, 31 Mar 2026 20:24:11 +0000
-Message-ID: <505336.c4165280689@nixpkgs.nixlore.dev>
-In-Reply-To: <505336@nixpkgs.nixlore.dev>
-References: <505336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
+Date: Tue, 31 Mar 2026 20:24:20 +0000
+Message-ID: <505122.c4165281512@nixpkgs.nixlore.dev>
+In-Reply-To: <505122@nixpkgs.nixlore.dev>
+References: <505122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505336#issuecomment-4165280689
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#issuecomment-4165281512
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli wants to merge this PR.
+I am not bothered by formatting in general. I've spent more time than I thought on bumping luarocks-nix, and I confess I am not excited to spend more just for formatting. It's generated we can improve the formatting later IMO (maybe when porting the nix.lua in luxrocks-nix to nix.tl once we have better teal tooling in nixpkgs).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hakan-demirli is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+As an alternative I can remove the `longDescription` but i think it's worth keeping: I am also curious how it appears on nixos website as well.
