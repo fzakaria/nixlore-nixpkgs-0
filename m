@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_tfe: 0.74.1 -> 0.76.0
-Date: Tue, 31 Mar 2026 16:30:19 +0000
-Message-ID: <505396.patch.53967c81aff2@nixpkgs.nixlore.dev>
-In-Reply-To: <505396@nixpkgs.nixlore.dev>
-References: <505396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] r2modman: 3.2.14 -> 3.2.15
+Date: Tue, 31 Mar 2026 16:33:35 +0000
+Message-ID: <505209.merged.1774974815@nixpkgs.nixlore.dev>
+In-Reply-To: <505209@nixpkgs.nixlore.dev>
+References: <505209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505396/commits/53967c81aff21f029f3796743a282fe58fe9bc39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 44916dd4f2fe..441bb859566a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -652,13 +652,13 @@
-     "vendorHash": "sha256-GlkqFg9Bgs+Hi59PYAxqq3YW9ji1qeuX4vz59wQ4pRw="
-   },
-   "hashicorp_tfe": {
--    "hash": "sha256-dak9/lYjL+2gbXyjxRqS61wr4YJRHFzHNJdCPJqiaW4=",
-+    "hash": "sha256-6Qzchshn6T9gHdk6nd2wzDesFTUsGUViwTrBmMue3yI=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tfe",
--    "rev": "v0.74.1",
-+    "rev": "v0.76.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-GAwAGw8N4B/jCtcR2ok3g/0j//CHK9yPaBj+otJLjKc="
-+    "vendorHash": "sha256-JNTe1RI2aDw86jNzYJqmiBr5BBnr824/DhkJeaMpbKI="
-   },
-   "hashicorp_time": {
-     "hash": "sha256-ZArYfbzbrkxGlL1BRFM7PN3hLzdssIL4COsUBdLVMYY=",
+Merged into release-25.11 as 7fd760a652abac96fe06607b375cdd0b9e470bbc.
