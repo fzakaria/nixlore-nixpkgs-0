@@ -1,54 +1,56 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vdrPlugins.fritzbox: 1.5.4 -> 1.5.8
-Date: Tue, 31 Mar 2026 20:30:12 +0000
-Message-ID: <505452.patch.5ffc7ea43c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vdrPlugins.femon: remove
+Date: Tue, 31 Mar 2026 20:30:13 +0000
+Message-ID: <505452.patch.5e579e1ba51b@nixpkgs.nixlore.dev>
 In-Reply-To: <505452@nixpkgs.nixlore.dev>
 References: <505452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505452/commits/5ffc7ea43c886088bba1b33d7e6b27d84f982f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505452/commits/5e579e1ba51b90f6478d8c76fec8b584ef846176
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/plugins.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/video/vdr/plugins.nix | 27 -------------------------
+ 1 file changed, 27 deletions(-)
 
 diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index 944c8302b6fa..3b5cd138f729 100644
+index 3b5cd138f729..752e90c49ed5 100644
 --- a/pkgs/applications/video/vdr/plugins.nix
 +++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -4,7 +4,7 @@
-   vdr,
-   fetchFromGitHub,
-   graphicsmagick,
--  boost186,
-+  boost,
-   libgcrypt,
-   ncurses,
-   callPackage,
-@@ -132,19 +132,19 @@ in
+@@ -39,33 +39,6 @@ in
+     buildInputs = oldAttr.buildInputs ++ [ ncurses ];
+   });
  
-   fritzbox = stdenv.mkDerivation rec {
-     pname = "vdr-fritzbox";
--    version = "1.5.4";
-+    version = "1.5.8";
- 
-     src = fetchFromGitHub {
-       owner = "jowi24";
-       repo = "vdr-fritz";
-       rev = version;
--      hash = "sha256-DGD73i+ZHFgtCo+pMj5JaMovvb5vS1x20hmc5t29//o=";
-+      hash = "sha256-o+wJJCAOTg6pPScZ0iIiEWZyT2/++pLtuOppNeaXzmQ=";
-       fetchSubmodules = true;
-     };
- 
-     buildInputs = [
-       vdr
--      boost186
-+      boost
-       libgcrypt
-     ];
- 
+-  femon = stdenv.mkDerivation rec {
+-    pname = "vdr-femon";
+-    version = "2.4.0";
+-
+-    buildInputs = [ vdr ];
+-
+-    src = fetchFromGitHub {
+-      repo = "vdr-plugin-femon";
+-      owner = "rofafor";
+-      sha256 = "sha256-0qBMYgNKk7N9Bj8fAoOokUo+G9gfj16N5e7dhoKRBqs=";
+-      rev = "v${version}";
+-    };
+-
+-    postPatch = "substituteInPlace Makefile --replace /bin/true true";
+-
+-    makeFlags = [ "DESTDIR=$(out)" ];
+-
+-    meta = {
+-      inherit (src.meta) homepage;
+-      description = "DVB Frontend Status Monitor plugin for VDR";
+-      maintainers = [ lib.maintainers.ck3d ];
+-      license = lib.licenses.gpl2;
+-      inherit (vdr.meta) platforms;
+-    };
+-
+-  };
+-
+   vnsiserver = stdenv.mkDerivation rec {
+     pname = "vdr-vnsiserver";
+     version = "1.8.3";
