@@ -1,71 +1,51 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onnx-asr: 0.10.2 -> 0.11.0
-Date: Tue, 31 Mar 2026 09:54:47 +0000
-Message-ID: <505252.patch.30d34cbd89cf@nixpkgs.nixlore.dev>
-In-Reply-To: <505252@nixpkgs.nixlore.dev>
-References: <505252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb-mcp-server: init at 0.2.0
+Date: Tue, 31 Mar 2026 09:56:17 +0000
+Message-ID: <505250.c4161397138@nixpkgs.nixlore.dev>
+In-Reply-To: <505250@nixpkgs.nixlore.dev>
+References: <505250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505252/commits/30d34cbd89cff79c65e9dbf065f250f43dbc84e6
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505250#issuecomment-4161397138
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/istupakov/onnx-asr/releases/tag/v0.11.0
+## `nixpkgs-review` result
 
-Changelog:
-https://github.com/istupakov/onnx-asr/compare/v0.10.2...v0.11.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505250`
+Commit: [`5701f64cea6f1b37fef682302c474c69dd73d84f`](https://github.com/NixOS/nixpkgs/commit/5701f64cea6f1b37fef682302c474c69dd73d84f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5701f64cea6f1b37fef682302c474c69dd73d84f..pull/505250/head))
+Merge: [`812a9d8ae36ebd6b21af2f779660b1dc41a535e9`](https://github.com/NixOS/nixpkgs/commit/812a9d8ae36ebd6b21af2f779660b1dc41a535e9)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23791194707
+
 ---
- .../python-modules/onnx-asr/default.nix          | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
-index 2cfa1dc15f07..a73f4879a6ff 100644
---- a/pkgs/development/python-modules/onnx-asr/default.nix
-+++ b/pkgs/development/python-modules/onnx-asr/default.nix
-@@ -10,11 +10,9 @@
- 
-   # build-time deps for the custom hatch build hook that generates
-   # ONNX preprocessor models (listed in pyproject.toml [dependency-groups] build)
-+  ml-dtypes,
-   numpy,
--  onnx,
-   onnxscript,
--  torch,
--  torchaudio,
- 
-   # dependencies
-   onnxruntime,
-@@ -25,26 +23,22 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "onnx-asr";
--  version = "0.10.2";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "istupakov";
-     repo = "onnx-asr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KumdelY9oNMAEBSGVdvbBH6SYi93n2cA/eEqaE8MmIU=";
-+    hash = "sha256-gi5U56ZPSo0bJ0Fmi8nebvIXENZWwX4lofk5vKV8gag=";
-   };
- 
-   build-system = [
--    hatchling
-     hatch-vcs
--    # The custom hatch build hook (hatch_build.py) generates ONNX preprocessor
--    # models at build time using these dependencies.
-+    hatchling
-+    ml-dtypes
-     numpy
--    onnx
-     onnxscript
--    torch
--    torchaudio
-   ];
- 
-   dependencies = [
+  :white_check_mark: 1 package built:
+
+- influxdb-mcp-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- influxdb-mcp-server
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- influxdb-mcp-server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- influxdb-mcp-server
