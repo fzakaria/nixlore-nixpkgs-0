@@ -1,51 +1,46 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cassandra: fix
-Date: Tue, 31 Mar 2026 19:32:30 +0000
-Message-ID: <505432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cassandra: use python3Packages
+Date: Tue, 31 Mar 2026 19:32:31 +0000
+Message-ID: <505432.patch.4e5d84a1c8df@nixpkgs.nixlore.dev>
+In-Reply-To: <505432@nixpkgs.nixlore.dev>
+References: <505432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505432/commits/4e5d84a1c8df6d0a3814abb54e697dd63ac8082b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-A few simple changes.
-Tests pass again.
-
-Closes #503834
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505432
-base-commit: 9a5d9ffd1f4cf54f69f8c098ced0bbd8948b6258
+ pkgs/servers/nosql/cassandra/generic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index df6c9eb3e08a..c540952e45b6 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  python311Packages,
++  python3Packages,
+   makeWrapper,
+   gawk,
+   bash,
+@@ -41,11 +41,11 @@ stdenv.mkDerivation rec {
+     url = "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz";
+   };
+ 
+-  pythonPath = with python311Packages; [ cassandra-driver ];
++  pythonPath = with python3Packages; [ cassandra-driver ];
+ 
+-  nativeBuildInputs = [ python311Packages.wrapPython ];
++  nativeBuildInputs = [ python3Packages.wrapPython ];
+ 
+-  buildInputs = [ python311Packages.python ] ++ pythonPath;
++  buildInputs = [ python3Packages.python ] ++ pythonPath;
+ 
+   installPhase = ''
+     runHook preInstall
