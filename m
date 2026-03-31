@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {openexr_2,ilmbase}: Replace meta.insecure with meta.knownVulnerabilities
-Date: Tue, 31 Mar 2026 16:10:37 +0000
-Message-ID: <501924.r4038506070@nixpkgs.nixlore.dev>
-In-Reply-To: <501924@nixpkgs.nixlore.dev>
-References: <501924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: Disable IlmImf test on powerpc64
+Date: Tue, 31 Mar 2026 16:11:24 +0000
+Message-ID: <501918.r4038510476@nixpkgs.nixlore.dev>
+In-Reply-To: <501918@nixpkgs.nixlore.dev>
+References: <501918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501924#pullrequestreview-4038506070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501918#pullrequestreview-4038510476
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
