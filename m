@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aegis-rs: init at 0.5.0
-Date: Tue, 31 Mar 2026 14:11:13 +0000
-Message-ID: <462318.r4037716423@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 14:16:29 +0000
+Message-ID: <462318.merged.1774966589@nixpkgs.nixlore.dev>
 In-Reply-To: <462318@nixpkgs.nixlore.dev>
 References: <462318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462318#pullrequestreview-4037716423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462318
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 57c19073fff32a68349e713149f8182e0aacb732.
