@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.mitmproxy: fix certificate location passed to curl
-Date: Tue, 31 Mar 2026 03:14:29 +0000
-Message-ID: <504385.merged.1774926869@nixpkgs.nixlore.dev>
-In-Reply-To: <504385@nixpkgs.nixlore.dev>
-References: <504385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eprover: fix cross compilation
+Date: Tue, 31 Mar 2026 06:29:09 +0000
+Message-ID: <504298.rc3013794113@nixpkgs.nixlore.dev>
+In-Reply-To: <504298.rc3009108093@nixpkgs.nixlore.dev>
+References: <504298@nixpkgs.nixlore.dev> <504298.rc3009108093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504385
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504298#discussion_r3013794113
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b8fdb9b354f2d650229d52ebbfc458164b49201.
+> diff --git a/pkgs/by-name/ep/eprover/package.nix b/pkgs/by-name/ep/eprover/package.nix
+> @@ -29,6 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  makeFlags = [
+> +    "CC=${stdenv.cc.targetPrefix}cc"
+> +  ];
+> +
+> +  preBuild = ''
+> +    makeFlagsArray+=(AR="${stdenv.cc.targetPrefix}ar rcs")
+> +  '';
+> +
+
+I think the latter and maybe with a comment about spaces would be good.
