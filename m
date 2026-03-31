@@ -1,27 +1,27 @@
-From: "AgentElement" <AgentElement@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Tue, 31 Mar 2026 06:17:21 +0000
-Message-ID: <504873.rc3013750060@nixpkgs.nixlore.dev>
-In-Reply-To: <504873.rc3012515051@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev> <504873.rc3012515051@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 06:17:44 +0000
+Message-ID: <504873.rc3013751423@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3013750060
-X-GitHub-Login: AgentElement
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3013751423
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/jai-jail.nix b/nixos/modules/programs/jai-jail.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +      default = pkgs.jai-jail;
-> +      defaultText = lib.literalExpression "pkgs.jai-jail";
-> +      description = "The jai package to use.";
-> +    };
-> +  };
+> +  buildInputs = [
+> +    util-linux # libmount
+> +    acl
+> +  ];
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    security.wrappers.jai-jail = {
+> +  configureFlags = [ "--with-untrusted-user=jai" ];
+> +
+> +  mainProgram = "jai";
 
-Thanks for catching this. I also had to manually specify `/` as the home directory for the `jai` user.
+`mainProgram` goes inside `meta` (sorry I was unclear).
