@@ -1,50 +1,56 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "Sapi" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/sway: Added xdg package to sway module
-Date: Tue, 31 Mar 2026 15:03:38 +0000
-Message-ID: <505372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/sway: add xdg-desktop-portal-gtk
+Date: Tue, 31 Mar 2026 15:03:39 +0000
+Message-ID: <505372.patch.235e111c09b1@nixpkgs.nixlore.dev>
+In-Reply-To: <505372@nixpkgs.nixlore.dev>
+References: <505372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505372/commits/235e111c09b1c001768d4c2f06e1fb61df8eee81
 X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [] aarch64-linux
-  - [] x86_64-darwin
-  - [] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Just added the extraPortal for sway's xdg gtk config to include the gtk portal package.
-
-This is done both by niri and hyprland modules, so best add it here for consistency.
-
+This adds xdg-desktop-portal-gtk to ensure Sway has the correct environment variables and portal interfaces available.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505372
-base-commit: 1a672a12980327d64c830107edd5802d1909d134
+ nixos/modules/programs/wayland/sway.nix | 26 +++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
+index c764ade90c8a..f8aa03a25e9d 100644
+--- a/nixos/modules/programs/wayland/sway.nix
++++ b/nixos/modules/programs/wayland/sway.nix
+@@ -184,16 +184,22 @@ in
+         # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050913
+         # https://github.com/emersion/xdg-desktop-portal-wlr/blob/master/contrib/wlroots-portals.conf
+         # https://github.com/emersion/xdg-desktop-portal-wlr/pull/315
+-        xdg.portal.config.sway = {
+-          # Use xdg-desktop-portal-gtk for every portal interface...
+-          default = [ "gtk" ];
+-          # ... except for the ScreenCast, Screenshot and Secret
+-          "org.freedesktop.impl.portal.ScreenCast" = "wlr";
+-          "org.freedesktop.impl.portal.Screenshot" = "wlr";
+-          # ignore inhibit bc gtk portal always returns as success,
+-          # despite sway/the wlr portal not having an implementation,
+-          # stopping firefox from using wayland idle-inhibit
+-          "org.freedesktop.impl.portal.Inhibit" = "none";
++        xdg.portal = {
++          # Include the portal as a actuall package if its not already installed
++          extraPortals = [
++            pkgs.xdg-desktop-portal-gtk
++          ];
++          config.sway = {
++            # Use xdg-desktop-portal-gtk for every portal interface...
++            default = [ "gtk" ];
++            # ... except for the ScreenCast, Screenshot and Secret
++            "org.freedesktop.impl.portal.ScreenCast" = "wlr";
++            "org.freedesktop.impl.portal.Screenshot" = "wlr";
++            # ignore inhibit bc gtk portal always returns as success,
++            # despite sway/the wlr portal not having an implementation,
++            # stopping firefox from using wayland idle-inhibit
++            "org.freedesktop.impl.portal.Inhibit" = "none";
++          };
+         };
+       }
+ 
