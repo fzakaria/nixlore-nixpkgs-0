@@ -1,15 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.7.0 -> 4.8.0
-Date: Tue, 31 Mar 2026 10:32:40 +0000
-Message-ID: <504749.c4161608305@nixpkgs.nixlore.dev>
-In-Reply-To: <504749@nixpkgs.nixlore.dev>
-References: <504749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: enable libkrun support when applicable
+Date: Tue, 31 Mar 2026 10:55:03 +0000
+Message-ID: <504644.r4036490703@nixpkgs.nixlore.dev>
+In-Reply-To: <504644@nixpkgs.nixlore.dev>
+References: <504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504749#issuecomment-4161608305
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504644#pullrequestreview-4036490703
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably closes https://github.com/NixOS/nixpkgs/issues/486887
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
