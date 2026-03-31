@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-kusto-ingest: 6.0.2 -> 6.0.3
-Date: Tue, 31 Mar 2026 20:20:50 +0000
-Message-ID: <505447.patch.f05085e198d8@nixpkgs.nixlore.dev>
-In-Reply-To: <505447@nixpkgs.nixlore.dev>
-References: <505447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
+Date: Tue, 31 Mar 2026 20:22:32 +0000
+Message-ID: <505122.rc3018182919@nixpkgs.nixlore.dev>
+In-Reply-To: <505122.rc3015778021@nixpkgs.nixlore.dev>
+References: <505122@nixpkgs.nixlore.dev> <505122.rc3015778021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505447/commits/f05085e198d85db1abde61265ed04c9aef2453c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#discussion_r3018182919
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-kusto-ingest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -1827,8 +2009,9 @@ final: prev: {
+>  
+>        meta = {
+>          homepage = "https://github.com/Lua-cURL";
+> -        description = "Lua binding to libcurl";
+>          license.fullName = "MIT/X11";
+> +        description = "Lua binding to libcurl";
+> +        longDescription = "";
 
-diff --git a/pkgs/development/python-modules/azure-kusto-ingest/default.nix b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-index 1def8cac3ddd..25bccb378d7d 100644
---- a/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-+++ b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-kusto-ingest";
--  version = "6.0.2";
-+  version = "6.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-kusto-python";
-     tag = "v${version}";
--    hash = "sha256-jg8VueMohp7z45va5Z+cF0Hz+RMW4Vd5AchJX/wngLc=";
-+    hash = "sha256-n69KpWZpAVMjr7d1QRQ/J/SgeTLkadJUhCgD62F6O7w=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+This is empty `longDescription`, not ordering issue.
