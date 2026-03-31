@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Botan: Case-Insensitive CN Values Bypass DNS excludedSubtrees Name Constraints (RFC 5280 Violation)
-Date: Tue, 31 Mar 2026 11:53:18 +0000
-Message-ID: <505318@nixpkgs.nixlore.dev>
+Subject: FreeRDP: Persistent Cache Allocator Mismatch - Heap OOB Read
+Date: Tue, 31 Mar 2026 11:53:21 +0000
+Message-ID: <505319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505319
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32884](https://nvd.nist.gov/vuln/detail/CVE-2026-32884)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0877)
-- affected package maintainers: cc @7c6f434c, @thillux
+- [CVE-2026-33982](https://nvd.nist.gov/vuln/detail/CVE-2026-33982)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0878)
+- affected package maintainers: cc @peterhoeg
 
 ## Description
 
-Botan is a C++ cryptography library. Prior to version 3.11.0, during processing of an X.509 certificate path using name constraints which restrict the set of allowable DNS names, if no subject alternative name is defined in the end-entity certificate Botan would check that the CN was allowed by the DNS name constraints, even though this check is technically not required by RFC 5280. However this check failed to account for the possibility of a mixed-case CN. Thus a certificate with CN=Sub.EVIL.COM and no subject alternative name would bypasses an excludedSubtrees constraint for evil.com because the comparison is case-sensitive. This issue has been patched in version 3.11.0.
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to version 3.24.2, there is a heap-buffer-overflow READ vulnerability at 24 bytes before the allocation, in winpr_aligned_offset_recalloc(). This issue has been patched in version 3.24.2.
 
-**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
+**7.1 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 
 Affected packages
-- `botan3` (3.10.0@nixos-25.11, 3.11.0@nixos-unstable)
+- `freerdp` (3.23.0@nixos-25.11, 3.24.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/randombit/botan/security/advisories/GHSA-7c3g-7763-ggj5
+https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8jm9-2925-g4v2
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505318
+GitHub: https://github.com/NixOS/nixpkgs/issues/505319
