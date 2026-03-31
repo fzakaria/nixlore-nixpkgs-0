@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mercure: 0.21.8 -> 0.24.2
-Date: Tue, 31 Mar 2026 20:47:13 +0000
-Message-ID: <505457.patch.222911f21221@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mercure: update ldflags
+Date: Tue, 31 Mar 2026 20:47:14 +0000
+Message-ID: <505457.patch.3090094a9b27@nixpkgs.nixlore.dev>
 In-Reply-To: <505457@nixpkgs.nixlore.dev>
 References: <505457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505457/commits/222911f212210977a5f83717e197ede871822180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505457/commits/3090094a9b27944e7880f9f9c44e40af3ef1cc2c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mercure/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/me/mercure/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/me/mercure/package.nix b/pkgs/by-name/me/mercure/package.nix
-index 3827c6d8a0af..cada3de5dbdc 100644
+index cada3de5dbdc..c84848f43fff 100644
 --- a/pkgs/by-name/me/mercure/package.nix
 +++ b/pkgs/by-name/me/mercure/package.nix
-@@ -9,18 +9,18 @@
+@@ -28,6 +28,7 @@ buildGoModule (finalAttrs: {
+   ldflags = [
+     "-s"
+     "-w"
++    "-X 'github.com/caddyserver/caddy/v2/modules/caddyhttp.ServerHeader=Mercure.rocks Caddy'"
+     "-X 'github.com/caddyserver/caddy/v2.CustomVersion=Mercure.rocks v${finalAttrs.version} Caddy'"
+   ];
  
- buildGoModule (finalAttrs: {
-   pname = "mercure";
--  version = "0.21.8";
-+  version = "0.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "dunglas";
-     repo = "mercure";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-M/RzcR0FPkjBCRw0faRHF2ML25vzxcmNbAnnSWo+NFU=";
-+    hash = "sha256-pWzj2WTqngVz+ohj7oqXiRmzWjQEZttpmnoHsJ0oO/k=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
- 
--  vendorHash = "sha256-KtjKrCqu+MAJpSL/HbLipxKbLOqDvzPOA5QN9ppu2aY=";
-+  vendorHash = "sha256-qas5UMEL8FUtWwXTc+4RCNR52bVO20AEl8qp1yEgdJQ=";
- 
-   subPackages = [ "mercure" ];
-   excludedPackages = [ "../cmd/mercure" ];
