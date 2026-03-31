@@ -1,73 +1,112 @@
-From: "Vitor Pavan" <vipavani@hotmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak-config-cli: refactor: move to pkgs/by-name
-Date: Tue, 31 Mar 2026 12:27:11 +0000
-Message-ID: <505335.patch.493234620130@nixpkgs.nixlore.dev>
-In-Reply-To: <505335@nixpkgs.nixlore.dev>
-References: <505335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
+Date: Tue, 31 Mar 2026 12:27:31 +0000
+Message-ID: <505122.c4162282199@nixpkgs.nixlore.dev>
+In-Reply-To: <505122@nixpkgs.nixlore.dev>
+References: <505122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505335/commits/4932346201308917ecbbb7087323a83fcdb45eeb
-X-GitHub-Login: vitorpavani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#issuecomment-4162282199
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bcb5c2b5f80b0bd65bfe05aedaaf3c4d86a4f116)
----
- .../ke/keycloak-config-cli/package.nix        | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ke/keycloak-config-cli/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/keycloak-config-cli/package.nix b/pkgs/by-name/ke/keycloak-config-cli/package.nix
-new file mode 100644
-index 000000000000..04099c983f83
---- /dev/null
-+++ b/pkgs/by-name/ke/keycloak-config-cli/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  maven,
-+  lib,
-+  fetchFromGitHub,
-+  jre_headless,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+maven.buildMavenPackage rec {
-+  pname = "keycloak-config-cli";
-+  version = "6.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "adorsys";
-+    repo = "keycloak-config-cli";
-+    tag = "v${version}";
-+    hash = "sha256-Vg56Dz9U0eAJw+7u90MSZWmMIZttWYGXAwsXZsEfTj8=";
-+  };
-+
-+  mvnHash = "sha256-tdh8hRqGXI3zuwy55dC3La9dm2naqeCEZT4qcw37iDI=";
-+
-+  # Tests use MockServer which needs to bind to a local port
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm444 target/keycloak-config-cli.jar $out/share/keycloak-config-cli/keycloak-config-cli.jar
-+    makeWrapper ${jre_headless}/bin/java $out/bin/keycloak-config-cli \
-+      --add-flags "-jar $out/share/keycloak-config-cli/keycloak-config-cli.jar"
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/adorsys/keycloak-config-cli";
-+    description = "Import YAML/JSON-formatted configuration files into Keycloak";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      anish
-+    ];
-+    mainProgram = "keycloak-config-cli";
-+    platforms = jre_headless.meta.platforms;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505122`
+Commit: `3c2cf57a781d8d47b55e28311e27225acf5ac6cc`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.sg-nvim
+
+  :white_check_mark: 56 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.gitsigns-nvim
+- lua51Packages.luarocks-nix
+- lua51Packages.luaunbound
+- lua51Packages.luaunit
+- lua51Packages.neotest
+- lua51Packages.nvim-cmp
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.gitsigns-nvim (lua52Packages.gitsigns-nvim)
+- luarocks-nix (luaPackages.luarocks-nix)
+- luaPackages.luaunbound (lua52Packages.luaunbound)
+- luaPackages.luaunit (lua52Packages.luaunit)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- lua53Packages.fzf-lua
+- lua53Packages.gitsigns-nvim
+- lua53Packages.luarocks-nix
+- lua53Packages.luaunbound
+- lua53Packages.luaunit
+- lua53Packages.neotest
+- lua53Packages.nvim-cmp
+- lua54Packages.fzf-lua
+- lua54Packages.gitsigns-nvim
+- lua54Packages.luarocks-nix
+- lua54Packages.luaunbound
+- lua54Packages.luaunit
+- lua55Packages.fzf-lua
+- lua55Packages.gitsigns-nvim
+- lua55Packages.luarocks-nix
+- lua55Packages.luaunbound
+- lua55Packages.luaunit
+- luajitPackages.fzf-lua
+- luajitPackages.gitsigns-nvim
+- luajitPackages.luarocks-nix
+- luajitPackages.luaunbound
+- luajitPackages.luaunit
+- luajitPackages.neotest
+- luajitPackages.nvim-cmp
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- prosody
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.gitsigns-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.neotest
+- vimPlugins.nvim-cmp
+- vimPlugins.rustaceanvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+
+Error logs: `x86_64-linux`
+
+vimPlugins.sg-nvim
+<pre>  - sg.cody.rpc
+  - sg.cody.message
+  - sg.cody.transcript
+  - sg.cody.rpc.webview
+  - sg.cody.rpc.chat
+  - sg.cody.protocol
+  - sg.cody.context
+  - sg.log
+  - sg.auth
+  - sg.private.data
+  - sg.private.cargo_version
+  - sg.private.find_artifact
+  - sg.keymaps
+All lua modules were checked.
+
+Require check failed for the following modules:
+  - sg.health
+
+Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
+======================================================</pre>
