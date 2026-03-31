@@ -1,92 +1,94 @@
 From: "ConstantConstantin" <paul.hertel@aol.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.derivative: init at 0.6.3
-Date: Tue, 31 Mar 2026 17:43:39 +0000
-Message-ID: <505410.patch.ffb60950ded2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pysindy: init at 2.1.0
+Date: Tue, 31 Mar 2026 17:43:40 +0000
+Message-ID: <505410.patch.56b6284f7500@nixpkgs.nixlore.dev>
 In-Reply-To: <505410@nixpkgs.nixlore.dev>
 References: <505410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505410/commits/ffb60950ded2883d2bd4068234f8aa1c54f64d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505410/commits/56b6284f7500afc71247d53d6f5e961cfa19ee58
 X-GitHub-Login: ConstantConstantin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python library for numerical differentiation of noisy data.
+Initial packaging of pysindy.
 
-Fetched from GitHub since PyPI source does not contain tests.
+Tests disabled due to optional dependencies (e.g. jax).
 ---
- .../python-modules/derivative/default.nix     | 50 +++++++++++++++++++
+ .../python-modules/pysindy/default.nix        | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/derivative/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysindy/default.nix
 
-diff --git a/pkgs/development/python-modules/derivative/default.nix b/pkgs/development/python-modules/derivative/default.nix
+diff --git a/pkgs/development/python-modules/pysindy/default.nix b/pkgs/development/python-modules/pysindy/default.nix
 new file mode 100644
-index 000000000000..9079b9aeda13
+index 000000000000..f038e83eff94
 --- /dev/null
-+++ b/pkgs/development/python-modules/derivative/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pysindy/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
++  fetchPypi,
 +
 +  # build-system
-+  poetry-core,
++  setuptools,
++  setuptools-scm,
 +
 +  # dependencies
-+  numpy,
-+  scipy,
 +  scikit-learn,
-+  spectral-derivatives,
-+  importlib-metadata,
-+
-+  # tests
-+  pytestCheckHook,
++  numpy,
++  derivative,
++  scipy,
++  typing-extensions,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "derivative";
-+  version = "0.6.3";
++  pname = "pysindy";
++  version = "2.1.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "andgoldschmidt";
-+    repo = "derivative";
-+    tag = "v${version}";
-+    hash = "sha256-vsN1zlD9x0CEOtRIwr/DrtkV+OjiyrI8QL9Z8pB3wrY=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-NpZZ22MucuZwtkz9ef08C578jjo28MNfTxG4ROhjuwg=";
 +  };
 +
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+    scikit-learn
-+    spectral-derivatives
-+    importlib-metadata
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    scikit-learn
++    numpy
++    derivative
++    scipy
++    typing-extensions
++  ];
++
++  # Tests require optional dependencies like jax
++  doCheck = false;
++
++  pythonImportsCheck = [ "pysindy" ];
 +
 +  meta = {
-+    description = "Numerical differentiation of noisy time series data";
++    description = "Sparse identification of nonlinear dynamical systems";
 +    license = lib.licenses.mit;
-+    homepage = "https://derivative.readthedocs.io/en/latest/";
++    homepage = "https://pysindy.readthedocs.io/en/latest/";
 +    maintainers = with lib.maintainers; [ conny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71d5586068b7..04ea44722856 100644
+index 04ea44722856..bc8f4a42735a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3840,6 +3840,8 @@ self: super: with self; {
+@@ -14997,6 +14997,8 @@ self: super: with self; {
  
-   depyf = callPackage ../development/python-modules/depyf { };
+   pysimplesoap = callPackage ../development/python-modules/pysimplesoap { };
  
-+  derivative = callPackage ../development/python-modules/derivative { };
++  pysindy = callPackage ../development/python-modules/pysindy { };
 +
-   derpconf = callPackage ../development/python-modules/derpconf { };
+   pysingleton = callPackage ../development/python-modules/pysingleton { };
  
-   desktop-entry-lib = callPackage ../development/python-modules/desktop-entry-lib { };
+   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
