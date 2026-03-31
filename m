@@ -1,34 +1,38 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashlabel-yxwl: update list of compatible hardware
-Date: Tue, 31 Mar 2026 16:50:41 +0000
-Message-ID: <505401.patch.047fc557f93c@nixpkgs.nixlore.dev>
-In-Reply-To: <505401@nixpkgs.nixlore.dev>
-References: <505401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {forgejo,forgejo-lts,forgejo-runner}: Use stdenvNoCC instead of stdenv
+Date: Tue, 31 Mar 2026 16:54:52 +0000
+Message-ID: <505358.c4164050498@nixpkgs.nixlore.dev>
+In-Reply-To: <505358@nixpkgs.nixlore.dev>
+References: <505358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505401/commits/047fc557f93c6a846274edc352cd730714bbdc21
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505358#issuecomment-4164050498
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: https://help.flashlabel.com/support/solutions/articles/150000191214
----
- pkgs/by-name/fl/flashlabel-yxwl/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+The real question is: how is that `stdenv` being used?
 
-diff --git a/pkgs/by-name/fl/flashlabel-yxwl/package.nix b/pkgs/by-name/fl/flashlabel-yxwl/package.nix
-index b862bfd7cb38..ba3f85b4b3e8 100644
---- a/pkgs/by-name/fl/flashlabel-yxwl/package.nix
-+++ b/pkgs/by-name/fl/flashlabel-yxwl/package.nix
-@@ -67,7 +67,10 @@ stdenv.mkDerivation rec {
-         - A81
-         - A81H
-         - C80
-+        - C801
-         - C80H
-+        - C80S1
-+        - C80Y1
-         - D80
-         - D80 Pro
-         - Y8
+The difference in closure comes-in when calling `stdenvNoCC.mkDerivation` vs. `stdenv.mkDerivation`.
+
+Neither of those derivations use that pattern. They instead rely on `buildGoModule`, which still relies on `stdenv`:
+
+https://github.com/NixOS/nixpkgs/blob/1a672a12980327d64c830107edd5802d1909d134/pkgs/build-support/go/module.nix#L10
+https://github.com/NixOS/nixpkgs/blob/1a672a12980327d64c830107edd5802d1909d134/pkgs/build-support/go/module.nix#L83
+
+* * *
+
+Now, how ***is*** `stdenv` used here? Only to rely on `hostPlatform.isLinux` and `isDarwin`. Neither of those attributes introduce inputs to the derivation. They are purely used at evaluation time.
+
+* * *
+
+If there was an argument to make about "purity" of the evaluation, neither `stdenv` nor `stdenvNoCC` would be "the most proper". *While it likely never is the case in practice*, any builder could be referring to any arbitrary `stdenv` that differs from the `callPackage`-provided one.
+
+It should be coming from `buildGoModule`, but since that's not a thing that is available on it directly, it would technically be feasible to reply on the `finalAttrs` to get the derivation's own final `stdenv`...
+
+But that's quite a cumbersome way to refer to a `stdenv`.
+
+> But, doesn't that infrec???? No! Self-referrential values are fine within Nix due to laziness\*. As long as the value being referred to doesn't depend on a value that refers to the value being set.
+>
+> \* No clue about performance impacts if any.
