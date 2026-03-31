@@ -1,15 +1,15 @@
-From: "vitorpavani" <vitorpavani@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] keycloak-config-cli: init at 6.4.0
-Date: Tue, 31 Mar 2026 15:21:18 +0000
-Message-ID: <505335.c4163456615@nixpkgs.nixlore.dev>
-In-Reply-To: <505335@nixpkgs.nixlore.dev>
-References: <505335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.3.7 -> 1.3.10
+Date: Tue, 31 Mar 2026 15:23:06 +0000
+Message-ID: <505267.merged.1774970586@nixpkgs.nixlore.dev>
+In-Reply-To: <505267@nixpkgs.nixlore.dev>
+References: <505267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505335#issuecomment-4163456615
-X-GitHub-Login: vitorpavani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505267
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 43d5e465742e963d983ea2e88ba03c70e6516cbf.
