@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.mypy-boto3-logs: 1.42.77 -> 1.42.79
-Date: Tue, 31 Mar 2026 08:43:14 +0000
-Message-ID: <505229.patch.be9b3aa35ffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.mypy-boto3-opensearch: 1.42.73 -> 1.42.79
+Date: Tue, 31 Mar 2026 08:43:15 +0000
+Message-ID: <505229.patch.b1093d8f0255@nixpkgs.nixlore.dev>
 In-Reply-To: <505229@nixpkgs.nixlore.dev>
 References: <505229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505229/commits/be9b3aa35ffef7161fb539db084606bdc8b0101c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505229/commits/b1093d8f0255fb760d666c18ce8b9aada47b3fb0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 1559824c5501..2e23dcd66129 100644
+index 2e23dcd66129..0a10d7488976 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -806,8 +806,8 @@ in
-       "sha256-VGQzgnrUynTDjfYpEk+FR+PrljbULl0UpbeqbaPKqSc=";
+@@ -966,8 +966,8 @@ in
+       "sha256-h0urK602L1j2CtD1xsUOMaXizzc2CxbttMlaSNyQNoM=";
  
-   mypy-boto3-logs =
--    buildMypyBoto3Package "logs" "1.42.77"
--      "sha256-2SCge72wHVg5703SucdtTdadJn9fnbnxiz8NhDXAWB0=";
-+    buildMypyBoto3Package "logs" "1.42.79"
-+      "sha256-CPFaU1Cz1OfBiOSh5jfPWIU64cV4k8Mf5cCM1S7ZlXw=";
+   mypy-boto3-opensearch =
+-    buildMypyBoto3Package "opensearch" "1.42.73"
+-      "sha256-aRXlQy744sPCF4lUZTLaUXIzHtFUJEB9r6xaYQC6Ric=";
++    buildMypyBoto3Package "opensearch" "1.42.79"
++      "sha256-oGczBLqgxxiP+MeOt3p+5qbe32r6YzqRGJfe3CQ7srU=";
  
-   mypy-boto3-lookoutequipment =
-     buildMypyBoto3Package "lookoutequipment" "1.42.3"
+   mypy-boto3-opensearchserverless =
+     buildMypyBoto3Package "opensearchserverless" "1.42.75"
