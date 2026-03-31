@@ -1,17 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: Failed to start Container Device Interface (CDI) for Nvidia generator
-Date: Tue, 31 Mar 2026 10:23:36 +0000
-Message-ID: <504939.c4161554567@nixpkgs.nixlore.dev>
-In-Reply-To: <504939@nixpkgs.nixlore.dev>
-References: <504939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.7.0 -> 4.8.0
+Date: Tue, 31 Mar 2026 10:30:27 +0000
+Message-ID: <504749.r4036365651@nixpkgs.nixlore.dev>
+In-Reply-To: <504749@nixpkgs.nixlore.dev>
+References: <504749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504939#issuecomment-4161554567
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504749#pullrequestreview-4036365651
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `failed to initialize NVML: Driver/library version mismatch`
+Approved.
 
-This is a transient error and (unfortunately) pretty standard with Nvidia tooling. As @bddvlpr said, should be gone after a reboot, as then the kernel module and userland drivers should be in sync version-wise.
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
