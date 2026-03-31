@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakefmt: 0.11.5 -> 1.0.0
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.24.0 -> 7.25.0
 Date: Tue, 31 Mar 2026 20:20:12 +0000
-Message-ID: <505241.merged.1774988412@nixpkgs.nixlore.dev>
-In-Reply-To: <505241@nixpkgs.nixlore.dev>
-References: <505241@nixpkgs.nixlore.dev>
+Message-ID: <505245.merged.1774988412@nixpkgs.nixlore.dev>
+In-Reply-To: <505245@nixpkgs.nixlore.dev>
+References: <505245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505245
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaf4cbff33c5c968acd7e700967eafbc1475b2a3.
+Merged into master as 9f19962b7d174ec23a323bcac2acd220a267c0e8.
