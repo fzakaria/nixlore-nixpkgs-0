@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snouty: 0.3.3 -> 0.3.5
-Date: Tue, 31 Mar 2026 04:00:44 +0000
-Message-ID: <504777.merged.1774929644@nixpkgs.nixlore.dev>
-In-Reply-To: <504777@nixpkgs.nixlore.dev>
-References: <504777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix nmbd crash by disabling strictflexarrays1 hardening
+Date: Tue, 31 Mar 2026 05:30:29 +0000
+Message-ID: <504784.c4160023023@nixpkgs.nixlore.dev>
+In-Reply-To: <504784@nixpkgs.nixlore.dev>
+References: <504784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504777
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504784#issuecomment-4160023023
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f074058cba2c8d38adede221d868be85bcb63a0d.
+Works well for me from this branch (and I've overridden bind as well to be sure).
