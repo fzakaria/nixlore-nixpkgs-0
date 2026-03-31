@@ -1,48 +1,38 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: remove ilmbase dependency to unbreak build
-Date: Tue, 31 Mar 2026 21:07:38 +0000
-Message-ID: <505464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: remove ilmbase dependency to unbreak build
+Date: Tue, 31 Mar 2026 21:07:39 +0000
+Message-ID: <505464.patch.08782d935c44@nixpkgs.nixlore.dev>
+In-Reply-To: <505464@nixpkgs.nixlore.dev>
+References: <505464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505464/commits/08782d935c44568eeb2121307cf9af196ffa09a3
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#501924 broke krita because of ilmbase dep, but this dep is now not even used in krita as openexr (v3) is preferred when available as is the case in nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505464
-base-commit: 77a9f68af6c29d9ed0f013d790d8f13c1a8b3dbd
+ pkgs/by-name/kr/krita-unwrapped/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/kr/krita-unwrapped/package.nix b/pkgs/by-name/kr/krita-unwrapped/package.nix
+index 94685a4c48dd..8b5efa331ecd 100644
+--- a/pkgs/by-name/kr/krita-unwrapped/package.nix
++++ b/pkgs/by-name/kr/krita-unwrapped/package.nix
+@@ -11,7 +11,6 @@
+   fribidi,
+   giflib,
+   gsl,
+-  ilmbase,
+   immer,
+   kseexpr,
+   lager,
+@@ -72,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+     opencolorio
+     xsimd
+     curl
+-    ilmbase
+     immer
+     kseexpr
+     libmypaint
