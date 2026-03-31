@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typesense: 29.0 -> 30.2; python3Packages.typesense: 1.3.0 -> 2.0.0
-Date: Tue, 31 Mar 2026 03:23:31 +0000
-Message-ID: <503394.rc3013260299@nixpkgs.nixlore.dev>
-In-Reply-To: <503394.rc3008628293@nixpkgs.nixlore.dev>
-References: <503394@nixpkgs.nixlore.dev> <503394.rc3008628293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped 148.0.2-3 -> 149.0-1
+Date: Tue, 31 Mar 2026 08:37:17 +0000
+Message-ID: <503270.c4160894785@nixpkgs.nixlore.dev>
+In-Reply-To: <503270@nixpkgs.nixlore.dev>
+References: <503270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503394#discussion_r3013260299
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503270#issuecomment-4160894785
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typesense/default.nix b/pkgs/development/python-modules/typesense/default.nix
-> @@ -40,17 +47,23 @@ buildPythonPackage rec {
-> [...]
-> +    respx
->    ];
->    disabledTestMarks = [ "open_ai" ];
->    disabledTests = [ "import_typing_extensions" ];
->  
->    __darwinAllowLocalNetworking = true;
->  
-> +  pytestFlags = [ "-vv" ];
-
-removed. I had it to debug something.
+PR is open for a week now. What is needed to get this merged?
