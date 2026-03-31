@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped 148.0.2-3 -> 149.0-1
-Date: Tue, 31 Mar 2026 09:06:05 +0000
-Message-ID: <503270.c4161069644@nixpkgs.nixlore.dev>
-In-Reply-To: <503270@nixpkgs.nixlore.dev>
-References: <503270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt: 3.1.15 -> 3.1.16, add update script
+Date: Tue, 31 Mar 2026 10:27:35 +0000
+Message-ID: <503212.rc3014976785@nixpkgs.nixlore.dev>
+In-Reply-To: <503212.patch.6eeabf92d69d@nixpkgs.nixlore.dev>
+References: <503212@nixpkgs.nixlore.dev> <503212.patch.6eeabf92d69d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503270#issuecomment-4161069644
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503212#discussion_r3014976785
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PR is open for a week now. What is needed to get this merged?
+> diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
+> @@ -101,13 +102,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    meta = {
+>      homepage = "https://salsa.debian.org/apt-team/apt";
+>      description = "Command-line package management tools used on Debian-based systems";
+>      changelog = "https://salsa.debian.org/apt-team/apt/-/raw/${finalAttrs.version}/debian/changelog";
+>      license = with lib.licenses; [ gpl2Plus ];
+>      mainProgram = "apt";
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [ VZstless ];
 
-And noone even reviews or tests it?  (except the submitter)  People can do that even without having merge rights.
-
-EDIT: I know there are 👍🏽 reactions, but who knows what those really mean?  I certainly can't assume it's any level of review/testing.
+This username doesn't match the one you're posting with?
