@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aSapien" <aSapien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] quickemu: 4.9.7 -> 4.9.9
-Date: Tue, 31 Mar 2026 13:22:23 +0000
-Message-ID: <495308.merged.1774963343@nixpkgs.nixlore.dev>
-In-Reply-To: <495308@nixpkgs.nixlore.dev>
-References: <495308@nixpkgs.nixlore.dev>
+Subject: Re: pango: pango crashes on macOS when an emoji is entered into a text field
+Date: Tue, 31 Mar 2026 13:42:12 +0000
+Message-ID: <495186.c4162742286@nixpkgs.nixlore.dev>
+In-Reply-To: <495186@nixpkgs.nixlore.dev>
+References: <495186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495308
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495186#issuecomment-4162742286
+X-GitHub-Login: aSapien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 59f82d5cdd28bb9181f1df0f7a9befa7459b4f1d.
+Pango 1.57.1 was just released with the fix. I will introduce a PR
