@@ -1,15 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.freud: cleanup, fix
-Date: Tue, 31 Mar 2026 07:48:30 +0000
-Message-ID: <504816.c4160615908@nixpkgs.nixlore.dev>
-In-Reply-To: <504816@nixpkgs.nixlore.dev>
-References: <504816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: ensure that fortran .mod files are in dev output
+Date: Tue, 31 Mar 2026 07:51:54 +0000
+Message-ID: <505003.r4035399470@nixpkgs.nixlore.dev>
+In-Reply-To: <505003@nixpkgs.nixlore.dev>
+References: <505003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504816#issuecomment-4160615908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505003#pullrequestreview-4035399470
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it would have been nice if you had waited for more then 6 hours before merging. I am an active maintainer of this package.
+Approved.
+
+Looks good! I trust you have tested this.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
