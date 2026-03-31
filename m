@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 34.1.0 -> 34.3.0
-Date: Tue, 31 Mar 2026 20:51:18 +0000
-Message-ID: <505425.r4040103921@nixpkgs.nixlore.dev>
-In-Reply-To: <505425@nixpkgs.nixlore.dev>
-References: <505425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.7 -> 0.15.8
+Date: Tue, 31 Mar 2026 20:51:22 +0000
+Message-ID: <505190.closed.1774990282@nixpkgs.nixlore.dev>
+In-Reply-To: <505190@nixpkgs.nixlore.dev>
+References: <505190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505425#pullrequestreview-4040103921
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505190
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Closed without merging.
