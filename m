@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-texttospeech: 2.34.0 -> 2.35.0
-Date: Tue, 31 Mar 2026 14:42:18 +0000
-Message-ID: <505370.patch.be5d62b45781@nixpkgs.nixlore.dev>
-In-Reply-To: <505370@nixpkgs.nixlore.dev>
-References: <505370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: 0.2.2-pre -> 0.2.2
+Date: Tue, 31 Mar 2026 14:45:33 +0000
+Message-ID: <505369.c4163194998@nixpkgs.nixlore.dev>
+In-Reply-To: <505369@nixpkgs.nixlore.dev>
+References: <505369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505370/commits/be5d62b45781858769037ac4647ac17ce3214d88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505369#issuecomment-4163194998
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index bc3c93f61df6..af0a3d19880f 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-texttospeech";
--  version = "2.34.0";
-+  version = "2.35.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_texttospeech";
-     inherit (finalAttrs) version;
--    hash = "sha256-ZYN8O8co83KQAJ2++JLfh+rkWtgJBVWQltEQeCIHT2I=";
-+    hash = "sha256-tipe7KQQvKqwNlMorvuLoSBuQnYK5AjAQgobfa7ttbo=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505369`
+Commit: [`dbc39efae50a273ad05ee95d882fdc9fc1aba1fa`](https://github.com/NixOS/nixpkgs/commit/dbc39efae50a273ad05ee95d882fdc9fc1aba1fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbc39efae50a273ad05ee95d882fdc9fc1aba1fa..pull/505369/head))
+Merge: [`b0cffa66cc67e944135dee4fdf6eebba7486df91`](https://github.com/NixOS/nixpkgs/commit/b0cffa66cc67e944135dee4fdf6eebba7486df91)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23803089766
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdotool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdotool
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kdotool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kdotool
