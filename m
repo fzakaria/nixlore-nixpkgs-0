@@ -1,51 +1,90 @@
 From: "Mel" <mel@rnrd.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] datadog-agent: include data directories from integrations into configuration
-Date: Tue, 31 Mar 2026 05:37:40 +0000
-Message-ID: <505193.patch.fa15e2395db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/datadog-agent: add integration configuration files to /etc/datadog-agent/conf.d
+Date: Tue, 31 Mar 2026 05:37:41 +0000
+Message-ID: <505193.patch.254c1f41bb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <505193@nixpkgs.nixlore.dev>
 References: <505193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505193/commits/fa15e2395db6c95b7591fb5de4b72dea7cdaf198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505193/commits/254c1f41bb3aa52c810039e2dacb550dad37434c
 X-GitHub-Login: melnary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this change datadog-agent exposed a bare configuration directory,
-which would then be populated with the user's check configurations in each
-integration configuration folder. The meant that behavior in integrations
-which relied on the data files existing did not work.
-Now adding the data files in the package, we can include them in the final
-configuration directory, which will allow integrations like SNMP use profiles
-for auto-discovering network devices, for example.
+Previously for each integration a user was using we generated a single
+conf.yaml file in the respective integration folder, which broke integrations
+which relied on the specific data files being included in their configuration folder,
+one such integration being SNMP. Now we include the data files shipped by Datadog,
+which enables more functionality for various integrations.
 
 Signed-off-by: Mel <mel@rnrd.eu>
 ---
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../services/monitoring/datadog-agent.nix     | 49 +++++++++++--------
+ 1 file changed, 28 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index 4819d8953ad9..728424343fcc 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -108,6 +108,19 @@ buildGoModule rec {
-     mkdir -p $out/${python.sitePackages} $out/share/datadog-agent
-     cp -R --no-preserve=mode $src/cmd/agent/dist/conf.d $out/share/datadog-agent
-     rm -rf $out/share/datadog-agent/conf.d/{apm.yaml.default,process_agent.yaml.default,winproc.d,agentcrashdetect.d,myapp.d}
-+
-+    # install integration data directories (default configs, profiles)
-+    # some integrations have behavior which depends on the data directory contents,
-+    # such as the snmp integration, which defines profiles for various devices in
-+    # it's data directory, without which the user will not be able to choose device
-+    # profiles, or use auto-discovery.
-+    for dataDir in ${python}/${python.sitePackages}/datadog_checks/*/data; do
-+      [ -d "$dataDir" ] || continue
-+      integrationName=$(basename "$(dirname "$dataDir")")
-+      mkdir -p $out/share/datadog-agent/conf.d/$integrationName.d
-+      cp -rT --no-preserve=mode "$dataDir" $out/share/datadog-agent/conf.d/$integrationName.d/
-+    done
-+
-     cp -R $src/cmd/agent/dist/{checks,utils,config.py} $out/${python.sitePackages}
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index dd943d4cf7dd..0db25e5799ed 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -32,32 +32,39 @@ let
+   }
+   // cfg.extraConfig;
  
-     wrapProgram "$out/bin/agent" \
+-  # Generate Datadog configuration files for each configured checks.
+-  # This works because check configurations have predictable paths,
+-  # and because JSON is a valid subset of YAML.
+-  makeCheckConfigs =
+-    entries:
+-    lib.mapAttrs' (name: conf: {
+-      name = "datadog-agent/conf.d/${name}.d/conf.yaml";
+-      value.source = pkgs.writeText "${name}-check-conf.yaml" (builtins.toJSON conf);
+-    }) entries;
+-
+   defaultChecks = {
+     disk = cfg.diskCheck;
+     network = cfg.networkCheck;
+   };
+ 
+-  # Assemble all check configurations and the top-level agent
+-  # configuration.
+-  etcfiles =
+-    with pkgs;
+-    with builtins;
+-    {
+-      "datadog-agent/datadog.yaml" = {
+-        source = writeText "datadog.yaml" (toJSON ddConf);
+-      };
+-    }
+-    // makeCheckConfigs (cfg.checks // defaultChecks);
++  # Assemble the configuration directory from the agent package defaults,
++  # including integration data directories, overlaid with the user's check
++  # configurations converted to JSON (as YAML subset).
++  confDir =
++    let
++      checks = cfg.checks // defaultChecks;
++    in
++    pkgs.runCommand "datadog-agent-conf.d" { } (
++      ''
++        cp -r ${datadogPkg}/share/datadog-agent/conf.d $out
++        chmod -R u+w $out
++      ''
++      + lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (name: conf: ''
++          mkdir -p $out/${name}.d
++          cp ${pkgs.writeText "${name}-check-conf.yaml" (builtins.toJSON conf)} $out/${name}.d/conf.yaml
++        '') checks
++      )
++    );
++
++  etcfiles = {
++    "datadog-agent/datadog.yaml" = {
++      source = pkgs.writeText "datadog.yaml" (builtins.toJSON ddConf);
++    };
++    "datadog-agent/conf.d" = {
++      source = confDir;
++    };
++  };
+ 
+   # Apply the configured extraIntegrations to the provided agent
+   # package. See the documentation of `dd-agent/integrations-core.nix`
