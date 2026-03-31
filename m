@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.swanstation: 0-unstable-2025-08-02 -> 0-unstable-2026-03-28
-Date: Tue, 31 Mar 2026 20:01:43 +0000
-Message-ID: <505439.patch.9ee176bee238@nixpkgs.nixlore.dev>
-In-Reply-To: <505439@nixpkgs.nixlore.dev>
-References: <505439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.8 -> 0.2.10
+Date: Tue, 31 Mar 2026 20:02:54 +0000
+Message-ID: <505429.c4165132084@nixpkgs.nixlore.dev>
+In-Reply-To: <505429@nixpkgs.nixlore.dev>
+References: <505429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505439/commits/9ee176bee238e793e9ebe756b790104947316d98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505429#issuecomment-4165132084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/swanstation.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/swanstation.nix b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-index 7bd2bdb8bd17..ecc5716a3868 100644
---- a/pkgs/applications/emulators/libretro/cores/swanstation.nix
-+++ b/pkgs/applications/emulators/libretro/cores/swanstation.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "swanstation";
--  version = "0-unstable-2025-08-02";
-+  version = "0-unstable-2026-03-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "swanstation";
--    rev = "4d309c05fd7bdc503d91d267bd542edb8d192b09";
--    hash = "sha256-v51xgsyVtyipss0VWqMTI69MLTJ4Eb37hJfbQfid/0Q=";
-+    rev = "9498be27f8cdde1244045ee7bd6f11922a8f7916";
-+    hash = "sha256-+8CcxNl6s7/St4aRf3a1LTsl8wRTIhAYIaAGCt/HbtU=";
-   };
- 
-   extraNativeBuildInputs = [ cmake ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
