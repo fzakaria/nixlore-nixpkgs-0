@@ -1,35 +1,59 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot: 2025.10 -> 2026.01
-Date: Tue, 31 Mar 2026 06:49:51 +0000
-Message-ID: <505203.patch.4b2b5be22fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <505203@nixpkgs.nixlore.dev>
-References: <505203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.87 -> 2.1.88
+Date: Tue, 31 Mar 2026 06:50:07 +0000
+Message-ID: <505202.c4160341118@nixpkgs.nixlore.dev>
+In-Reply-To: <505202@nixpkgs.nixlore.dev>
+References: <505202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505203/commits/4b2b5be22fa3e34fd1e5a6a60f355f70fcba8b20
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505202#issuecomment-4160341118
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index d58772e6463f..aee66f2f36e0 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -34,10 +34,10 @@
- }@pkgs:
- 
- let
--  defaultVersion = "2025.10";
-+  defaultVersion = "2026.01";
-   defaultSrc = fetchurl {
-     url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
--    hash = "sha256-tPAyhI5WzI8hOtWfkTLAhNu7YyvCkXbQJOWCIODv30o=";
-+    hash = "sha256-tg1YZc79vHXajaQVbFbEWOAN51pJuAwaLlipbjCtDVQ=";
-   };
- 
-   # Dependencies for the tools need to be included as either native or cross,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505202`
+Commit: [`44e15c7c8aeea71c0dd58472e36cc2cf9a5e7bf4`](https://github.com/NixOS/nixpkgs/commit/44e15c7c8aeea71c0dd58472e36cc2cf9a5e7bf4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44e15c7c8aeea71c0dd58472e36cc2cf9a5e7bf4..pull/505202/head))
+Merge: [`c129f8db04a5fd2d8d6aa3def2b32b59092b0eef`](https://github.com/NixOS/nixpkgs/commit/c129f8db04a5fd2d8d6aa3def2b32b59092b0eef)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/23784207195
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
