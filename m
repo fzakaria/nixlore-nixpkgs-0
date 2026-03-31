@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
-Date: Tue, 31 Mar 2026 16:19:48 +0000
-Message-ID: <499988.rc3016951593@nixpkgs.nixlore.dev>
-In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
-References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] linuxKernel.kernels.linux_zen: fix config
+Date: Tue, 31 Mar 2026 17:51:33 +0000
+Message-ID: <499620.c4164373300@nixpkgs.nixlore.dev>
+In-Reply-To: <499620@nixpkgs.nixlore.dev>
+References: <499620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r3016951593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499620#issuecomment-4164373300
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        ExecStart = lib.getExe cfg.package;
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +      };
-
-That is probably the one that works the least as we need some permissions to talk to hardware. Also PrivateDevices probably will not work.
+Superceded by https://github.com/NixOS/nixpkgs/pull/504352
