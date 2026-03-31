@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 6.2.0 -> 6.3.0
-Date: Mon, 30 Mar 2026 23:57:41 +0000
-Message-ID: <504592.merged.1774915061@nixpkgs.nixlore.dev>
-In-Reply-To: <504592@nixpkgs.nixlore.dev>
-References: <504592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix-db: 2.1.3 -> 2.3.3
+Date: Tue, 31 Mar 2026 00:13:05 +0000
+Message-ID: <505030.rc3012797162@nixpkgs.nixlore.dev>
+In-Reply-To: <505030.patch.faf4ca51b2f7@nixpkgs.nixlore.dev>
+References: <505030@nixpkgs.nixlore.dev> <505030.patch.faf4ca51b2f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504592
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505030#discussion_r3012797162
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0485bac410ec46a7fb0ebeeed49e00950c152a.
+> diff --git a/pkgs/by-name/he/helix-db/package.nix b/pkgs/by-name/he/helix-db/package.nix
+> @@ -10,21 +10,16 @@
+> [...]
+> +    hash = "sha256-Qr6rrZx9wXQm4l7HqmGz3PXRJHuV3lUZMcGMH+sOPDY=";
+>    };
+>  
+> -  cargoHash = "sha256-KrrbQwxhqtO8ISq7WWSo67t58dOuI3gS/9nesVCIq+0=";
+> -
+> -  patches = [
+> -    #There are no feature yet
+> -    ./disable-updates.patch
+
+Can you explain why the patch was removed?
