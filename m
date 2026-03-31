@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Tue, 31 Mar 2026 07:47:29 +0000
-Message-ID: <504935.c4160611000@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.freud: cleanup, fix
+Date: Tue, 31 Mar 2026 07:48:30 +0000
+Message-ID: <504816.c4160615908@nixpkgs.nixlore.dev>
+In-Reply-To: <504816@nixpkgs.nixlore.dev>
+References: <504816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4160611000
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504816#issuecomment-4160615908
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers for Xen. We couldn't update to the current major release this time around, but we can always jump two releases on 26.11.
+Also, it would have been nice if you had waited for more then 6 hours before merging. I am an active maintainer of this package.
