@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.conjure: unbreak require check hook
-Date: Tue, 31 Mar 2026 20:31:01 +0000
-Message-ID: <505438.merged.1774989061@nixpkgs.nixlore.dev>
-In-Reply-To: <505438@nixpkgs.nixlore.dev>
-References: <505438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.87 -> 2.1.88
+Date: Tue, 31 Mar 2026 20:32:18 +0000
+Message-ID: <505202.merged.1774989138@nixpkgs.nixlore.dev>
+In-Reply-To: <505202@nixpkgs.nixlore.dev>
+References: <505202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505438
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505202
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7bc070e6fd7e4d001881241dffa07f488db87f.
+Merged into master as 498a468d84791df7ed40d39ebbd0d8d5af51e9af.
