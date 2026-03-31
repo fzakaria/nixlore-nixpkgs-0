@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenSC: Stack-buffer-overflow WRITE in card-oberthur
-Date: Tue, 31 Mar 2026 11:53:15 +0000
-Message-ID: <505317@nixpkgs.nixlore.dev>
+Subject: Botan: Case-Insensitive CN Values Bypass DNS excludedSubtrees Name Constraints (RFC 5280 Violation)
+Date: Tue, 31 Mar 2026 11:53:18 +0000
+Message-ID: <505318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505318
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-66215](https://nvd.nist.gov/vuln/detail/CVE-2025-66215)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0876)
-- affected package maintainers: cc @michaeladler
+- [CVE-2026-32884](https://nvd.nist.gov/vuln/detail/CVE-2026-32884)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0877)
+- affected package maintainers: cc @7c6f434c, @thillux
 
 ## Description
 
-OpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, an attacker with physical access to the computer at the time user or administrator uses a token can cause a stack-buffer-overflow WRITE in card-oberthur. The attack requires crafted USB device or smart card that would present the system with specially crafted responses to the APDUs. This issue has been patched in version 0.27.0.
+Botan is a C++ cryptography library. Prior to version 3.11.0, during processing of an X.509 certificate path using name constraints which restrict the set of allowable DNS names, if no subject alternative name is defined in the end-entity certificate Botan would check that the CN was allowed by the DNS name constraints, even though this check is technically not required by RFC 5280. However this check failed to account for the possibility of a mixed-case CN. Thus a certificate with CN=Sub.EVIL.COM and no subject alternative name would bypasses an excludedSubtrees constraint for evil.com because the comparison is case-sensitive. This issue has been patched in version 3.11.0.
 
-**3.8 LOW** | CVSS:3.1/AV:P/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Physical (P)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `opensc` (0.26.1@nixos-25.11, 0.26.1@nixos-unstable)
+- `botan3` (3.10.0@nixos-25.11, 3.11.0@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/OpenSC/OpenSC/security/advisories/GHSA-q5fc-cw56-hwp2
+https://github.com/randombit/botan/security/advisories/GHSA-7c3g-7763-ggj5
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505317
+GitHub: https://github.com/NixOS/nixpkgs/issues/505318
