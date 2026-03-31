@@ -1,50 +1,50 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] darktable: drop unused ilmbase dependency
-Date: Tue, 31 Mar 2026 19:00:31 +0000
-Message-ID: <505423.patch.fa8f163d5020@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] bambu-studio: drop unused ilmbase dependency
+Date: Tue, 31 Mar 2026 19:00:32 +0000
+Message-ID: <505423.patch.09b087d8ee4a@nixpkgs.nixlore.dev>
 In-Reply-To: <505423@nixpkgs.nixlore.dev>
 References: <505423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/fa8f163d50204115eb03ef953c652ac04af6e7a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/09b087d8ee4af45a8585f598d2a92528cdec539e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses OpenEXR 3, which doesn't need it.
-
-(cherry picked from commit a44614f0664dad545dec748707af106c05fd22aa)
+(cherry picked from commit f67c55ef607e557c3d31d73632e842750b74ef37)
 ---
- pkgs/by-name/da/darktable/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/ba/bambu-studio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-index ebd9a93d58c1..7bf066b63ce9 100644
---- a/pkgs/by-name/da/darktable/package.nix
-+++ b/pkgs/by-name/da/darktable/package.nix
-@@ -27,7 +27,6 @@
-   graphicsmagick,
+diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
+index e646ab7f0882..1f55d0a31377 100644
+--- a/pkgs/by-name/ba/bambu-studio/package.nix
++++ b/pkgs/by-name/ba/bambu-studio/package.nix
+@@ -25,12 +25,12 @@
+   gtest,
    gtk3,
-   icu,
+   hicolor-icon-theme,
 -  ilmbase,
-   isocodes,
-   jasper,
-   json-glib,
-@@ -112,7 +111,6 @@ stdenv.mkDerivation rec {
-     graphicsmagick
+   libpng,
+   mpfr,
+   nlopt,
+   opencascade-occt_7_6,
+   openvdb,
++  openexr,
+   opencv,
+   pcre,
+   systemd,
+@@ -94,11 +94,11 @@ stdenv.mkDerivation (finalAttrs: {
+     gst_all_1.gst-plugins-good
      gtk3
-     icu
+     hicolor-icon-theme
 -    ilmbase
-     isocodes
-     jasper
-     json-glib
-@@ -120,7 +118,7 @@ stdenv.mkDerivation rec {
-     lensfun
-     lerc
-     libaom
--    #libavif # TODO re-enable once cmake files are fixed (#425306)
-+    libavif
-     libdatrie
-     libepoxy
-     libexif
+     libpng
+     mpfr
+     nlopt
+     opencascade-occt_7_6
++    openexr
+     openvdb
+     pcre
+     onetbb
