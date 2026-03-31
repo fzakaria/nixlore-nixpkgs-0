@@ -1,17 +1,48 @@
-From: "mbwilding" <mbwilding@users.noreply.github.com>
+From: "aSapien" <aSapien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: switch to npx tsgo to avoid version mismatch
-Date: Tue, 31 Mar 2026 14:28:40 +0000
-Message-ID: <505279.r4037835605@nixpkgs.nixlore.dev>
-In-Reply-To: <505279@nixpkgs.nixlore.dev>
-References: <505279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pango: 1.57.0 -> 1.57.1
+Date: Tue, 31 Mar 2026 14:30:17 +0000
+Message-ID: <505368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505279#pullrequestreview-4037835605
-X-GitHub-Login: mbwilding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505368
+X-GitHub-Login: aSapien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Update Pango from 1.57.0 to 1.57.1
 
-Reviewed-by: mbwilding <mbwilding@users.noreply.github.com>
+Fixes #495186
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505368
+base-commit: ad50e3d9f3a0597295849191de611bc236eed080
