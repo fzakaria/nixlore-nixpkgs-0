@@ -1,17 +1,15 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: Failed to start Container Device Interface (CDI) for Nvidia generator
-Date: Tue, 31 Mar 2026 07:37:02 +0000
-Message-ID: <504939.c4160560260@nixpkgs.nixlore.dev>
-In-Reply-To: <504939@nixpkgs.nixlore.dev>
-References: <504939@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 31 Mar 2026 07:39:58 +0000
+Message-ID: <504935.c4160574980@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504939#issuecomment-4160560260
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4160574980
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this happen after a restart as well? If an older version of the kernel module is loaded, it might not have reloaded the new one.
-
-That or the latest kernel module needs `v1.19.0` now. See https://github.com/NixOS/nixpkgs/pull/499306.
+I would like to complete  https://github.com/NixOS/amis/issues/322 for 26.05
