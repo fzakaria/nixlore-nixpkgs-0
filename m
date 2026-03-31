@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
-Date: Tue, 31 Mar 2026 12:35:14 +0000
-Message-ID: <499524.c4162326992@nixpkgs.nixlore.dev>
-In-Reply-To: <499524@nixpkgs.nixlore.dev>
-References: <499524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-acp: 0.16.1 -> 0.21.0, rename to claude-agent-acp
+Date: Tue, 31 Mar 2026 13:28:00 +0000
+Message-ID: <499357.rc3015918055@nixpkgs.nixlore.dev>
+In-Reply-To: <499357.rc2983627716@nixpkgs.nixlore.dev>
+References: <499357@nixpkgs.nixlore.dev> <499357.rc2983627716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#issuecomment-4162326992
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499357#discussion_r3015918055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -78,6 +78,7 @@ mapAliases {
+>    "@webassemblyjs/wast-refmt-1.11.1" = pkgs.wast-refmt; # Added 2025-11-06
+>    "@withgraphite/graphite-cli" = pkgs.graphite-cli; # added 2024-01-25
+>    "@yaegassy/coc-nginx" = pkgs.coc-nginx; # Added 2025-11-08
+> +  "@zed-industries/claude-code-acp" = pkgs.claude-agent-acp; # Added 2026-03-12
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-499524-to-release-25.11 origin/release-25.11
-cd .worktree/backport-499524-to-release-25.11
-git switch --create backport-499524-to-release-25.11
-git cherry-pick -x 64db9dd59be49b07d88409084dd94c1cf34b5097
-```
+> Why was this PR merged with this change @SuperSandro2000 ?
+
+I feel like this is a really poisoned and toxic question. I am not a machine and sometimes things slip by and it is very human to not notice everything. @bbigras is a committer and also reviewed this and did also not notice it. I would appreciate it if we shift away from this blame culture and instead work together to improve things and help us out if others do human mistakes.
