@@ -1,46 +1,42 @@
-From: "sm-idk" <sm-idk@users.noreply.github.com>
+From: "sm-idk" <43745781+sm-idk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muvm: 0.5.0 -> 0.5.1
-Date: Tue, 31 Mar 2026 15:40:17 +0000
-Message-ID: <505382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muvm: 0.5.0 -> 0.5.1
+Date: Tue, 31 Mar 2026 15:40:18 +0000
+Message-ID: <505382.patch.92f5866e5164@nixpkgs.nixlore.dev>
+In-Reply-To: <505382@nixpkgs.nixlore.dev>
+References: <505382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505382/commits/92f5866e5164dba0031127346596a10d96e0fb9a
 X-GitHub-Login: sm-idk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505382
-base-commit: 79a952966f45ff3efb1a9f2ff818d7b4d9658bda
+ pkgs/by-name/mu/muvm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
+index 2c85e4a7eff3..c132cbec943d 100644
+--- a/pkgs/by-name/mu/muvm/package.nix
++++ b/pkgs/by-name/mu/muvm/package.nix
+@@ -52,16 +52,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "muvm";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AsahiLinux";
+     repo = "muvm";
+     tag = "muvm-${finalAttrs.version}";
+-    hash = "sha256-k3Jj/Tzu5ZfnADMiVG7pAPqosrkZvhmehi0NMbyudN0=";
++    hash = "sha256-eXsU2QRJ55gx5RhjT+m9F1KAFqGrd4WwnyR3eMpuIc4=";
+   };
+ 
+-  cargoHash = "sha256-jFNyQD2Hf1K5+wHDRD2WG70IJfZbL+hT/gtjeUnt5Mk=";
++  cargoHash = "sha256-OP44LRMN4Lp9LaXQ8Oa8B4LRTqlMyaTa0xKn4eoh1LQ=";
+ 
+   postPatch = ''
+     substituteInPlace crates/muvm/src/guest/bin/muvm-guest.rs \
