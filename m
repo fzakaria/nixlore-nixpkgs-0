@@ -1,41 +1,35 @@
-From: "Aietes" <Aietes@users.noreply.github.com>
+From: =?utf-8?q?Stefan_Kr=C3=BCger?= <stefan@standa.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smux: init at 0.3.1
-Date: Tue, 31 Mar 2026 13:13:10 +0000
-Message-ID: <505348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aietes
+Date: Tue, 31 Mar 2026 13:13:11 +0000
+Message-ID: <505348.patch.7ac47917c871@nixpkgs.nixlore.dev>
+In-Reply-To: <505348@nixpkgs.nixlore.dev>
+References: <505348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505348/commits/7ac47917c8716fb439836664d2ad7541a7341924
 X-GitHub-Login: Aietes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `smux`, a tmux session manager with fzf-powered session, project, folder, and template selection.
-
-- Homepage: https://github.com/Aietes/smux
-- Upstream release: https://github.com/Aietes/smux/releases/tag/v0.3.1
-
-The package:
-- builds from the tagged GitHub source with `rustPlatform.buildRustPackage`
-- installs the `smux` binary
-- installs zsh completions and man pages (generated at build time, guarded behind `stdenv.buildPlatform.canExecute stdenv.hostPlatform` so cross-compilation does not break)
-- wraps the runtime PATH for `tmux`, `fzf`, and `zoxide` via `postFixup`
-
-## Things done
-
-- Built on platform(s):
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Ran `nixpkgs-review` / `nix-build` on this PR locally (binary runs, completions, man pages, and PATH wrapper all verified).
-- [x] Tested basic functionality of the binary in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505348
-base-commit: cfc0295d882db2b13534716e5e40707e0a926258
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cde90b19938c..91958a320822 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -876,6 +876,12 @@
+     matrix = "aiya:catgirl.cloud";
+     name = "aiya";
+   };
++  aietes = {
++    email = "stefan@standa.de";
++    github = "Aietes";
++    githubId = 5823770;
++    name = "Stefan Krüger";
++  };
+   aij = {
+     email = "aij+git@mrph.org";
+     github = "aij";
