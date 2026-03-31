@@ -1,17 +1,70 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mrashieee" <mrashieee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.3.7 -> 1.3.10
-Date: Tue, 31 Mar 2026 12:36:53 +0000
-Message-ID: <505267.c4162338453@nixpkgs.nixlore.dev>
-In-Reply-To: <505267@nixpkgs.nixlore.dev>
-References: <505267@nixpkgs.nixlore.dev>
+Subject: textual-dev: Whn adding in flake it doesnt use the flake python
+Date: Tue, 31 Mar 2026 12:36:56 +0000
+Message-ID: <505338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505267#issuecomment-4162338453
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505338
+X-GitHub-Login: mrashieee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates both `opencode` and `opencode-desktop`. Could you adapt the commit message accordingly?
+### Nixpkgs version
 
-Something like `opencode{,-desktop}: ...`.
+- Unstable (26.05)
+
+### Describe the bug
+
+I tried using nix develop and a flake for my python development environment i created but it refuses to identify the package and i think it takes the path of main python
+
+### Steps to reproduce
+
+make a flake that has python and all library including textual and textual-dev, try to use textual run --dev <file>.py
+
+### Expected behaviour
+
+It will give an output saying module not found
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.19, NixOS, 26.05 (Yarara), 26.05.20260324.46db2e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/fvb3fhm8c193i6692v5223bxpa5w2nv7-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505338
