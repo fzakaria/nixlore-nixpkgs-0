@@ -1,51 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "sebastian-zm" <sebastian-zm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] signal-desktop-bin: 7.90.0 -> 8.5.0
-Date: Tue, 31 Mar 2026 16:54:26 +0000
-Message-ID: <501338.c4164048289@nixpkgs.nixlore.dev>
-In-Reply-To: <501338@nixpkgs.nixlore.dev>
-References: <501338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: exclude links/ from checkedAt cleanup
+Date: Tue, 31 Mar 2026 16:55:42 +0000
+Message-ID: <501300.c4164054730@nixpkgs.nixlore.dev>
+In-Reply-To: <501300@nixpkgs.nixlore.dev>
+References: <501300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501338#issuecomment-4164048289
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501300#issuecomment-4164054730
+X-GitHub-Login: sebastian-zm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#501338](https://github.com/NixOS/nixpkgs/pull/501338)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 501338`
-Commit: [`b28df39d9acc57ae7b97c08db1cfb899b14235da`](https://github.com/NixOS/nixpkgs/commit/b28df39d9acc57ae7b97c08db1cfb899b14235da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b28df39d9acc57ae7b97c08db1cfb899b14235da..pull/501338/head))
-Merge: [`b56642396b8d2afe0330c86810af902b702df84a`](https://github.com/NixOS/nixpkgs/commit/b56642396b8d2afe0330c86810af902b702df84a)
-
-Logs: https://github.com/Gliczy/nixpkgs-review-gha/actions/runs/23808861014
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop-bin
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop-bin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop-bin
+So I was actually interested in this because I faced these errors when building AIRI's nix flake. In this case it has apparently been fixed downstream for me thanks to https://github.com/moeru-ai/airi/pull/1459 so idk if this still matters? I'll keep the PR up if you are interested in it though.
