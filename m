@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.o2em: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
-Date: Tue, 31 Mar 2026 13:13:40 +0000
-Message-ID: <505349.patch.86c8131dcc14@nixpkgs.nixlore.dev>
-In-Reply-To: <505349@nixpkgs.nixlore.dev>
-References: <505349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smux: init at 0.3.1
+Date: Tue, 31 Mar 2026 13:18:45 +0000
+Message-ID: <505348.r4037328347@nixpkgs.nixlore.dev>
+In-Reply-To: <505348@nixpkgs.nixlore.dev>
+References: <505348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505349/commits/86c8131dcc141377c63b607deece4501e6661578
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505348#pullrequestreview-4037328347
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/o2em.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/applications/emulators/libretro/cores/o2em.nix b/pkgs/applications/emulators/libretro/cores/o2em.nix
-index 0af8242cee2f..bce4470721ca 100644
---- a/pkgs/applications/emulators/libretro/cores/o2em.nix
-+++ b/pkgs/applications/emulators/libretro/cores/o2em.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "o2em";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-o2em";
--    rev = "3ba4231c1dc8dcdf487428712856b790d2e4b8f3";
--    hash = "sha256-HhTkFm9Jte4wDPxTcXRgCg2tCfdQvo0M3nHRhlPmz/w=";
-+    rev = "dee1076eb70c728d4ff47186aea9cd1c11ce7638";
-+    hash = "sha256-djj7sEkUIoze1sZaZciIw7PdYDb1wETuZd4CFdZTiUM=";
-   };
- 
-   makefile = "Makefile";
+Adds a new Nixpkgs package for `smux` (a Rust-based tmux session manager) at upstream version `0.1.5`, including install-time generation of zsh completions and man pages, plus runtime PATH wrapping for required tools.
+
+**Changes:**
+- Introduce `pkgs/by-name/sm/smux/package.nix` using `buildRustPackage` and `fetchFromGitHub` at tag `v0.1.5`.
+- Install generated zsh completions and man pages during the build.
+- Add new maintainer entry `aietes` to `maintainers/maintainer-list.nix`.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/sm/smux/package.nix | New `smux` package definition, installs completions/manpages, wraps PATH for runtime deps. |
+| maintainers/maintainer-list.nix | Adds `aietes` maintainer record used by the new package metadata. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
