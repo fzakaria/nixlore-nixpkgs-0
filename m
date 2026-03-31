@@ -1,51 +1,48 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2025.3.5 -> 2026.1
-Date: Tue, 31 Mar 2026 17:44:38 +0000
-Message-ID: <505409.c4164330971@nixpkgs.nixlore.dev>
-In-Reply-To: <505409@nixpkgs.nixlore.dev>
-References: <505409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tusd: init module
+Date: Tue, 31 Mar 2026 17:49:17 +0000
+Message-ID: <505412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505409#issuecomment-4164330971
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add new nixos module for the existing [tusd](https://github.com/tus/tusd) package and integrate it into the existing nixos test.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 505409`
-Commit: [`dc90fde27be5b07facff492bc2c7dd9d31f9c744`](https://github.com/NixOS/nixpkgs/commit/dc90fde27be5b07facff492bc2c7dd9d31f9c744) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc90fde27be5b07facff492bc2c7dd9d31f9c744..pull/505409/head))
-Merge: [`48551666111422cd59c0b4bd10295b05590d0abd`](https://github.com/NixOS/nixpkgs/commit/48551666111422cd59c0b4bd10295b05590d0abd)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23811150170
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.datagrip
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.datagrip
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.datagrip
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.datagrip
+GitHub: https://github.com/NixOS/nixpkgs/pull/505412
+base-commit: 4a4af0274bc9f4f650a1f367ebc09985aac795ee
