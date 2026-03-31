@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gendef: 11.0.1 -> 14.0.0
-Date: Tue, 31 Mar 2026 01:44:47 +0000
-Message-ID: <504676.c4159241290@nixpkgs.nixlore.dev>
-In-Reply-To: <504676@nixpkgs.nixlore.dev>
-References: <504676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.01.02 -> 2026.03.29
+Date: Tue, 31 Mar 2026 01:44:48 +0000
+Message-ID: <504679.c4159241332@nixpkgs.nixlore.dev>
+In-Reply-To: <504679@nixpkgs.nixlore.dev>
+References: <504679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504676#issuecomment-4159241290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504679#issuecomment-4159241332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
