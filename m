@@ -1,39 +1,27 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discourse: 2026.1.2 -> 2026.1.3
-Date: Tue, 31 Mar 2026 15:17:44 +0000
-Message-ID: <505377.patch.801c7e00c9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <505377@nixpkgs.nixlore.dev>
-References: <505377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequoia-git: init at 0.5.0
+Date: Tue, 31 Mar 2026 15:19:07 +0000
+Message-ID: <505071.c4163442402@nixpkgs.nixlore.dev>
+In-Reply-To: <505071@nixpkgs.nixlore.dev>
+References: <505071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505377/commits/801c7e00c9d0d9bed3c093419c326ab49e06cea8
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505071#issuecomment-4163442402
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://releases.discourse.org/changelog/v2026.1.3
----
- pkgs/servers/web-apps/discourse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 9da07883ce03..061a2fe543c3 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -53,13 +53,13 @@
- }:
- 
- let
--  version = "2026.1.2";
-+  version = "2026.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-iFopbpr0wr9tkpaoHkyboH22w5P9aq6utuulK4sGar8=";
-+    sha256 = "sha256-0jbO1rJQ0AISo7h+SZfovubReCjR2zT6KWX9LxBeFtE=";
-   };
- 
-   ruby = ruby_3_3;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505071`
+Commit: `29f5dd49915eef07f6a6a814359ba8f473d2c39f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sequoia-git
