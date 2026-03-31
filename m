@@ -1,22 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] librechat: 0.8.0 -> 0.8.4
-Date: Tue, 31 Mar 2026 14:20:47 +0000
-Message-ID: <505363.c4163016598@nixpkgs.nixlore.dev>
-In-Reply-To: <505363@nixpkgs.nixlore.dev>
-References: <505363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hentai-at-home: 1.6.4 -> 1.6.5
+Date: Tue, 31 Mar 2026 14:22:23 +0000
+Message-ID: <505364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505363#issuecomment-4163016598
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently failing with:
+Bot-based backport to `release-25.11`, triggered by a label in #504642.
 
-```
-       > Executing npmConfigHook
-       > Configuring npm
-       > Validating consistency between /nix/var/nix/b/1ymnk9brlv59fkdk7jmz5kbha0/source/package-lock.json and /nix/store/cxnnz6pjw9080pyling4l3zbkhhdcg1v-librechat-0.8.4-npm-deps/package-lock.json
-       > Error: EOF while parsing a string at line 1 column 338
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505364
+base-commit: 5c79da26bdd17a1c2b98dbf60c625201b9f12bd9
