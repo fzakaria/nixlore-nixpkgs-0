@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.87 -> 2.1.88
-Date: Tue, 31 Mar 2026 20:32:18 +0000
-Message-ID: <505202.merged.1774989138@nixpkgs.nixlore.dev>
-In-Reply-To: <505202@nixpkgs.nixlore.dev>
-References: <505202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
+Date: Tue, 31 Mar 2026 20:32:32 +0000
+Message-ID: <505122.c4165333167@nixpkgs.nixlore.dev>
+In-Reply-To: <505122@nixpkgs.nixlore.dev>
+References: <505122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505202
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#issuecomment-4165333167
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498a468d84791df7ed40d39ebbd0d8d5af51e9af.
+cool let's go then !
