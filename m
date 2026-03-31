@@ -1,15 +1,32 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base91: 0.1.0 -> 0.3.2
-Date: Tue, 31 Mar 2026 21:48:38 +0000
-Message-ID: <504523.c4165795630@nixpkgs.nixlore.dev>
-In-Reply-To: <504523@nixpkgs.nixlore.dev>
-References: <504523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybase91: init at 0.3.2
+Date: Tue, 31 Mar 2026 21:52:14 +0000
+Message-ID: <504526.rc3018613905@nixpkgs.nixlore.dev>
+In-Reply-To: <504526.patch.201e2f3d10ab@nixpkgs.nixlore.dev>
+References: <504526@nixpkgs.nixlore.dev> <504526.patch.201e2f3d10ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#issuecomment-4165795630
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504526#discussion_r3018613905
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wait times for Ofborg on darwin are very long, but Ofborg is not required, so there's no need to wait.
+> diff --git a/pkgs/development/python-modules/pybase91/default.nix b/pkgs/development/python-modules/pybase91/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pybase91" ];
+> +
+> +  meta = {
+> +    description = "basE91 Python extension (Rust/PyO3)";
+> +    homepage = "https://github.com/douzebis/base91";
+> +    changelog = "https://github.com/douzebis/base91/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+
+```suggestion
+    license = with lib.licenses; [
+      bsd3
+      mit 
+    ];
+```
