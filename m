@@ -1,17 +1,15 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pinecone-plugin-assistant: 3.0.2 -> 3.0.3
-Date: Tue, 31 Mar 2026 09:56:31 +0000
-Message-ID: <505236.r4036174873@nixpkgs.nixlore.dev>
-In-Reply-To: <505236@nixpkgs.nixlore.dev>
-References: <505236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: 2.6.1 -> 2.6.3
+Date: Tue, 31 Mar 2026 09:57:04 +0000
+Message-ID: <505169.c4161401731@nixpkgs.nixlore.dev>
+In-Reply-To: <505169@nixpkgs.nixlore.dev>
+References: <505169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505236#pullrequestreview-4036174873
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505169#issuecomment-4161401731
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+save7.test.sh is the patched test for the memory envvar. I'll have a look later.
