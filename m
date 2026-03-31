@@ -1,50 +1,63 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open5gs: 2.7.6 -> 2.7.7
-Date: Tue, 31 Mar 2026 11:35:05 +0000
-Message-ID: <505276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open5gs: 2.7.6 -> 2.7.7
+Date: Tue, 31 Mar 2026 11:35:06 +0000
+Message-ID: <505276.patch.eacf986823dd@nixpkgs.nixlore.dev>
+In-Reply-To: <505276@nixpkgs.nixlore.dev>
+References: <505276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505276/commits/eacf986823ddcb7069ac6f5330cc05690e553f46
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/485748 and https://github.com/NixOS/nixpkgs/issues/488047
-
-Changelog: https://github.com/open5gs/open5gs/releases/tag/v2.7.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505276
-base-commit: 2610f08d3d4793974ce8ab2374b8ed8670283c36
+ pkgs/by-name/op/open5gs-webui/package.nix | 2 +-
+ pkgs/by-name/op/open5gs/package.nix       | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/op/open5gs-webui/package.nix b/pkgs/by-name/op/open5gs-webui/package.nix
+index 76d6c28d1241..872f7ccf77f2 100644
+--- a/pkgs/by-name/op/open5gs-webui/package.nix
++++ b/pkgs/by-name/op/open5gs-webui/package.nix
+@@ -9,5 +9,5 @@ buildNpmPackage (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/webui";
+ 
+-  npmDepsHash = "sha256-IpqineYa15GBqoPDJ7RpaDsq+MQIIDcdq7yhwmH4Lzo=";
++  npmDepsHash = "sha256-Epz+pCbgejkj7vcdwbPC2RfAkp2HRqGV0urXiiBrjZQ=";
+ })
+diff --git a/pkgs/by-name/op/open5gs/package.nix b/pkgs/by-name/op/open5gs/package.nix
+index d4e30914a6f8..ea5895282f95 100644
+--- a/pkgs/by-name/op/open5gs/package.nix
++++ b/pkgs/by-name/op/open5gs/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open5gs";
+-  version = "2.7.6";
++  version = "2.7.7";
+ 
+   diameter = fetchFromGitHub {
+     owner = "open5gs";
+@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   libtins = fetchFromGitHub {
+     owner = "open5gs";
+     repo = "libtins";
+-    rev = "fb152ba63bd8d7d024d5f86e5fbd24a4cb3dd93d"; # r4.3
+-    hash = "sha256-q++F1bvf739P82VpUf4TUygHjhYwOsaQzStJv8PN2Hc=";
++    rev = "bf22438172d269e6db70e27246dffd8e1f0b96e3"; # r4.5
++    hash = "sha256-BxSBNKI+jwI33lN+vmYCYSDAxsVDXS190byAzq6lB/A=";
+   };
+ 
+   mesonFlags = [
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "open5gs";
+     repo = "open5gs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2k+S+OXfdskJPtDUFSxb/+2UZcUiOZzRSSGgsEJWolc=";
++    hash = "sha256-ZK4q6m/9v+us+6dWpi0k188KfFu1b6G9pGE4VGAe4+4=";
+   };
+ 
+   nativeBuildInputs = [
