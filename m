@@ -1,48 +1,47 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [25.11] {openexr_2,ilmbase}: Replace meta.insecure with meta.knownVulnerabilities
-Date: Tue, 31 Mar 2026 19:00:24 +0000
-Message-ID: <505423@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] openexr_2: Replace meta.insecure with meta.knownVulnerabilities
+Date: Tue, 31 Mar 2026 19:00:25 +0000
+Message-ID: <505423.patch.6144762b570f@nixpkgs.nixlore.dev>
+In-Reply-To: <505423@nixpkgs.nixlore.dev>
+References: <505423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/6144762b570f9c87c92963b83b2e0d7f7386283d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #501924, #505464 and #505471. `gegl` commit was done manually, as it's still handled via `all-packages.nix` on stable.
+The former never did anything to warn users about this package being insecure.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 148bd87563903dad18e994e341a459e6e3512275)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505423
-base-commit: fd28b919ea4dec401be909988232e358fded49d5
+ pkgs/development/libraries/openexr/2.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openexr/2.nix b/pkgs/development/libraries/openexr/2.nix
+index f17381c9c9b1..aca401ee32c9 100644
+--- a/pkgs/development/libraries/openexr/2.nix
++++ b/pkgs/development/libraries/openexr/2.nix
+@@ -75,6 +75,20 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.openexr.com/";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.all;
+-    insecure = true;
++    knownVulnerabilities = [
++      "CVE-2021-3598: ImfDeepScanLineInputFile Out-of-Bounds Read"
++      "CVE-2021-3605: rleUncompress Out-of-Bounds Read"
++      "CVE-2021-3933: Integer Overflow Vulnerability in File Processing on 32-bit Systems"
++      "CVE-2021-23169: copyIntoFrameBuffer Heap Buffer Overflow Leading to Arbitrary Code Execution"
++      "CVE-2021-23215: DwaCompressor Integer Overflow Leads to Heap Buffer Overflow"
++      "CVE-2021-26260: DwaCompressor Integer Overflow Leading to Heap Buffer Overflow"
++      "CVE-2021-26945: Integer Overflow Leading to Heap Buffer Overflow"
++      "CVE-2023-5841: Heap Overflow in Scanline Deep Data Parsing"
++      "CVE-2024-31047: convert Function Denial of Service"
++      "CVE-2025-12495: EXR File Parsing Heap-based Buffer Overflow Remote Code Execution"
++      "CVE-2025-12839: EXR File Parsing Heap-based Buffer Overflow Remote Code Execution"
++      "CVE-2025-12840: EXR File Parsing Heap-based Buffer Overflow Remote Code Execution"
++      "CVE-2026-27622: CompositeDeepScanLine integer-overflow leads to heap OOB write"
++    ];
+   };
+ }
