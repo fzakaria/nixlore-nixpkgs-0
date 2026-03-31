@@ -1,46 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: osrg GoBGP BGP Header bgp.go BGPHeader.DecodeFromBytes access control
-Date: Tue, 31 Mar 2026 11:53:07 +0000
-Message-ID: <505314@nixpkgs.nixlore.dev>
+Subject: OpenFGA has an Authorization Bypass through cached keys
+Date: Tue, 31 Mar 2026 11:53:10 +0000
+Message-ID: <505315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505315
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-5124](https://nvd.nist.gov/vuln/detail/CVE-2026-5124)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0873)
-- affected package maintainers: cc @higebu
+- [CVE-2026-33729](https://nvd.nist.gov/vuln/detail/CVE-2026-33729)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0874)
+- affected package maintainers: cc @jlesquembre
 
 ## Description
 
-A security vulnerability has been detected in osrg GoBGP up to 4.3.0. Affected is the function BGPHeader.DecodeFromBytes of the file pkg/packet/bgp/bgp.go of the component BGP Header Handler. The manipulation leads to improper access controls. Remote exploitation of the attack is possible. The attack is considered to have high complexity. The exploitability is told to be difficult. The identifier of the patch is f0f24a2a901cbf159260698211ab15c583ced131. To fix this issue, it is recommended to deploy a patch.
-
-**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N/E:X/RL:O/RC:C
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Exploit Code Maturity (E): Not Defined (X)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
+OpenFGA is a high-performance and flexible authorization/permission engine built for developers and inspired by Google Zanzibar. In versions prior to 1.13.1, under specific conditions, models using conditions with caching enabled can result in two different check requests producing the same cache key. This can result in OpenFGA reusing an earlier cached result for a different request. Users are affected if the model has relations which rely on condition evaluation andncaching is enabled. OpenFGA v1.13.1 contains a patch.
 
 Affected packages
-- `gobgp` (3.37.0@nixos-25.11, 4.3.0@nixos-unstable)
-- `gobgpd` (3.37.0@nixos-25.11, 4.3.0@nixos-unstable)
+- `openfga` (1.11.1@nixos-25.11, 1.12.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/osrg/gobgp/commit/f0f24a2a901cbf159260698211ab15c583ced131
-https://github.com/osrg/gobgp/pull/3340
+https://github.com/openfga/openfga/security/advisories/GHSA-h6c8-cww8-35hf
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505314
+GitHub: https://github.com/NixOS/nixpkgs/issues/505315
