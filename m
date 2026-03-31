@@ -1,27 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] static-web-server: 2.39.0 -> 2.42.0
-Date: Tue, 31 Mar 2026 11:08:49 +0000
-Message-ID: <505266.c4161833799@nixpkgs.nixlore.dev>
-In-Reply-To: <505266@nixpkgs.nixlore.dev>
-References: <505266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-03-06 -> 0-unstable-2026-03-31
+Date: Tue, 31 Mar 2026 11:09:39 +0000
+Message-ID: <505270.r4036573551@nixpkgs.nixlore.dev>
+In-Reply-To: <505270@nixpkgs.nixlore.dev>
+References: <505270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505266#issuecomment-4161833799
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505270#pullrequestreview-4036573551
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505266`
-Commit: `2ab659f08c513c20fa7929fb3edfc401c2b89569`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- static-web-server
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
