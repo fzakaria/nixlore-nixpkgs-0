@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-documentserver: 9.2.1 to 9.3.1
-Date: Tue, 31 Mar 2026 06:40:05 +0000
-Message-ID: <501328.c4160297126@nixpkgs.nixlore.dev>
-In-Reply-To: <501328@nixpkgs.nixlore.dev>
-References: <501328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] davmail: Revert "fix: temp zulu davmail"
+Date: Tue, 31 Mar 2026 09:28:49 +0000
+Message-ID: <501349.c4161207339@nixpkgs.nixlore.dev>
+In-Reply-To: <501349@nixpkgs.nixlore.dev>
+References: <501349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501328#issuecomment-4160297126
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501349#issuecomment-4161207339
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I now diagnosed the error is an upstream issue with the Dutch locale. I've reported it upstream ([ONLYOFFICE/DocumentServer#3635](https://github.com/ONLYOFFICE/DocumentServer/issues/3635)) and will keep this draft until it is resolved.
-
-As pointed out in that thread we're likely missing a `merge_and_check.py` invocation in our build, to be continued
+@shymega without any more comments from your side I'd like to merge this.
