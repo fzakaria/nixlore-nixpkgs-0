@@ -1,39 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] coqPackages.mtac2: enable for Coq 9.1
-Date: Tue, 31 Mar 2026 19:44:47 +0000
-Message-ID: <505435.patch.b8d1c0987ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <505435@nixpkgs.nixlore.dev>
-References: <505435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.8 -> 0.2.10
+Date: Tue, 31 Mar 2026 19:45:11 +0000
+Message-ID: <505429.c4165039721@nixpkgs.nixlore.dev>
+In-Reply-To: <505429@nixpkgs.nixlore.dev>
+References: <505429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505435/commits/b8d1c0987ec116743c863777dbcd00988a74cf29
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505429#issuecomment-4165039721
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mtac2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/coq-modules/mtac2/default.nix b/pkgs/development/coq-modules/mtac2/default.nix
-index ef06e17f2d7f..75ad9aec33a7 100644
---- a/pkgs/development/coq-modules/mtac2/default.nix
-+++ b/pkgs/development/coq-modules/mtac2/default.nix
-@@ -14,11 +14,16 @@ mkCoqDerivation {
-   defaultVersion =
-     with lib.versions;
-     lib.switch coq.version [
-+      {
-+        case = isEq "9.1";
-+        out = "1.4-rocq${coq.coq-version}";
-+      }
-       {
-         case = range "8.19" "9.0";
-         out = "1.4-coq${coq.coq-version}";
-       }
-     ] null;
-+  release."1.4-rocq9.1".hash = "sha256-A+ac84ZfDMW2NhS/NrGIfdairXmzXxZIYGNmJIz0ReM=";
-   release."1.4-coq9.0".sha256 = "sha256-pAPBRCW7M46UZPJ+v/0xAT8mpQURN8czMmlrfYz/MVU=";
-   release."1.4-coq8.20".sha256 = "sha256-3nu/8zDvdnl6WzGtw46mVcdqgkRgc6Xy8/I+lUOrSIY=";
-   release."1.4-coq8.19".sha256 = "sha256-G9eK0eLyECdT20/yf8yyz7M8Xq2WnHHaHpxVGP0yTtU=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505429`
+Commit: [`4c1d075ee8a4ec48f423a9e73d758aa2e41b8a75`](https://github.com/NixOS/nixpkgs/commit/4c1d075ee8a4ec48f423a9e73d758aa2e41b8a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1d075ee8a4ec48f423a9e73d758aa2e41b8a75..pull/505429/head))
+Merge: [`a6b0157a450e2fe412ba639e3ff55f33cdd50eef`](https://github.com/NixOS/nixpkgs/commit/a6b0157a450e2fe412ba639e3ff55f33cdd50eef)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23815168489
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
