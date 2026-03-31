@@ -1,94 +1,50 @@
-From: "ConstantConstantin" <paul.hertel@aol.de>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pysindy: init at 2.1.0
-Date: Tue, 31 Mar 2026 17:43:40 +0000
-Message-ID: <505410.patch.56b6284f7500@nixpkgs.nixlore.dev>
-In-Reply-To: <505410@nixpkgs.nixlore.dev>
-References: <505410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioopenssl: fix tests
+Date: Tue, 31 Mar 2026 17:44:25 +0000
+Message-ID: <505411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505410/commits/56b6284f7500afc71247d53d6f5e961cfa19ee58
-X-GitHub-Login: ConstantConstantin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505411
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial packaging of pysindy.
+In this PR, I add a patch that avoid an error when running unit tests with Python 3.14. See https://hydra.nixos.org/build/324304301/log.
 
-Tests disabled due to optional dependencies (e.g. jax).
+See https://github.com/NixOS/nixpkgs/issues/475732.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pysindy/default.nix        | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysindy/default.nix
-
-diff --git a/pkgs/development/python-modules/pysindy/default.nix b/pkgs/development/python-modules/pysindy/default.nix
-new file mode 100644
-index 000000000000..f038e83eff94
---- /dev/null
-+++ b/pkgs/development/python-modules/pysindy/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  scikit-learn,
-+  numpy,
-+  derivative,
-+  scipy,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysindy";
-+  version = "2.1.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-NpZZ22MucuZwtkz9ef08C578jjo28MNfTxG4ROhjuwg=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    scikit-learn
-+    numpy
-+    derivative
-+    scipy
-+    typing-extensions
-+  ];
-+
-+  # Tests require optional dependencies like jax
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pysindy" ];
-+
-+  meta = {
-+    description = "Sparse identification of nonlinear dynamical systems";
-+    license = lib.licenses.mit;
-+    homepage = "https://pysindy.readthedocs.io/en/latest/";
-+    maintainers = with lib.maintainers; [ conny ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 04ea44722856..bc8f4a42735a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14997,6 +14997,8 @@ self: super: with self; {
- 
-   pysimplesoap = callPackage ../development/python-modules/pysimplesoap { };
- 
-+  pysindy = callPackage ../development/python-modules/pysindy { };
-+
-   pysingleton = callPackage ../development/python-modules/pysingleton { };
- 
-   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/505411
+base-commit: 1b4784298809210d460580640d8cd022cb5760f1
