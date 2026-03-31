@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sbcl: 2.6.1 -> 2.6.3
-Date: Tue, 31 Mar 2026 02:57:41 +0000
-Message-ID: <505169.closed.1774925861@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 02:57:42 +0000
+Message-ID: <505169.reopened.1774925862@nixpkgs.nixlore.dev>
 In-Reply-To: <505169@nixpkgs.nixlore.dev>
 References: <505169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
