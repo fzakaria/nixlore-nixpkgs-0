@@ -1,57 +1,83 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] hyprmod: init at 0.4.0
-Date: Tue, 31 Mar 2026 18:44:22 +0000
-Message-ID: <505419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python313Packages.hyprland-schema: init at 0.7.0
+Date: Tue, 31 Mar 2026 18:44:23 +0000
+Message-ID: <505419.patch.3ef8700d4438@nixpkgs.nixlore.dev>
+In-Reply-To: <505419@nixpkgs.nixlore.dev>
+References: <505419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505419/commits/3ef8700d4438068144a0183f4e4059943b526eec
 X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Native GTK4/libadwaita settings application for Hyprland. Provides live configuration editing, profile management, bezier curve editor, monitor configuration, keybind editor with interactive key capture, and global search.
-
-Homepage: https://github.com/BlueManCZ/hyprmod
-
-Also adds five new Python library dependencies from the same author:
-- `hyprland-socket` 0.12.2 - Typed Python library for Hyprland IPC via Unix sockets
-- `hyprland-config` 0.9.14 - Round-trip parser and editor for Hyprland configuration files
-- `hyprland-schema` 0.7.0 - Typed Python schema for every Hyprland configuration option
-- `hyprland-monitors` 0.8.0 - Monitor management utilities for Hyprland
-- `hyprland-state` 0.4.4 - Live state interface for Hyprland
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
+Assisted-by: Claude Code (claude-fable-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505419
-base-commit: 96e8b906317c9f27e1652407cb06060cb52ad03e
+ .../hyprland-schema/default.nix               | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hyprland-schema/default.nix
+
+diff --git a/pkgs/development/python-modules/hyprland-schema/default.nix b/pkgs/development/python-modules/hyprland-schema/default.nix
+new file mode 100644
+index 000000000000..10d618b86c0a
+--- /dev/null
++++ b/pkgs/development/python-modules/hyprland-schema/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytestCheckHook,
++  ruff,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "hyprland-schema";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "BlueManCZ";
++    repo = "hyprland-schema";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5wm21kpn7Car4hntm+ZYG0xdRBpfbwI57yCBmoHmooQ=";
++  };
++
++  build-system = [ hatchling ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    # load-bearing: generate_schema.py formats the module it emits with ruff, and
++    # test_generate.py asserts on the resulting double-quote style. Without ruff on
++    # PATH that formatting is silently skipped and the test fails.
++    ruff
++  ];
++
++  pythonImportsCheck = [ "hyprland_schema" ];
++
++  meta = {
++    description = "Typed Python schema for every Hyprland configuration option";
++    homepage = "https://github.com/BlueManCZ/hyprland-schema";
++    changelog = "https://github.com/BlueManCZ/hyprland-schema/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ sophronesis ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c7dab8f398c4..33ec36f08f18 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7312,6 +7312,8 @@ self: super: with self; {
+ 
+   hyppo = callPackage ../development/python-modules/hyppo { };
+ 
++  hyprland-schema = callPackage ../development/python-modules/hyprland-schema { };
++
+   hyrule = callPackage ../development/python-modules/hyrule { };
+ 
+   i-pi = callPackage ../development/python-modules/i-pi { };
