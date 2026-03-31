@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.51.2 -> 0.54.0
-Date: Tue, 31 Mar 2026 16:11:51 +0000
-Message-ID: <504893.c4163782721@nixpkgs.nixlore.dev>
-In-Reply-To: <504893@nixpkgs.nixlore.dev>
-References: <504893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: Expose desktop item in `passthru`
+Date: Tue, 31 Mar 2026 16:19:19 +0000
+Message-ID: <504752.c4163834259@nixpkgs.nixlore.dev>
+In-Reply-To: <504752@nixpkgs.nixlore.dev>
+References: <504752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504893#issuecomment-4163782721
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504752#issuecomment-4163834259
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> This change doesn't make sense to me.
+> 
+> `passthru` is useful when you want to expose something as an attribute, without it being part of the derivation's actual build args.
+> 
+> What you are doing here is effectively a no-op change, as `desktopItem` is used in the build of this derivation anyway.
+> 
+> You can already access the desktop file using `discord.desktopItem` without the changes in this PR.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2902
+I could have sworn I checked this already, but I must've missed it. Thank you for the correction!
