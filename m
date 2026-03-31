@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-translate: 3.24.0 -> 3.25.0
-Date: Tue, 31 Mar 2026 21:01:16 +0000
-Message-ID: <505259.r4040152083@nixpkgs.nixlore.dev>
-In-Reply-To: <505259@nixpkgs.nixlore.dev>
-References: <505259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordpass: Add pname and version
+Date: Tue, 31 Mar 2026 21:01:36 +0000
+Message-ID: <505406.r4040153431@nixpkgs.nixlore.dev>
+In-Reply-To: <505406@nixpkgs.nixlore.dev>
+References: <505406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505259#pullrequestreview-4040152083
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505406#pullrequestreview-4040153431
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: coreyoconnor <coreyoconnor@users.noreply.github.com>
