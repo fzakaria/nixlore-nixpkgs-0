@@ -1,30 +1,24 @@
-From: "hc3rf" <hc3rf@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river-classic: 0.3.14 -> 0.3.15
-Date: Tue, 31 Mar 2026 17:19:29 +0000
-Message-ID: <505405.c4164188398@nixpkgs.nixlore.dev>
-In-Reply-To: <505405@nixpkgs.nixlore.dev>
-References: <505405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordpass: Add pname and version
+Date: Tue, 31 Mar 2026 17:19:55 +0000
+Message-ID: <505406.r4038873980@nixpkgs.nixlore.dev>
+In-Reply-To: <505406@nixpkgs.nixlore.dev>
+References: <505406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505405#issuecomment-4164188398
-X-GitHub-Login: hc3rf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505406#pullrequestreview-4038873980
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ensures the `nordpass` package exposes `pname` and `version` (instead of only `name`) so downstream consumers like `packages.json`/Repology/search can correctly display package identity and versioning.
 
-Command: `nixpkgs-review pr 505405`
-Commit: `629a6ab7df93c76c32723ab3166d087273404b01`
+**Changes:**
+- Replace the FHS env wrapper’s `name = "nordpass"` with `inherit (thisPackage) pname version` so the wrapper derivation has proper `pname`/`version`.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
-
-- nixpkgs-manual
-- river-classic
-- river-classic.man
-- rivercarro
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
