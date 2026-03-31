@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: remove ilmbase dependency to unbreak build
-Date: Tue, 31 Mar 2026 21:08:38 +0000
-Message-ID: <505464.c4165602197@nixpkgs.nixlore.dev>
-In-Reply-To: <505464@nixpkgs.nixlore.dev>
-References: <505464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.511 -> 3.2.513
+Date: Tue, 31 Mar 2026 21:09:44 +0000
+Message-ID: <505413.merged.1774991384@nixpkgs.nixlore.dev>
+In-Reply-To: <505413@nixpkgs.nixlore.dev>
+References: <505413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505464#issuecomment-4165602197
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505413
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  I'm still building locally but at least the cmake step passed.
+Merged into master as 244ed57c76b187d13823081d7081c602179d6adb.
