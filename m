@@ -1,46 +1,51 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioopenssl: fix tests
-Date: Tue, 31 Mar 2026 17:44:26 +0000
-Message-ID: <505411.patch.91481ecf4847@nixpkgs.nixlore.dev>
-In-Reply-To: <505411@nixpkgs.nixlore.dev>
-References: <505411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2025.3.5 -> 2026.1
+Date: Tue, 31 Mar 2026 17:44:38 +0000
+Message-ID: <505409.c4164330971@nixpkgs.nixlore.dev>
+In-Reply-To: <505409@nixpkgs.nixlore.dev>
+References: <505409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505411/commits/91481ecf4847f0ba1bc60650a4adada4abcaf9f8
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505409#issuecomment-4164330971
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioopenssl/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aioopenssl/default.nix b/pkgs/development/python-modules/aioopenssl/default.nix
-index b69ba513263f..cb6336de2438 100644
---- a/pkgs/development/python-modules/aioopenssl/default.nix
-+++ b/pkgs/development/python-modules/aioopenssl/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -34,6 +35,15 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  patches = [
-+    # compatibility with python3.14: set a asyncio event loop for the unit tetsts
-+    (fetchpatch {
-+      name = "fix-asyncio-event-loop.patch";
-+      url = "https://github.com/theobori/aioopenssl/commit/47b1a1e5593fd8c3f4dedcdbc68c17e83d5c88ec.patch";
-+      hash = "sha256-XdoeWS5wqmGDWRObVpjcRLyN7SF2IdVmSAUBD7U4dfI=";
-+    })
-+  ];
-+
-   # Tests that fail in when built in the Darwin sandbox.
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # address already in use
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505409`
+Commit: [`dc90fde27be5b07facff492bc2c7dd9d31f9c744`](https://github.com/NixOS/nixpkgs/commit/dc90fde27be5b07facff492bc2c7dd9d31f9c744) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc90fde27be5b07facff492bc2c7dd9d31f9c744..pull/505409/head))
+Merge: [`48551666111422cd59c0b4bd10295b05590d0abd`](https://github.com/NixOS/nixpkgs/commit/48551666111422cd59c0b4bd10295b05590d0abd)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23811150170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
