@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-25.11]_gajim:_2.4.4_=E2=86=92_2.4?= =?utf-8?q?.5?=
-Date: Tue, 31 Mar 2026 06:33:30 +0000
-Message-ID: <505201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gajim: add vbgl as maintainer
+Date: Tue, 31 Mar 2026 06:33:31 +0000
+Message-ID: <505201.patch.74f7702a86dd@nixpkgs.nixlore.dev>
+In-Reply-To: <505201@nixpkgs.nixlore.dev>
+References: <505201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505201/commits/74f7702a86dd42690e3c5a6ec86eb2d109841667
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #505094.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5d0e218226593f371469cbde62f5f8eabc875f19)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505201
-base-commit: 2047ee37d394a915c36d97eaa48a7687cf53a3fa
+ .../applications/networking/instant-messengers/gajim/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 286be044f98f..9f07812b78cb 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -148,6 +148,7 @@ python3.pkgs.buildPythonApplication rec {
+     maintainers = with lib.maintainers; [
+       raskin
+       hlad
++      vbgl
+     ];
+     downloadPage = "http://gajim.org/download/";
+     platforms = lib.platforms.linux;
