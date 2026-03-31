@@ -1,39 +1,41 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] krita: remove ilmbase dependency to unbreak build
-Date: Tue, 31 Mar 2026 19:00:28 +0000
-Message-ID: <505423.patch.792d56f29c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] art: drop unused ilmbase dependency
+Date: Tue, 31 Mar 2026 19:00:29 +0000
+Message-ID: <505423.patch.65b5ca78c213@nixpkgs.nixlore.dev>
 In-Reply-To: <505423@nixpkgs.nixlore.dev>
 References: <505423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/792d56f29c4d1d5d3c0c552ff7b7ee249822cd93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/65b5ca78c213850c5c21719f128feb622e18f42d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08782d935c44568eeb2121307cf9af196ffa09a3)
+Uses OpenEXR 3, which doesn't need it.
+
+(cherry picked from commit aacfecb4ec84530aa5661fe14fc04c0e6a9cc998)
 ---
- pkgs/by-name/kr/krita/generic.nix | 2 --
+ pkgs/by-name/ar/art/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/kr/krita/generic.nix b/pkgs/by-name/kr/krita/generic.nix
-index efbe92621424..268d513c5c82 100644
---- a/pkgs/by-name/kr/krita/generic.nix
-+++ b/pkgs/by-name/kr/krita/generic.nix
-@@ -39,7 +39,6 @@
-   xsimd,
-   poppler,
-   curl,
+diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
+index c77839ddf6d8..d8741db0e9eb 100644
+--- a/pkgs/by-name/ar/art/package.nix
++++ b/pkgs/by-name/ar/art/package.nix
+@@ -33,7 +33,6 @@
+   exiftool,
+   mimalloc,
+   openexr,
 -  ilmbase,
-   immer,
-   kseexpr,
-   lager,
-@@ -118,7 +117,6 @@ mkDerivation rec {
-     xsimd
-     poppler
-     curl
+   opencolorio,
+   color-transformation-language,
+ }:
+@@ -92,7 +91,6 @@ stdenv.mkDerivation rec {
+     libcanberra-gtk3
+     mimalloc
+     openexr
 -    ilmbase
-     immer
-     kseexpr
-     libmypaint
+     opencolorio
+     color-transformation-language
+   ];
