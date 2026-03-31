@@ -1,40 +1,53 @@
-From: "vitorpavani" <vitorpavani@users.noreply.github.com>
+From: "Vitor Pavan" <vipavani@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keycloak-config-cli: 6.4.0 -> 6.5.0
-Date: Tue, 31 Mar 2026 09:25:44 +0000
-Message-ID: <505242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak-config-cli: 6.4.0 -> 6.5.0
+Date: Tue, 31 Mar 2026 09:25:45 +0000
+Message-ID: <505242.patch.8d8b04c25633@nixpkgs.nixlore.dev>
+In-Reply-To: <505242@nixpkgs.nixlore.dev>
+References: <505242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505242/commits/8d8b04c25633eedca481fd220e06365b07f06465
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+6.5.0 adds JavaScript variable substitution support using GraalVM Polyglot/Truffle
+(JavaScriptEvaluatorTest) and integration tests requiring a live Keycloak instance
+via Docker/Testcontainers. Neither is available in the Nix build sandbox, so
+doCheck = false is added (with mvnHash updated accordingly).
 
-Closes / supersedes #505158.
-
-The bot PR (#505158) built successfully in nixpkgs-update's environment but failed on all platforms in the independent `nixpkgs-review` run by @ap-1:
-
-- **`JavaScriptEvaluatorTest`** — 6.5.0 introduced JavaScript variable substitution via GraalVM Polyglot/Truffle. `org.graalvm.polyglot.Engine$ImplHolder` fails to initialize on plain OpenJDK because the Truffle runtime needs its native engine components, which aren't present in the Nix sandbox.
-- **Integration tests (`*IT`)** — require a live Keycloak instance via Docker/Testcontainers, unavailable in the sandbox.
-
-`doCheck = false` is the correct fix (with `mvnHash` updated accordingly since fewer test artifacts are fetched). Built and verified locally on x86_64-linux:
-
-```
-/nix/store/cy4s4ns15vryg2vs35kg12ks78bvfd2b-keycloak-config-cli-6.5.0
-```
-
-## Changes
-
-- `version`: `6.4.0` → `6.5.0`
-- `hash` + `mvnHash`: updated
-- `doCheck = false`: added with explanatory comment
-
-## Tested
-
-- [x] Built on x86_64-linux
-
+Fixes build failure in nixpkgs#505158.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505242
-base-commit: 2e7de62d52fdd3b5cef02bcd06159660892fb05d
+ .../ke/keycloak/keycloak-config-cli/default.nix       | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
+index 2f9d8e722cba..12f852a45e7c 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
+@@ -5,16 +5,21 @@
+ }:
+ maven.buildMavenPackage rec {
+   pname = "keycloak-config-cli";
+-  version = "6.4.0";
++  version = "6.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "adorsys";
+     repo = "keycloak-config-cli";
+     tag = "v${version}";
+-    hash = "sha256-Vg56Dz9U0eAJw+7u90MSZWmMIZttWYGXAwsXZsEfTj8=";
++    hash = "sha256-ZE5GYgh9iWheBt3VJEsNr7A6IzXKdmgdCyWnqqjBKrA=";
+   };
+ 
+-  mvnHash = "sha256-tdh8hRqGXI3zuwy55dC3La9dm2naqeCEZT4qcw37iDI=";
++  mvnHash = "sha256-MsrQHa6IksKZJjmNqS6vAsO3yZqCSoVr39rekjlESaM=";
++
++  # Tests require either a running Keycloak instance (via Docker/Testcontainers) or the
++  # GraalVM Truffle native runtime (for JavaScriptEvaluatorTest added in 6.5.0) — neither
++  # is available in the Nix build sandbox.
++  doCheck = false;
+ 
+   # Tests use MockServer which needs to bind to a local port
+   __darwinAllowLocalNetworking = true;
