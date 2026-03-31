@@ -1,23 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: fix hardcoded bwrap path on NixOS
-Date: Tue, 31 Mar 2026 15:10:20 +0000
-Message-ID: <505210.rc3016559876@nixpkgs.nixlore.dev>
-In-Reply-To: <505210.rc3014494615@nixpkgs.nixlore.dev>
-References: <505210@nixpkgs.nixlore.dev> <505210.rc3014494615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.makeBinaryWrapper: fix broken tests
+Date: Tue, 31 Mar 2026 15:12:03 +0000
+Message-ID: <505373.c4163392907@nixpkgs.nixlore.dev>
+In-Reply-To: <505373@nixpkgs.nixlore.dev>
+References: <505373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505210#discussion_r3016559876
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505373#issuecomment-4163392907
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -66,6 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      );
->    };
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    substituteInPlace $(grep -rlF "/usr/bin/bwrap" .) \
+## `nixpkgs-review` result
 
-Thanks for the investigation and yes, I'd prefer that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505373`
+Commit: `7c0745748a9f7811202a6b73fa4a56215cd6db3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.makeBinaryWrapper
