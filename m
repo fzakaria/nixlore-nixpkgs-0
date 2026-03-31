@@ -1,27 +1,15 @@
-From: "AgentElement" <AgentElement@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
-Date: Tue, 31 Mar 2026 06:20:44 +0000
-Message-ID: <504873.rc3013762410@nixpkgs.nixlore.dev>
-In-Reply-To: <504873.rc3013751423@nixpkgs.nixlore.dev>
-References: <504873@nixpkgs.nixlore.dev> <504873.rc3013751423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update owi, ocamlPackages.{smtml,symex}
+Date: Tue, 31 Mar 2026 06:22:23 +0000
+Message-ID: <505043.merged.1774938143@nixpkgs.nixlore.dev>
+In-Reply-To: <505043@nixpkgs.nixlore.dev>
+References: <505043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3013762410
-X-GitHub-Login: AgentElement
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505043
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  buildInputs = [
-> +    util-linux # libmount
-> +    acl
-> +  ];
-> +
-> +  configureFlags = [ "--with-untrusted-user=jai" ];
-> +
-> +  mainProgram = "jai";
-
-No worries, fixed.
+Merged into master as 51466407fbe92aa7a5ffd6455e69ce7cd97de75a.
