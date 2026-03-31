@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: enable libkrun support when applicable
-Date: Tue, 31 Mar 2026 10:55:03 +0000
-Message-ID: <504644.r4036490703@nixpkgs.nixlore.dev>
-In-Reply-To: <504644@nixpkgs.nixlore.dev>
-References: <504644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: ensure that fortran .mod files are in dev output
+Date: Tue, 31 Mar 2026 11:13:44 +0000
+Message-ID: <505003.c4161866897@nixpkgs.nixlore.dev>
+In-Reply-To: <505003@nixpkgs.nixlore.dev>
+References: <505003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504644#pullrequestreview-4036490703
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505003#issuecomment-4161866897
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+In case I overlooked something, I'll fix it in a new PR, but I do not expect any issues.
