@@ -1,51 +1,28 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdotool: 0.2.2-pre -> 0.2.2
-Date: Tue, 31 Mar 2026 14:45:33 +0000
-Message-ID: <505369.c4163194998@nixpkgs.nixlore.dev>
-In-Reply-To: <505369@nixpkgs.nixlore.dev>
-References: <505369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] keycloak-config-cli: init at 6.4.0
+Date: Tue, 31 Mar 2026 14:50:29 +0000
+Message-ID: <505335.c4163239907@nixpkgs.nixlore.dev>
+In-Reply-To: <505335@nixpkgs.nixlore.dev>
+References: <505335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505369#issuecomment-4163194998
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505335#issuecomment-4163239907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@vitorpavani wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vitorpavani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 505369`
-Commit: [`dbc39efae50a273ad05ee95d882fdc9fc1aba1fa`](https://github.com/NixOS/nixpkgs/commit/dbc39efae50a273ad05ee95d882fdc9fc1aba1fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbc39efae50a273ad05ee95d882fdc9fc1aba1fa..pull/505369/head))
-Merge: [`b0cffa66cc67e944135dee4fdf6eebba7486df91`](https://github.com/NixOS/nixpkgs/commit/b0cffa66cc67e944135dee4fdf6eebba7486df91)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/23803089766
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kdotool
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kdotool
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kdotool
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kdotool
+:x: Pull Request could not be merged (#305350)
