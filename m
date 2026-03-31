@@ -1,48 +1,92 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.rio-tiler: 8.0.5 -> 9.0.4
-Date: Tue, 31 Mar 2026 14:26:16 +0000
-Message-ID: <505365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.obspec: init at 0.1.0
+Date: Tue, 31 Mar 2026 14:26:17 +0000
+Message-ID: <505365.patch.74fa42ae539c@nixpkgs.nixlore.dev>
+In-Reply-To: <505365@nixpkgs.nixlore.dev>
+References: <505365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505365/commits/74fa42ae539c7af9ee6d22f4e0ccd4c1c16d1d16
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-In order to keep the tests working, we have to add 3 other packages (that are useful in themselves so I don't mind).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505365
-base-commit: c8f8b68dfd28a7421dafd09f48f501b7ff30dead
+ .../python-modules/obspec/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/obspec/default.nix
+
+diff --git a/pkgs/development/python-modules/obspec/default.nix b/pkgs/development/python-modules/obspec/default.nix
+new file mode 100644
+index 000000000000..a684b0e34537
+--- /dev/null
++++ b/pkgs/development/python-modules/obspec/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++
++  # build system
++  hatchling,
++
++  # dependencies
++  typing-extensions,
++
++  # test dependencies
++  pytest,
++  pytest-mypy-plugins,
++  mypy,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "obspec";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "developmentseed";
++    repo = "obspec";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zO2T189WUl1HJkBLrGpArS5NoFNpEchWfjJQJEME5W8=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "obspec" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    mypy
++  ];
++
++  checkInputs = [
++    pytest-mypy-plugins
++  ];
++
++  meta = {
++    description = "Object storage interface definitions for Python";
++    homepage = "http://developmentseed.org/obspec/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ autra ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62f1694ede0a..922331fda58b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11319,6 +11319,8 @@ self: super: with self; {
+ 
+   obsidian-media = callPackage ../development/python-modules/obsidian-media { };
+ 
++  obspec = callPackage ../development/python-modules/obspec { };
++
+   obspy = callPackage ../development/python-modules/obspy { };
+ 
+   obstore = callPackage ../development/python-modules/obstore { };
