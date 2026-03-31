@@ -1,26 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetui: Missing dbus runtime dependency
-Date: Tue, 31 Mar 2026 19:49:29 +0000
-Message-ID: <505434.c4165061733@nixpkgs.nixlore.dev>
-In-Reply-To: <505434@nixpkgs.nixlore.dev>
-References: <505434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trillian: 1.7.2 -> 1.7.3
+Date: Tue, 31 Mar 2026 19:51:03 +0000
+Message-ID: <505076.r4039734613@nixpkgs.nixlore.dev>
+In-Reply-To: <505076@nixpkgs.nixlore.dev>
+References: <505076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505434#issuecomment-4165061733
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505076#pullrequestreview-4039734613
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I cannot reproduce:
+Approved.
 
-```
-$ nix build github:nixos/nixpkgs/nixpkgs-unstable#bluetui                                                                                                                                                                    
-[ble: elapsed 36.163s (CPU 66.2%)] nix build github:nixos/nixpkgs/nixpkgs-unstable#bluetui
-$ ldd result/bin/bluetui                                                                                                                                                                                                     
-	linux-vdso.so.1 (0x00007f9661ed7000)
-	libgcc_s.so.1 => /nix/store/ab3753m6i7isgvzphlar0a8xb84gl96i-gcc-15.2.0-lib/lib/libgcc_s.so.1 (0x00007f9661ea4000)
-	libm.so.6 => /nix/store/jms7zxzm7w1whczwny5m3gkgdjghmi2r-glibc-2.42-51/lib/libm.so.6 (0x00007f9661dac000)
-	libc.so.6 => /nix/store/jms7zxzm7w1whczwny5m3gkgdjghmi2r-glibc-2.42-51/lib/libc.so.6 (0x00007f9661600000)
-	/nix/store/jms7zxzm7w1whczwny5m3gkgdjghmi2r-glibc-2.42-51/lib/ld-linux-x86-64.so.2 => /nix/store/wqfs0wh0wp6vdcbbck3wzk5v15qy17m7-glibc-2.40-66/lib64/ld-linux-x86-64.so.2 (0x00007f9661ed9000)
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
