@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma_7, prisma-engines_7: 7.5.0 -> 7.6.0
-Date: Tue, 31 Mar 2026 19:01:21 +0000
-Message-ID: <505051.c4164766287@nixpkgs.nixlore.dev>
-In-Reply-To: <505051@nixpkgs.nixlore.dev>
-References: <505051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
+Date: Tue, 31 Mar 2026 19:42:20 +0000
+Message-ID: <504978.r4039688672@nixpkgs.nixlore.dev>
+In-Reply-To: <504978@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505051#issuecomment-4164766287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#pullrequestreview-4039688672
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6663
+LGTM now. In the future please test your own code more, this whole review cycle could've been easily avoided with testing.
+
+Reviewed-by: pancaek <pancaek@users.noreply.github.com>
