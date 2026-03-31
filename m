@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwal: 0.7.0 -> 0.8.2
-Date: Tue, 31 Mar 2026 21:53:38 +0000
-Message-ID: <504427.closed.1774994018@nixpkgs.nixlore.dev>
-In-Reply-To: <504427@nixpkgs.nixlore.dev>
-References: <504427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ocamllex: init
+Date: Tue, 31 Mar 2026 22:01:01 +0000
+Message-ID: <504295.rc3018650257@nixpkgs.nixlore.dev>
+In-Reply-To: <504295.rc3012209496@nixpkgs.nixlore.dev>
+References: <504295@nixpkgs.nixlore.dev> <504295.rc3012209496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504427
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504295#discussion_r3018650257
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+> @@ -1583,6 +1583,15 @@
+>      };
+>    };
+>  
+> +  menhir = {
+> +    version = "0.4.0";
+> +    url = "github:Kerl13/tree-sitter-menhir";
+
+It's up to you if you don't want to merge it. I have confirmed that it works with Emacs' `neocaml-menhir-mode`.
