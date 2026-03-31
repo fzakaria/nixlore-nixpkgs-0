@@ -1,35 +1,30 @@
 From: "Michael Schneider" <michael@m1-s.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add m1-s
-Date: Tue, 31 Mar 2026 17:49:18 +0000
-Message-ID: <505412.patch.130602c0d185@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tusd: specify mainProgram
+Date: Tue, 31 Mar 2026 17:49:19 +0000
+Message-ID: <505412.patch.822f52096c31@nixpkgs.nixlore.dev>
 In-Reply-To: <505412@nixpkgs.nixlore.dev>
 References: <505412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412/commits/130602c0d1857c526678c3558c159bfbb90ca42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412/commits/822f52096c319c031aa4489493392068ae3dbd01
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tu/tusd/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dfbb691ef8b2..850b6bd46bd3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16140,6 +16140,12 @@
-     github = "M0ustach3";
-     githubId = 37956764;
-   };
-+  m1-s = {
-+    email = "michael@m1-s.com";
-+    github = "m1-s";
-+    githubId = 94642227;
-+    name = "Michael Schneider";
-+  };
-   m1cr0man = {
-     email = "lucas+nix@m1cr0man.com";
-     github = "m1cr0man";
+diff --git a/pkgs/by-name/tu/tusd/package.nix b/pkgs/by-name/tu/tusd/package.nix
+index 4186a7ed1c63..f85925edcc68 100644
+--- a/pkgs/by-name/tu/tusd/package.nix
++++ b/pkgs/by-name/tu/tusd/package.nix
+@@ -34,6 +34,7 @@ buildGoModule (finalAttrs: {
+     description = "Reference server implementation in Go of tus: the open protocol for resumable file uploads";
+     license = lib.licenses.mit;
+     homepage = "https://tus.io/";
++    mainProgram = "tusd";
+     maintainers = with lib.maintainers; [
+       nh2
+       kalbasit
