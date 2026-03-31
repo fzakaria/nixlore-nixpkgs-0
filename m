@@ -1,36 +1,30 @@
-From: "Nicolas Dumazet" <nicdumz.commits@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/radarr: fix unit: RequiresMountsFor for data directory
-Date: Tue, 31 Mar 2026 20:36:56 +0000
-Message-ID: <505454.patch.0f04670661d5@nixpkgs.nixlore.dev>
-In-Reply-To: <505454@nixpkgs.nixlore.dev>
-References: <505454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scalene: 2.1.4 -> 2.2.1
+Date: Tue, 31 Mar 2026 20:37:07 +0000
+Message-ID: <505448.c4165358962@nixpkgs.nixlore.dev>
+In-Reply-To: <505448@nixpkgs.nixlore.dev>
+References: <505448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505454/commits/0f04670661d5da930acc47c8429a7ecbe9791e91
-X-GitHub-Login: nicdumz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505448#issuecomment-4165358962
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This helps correctness for systems which need to mount particular
-directories (impermanence, preservation). This option has no effect if
-the system does not need to mount directories / if no mountpoints exist
-for this directory or its parents.
+## `nixpkgs-review` result
 
-Signed-off-by: Nicolas Dumazet <nicdumz.commits@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505448`
+Commit: `342de23713c42ab6f3f078af950b67aa50c65d40`
+
 ---
- nixos/modules/services/misc/servarr/radarr.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/misc/servarr/radarr.nix b/nixos/modules/services/misc/servarr/radarr.nix
-index 8619790dbcfe..a394dacc5e31 100644
---- a/nixos/modules/services/misc/servarr/radarr.nix
-+++ b/nixos/modules/services/misc/servarr/radarr.nix
-@@ -99,6 +99,7 @@ in
-           "@chown"
-         ];
-       };
-+      unitConfig.RequiresMountsFor = [ cfg.dataDir ];
-     };
- 
-     networking.firewall = lib.mkIf cfg.openFirewall {
+  :white_check_mark: 4 packages built:
+
+- scalene (python313Packages.scalene)
+- scalene.dist (python313Packages.scalene.dist)
+- python314Packages.scalene
+- python314Packages.scalene.dist
