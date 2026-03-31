@@ -1,40 +1,17 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/periodic-merge: replace commenting action with `gh` cli
-Date: Tue, 31 Mar 2026 01:13:02 +0000
-Message-ID: <505151.patch.47e8e428bf48@nixpkgs.nixlore.dev>
-In-Reply-To: <505151@nixpkgs.nixlore.dev>
-References: <505151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots_0_20: fix dupe lcms2 dependency
+Date: Tue, 31 Mar 2026 01:13:59 +0000
+Message-ID: <505136.r4034069685@nixpkgs.nixlore.dev>
+In-Reply-To: <505136@nixpkgs.nixlore.dev>
+References: <505136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505151/commits/47e8e428bf483336712da34f774f58e3573d4b85
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505136#pullrequestreview-4034069685
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per zizmor's [`superfluous-actions`](https://docs.zizmor.sh/audits/#superfluous-actions)
-rule, which is not yet in the pinned version.
----
- .github/workflows/periodic-merge.yml | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 2eb0e347a0c1..66681b2ece3a 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -60,10 +60,10 @@ jobs:
-           github_token: ${{ steps.app-token.outputs.token }}
- 
-       - name: Comment on failure
--        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
-         if: ${{ failure() }}
--        with:
--          issue-number: 105153
--          body: |
-+        env:
-+          BODY_TEXT: |
-             Periodic merge from `${{ inputs.from }}` into [`${{ inputs.into }}`](https://github.com/NixOS/nixpkgs/tree/${{ inputs.into }}) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
--          token: ${{ steps.app-token.outputs.token }}
-+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-+        run: |
-+          gh pr comment 105153 --body "$BODY_TEXT"
+Reviewed-by: wineee <wineee@users.noreply.github.com>
