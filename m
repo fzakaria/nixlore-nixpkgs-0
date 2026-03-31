@@ -1,63 +1,50 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open5gs: 2.7.6 -> 2.7.7
-Date: Tue, 31 Mar 2026 11:35:06 +0000
-Message-ID: <505276.patch.eacf986823dd@nixpkgs.nixlore.dev>
-In-Reply-To: <505276@nixpkgs.nixlore.dev>
-References: <505276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exegol-mcp: init at 1.0.0
+Date: Tue, 31 Mar 2026 11:37:38 +0000
+Message-ID: <505277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505276/commits/eacf986823ddcb7069ac6f5330cc05690e553f46
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505277
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open5gs-webui/package.nix | 2 +-
- pkgs/by-name/op/open5gs/package.nix       | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Adds `exegol-mcp` at 1.0.0
 
-diff --git a/pkgs/by-name/op/open5gs-webui/package.nix b/pkgs/by-name/op/open5gs-webui/package.nix
-index 76d6c28d1241..872f7ccf77f2 100644
---- a/pkgs/by-name/op/open5gs-webui/package.nix
-+++ b/pkgs/by-name/op/open5gs-webui/package.nix
-@@ -9,5 +9,5 @@ buildNpmPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/webui";
- 
--  npmDepsHash = "sha256-IpqineYa15GBqoPDJ7RpaDsq+MQIIDcdq7yhwmH4Lzo=";
-+  npmDepsHash = "sha256-Epz+pCbgejkj7vcdwbPC2RfAkp2HRqGV0urXiiBrjZQ=";
- })
-diff --git a/pkgs/by-name/op/open5gs/package.nix b/pkgs/by-name/op/open5gs/package.nix
-index d4e30914a6f8..ea5895282f95 100644
---- a/pkgs/by-name/op/open5gs/package.nix
-+++ b/pkgs/by-name/op/open5gs/package.nix
-@@ -26,7 +26,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open5gs";
--  version = "2.7.6";
-+  version = "2.7.7";
- 
-   diameter = fetchFromGitHub {
-     owner = "open5gs";
-@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-   libtins = fetchFromGitHub {
-     owner = "open5gs";
-     repo = "libtins";
--    rev = "fb152ba63bd8d7d024d5f86e5fbd24a4cb3dd93d"; # r4.3
--    hash = "sha256-q++F1bvf739P82VpUf4TUygHjhYwOsaQzStJv8PN2Hc=";
-+    rev = "bf22438172d269e6db70e27246dffd8e1f0b96e3"; # r4.5
-+    hash = "sha256-BxSBNKI+jwI33lN+vmYCYSDAxsVDXS190byAzq6lB/A=";
-   };
- 
-   mesonFlags = [
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "open5gs";
-     repo = "open5gs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2k+S+OXfdskJPtDUFSxb/+2UZcUiOZzRSSGgsEJWolc=";
-+    hash = "sha256-ZK4q6m/9v+us+6dWpi0k188KfFu1b6G9pGE4VGAe4+4=";
-   };
- 
-   nativeBuildInputs = [
+Exegol is a cybersecurity toolkit in the form of a docker container.
+This package is the mcp server for the (already packaged) package exegol.
+For cybersecurity professional & enthusiast, this package help to leverage the use of IA inside of exegol.
+
+Homepage: https://github.com/ThePorgs/Exegol-MCP/tree/1.0.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+  Commands run:
+  - `nix build -L .#exegol-mcp`
+  - `export NIXPKGS_ALLOW_UNFREE=1; nix run .#exegol-mcp --impure -- --help`
+
+https://github.com/user-attachments/assets/f8bb4132-8f02-47d7-823d-5e9010d9484f
+
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505277
+base-commit: 062ab017f37a911c871aee48113e2d77139b0504
