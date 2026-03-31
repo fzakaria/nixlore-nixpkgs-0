@@ -1,123 +1,107 @@
 From: "Taylor Howard" <taylorhoward@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] gz-fuel-tools: init at 11.0.0
-Date: Tue, 31 Mar 2026 08:55:40 +0000
-Message-ID: <505237.patch.6fb39d7d0bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] gz-rendering: init at 10.0.2
+Date: Tue, 31 Mar 2026 08:55:41 +0000
+Message-ID: <505237.patch.458c4cf6dca1@nixpkgs.nixlore.dev>
 In-Reply-To: <505237@nixpkgs.nixlore.dev>
 References: <505237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/6fb39d7d0bba711f38c4a5c8d8576d26d9e94f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/458c4cf6dca13d36e22dda03b3f40a5bb89521e1
 X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gz/gz-fuel-tools/package.nix | 116 ++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/gz/gz-fuel-tools/package.nix
+ pkgs/by-name/gz/gz-rendering/package.nix | 100 +++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-rendering/package.nix
 
-diff --git a/pkgs/by-name/gz/gz-fuel-tools/package.nix b/pkgs/by-name/gz/gz-fuel-tools/package.nix
+diff --git a/pkgs/by-name/gz/gz-rendering/package.nix b/pkgs/by-name/gz/gz-rendering/package.nix
 new file mode 100644
-index 000000000000..9199045ad6c1
+index 000000000000..57a8c1e10ae0
 --- /dev/null
-+++ b/pkgs/by-name/gz/gz-fuel-tools/package.nix
-@@ -0,0 +1,116 @@
++++ b/pkgs/by-name/gz/gz-rendering/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch2,
 +  cmake,
-+  ctestCheckHook,
 +  pkg-config,
 +  gz-cmake,
 +  gz-common,
-+  gz-msgs,
-+  gz-tools,
-+  curl,
-+  jsoncpp,
-+  libyaml,
-+  libzip,
-+  tinyxml-2,
++  gz-math,
++  gz-plugin,
++  eigen,
++  libGL,
++  libx11,
++  ogre-next-2,
++  spdlog,
++  vulkan-headers,
++  vulkan-loader,
 +  python3,
 +  gtest,
-+  nix-update-script,
 +  testers,
-+  writableTmpDirAsHomeHook,
++  nix-update-script,
 +}:
 +stdenv.mkDerivation (
 +  finalAttrs:
 +  let
-+    versionPrefix = "gz-fuel-tools${lib.versions.major finalAttrs.version}";
++    versionPrefix = "gz-rendering${lib.versions.major finalAttrs.version}";
 +  in
 +  {
-+    pname = "gz-fuel-tools";
-+    version = "11.0.0";
++    pname = "gz-rendering";
++    version = "10.0.2";
 +
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +
 +    src = fetchFromGitHub {
 +      owner = "gazebosim";
-+      repo = "gz-fuel-tools";
++      repo = "gz-rendering";
 +      tag = "${versionPrefix}_${finalAttrs.version}";
-+      hash = "sha256-IFnaXBURpN5xTCxFjlcZk9n0sCsUnPBr3NUZrf7Xde0=";
++      hash = "sha256-xdIdwBcox+la4WtbSY5Z3VnWRzhuBsrcu6Rdd4hhNGI=";
 +    };
-+
-+    patches = [
-+      # The test YAML config points library_path at src/cmd/cmdfuel11 instead
-+      # of the generated Ruby script in test/lib/ruby/gz/cmdfuel11. Merged
-+      # upstream after 11.0.0: https://github.com/gazebosim/gz-fuel-tools/pull/501
-+      (fetchpatch2 {
-+        name = "fix-test-yaml-library-path.patch";
-+        url = "https://github.com/gazebosim/gz-fuel-tools/commit/fa51b5d9ae12835192f11b8adb3ed0ddaff1d289.patch?full_index=1";
-+        hash = "sha256-ntAznGPjfc0XBMMOsa61FjPI5wc50TxcuxwuAuhOJo4=";
-+      })
-+    ];
 +
 +    nativeBuildInputs = [
 +      cmake
 +      pkg-config
 +    ];
 +
++    cmakeFlags = [
++      # Upstream CMake uses CMAKE_INSTALL_PREFIX/${CMAKE_INSTALL_LIBDIR} to build
++      # the compiled-in plugin search path.  Nix sets CMAKE_INSTALL_LIBDIR to an
++      # absolute store path, producing a doubled prefix.  Force it to be relative.
++      (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "libexec")
++      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    ];
++
 +    buildInputs = [
 +      gz-cmake
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libx11
++      vulkan-headers
++      vulkan-loader
 +    ];
 +
 +    propagatedBuildInputs = [
-+      libzip
-+      curl
 +      gz-common
-+      gz-msgs
-+      gz-tools
-+      jsoncpp
-+      libyaml
-+      tinyxml-2
++      gz-math
++      gz-plugin
++      eigen
++      libGL
++      ogre-next-2
++      spdlog
 +    ];
 +
-+    nativeCheckInputs = [
-+      ctestCheckHook
-+      python3
-+      writableTmpDirAsHomeHook
-+    ];
++    nativeCheckInputs = [ python3 ];
 +
 +    checkInputs = [ gtest ];
 +
-+    disabledTests = [
-+      # Requires network access (unavailable in Nix sandbox).
-+      "UNIT_FuelClient_TEST"
-+      "UNIT_Interface_TEST"
-+      "UNIT_gz_TEST"
-+      "UNIT_gz_src_TEST"
-+    ];
-+
-+    preCheck = ''
-+      # Point tests at the generated config files in the build tree.
-+      export GZ_CONFIG_PATH=$PWD/test/conf
-+    '';
-+
-+    doCheck = true;
++    # Requires GPU/display server (unavailable in Nix sandbox)
++    doCheck = false;
 +
 +    passthru = {
 +      tests.pkg-config = testers.hasPkgConfigModules {
@@ -129,12 +113,12 @@ index 000000000000..9199045ad6c1
 +    };
 +
 +    meta = {
-+      description = "Client library and command line tools for interacting with Gazebo Fuel servers";
-+      homepage = "https://github.com/gazebosim/gz-fuel-tools";
-+      changelog = "https://github.com/gazebosim/gz-fuel-tools/blob/${finalAttrs.src.tag}/Changelog.md";
++      description = "C++ library for rendering designed for robot simulation";
++      homepage = "https://github.com/gazebosim/gz-rendering";
++      changelog = "https://github.com/gazebosim/gz-rendering/blob/${finalAttrs.src.tag}/Changelog.md";
 +      license = lib.licenses.asl20;
 +      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      pkgConfigModules = [ "gz-fuel-tools" ];
++      pkgConfigModules = [ "gz-rendering" ];
 +      maintainers = with lib.maintainers; [ taylorhoward92 ];
 +    };
 +  }
