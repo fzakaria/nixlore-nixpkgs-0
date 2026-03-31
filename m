@@ -1,41 +1,28 @@
-From: "Nathan Gill" <nathan.j.gill@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noctalia-shell: 4.7.1 -> 4.7.5
-Date: Tue, 31 Mar 2026 21:25:37 +0000
-Message-ID: <505468.patch.81ac01742477@nixpkgs.nixlore.dev>
-In-Reply-To: <505468@nixpkgs.nixlore.dev>
-References: <505468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.7 -> 0.15.8
+Date: Tue, 31 Mar 2026 21:25:41 +0000
+Message-ID: <505460.c4165687431@nixpkgs.nixlore.dev>
+In-Reply-To: <505460@nixpkgs.nixlore.dev>
+References: <505460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505468/commits/81ac017424770e41077ee181425b5936c19036cc
-X-GitHub-Login: OldUser101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505460#issuecomment-4165687431
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- bump `noctalia-shell` from 4.7.1 to 4.7.5
+## `nixpkgs-review` result
 
-resolves #505468
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505460 --package ruff --package ruff.tests`
+Commit: `94f41998acf1c602223fb480c69841beb60e0046`
+
 ---
- pkgs/by-name/no/noctalia-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-index f12557168d6f..d8c138bb03d6 100644
---- a/pkgs/by-name/no/noctalia-shell/package.nix
-+++ b/pkgs/by-name/no/noctalia-shell/package.nix
-@@ -68,13 +68,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "noctalia-shell";
--  version = "4.7.1";
-+  version = "4.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "noctalia-dev";
-     repo = "noctalia-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h5jMVGjgrfVPufMG3AMj/HGfU/EqU/4WEK7HCKhMN2E=";
-+    hash = "sha256-0xoCuJSRSWcn4mCX382lCxqLbnuOrrqS4dOcdpoUmZg=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
