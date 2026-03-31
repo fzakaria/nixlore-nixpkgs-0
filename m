@@ -1,24 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero: systemd service sandboxing configuration
-Date: Tue, 31 Mar 2026 08:27:31 +0000
-Message-ID: <499861.c4160837798@nixpkgs.nixlore.dev>
-In-Reply-To: <499861@nixpkgs.nixlore.dev>
-References: <499861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-fsharp: 0.1.0-unstable-2025-07-05 -> 0.2.2-unstable-2026-03-29
+Date: Tue, 31 Mar 2026 10:32:22 +0000
+Message-ID: <499658.merged.1774953142@nixpkgs.nixlore.dev>
+In-Reply-To: <499658@nixpkgs.nixlore.dev>
+References: <499658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499861#issuecomment-4160837798
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499658
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I just tested. This works:
-```nix
-UMask = "0077";
-RestrictAddressFamilies = [
-  "AF_INET"
-  "AF_INET6"
-  "AF_NETLINK"
-];
-```
-Unfortunately netlink is also needed by libzmq (it seems it tries to resolve interfaces names).
+Merged into master as d3a96ef536da4b6576d68f7d4d1a19d0a7bc651f.
