@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cassandra: fix
-Date: Tue, 31 Mar 2026 20:42:26 +0000
-Message-ID: <505432.rc3018297087@nixpkgs.nixlore.dev>
-In-Reply-To: <505432.patch.966b542c68e7@nixpkgs.nixlore.dev>
-References: <505432@nixpkgs.nixlore.dev> <505432.patch.966b542c68e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.1.1 -> 3.1.2
+Date: Tue, 31 Mar 2026 20:43:08 +0000
+Message-ID: <505139.merged.1774989788@nixpkgs.nixlore.dev>
+In-Reply-To: <505139@nixpkgs.nixlore.dev>
+References: <505139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505432#discussion_r3018297087
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505139
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8078,7 +8078,6 @@ with pkgs;
->      # Effective Cassandra 4.0.2 there is full Java 11 support
->      #  -- https://cassandra.apache.org/doc/latest/cassandra/new/java11.html
->      jre = pkgs.jdk11_headless;
-> -    python = python3;
-
-This shows that `...` should be removed from the inputs.
+Merged into master as a3a12944926c560da2aea460b02bd02a0a146792.
