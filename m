@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: libtensorflow
-Date: Thu, 03 Jul 2025 21:03:45 +0000
-Message-ID: <421617.c3033647780@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 13:39:23 +0000
+Message-ID: <421617.c4162723913@nixpkgs.nixlore.dev>
 In-Reply-To: <421617@nixpkgs.nixlore.dev>
 References: <421617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421617#issuecomment-3033647780
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421617#issuecomment-4162723913
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I generally don't have the knowledge necessary to package Tensorflow or JAX, or fix their build systems :(
+Has the package been abandoned? Perhaps it should be removed from nixpkgs... ?
