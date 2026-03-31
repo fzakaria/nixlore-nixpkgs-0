@@ -1,22 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
-Date: Tue, 31 Mar 2026 19:24:51 +0000
-Message-ID: <505122.rc3017874172@nixpkgs.nixlore.dev>
-In-Reply-To: <505122.rc3017662301@nixpkgs.nixlore.dev>
-References: <505122@nixpkgs.nixlore.dev> <505122.rc3017662301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.,}catboost: 1.2.7 -> 1.2.10
+Date: Tue, 31 Mar 2026 19:25:18 +0000
+Message-ID: <505428.c4164929210@nixpkgs.nixlore.dev>
+In-Reply-To: <505428@nixpkgs.nixlore.dev>
+References: <505428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#discussion_r3017874172
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505428#issuecomment-4164929210
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/.editorconfig b/pkgs/development/lua-modules/.editorconfig
-> @@ -0,0 +1,4 @@
-> +[generated-packages.nix]
-> +charset = unset
-> +indent_style = unset
-> +trim_trailing_whitespace = unset
+## `nixpkgs-review` result
 
-which one ?  trim_trailing_whitespace and trim_trailing_whitespace I am sure. charset might from early attempts but too lazy to check it out today. Might do in follow up
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505428`
+Commit: `75165c323040c8008ba9fe1eeae5f8e691953891`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python313Packages.orange3
+- python313Packages.orange3.dist
+- python314Packages.orange3
+- python314Packages.orange3.dist
+
+  :white_check_mark: 6 packages built:
+
+- catboost
+- catboost.dev
+- python313Packages.catboost
+- python313Packages.catboost.dist
+- python314Packages.catboost
+- python314Packages.catboost.dist
