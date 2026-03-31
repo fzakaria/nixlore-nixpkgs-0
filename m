@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pycm: 4.5 -> 4.6; unbreak
-Date: Mon, 30 Mar 2026 19:54:12 +0000
-Message-ID: <498404.closed.1774900452@nixpkgs.nixlore.dev>
-In-Reply-To: <498404@nixpkgs.nixlore.dev>
-References: <498404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfcl8690cdw: 1.3.0-0 -> 1.5.0-3
+Date: Tue, 31 Mar 2026 16:22:43 +0000
+Message-ID: <498450.r4038573559@nixpkgs.nixlore.dev>
+In-Reply-To: <498450@nixpkgs.nixlore.dev>
+References: <498450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498404
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498450#pullrequestreview-4038573559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM except please split the commit into two, so we have one per package.
