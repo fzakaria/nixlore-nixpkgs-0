@@ -1,15 +1,17 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hentai-at-home: 1.6.4 -> 1.6.5
-Date: Tue, 31 Mar 2026 14:32:03 +0000
-Message-ID: <505364.c4163091821@nixpkgs.nixlore.dev>
-In-Reply-To: <505364@nixpkgs.nixlore.dev>
-References: <505364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pango: 1.57.0 -> 1.57.1
+Date: Tue, 31 Mar 2026 14:35:49 +0000
+Message-ID: <505368.r4037884527@nixpkgs.nixlore.dev>
+In-Reply-To: <505368@nixpkgs.nixlore.dev>
+References: <505368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505364#issuecomment-4163091821
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505368#pullrequestreview-4037884527
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 20931 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
