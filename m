@@ -1,42 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiontfy: 0.8.3 -> 0.8.4
-Date: Tue, 31 Mar 2026 15:29:43 +0000
-Message-ID: <505379.patch.988dc3e32423@nixpkgs.nixlore.dev>
-In-Reply-To: <505379@nixpkgs.nixlore.dev>
-References: <505379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] keycloak-config-cli: init at 6.4.0
+Date: Tue, 31 Mar 2026 15:30:07 +0000
+Message-ID: <505335.c4163514169@nixpkgs.nixlore.dev>
+In-Reply-To: <505335@nixpkgs.nixlore.dev>
+References: <505335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505379/commits/988dc3e32423222c7327c81b32a02ed55f99038b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505335#issuecomment-4163514169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tr4nt0r/aiontfy/compare/v0.8.3...v0.8.4
+@vitorpavani wants to merge this PR.
 
-Changelog: https://github.com/tr4nt0r/aiontfy/releases/tag/v0.8.4
----
- pkgs/development/python-modules/aiontfy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vitorpavani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: vitorpavani is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/aiontfy/default.nix b/pkgs/development/python-modules/aiontfy/default.nix
-index 2cf64b7a64a6..1de685beed70 100644
---- a/pkgs/development/python-modules/aiontfy/default.nix
-+++ b/pkgs/development/python-modules/aiontfy/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiontfy";
--  version = "0.8.3";
-+  version = "0.8.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tr4nt0r";
-     repo = "aiontfy";
-     tag = "v${version}";
--    hash = "sha256-whofQUPT4UcOOBxvdMz3mMzMR/svVaLQrC6c7EfzwZY=";
-+    hash = "sha256-mj2wYsmA+CI0y4WykP7CLPUFfSCISCdinajkIHDdAZs=";
-   };
- 
-   build-system = [
+:x: Pull Request could not be merged (#305350)
