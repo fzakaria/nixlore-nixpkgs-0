@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix mentions for nodejs.python
-Date: Tue, 31 Mar 2026 11:59:27 +0000
-Message-ID: <505274.closed.1774958367@nixpkgs.nixlore.dev>
-In-Reply-To: <505274@nixpkgs.nixlore.dev>
-References: <505274@nixpkgs.nixlore.dev>
+Subject: Re: LibreChat's IDOR in SSE Stream Subscription Allows Reading Other Users' Chats
+Date: Tue, 31 Mar 2026 11:59:42 +0000
+Message-ID: <505283.c4162118105@nixpkgs.nixlore.dev>
+In-Reply-To: <505283@nixpkgs.nixlore.dev>
+References: <505283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505274
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505283#issuecomment-4162118105
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We're on version 0.8.4, but that still needs backporting.
