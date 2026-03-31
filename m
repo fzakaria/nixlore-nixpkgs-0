@@ -1,50 +1,51 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marcscholten@marc-mac-2.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ptr-peeker: unbreak
-Date: Tue, 31 Mar 2026 07:26:57 +0000
-Message-ID: <505208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ptr-peeker: unbreak
+Date: Tue, 31 Mar 2026 07:26:58 +0000
+Message-ID: <505208.patch.4a40724685a0@nixpkgs.nixlore.dev>
+In-Reply-To: <505208@nixpkgs.nixlore.dev>
+References: <505208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505208/commits/4a40724685a0a0b3583c9c024b2eaba55ff6305e
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ptr-peeker 0.2.0.1 (released 2026-03-13) fixes the overly tight test-dependency bounds on tasty-quickcheck (< 0.11) and tasty-hunit (< 0.11) that caused the previous Hydra failure.
+ptr-peeker 0.2.0.1 (released 2026-03-13) fixes the overly tight
+test-dependency bounds on tasty-quickcheck (< 0.11) and tasty-hunit
+(< 0.11) that caused the previous Hydra failure.
 
 https://github.com/nikita-volkov/ptr-peeker/issues/10
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505208
-base-commit: d300005877cc1144a87faf09c653ba2ea30cae0d
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index a2d80067cf0d..c8d96f4a2a06 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5120,7 +5120,6 @@ broken-packages:
+   - psx # failure in job https://hydra.nixos.org/build/233199666 at 2023-09-02
+   - ptera-core # failure in job https://hydra.nixos.org/build/295096340 at 2025-04-22
+   - PTQ # failure in job https://hydra.nixos.org/build/233202571 at 2023-09-02
+-  - ptr-peeker # failure in job https://hydra.nixos.org/build/307521316 at 2025-09-19
+   - pub # failure in job https://hydra.nixos.org/build/233255415 at 2023-09-02
+   - publicsuffix # failure in job https://hydra.nixos.org/build/233241572 at 2023-09-02
+   - publicsuffixlistcreate # failure in job https://hydra.nixos.org/build/233251430 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 41044a6ff85a..511aeddfd134 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -562241,8 +562241,6 @@ self: {
+       ];
+       description = "High-performance composable binary data deserializers";
+       license = lib.licensesSpdx."MIT";
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
