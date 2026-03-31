@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.param: 2.3.1 -> 2.3.2
-Date: Tue, 31 Mar 2026 03:15:21 +0000
-Message-ID: <505170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.param: 2.3.1 -> 2.3.2
+Date: Tue, 31 Mar 2026 03:15:22 +0000
+Message-ID: <505170.patch.64d8b3d67ead@nixpkgs.nixlore.dev>
+In-Reply-To: <505170@nixpkgs.nixlore.dev>
+References: <505170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505170/commits/64d8b3d67ead1f8fc8a8b35fb99dc486ed30c2ce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/holoviz/param/compare/v2.3.1...v2.3.2
 
 Changelog: https://github.com/holoviz/param/releases/tag/v2.3.2
-
-closes https://github.com/NixOS/nixpkgs/pull/462538
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505170
-base-commit: 7b8fdb9b354f2d650229d52ebbfc458164b49201
+ pkgs/development/python-modules/param/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+index 7850cc3c04a4..6dc055369465 100644
+--- a/pkgs/development/python-modules/param/default.nix
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "param";
+-  version = "2.3.1";
++  version = "2.3.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "holoviz";
+     repo = "param";
+     tag = "v${version}";
+-    hash = "sha256-lC3XIaL1WQJoNaiiXeMvZ2JNMgHF+mAwLpnMu0sa9wY=";
++    hash = "sha256-BqZ4HbYVdmgyOacwzmSia7GinMqz3k6pLyElbST3NTY=";
+   };
+ 
+   build-system = [
