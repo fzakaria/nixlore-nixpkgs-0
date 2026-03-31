@@ -1,40 +1,51 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Tue, 31 Mar 2026 02:43:25 +0000
-Message-ID: <505167.patch.6c4fbb7f9a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <505167@nixpkgs.nixlore.dev>
-References: <505167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak-config-cli: 6.4.0 -> 6.5.0
+Date: Tue, 31 Mar 2026 02:43:49 +0000
+Message-ID: <505158.c4159470431@nixpkgs.nixlore.dev>
+In-Reply-To: <505158@nixpkgs.nixlore.dev>
+References: <505158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505167/commits/6c4fbb7f9a6e74f55e4166f1d53075e50e52fdb0
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505158#issuecomment-4159470431
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 46466ac38b74..ba8d1c660bb3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -508,7 +508,8 @@
-       ];
-     "autoskope" =
-       ps: with ps; [
--      ]; # missing inputs: autoskope_client
-+        autoskope-client
-+      ];
-     "avea" =
-       ps: with ps; [
-         avea
-@@ -7518,6 +7519,7 @@
-     "autarco"
-     "auth"
-     "automation"
-+    "autoskope"
-     "awair"
-     "aws"
-     "aws_s3"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505158`
+Commit: [`3a52d0a9b913a5266a3b85368e7609cdc1034922`](https://github.com/NixOS/nixpkgs/commit/3a52d0a9b913a5266a3b85368e7609cdc1034922) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a52d0a9b913a5266a3b85368e7609cdc1034922..pull/505158/head))
+Merge: [`d5d48607fe32848b4b8e6e85ad89f956ed0dacb5`](https://github.com/NixOS/nixpkgs/commit/d5d48607fe32848b4b8e6e85ad89f956ed0dacb5)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/23777784415
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- keycloak-config-cli
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- keycloak-config-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- keycloak-config-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- keycloak-config-cli
