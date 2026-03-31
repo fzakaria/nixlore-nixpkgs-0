@@ -1,42 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fing-agent-api: 1.0.3 -> 1.1.0
-Date: Tue, 31 Mar 2026 15:31:44 +0000
-Message-ID: <505380.patch.911218a83d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <505380@nixpkgs.nixlore.dev>
-References: <505380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiontfy: 0.8.3 -> 0.8.4
+Date: Tue, 31 Mar 2026 15:35:07 +0000
+Message-ID: <505379.c4163548288@nixpkgs.nixlore.dev>
+In-Reply-To: <505379@nixpkgs.nixlore.dev>
+References: <505379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505380/commits/911218a83d9c0252958ff7aef2ff27656815b974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505379#issuecomment-4163548288
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fingltd/fing-agent-pyapi/compare/1.0.3...1.1.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/fingltd/fing-agent-pyapi/releases/tag/1.1.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505379`
+Commit: `988dc3e32423222c7327c81b32a02ed55f99038b`
+
 ---
- pkgs/development/python-modules/fing-agent-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/fing-agent-api/default.nix b/pkgs/development/python-modules/fing-agent-api/default.nix
-index 87f76998a570..6d9bb00e5f89 100644
---- a/pkgs/development/python-modules/fing-agent-api/default.nix
-+++ b/pkgs/development/python-modules/fing-agent-api/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fing-agent-api";
--  version = "1.0.3";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fingltd";
-     repo = "fing-agent-pyapi";
-     tag = finalAttrs.version;
--    hash = "sha256-tkFTkWYvWw/x2k+jT6lu/Takacm6aDX4hn8thnGZf5g=";
-+    hash = "sha256-RUV6/iSA82/aQoWfsp/3iPnqwJ4xjMbO/NR/ut4qORU=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aiontfy
+- python313Packages.aiontfy.dist
+- python314Packages.aiontfy
+- python314Packages.aiontfy.dist
+- tests.home-assistant-component-tests.ntfy
