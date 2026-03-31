@@ -1,15 +1,15 @@
-From: "open-schnick" <open-schnick@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.13.1; modernize
-Date: Mon, 30 Mar 2026 13:27:03 +0000
-Message-ID: <483965.c4155042665@nixpkgs.nixlore.dev>
-In-Reply-To: <483965@nixpkgs.nixlore.dev>
-References: <483965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gdb on darwin
+Date: Tue, 31 Mar 2026 18:05:51 +0000
+Message-ID: <483562.c4164452755@nixpkgs.nixlore.dev>
+In-Reply-To: <483562@nixpkgs.nixlore.dev>
+References: <483562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965#issuecomment-4155042665
-X-GitHub-Login: open-schnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483562#issuecomment-4164452755
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for your work so far. Should this mr bump the version even more to the current `2.16.0` or should one open a new mr for that?
+@vcunat I think there might be a missing c-include somewhere for x86_64-darwin. But my question is how does it work on aarch64-darwin and where is it called from?
