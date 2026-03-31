@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Tue, 31 Mar 2026 08:10:42 +0000
-Message-ID: <504935.c4160739802@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: 2.4.3 -> 2.4.4
+Date: Tue, 31 Mar 2026 08:13:04 +0000
+Message-ID: <504855.merged.1774944784@nixpkgs.nixlore.dev>
+In-Reply-To: <504855@nixpkgs.nixlore.dev>
+References: <504855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4160739802
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504855
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the `electron` team, we just bumped the default version to electron 41, I'm not aware of any release blockers.
+Merged into staging as 89dba5626a467a0bfbfd0a62c3fb19db42cceb38.
