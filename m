@@ -1,48 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] coqPackages_9_1: enable aac-tactics, rewriter, unicoq, and mtac2
-Date: Tue, 31 Mar 2026 19:44:43 +0000
-Message-ID: <505435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] coqPackages.aac-tactics: enable for Coq > 9.0
+Date: Tue, 31 Mar 2026 19:44:44 +0000
+Message-ID: <505435.patch.d105a30b8c59@nixpkgs.nixlore.dev>
+In-Reply-To: <505435@nixpkgs.nixlore.dev>
+References: <505435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505435/commits/d105a30b8c597a1a4725a08ffbf96dd1a24c8a2f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested: https://github.com/rocq-community/coq-nix-toolbox/pull/449
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505435
-base-commit: bc0296cdeac78e798b89455664ef7c74e8f61f01
+ pkgs/development/coq-modules/aac-tactics/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
+index 46e8948abab1..3eef4aefd59c 100644
+--- a/pkgs/development/coq-modules/aac-tactics/default.nix
++++ b/pkgs/development/coq-modules/aac-tactics/default.nix
+@@ -36,7 +36,7 @@ mkCoqDerivation {
+ 
+     lib.switch coq.coq-version [
+       {
+-        case = "9.0";
++        case = lib.versions.isGe "9.0";
+         out = "9.0.0";
+       }
+       {
