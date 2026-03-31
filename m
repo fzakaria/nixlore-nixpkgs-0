@@ -1,63 +1,50 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix builds cannot be done as an unpriviliged user within NixOS tests
-Date: Tue, 31 Mar 2026 16:14:41 +0000
-Message-ID: <505137.c4163802309@nixpkgs.nixlore.dev>
-In-Reply-To: <505137@nixpkgs.nixlore.dev>
-References: <505137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mitogen: 0.3.44 -> 0.3.45
+Date: Tue, 31 Mar 2026 16:16:50 +0000
+Message-ID: <505393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505137#issuecomment-4163802309
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @winterqt i am not sure if i am completely off now, but it looks like the problem is we are creating the `result` symlink in a folder without write permissions.
+Diff: https://github.com/mitogen-hq/mitogen/compare/v0.3.44...v0.3.45
 
-When i run the test like this:
+Changelog: https://github.com/mitogen-hq/mitogen/blob/v0.3.45/docs/changelog.rst
 
-```python
-        machine.wait_for_unit("multi-user.target")
-        machine.copy_from_host("${src}", "/home/alice/foo")
-        print(machine.succeed("chown -R alice /home/alice/foo && ls -lahR /home/alice"))
-        machine.succeed("runuser - alice -c 'touch /home/alice/foo/lol'")
-```
+## Things done
 
-i get a similar error:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```console
-machine: must succeed: chown -R alice /home/alice/foo && ls -lahR /home/alice
-...
-/home/alice:
-total 12K
-drwx------ 3 alice users 4.0K Mar 31 16:09 .
-drwxr-xr-x 3 root  root  4.0K Mar 31 16:09 ..
-dr-xr-xr-x 2 alice root  4.0K Mar 31 16:09 foo
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-/home/alice/foo:
-total 12K
-dr-xr-xr-x 2 alice root  4.0K Mar 31 16:09 .
-drwx------ 3 alice users 4.0K Mar 31 16:09 ..
--r--r--r-- 1 alice root   126 Mar 31 16:09 meow.nix
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-machine: must succeed: runuser - alice -c 'touch /home/alice/foo/lol'
-...
-machine # touch: cannot touch '/home/alice/foo/lol': Permission denied
-```
-
-Looking at the perms in the `foo` folder it is not surprising that we can't create a file there regardless of the owner, or am i missing something?
-
-we don't need a integration test for this:
-
-```console
-$ mkdir test
-$ chmod 555 test
-$ touch test/lol
-touch: cannot touch 'test/lol': Permission denied
-$ ll test
-total 8
-4 dr-xr-xr-x  2 tfc users 4096 Mar 31 16:12 .
-4 drwxr-xr-x 13 tfc users 4096 Mar 31 16:12 ..
-```
-
-please bear with me if i got something *completely* wrong.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505393
+base-commit: 59d747730f32b0316ffc280054d3b96b42d734e5
