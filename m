@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code-acp: 0.16.1 -> 0.21.0, rename to claude-agent-acp
-Date: Tue, 31 Mar 2026 13:29:41 +0000
-Message-ID: <499357.rc3015928265@nixpkgs.nixlore.dev>
-In-Reply-To: <499357.rc2983627716@nixpkgs.nixlore.dev>
-References: <499357@nixpkgs.nixlore.dev> <499357.rc2983627716@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 13:36:10 +0000
+Message-ID: <499357.c4162702712@nixpkgs.nixlore.dev>
+In-Reply-To: <499357@nixpkgs.nixlore.dev>
+References: <499357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499357#discussion_r3015928265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499357#issuecomment-4162702712
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-> @@ -78,6 +78,7 @@ mapAliases {
->    "@webassemblyjs/wast-refmt-1.11.1" = pkgs.wast-refmt; # Added 2025-11-06
->    "@withgraphite/graphite-cli" = pkgs.graphite-cli; # added 2024-01-25
->    "@yaegassy/coc-nginx" = pkgs.coc-nginx; # Added 2025-11-08
-> +  "@zed-industries/claude-code-acp" = pkgs.claude-agent-acp; # Added 2026-03-12
+@nbdd0121 https://github.com/NixOS/nixpkgs/pull/505353
 
-In context of https://github.com/NixOS/nixpkgs/pull/499357#issuecomment-4157842436 I am pretty sure I parsed that alias as the alias for the previous, renamed package.
+I do not think include renames in release notes, especially since they show up warnAlias, otherwise we would add a lot of noise there.
