@@ -1,53 +1,44 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
-Date: Tue, 31 Mar 2026 19:28:13 +0000
-Message-ID: <505122.rc3017890830@nixpkgs.nixlore.dev>
-In-Reply-To: <505122.rc3017282435@nixpkgs.nixlore.dev>
-References: <505122@nixpkgs.nixlore.dev> <505122.rc3017282435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: patch quic-go
+Date: Tue, 31 Mar 2026 19:30:53 +0000
+Message-ID: <505431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#discussion_r3017890830
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505431
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -5563,9 +6132,13 @@ final: prev: {
-> [...]
-> -        description = "An XML Parser written entirely in Lua that works for Lua 5.1+";
->          maintainers = with lib.maintainers; [ teto ];
->          license.fullName = "MIT";
-> +        description = "An XML Parser written entirely in Lua that works for Lua 5.1+";
-> +        longDescription = ''
-> +          Enables parsing a XML string into a Lua Table and
-> +             converting a Lua Table to an XML string.
-> +        '';
+Apply upstream patch from quic-go/quic-go#5462 to handle QUIC change in Go 1.26.
 
-The indentation is weird because of how Lua parses `[[ ]]` multi line strings.
-To avoid indentation, they need to be written as:
+Fixes #502836.
 
-```lua
-{
-  detailed = [[
-This is
-a multiline
-string that avoids indentation
-between lines
-  ]],
-}
-```
+## Things done
 
-Many rockspecs (e.g. [ldoc](https://luarocks.org/manifests/lunarmodules/ldoc-1.5.0-1.rockspec)) don't indent text in multi-line strings correctly:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```lua
-{
-  detailed = [[
-      This will 
-      result in extra indentation
-      before each line
-    ]],
-}
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-luarocks-nix could potentially work around this with a `detailed:gsub("%s+", " ")`.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505431
+base-commit: 7f3197dbefb3bd09599db6d67dec833bb8b873b2
