@@ -1,17 +1,56 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mumble: 1.5.939 -> 1.6.0-alpha2
-Date: Tue, 31 Mar 2026 09:03:38 +0000
-Message-ID: <495932.c4161055634@nixpkgs.nixlore.dev>
-In-Reply-To: <495932@nixpkgs.nixlore.dev>
-References: <495932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: use sdl3 directly; fix Darwin build
+Date: Tue, 31 Mar 2026 10:10:58 +0000
+Message-ID: <495586.c4161480514@nixpkgs.nixlore.dev>
+In-Reply-To: <495586@nixpkgs.nixlore.dev>
+References: <495586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495932#issuecomment-4161055634
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495586#issuecomment-4161480514
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hangs indefinitely on exit, doesn't matter whether I start it from the UI or the shell. I've appended logs and stack traces of this - please let me know how I can provide better info to pin this down.
-[hang-logs.txt](https://github.com/user-attachments/files/26372905/hang-logs.txt)
-[stack-trace.txt](https://github.com/user-attachments/files/26372907/stack-trace.txt)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495586`
+Commit: `e421e1d99a93c21e67bc0025c677bebc9a4e4189`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- mame
+- mame-tools (mame-tools.tools, mame.tools)
+- tochd
+- tochd.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+mame
+<pre>Compiling src/mame/acorn/bbcb.cpp...
+Compiling src/mame/acorn/bbcbp.cpp...
+Compiling src/mame/acorn/bbcm.cpp...
+Compiling src/mame/act/victor9k_hdc.cpp...
+Compiling src/mame/acorn/bbcmc.cpp...
+Archiving liballiedleisure.a...
+Compiling src/mame/acorn/belatra.cpp...
+Archiving libadp.a...
+Compiling src/mame/acorn/cms.cpp...
+Compiling src/mame/acorn/electron.cpp...
+Compiling src/mame/act/victor9k_kb.cpp...
+Compiling src/mame/acorn/electron_ula.cpp...
+Compiling src/mame/acorn/ertictac.cpp...
+Compiling src/mame/acorn/eurocube.cpp...
+Compiling src/mame/acorn/reutapm.cpp...
+Archiving libact.a...
+Compiling src/mame/acorn/riscpc.cpp...
+Compiling src/mame/acorn/ssfindo.cpp...
+Archiving libacorn.a...
+make: *** [makefile:1240: linux_x64] Error 2</pre>
