@@ -1,58 +1,28 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] orca-slicer: pick patch to remove unused ilmbase dependency
-Date: Tue, 31 Mar 2026 21:31:33 +0000
-Message-ID: <505471.patch.5d22f4353623@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] prusa-slicer: pick patch to drop unused ilmbase dependency
+Date: Tue, 31 Mar 2026 21:31:34 +0000
+Message-ID: <505471.patch.4b93e4aacf98@nixpkgs.nixlore.dev>
 In-Reply-To: <505471@nixpkgs.nixlore.dev>
 References: <505471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505471/commits/5d22f4353623d601f9da279dff20a9777c17553e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505471/commits/4b93e4aacf980a2d999b01d03a5bd5e0d29751de
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orca-slicer/package.nix       |  5 ++-
- .../or/orca-slicer/patches/no-ilmbase.patch   | 38 +++++++++++++++++++
- 2 files changed, 41 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/or/orca-slicer/patches/no-ilmbase.patch
+ pkgs/by-name/pr/prusa-slicer/no-ilmbase.patch | 38 +++++++++++++++++++
+ pkgs/by-name/pr/prusa-slicer/package.nix      |  4 +-
+ 2 files changed, 40 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prusa-slicer/no-ilmbase.patch
 
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index 36e1193bc0fa..bff4abbdf27e 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -26,7 +26,6 @@
-   gtest,
-   gtk3,
-   hicolor-icon-theme,
--  ilmbase,
-   libsecret,
-   libpng,
-   mpfr,
-@@ -111,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gst_all_1.gst-plugins-good
-     gtk3
-     hicolor-icon-theme
--    ilmbase
-     libsecret
-     libpng
-     mpfr
-@@ -141,6 +139,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/SoftFever/OrcaSlicer/commit/d10a06ae11089cd1f63705e87f558e9392f7a167.patch";
-       hash = "sha256-t4own5AwPsLYBsGA15id5IH1ngM0NSuWdFsrxMRXmTk=";
-     })
-+
-+    # Pick https://github.com/prusa3d/PrusaSlicer/pull/14207 to remove unused and insecure ilmbase dependency
-+    ./patches/no-ilmbase.patch
-   ];
- 
-   doCheck = true;
-diff --git a/pkgs/by-name/or/orca-slicer/patches/no-ilmbase.patch b/pkgs/by-name/or/orca-slicer/patches/no-ilmbase.patch
+diff --git a/pkgs/by-name/pr/prusa-slicer/no-ilmbase.patch b/pkgs/by-name/pr/prusa-slicer/no-ilmbase.patch
 new file mode 100644
 index 000000000000..2d9cdec4e053
 --- /dev/null
-+++ b/pkgs/by-name/or/orca-slicer/patches/no-ilmbase.patch
++++ b/pkgs/by-name/pr/prusa-slicer/no-ilmbase.patch
 @@ -0,0 +1,38 @@
 +diff --git a/cmake/modules/FindOpenVDB.cmake b/cmake/modules/FindOpenVDB.cmake
 +index 4fde5fa4a75..b62813fa663 100644
@@ -92,3 +62,32 @@ index 000000000000..2d9cdec4e053
 + )
 + 
 + set(_OPENVDB_DEFINITIONS)
+diff --git a/pkgs/by-name/pr/prusa-slicer/package.nix b/pkgs/by-name/pr/prusa-slicer/package.nix
+index 39e2840dcf07..d79c2a7b63e3 100644
+--- a/pkgs/by-name/pr/prusa-slicer/package.nix
++++ b/pkgs/by-name/pr/prusa-slicer/package.nix
+@@ -19,7 +19,6 @@
+   gmp,
+   gtk3,
+   hicolor-icon-theme,
+-  ilmbase,
+   libpng,
+   mpfr,
+   nanosvg,
+@@ -78,6 +77,8 @@ clangStdenv.mkDerivation (finalAttrs: {
+     # https://github.com/NixOS/nixpkgs/issues/415703
+     # https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/merge_requests/5
+     ./allow_wayland.patch
++    # Pick https://github.com/prusa3d/PrusaSlicer/pull/14207 to remove unused and insecure ilmbase dependency
++    ./no-ilmbase.patch
+   ];
+ 
+   # (not applicable to super-slicer fork)
+@@ -119,7 +120,6 @@ clangStdenv.mkDerivation (finalAttrs: {
+     gmp
+     gtk3
+     hicolor-icon-theme
+-    ilmbase
+     libpng
+     mpfr
+     nanosvg-fltk
