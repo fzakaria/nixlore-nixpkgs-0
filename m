@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.47.1 -> 1.47.2
+Subject: Re: [PATCH 0/1] snakefmt: 0.11.5 -> 1.0.0
 Date: Tue, 31 Mar 2026 20:20:12 +0000
-Message-ID: <505168.merged.1774988412@nixpkgs.nixlore.dev>
-In-Reply-To: <505168@nixpkgs.nixlore.dev>
-References: <505168@nixpkgs.nixlore.dev>
+Message-ID: <505241.merged.1774988412@nixpkgs.nixlore.dev>
+In-Reply-To: <505241@nixpkgs.nixlore.dev>
+References: <505241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505241
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e6d740e4f36e043b3951ee0ab995486067f64aa.
+Merged into master as eaf4cbff33c5c968acd7e700967eafbc1475b2a3.
