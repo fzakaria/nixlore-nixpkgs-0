@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {forgejo,forgejo-lts,forgejo-runner}: Use stdenvNoCC instead of stdenv
-Date: Tue, 31 Mar 2026 15:00:44 +0000
-Message-ID: <505358.c4163307736@nixpkgs.nixlore.dev>
-In-Reply-To: <505358@nixpkgs.nixlore.dev>
-References: <505358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: switch to npx tsgo to avoid version mismatch
+Date: Tue, 31 Mar 2026 15:01:51 +0000
+Message-ID: <505279.c4163314757@nixpkgs.nixlore.dev>
+In-Reply-To: <505279@nixpkgs.nixlore.dev>
+References: <505279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505358#issuecomment-4163307736
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505279#issuecomment-4163314757
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the benefit here? Closure size?
+Built and working as expected here as well.
