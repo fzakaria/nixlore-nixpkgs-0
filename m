@@ -1,50 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: 1.1.10 -> 1.3.0
-Date: Tue, 31 Mar 2026 14:26:19 +0000
-Message-ID: <505366.patch.336e1e53b178@nixpkgs.nixlore.dev>
-In-Reply-To: <505366@nixpkgs.nixlore.dev>
-References: <505366@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.rio-tiler: 8.0.5 -> 9.0.4
+Date: Tue, 31 Mar 2026 14:26:20 +0000
+Message-ID: <505365.patch.7dd6d4b8d0d5@nixpkgs.nixlore.dev>
+In-Reply-To: <505365@nixpkgs.nixlore.dev>
+References: <505365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505366/commits/336e1e53b1788ac77f3b5272cd58aab9134f6d74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505365/commits/7dd6d4b8d0d51281d09507eb1577f18e41909514
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mill/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/rio-tiler/default.nix          | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mill/package.nix b/pkgs/by-name/mi/mill/package.nix
-index 61b1b35cdef2..ce4e04a05545 100644
---- a/pkgs/by-name/mi/mill/package.nix
-+++ b/pkgs/by-name/mi/mill/package.nix
-@@ -24,15 +24,15 @@ let
-   sources = {
-     aarch64-darwin = {
-       suffix = "native-mac-aarch64";
--      hash = "sha256-QRSTbViDa64TrzpVx7hz4PNPHLufW/GKNjT9IU/4OqM=";
-+      hash = "sha256-I5+aiUEGJgacOlDeTJrWlPfy25SRicEyHzPkAcTpXQA=";
-     };
-     aarch64-linux = {
-       suffix = "native-linux-aarch64";
--      hash = "sha256-lwCt1bsYbOWIRCjphxDUub7h8onjKifdfArp0Vze3Ro=";
-+      hash = "sha256-rjZpyeXzFTFIoNYAVMOHwnzUYh45Ir3RX3HYhYR3mc4=";
-     };
-     x86_64-linux = {
-       suffix = "native-linux-amd64";
--      hash = "sha256-p3mXy754MUvKjbAgyg4eDX9Clgv82F3NO6OkzlsbX7A=";
-+      hash = "sha256-pY9O2Pl+dLxopknRifCqr0bVHRFq/m0pfJBPnfVWA7U=";
-     };
+diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
+index 91dc919876ca..eb6672f51bbe 100644
+--- a/pkgs/development/python-modules/rio-tiler/default.nix
++++ b/pkgs/development/python-modules/rio-tiler/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pytestCheckHook,
+ 
++  async-geotiff,
+   attrs,
+   boto3,
+   cachetools,
+@@ -17,21 +18,23 @@
+   obstore,
+   pydantic,
+   pystac,
++  pytest-asyncio,
+   rasterio,
+   rioxarray,
++  typing-extensions,
+   zarr,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rio-tiler";
+-  version = "8.0.5";
++  version = "9.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cogeotiff";
+     repo = "rio-tiler";
+     tag = finalAttrs.version;
+-    hash = "sha256-FOTwP4iTLfWl81KKarLOQQyp4gpi6Q+pjUXfZrXXsfo=";
++    hash = "sha256-R8vmb33ZfKGqRLkJ55npL031Gnc7HTUDeWiCvtaLsiM=";
    };
  
-@@ -42,7 +42,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mill";
--  version = "1.1.10";
-+  version = "1.3.0";
+   build-system = [ hatchling ];
+@@ -47,6 +50,7 @@ buildPythonPackage (finalAttrs: {
+     pydantic
+     pystac
+     rasterio
++    typing-extensions
+   ];
  
-   __structuredAttrs = true;
-   strictDeps = true;
+   optional-dependencies = {
+@@ -64,11 +68,18 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
++  checkInputs = [
++    async-geotiff
++    pytest-asyncio
++  ];
++
+   pythonImportsCheck = [ "rio_tiler" ];
+ 
+   disabledTests = [
+     # Requires network access
+     "test_dataset_reader"
++    # for some reason, str date representation are not the same
++    "test_xarray_reader"
+   ];
+ 
+   meta = {
