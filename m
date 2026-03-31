@@ -1,15 +1,27 @@
-From: "nomadium" <nomadium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensbi: 1.6 -> 1.8.1
-Date: Tue, 31 Mar 2026 15:03:39 +0000
-Message-ID: <499649.c4163327653@nixpkgs.nixlore.dev>
-In-Reply-To: <499649@nixpkgs.nixlore.dev>
-References: <499649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
+Date: Tue, 31 Mar 2026 16:19:48 +0000
+Message-ID: <499988.rc3016951593@nixpkgs.nixlore.dev>
+In-Reply-To: <499988.rc2991641248@nixpkgs.nixlore.dev>
+References: <499988@nixpkgs.nixlore.dev> <499988.rc2991641248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499649#issuecomment-4163327653
-X-GitHub-Login: nomadium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#discussion_r3016951593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dramforever  @NickCao  is there anything I can do on my end to make this change easier to review and merge?
+> diff --git a/nixos/modules/services/hardware/framework-control.nix b/nixos/modules/services/hardware/framework-control.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+> +        NoNewPrivileges = true;
+> +        PrivateTmp = true;
+> +      };
+
+That is probably the one that works the least as we need some permissions to talk to hardware. Also PrivateDevices probably will not work.
