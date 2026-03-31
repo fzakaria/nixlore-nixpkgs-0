@@ -1,34 +1,45 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.anthropic.claude-code: 2.1.87 -> 2.1.88
-Date: Tue, 31 Mar 2026 06:43:43 +0000
-Message-ID: <505202.patch.44e15c7c8aee@nixpkgs.nixlore.dev>
-In-Reply-To: <505202@nixpkgs.nixlore.dev>
-References: <505202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turingdb: 1.23 -> 1.26
+Date: Tue, 31 Mar 2026 06:45:08 +0000
+Message-ID: <505196.c4160319331@nixpkgs.nixlore.dev>
+In-Reply-To: <505196@nixpkgs.nixlore.dev>
+References: <505196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505202/commits/44e15c7c8aeea71c0dd58472e36cc2cf9a5e7bf4
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505196#issuecomment-4160319331
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 15a9f00ed76f..2b2bc7dea170 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.87";
--    hash = "sha256-0brafiNuo6wRGWlGAOax3My9CrGKiGpDjFswuHFWt4M=";
-+    version = "2.1.88";
-+    hash = "sha256-iFH8siufDTje1zihRMqb/5CCYo5YHHdCZcuk8Hrj4Uk=";
-   };
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505196`
+Commit: [`30e184cd60db866603309569f061facb067ee19f`](https://github.com/NixOS/nixpkgs/commit/30e184cd60db866603309569f061facb067ee19f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e184cd60db866603309569f061facb067ee19f..pull/505196/head))
+Merge: [`ff2a8a8ff95e28b72cb48d5f29cf26f20a730bab`](https://github.com/NixOS/nixpkgs/commit/ff2a8a8ff95e28b72cb48d5f29cf26f20a730bab)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23783122969
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turingdb
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- turingdb
