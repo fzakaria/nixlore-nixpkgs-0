@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
-Date: Tue, 31 Mar 2026 20:32:32 +0000
-Message-ID: <505122.c4165333167@nixpkgs.nixlore.dev>
-In-Reply-To: <505122@nixpkgs.nixlore.dev>
-References: <505122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.276.0 -> 0.277.0
+Date: Tue, 31 Mar 2026 20:33:20 +0000
+Message-ID: <505133.r4039998840@nixpkgs.nixlore.dev>
+In-Reply-To: <505133@nixpkgs.nixlore.dev>
+References: <505133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#issuecomment-4165333167
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505133#pullrequestreview-4039998840
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool let's go then !
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
