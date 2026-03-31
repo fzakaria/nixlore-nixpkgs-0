@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenSC: `sc_compacttlv_find_tag` can return out-of-bounds pointers
-Date: Tue, 31 Mar 2026 11:52:28 +0000
-Message-ID: <505299@nixpkgs.nixlore.dev>
+Subject: FreeRDP: H.264 YUV Buffer Dimension Desync - Heap OOB Write
+Date: Tue, 31 Mar 2026 11:52:30 +0000
+Message-ID: <505300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505300
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-66038](https://nvd.nist.gov/vuln/detail/CVE-2025-66038)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0858)
-- affected package maintainers: cc @michaeladler
+- [CVE-2026-33986](https://nvd.nist.gov/vuln/detail/CVE-2026-33986)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0859)
+- affected package maintainers: cc @peterhoeg
 
 ## Description
 
-OpenSC is an open source smart card tools and middleware. Prior to version 0.27.0, sc_compacttlv_find_tag searches a compact-TLV buffer for a given tag. In compact-TLV, a single byte encodes the tag (high nibble) and value length (low nibble). With a 1-byte buffer {0x0A}, the encoded element claims tag=0 and length=10 but no value bytes follow. Calling sc_compacttlv_find_tag with search tag 0x00 returns a pointer equal to buf+1 and outlen=10 without verifying that the claimed value length fits within the remaining buffer. In cases where the sc_compacttlv_find_tag is provided untrusted data (such as being read from cards/files), attackers may be able to influence it to return out-of-bounds pointers leading to downstream memory corruption when subsequent code tries to dereference the pointer. This issue has been patched in version 0.27.0.
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to version 3.24.2, in yuv_ensure_buffer() in libfreerdp/codec/h264.c, h264->width and h264->height are updated before the reallocation loop. If any winpr_aligned_recalloc() call fails, the function returns FALSE but width/height are already inflated. This issue has been patched in version 3.24.2.
 
-**3.9 LOW** | CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Physical (P)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `opensc` (0.26.1@nixos-25.11, 0.26.1@nixos-unstable)
+- `freerdp` (3.23.0@nixos-25.11, 3.24.1@nixos-unstable)
 
 ## Additional comment
 ```
-https://github.com/OpenSC/OpenSC/security/advisories/GHSA-72x5-fwjx-2459
+https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h6qw-wxvm-hf97
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505299
+GitHub: https://github.com/NixOS/nixpkgs/issues/505300
