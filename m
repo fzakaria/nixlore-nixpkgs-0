@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-iam-logging: 1.6.0 -> 1.7.0
-Date: Tue, 31 Mar 2026 09:07:26 +0000
-Message-ID: <505239.patch.378d871195d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-iam-logging: migrate to finalAttrs
+Date: Tue, 31 Mar 2026 09:07:27 +0000
+Message-ID: <505239.patch.2905adf0111c@nixpkgs.nixlore.dev>
 In-Reply-To: <505239@nixpkgs.nixlore.dev>
 References: <505239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505239/commits/378d871195d00e6dc2ee8d03f74e7c2e403c41e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505239/commits/2905adf0111c574eeafc8dda64aa9d08ba094b98
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-iam-logging/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-iam-logging/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-index 5cbf3cb10687..41d379d73cd7 100644
+index 41d379d73cd7..3f74f8e0efce 100644
 --- a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-@@ -14,13 +14,13 @@
+@@ -12,14 +12,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "google-cloud-iam-logging";
--  version = "1.6.0";
-+  version = "1.7.0";
+   version = "1.7.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "google_cloud_iam_logging";
-     inherit version;
--    hash = "sha256-/D0OLN0NsthrbamI9Sc0SOoCenSEHdezVNjn1OFenIA=";
-+    hash = "sha256-p0PEXDzdq+DX88rW7mN9FBK7Nkhi01xubH+qeECr1d4=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-p0PEXDzdq+DX88rW7mN9FBK7Nkhi01xubH+qeECr1d4=";
    };
  
-   build-system = [ setuptools ];
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "IAM Service Logging client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-iam-logging";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-iam-logging-v${version}/packages/google-cloud-iam-logging/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-iam-logging-v${finalAttrs.version}/packages/google-cloud-iam-logging/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
