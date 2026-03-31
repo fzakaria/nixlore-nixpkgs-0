@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: 1.13.0 -> 1.14.0
-Date: Tue, 31 Mar 2026 18:32:19 +0000
-Message-ID: <505207.merged.1774981939@nixpkgs.nixlore.dev>
-In-Reply-To: <505207@nixpkgs.nixlore.dev>
-References: <505207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2025.3.5 -> 2026.1
+Date: Tue, 31 Mar 2026 18:35:49 +0000
+Message-ID: <505409.merged.1774982149@nixpkgs.nixlore.dev>
+In-Reply-To: <505409@nixpkgs.nixlore.dev>
+References: <505409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505207
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505409
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4da61dbac8d227ee85e3836ccbbeb3b98c26e6f.
+Merged into master as 63c9c824aab81c3d077e42d29c6175cea44c2b02.
