@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] color-transformation-language: drop unused ilmbase dependency
-Date: Tue, 31 Mar 2026 19:00:30 +0000
-Message-ID: <505423.patch.82c198935670@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] darktable: drop unused ilmbase dependency
+Date: Tue, 31 Mar 2026 19:00:31 +0000
+Message-ID: <505423.patch.fa8f163d5020@nixpkgs.nixlore.dev>
 In-Reply-To: <505423@nixpkgs.nixlore.dev>
 References: <505423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/82c198935670413787d11f130091ef514327f8ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505423/commits/fa8f163d50204115eb03ef953c652ac04af6e7a5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Uses OpenEXR 3, which doesn't need it.
 
-(cherry picked from commit f3a756f86b5d2d2a1c1e64ad3d9d185712274606)
+(cherry picked from commit a44614f0664dad545dec748707af106c05fd22aa)
 ---
- pkgs/by-name/co/color-transformation-language/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/da/darktable/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/color-transformation-language/package.nix b/pkgs/by-name/co/color-transformation-language/package.nix
-index 1fd5403142c9..24e1651244b9 100644
---- a/pkgs/by-name/co/color-transformation-language/package.nix
-+++ b/pkgs/by-name/co/color-transformation-language/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index ebd9a93d58c1..7bf066b63ce9 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -27,7 +27,6 @@
+   graphicsmagick,
+   gtk3,
+   icu,
 -  ilmbase,
-   openexr,
-   libtiff,
-   aces-container,
-@@ -22,7 +21,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
+   isocodes,
+   jasper,
+   json-glib,
+@@ -112,7 +111,6 @@ stdenv.mkDerivation rec {
+     graphicsmagick
+     gtk3
+     icu
 -    ilmbase
-     openexr
-     libtiff
-     aces-container
+     isocodes
+     jasper
+     json-glib
+@@ -120,7 +118,7 @@ stdenv.mkDerivation rec {
+     lensfun
+     lerc
+     libaom
+-    #libavif # TODO re-enable once cmake files are fixed (#425306)
++    libavif
+     libdatrie
+     libepoxy
+     libexif
