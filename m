@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.f5networks_bigip: 1.25.1 -> 1.26.0
-Date: Tue, 31 Mar 2026 16:09:46 +0000
-Message-ID: <505390.patch.23fcdca31f03@nixpkgs.nixlore.dev>
-In-Reply-To: <505390@nixpkgs.nixlore.dev>
-References: <505390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {forgejo,forgejo-lts,forgejo-runner}: Use stdenvNoCC instead of stdenv
+Date: Tue, 31 Mar 2026 16:10:26 +0000
+Message-ID: <505358.c4163773015@nixpkgs.nixlore.dev>
+In-Reply-To: <505358@nixpkgs.nixlore.dev>
+References: <505358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505390/commits/23fcdca31f03a2527a0bb40e84f7109c2f4e41fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505358#issuecomment-4163773015
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 44916dd4f2fe..564111f1a847 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -391,11 +391,11 @@
-     "vendorHash": null
-   },
-   "f5networks_bigip": {
--    "hash": "sha256-L/qV8Ff5UhRs6r+jadBUkofLcxggBq96gCpkk0Tv3k8=",
-+    "hash": "sha256-+/YCeCJKeETCewktWc749/GILooNsxyGz3bXOeIDga8=",
-     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
-     "owner": "F5Networks",
-     "repo": "terraform-provider-bigip",
--    "rev": "v1.25.1",
-+    "rev": "v1.26.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Correct, it does not. If it did, it would cause a rebuild, but this PR has zero rebuilds.
