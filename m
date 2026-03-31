@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.45 -> 2.21.64
-Date: Tue, 31 Mar 2026 01:44:49 +0000
-Message-ID: <504980.c4159241384@nixpkgs.nixlore.dev>
-In-Reply-To: <504980@nixpkgs.nixlore.dev>
-References: <504980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cyrus-imapd: 3.12.1 -> 3.12.2
+Date: Tue, 31 Mar 2026 01:44:51 +0000
+Message-ID: <504986.c4159241591@nixpkgs.nixlore.dev>
+In-Reply-To: <504986@nixpkgs.nixlore.dev>
+References: <504986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504980#issuecomment-4159241384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504986#issuecomment-4159241591
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
