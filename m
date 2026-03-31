@@ -1,49 +1,100 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arnis: init at 2.6.0
-Date: Tue, 31 Mar 2026 01:36:44 +0000
-Message-ID: <505157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arnis: init at 2.6.0
+Date: Tue, 31 Mar 2026 01:36:45 +0000
+Message-ID: <505157.patch.8138e69f7f37@nixpkgs.nixlore.dev>
+In-Reply-To: <505157@nixpkgs.nixlore.dev>
+References: <505157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505157/commits/8138e69f7f379ac3c8fca11014161f09b27d5cda
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/louis-e/arnis
-Generate any location from the real world in Minecraft Java Edition with a high level of detail.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505157
-base-commit: 33d37b339dba37885ea13a77f01576af358791fb
+ pkgs/by-name/ar/arnis/package.nix | 75 +++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/ar/arnis/package.nix
+
+diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
+new file mode 100644
+index 000000000000..2ad0ce398089
+--- /dev/null
++++ b/pkgs/by-name/ar/arnis/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cargo-tauri,
++  wrapGAppsHook4,
++  webkitgtk_4_1,
++  pkg-config,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "arnis";
++  version = "2.6.0";
++
++  src = fetchFromGitHub {
++    owner = "louis-e";
++    repo = "arnis";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FO/8cQkw6CZWMjWgjx0/2KbfnYgIbHHWdgc4c5t4AEk=";
++  };
++
++  cargoHash = "sha256-R7dW2/7UInK3yLz5YHb6UYhLukPrv8NZ8lRYhQwsiMw=";
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    wrapGAppsHook4
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    webkitgtk_4_1
++  ];
++
++  checkFlags = [
++    # Fail to run in sandbox environment
++    "--skip=map_transformation::translate::translator::tests::test_translate_by_vector"
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram =
++    let
++      binSubdirectory =
++        if stdenv.hostPlatform.isLinux then
++          "bin"
++        else if stdenv.hostPlatform.isDarwin then
++          "Applications/Arnis.app/Contents/MacOS"
++        else
++          throw "Unsuported system";
++    in
++    "${placeholder "out"}/${binSubdirectory}/arnis";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Real world location generator for Minecraft Java Edition";
++    longDescription = ''
++      Open source project written in Rust generates any chosen location from
++      the real world in Minecraft Java Edition with a high level of detail.
++    '';
++    homepage = "https://github.com/louis-e/arnis";
++    changelog = "https://github.com/louis-e/arnis/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    inherit (cargo-tauri.hook.meta) platforms;
++    maintainers = with lib.maintainers; [ nartsiss ];
++    mainProgram = "arnis";
++  };
++})
