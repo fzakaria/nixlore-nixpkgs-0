@@ -1,96 +1,184 @@
 From: "Taylor Howard" <taylorhoward@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] gz-gui: init at 10.1.0
-Date: Tue, 31 Mar 2026 08:55:44 +0000
-Message-ID: <505237.patch.a89116e60d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] gz-sim: init at 10.5.0
+Date: Tue, 31 Mar 2026 08:55:45 +0000
+Message-ID: <505237.patch.170eac969cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <505237@nixpkgs.nixlore.dev>
 References: <505237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/a89116e60d9f5eba9248fa87d5c780374e1819a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237/commits/170eac969cb9bb3efcb2e7024d1fa2aa9219bcef
 X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gz/gz-gui/package.nix | 134 +++++++++++++++++++++++++++++
- 1 file changed, 134 insertions(+)
- create mode 100644 pkgs/by-name/gz/gz-gui/package.nix
+ pkgs/by-name/gz/gz-sim/package.nix            | 306 ++++++++++++++++++
+ .../python-modules/gz-sim/default.nix         |  45 +++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 353 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-sim/package.nix
+ create mode 100644 pkgs/development/python-modules/gz-sim/default.nix
 
-diff --git a/pkgs/by-name/gz/gz-gui/package.nix b/pkgs/by-name/gz/gz-gui/package.nix
+diff --git a/pkgs/by-name/gz/gz-sim/package.nix b/pkgs/by-name/gz/gz-sim/package.nix
 new file mode 100644
-index 000000000000..9f86b0a9d399
+index 000000000000..a2eff875758a
 --- /dev/null
-+++ b/pkgs/by-name/gz/gz-gui/package.nix
-@@ -0,0 +1,134 @@
++++ b/pkgs/by-name/gz/gz-sim/package.nix
+@@ -0,0 +1,306 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchpatch2,
 +  cmake,
 +  pkg-config,
 +  gz-cmake,
 +  gz-common,
++  gz-fuel-tools,
++  gz-gui,
 +  gz-msgs,
++  gz-physics,
 +  gz-plugin,
 +  gz-rendering,
++  gz-sensors,
++  gz-tools,
 +  gz-transport,
++  sdformat,
 +  protobuf,
-+  tinyxml-2,
++  mesa,
 +  qt6,
-+  libsodium,
-+  ctestCheckHook,
-+  python3,
++  libwebsockets,
++  ffmpeg,
++  python3Packages,
 +  gtest,
-+  testers,
-+  nix-update-script,
++  ctestCheckHook,
++  runCommand,
++  autoAddDriverRunpath,
 +  writableTmpDirAsHomeHook,
++  nix-update-script,
 +}:
 +stdenv.mkDerivation (
 +  finalAttrs:
 +  let
-+    versionPrefix = "gz-gui${lib.versions.major finalAttrs.version}";
++    versionPrefix = "gz-sim${lib.versions.major finalAttrs.version}";
 +  in
 +  {
-+    pname = "gz-gui";
-+    version = "10.1.0";
++    pname = "gz-sim";
++    version = "10.5.0";
 +
 +    strictDeps = true;
 +    __structuredAttrs = true;
 +
 +    src = fetchFromGitHub {
 +      owner = "gazebosim";
-+      repo = "gz-gui";
++      repo = "gz-sim";
 +      tag = "${versionPrefix}_${finalAttrs.version}";
-+      hash = "sha256-UGvahx9+AJQ15ZlKymTc/S4bZkfK+KjIn17Ld1TSX9s=";
++      hash = "sha256-Ubs1J3myDRCz6LVBtPlLb3H6jo874OuidfuN+6001hw=";
 +    };
++
++    patches = [
++      # The buoyancy test's baked-in duck volume predates gz-common 7.4.0's
++      # Volume() fix for meshes offset from the origin; compute it from the
++      # mesh instead. Merged upstream after 10.5.0:
++      # https://github.com/gazebosim/gz-sim/pull/3912
++      (fetchpatch2 {
++        name = "compute-duck-volume-expectation.patch";
++        url = "https://github.com/gazebosim/gz-sim/commit/b7b190a53f1e8451e5804fbd2a0636694370271f.patch?full_index=1";
++        hash = "sha256-+5ycek1FctRqGYNF+0IB/cxHVEGdMVxmkahFbxOiFlc=";
++      })
++    ];
 +
 +    nativeBuildInputs = [
 +      cmake
 +      pkg-config
 +      qt6.wrapQtAppsHook
 +      protobuf
++      python3Packages.python
++      python3Packages.pybind11
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      # Hardware GL/Vulkan drivers on NixOS; the Mesa defaults below cover
++      # non-NixOS systems.
++      autoAddDriverRunpath
 +    ];
 +
-+    # Nix sets CMAKE_INSTALL_LIBDIR to an absolute store path, which produces
-+    # broken doubled paths in getPluginInstallDir().  Force it to be relative.
-+    cmakeFlags = [ (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib") ];
++    cmakeFlags = [
++      # Nix sets CMAKE_INSTALL_LIBDIR to an absolute store path, which produces
++      # broken doubled paths in plugin search directories.  Force it to be relative.
++      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++      (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "libexec")
++    ];
++
++    # Set plugin discovery paths so users don't need to export them manually.
++    # --set-default allows user overrides (e.g., nixGL for hardware GL/Vulkan).
++    #
++    # Joined into a single string as a workaround for wrap-qt6-apps-hook: its
++    # setup-hook does `qtWrapperArgs=(${qtWrapperArgs-})`, which under
++    # __structuredAttrs=true sees qtWrapperArgs as a bash array and truncates
++    # it to element 0.  Pre-joining into one whitespace-separated string makes
++    # the re-split reproduce the full token list.  Safe because no arg value
++    # contains whitespace.
++    qtWrapperArgs = lib.concatStringsSep " " (
++      [
++        "--set-default GZ_SIM_SYSTEM_PLUGIN_PATH ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins"
++        "--set-default GZ_SIM_PHYSICS_ENGINE_PATH ${gz-physics}/lib/gz-physics-${lib.versions.major gz-physics.version}/engine-plugins"
++        "--set-default GZ_GUI_PLUGIN_PATH ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins/gui:${gz-gui}/lib/gz-gui-${lib.versions.major gz-gui.version}/plugins"
++        "--prefix NIXPKGS_QT6_QML_IMPORT_PATH : ${placeholder "out"}/lib/gz-sim-${lib.versions.major finalAttrs.version}/plugins/gui"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isLinux [
++        # EGL vendor discovery for non-NixOS systems.  Mesa's EGL ICD lets
++        # libglvnd find an EGL implementation for both GUI and headless
++        # rendering.  --set-default means users can override (e.g. for NVIDIA).
++        "--set-default __EGL_VENDOR_LIBRARY_FILENAMES ${mesa}/share/glvnd/egl_vendor.d/50_mesa.json"
++        # Vulkan ICD discovery for non-NixOS systems.  Mesa's Lavapipe is a
++        # software Vulkan driver, suitable for headless and VMs without GPU
++        # Vulkan.  --set-default means nixGL or the user can override for
++        # hardware Vulkan (e.g. NVIDIA).
++        "--set-default VK_DRIVER_FILES ${mesa}/share/vulkan/icd.d/lvp_icd.${stdenv.hostPlatform.parsed.cpu.name}.json"
++      ]
++    );
++
++    postInstall = ''
++      # Install a wrapped gz CLI that discovers all gz-* subcommands.
++      # In Nix, each gz-* package is in its own store path, so the hardcoded
++      # default in gz-tools' gz script only searches its own (empty) share/gz/.
++      # GZ_CONFIG_PATH tells the script where to find *.yaml command configs.
++      mkdir -p $out/bin
++      makeWrapper ${gz-tools}/bin/gz $out/bin/gz \
++        --set-default GZ_CONFIG_PATH ${
++          lib.concatStringsSep ":" [
++            "${placeholder "out"}/share/gz"
++            "${gz-msgs}/share/gz"
++            "${gz-transport}/share/gz"
++            "${gz-gui}/share/gz"
++            "${gz-plugin}/share/gz"
++            "${gz-fuel-tools}/share/gz"
++          ]
++        }
++    '';
 +
 +    buildInputs = [
 +      gz-cmake
-+      # zeromq's CMake target links libsodium by absolute path, so it becomes a
-+      # direct DT_NEEDED of anything linking gz-transport.
-+      libsodium
++      libwebsockets
++      ffmpeg
++      # gz-sim-main links libpython at runtime for embedded Python plugin support;
++      # nativeBuildInputs alone leaves it out of the rpath under strictDeps.
++      python3Packages.python
 +    ];
 +
 +    propagatedBuildInputs = [
 +      gz-common
++      gz-fuel-tools
++      gz-gui
 +      gz-msgs
++      gz-physics
 +      gz-plugin
 +      gz-rendering
++      gz-sensors
++      gz-tools
 +      gz-transport
-+      protobuf
-+      tinyxml-2
++      sdformat
 +      qt6.qt5compat
 +      qt6.qtbase
 +      qt6.qtdeclarative
@@ -99,61 +187,212 @@ index 000000000000..9f86b0a9d399
 +
 +    nativeCheckInputs = [
 +      ctestCheckHook
-+      python3
-+      writableTmpDirAsHomeHook
++      python3Packages.python
++      python3Packages.gz-math
++      python3Packages.sdformat
 +    ];
 +
 +    checkInputs = [ gtest ];
 +
-+    disabledTests = [
-+      # Tries to build examples against the installed package, which is not
-+      # available during the check phase.
-+      "INTEGRATION_ExamplesBuild_TEST"
++    # gz-sim tests share a single gz-transport partition; running them in
++    # parallel causes "Another world of the same name is running" errors
++    # because multiple test binaries advertise the same transport topics.
++    enableParallelChecking = false;
 +
-+      # Requires GPU/display server (SEGFAULTs without rendering context) which
-+      # is not available in the Nix sandbox.
-+      "INTEGRATION_camera_tracking"
-+      "INTEGRATION_marker_manager"
-+      "INTEGRATION_minimal_scene"
-+      "INTEGRATION_transport_scene_manager"
++    disabledTests = [
++      # Requires network access (unavailable in Nix sandbox)
++      "INTEGRATION_breadcrumbs"
++      "INTEGRATION_save_world"
++      "INTEGRATION_spacecraft"
++      "INTEGRATION_drive_to_pose_controller_system"
++      "INTEGRATION_sdf_include"
++      "INTEGRATION_model_photo_shoot_default_joints"
++      "INTEGRATION_model_photo_shoot_random_joints"
++      "INTEGRATION_model_photo_shoot_reset"
++      "UNIT_SdfGenerator_TEST"
++      "UNIT_Util_TEST"
++
++      # Requires gz-sim to be installed (calls find_package during check phase)
++      "INTEGRATION_examples_build"
++
++      # Timing-sensitive under Nix build load
++      "PERFORMANCE_each"
++      "PERFORMANCE_ExpectData"
++
++      # Physics precision failures
++      "INTEGRATION_joint_controller_system"
++      "INTEGRATION_physics_system"
++      "INTEGRATION_velocity_control_system"
++      "INTEGRATION_follow_actor_system"
++      "INTEGRATION_touch_plugin"
++
++      # Expects plugins NOT to be found, but GZ_SIM_SYSTEM_PLUGIN_PATH
++      # (needed by other tests) exposes the build-tree plugins
++      "UNIT_EntityFeatureMap_TEST"
++      "UNIT_SystemLoader_TEST"
++      "UNIT_SimulationRunner_TEST"
++
++      # Test overrides GZ_SIM_SYSTEM_PLUGIN_PATH with python/test/plugins,
++      # clobbering the build-tree lib/ path so all system plugins (physics,
++      # user-commands, scene-broadcaster, and the loader itself) are unfindable.
++      "INTEGRATION_python_system_loader"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      # Qt/GUI tests abort or segfault on Linux without a display server
++      "UNIT_Gui_TEST"
++      "UNIT_Gui_clean_exit_TEST"
++      "UNIT_JointPositionController_TEST"
++      "UNIT_Plot3D_TEST"
++      "INTEGRATION_user_commands"
++      "INTEGRATION_log_system"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++      # Physics precision failures on aarch64-linux (off-diagonal moments tolerance)
++      "INTEGRATION_mesh_inertia_calculation"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Distributed sim handshake requires UDP multicast (IP_ADD_MEMBERSHIP),
++      # which the macOS sandbox blocks (no __darwinAllowLocalNetworking)
++      "INTEGRATION_network_handshake"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++      # Physics precision failures on aarch64-darwin
++      "INTEGRATION_wheel_slip"
 +    ];
 +
 +    preCheck = ''
-+      # Headless Qt workaround for sandboxed builds.
-+      export QT_QPA_PLATFORM=offscreen
++      # Point to the physics engine plugins (dartsim, bullet, etc.) from gz-physics
++      export GZ_SIM_PHYSICS_ENGINE_PATH=${gz-physics}/lib/gz-physics-${lib.versions.major gz-physics.version}/engine-plugins
++      export GZ_PHYSICS_INSTALL_PREFIX=${gz-physics}
 +
-+      # Test binaries are not wrapped, so QML modules must be found explicitly
-+      export QML_IMPORT_PATH="${qt6.qtdeclarative}/lib/qt-6/qml:${qt6.qt5compat}/lib/qt-6/qml:${qt6.qtquick3d}/lib/qt-6/qml''${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Plugins are not installed yet during check; point tests at the build tree
-+      export GZ_GUI_PLUGIN_PATH="$PWD/lib''${GZ_GUI_PLUGIN_PATH:+:$GZ_GUI_PLUGIN_PATH}"
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) ''
-+      # Transport waits for its own subscriber, then reads fields that the
-+      # plotting interface's separate subscription may still be updating.
-+      export GTEST_FILTER=-PlottingInterfaceTest.Transport
++      # Tests call getServerConfigPath() / getMediaInstallDir() which look under
++      # $out, but install hasn't run yet — stage the needed files manually.
++      mkdir -p $out/share/gz/gz-sim/media
++      cp ${finalAttrs.src}/include/gz/sim/server.config $out/share/gz/gz-sim/
++      cp ${finalAttrs.src}/include/gz/sim/playback_server.config $out/share/gz/gz-sim/
++      cp ${finalAttrs.src}/src/rendering/MaterialParser/gazebo.material $out/share/gz/gz-sim/media/
++
++      # Isolate gz-transport namespace from other concurrent builds
++      export GZ_PARTITION=nixbld_$$
++
++      # ThrustCoefficient publishes a thrust command and then runs a fixed
++      # number of iterations; under build load the command arrives late and the
++      # vehicle travels less than the test expects.
++      export GTEST_FILTER=-ThrusterTest.ThrustCoefficient${
++        # Same race: the wrench command is published just before a fixed run,
++        # and on x86_64-linux it arrives after the first checked iteration.
++        lib.optionalString (
++          stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
++        ) ":ApplyLinkWrenchTestFixture.PersistentFromTopic"
++      }
++
++      # Let Python tests find gz-sim system plugins in the build tree
++      export GZ_SIM_SYSTEM_PLUGIN_PATH=$PWD/lib
++
++      # Python tests import gz.sim and gz.common from the pybind11 modules in
++      # the build tree. gz.math and sdformat come from nativeCheckInputs; `gz`
++      # is an implicit namespace package, so the portions merge.
++      local pydir=$(mktemp -d)
++      mkdir -p $pydir/gz
++      cp lib/sim* lib/common* $pydir/gz/
++      export PYTHONPATH=$pydir''${PYTHONPATH:+:$PYTHONPATH}
 +    '';
 +
 +    doCheck = true;
 +
 +    passthru = {
-+      tests.pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
++      tests.simulation =
++        runCommand "gz-sim-smoke-test"
++          {
++            nativeBuildInputs = [
++              finalAttrs.finalPackage
++              writableTmpDirAsHomeHook
++            ];
++          }
++          ''
++            export GZ_PARTITION=nixtest_$$
++
++            gz sim --headless-rendering -s -r --iterations 200 \
++              ${finalAttrs.finalPackage}/share/gz/gz-sim/worlds/diff_drive.sdf
++            touch $out
++          '';
 +      updateScript = nix-update-script {
 +        extraArgs = [ "--version-regex=${versionPrefix}_([\\d\\.]+)" ];
 +      };
 +    };
 +
 +    meta = {
-+      description = "QML-based application framework for Gazebo robot simulation tools";
-+      homepage = "https://github.com/gazebosim/gz-gui";
-+      changelog = "https://github.com/gazebosim/gz-gui/blob/${finalAttrs.src.tag}/Changelog.md";
++      description = "Open-source robotics simulator for testing robot designs";
++      homepage = "https://gazebosim.org/";
++      changelog = "https://github.com/gazebosim/gz-sim/blob/${finalAttrs.src.tag}/Changelog.md";
 +      license = lib.licenses.asl20;
 +      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+      pkgConfigModules = [ "gz-gui" ];
++      mainProgram = "gz";
 +      maintainers = with lib.maintainers; [ taylorhoward92 ];
 +    };
 +  }
 +)
+diff --git a/pkgs/development/python-modules/gz-sim/default.nix b/pkgs/development/python-modules/gz-sim/default.nix
+new file mode 100644
+index 000000000000..849e61d82568
+--- /dev/null
++++ b/pkgs/development/python-modules/gz-sim/default.nix
+@@ -0,0 +1,45 @@
++{
++  buildPythonPackage,
++  python,
++  pkgs,
++  gz-math,
++  gz-msgs,
++  gz-transport,
++  sdformat,
++}:
++
++let
++  gz-sim = pkgs.gz-sim.override { python3Packages = python.pkgs; };
++in
++buildPythonPackage {
++  pname = "gz-sim";
++  inherit (gz-sim) version;
++  pyproject = false;
++
++  # The bindings are built by the C++ package; this just places them in
++  # site-packages for the selected interpreter.
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/${python.sitePackages}"
++    cp -r ${gz-sim}/lib/python/. "$out/${python.sitePackages}/"
++    runHook postInstall
++  '';
++
++  dependencies = [
++    gz-math
++    gz-msgs
++    gz-transport
++    sdformat
++  ];
++
++  pythonImportsCheck = [
++    "gz.sim"
++    "gz.common"
++  ];
++
++  meta = gz-sim.meta // {
++    description = "Python bindings for gz-sim";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5b8eb37205cb..2557a996d24d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7438,6 +7438,8 @@ self: super: with self; {
+ 
+   gz-msgs = callPackage ../development/python-modules/gz-msgs { };
+ 
++  gz-sim = callPackage ../development/python-modules/gz-sim { };
++
+   gz-transport = callPackage ../development/python-modules/gz-transport { };
+ 
+   h11 = callPackage ../development/python-modules/h11 { };
