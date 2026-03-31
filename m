@@ -1,32 +1,17 @@
-From: "David Isaksson" <davidisaksson93@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nordpass: Add pname and version
-Date: Tue, 31 Mar 2026 17:13:19 +0000
-Message-ID: <505406.patch.81403813f16a@nixpkgs.nixlore.dev>
-In-Reply-To: <505406@nixpkgs.nixlore.dev>
-References: <505406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.7 -> 0.15.8
+Date: Tue, 31 Mar 2026 17:13:22 +0000
+Message-ID: <505190.c4164155106@nixpkgs.nixlore.dev>
+In-Reply-To: <505190@nixpkgs.nixlore.dev>
+References: <505190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505406/commits/81403813f16a813024c03de1050021dfcc328893
-X-GitHub-Login: Granddave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505190#issuecomment-4164155106
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks off `nordpass` for #485742.
----
- pkgs/by-name/no/nordpass/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @GaetanLepage any idea why the usually automatically added `rebuild-nixos-tests` tag is not present on this PR? See #501405 for the last time we had a ruff PR.
 
-diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-index c9f4fe7db621..6a7b8edc7786 100644
---- a/pkgs/by-name/no/nordpass/package.nix
-+++ b/pkgs/by-name/no/nordpass/package.nix
-@@ -149,7 +149,7 @@ let
- in
- 
- buildFHSEnv {
--  name = "nordpass";
-+  inherit (thisPackage) pname version;
-   targetPkgs = _: deps ++ [ thisPackage ];
-   runScript = "nordpass";
- 
+No idea :/
