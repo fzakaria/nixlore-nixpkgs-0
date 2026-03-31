@@ -1,17 +1,22 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] cosmic-greeter: apply upstream patch for security hardening
-Date: Tue, 31 Mar 2026 18:39:06 +0000
-Message-ID: <505350.r4039340956@nixpkgs.nixlore.dev>
-In-Reply-To: <505350@nixpkgs.nixlore.dev>
-References: <505350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarocks-packages.csv: fix unsupported comment + bumped luarocks-nix
+Date: Tue, 31 Mar 2026 18:40:57 +0000
+Message-ID: <505122.rc3017662301@nixpkgs.nixlore.dev>
+In-Reply-To: <505122.patch.db28443b8822@nixpkgs.nixlore.dev>
+References: <505122@nixpkgs.nixlore.dev> <505122.patch.db28443b8822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505350#pullrequestreview-4039340956
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505122#discussion_r3017662301
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/lua-modules/.editorconfig b/pkgs/development/lua-modules/.editorconfig
+> @@ -0,0 +1,4 @@
+> +[generated-packages.nix]
+> +charset = unset
+> +indent_style = unset
+> +trim_trailing_whitespace = unset
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+This feels wrong... lol
