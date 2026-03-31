@@ -1,54 +1,67 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "Samuel Silva" <samuel@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] renode: fix update scripts, bump packages
-Date: Tue, 31 Mar 2026 18:46:28 +0000
-Message-ID: <505421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] renode: fix update script
+Date: Tue, 31 Mar 2026 18:46:29 +0000
+Message-ID: <505421.patch.dbb5048e3d22@nixpkgs.nixlore.dev>
+In-Reply-To: <505421@nixpkgs.nixlore.dev>
+References: <505421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505421/commits/dbb5048e3d22ae73d346ebc0634ffd50ddb385b2
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Both `renode` and `renode-unstable` have been failing to auto-update via r-ryantm bot for a while.
-
- `renode`: `nix-update-script` only bumped the version string but not the rev (a raw commit hash), causing build failures. Replaced with a custom `update.sh` that resolves the release tag to its commit SHA via `git ls-remote` and regenerates deps.json.
-
-  `renode-unstable`: Uses `overrideAttrs` on `renode`, which causes `builtins.unsafeGetAttrPos` to resolve attributes to `renode/package.nix` instead of `renode-unstable/package.nix`. This broke both `update-source-version` (wrong file) and `fetch-deps` (wrote `deps.json` to the wrong package). Replaced with a custom `update.sh` that edits its own `package.nix` directly and regenerates its own `deps.json`. Also gave `renode-unstable` its own `deps.json` to decouple NuGet dependencies from stable
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Samuel Silva <samuel@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505421
-base-commit: 63c9c824aab81c3d077e42d29c6175cea44c2b02
+ pkgs/by-name/re/renode/package.nix |  3 +--
+ pkgs/by-name/re/renode/update.sh   | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/by-name/re/renode/update.sh
+
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+index 42255102d626..acaab3a39f64 100644
+--- a/pkgs/by-name/re/renode/package.nix
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -11,7 +11,6 @@
+   gtk3,
+   lib,
+   mono,
+-  nix-update-script,
+   python3Packages,
+ }:
+ 
+@@ -180,7 +179,7 @@ buildDotnetModule rec {
+ 
+   executables = [ "Renode" ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
+diff --git a/pkgs/by-name/re/renode/update.sh b/pkgs/by-name/re/renode/update.sh
+new file mode 100755
+index 000000000000..8d7bd81babdf
+--- /dev/null
++++ b/pkgs/by-name/re/renode/update.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts git nix
++
++set -euo pipefail
++
++latest_tag=$(curl -s https://api.github.com/repos/renode/renode/releases/latest | jq -r '.tag_name')
++latest_version="${latest_tag#v}"
++
++# Resolve tag to commit hash
++# Try dereferenced ref first (annotated tags), then direct ref (lightweight tags)
++commit=$(git ls-remote https://github.com/renode/renode "refs/tags/${latest_tag}^{}" | awk '{print $1}')
++if [[ -z "$commit" ]]; then
++    commit=$(git ls-remote https://github.com/renode/renode "refs/tags/${latest_tag}" | awk '{print $1}')
++fi
++
++update-source-version renode "$latest_version" --rev="$commit"
++
++# Regenerate nuget deps
++$(nix-build -A renode.passthru.fetch-deps --no-out-link)
