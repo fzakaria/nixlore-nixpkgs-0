@@ -1,8 +1,8 @@
 From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agent-browser: init at 0.23.3
-Date: Tue, 31 Mar 2026 03:21:31 +0000
-Message-ID: <498228.closed.1774927291@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 03:22:09 +0000
+Message-ID: <498228.reopened.1774927329@nixpkgs.nixlore.dev>
 In-Reply-To: <498228@nixpkgs.nixlore.dev>
 References: <498228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
