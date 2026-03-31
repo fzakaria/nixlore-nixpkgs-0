@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "motheki" <motheki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quadprogpp: rename from QuadProgpp
-Date: Tue, 31 Mar 2026 15:21:49 +0000
-Message-ID: <489663.c4163460296@nixpkgs.nixlore.dev>
-In-Reply-To: <489663@nixpkgs.nixlore.dev>
-References: <489663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 16.32.0 -> 18.0.1
+Date: Tue, 31 Mar 2026 23:51:47 +0000
+Message-ID: <489822.closed.1775001107@nixpkgs.nixlore.dev>
+In-Reply-To: <489822@nixpkgs.nixlore.dev>
+References: <489822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489663#issuecomment-4163460296
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489822
+X-GitHub-Login: motheki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will rebase again to resolve conflicts.
-
-Currently blocked on not being able to run hackage2nix on staging, see https://github.com/NixOS/nixpkgs/pull/494199#discussion_r3016624243.
+Closed without merging.
