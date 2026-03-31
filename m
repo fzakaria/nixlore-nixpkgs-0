@@ -1,26 +1,24 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: use installFonts hook
-Date: Tue, 31 Mar 2026 07:19:56 +0000
-Message-ID: <500040.rc3014005560@nixpkgs.nixlore.dev>
-In-Reply-To: <500040.rc3008279110@nixpkgs.nixlore.dev>
-References: <500040@nixpkgs.nixlore.dev> <500040.rc3008279110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero: systemd service sandboxing configuration
+Date: Tue, 31 Mar 2026 08:27:31 +0000
+Message-ID: <499861.c4160837798@nixpkgs.nixlore.dev>
+In-Reply-To: <499861@nixpkgs.nixlore.dev>
+References: <499861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500040#discussion_r3014005560
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499861#issuecomment-4160837798
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
-> @@ -37,12 +38,11 @@ buildPythonPackage rec {
->    # tests are travis-specific
->    doCheck = false;
->  
-> -  postInstall = ''
-> -    install -dm755 "$out/share/fonts/OTF/"
-> -    install -dm755 "$out/etc/fonts/conf.d"
-> -    install -m644 "font/PowerlineSymbols.otf" "$out/share/fonts/OTF/PowerlineSymbols.otf"
-> -    install -m644 "font/10-powerline-symbols.conf" "$out/etc/fonts/conf.d/10-powerline-symbols.conf"
-
-Resolved.
+Ok, I just tested. This works:
+```nix
+UMask = "0077";
+RestrictAddressFamilies = [
+  "AF_INET"
+  "AF_INET6"
+  "AF_NETLINK"
+];
+```
+Unfortunately netlink is also needed by libzmq (it seems it tries to resolve interfaces names).
