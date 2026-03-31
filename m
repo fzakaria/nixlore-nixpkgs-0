@@ -1,56 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zram-generator: do not restart on switch
-Date: Tue, 31 Mar 2026 21:12:48 +0000
-Message-ID: <505466.patch.155d0d53efe2@nixpkgs.nixlore.dev>
-In-Reply-To: <505466@nixpkgs.nixlore.dev>
-References: <505466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniux: 0.9.0 -> 0.10.0
+Date: Tue, 31 Mar 2026 21:13:01 +0000
+Message-ID: <505359.c4165624519@nixpkgs.nixlore.dev>
+In-Reply-To: <505359@nixpkgs.nixlore.dev>
+References: <505359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505466/commits/155d0d53efe212d38a111f634f2a2103b5f3336b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505359#issuecomment-4165624519
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restarting systemd-zram-setup@ does swapoff -> reset -> reconfigure ->
-swapon. This is undesirable:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-505359-1]$ results/oniux-x86_64-linux/bin/oniux curl -sSf https://check.torproject.org/api/ip | jq -e ".IsTor == true"
+true
+```
+## `nixpkgs-review` result
 
-- swapoff can push a loaded system into OOM.
-- The reset races with udev still holding /dev/zramN open after swapoff;
-  the kernel rejects it with EBUSY (disk_openers > 0), leaving the
-  device initialized so ExecStart then fails to write
-  comp_algorithm/disksize (systemd/zram-generator#226).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The unit only "changes" because store paths in the drop-in churn, so
-just keep the device across switches. Actual config changes can be
-applied with a reboot or manual restart.
+Command: `nixpkgs-review pr 505359`
+Commit: `ce16811f2687655ade4bee7d374f3a7323295696`
 
-(cherry picked from commit 64c17862866c75117159a8c360f09db851104350)
 ---
- nixos/modules/services/system/zram-generator.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/system/zram-generator.nix b/nixos/modules/services/system/zram-generator.nix
-index 7eb3fdda46d3..afdb8d86e831 100644
---- a/nixos/modules/services/system/zram-generator.nix
-+++ b/nixos/modules/services/system/zram-generator.nix
-@@ -36,7 +36,18 @@ in
-     ];
- 
-     systemd.packages = [ cfg.package ];
--    systemd.services."systemd-zram-setup@".path = [ pkgs.util-linux ]; # for mkswap
-+    systemd.services."systemd-zram-setup@" = {
-+      path = [ pkgs.util-linux ]; # for mkswap
-+      # Restart on switch does swapoff -> reset -> reconfigure -> swapon.
-+      # Besides risking OOM when swap is in use, the reset races with udev
-+      # still holding /dev/zramN open after swapoff: the kernel rejects the
-+      # reset with EBUSY (disk_openers > 0), the device stays initialized,
-+      # and the following ExecStart fails to write comp_algorithm/disksize
-+      # (systemd/zram-generator#226). The unit only "changes" due to store
-+      # path churn, so keep the device across switches; real config changes
-+      # need a reboot or manual restart.
-+      restartIfChanged = false;
-+    };
- 
-     environment.etc."systemd/zram-generator.conf".source =
-       settingsFormat.generate "zram-generator.conf" cfg.settings;
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- oniux
