@@ -1,19 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm-tui: init at 0.5.2
-Date: Tue, 31 Mar 2026 07:41:42 +0000
-Message-ID: <505040.r4035349587@nixpkgs.nixlore.dev>
-In-Reply-To: <505040@nixpkgs.nixlore.dev>
-References: <505040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.freud: cleanup, fix
+Date: Tue, 31 Mar 2026 07:45:29 +0000
+Message-ID: <504816.rc3014118753@nixpkgs.nixlore.dev>
+In-Reply-To: <504816.patch.62f433d3d416@nixpkgs.nixlore.dev>
+References: <504816@nixpkgs.nixlore.dev> <504816.patch.62f433d3d416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040#pullrequestreview-4035349587
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504816#discussion_r3014118753
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/freud/default.nix b/pkgs/development/python-modules/freud/default.nix
+> @@ -65,37 +63,42 @@ buildPythonPackage rec {
+> [...]
+>    nativeCheckInputs = [
+> -    pytestCheckHook
+>      gsd
+>      matplotlib
+> +    pytestCheckHook
+>      sympy
+>    ];
+> -  # On top of cd $out due to https://github.com/NixOS/nixpkgs/issues/255262 ,
 
-LGTM! Thanks for your contribution and welcome to nixpkgs!
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Why was this comment removed?
