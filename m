@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] happy-coder: migrate to monorepo source
-Date: Tue, 31 Mar 2026 16:24:48 +0000
-Message-ID: <492656.rc3016977279@nixpkgs.nixlore.dev>
-In-Reply-To: <492656.patch.f74f4e07652a@nixpkgs.nixlore.dev>
-References: <492656@nixpkgs.nixlore.dev> <492656.patch.f74f4e07652a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easycrypt,easycrypt-runtest: migrate to by-name, add ? overrides
+Date: Tue, 31 Mar 2026 20:08:14 +0000
+Message-ID: <493045.r4039823395@nixpkgs.nixlore.dev>
+In-Reply-To: <493045@nixpkgs.nixlore.dev>
+References: <493045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492656#discussion_r3016977279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493045#pullrequestreview-4039823395
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/happy-coder/package.nix b/pkgs/by-name/ha/happy-coder/package.nix
-> @@ -4,56 +4,99 @@
-> [...]
-> +    # Install the built workspace dependency
-> +    rm -rf "$packageOut/node_modules/@slopus/happy-wire"
-> +    mkdir -p "$packageOut/node_modules/@slopus/happy-wire"
-> +    cp -r packages/happy-wire/dist "$packageOut/node_modules/@slopus/happy-wire/dist"
-> +    cp packages/happy-wire/package.json "$packageOut/node_modules/@slopus/happy-wire/package.json"
-> +
-> +    # Remove all dangling symlinks (workspace artifacts)
-> +    find "$packageOut/node_modules" -xtype l -delete
+Changes requested.
 
-Not great that we have so many. Can we solve this somehow different?
+This change is wrong. Picking the correct default version of the `why3` package must be done outside of the package definition: users of the package that want to give a custom `why3` argument do not want it to be _corrected_ as done here.
