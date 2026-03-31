@@ -1,144 +1,152 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] librechat: 0.8.0 -> 0.8.4
-Date: Tue, 31 Mar 2026 14:10:18 +0000
-Message-ID: <505363.patch.cf117c7951fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] librechat: use `LIBRECHAT_LOG_DIR` env var with fallback instead of patch
+Date: Tue, 31 Mar 2026 14:10:19 +0000
+Message-ID: <505363.patch.96a28df6b482@nixpkgs.nixlore.dev>
 In-Reply-To: <505363@nixpkgs.nixlore.dev>
 References: <505363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505363/commits/cf117c7951fe70735ec1270446737420ed37865f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505363/commits/96a28df6b4822bfe03e8fcb79b4761f7034bdbdd
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-31949
+This is based on 03ae70618aaeb9bb0ac34a8db65374f9db6c4a3e but without
+the module-specific changes.
 
-Changelogs:
-
-- https://github.com/danny-avila/LibreChat/releases/tag/v0.8.4
-- https://github.com/danny-avila/LibreChat/releases/tag/v0.8.3
-- https://github.com/danny-avila/LibreChat/releases/tag/v0.8.2
-- https://github.com/danny-avila/LibreChat/releases/tag/v0.8.1
-
-(cherry picked from commit 0d96729ee4b876a2c28e5338e577d4ab18fb91d0)
+Not-cherry-picked-because: The original commit includes module changes,
+but the module does not exist on 25.11.
 ---
- pkgs/by-name/li/librechat/0001-npm-pack.patch |  6 ++--
- pkgs/by-name/li/librechat/0002-logs.patch     | 32 +++++++++----------
- pkgs/by-name/li/librechat/package.nix         | 11 +++++--
- 3 files changed, 26 insertions(+), 23 deletions(-)
+ pkgs/by-name/li/librechat/0002-logs.patch     | 26 -------------------
+ .../li/librechat/0002-upload-paths.patch      | 21 +++++++++++++++
+ .../li/librechat/0003-upload-paths.patch      | 21 ---------------
+ pkgs/by-name/li/librechat/package.nix         | 18 +++++++------
+ 4 files changed, 31 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/li/librechat/0002-logs.patch
+ create mode 100644 pkgs/by-name/li/librechat/0002-upload-paths.patch
+ delete mode 100644 pkgs/by-name/li/librechat/0003-upload-paths.patch
 
-diff --git a/pkgs/by-name/li/librechat/0001-npm-pack.patch b/pkgs/by-name/li/librechat/0001-npm-pack.patch
-index 880c67d03c2e..3bb147622d70 100644
---- a/pkgs/by-name/li/librechat/0001-npm-pack.patch
-+++ b/pkgs/by-name/li/librechat/0001-npm-pack.patch
-@@ -2,7 +2,7 @@ diff --git a/package.json b/package.json
- index 2131951..91e4846 100644
- --- a/package.json
- +++ b/package.json
--@@ -114,5 +114,15 @@
-+@@ -114,5 +114,13 @@
-        "admin/",
-        "packages/"
-      ]
-@@ -10,9 +10,7 @@ index 2131951..91e4846 100644
- +  "files": [
- +    "api",
- +    "client/dist",
--+    "packages/data-provider",
--+    "packages/data-schemas",
--+    "packages/mcp"
-++    "packages"
- +  ],
- +  "bin": {
- +    "librechat-server": "api/server/index.js"
 diff --git a/pkgs/by-name/li/librechat/0002-logs.patch b/pkgs/by-name/li/librechat/0002-logs.patch
-index 64cc268277c3..dab413703655 100644
+deleted file mode 100644
+index dab413703655..000000000000
 --- a/pkgs/by-name/li/librechat/0002-logs.patch
-+++ b/pkgs/by-name/li/librechat/0002-logs.patch
-@@ -1,26 +1,26 @@
- diff --git a/api/config/meiliLogger.js b/api/config/meiliLogger.js
--index 195b387..d445e54 100644
-+index 398672da5..fcd6864f8 100644
- --- a/api/config/meiliLogger.js
- +++ b/api/config/meiliLogger.js
--@@ -2,7 +2,7 @@ const path = require('path');
-- const winston = require('winston');
-- require('winston-daily-rotate-file');
-+@@ -26,7 +26,7 @@ const getLogDir = () => {
-+   }
-  
---const logDir = path.join(__dirname, '..', 'logs');
--+const logDir = path.join('.', 'logs');
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/api/config/meiliLogger.js b/api/config/meiliLogger.js
+-index 398672da5..fcd6864f8 100644
+---- a/api/config/meiliLogger.js
+-+++ b/api/config/meiliLogger.js
+-@@ -26,7 +26,7 @@ const getLogDir = () => {
+-   }
 - 
-- const { NODE_ENV } = process.env;
-+   // Local development: use api/logs relative to this file
-+-  return path.join(__dirname, '..', 'logs');
-++  return path.join('.', 'logs');
-+ };
-  
-+ const logDir = getLogDir();
- diff --git a/api/config/winston.js b/api/config/winston.js
--index 8f51b99..2ebd041 100644
-+index 93b84f7c4..4276bd6c2 100644
- --- a/api/config/winston.js
- +++ b/api/config/winston.js
--@@ -3,7 +3,7 @@ const winston = require('winston');
-- require('winston-daily-rotate-file');
-- const { redactFormat, redactMessage, debugTraverse, jsonTruncateFormat } = require('./parsers');
-+@@ -27,7 +27,7 @@ const getLogDir = () => {
-+   }
-  
---const logDir = path.join(__dirname, '..', 'logs');
--+const logDir = path.join('.', 'logs');
-+   // Local development: use api/logs relative to this file
-+-  return path.join(__dirname, '..', 'logs');
-++  return path.join('.', 'logs');
-+ };
-  
-- const { NODE_ENV, DEBUG_LOGGING = true, DEBUG_CONSOLE = false, CONSOLE_JSON = false } = process.env;
+-   // Local development: use api/logs relative to this file
+--  return path.join(__dirname, '..', 'logs');
+-+  return path.join('.', 'logs');
+- };
 - 
+- const logDir = getLogDir();
+-diff --git a/api/config/winston.js b/api/config/winston.js
+-index 93b84f7c4..4276bd6c2 100644
+---- a/api/config/winston.js
+-+++ b/api/config/winston.js
+-@@ -27,7 +27,7 @@ const getLogDir = () => {
+-   }
+- 
+-   // Local development: use api/logs relative to this file
+--  return path.join(__dirname, '..', 'logs');
+-+  return path.join('.', 'logs');
+- };
+- 
+- const logDir = getLogDir();
 \ No newline at end of file
-+ const logDir = getLogDir();
-\ No newline at end of file
+diff --git a/pkgs/by-name/li/librechat/0002-upload-paths.patch b/pkgs/by-name/li/librechat/0002-upload-paths.patch
+new file mode 100644
+index 000000000000..cbba178f2bf9
+--- /dev/null
++++ b/pkgs/by-name/li/librechat/0002-upload-paths.patch
+@@ -0,0 +1,21 @@
++diff --git a/api/config/paths.js b/api/config/paths.js
++index 165e9e6..fc85083 100644
++--- a/api/config/paths.js
+++++ b/api/config/paths.js
++@@ -2,13 +2,13 @@ const path = require('path');
++ 
++ module.exports = {
++   root: path.resolve(__dirname, '..', '..'),
++-  uploads: path.resolve(__dirname, '..', '..', 'uploads'),
+++  uploads: path.resolve('.', 'uploads'),
++   clientPath: path.resolve(__dirname, '..', '..', 'client'),
++   dist: path.resolve(__dirname, '..', '..', 'client', 'dist'),
++-  publicPath: path.resolve(__dirname, '..', '..', 'client', 'public'),
+++  publicPath: path.resolve('.'),
++   fonts: path.resolve(__dirname, '..', '..', 'client', 'public', 'fonts'),
++   assets: path.resolve(__dirname, '..', '..', 'client', 'public', 'assets'),
++-  imageOutput: path.resolve(__dirname, '..', '..', 'client', 'public', 'images'),
+++  imageOutput: path.resolve('.', 'images'),
++   structuredTools: path.resolve(__dirname, '..', 'app', 'clients', 'tools', 'structured'),
++   pluginManifest: path.resolve(__dirname, '..', 'app', 'clients', 'tools', 'manifest.json'),
++ };
+diff --git a/pkgs/by-name/li/librechat/0003-upload-paths.patch b/pkgs/by-name/li/librechat/0003-upload-paths.patch
+deleted file mode 100644
+index cbba178f2bf9..000000000000
+--- a/pkgs/by-name/li/librechat/0003-upload-paths.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/api/config/paths.js b/api/config/paths.js
+-index 165e9e6..fc85083 100644
+---- a/api/config/paths.js
+-+++ b/api/config/paths.js
+-@@ -2,13 +2,13 @@ const path = require('path');
+- 
+- module.exports = {
+-   root: path.resolve(__dirname, '..', '..'),
+--  uploads: path.resolve(__dirname, '..', '..', 'uploads'),
+-+  uploads: path.resolve('.', 'uploads'),
+-   clientPath: path.resolve(__dirname, '..', '..', 'client'),
+-   dist: path.resolve(__dirname, '..', '..', 'client', 'dist'),
+--  publicPath: path.resolve(__dirname, '..', '..', 'client', 'public'),
+-+  publicPath: path.resolve('.'),
+-   fonts: path.resolve(__dirname, '..', '..', 'client', 'public', 'fonts'),
+-   assets: path.resolve(__dirname, '..', '..', 'client', 'public', 'assets'),
+--  imageOutput: path.resolve(__dirname, '..', '..', 'client', 'public', 'images'),
+-+  imageOutput: path.resolve('.', 'images'),
+-   structuredTools: path.resolve(__dirname, '..', 'app', 'clients', 'tools', 'structured'),
+-   pluginManifest: path.resolve(__dirname, '..', 'app', 'clients', 'tools', 'manifest.json'),
+- };
 diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
-index 6cdfe23ca571..d56f0836f99c 100644
+index d56f0836f99c..14c7b50086a7 100644
 --- a/pkgs/by-name/li/librechat/package.nix
 +++ b/pkgs/by-name/li/librechat/package.nix
-@@ -10,13 +10,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "librechat";
--  version = "0.8.0";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "danny-avila";
-     repo = "LibreChat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DTmb9J2nsMy6f+V6BgRtFgpTwOi9OQnvikSx4QZQ0HI=";
-+    hash = "sha256-XiPnTKiSOMezUZuhkaGJ0xHiT7jrz8OYbZrvq5gb/V8=";
-   };
- 
-   patches = [
-@@ -38,7 +38,7 @@ buildNpmPackage (finalAttrs: {
+@@ -27,14 +27,9 @@ buildNpmPackage (finalAttrs: {
+     # Also, we set the `bin` property to the server script to benefit from the
+     # auto-generated wrapper.
+     ./0001-npm-pack.patch
+-    # LibreChat tries writing logs to the package directory, which is immutable
+-    # in our case. We patch the log directory to target the current working directory
+-    # instead, which in case of NixOS will be the service's data directory.
+-    ./0002-logs.patch
+-    # Similarly to the logs, user uploads are by default written to the package
+-    # directory as well. Again, we patch this to be relative to the current working
+-    # directory instead.
+-    ./0003-upload-paths.patch
++    # User uploads are by default written to the package directory as well.
++    # We patch this to be relative to the current working directory instead.
++    ./0002-upload-paths.patch
    ];
  
    npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-JXXOJDkh+do8ZOf4KHyiH7igMeC8WkwflMNx1rZRY3g=";
-+  npmDepsHash = "sha256-h15rNYl2QYnh7/cJvA7lrRqmXw8Ri2QKTfTr7w7+mMo=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -52,6 +52,11 @@ buildNpmPackage (finalAttrs: {
+@@ -52,6 +47,13 @@ buildNpmPackage (finalAttrs: {
    npmBuildScript = "frontend";
    npmPruneFlags = [ "--production" ];
  
-+  # npmConfigHook only patches the root node_modules
-+  postConfigure = ''
-+    patchShebangs client/node_modules
-+  '';
++  makeWrapperArgs = [
++    # Upstream defaults to the immutable package directory.
++    # As a functioning default, we set this to the current working directory (through a relative logs path),
++    # but make it easy for the module to override.
++    "--set-default LIBRECHAT_LOG_DIR ./logs"
++  ];
 +
-   # For reasons beyond my understanding, the api and client directory disappears after the build finishes.
-   # Hence, the build fails with broken symlinks and if the symlink is removed,
-   # starting LibreChat fails with a "module not found" error.
+   # npmConfigHook only patches the root node_modules
+   postConfigure = ''
+     patchShebangs client/node_modules
