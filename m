@@ -1,23 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: fix hardcoded bwrap path on NixOS
-Date: Tue, 31 Mar 2026 18:00:20 +0000
-Message-ID: <505210.rc3017463453@nixpkgs.nixlore.dev>
-In-Reply-To: <505210.rc3014494615@nixpkgs.nixlore.dev>
-References: <505210@nixpkgs.nixlore.dev> <505210.rc3014494615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.busylight-core: 2.0.1 -> 2.2.0
+Date: Tue, 31 Mar 2026 18:08:33 +0000
+Message-ID: <505166.merged.1774980513@nixpkgs.nixlore.dev>
+In-Reply-To: <505166@nixpkgs.nixlore.dev>
+References: <505166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505210#discussion_r3017463453
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505166
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -66,6 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      );
->    };
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    substituteInPlace $(grep -rlF "/usr/bin/bwrap" .) \
-
-Yeah, we would need to add bubblewrap to `PATH` alongside `ripgrep`. As said before, I would prefer that.
+Merged into master as 67279b320a0417a893c1bfba01036e35f933d37a.
