@@ -1,17 +1,24 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynitrokey: 0.11.3 -> 0.11.4
-Date: Tue, 31 Mar 2026 11:42:41 +0000
-Message-ID: <499552.r4036751084@nixpkgs.nixlore.dev>
-In-Reply-To: <499552@nixpkgs.nixlore.dev>
-References: <499552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: apply upstream patch for security hardening
+Date: Tue, 31 Mar 2026 12:35:14 +0000
+Message-ID: <499524.c4162326992@nixpkgs.nixlore.dev>
+In-Reply-To: <499524@nixpkgs.nixlore.dev>
+References: <499524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499552#pullrequestreview-4036751084
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499524#issuecomment-4162326992
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-499524-to-release-25.11 origin/release-25.11
+cd .worktree/backport-499524-to-release-25.11
+git switch --create backport-499524-to-release-25.11
+git cherry-pick -x 64db9dd59be49b07d88409084dd94c1cf34b5097
+```
