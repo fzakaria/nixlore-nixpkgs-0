@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: clean up flags
-Date: Tue, 31 Mar 2026 01:45:12 +0000
-Message-ID: <503314.c4159242754@nixpkgs.nixlore.dev>
-In-Reply-To: <503314@nixpkgs.nixlore.dev>
-References: <503314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typesense: 29.0 -> 30.2; python3Packages.typesense: 1.3.0 -> 2.0.0
+Date: Tue, 31 Mar 2026 03:23:31 +0000
+Message-ID: <503394.rc3013260299@nixpkgs.nixlore.dev>
+In-Reply-To: <503394.rc3008628293@nixpkgs.nixlore.dev>
+References: <503394@nixpkgs.nixlore.dev> <503394.rc3008628293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503314#issuecomment-4159242754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503394#discussion_r3013260299
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/typesense/default.nix b/pkgs/development/python-modules/typesense/default.nix
+> @@ -40,17 +47,23 @@ buildPythonPackage rec {
+> [...]
+> +    respx
+>    ];
+>    disabledTestMarks = [ "open_ai" ];
+>    disabledTests = [ "import_typing_extensions" ];
+>  
+>    __darwinAllowLocalNetworking = true;
+>  
+> +  pytestFlags = [ "-vv" ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6660
+removed. I had it to debug something.
