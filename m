@@ -1,64 +1,60 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] neovim{,-unwrapped}: 0.11.6 -> 0.11.7
-Date: Tue, 31 Mar 2026 14:05:50 +0000
-Message-ID: <505132.r4037678535@nixpkgs.nixlore.dev>
-In-Reply-To: <505132@nixpkgs.nixlore.dev>
-References: <505132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kdotool_0.2.2-pre_=E2=86=92_0.2.2?=
+Date: Tue, 31 Mar 2026 14:07:51 +0000
+Message-ID: <505360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505132#pullrequestreview-4037678535
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505360
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-No regressions
+- Unstable (26.05)
 
-## `nixpkgs-review` result
+### Package name
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+kdotool
 
-Command: `nixpkgs-review pr 505132`
-Commit: `d39b0da718a197f6abe6800f84b0f3a510a5da74`
+### Upstream version
+
+0.2.2
+
+### Nixpkgs version
+
+0.2.2-pre
+
+### Changelog
+
+https://github.com/jinliu/kdotool/releases/tag/v0.2.2
+
+### Additional context
+
+The 0.2.2-pre version includes log spam, as reported [here](https://github.com/jinliu/kdotool/issues/28).
+
+### Notify maintainers
+
+@kotatsuyaki 
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- vimPlugins.one-nvim
-- vimPlugins.vim-markdown-composer
 
-  :x: 3 packages failed to build:
+### I assert that this issue is relevant for Nixpkgs
 
-- lua51Packages.rocks-dev-nvim
-- vimPlugins.ctags-lsp-nvim
-- vimacs
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-  :white_check_mark: 2241 packages built:
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-darwin`
-
-lua51Packages.rocks-dev-nvim
-<pre>structuredAttrs is enabled
-Sourcing luarocks-check-hook.sh
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/c9d853k6wzwsf6rd1s4sgh18wq65m8ks-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }</pre>
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/issues/505360
