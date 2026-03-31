@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mugshot: init at 0.4.3
-Date: Sat, 28 Mar 2026 14:45:31 +0000
-Message-ID: <454444.closed.1774709131@nixpkgs.nixlore.dev>
-In-Reply-To: <454444@nixpkgs.nixlore.dev>
-References: <454444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
+Date: Tue, 31 Mar 2026 13:51:40 +0000
+Message-ID: <454333.r4037560211@nixpkgs.nixlore.dev>
+In-Reply-To: <454333@nixpkgs.nixlore.dev>
+References: <454333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454444
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#pullrequestreview-4037560211
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+This looks to good to me, however I would like to see the purl parts be automatically defined by fetchers as well in a followup.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
