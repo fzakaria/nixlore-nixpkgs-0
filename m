@@ -1,61 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 146.0.7680.164 -> 146.0.7680.177
-Date: Wed, 01 Apr 2026 13:07:01 +0000
-Message-ID: <505493.r4044079990@nixpkgs.nixlore.dev>
-In-Reply-To: <505493@nixpkgs.nixlore.dev>
-References: <505493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leanPackages: own toolchain, lake --packages, Hydra visibility, manual
+Date: Wed, 01 Apr 2026 13:07:50 +0000
+Message-ID: <505174.rc3021992059@nixpkgs.nixlore.dev>
+In-Reply-To: <505174.patch.ce563acb77bc@nixpkgs.nixlore.dev>
+References: <505174@nixpkgs.nixlore.dev> <505174.patch.ce563acb77bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505493#pullrequestreview-4044079990
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505174#discussion_r3021992059
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/lean4.section.md b/doc/languages-frameworks/lean4.section.md
+> @@ -0,0 +1,51 @@
+> [...]
+> +  leanDeps = with leanPackages; [ mathlib ];
+> +  lakeHash = null; # all deps nix-managed; set to lib.fakeHash for Lake-managed deps
+> +}
+> +```
+> +
+> +Dependencies are declared in the lakefile for Lake and in the nix expression for nix. `leanDeps` provides nix-managed libraries whose `.olean` files — the default build artifact of the Lake library facet — are reused without recompilation. `buildLakePackage` injects them via `lake --packages`, which takes precedence over Lake's own dependency resolution, producing a hermetic build.
+> +
+> +Sui generis among nixpkgs builders, `buildLakePackage` supports heterogeneous dependency resolution: nix-managed dependencies via `leanDeps` and Lake-managed dependencies via `lakeHash` compose in the same derivation. Setting `lakeHash = lib.fakeHash` and building will report the expected hash for a fixed-output derivation that pins what Lake would normally fetch. Nix-managed dependencies take precedence by name and are excluded from the fixed-output fetch — so moving a dependency from `lakeHash` to `leanDeps` will change the expected hash — providing an on-ramp for projects to incrementally adopt nix-managed libraries. Setting `lakeHash = null` (the default) declares that all dependencies are nix-managed and no fixed-output fetch is performed during the build.
 
-~~~shellSession
-$ nix-build -A nixosTests.chromium
-/nix/store/x830d5898l1n26w267xha7n9cx4xbwfw-vm-test-run-chromium-stable
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505493`
-Commit: `19075acb2454416f03d9298cb97a0de1237a5222`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+minor nit: This is not the only nixpkgs builder doing that I believe, I think Python can handle something similar mix'n'matching binary wheels and source built wheels.
