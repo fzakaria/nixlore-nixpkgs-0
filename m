@@ -1,40 +1,52 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] discourse: 2026.1.1 -> 2026.1.2
-Date: Wed, 01 Apr 2026 06:03:27 +0000
-Message-ID: <505563.patch.2eb306158c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] beszel: 0.15.4 -> 0.16.1
+Date: Wed, 01 Apr 2026 06:03:28 +0000
+Message-ID: <505563.patch.04b4032f91ad@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/2eb306158c5ce53d58d67a9cb77565effe9ff397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/04b4032f91ad9ca82b9d1c005f1aaff148d53dfd
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://releases.discourse.org/changelog/v2026.1.2
-(cherry picked from commit 8da82e75c9f96f1ac3a222dcc30046f15aa77f02)
+(cherry picked from commit 367725e62255d63734d386ee5d521e2827475c93)
 ---
- pkgs/servers/web-apps/discourse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/be/beszel/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 0c42e7720cb4..dbe29c6a3083 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -53,13 +53,13 @@
+diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+index b22585cf571f..f6948cf2fcd6 100644
+--- a/pkgs/by-name/be/beszel/package.nix
++++ b/pkgs/by-name/be/beszel/package.nix
+@@ -8,13 +8,13 @@
  }:
- 
- let
--  version = "2026.1.1";
-+  version = "2026.1.2";
+ buildGoModule rec {
+   pname = "beszel";
+-  version = "0.15.4";
++  version = "0.16.1";
  
    src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-sZky/gCCfaEw75NWsUatcxN3gjeKD8jzqzGXkDbcsfU=";
-+    sha256 = "sha256-iFopbpr0wr9tkpaoHkyboH22w5P9aq6utuulK4sGar8=";
+     owner = "henrygd";
+     repo = "beszel";
+     tag = "v${version}";
+-    hash = "sha256-sIABMb8geSaVYdpaWmtlDgfEVPtX9wb5gZOK6+apGAU=";
++    hash = "sha256-fPVjJfMaTSPolB6l2t1b2CjSaX3Gc4/0Nruy4OY9RAc=";
    };
  
-   ruby = ruby_3_3;
+   webui = buildNpmPackage {
+@@ -48,10 +48,10 @@ buildGoModule rec {
+ 
+     sourceRoot = "${src.name}/internal/site";
+ 
+-    npmDepsHash = "sha256-87Kf0i1idmg4jK31SZBoz/p4/oxqB0aGhEvYzA9GRnQ=";
++    npmDepsHash = "sha256-YVYHNAf0JdTpqUYq5JosuzWLOsZkbX2okNPj5JQTOto=";
+   };
+ 
+-  vendorHash = "sha256-MP06kn8iFpz9AOv3LQqSGGSe4c7JvP/Kp4Nmsuga99o=";
++  vendorHash = "sha256-fXiCddu7DE6NLNJkYupQsAK0xMBoL0K5T7Ig0IuIbD4=";
+ 
+   preBuild = ''
+     mkdir -p internal/site/dist
