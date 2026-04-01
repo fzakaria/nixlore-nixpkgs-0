@@ -1,12 +1,12 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borg-sans-mono: use installFonts hook
-Date: Wed, 01 Apr 2026 14:17:02 +0000
-Message-ID: <505708.c4170423087@nixpkgs.nixlore.dev>
-In-Reply-To: <505708@nixpkgs.nixlore.dev>
-References: <505708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-icons: use installFonts hook
+Date: Wed, 01 Apr 2026 14:19:18 +0000
+Message-ID: <505707.c4170437741@nixpkgs.nixlore.dev>
+In-Reply-To: <505707@nixpkgs.nixlore.dev>
+References: <505707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505708#issuecomment-4170423087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505707#issuecomment-4170437741
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 505708`
-Commit: [`88d506f72d71d0c488d0e816b854f95284e19347`](https://github.com/NixOS/nixpkgs/commit/88d506f72d71d0c488d0e816b854f95284e19347) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88d506f72d71d0c488d0e816b854f95284e19347..pull/505708/head))
-Merge: [`40d15c7b870599c89c455a56e47341ac4b7c365e`](https://github.com/NixOS/nixpkgs/commit/40d15c7b870599c89c455a56e47341ac4b7c365e)
+Command: `nixpkgs-review pr 505707`
+Commit: [`a5d25d004abb0c8e341a11a03700dbd8a66510c1`](https://github.com/NixOS/nixpkgs/commit/a5d25d004abb0c8e341a11a03700dbd8a66510c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5d25d004abb0c8e341a11a03700dbd8a66510c1..pull/505707/head))
+Merge: [`103aa5ba7455ab87d8c9b236fb10c5b42726098a`](https://github.com/NixOS/nixpkgs/commit/103aa5ba7455ab87d8c9b236fb10c5b42726098a)
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23852978030
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23852711729
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- borg-sans-mono
+- material-icons
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- borg-sans-mono
+- material-icons
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- borg-sans-mono
+- material-icons
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- borg-sans-mono
+- material-icons
