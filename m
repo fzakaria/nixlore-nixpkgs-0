@@ -1,27 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
-Date: Wed, 01 Apr 2026 20:51:39 +0000
-Message-ID: <502388.rc3024583713@nixpkgs.nixlore.dev>
-In-Reply-To: <502388.rc3024394332@nixpkgs.nixlore.dev>
-References: <502388@nixpkgs.nixlore.dev> <502388.rc3024394332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] finamp: 0.9.22-beta -> 0.9.23-beta
+Date: Wed, 01 Apr 2026 21:15:05 +0000
+Message-ID: <502336.r4047132309@nixpkgs.nixlore.dev>
+In-Reply-To: <502336@nixpkgs.nixlore.dev>
+References: <502336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#discussion_r3024583713
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502336#pullrequestreview-4047132309
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-> @@ -0,0 +1,308 @@
-> [...]
-> +        requires = [ "network-online.target" ];
-> +        after = [ "network-online.target" ];
-> +        environment = {
-> +          THREAD_IF = cfg.interfaceName;
-> +        };
-> +        serviceConfig = {
-> +          ExecStartPre = "${lib.getExe' cfg.package "otbr-firewall"} start";
-> +          ExecStart = lib.concatStringsSep " " (
+Approved.
 
-Applied `escapeSystemdExecArg` to both `ExecStartPre` and `ExecStopPost` for consistency.
+Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
