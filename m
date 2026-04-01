@@ -1,45 +1,17 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] medio: use installFonts hook
-Date: Wed, 01 Apr 2026 19:31:50 +0000
-Message-ID: <505780.patch.8fa2c39a0882@nixpkgs.nixlore.dev>
-In-Reply-To: <505780@nixpkgs.nixlore.dev>
-References: <505780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stable-baselines3: 2.7.1 -> 2.8.0
+Date: Wed, 01 Apr 2026 19:31:51 +0000
+Message-ID: <505734.r4046582672@nixpkgs.nixlore.dev>
+In-Reply-To: <505734@nixpkgs.nixlore.dev>
+References: <505734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/8fa2c39a0882d8466cace2dcc7203ad5af713ba7
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505734#pullrequestreview-4046582672
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/medio/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/medio/package.nix b/pkgs/by-name/me/medio/package.nix
-index 1009530b6b9a..2008f6ffc2c4 100644
---- a/pkgs/by-name/me/medio/package.nix
-+++ b/pkgs/by-name/me/medio/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
- let
-@@ -18,13 +19,7 @@ stdenvNoCC.mkDerivation {
-     stripRoot = false;
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://dotcolon.net/font/medio/";
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
