@@ -1,31 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CVE-2026-3308
-Date: Wed, 01 Apr 2026 06:56:33 +0000
-Message-ID: <505601@nixpkgs.nixlore.dev>
+Subject: SciTokens C++: Relative Path Traversal Vulnerability
+Date: Wed, 01 Apr 2026 06:56:35 +0000
+Message-ID: <505602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505602
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-3308](https://nvd.nist.gov/vuln/detail/CVE-2026-3308)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0916)
-- affected package maintainers: cc @fpletz
+- [CVE-2026-32725](https://nvd.nist.gov/vuln/detail/CVE-2026-32725)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0917)
+- affected package maintainers: cc @lub-dub
 
 ## Description
 
-An integer overflow vulnerability in 'pdf-image.c' in Artifex's MuPDF version 1.27.0 allows an attacker to maliciously craft a PDF that can trigger an integer overflow within the 'pdf_load_image_imp' function. This allows a heap out-of-bounds write that could be exploited for arbitrary code execution.
+SciTokens C++ is a minimal library for creating and using SciTokens from C or C++. Prior to version 1.4.1, scitokens-cpp is vulnerable to an authorization bypass when processing path-based scopes in tokens. The library normalizes the scope path from the token before authorization and collapses ".." path components instead of rejecting them. As a result, an attacker can use parent-directory traversal in the scope claim to broaden the effective authorization beyond the intended directory. This issue has been patched in version 1.4.1.
+
+**8.3 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
 
 Affected packages
-- `mupdf` (1.26.10@nixos-25.11, 1.27.0@nixos-unstable)
-- `mupdf-headless` (1.26.10@nixos-25.11, 1.27.0@nixos-unstable)
+- `scitokens-cpp` (1.1.3@nixos-25.11, 1.3.0@nixos-unstable)
 
 ## Additional comment
 ```
-Patch: https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/commit/?id=a26f0142e7d390d4a82c6e5ae0e312e07cc4ec85
+Advisory: https://github.com/scitokens/scitokens-cpp/security/advisories/GHSA-rqcx-mc9w-pjxp
+Patch: https://github.com/scitokens/scitokens-cpp/commit/7951ed809967d88c00c20de414b1ff74df8c3e08
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505601
+GitHub: https://github.com/NixOS/nixpkgs/issues/505602
