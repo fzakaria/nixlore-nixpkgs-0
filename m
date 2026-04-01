@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niquests: 3.18.2 -> 3.18.3
-Date: Wed, 01 Apr 2026 16:24:29 +0000
-Message-ID: <505129.merged.1775060669@nixpkgs.nixlore.dev>
-In-Reply-To: <505129@nixpkgs.nixlore.dev>
-References: <505129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: 2.6.1 -> 2.6.3
+Date: Wed, 01 Apr 2026 16:41:51 +0000
+Message-ID: <505169.merged.1775061711@nixpkgs.nixlore.dev>
+In-Reply-To: <505169@nixpkgs.nixlore.dev>
+References: <505169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505129
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505169
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b606b2e43a921aacb2b7c74126b0802695eb75fb.
+Merged into staging as 1822330ff8fe4c1e021589765d88051977257f54.
