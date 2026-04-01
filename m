@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.transformers-rb: init at 0.1.7
-Date: Wed, 01 Apr 2026 19:34:41 +0000
-Message-ID: <505779.r4046596551@nixpkgs.nixlore.dev>
-In-Reply-To: <505779@nixpkgs.nixlore.dev>
-References: <505779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lagrange: 1.20.2 -> 1.20.3
+Date: Wed, 01 Apr 2026 19:36:53 +0000
+Message-ID: <505752.merged.1775072213@nixpkgs.nixlore.dev>
+In-Reply-To: <505752@nixpkgs.nixlore.dev>
+References: <505752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505779#pullrequestreview-4046596551
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505752
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1014 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 3007dd34874c7ada14f8d90b3f0ba040648d09d7.
