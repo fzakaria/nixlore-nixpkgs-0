@@ -2,25 +2,45 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] base91: 0.1.0 -> 0.3.2
 Date: Wed, 01 Apr 2026 08:57:18 +0000
-Message-ID: <504523.r4042717620@nixpkgs.nixlore.dev>
-In-Reply-To: <504523@nixpkgs.nixlore.dev>
-References: <504523@nixpkgs.nixlore.dev>
+Message-ID: <504523.rc3020736769@nixpkgs.nixlore.dev>
+In-Reply-To: <504523.patch.81d01f3e6c99@nixpkgs.nixlore.dev>
+References: <504523@nixpkgs.nixlore.dev> <504523.patch.81d01f3e6c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#pullrequestreview-4042717620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#discussion_r3020736769
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/ba/base91/package.nix b/pkgs/by-name/ba/base91/package.nix
+> @@ -1,38 +1,50 @@
+> [...]
+> +    out_dir=$(find . -path "*/build/base91-cli-*/out" -maxdepth 6 | head -1)
+> +    if [ -n "$out_dir" ]; then
+> +      install -Dm444 "$out_dir/base91.1" $out/share/man/man1/base91.1
+> +      installShellCompletion --cmd base91 \
+> +        --bash "$out_dir/base91.bash" \
+> +        --zsh "$out_dir/_base91" \
+> +        --fish "$out_dir/base91.fish"
+> +    fi
 
-Updates the Nix package definition for `base91` to switch from the original C implementation to the upstream Rust CLI release, including installation of generated man pages and shell completions.
+`postInstall` silently skips installing the man page and shell completions when `$out_dir` is empty. Since the PR intends to ship these artifacts, it would be better to fail the build if the expected `base91.1`/completion files are not found so regressions (or upstream output path changes) don’t produce a package missing documentation/completions.
+```suggestion
+    if [ -z "$out_dir" ]; then
+      echo "ERROR: failed to locate build output directory for base91 man page and shell completions" >&2
+      exit 1
+    fi
 
-**Changes:**
-- Migrate derivation from `stdenv.mkDerivation` (C build) to `rustPlatform.buildRustPackage` (Cargo build).
-- Add installation logic for clap-generated man page and bash/zsh/fish completions.
-- Add `b91enc`/`b91dec` symlinks and update `meta` (description, changelog, mainProgram).
+    for f in base91.1 base91.bash _base91 base91.fish; do
+      if [ ! -f "$out_dir/$f" ]; then
+        echo "ERROR: expected '$f' in '$out_dir' but it was not found" >&2
+        exit 1
+      fi
+    done
 
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+    install -Dm444 "$out_dir/base91.1" $out/share/man/man1/base91.1
+    installShellCompletion --cmd base91 \
+      --bash "$out_dir/base91.bash" \
+      --zsh "$out_dir/_base91" \
+      --fish "$out_dir/base91.fish"
+```
