@@ -1,19 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dn42-registry-wizard: 0.4.17 -> 0.4.19
-Date: Wed, 01 Apr 2026 12:08:40 +0000
-Message-ID: <505675.r4043726943@nixpkgs.nixlore.dev>
-In-Reply-To: <505675@nixpkgs.nixlore.dev>
-References: <505675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.syncthing-folders: avoid IFD
+Date: Wed, 01 Apr 2026 12:08:46 +0000
+Message-ID: <505674.c4169628636@nixpkgs.nixlore.dev>
+In-Reply-To: <505674@nixpkgs.nixlore.dev>
+References: <505674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505675#pullrequestreview-4043726943
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505674#issuecomment-4169628636
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+I'm slightly surprised the IFD didn't trigger some Hydra warnings or errors, but [it looks like Hydra has just been skipping this test](https://hydra.nixos.org/eval/1823987?filter=syncthing).
