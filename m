@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Appears as "electron" After Launch
-Date: Wed, 01 Apr 2026 02:38:16 +0000
-Message-ID: <505078.c4167028616@nixpkgs.nixlore.dev>
-In-Reply-To: <505078@nixpkgs.nixlore.dev>
-References: <505078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak-config-cli: 6.4.0 -> 6.5.0
+Date: Wed, 01 Apr 2026 02:43:07 +0000
+Message-ID: <505158.closed.1775011387@nixpkgs.nixlore.dev>
+In-Reply-To: <505158@nixpkgs.nixlore.dev>
+References: <505158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-4167028616
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505158
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we modify `package.json` in Nixpkgs packaging?
+Closed without merging.
