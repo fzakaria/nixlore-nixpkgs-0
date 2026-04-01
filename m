@@ -1,39 +1,48 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pandoc: add pandoc-server symlink
-Date: Wed, 01 Apr 2026 19:59:29 +0000
-Message-ID: <505790.patch.3dc5816c7591@nixpkgs.nixlore.dev>
-In-Reply-To: <505790@nixpkgs.nixlore.dev>
-References: <505790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archipelago: 0.6.6 -> 0.6.7
+Date: Wed, 01 Apr 2026 20:01:04 +0000
+Message-ID: <505791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505790/commits/3dc5816c7591e34e0f2790ee3e0ca9ba3f8c977c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505791
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+https://github.com/ArchipelagoMW/Archipelago/releases/tag/0.6.7
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cd1e0e4a7ac7..843d56a4dac3 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -335,6 +335,16 @@ builtins.intersectAttrs super {
-     (overrideCabal { enableSeparateDataOutput = false; })
-   ];
- 
-+  # So pandoc-server can be used:
-+  # https://pandoc.org/MANUAL.html#running-pandoc-as-a-web-server
-+  # TODO(@sternenseemann): provide pandoc-server.cgi symlink?
-+  pandoc-cli = overrideCabal (drv: {
-+    postInstall = ''
-+      ${drv.postInstall or ""}
-+      ln -s "''${!outputBin}/bin/pandoc" "''${!outputBin}/bin/pandoc-server"
-+    '';
-+  }) super.pandoc-cli;
-+
-   # Use Nixpkgs' double-conversion library
-   double-conversion = disableCabalFlag "embedded_double_conversion" (
-     addBuildDepends [ pkgs.double-conversion ] super.double-conversion
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505791
+base-commit: 70b3172dc581d6b0107453ed4d0b22a85ebb57c4
