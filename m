@@ -1,51 +1,33 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aleo-fonts: use installFonts hook
+Subject: [PATCH 14/19] python3Packages.mypy-boto3-ecs: 1.42.79 -> 1.42.81
 Date: Wed, 01 Apr 2026 13:53:24 +0000
-Message-ID: <505699.c4170267743@nixpkgs.nixlore.dev>
-In-Reply-To: <505699@nixpkgs.nixlore.dev>
-References: <505699@nixpkgs.nixlore.dev>
+Message-ID: <505703.patch.7c2c4b478976@nixpkgs.nixlore.dev>
+In-Reply-To: <505703@nixpkgs.nixlore.dev>
+References: <505703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505699#issuecomment-4170267743
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703/commits/7c2c4b478976c2a4b0f9dc1ef38a7fef6b8b2929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 505699`
-Commit: [`2a0f4802a7420830f5c8aa6834a2ebc6a1f2b9cf`](https://github.com/NixOS/nixpkgs/commit/2a0f4802a7420830f5c8aa6834a2ebc6a1f2b9cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a0f4802a7420830f5c8aa6834a2ebc6a1f2b9cf..pull/505699/head))
-Merge: [`d2e9a5e08dd3683d5e64432b4821a436d2b44d37`](https://github.com/NixOS/nixpkgs/commit/d2e9a5e08dd3683d5e64432b4821a436d2b44d37)
-
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23851896635
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- aleo-fonts
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aleo-fonts
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- aleo-fonts
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- aleo-fonts
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 28a165c4bfde..3e6d8be843e8 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -459,8 +459,8 @@ in
+       "sha256-syjw4M02YXRXsJpM3e7OikE3sSTl/hIIJ3857PP2BII=";
+ 
+   mypy-boto3-ecs =
+-    buildMypyBoto3Package "ecs" "1.42.79"
+-      "sha256-qNwhq5px+DbifDPRN0VeHk0j7AzWSxgiXkvKovyHIQE=";
++    buildMypyBoto3Package "ecs" "1.42.81"
++      "sha256-EnznWAkVPpCLKGOtTYUdIiXvQfBzU9jX7eNaeuw/eg0=";
+ 
+   mypy-boto3-efs =
+     buildMypyBoto3Package "efs" "1.42.3"
