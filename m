@@ -1,59 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lagrange: 1.20.2 -> 1.20.3
-Date: Wed, 01 Apr 2026 19:28:44 +0000
-Message-ID: <505752.c4172478077@nixpkgs.nixlore.dev>
-In-Reply-To: <505752@nixpkgs.nixlore.dev>
-References: <505752@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kea: Kea services should have RuntimeDirectoryPreserve=False by default
+Date: Wed, 01 Apr 2026 19:28:57 +0000
+Message-ID: <505771.c4172479319@nixpkgs.nixlore.dev>
+In-Reply-To: <505771@nixpkgs.nixlore.dev>
+References: <505771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505752#issuecomment-4172478077
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505771#issuecomment-4172479319
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 505752`
-Commit: [`765b308af85df928f08f75d66986857055e69ac0`](https://github.com/NixOS/nixpkgs/commit/765b308af85df928f08f75d66986857055e69ac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/765b308af85df928f08f75d66986857055e69ac0..pull/505752/head))
-Merge: [`486bd1476e4fa304f62e48bb62d0db9fae4a5041`](https://github.com/NixOS/nixpkgs/commit/486bd1476e4fa304f62e48bb62d0db9fae4a5041)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/23866479076
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
+Prior art:
+413011ddf46265756c0ba417c8722952eab853c6
+cd6ccb17370dcc227f773050c765dff7f219e7f1
+9f6a0545174e6c3635e6b41349af0de22a8312cc
+https://github.com/NixOS/nixpkgs/issues/265826
