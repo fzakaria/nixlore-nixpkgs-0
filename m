@@ -1,50 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.spyder-kernels: 3.1.3 -> 3.1.4
-Date: Wed, 01 Apr 2026 23:04:36 +0000
-Message-ID: <505847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.spyder-kernels: 3.1.3 -> 3.1.4
+Date: Wed, 01 Apr 2026 23:04:37 +0000
+Message-ID: <505847.patch.9a080ecec561@nixpkgs.nixlore.dev>
+In-Reply-To: <505847@nixpkgs.nixlore.dev>
+References: <505847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505847/commits/9a080ecec56192d8beab2aacd793ec96ae470392
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/spyder-ide/spyder-kernels/compare/v3.1.3...v3.1.4
+
 Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.1.4/CHANGELOG.md
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505847
-base-commit: c6cca75cfd46df9dc904de036747923e8f67a7f8
+ pkgs/development/python-modules/spyder-kernels/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index 744ac7df4938..94a240c50425 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -35,18 +35,21 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "spyder-kernels";
+-  version = "3.1.3";
++  version = "3.1.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "spyder-ide";
+     repo = "spyder-kernels";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BhXJZB4lZuNqesJBcuAmOHTM38fMir4tTnr+mmwBaqA=";
++    hash = "sha256-HMkenC9a+UZ0VCFx+q9K6KQ8BdTvpc4nHukhEqCLGXo=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "ipykernel"
++  ];
+   dependencies = [
+     cloudpickle
+     ipykernel
