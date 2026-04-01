@@ -1,56 +1,58 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.napari-console: relax dependency
-Date: Wed, 01 Apr 2026 08:18:41 +0000
-Message-ID: <505641.patch.1ae8e9c88c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.napari-npe2: 0.8.0 -> 0.8.1
+Date: Wed, 01 Apr 2026 08:18:42 +0000
+Message-ID: <505641.patch.451cb0f68406@nixpkgs.nixlore.dev>
 In-Reply-To: <505641@nixpkgs.nixlore.dev>
 References: <505641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505641/commits/1ae8e9c88c205d5b22d216a14209c7624f6310ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505641/commits/451cb0f68406bbfae89b07016d79b91cf0c807d4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/napari-console/default.nix            | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/napari/npe2/compare/v0.8.0...v0.8.1
 
-diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-index fcd5b2b2c813..334304cad94a 100644
---- a/pkgs/development/python-modules/napari-console/default.nix
-+++ b/pkgs/development/python-modules/napari-console/default.nix
-@@ -14,7 +14,7 @@
-   qtpy,
- }:
+Changelog: https://github.com/napari/npe2/releases/tag/v0.8.1
+---
+ pkgs/development/python-modules/napari-npe2/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+index 47970169b677..a5db48cec83d 100644
+--- a/pkgs/development/python-modules/napari-npe2/default.nix
++++ b/pkgs/development/python-modules/napari-npe2/default.nix
+@@ -15,6 +15,7 @@
+   pydantic-extra-types,
+   pyyaml,
+   rich,
++  tomli,
+   tomli-w,
+   typer,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "napari-console";
-   version = "0.1.4";
+@@ -33,14 +34,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "napari-npe2";
+-  version = "0.8.0";
++  version = "0.8.1";
    pyproject = true;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "napari";
-     repo = "napari-console";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-z1pyG31g+fvTNLbWc2W56zDf33HCx8PvPKwIIc/x2VA=";
+     repo = "npe2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aZOs9wTYcblt9EZftYHKFWI/GvpZcC2KqVTAis15+Iw=";
++    hash = "sha256-cR7hf5v+RgcENY3rSHnOB4E/TONVYvHKS5i3Kv1Sbuc=";
    };
  
-@@ -31,6 +31,9 @@ buildPythonPackage rec {
-     setuptools-scm
+   build-system = [
+@@ -56,6 +57,7 @@ buildPythonPackage (finalAttrs: {
+     pydantic-extra-types
+     pyyaml
+     rich
++    tomli
+     tomli-w
+     typer
    ];
- 
-+  pythonRelaxDeps = [
-+    "ipykernel"
-+  ];
-   dependencies = [
-     ipykernel
-     ipython
-@@ -47,4 +50,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ SomeoneSerge ];
-   };
--}
-+})
