@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgpd: 4.3.0 -> 4.4.0
-Date: Wed, 01 Apr 2026 20:55:14 +0000
-Message-ID: <505815.patch.2a154d23edbc@nixpkgs.nixlore.dev>
-In-Reply-To: <505815@nixpkgs.nixlore.dev>
-References: <505815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] songrec: 0.4.3 -> 0.6.7
+Date: Wed, 01 Apr 2026 20:55:29 +0000
+Message-ID: <505816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505815/commits/2a154d23edbce95ade2d9078637bddccdf62180c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505816
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gobgpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updated to https://github.com/marin-m/SongRec/releases/tag/0.6.7
 
-diff --git a/pkgs/by-name/go/gobgpd/package.nix b/pkgs/by-name/go/gobgpd/package.nix
-index 81510cd8b485..7b18d13d7fab 100644
---- a/pkgs/by-name/go/gobgpd/package.nix
-+++ b/pkgs/by-name/go/gobgpd/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gobgpd";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zUWesDBGRi7SQH0A9WXWvNQ73H1Za3uwexFN4RZ5Hl8=";
-+    hash = "sha256-7Rk/Bciy4qYrLzpKGXSZbJPlOzLjfNKR+gbYIbRy7D4=";
-   };
- 
--  vendorHash = "sha256-y8nhrKQnTXfnDDyr/xZd5b9ccXaM85rd8RKHtoDBuwI=";
-+  vendorHash = "sha256-XZIcjBMNZbNDYmZLiH5s5kFoSi62n5JruqnsnlQFP4I=";
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
+Packaging changes:
+- Replace gtk3 with gtk4, libadwaita, libsoup_3, gdk-pixbuf
+- Add wrapGAppsHook4 for proper GLib/GTK4 environment wrapping
+- Add glib-networking for TLS support via GIO modules
+- Remove openssl (not used; soup3 uses glib-networking for TLS)
+- Move ffmpeg from buildInputs to runtime PATH (only used via subprocess)
+- Fix license: gpl3Only -> gpl3Plus (matches upstream Cargo.toml)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505816
+base-commit: 9b678e5f85eaf591d05134958fbdb9a95dd34ae0
