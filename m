@@ -1,52 +1,69 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unifi: fix stop behavior
-Date: Wed, 01 Apr 2026 19:44:25 +0000
-Message-ID: <505784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unifi: fix stop behavior
+Date: Wed, 01 Apr 2026 19:44:26 +0000
+Message-ID: <505784.patch.8bf408f553dc@nixpkgs.nixlore.dev>
+In-Reply-To: <505784@nixpkgs.nixlore.dev>
+References: <505784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505784/commits/8bf408f553dce51db28bca06f21b5a6e9128563e
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resurrection of https://github.com/NixOS/nixpkgs/pull/330574, thanks to @B4dM4n's comment at https://github.com/NixOS/nixpkgs/issues/502333#issuecomment-4169284955. I've also improved the test to make sure the behavior is correct - the test fails on the master branch, but succeeds with the changes here.
-
-Closes https://github.com/NixOS/nixpkgs/issues/502333.
-
-cc @numinit
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505784
-base-commit: ebd4a62f720beb654315081f7d92c9f628a24472
+ nixos/modules/services/networking/unifi.nix | 11 ++++-------
+ nixos/tests/unifi.nix                       | 11 +++++++++++
+ 2 files changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 50f8f844188a..1e6236e6d47c 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -160,17 +160,14 @@ in
+       serviceConfig = {
+         Type = "notify";
+         ExecStart = "${cmd} start";
+-        ExecStop = "${cmd} stop";
++        ExecStop = [
++          "${cmd} stop"
++          "${lib.getExe' pkgs.util-linux "waitpid"} -t 30 -e $MAINPID"
++        ];
+         Restart = "always";
+-        TimeoutSec = "5min";
+         User = "unifi";
+         UMask = "0077";
+         WorkingDirectory = "${stateDir}";
+-        # the stop command exits while the main process is still running, and unifi
+-        # wants to manage its own child processes. this means we have to set KillSignal
+-        # to something the main process ignores, otherwise every stop will have unifi.service
+-        # fail with SIGTERM status.
+-        KillSignal = "SIGCONT";
+ 
+         # Hardening
+         AmbientCapabilities = "";
+diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
+index 0f357630b587..a15a622f78b8 100644
+--- a/nixos/tests/unifi.nix
++++ b/nixos/tests/unifi.nix
+@@ -21,8 +21,19 @@
+ 
+     machine.wait_for_unit("unifi.service")
+     machine.wait_for_open_port(8880)
++    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
++    machine.succeed("pgrep mongod")
+ 
+     status = json.loads(machine.succeed("curl --silent --show-error --fail-with-body http://localhost:8880/status"))
+     assert status["meta"]["rc"] == "ok"
++
++    machine.succeed("systemctl stop unifi.service")
++    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=inactive'")
++    machine.fail("pgrep mongod")
++
++    machine.succeed("systemctl start unifi.service")
++    machine.wait_for_unit("unifi.service")
++    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
++    machine.succeed("pgrep mongod")
+   '';
+ }
