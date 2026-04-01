@@ -1,15 +1,27 @@
-From: "ShadowApex" <ShadowApex@users.noreply.github.com>
+From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opengamepadui
-Date: Wed, 01 Apr 2026 16:28:39 +0000
-Message-ID: <505735.c4171288815@nixpkgs.nixlore.dev>
-In-Reply-To: <505735@nixpkgs.nixlore.dev>
-References: <505735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.89.0 -> 3.121.0
+Date: Wed, 01 Apr 2026 16:28:43 +0000
+Message-ID: <505717.rc3023200450@nixpkgs.nixlore.dev>
+In-Reply-To: <505717.rc3023068466@nixpkgs.nixlore.dev>
+References: <505717@nixpkgs.nixlore.dev> <505717.rc3023068466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505735#issuecomment-4171288815
-X-GitHub-Login: ShadowApex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505717#discussion_r3023200450
+X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this fix is included in release [v0.45.0](https://github.com/ShadowBlip/OpenGamepadUI/releases/tag/v0.45.0)
+> diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
+> @@ -14,16 +14,16 @@
+> [...]
+>    pname = "buildkite-agent";
+> -  version = "3.89.0";
+> +  version = "3.121.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "buildkite";
+>      repo = "agent";
+>      rev = "v${finalAttrs.version}";
+
+Thanks, just added that as well!
