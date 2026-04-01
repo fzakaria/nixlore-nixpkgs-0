@@ -1,31 +1,45 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchItchIo: fix zero price games
-Date: Wed, 01 Apr 2026 03:34:05 +0000
-Message-ID: <505540.patch.5b897139fcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <505540@nixpkgs.nixlore.dev>
-References: <505540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: fix app icon for linux, adopt
+Date: Wed, 01 Apr 2026 03:34:24 +0000
+Message-ID: <505535.c4167187701@nixpkgs.nixlore.dev>
+In-Reply-To: <505535@nixpkgs.nixlore.dev>
+References: <505535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505540/commits/5b897139fcc324ccae3596bf4d3dccfc601e6118
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505535#issuecomment-4167187701
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchitchio/fetchitchio.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/fetchitchio/fetchitchio.py b/pkgs/build-support/fetchitchio/fetchitchio.py
-index 4d1132c4fe7f..0b7ffa3b6333 100644
---- a/pkgs/build-support/fetchitchio/fetchitchio.py
-+++ b/pkgs/build-support/fetchitchio/fetchitchio.py
-@@ -39,7 +39,7 @@ def urlopen(url_or_request):
- with urlopen(f'{GAME_URL}/data.json') as response:
-     data = json.load(response)
-     GAME_ID = data['id']
--    IS_FREE = 'price' not in data
-+    IS_FREE = 'price' not in data or data['price'] == '$0.00'
- 
- def api(path, params={}, download=False):
-     url = f'{ENDPOINT}{path}?{urllib.parse.urlencode({'api_key': API_KEY, **params})}'
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505535`
+Commit: [`7f8cc6d12899fb0d468deecd7eebf5922d2f741b`](https://github.com/NixOS/nixpkgs/commit/7f8cc6d12899fb0d468deecd7eebf5922d2f741b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f8cc6d12899fb0d468deecd7eebf5922d2f741b..pull/505535/head))
+Merge: [`f4e953757cf910b96a5b41578ea6edece637c18f`](https://github.com/NixOS/nixpkgs/commit/f4e953757cf910b96a5b41578ea6edece637c18f)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/23830547041
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
