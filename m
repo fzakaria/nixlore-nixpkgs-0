@@ -1,17 +1,23 @@
-From: "GodTamIt" <GodTamIt@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webull-desktop: fix un-findable .desktop file
-Date: Wed, 01 Apr 2026 04:16:50 +0000
-Message-ID: <502014.c4167318857@nixpkgs.nixlore.dev>
-In-Reply-To: <502014@nixpkgs.nixlore.dev>
-References: <502014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] processing: Use jogl from nixpkgs
+Date: Wed, 01 Apr 2026 08:53:18 +0000
+Message-ID: <502018.rc3020714074@nixpkgs.nixlore.dev>
+In-Reply-To: <502018.patch.bc3ea32f034b@nixpkgs.nixlore.dev>
+References: <502018@nixpkgs.nixlore.dev> <502018.patch.bc3ea32f034b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502014#issuecomment-4167318857
-X-GitHub-Login: GodTamIt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502018#discussion_r3020714074
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fauxmight I was able to confirm this has fixed the unfindable issue. It doesn't have an icon but it is findable by the launcher.
+> diff --git a/pkgs/by-name/pr/processing/package.nix b/pkgs/by-name/pr/processing/package.nix
+> @@ -2,7 +2,6 @@
+>    lib,
+>    stdenv,
+>    fetchFromGitHub,
+> -  fetchurl,
+>    unzip,
 
-Aside: I think this package is a major version behind the latest version btw
+This is no longer needed either now.
