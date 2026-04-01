@@ -1,15 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.led-ble: 1.1.7 -> 1.1.8
-Date: Wed, 01 Apr 2026 15:43:14 +0000
-Message-ID: <505719.merged.1775058194@nixpkgs.nixlore.dev>
-In-Reply-To: <505719@nixpkgs.nixlore.dev>
-References: <505719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
+Date: Wed, 01 Apr 2026 15:44:31 +0000
+Message-ID: <505715.c4171005333@nixpkgs.nixlore.dev>
+In-Reply-To: <505715@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505719
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4171005333
+X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8088758a4f1c9940946460d9bce299f829267fda.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505715`
+Commit: `6921bd85ad53ccfa63396c83d5d5f4a76a135ed3`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos
