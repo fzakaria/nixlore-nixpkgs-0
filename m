@@ -1,105 +1,32 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-bin: 3.11.0 -> 3.11.4
-Date: Wed, 01 Apr 2026 17:01:52 +0000
-Message-ID: <503716.r4045675087@nixpkgs.nixlore.dev>
-In-Reply-To: <503716@nixpkgs.nixlore.dev>
-References: <503716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.194.1 -> 1.212.0
+Date: Wed, 01 Apr 2026 17:18:01 +0000
+Message-ID: <503719.rc3023492251@nixpkgs.nixlore.dev>
+In-Reply-To: <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
+References: <503719@nixpkgs.nixlore.dev> <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503716#pullrequestreview-4045675087
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503719#discussion_r3023492251
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
+> @@ -3,20 +3,21 @@
+> [...]
+>      repo = "atmos";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-vQVkuvmqVbwvpcfzgNfI0aGKhEIaQC2626nBppoNsuM=";
+> +    hash = "sha256-WrZ8DkuCTmhkgDfFGZg/jDOY8LasufFI6tkDbRFHkP0=";
+>    };
+>  
+> -  vendorHash = "sha256-5ScxdWUoxs4unQ0IdTpQ0s6Dr0uOmdaRmYRWknVUGOU=";
+> +  vendorHash = "sha256-WHGXjxYWIbcddqtABtImxoXXbWGGt74ngqhFh4RaNlU=";
 
-LGTM 👍
+```suggestion
+  subPackages = [ "." ];
+```
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503716`
-Commit: `be43741e90b60641439708653529694eab826a62`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 7 packages marked as broken and skipped:
-
-- expidus.calculator
-- expidus.calculator.debug
-- expidus.calculator.pubcache
-- expidus.file-manager
-- expidus.file-manager.debug
-- expidus.file-manager.pubcache
-- flutterPackages-source.v3_29
-
-  :x: 2 packages failed to build:
-
-- gitbutler
-- redisinsight
-
-  :white_check_mark: 58 packages built:
-
-- adw-gtk3
-- ags
-- bitwarden-desktop
-- cosmic-settings-daemon
-- dart
-- dart-bin
-- dart-sass
-- dart-sass.pubcache
-- discourse
-- discourseAllPlugins
-- domine
-- domine.pubcache
-- feishin
-- flutterPackages-source.stable
-- flutterPackages-source.v3_32
-- flutterPackages-source.v3_35
-- flutterPackages-source.v3_38
-- fvm
-- fvm.pubcache
-- gitlab
-- gitlab-ee
-- homer
-- hyprpanel
-- jekyll
-- jsonnet
-- jsonnet.doc
-- mealie
-- mealie.dist
-- melos
-- melos.pubcache
-- nixpkgs-manual
-- pana
-- pana.pubcache
-- peertube
-- peertube.cli
-- peertube.runner
-- protoc-gen-dart
-- protoc-gen-dart.pubcache
-- quarto
-- quartoMinimal
-- r2modman
-- rstudio-server
-- rstudioServerWrapper
-- rustdesk-flutter
-- rustdesk-flutter.debug
-- rustdesk-flutter.pubcache
-- serverpod_cli
-- serverpod_cli.pubcache
-- shopware-cli
-- tuliprox
-- unsure
-- unsure.pubcache
-- vaultwarden-webvault
-- vikunja
-- vikunja-desktop
-- voicevox
-- vscode-runner
-- vscode-runner.pubcache
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+This fixes & speeds up the build significantly. We only need the atmos binary, anyway.
+Tested working w/ this change on both aarch64-darwin & x86-64-linux.
