@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossmacro-daemon: 0.9.9 -> 1.0.1
-Date: Wed, 01 Apr 2026 15:48:07 +0000
-Message-ID: <505012.merged.1775058487@nixpkgs.nixlore.dev>
-In-Reply-To: <505012@nixpkgs.nixlore.dev>
-References: <505012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] home-assistant: 2026.3.4 -> 2026.4.0
+Date: Wed, 01 Apr 2026 15:55:29 +0000
+Message-ID: <504899.c4171070261@nixpkgs.nixlore.dev>
+In-Reply-To: <504899@nixpkgs.nixlore.dev>
+References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899#issuecomment-4171070261
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65d62bf419c94d34a14e40d40bbafbd5ed7f7b01.
+The NixOS test currently fails with
+```
+ERROR (MainThread) [homeassistant.setup] Setup failed for 'conversation': Unable to import component: No module named 'hassil'
+```
+and other similar errors. I wonder if the default_config component is now active by default even though we don't use it in the test.
