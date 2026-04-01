@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eiis1000" <eiis1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: init at 0.3.9
-Date: Wed, 01 Apr 2026 10:31:55 +0000
-Message-ID: <504942.c4169113570@nixpkgs.nixlore.dev>
-In-Reply-To: <504942@nixpkgs.nixlore.dev>
-References: <504942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Wed, 01 Apr 2026 11:16:49 +0000
+Message-ID: <504812.c4169340473@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504942#issuecomment-4169113570
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#issuecomment-4169340473
+X-GitHub-Login: eiis1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure to not overwrite our PR template.
+> Is there anything else we'd like to see in this PR?
 
-Also note that pinging the committers team does nothing, because it would be rude to ping all 232 committers in one go.
+Only a purple icon and the word "merged" :)
