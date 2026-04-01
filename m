@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.89.0 -> 3.121.0
-Date: Wed, 01 Apr 2026 17:04:03 +0000
-Message-ID: <505717.r4045687550@nixpkgs.nixlore.dev>
-In-Reply-To: <505717@nixpkgs.nixlore.dev>
-References: <505717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2024-10-23 -> 0-unstable-2026-03-31
+Date: Wed, 01 Apr 2026 17:06:51 +0000
+Message-ID: <505744.merged.1775063211@nixpkgs.nixlore.dev>
+In-Reply-To: <505744@nixpkgs.nixlore.dev>
+References: <505744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505717#pullrequestreview-4045687550
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505744
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM, Thanks!
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into master as 1a7b2119db98b9b8cb2e00999fff514127347593.
