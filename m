@@ -1,59 +1,43 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.88 -> 2.1.89
+Subject: [PATCH 083/100] alertmanager-ntfy: 1.0.2 -> 1.1.0
 Date: Wed, 01 Apr 2026 06:04:24 +0000
-Message-ID: <505561.c4167693798@nixpkgs.nixlore.dev>
-In-Reply-To: <505561@nixpkgs.nixlore.dev>
-References: <505561@nixpkgs.nixlore.dev>
+Message-ID: <505563.patch.d13b63db5d06@nixpkgs.nixlore.dev>
+In-Reply-To: <505563@nixpkgs.nixlore.dev>
+References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505561#issuecomment-4167693798
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/d13b63db5d06f9e7ba3efcb4633c62cd6cb22f86
+X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 505561`
-Commit: [`286b22c935ab9d776605c911f0ecf6ee1552c0b7`](https://github.com/NixOS/nixpkgs/commit/286b22c935ab9d776605c911f0ecf6ee1552c0b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/286b22c935ab9d776605c911f0ecf6ee1552c0b7..pull/505561/head))
-Merge: [`1a53ce7a5dbbd1e06187129f725830740e0c7fec`](https://github.com/NixOS/nixpkgs/commit/1a53ce7a5dbbd1e06187129f725830740e0c7fec)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/23834281219
-
+(cherry picked from commit 5a13d80ea8520dce5166ea5c501c7d0bae0466be)
 ---
-### `x86_64-linux`
+ pkgs/by-name/al/alertmanager-ntfy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+diff --git a/pkgs/by-name/al/alertmanager-ntfy/package.nix b/pkgs/by-name/al/alertmanager-ntfy/package.nix
+index f1a761eebc2b..6b71784c2d8f 100644
+--- a/pkgs/by-name/al/alertmanager-ntfy/package.nix
++++ b/pkgs/by-name/al/alertmanager-ntfy/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "alertmanager-ntfy";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alexbakker";
+     repo = "alertmanager-ntfy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aVK8HCRXRprNoBhILLN7F/Fb3RePPzBW4vBMnQr9zRU=";
++    hash = "sha256-ELck6TDdRO32BWir0RKW2QLjqXmnKLGVxagUN5ujtV4=";
+   };
+ 
+-  vendorHash = "sha256-CpVGLM6ZtfYODhP6gzWGcnpEuDvKRiMWzoPNm2qtML4=";
++  vendorHash = "sha256-1M0H/d6aBA8sKhVp8U9VL7mb09+q1sMdoCI2eg9/F9U=";
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
