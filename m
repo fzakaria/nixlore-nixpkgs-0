@@ -1,21 +1,17 @@
-From: "ArmelClo" <ArmelClo@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phoc: 0.51.0 -> 0.53.0
-Date: Wed, 01 Apr 2026 09:43:59 +0000
-Message-ID: <504120.r4042978270@nixpkgs.nixlore.dev>
-In-Reply-To: <504120@nixpkgs.nixlore.dev>
-References: <504120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.28.1 -> 0.28.2
+Date: Wed, 01 Apr 2026 09:59:49 +0000
+Message-ID: <504228.c4168937308@nixpkgs.nixlore.dev>
+In-Reply-To: <504228@nixpkgs.nixlore.dev>
+References: <504228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504120#pullrequestreview-4042978270
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504228#issuecomment-4168937308
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does this need backport?
 
-Tested on my laptop, work with phosh.
-
-Thanks you so much for fixing the tests 🔥.
-
-Reviewed-by: ArmelClo <ArmelClo@users.noreply.github.com>
+Manual backport PR here: #505656
