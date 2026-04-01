@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ucsmsdk: 0.9.24 -> 0.9.25
-Date: Wed, 01 Apr 2026 13:59:33 +0000
-Message-ID: <505494.merged.1775051973@nixpkgs.nixlore.dev>
-In-Reply-To: <505494@nixpkgs.nixlore.dev>
-References: <505494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.26 -> 0.0.27
+Date: Wed, 01 Apr 2026 14:07:57 +0000
+Message-ID: <505495.c4170360830@nixpkgs.nixlore.dev>
+In-Reply-To: <505495@nixpkgs.nixlore.dev>
+References: <505495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505495#issuecomment-4170360830
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e835f48b16c6a26d3b9249362e93867b262f9d.
+Anyone has an idea what went wrong there and how we can fix it?
+Should we just skip this test if it's flaky? For me it seems to work.
