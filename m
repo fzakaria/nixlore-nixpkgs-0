@@ -1,16 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] boost 1.89 update build failures
-Date: Wed, 01 Apr 2026 21:44:35 +0000
-Message-ID: <485826.c4173143175@nixpkgs.nixlore.dev>
-In-Reply-To: <485826@nixpkgs.nixlore.dev>
-References: <485826@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Wed, 01 Apr 2026 21:44:38 +0000
+Message-ID: <485742.c4173143399@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485826#issuecomment-4173143175
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-4173143399
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR to fix all the known/reported issues in packages so far.
-- https://github.com/NixOS/nixpkgs/pull/505830
+@Granddave I've tested it in the repl and ticked them
