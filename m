@@ -1,17 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beets-audible: 1.3.1 -> 1.4.0
-Date: Wed, 01 Apr 2026 16:44:34 +0000
-Message-ID: <503175.r4045546471@nixpkgs.nixlore.dev>
-In-Reply-To: <503175@nixpkgs.nixlore.dev>
-References: <503175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2: fix short path literal
+Date: Wed, 01 Apr 2026 16:53:21 +0000
+Message-ID: <503179.r4045616656@nixpkgs.nixlore.dev>
+In-Reply-To: <503179@nixpkgs.nixlore.dev>
+References: <503179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503175#pullrequestreview-4045546471
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503179#pullrequestreview-4045616656
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+Reviewed-by: langsjo <langsjo@users.noreply.github.com>
