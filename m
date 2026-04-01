@@ -1,70 +1,52 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nixos/firewalld: convert bool settings to yes/no
-Date: Wed, 01 Apr 2026 06:04:00 +0000
-Message-ID: <505563.patch.da6e57e100d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] halloy: patch CVE-2026-32810 and CVE-2026-32733
+Date: Wed, 01 Apr 2026 06:04:01 +0000
+Message-ID: <505563.patch.601e61202f60@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/da6e57e100d1a1aaade10e39e467136b22eb36ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/601e61202f60212a60ada4fad7674a346813d063
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ddc937bee84b47489978fc275d9b642c37ea8b3)
+Not-cherry-picked-because: unable to backport 2026.5 update due to newer
+rustc version required
 ---
- .../services/networking/firewalld/settings.nix    | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/ha/halloy/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/nixos/modules/services/networking/firewalld/settings.nix b/nixos/modules/services/networking/firewalld/settings.nix
-index d47e56aac17d..4bfe864d25d3 100644
---- a/nixos/modules/services/networking/firewalld/settings.nix
-+++ b/nixos/modules/services/networking/firewalld/settings.nix
-@@ -1,20 +1,20 @@
- {
-   config,
-   lib,
--  pkgs,
-   ...
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index 074d88c7e8f4..ca3d3d8feedf 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -14,6 +14,7 @@
+   wayland,
+   xorg,
+   alsa-lib,
++  fetchpatch2,
  }:
  
- let
-   cfg = config.services.firewalld;
--  format = pkgs.formats.keyValue { };
-   inherit (lib) mkOption;
-   inherit (lib.types)
-+    attrsOf
-     bool
-     commas
-     either
-     enum
-     nonEmptyStr
-+    oneOf
-     separatedString
-     submodule
-     ;
-@@ -27,7 +27,10 @@ in
-     '';
-     default = { };
-     type = submodule {
--      freeformType = format.type;
-+      freeformType = attrsOf (oneOf [
-+        bool
-+        nonEmptyStr
-+      ]);
-       options = {
-         DefaultZone = mkOption {
-           type = nonEmptyStr;
-@@ -191,8 +194,8 @@ in
-       }
-     ];
+ rustPlatform.buildRustPackage rec {
+@@ -29,6 +30,19 @@ rustPlatform.buildRustPackage rec {
  
--    environment.etc."firewalld/firewalld.conf" = {
--      source = format.generate "firewalld.conf" cfg.settings;
--    };
-+    environment.etc."firewalld/firewalld.conf".text = lib.concatMapAttrsStringSep "\n" (
-+      k: v: "${k}=${if lib.isBool v then lib.boolToYesNo v else v}"
-+    ) cfg.settings;
-   };
- }
+   cargoHash = "sha256-lxRLTVtc2Gu3x3bt4po4q5/sfmRXb7CslEQIP8hX0+Q=";
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "CVE-2026-32733.patch";
++      url = "https://github.com/squidowl/halloy/commit/0f77b2cfc5f822517a256ea5a4b94bad8bfe38b6.patch?full_index=1";
++      hash = "sha256-hi3idb7obz7cGDzG9hdNMOjolGsEEZhjgc6T61Gee+Q=";
++    })
++    (fetchpatch2 {
++      name = "CVE-2026-32810.patch";
++      url = "https://github.com/squidowl/halloy/commit/f180e41061db393acf65bc99f5c5e7397586d9cb.patch?full_index=1";
++      hash = "sha256-1S+xSwx/PANs8HSzQvXTAmzFJkZCw5BRUEttcl5v0pM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     copyDesktopItems
+     makeWrapper
