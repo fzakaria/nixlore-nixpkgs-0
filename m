@@ -1,22 +1,15 @@
-From: "calliecameron" <calliecameron@users.noreply.github.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve section formatting in the manuals
-Date: Wed, 01 Apr 2026 08:20:30 +0000
-Message-ID: <505642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 0-unstable-2026-03-19 -> 0-unstable-2026-03-29
+Date: Wed, 01 Apr 2026 08:21:26 +0000
+Message-ID: <505625.c4168376355@nixpkgs.nixlore.dev>
+In-Reply-To: <505625@nixpkgs.nixlore.dev>
+References: <505625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505642
-X-GitHub-Login: calliecameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505625#issuecomment-4168376355
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the nixpkgs and nixos manuals, the current formatting makes it difficult to tell where sections and subsections begin and end. Suggested changes:
-
-- The different heading levels have extremely similar formatting. Change the font size or some other property of the text to better distinguish them
-- Add a visual marker e.g. an hr or big blank space, between sections. Currently there's a line between a section's table of contents and text, but nothing between a section's header and the end of the previous section
-- Add numbering to headers, e.g. '1. A Section', '1.1 A Subsection', to make it clear what's what even without style changes
-
-It might also be helpful to generate a multi-page version of the manuals. Single-page is useful for searching, but back/forward on chrome on android doesn't reliably jump to the right place on the long single page.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/505642
+@NixOS/nixpkgs-merge-bot merge
