@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan: Stored XSS in imported .sy.zip content leads to arbitrary command execution
-Date: Wed, 01 Apr 2026 06:57:08 +0000
-Message-ID: <505612@nixpkgs.nixlore.dev>
+Subject: Unbounded memory allocation for DoQ and DoH3
+Date: Wed, 01 Apr 2026 06:57:13 +0000
+Message-ID: <505613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505613
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-34585](https://nvd.nist.gov/vuln/detail/CVE-2026-34585)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0927)
-- affected package maintainers: cc @TomaSajt, @L-Trump
+- [CVE-2026-24030](https://nvd.nist.gov/vuln/detail/CVE-2026-24030)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0928)
+- affected package maintainers: cc @jojosch
 
 ## Description
 
-SiYuan is a personal knowledge management system. Prior to version 3.6.2, a vulnerability allows crafted block attribute values to bypass server-side attribute escaping when an HTML entity is mixed with raw special characters. An attacker can embed a malicious IAL value inside a .sy document, package it as a .sy.zip, and have the victim import it through the normal Import -> SiYuan .sy.zip workflow. Once the note is opened, the malicious attribute breaks out of its original HTML context and injects an event handler, resulting in stored XSS. In the Electron desktop client, this XSS reaches remote code execution because injected JavaScript runs with access to Node/Electron APIs. This issue has been patched in version 3.6.2.
+An attacker might be able to trick DNSdist into allocating too much memory while processing DNS over QUIC or DNS over HTTP/3 payloads, resulting in a denial of service. In setups with a large quantity of memory available this usually results in an exception and the QUIC connection is properly closed, but in some cases the system might enter an out-of-memory state instead and terminate the process.
 
-**8.6 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `siyuan` (3.6.1@nixos-25.11, 3.6.1@nixos-unstable)
+- `dnsdist` (1.9.10@nixos-25.11, 2.0.2@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-ff66-236v-p4fg
+https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-02.html
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505612
+GitHub: https://github.com/NixOS/nixpkgs/issues/505613
