@@ -1,30 +1,26 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] base91: 0.1.0 -> 0.3.2
-Date: Wed, 01 Apr 2026 08:57:17 +0000
-Message-ID: <504523.rc3020736742@nixpkgs.nixlore.dev>
-In-Reply-To: <504523.patch.81d01f3e6c99@nixpkgs.nixlore.dev>
-References: <504523@nixpkgs.nixlore.dev> <504523.patch.81d01f3e6c99@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 08:57:18 +0000
+Message-ID: <504523.r4042717620@nixpkgs.nixlore.dev>
+In-Reply-To: <504523@nixpkgs.nixlore.dev>
+References: <504523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#discussion_r3020736742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#pullrequestreview-4042717620
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/base91/package.nix b/pkgs/by-name/ba/base91/package.nix
-> @@ -1,38 +1,50 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
-> +    ln -s base91 $out/bin/b91enc
-> +    ln -s base91 $out/bin/b91dec
-> +
-> +    out_dir=$(find . -path "*/build/base91-cli-*/out" -maxdepth 6 | head -1)
+## Pull request overview
 
-In the `find` invocation, `-maxdepth 6` is placed after the `-path` expression. `find` options like `-maxdepth` should appear before the expression (e.g., immediately after the search path) to avoid warnings and improve portability across different `find` implementations.
-```suggestion
-    out_dir=$(find . -maxdepth 6 -path "*/build/base91-cli-*/out" | head -1)
-```
+Updates the Nix package definition for `base91` to switch from the original C implementation to the upstream Rust CLI release, including installation of generated man pages and shell completions.
+
+**Changes:**
+- Migrate derivation from `stdenv.mkDerivation` (C build) to `rustPlatform.buildRustPackage` (Cargo build).
+- Add installation logic for clap-generated man page and bash/zsh/fish completions.
+- Add `b91enc`/`b91dec` symlinks and update `meta` (description, changelog, mainProgram).
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
