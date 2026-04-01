@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.qoauth: move NIX_LDFLAGS into env for structuredAttrs
-Date: Wed, 01 Apr 2026 11:05:04 +0000
-Message-ID: <502550.merged.1775041504@nixpkgs.nixlore.dev>
-In-Reply-To: <502550@nixpkgs.nixlore.dev>
-References: <502550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.kinit: move env variables into env for structuredAttrs
+Date: Wed, 01 Apr 2026 11:05:20 +0000
+Message-ID: <502549.merged.1775041520@nixpkgs.nixlore.dev>
+In-Reply-To: <502549@nixpkgs.nixlore.dev>
+References: <502549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502549
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52d0ef2035737eb1cade48ed02ddbf222fec099.
+Merged into master as d43a8d51d5ee21f7752d046bc528a361e9da5974.
