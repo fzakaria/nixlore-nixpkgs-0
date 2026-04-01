@@ -1,17 +1,15 @@
-From: "liquidnya" <liquidnya@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-qs: 0.0.10 -> 0.0.12
-Date: Wed, 01 Apr 2026 19:31:16 +0000
-Message-ID: <505125.c4172491281@nixpkgs.nixlore.dev>
-In-Reply-To: <505125@nixpkgs.nixlore.dev>
-References: <505125@nixpkgs.nixlore.dev>
+Subject: Re: Public dashboards discloses all direct mode datasources
+Date: Wed, 01 Apr 2026 19:45:39 +0000
+Message-ID: <505282.c4172564792@nixpkgs.nixlore.dev>
+In-Reply-To: <505282@nixpkgs.nixlore.dev>
+References: <505282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505125#issuecomment-4172491281
-X-GitHub-Login: liquidnya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505282#issuecomment-4172564792
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> noctalia-qs 0.0.12 has been released.
-
-I updated the source to `0.0.12` in this branch.
+Addressed via https://github.com/NixOS/nixpkgs/pull/504009 / https://github.com/NixOS/nixpkgs/pull/504014
