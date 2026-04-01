@@ -1,36 +1,43 @@
-From: "Defelo" <mail@defelo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] radicle-node-unstable: 1.7.1 -> 1.8.0-rc.2
-Date: Wed, 01 Apr 2026 06:04:19 +0000
-Message-ID: <505563.patch.60b97278f9eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] rgx: 0.7.0 -> 0.8.1
+Date: Wed, 01 Apr 2026 06:04:20 +0000
+Message-ID: <505563.patch.c4cb74b7525c@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/60b97278f9eb4b36de071425fa17c903066dea41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/c4cb74b7525c5850f0c4b87822c571baf5c2f0c5
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
-(cherry picked from commit c27ab5eecb5723bbdebcd4dc749d86fe86726690)
+(cherry picked from commit a9dcbf0a3106cd943ade44730d07c5712fbb7db0)
 ---
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
+ pkgs/by-name/rg/rgx/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index f078ed0aafe5..ea393a208551 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+index dd5d3e4ca122..d7f57d3dc89c 100644
+--- a/pkgs/by-name/rg/rgx/package.nix
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -6,16 +6,16 @@
  
- radicle-node.override {
--  version = "1.7.1";
--  srcHash = "sha256-MPanUDVKol7mWVJDrGoGUkKqmcje+MsiK0WfqXQ27iI=";
--  cargoHash = "sha256-Lru4ps9FYi03NVtRLtwZX9jhozAvBDsJ72ihdIpQcQ8=";
-+  version = "1.8.0-rc.2";
-+  srcHash = "sha256-J+1URp8mzxdKwlNpgYtaEQBDSyDVYqsAMnxwogZWVWM=";
-+  cargoHash = "sha256-9+mlNQwV2bUyAXkPN7aflGuN/Xd32uT+JEjl48ZDeXY=";
-   updateScript = ./update-unstable.sh;
- }
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rgx";
+-  version = "0.7.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "brevity1swos";
+     repo = "rgx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Yb0ZjITRTmYZYW4OAYlxtuZRmW4yeOMNEqnexLa6TXo=";
++    hash = "sha256-MmRTZ39Kp2fcx99QlwpYb3KLBO6vUIIseLJFBEXx3c4=";
+   };
+ 
+-  cargoHash = "sha256-i1+ZRUFw+EXbs7MRhoFvgz622eH05XZvEiyjYMY9RYM=";
++  cargoHash = "sha256-wDSQ0y1Lbkx3LBmxA6COPSrKag7ihcwoWfTWhWCkcHE=";
+ 
+   meta = {
+     homepage = "https://github.com/brevity1swos/rgx";
