@@ -1,40 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.22.2 -> 0.22.4
-Date: Wed, 01 Apr 2026 09:26:29 +0000
-Message-ID: <505554.c4168753963@nixpkgs.nixlore.dev>
-In-Reply-To: <505554@nixpkgs.nixlore.dev>
-References: <505554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.liquid-fixpoint_0_9_6_3_5: unbreak
+Date: Wed, 01 Apr 2026 09:29:56 +0000
+Message-ID: <505465.c4168772563@nixpkgs.nixlore.dev>
+In-Reply-To: <505465@nixpkgs.nixlore.dev>
+References: <505465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505554#issuecomment-4168753963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505465#issuecomment-4168772563
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I wonder whether we actually want that change. It does create more maintenance effort, because we need to change the version number here manually every time we bump hackage and there was a new version of that package. At the same time, a pinned version can only be used downstream manually in an override - and at that time, it's easy to add the `dontCheck` at the same time.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505554`
-Commit: `a4c700c932157c90436ace26e98fe2ba5cfe2578`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
+In general the same thing applies to many packages, where we have some more versioned attributes available - they never inherit the changes we made for the default version. And I think we almost never make these changes for the versioned attributes that way.
