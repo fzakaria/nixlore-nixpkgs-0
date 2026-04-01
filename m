@@ -1,19 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjwt: 1.18.1 -> 3.3.2
-Date: Wed, 01 Apr 2026 19:53:50 +0000
-Message-ID: <505488.r4046705249@nixpkgs.nixlore.dev>
-In-Reply-To: <505488@nixpkgs.nixlore.dev>
-References: <505488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
+Date: Wed, 01 Apr 2026 19:56:05 +0000
+Message-ID: <505221.c4172617604@nixpkgs.nixlore.dev>
+In-Reply-To: <505221@nixpkgs.nixlore.dev>
+References: <505221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505488#pullrequestreview-4046705249
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#issuecomment-4172617604
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thanks for the heads-up. Unfortunately, Slurm is incompatible with libjwt-3. I suggest adding `libjwt_1` as a separate version. Btw, there is a newer version:
-https://github.com/benmcollins/libjwt/releases/tag/v1.18.4
+@sternenseemann thanks again for the earlier review!
 
-See also:
-[JWT authentication requires libjwt (>= v1.10.0 and < v2)](https://slurm.schedmd.com/jwt.html)
+> Initial question: Why not follow Stackage? We can just pin IHP to match for now. Updating to Stackage Nightly is planned.
+
+I've now changed the PR to only override the deps specifically for the IHP packages (structured similiar to the amazonka changes I did a while ago). It works, but it adds many overrides.
+
+I've checked how a switch to stackage nightly will impact this and it looks like it will only drop the `text-builder` override, the rest remains until the default hasql version is upgraded.
+
+Btw `postgresqlTestHook` didn't help because the tests use postgres via docker
