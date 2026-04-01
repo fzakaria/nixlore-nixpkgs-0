@@ -1,45 +1,42 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] melete: use installFonts hook
-Date: Wed, 01 Apr 2026 19:31:54 +0000
-Message-ID: <505780.patch.3e08e35dc721@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] meslo-lgs-nf: use installFonts hook
+Date: Wed, 01 Apr 2026 19:31:55 +0000
+Message-ID: <505780.patch.ed05fee30f84@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/3e08e35dc72181a82a1e335a887ab3fe7b3c08c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/ed05fee30f84f48f3648b7b3562b367ecec0165a
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/melete/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/me/meslo-lgs-nf/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/me/melete/package.nix b/pkgs/by-name/me/melete/package.nix
-index a1d91013d4d3..dcfefdb0da42 100644
---- a/pkgs/by-name/me/melete/package.nix
-+++ b/pkgs/by-name/me/melete/package.nix
+diff --git a/pkgs/by-name/me/meslo-lgs-nf/package.nix b/pkgs/by-name/me/meslo-lgs-nf/package.nix
+index 9faeb5164cb3..7fa29d4f4146 100644
+--- a/pkgs/by-name/me/meslo-lgs-nf/package.nix
++++ b/pkgs/by-name/me/meslo-lgs-nf/package.nix
 @@ -2,6 +2,7 @@
    lib,
-   stdenvNoCC,
-   fetchzip,
+   stdenv,
+   fetchFromGitHub,
 +  installFonts,
  }:
  
- let
-@@ -18,13 +19,7 @@ stdenvNoCC.mkDerivation {
-     stripRoot = false;
+ stdenv.mkDerivation {
+@@ -15,10 +16,7 @@ stdenv.mkDerivation {
+     sha256 = "sha256-8xwVOlOP1SresbReNh1ce2Eu12KdIwdJSg6LKM+k2ng=";
    };
  
 -  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
+-    mkdir -p $out/share/fonts/truetype
+-    cp $src/*.ttf $out/share/fonts/truetype
 -  '';
 +  nativeBuildInputs = [ installFonts ];
  
    meta = {
-     homepage = "https://dotcolon.net/font/melete/";
+     description = "Meslo Nerd Font patched for Powerlevel10k";
