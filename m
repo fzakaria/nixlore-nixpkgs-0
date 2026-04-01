@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox: add patch to fix syslogd local logging
-Date: Wed, 01 Apr 2026 02:11:59 +0000
-Message-ID: <505527.closed.1775009519@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 02:12:00 +0000
+Message-ID: <505527.reopened.1775009520@nixpkgs.nixlore.dev>
 In-Reply-To: <505527@nixpkgs.nixlore.dev>
 References: <505527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
