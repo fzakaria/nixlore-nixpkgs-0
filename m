@@ -1,12 +1,12 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seshat: use installFonts hook
-Date: Wed, 01 Apr 2026 13:07:44 +0000
-Message-ID: <505686.c4169978934@nixpkgs.nixlore.dev>
-In-Reply-To: <505686@nixpkgs.nixlore.dev>
-References: <505686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] takao: use installFonts hook
+Date: Wed, 01 Apr 2026 13:09:20 +0000
+Message-ID: <505691.c4169988705@nixpkgs.nixlore.dev>
+In-Reply-To: <505691@nixpkgs.nixlore.dev>
+References: <505691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505686#issuecomment-4169978934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505691#issuecomment-4169988705
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,40 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 505686`
-Commit: [`e9fca237bf5debfafcb7f3018fcaf95def71a716`](https://github.com/NixOS/nixpkgs/commit/e9fca237bf5debfafcb7f3018fcaf95def71a716) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9fca237bf5debfafcb7f3018fcaf95def71a716..pull/505686/head))
-Merge: [`71582277e128076d43f278cfeeec171cfd1a8688`](https://github.com/NixOS/nixpkgs/commit/71582277e128076d43f278cfeeec171cfd1a8688)
+Command: `nixpkgs-review pr 505691`
+Commit: [`dfdde586a628263afa2512ef35c9d4b3689bf64f`](https://github.com/NixOS/nixpkgs/commit/dfdde586a628263afa2512ef35c9d4b3689bf64f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfdde586a628263afa2512ef35c9d4b3689bf64f..pull/505691/head))
+Merge: [`b0cfeff5ffdbc03df320f20ea8f0beb94a7be03f`](https://github.com/NixOS/nixpkgs/commit/b0cfeff5ffdbc03df320f20ea8f0beb94a7be03f)
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23849966437
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23849975519
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- dotcolon-fonts
-- seshat
+- takao
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- dotcolon-fonts
-- seshat
+- takao
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- dotcolon-fonts
-- seshat
+- takao
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- dotcolon-fonts
-- seshat
+- takao
