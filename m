@@ -1,17 +1,34 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Drop versions 2.32 and 2.33
-Date: Wed, 01 Apr 2026 19:51:21 +0000
-Message-ID: <505787.r4046693519@nixpkgs.nixlore.dev>
-In-Reply-To: <505787@nixpkgs.nixlore.dev>
-References: <505787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.modal: 1.3.5 -> 1.4.1
+Date: Wed, 01 Apr 2026 19:51:40 +0000
+Message-ID: <505776.c4172596254@nixpkgs.nixlore.dev>
+In-Reply-To: <505776@nixpkgs.nixlore.dev>
+References: <505776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505787#pullrequestreview-4046693519
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505776#issuecomment-4172596254
+X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505776`
+Commit: `d6e71728482efd177a7a31aeb795b4eedb1ab8cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.modal
+- python313Packages.modal.dist
+- python313Packages.synchronicity
+- python313Packages.synchronicity.dist
+- python314Packages.modal
+- python314Packages.modal.dist
+- python314Packages.synchronicity
+- python314Packages.synchronicity.dist
