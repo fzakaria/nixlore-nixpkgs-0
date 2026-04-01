@@ -1,106 +1,48 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ddgs: 9.11.4 -> 9.12.0, python3Packages.primp: 1.1.2 -> 1.2.0
-Date: Wed, 01 Apr 2026 22:36:57 +0000
-Message-ID: <505839.c4173372511@nixpkgs.nixlore.dev>
-In-Reply-To: <505839@nixpkgs.nixlore.dev>
-References: <505839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feedbackd: 0.8.5 -> 0.8.9
+Date: Wed, 01 Apr 2026 22:41:56 +0000
+Message-ID: <505842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505839#issuecomment-4173372511
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505842
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is untested beyond "it builds", I just happened to notice that this was outdated while working on #505818.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 505839`
-Commit: [`8a42283311a1772458385dc0991ead244fad838c`](https://github.com/NixOS/nixpkgs/commit/8a42283311a1772458385dc0991ead244fad838c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a42283311a1772458385dc0991ead244fad838c..pull/505839/head))
-Merge: [`1ca9babb34930785f1133f06cd46675aab074c8d`](https://github.com/NixOS/nixpkgs/commit/1ca9babb34930785f1133f06cd46675aab074c8d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23873507650
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- open-webui
-- open-webui.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- open-webui
-- open-webui.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/505842
+base-commit: 59951d58f5543bbabbd6f276fb469e1b97dcdf66
