@@ -1,19 +1,22 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Appears as "electron" After Launch
-Date: Wed, 01 Apr 2026 12:47:20 +0000
-Message-ID: <505078.c4169858220@nixpkgs.nixlore.dev>
-In-Reply-To: <505078@nixpkgs.nixlore.dev>
-References: <505078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
+Date: Wed, 01 Apr 2026 12:56:41 +0000
+Message-ID: <505221.rc3021930619@nixpkgs.nixlore.dev>
+In-Reply-To: <505221.rc3021721333@nixpkgs.nixlore.dev>
+References: <505221@nixpkgs.nixlore.dev> <505221.rc3021721333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-4169858220
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#discussion_r3021930619
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if this is caused by electron 41, a workaround should be setting the electron version to the one obsidian expects:
-```nix
-obsidian.override { electron = pkgs.electron_39; }
-```
-i don't really have the time to deal with this issue right now due to exams and am very grateful for your contributions and diagnosis, thank you very much to everyone in this thread <3
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -100,11 +109,15 @@ extra-packages:
+>    - happy == 1.20.*                     # for ghc-lib-parser == 9.6.*
+>    - hashable < 1.5                      # 2025-07-30: hashable >= 1.5 requires GHC >= 9.6
+>    - hasql < 1.7                         # 2025-01-19: Needed for building postgrest
+> +  - hasql == 1.9.3.1                    # 2026-03-31: preserve Stackage LTS 24 version
+
+the old version is still needed by postgrest, they haven't updated to latest hasql yet (it has quite a few breaking changes)
