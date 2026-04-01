@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.77 -> 1.82.82
-Date: Wed, 01 Apr 2026 20:07:54 +0000
-Message-ID: <505797.patch.fd1a05061180@nixpkgs.nixlore.dev>
-In-Reply-To: <505797@nixpkgs.nixlore.dev>
-References: <505797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weatherflow4py: 1.4.1 -> 1.5.2
+Date: Wed, 01 Apr 2026 20:08:07 +0000
+Message-ID: <505792.c4172678949@nixpkgs.nixlore.dev>
+In-Reply-To: <505792@nixpkgs.nixlore.dev>
+References: <505792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505797/commits/fd1a05061180b11be97c45787e50187ce3d1ed0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505792#issuecomment-4172678949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 50defe58014f..4108e7507ebb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1310,11 +1310,11 @@
-     "vendorHash": "sha256-omxEb+ntQuHDfS2Rmt0rj0BF0Q2T8DLhobLua2uU/0o="
-   },
-   "tencentcloudstack_tencentcloud": {
--    "hash": "sha256-iUbbxwnRgYtNq8a8qMYB/6HQ7QS/hrvlzL5MMS08rn0=",
-+    "hash": "sha256-xsYh5gDneL3nQDUIHe3fRjObFTGp3ssPq8wlqPWsq7Y=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.82.77",
-+    "rev": "v1.82.82",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505792`
+Commit: `5111a972d9fe31a9f5ab05aaf6bc3fe8667b25af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.weatherflow4py
+- python313Packages.weatherflow4py.dist
+- python314Packages.weatherflow4py
+- python314Packages.weatherflow4py.dist
+- tests.home-assistant-component-tests.weatherflow_cloud
