@@ -1,15 +1,70 @@
-From: "jdorel" <jdorel@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_[Backport_release-25.11]_{tor,mullvad}-browser:?= =?utf-8?q?_15.0.7_->_15.0.8_(#50=E2=80=A6?=
-Date: Wed, 01 Apr 2026 06:03:59 +0000
-Message-ID: <505563.patch.735a15e91bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nixos/firewalld: convert bool settings to yes/no
+Date: Wed, 01 Apr 2026 06:04:00 +0000
+Message-ID: <505563.patch.da6e57e100d1@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/735a15e91bcb1b3e0883a91d3c9dfd4475d1bc54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/da6e57e100d1a1aaade10e39e467136b22eb36ba
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 735a15e91bcb1b3e0883a91d3c9dfd4475d1bc54 is a merge and has no patch of its own.]
+(cherry picked from commit 3ddc937bee84b47489978fc275d9b642c37ea8b3)
+---
+ .../services/networking/firewalld/settings.nix    | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewalld/settings.nix b/nixos/modules/services/networking/firewalld/settings.nix
+index d47e56aac17d..4bfe864d25d3 100644
+--- a/nixos/modules/services/networking/firewalld/settings.nix
++++ b/nixos/modules/services/networking/firewalld/settings.nix
+@@ -1,20 +1,20 @@
+ {
+   config,
+   lib,
+-  pkgs,
+   ...
+ }:
+ 
+ let
+   cfg = config.services.firewalld;
+-  format = pkgs.formats.keyValue { };
+   inherit (lib) mkOption;
+   inherit (lib.types)
++    attrsOf
+     bool
+     commas
+     either
+     enum
+     nonEmptyStr
++    oneOf
+     separatedString
+     submodule
+     ;
+@@ -27,7 +27,10 @@ in
+     '';
+     default = { };
+     type = submodule {
+-      freeformType = format.type;
++      freeformType = attrsOf (oneOf [
++        bool
++        nonEmptyStr
++      ]);
+       options = {
+         DefaultZone = mkOption {
+           type = nonEmptyStr;
+@@ -191,8 +194,8 @@ in
+       }
+     ];
+ 
+-    environment.etc."firewalld/firewalld.conf" = {
+-      source = format.generate "firewalld.conf" cfg.settings;
+-    };
++    environment.etc."firewalld/firewalld.conf".text = lib.concatMapAttrsStringSep "\n" (
++      k: v: "${k}=${if lib.isBool v then lib.boolToYesNo v else v}"
++    ) cfg.settings;
+   };
+ }
