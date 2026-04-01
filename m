@@ -1,15 +1,84 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] servo: 0.0.5 -> 0.0.6
-Date: Wed, 01 Apr 2026 23:47:12 +0000
-Message-ID: <505754.merged.1775087232@nixpkgs.nixlore.dev>
-In-Reply-To: <505754@nixpkgs.nixlore.dev>
-References: <505754@nixpkgs.nixlore.dev>
+Subject: ly: ly doesn't support auto login
+Date: Wed, 01 Apr 2026 23:49:33 +0000
+Message-ID: <505857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505857
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 286c9ea86f46f5d0ab503d9d2c57d4542e2b51f3.
+### Nixpkgs version
+
+- Stable (25.11)
+
+### Describe the bug
+
+When setting `autoLogin.enable = true;` with `ly` it fails to build giving this error message
+```
+ly doesn't support auto login
+```
+ly supports autologin since 1.3.0
+
+### Steps to reproduce
+
+add these lines to config
+```
+autoLogin.enable = true;
+autoLogin.user = "user";
+```
+
+### Expected behaviour
+
+ly should login automatically the user at startup
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.78, NixOS, 25.11 (Xantusia), 25.11.8352.107cba9eb4a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11, nixos-unstable"`
+ - nixpkgs: `/nix/store/5zjwlkmj91jrdlj6xlx75xgndljdzwca-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@zacharyarnaise
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505857
