@@ -1,24 +1,24 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SciTokens C++: Relative Path Traversal Vulnerability
-Date: Wed, 01 Apr 2026 06:56:35 +0000
-Message-ID: <505602@nixpkgs.nixlore.dev>
+Subject: PdfDing: Shared PDF Expiration, Max Views, and Deletion Bypass via Serve/Download Endpoints
+Date: Wed, 01 Apr 2026 06:56:50 +0000
+Message-ID: <505603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505603
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32725](https://nvd.nist.gov/vuln/detail/CVE-2026-32725)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0917)
-- affected package maintainers: cc @lub-dub
+- [CVE-2026-34586](https://nvd.nist.gov/vuln/detail/CVE-2026-34586)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0918)
+- affected package maintainers: cc @ethancedwards8, @Prince213, @wegank, @phanirithvij, @eljamm
 
 ## Description
 
-SciTokens C++ is a minimal library for creating and using SciTokens from C or C++. Prior to version 1.4.1, scitokens-cpp is vulnerable to an authorization bypass when processing path-based scopes in tokens. The library normalizes the scope path from the token before authorization and collapses ".." path components instead of rejecting them. As a result, an attacker can use parent-directory traversal in the scope claim to broaden the effective authorization beyond the intended directory. This issue has been patched in version 1.4.1.
+PdfDing is a selfhosted PDF manager, viewer and editor offering a seamless user experience on multiple devices. Prior to version 1.7.1, check_shared_access_allowed() validates only session existence — it does not check SharedPdf.inactive (expiration / max views) or SharedPdf.deleted. The Serve and Download endpoints rely solely on this function, allowing previously-authorized users to access shared PDF content after expiration, view limit, or soft-deletion. This issue has been patched in version 1.7.1.
 
-**8.3 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -26,17 +26,17 @@ SciTokens C++ is a minimal library for creating and using SciTokens from C or C+
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `scitokens-cpp` (1.1.3@nixos-25.11, 1.3.0@nixos-unstable)
+- `pdfding` (1.5.1@nixos-unstable)
 
 ## Additional comment
 ```
-Advisory: https://github.com/scitokens/scitokens-cpp/security/advisories/GHSA-rqcx-mc9w-pjxp
-Patch: https://github.com/scitokens/scitokens-cpp/commit/7951ed809967d88c00c20de414b1ff74df8c3e08
+Upstream advisory: https://github.com/mrmn2/PdfDing/security/advisories/GHSA-vfqx-2464-38wf
+Patch: https://github.com/mrmn2/PdfDing/commit/a6783b259b25c839c52c6f2380333827a52e89eb
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505602
+GitHub: https://github.com/NixOS/nixpkgs/issues/505603
