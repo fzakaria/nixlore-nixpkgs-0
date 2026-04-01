@@ -1,50 +1,48 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nixtamal:_1.3.0_=E2=86=92_1.4.1?=
-Date: Wed, 01 Apr 2026 11:26:10 +0000
-Message-ID: <505668@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_nixtamal:_1.3.0_=E2=86=92_1.4.0?=
+Date: Wed, 01 Apr 2026 11:26:11 +0000
+Message-ID: <505668.patch.b1e838275f93@nixpkgs.nixlore.dev>
+In-Reply-To: <505668@nixpkgs.nixlore.dev>
+References: <505668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505668/commits/b1e838275f93e4312a54d48a3f976ffd863e2dcc
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505668
-base-commit: bdab6d6d27074f1ca86a4923279c1b606f391f88
+ pkgs/by-name/ni/nixtamal/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index 30548ba467d0..41d3965c7319 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -18,7 +18,7 @@
+ 
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.3.0";
++  version = "1.4.0";
+   release_year = 2026;
+ 
+   minimalOCamlVersion = "5.3";
+@@ -27,7 +27,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-fB7Rl3AGCMAwLfSegV2au9IvTZ7yNRjyS4YBBHU1pBQ=";
++    hash = "sha256-mHjz18wsJfF4Oww34uZ5CdNZirtz4bgcuj8YDUgZKyE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -63,6 +63,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     saturn
+     stdint
+     uri
++    xdg
+   ];
+ 
+   checkInputs = with ocamlPackages; [
