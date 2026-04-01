@@ -1,45 +1,45 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] behdad-fonts: use installFonts hook
-Date: Wed, 01 Apr 2026 19:31:44 +0000
-Message-ID: <505780.patch.9abb134d8645@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] behdad-fonts: switch to finalAttrs
+Date: Wed, 01 Apr 2026 19:31:45 +0000
+Message-ID: <505780.patch.eebb920112b1@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/9abb134d8645ecce11caef45b4493a55cc4c7911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/eebb920112b1f45d691638a4ed6e65239e072df8
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/behdad-fonts/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/be/behdad-fonts/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/be/behdad-fonts/package.nix b/pkgs/by-name/be/behdad-fonts/package.nix
-index aabac8985438..2029132a4b4d 100644
+index 2029132a4b4d..0d910fe516e0 100644
 --- a/pkgs/by-name/be/behdad-fonts/package.nix
 +++ b/pkgs/by-name/be/behdad-fonts/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
+@@ -5,14 +5,14 @@
+   installFonts,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -15,13 +16,7 @@ stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "behdad-fonts";
+   version = "0.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "font-store";
+     repo = "BehdadFont";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-gKfzxo3/bCMKXl2d6SP07ahIiNrUyrk/SN5XLND2lWY=";
    };
  
--  installPhase = ''
--    runHook preInstall
--
--    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/behrad-fonts {} \;
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://github.com/font-store/BehdadFont";
+@@ -25,4 +25,4 @@ stdenvNoCC.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ pancaek ];
+   };
+-}
++})
