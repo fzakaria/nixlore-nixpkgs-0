@@ -1,27 +1,26 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gonest: init at 0-unstable-2025-12-17
-Date: Wed, 01 Apr 2026 20:13:14 +0000
-Message-ID: <505796.c4172704265@nixpkgs.nixlore.dev>
-In-Reply-To: <505796@nixpkgs.nixlore.dev>
-References: <505796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.113 -> 1.114
+Date: Wed, 01 Apr 2026 20:14:54 +0000
+Message-ID: <505799.r4046809494@nixpkgs.nixlore.dev>
+In-Reply-To: <505799@nixpkgs.nixlore.dev>
+References: <505799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505796#issuecomment-4172704265
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505799#pullrequestreview-4046809494
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updates the Nixpkgs `vscode` package from 1.113.0 to 1.114.0.
 
-Command: `nixpkgs-review pr 505796`
-Commit: `0f54a4dbf6bebd79f2f3599254bdc6c361506c82`
+**Changes:**
+- Bumped `version` to 1.114.0.
+- Updated per-platform source archive hashes for the new release.
+- Updated the VS Code server `rev` and corresponding `vscodeServer` fetch hash used by the Remote SSH test.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- gh-gonest
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
