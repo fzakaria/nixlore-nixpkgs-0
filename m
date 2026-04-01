@@ -1,42 +1,31 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] meslo-lgs-nf: use installFonts hook
-Date: Wed, 01 Apr 2026 19:31:55 +0000
-Message-ID: <505780.patch.ed05fee30f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] sudo-font: adopt by pancaek
+Date: Wed, 01 Apr 2026 19:31:56 +0000
+Message-ID: <505780.patch.2de6a9f5abbe@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/ed05fee30f84f48f3648b7b3562b367ecec0165a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/2de6a9f5abbe68b956f8ec26f61f2eae8082f5df
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meslo-lgs-nf/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/su/sudo-font/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/meslo-lgs-nf/package.nix b/pkgs/by-name/me/meslo-lgs-nf/package.nix
-index 9faeb5164cb3..7fa29d4f4146 100644
---- a/pkgs/by-name/me/meslo-lgs-nf/package.nix
-+++ b/pkgs/by-name/me/meslo-lgs-nf/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenv.mkDerivation {
-@@ -15,10 +16,7 @@ stdenv.mkDerivation {
-     sha256 = "sha256-8xwVOlOP1SresbReNh1ce2Eu12KdIwdJSg6LKM+k2ng=";
+diff --git a/pkgs/by-name/su/sudo-font/package.nix b/pkgs/by-name/su/sudo-font/package.nix
+index 01368d72012d..3d6d8aeb155b 100644
+--- a/pkgs/by-name/su/sudo-font/package.nix
++++ b/pkgs/by-name/su/sudo-font/package.nix
+@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://www.kutilek.de/sudo-font/";
+     changelog = "https://github.com/jenskutilek/sudo-font/raw/v${version}/sudo/FONTLOG.txt";
+     license = lib.licenses.ofl;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ pancaek ];
+     platforms = lib.platforms.all;
    };
- 
--  installPhase = ''
--    mkdir -p $out/share/fonts/truetype
--    cp $src/*.ttf $out/share/fonts/truetype
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Meslo Nerd Font patched for Powerlevel10k";
+ }
