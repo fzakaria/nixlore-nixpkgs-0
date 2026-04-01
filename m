@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-powder-toy: 99.3.384 -> 99.5.394
-Date: Wed, 01 Apr 2026 09:29:22 +0000
-Message-ID: <505652.patch.dbda3b9deae9@nixpkgs.nixlore.dev>
-In-Reply-To: <505652@nixpkgs.nixlore.dev>
-References: <505652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefox-beta-unwrapped: 148.0b15 -> 150.0b2
+Date: Wed, 01 Apr 2026 09:29:26 +0000
+Message-ID: <505653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505652/commits/dbda3b9deae9813d5e04034fd37a94c975290bd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/the-powder-toy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #501252.
 
-diff --git a/pkgs/by-name/th/the-powder-toy/package.nix b/pkgs/by-name/th/the-powder-toy/package.nix
-index 6c88a58767d1..779cfb0e645c 100644
---- a/pkgs/by-name/th/the-powder-toy/package.nix
-+++ b/pkgs/by-name/th/the-powder-toy/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "the-powder-toy";
--  version = "99.3.384";
-+  version = "99.5.394";
- 
-   src = fetchFromGitHub {
-     owner = "The-Powder-Toy";
-     repo = "The-Powder-Toy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vlswHNkjyxM9sZT+mwiCMfNbdAbhYyx06w+ZLfaPaEQ=";
-+    hash = "sha256-ejkWIxlS6J9DHw/XNmEC94oc0xmqvj+hFu3TBPyCqwg=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505653
+base-commit: e4f687fc1caadcb540453a2ce7ea9c9f2763434d
