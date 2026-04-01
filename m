@@ -1,45 +1,37 @@
-From: "jdorel" <jdorel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [FIX] Bump version to 1.5.0-3
-Date: Wed, 01 Apr 2026 06:03:01 +0000
-Message-ID: <505563@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] unityhub: 3.15.4 -> 3.16.1
+Date: Wed, 01 Apr 2026 06:03:02 +0000
+Message-ID: <505563.patch.83929372c05a@nixpkgs.nixlore.dev>
+In-Reply-To: <505563@nixpkgs.nixlore.dev>
+References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/83929372c05a4edcc7d525ab37eadba08ebb14aa
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-File for version 1.3.0-0 no longer exist on source website
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit a99c07da98a44b3a1853d889ba30cd7e2650f626)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505563
-base-commit: c9971bfbabf2fa3f3b7e6e4cbeaa2abd6295b478
+ pkgs/by-name/un/unityhub/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
+index 8fac9d1b9186..74726c18e576 100644
+--- a/pkgs/by-name/un/unityhub/package.nix
++++ b/pkgs/by-name/un/unityhub/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unityhub";
+-  version = "3.15.4";
++  version = "3.16.1";
+ 
+   src = fetchurl {
+     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${version}-amd64.deb";
+-    hash = "sha256-O8rR4gLToJgUe8EsTvsk1AShGAAsgU4cy1+UITXiVm8=";
++    hash = "sha256-C21G9bbm6z/JSPb9zqJRnpqlJB+W3Y33tbEGFZIIlTc=";
+   };
+ 
+   nativeBuildInputs = [
