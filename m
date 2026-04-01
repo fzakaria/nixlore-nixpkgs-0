@@ -1,14 +1,17 @@
-From: "JorySeverijnse" <JorySeverijnse@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Add rustlock
-Date: Wed, 01 Apr 2026 15:53:53 +0000
-Message-ID: <505725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] garble: 0.14.1 -> 0.15.0
+Date: Wed, 01 Apr 2026 15:54:54 +0000
+Message-ID: <505726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505725
-X-GitHub-Login: JorySeverijnse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505726
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+- Diff: https://github.com/burrowers/garble/compare/v0.14.1...v0.15.0
+- Changelog: https://github.com/burrowers/garble/releases/tag/v0.15.0
 
 ## Things done
 
@@ -21,14 +24,14 @@ Content-Transfer-Encoding: 8bit
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -42,5 +45,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505725
-base-commit: 43906277af56787d281bf9ccf23939ff0656e308
+GitHub: https://github.com/NixOS/nixpkgs/pull/505726
+base-commit: 65d62bf419c94d34a14e40d40bbafbd5ed7f7b01
