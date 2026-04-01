@@ -1,15 +1,24 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rauc: 1.15.1 -> 1.15.2
-Date: Wed, 01 Apr 2026 17:28:38 +0000
-Message-ID: <505629.merged.1775064518@nixpkgs.nixlore.dev>
-In-Reply-To: <505629@nixpkgs.nixlore.dev>
-References: <505629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped 148.0.2-3 -> 149.0-1
+Date: Wed, 01 Apr 2026 17:32:54 +0000
+Message-ID: <505753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505629
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9d1c3efdc713c1ed9679796c08a1a8a193e4704e.
+Bot-based backport to `release-25.11`, triggered by a label in #503270.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505753
+base-commit: 9d1c3efdc713c1ed9679796c08a1a8a193e4704e
