@@ -1,27 +1,21 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] base91: 0.1.0 -> 0.3.2
-Date: Wed, 01 Apr 2026 09:19:21 +0000
-Message-ID: <504523.rc3020850647@nixpkgs.nixlore.dev>
-In-Reply-To: <504523.rc3020736769@nixpkgs.nixlore.dev>
-References: <504523@nixpkgs.nixlore.dev> <504523.rc3020736769@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 09:31:01 +0000
+Message-ID: <504523.r4042908169@nixpkgs.nixlore.dev>
+In-Reply-To: <504523@nixpkgs.nixlore.dev>
+References: <504523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#discussion_r3020850647
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504523#pullrequestreview-4042908169
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/base91/package.nix b/pkgs/by-name/ba/base91/package.nix
-> @@ -1,38 +1,50 @@
-> [...]
-> +    out_dir=$(find . -path "*/build/base91-cli-*/out" -maxdepth 6 | head -1)
-> +    if [ -n "$out_dir" ]; then
-> +      install -Dm444 "$out_dir/base91.1" $out/share/man/man1/base91.1
-> +      installShellCompletion --cmd base91 \
-> +        --bash "$out_dir/base91.bash" \
-> +        --zsh "$out_dir/_base91" \
-> +        --fish "$out_dir/base91.fish"
-> +    fi
+## Pull request overview
 
-Fixed: replaced the silent guard with an explicit `exit 1` when `$out_dir` is empty, then install unconditionally.
+Copilot reviewed 1 out of 1 changed files in this pull request and generated no new comments.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
