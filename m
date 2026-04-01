@@ -1,48 +1,48 @@
-From: "Golo300" <Golo300@users.noreply.github.com>
+From: "Tim Lanzinger" <tim.lanzinger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove Golo300
-Date: Wed, 01 Apr 2026 09:01:51 +0000
-Message-ID: <505650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove Golo300
+Date: Wed, 01 Apr 2026 09:01:52 +0000
+Message-ID: <505650.patch.c9a4d6b88f69@nixpkgs.nixlore.dev>
+In-Reply-To: <505650@nixpkgs.nixlore.dev>
+References: <505650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505650/commits/c9a4d6b88f69ee96315d7cd2d33a5c174f4a195f
 X-GitHub-Login: Golo300
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been inactive for too long, and the code was completely rewritten.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505650
-base-commit: d16e2b41a2adb46e02f65939be73896c7756d3dd
+ maintainers/maintainer-list.nix   | 6 ------
+ pkgs/by-name/st/stash/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b62ca129882..4432311f920d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9880,12 +9880,6 @@
+     name = "Maximilian Siling";
+     keys = [ { fingerprint = "0BAF 2D87 CB43 746F 6237  2D78 DE60 31AB A0BB 269A"; } ];
+   };
+-  Golo300 = {
+-    email = "lanzingertm@gmail.com";
+-    github = "Golo300";
+-    githubId = 58785758;
+-    name = "Tim Lanzinger";
+-  };
+   gonsolo = {
+     email = "gonsolo@gmail.com";
+     github = "gonsolo";
+diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+index e9dcfcf0168a..566ebd51fa2f 100644
+--- a/pkgs/by-name/st/stash/package.nix
++++ b/pkgs/by-name/st/stash/package.nix
+@@ -131,7 +131,6 @@ buildGoModule (
+       homepage = "https://stashapp.cc/";
+       changelog = "https://github.com/stashapp/stash/blob/v${finalAttrs.version}/ui/v2.5/src/docs/en/Changelog/v${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}0.md";
+       maintainers = with lib.maintainers; [
+-        Golo300
+         DrakeTDL
+       ];
+       platforms = [
