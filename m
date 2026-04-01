@@ -1,32 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DNS over HTTPS ACL bypass
-Date: Wed, 01 Apr 2026 06:57:19 +0000
-Message-ID: <505616@nixpkgs.nixlore.dev>
+Subject: Information disclosure via CORS misconfiguration
+Date: Wed, 01 Apr 2026 06:57:20 +0000
+Message-ID: <505617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505617
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-24029](https://nvd.nist.gov/vuln/detail/CVE-2026-24029)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0931)
+- [CVE-2026-0397](https://nvd.nist.gov/vuln/detail/CVE-2026-0397)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0932)
 - affected package maintainers: cc @jojosch
 
 ## Description
 
-When the early_acl_drop (earlyACLDrop in Lua) option is disabled (default is enabled) on a DNS over HTTPs frontend using the nghttp2 provider, the ACL check is skipped, allowing all clients to send DoH queries regardless of the configured ACL.
+When the internal webserver is enabled (default is disabled), an attacker might be able to trick an administrator logged to the dashboard into visiting a malicious website and extract information about the running configuration from the dashboard. The root cause of the issue is a misconfiguration of the Cross-Origin Resource Sharing (CORS) policy.
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
+**3.1 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
+- Integrity (I): None (N)
 - Availability (A): None (N)
 
 Affected packages
@@ -38,4 +38,4 @@ https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-0
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505616
+GitHub: https://github.com/NixOS/nixpkgs/issues/505617
