@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.pirate-weather: 1.8.4 -> 1.8.7
-Date: Wed, 01 Apr 2026 05:09:48 +0000
-Message-ID: <505552.patch.64ff3454c792@nixpkgs.nixlore.dev>
-In-Reply-To: <505552@nixpkgs.nixlore.dev>
-References: <505552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdris2-rs: 1.1.0 -> 1.1.1
+Date: Wed, 01 Apr 2026 05:13:06 +0000
+Message-ID: <505536.c4167509280@nixpkgs.nixlore.dev>
+In-Reply-To: <505536@nixpkgs.nixlore.dev>
+References: <505536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505552/commits/64ff3454c79290908a703de8d525282c0942a5ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505536#issuecomment-4167509280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/pirate-weather/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@acid-bong wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix b/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
-index 1ef7554d5dca..308af647e8c1 100644
---- a/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/pirate-weather/package.nix
-@@ -12,13 +12,13 @@
- buildHomeAssistantComponent rec {
-   owner = "Pirate-Weather";
-   domain = "pirateweather";
--  version = "1.8.4";
-+  version = "1.8.7";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "pirate-weather-ha";
-     tag = "v${version}";
--    hash = "sha256-rGjpjO4Jnm1SuQBiqhzb80lNonUKmX0tkAL+DhLxMnw=";
-+    hash = "sha256-3vhsuyPXDDSd2x6m4HS53Iuszga4lxP7uWCznfSFj1w=";
-   };
- 
-   nativeCheckInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: acid-bong is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: acid-bong is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
