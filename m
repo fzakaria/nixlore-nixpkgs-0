@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-securitycenter: 1.42.0 -> 1.44.0
-Date: Wed, 01 Apr 2026 11:46:44 +0000
-Message-ID: <505673.patch.6464472de161@nixpkgs.nixlore.dev>
-In-Reply-To: <505673@nixpkgs.nixlore.dev>
-References: <505673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.31 -> 0.3.32
+Date: Wed, 01 Apr 2026 11:49:50 +0000
+Message-ID: <505666.rc3021584977@nixpkgs.nixlore.dev>
+In-Reply-To: <505666.patch.9a1936095b2a@nixpkgs.nixlore.dev>
+References: <505666@nixpkgs.nixlore.dev> <505666.patch.9a1936095b2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505673/commits/6464472de1615936620537c91c7a658b2c0342da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505666#discussion_r3021584977
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -191,6 +191,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      # to config gen so not PRing changes
+>      ./cmake-include-fixes.patch
+>    ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 983346872eb4..349359e90fe0 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.42.0";
-+  version = "1.44.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_securitycenter";
-     inherit version;
--    hash = "sha256-zwCV0I0vBIgvVRXG31JX8M00u8mzXGMCw/5QpEMKa+Q=";
-+    hash = "sha256-ir0rdSUREsfGTyR8YbSWbpDd1GxYOZ2hj8f7jwTmVsc=";
-   };
- 
-   build-system = [ setuptools ];
+Should prolly apply this unconditionally so it doesn't bitrot? The version bump side is a mass-rebuild anyway, so doing this conditionally wouldn't help with avoiding that.
