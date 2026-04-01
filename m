@@ -1,15 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove Profpatsch from most teams & maintainer fields
-Date: Wed, 01 Apr 2026 21:48:57 +0000
-Message-ID: <505770.merged.1775080137@nixpkgs.nixlore.dev>
-In-Reply-To: <505770@nixpkgs.nixlore.dev>
-References: <505770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] Remove Profpatsch from most teams & maintainer fields
+Date: Wed, 01 Apr 2026 21:49:44 +0000
+Message-ID: <505833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505770
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 188aec52a683ae38d334c27cc2034f75d416764a.
+Bot-based backport to `release-25.11`, triggered by a label in #505770.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505833
+base-commit: 677e754138894a713073e67236daf4a7f3e94aa4
