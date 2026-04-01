@@ -1,48 +1,33 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_25: 25.8.2 -> 25.9.0
-Date: Wed, 01 Apr 2026 14:53:39 +0000
-Message-ID: <505712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_25: 25.8.2 -> 25.9.0
+Date: Wed, 01 Apr 2026 14:53:40 +0000
+Message-ID: <505712.patch.29e7b5d53637@nixpkgs.nixlore.dev>
+In-Reply-To: <505712@nixpkgs.nixlore.dev>
+References: <505712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505712/commits/29e7b5d536372415a60f1a72a516fdf14584522b
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nodejs.org/en/blog/release/v25.9.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505712
-base-commit: fc4b9b74d4b0bdbf3c97fef4bd34c05225172912
+ pkgs/development/web/nodejs/v25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v25.nix b/pkgs/development/web/nodejs/v25.nix
+index 5cff17d273a4..f16fd951dce2 100644
+--- a/pkgs/development/web/nodejs/v25.nix
++++ b/pkgs/development/web/nodejs/v25.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "25.8.2";
+-  sha256 = "3efb19e757dc59bb21632507200d2de782369d5226a68955e9372c925fdf2471";
++  version = "25.9.0";
++  sha256 = "8f78af3ee55fb278668b5f801db58bd1a38ea161318eb5ce2128ddbc9cd813aa";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
