@@ -1,15 +1,34 @@
-From: "jdorel" <jdorel@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] [25.11] cryptomator: 1.18.0 -> 1.19.2, fix 3 security issues (#502740)
-Date: Wed, 01 Apr 2026 06:04:36 +0000
-Message-ID: <505563.patch.aaec67619bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] vikunja: use pnpm fetcherVersion 3
+Date: Wed, 01 Apr 2026 06:04:37 +0000
+Message-ID: <505563.patch.118a0e6cbdf3@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/aaec67619bd31d8d0608695ae68d4f6116823749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/118a0e6cbdf396c552838d469a5c9be1065ad09a
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit aaec67619bd31d8d0608695ae68d4f6116823749 is a merge and has no patch of its own.]
+(cherry picked from commit ea5705c09349a29dac144a6f6cdd156048f9b592)
+---
+ pkgs/by-name/vi/vikunja/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index be966b41b31d..5dcfb4539af0 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -36,8 +36,8 @@ let
+         sourceRoot
+         ;
+       pnpm = pnpm_10;
+-      fetcherVersion = 1;
+-      hash = "sha256-j84UVbLIqPz56Djy0vafhAOn9ZFM+kuTcBhfYZBYEDI=";
++      fetcherVersion = 3;
++      hash = "sha256-5eTw3W5cmdD8dEfZyJ+2cUBMbkPhF1S5gJMEojJYV2w=";
+     };
+ 
+     nativeBuildInputs = [
