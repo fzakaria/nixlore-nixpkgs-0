@@ -1,15 +1,17 @@
-From: "sweiglbosker" <sweiglbosker@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.liquid-fixpoint_0_9_6_3_5: unbreak
-Date: Wed, 01 Apr 2026 11:05:51 +0000
-Message-ID: <505465.closed.1775041551@nixpkgs.nixlore.dev>
-In-Reply-To: <505465@nixpkgs.nixlore.dev>
-References: <505465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.9.3 -> 18.10.1
+Date: Wed, 01 Apr 2026 11:07:31 +0000
+Message-ID: <505451.r4043402045@nixpkgs.nixlore.dev>
+In-Reply-To: <505451@nixpkgs.nixlore.dev>
+References: <505451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505465
-X-GitHub-Login: sweiglbosker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505451#pullrequestreview-4043402045
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
