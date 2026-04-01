@@ -1,17 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 8.0.3 -> 8.0.5
-Date: Wed, 01 Apr 2026 10:45:32 +0000
-Message-ID: <504115.c4169181659@nixpkgs.nixlore.dev>
-In-Reply-To: <504115@nixpkgs.nixlore.dev>
-References: <504115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Wed, 01 Apr 2026 10:46:50 +0000
+Message-ID: <504327.rc3021287840@nixpkgs.nixlore.dev>
+In-Reply-To: <504327.patch.3ef9929bb2d5@nixpkgs.nixlore.dev>
+References: <504327@nixpkgs.nixlore.dev> <504327.patch.3ef9929bb2d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504115#issuecomment-4169181659
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504327#discussion_r3021287840
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @alejo7797, thanks for testing!
-I know some of the tests are flaky, and that's one of the reasons testing is disabled by default. I re-ran the build again with checks enabled on two of my machines (both x86_64-linux), and they both were successful. So maybe you can just retry?
-Anyway, this doesn't affect the build and functionality.
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -1,94 +1,206 @@
+> [...]
+> +    $out/bin/yb-gen-man $out/share/man/man1
+> +  '';
+> +
+> +  passthru = {
+> +    # Tier-2 NixOS VM integration test: runs yb-piv-harness against a virtual
+> +    # smart card (vsmartcard-vpcd + piv-authenticator) inside a NixOS VM,
+> +    # exercising the full PIV stack without physical hardware.
+> +    tests.integration = testers.nixosTest {
+
+why is this inline instead of in `nixos/tests`?
