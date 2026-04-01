@@ -1,15 +1,15 @@
-From: "oenu" <oenu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.113 -> 1.114
-Date: Wed, 01 Apr 2026 20:20:13 +0000
-Message-ID: <505799.c4172739733@nixpkgs.nixlore.dev>
-In-Reply-To: <505799@nixpkgs.nixlore.dev>
-References: <505799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.9.1 -> 2.9.2
+Date: Wed, 01 Apr 2026 20:21:26 +0000
+Message-ID: <505798.merged.1775074886@nixpkgs.nixlore.dev>
+In-Reply-To: <505798@nixpkgs.nixlore.dev>
+References: <505798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505799#issuecomment-4172739733
-X-GitHub-Login: oenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505798
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm im actually having build issues on this, something with `pyelftools`, marking this as draft and investigating
+Merged into master as 717b057ab3b143d670873434b1ec7dc170ad628f.
