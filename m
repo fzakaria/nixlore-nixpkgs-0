@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] t3code: init at 0.0.15
-Date: Wed, 01 Apr 2026 06:37:29 +0000
-Message-ID: <497465.rc3020103619@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 06:37:52 +0000
+Message-ID: <497465.rc3020105200@nixpkgs.nixlore.dev>
 In-Reply-To: <497465.patch.ea6246af8f42@nixpkgs.nixlore.dev>
 References: <497465@nixpkgs.nixlore.dev> <497465.patch.ea6246af8f42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497465#discussion_r3020103619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497465#discussion_r3020105200
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
 > @@ -0,0 +1,251 @@
 > [...]
-> +      homepage = "https://t3.codes";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [
-> +        imalison
-> +        qweered
+> +        "--subpackage"
+> +        "node_modules"
 > +      ];
-> +      mainProgram = "t3code";
-> +      inherit (nodejs.meta) platforms;
+> +    };
+> +
+> +    meta = {
+> +      description = "Minimal web GUI for coding agents";
+> +      homepage = "https://t3.codes";
 
 ```suggestion
+      homepage = "https://t3.codes";
+      inherit (nodejs.meta) platforms;
 ```
+
+Keep things sorted if you'd like.
