@@ -1,33 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 9.0.24 -> 9.0.33
-Date: Wed, 01 Apr 2026 11:55:46 +0000
-Message-ID: <504077.r4043660176@nixpkgs.nixlore.dev>
-In-Reply-To: <504077@nixpkgs.nixlore.dev>
-References: <504077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
+Date: Wed, 01 Apr 2026 11:59:58 +0000
+Message-ID: <504364.rc3021633060@nixpkgs.nixlore.dev>
+In-Reply-To: <504364.patch.445ba6c6c02c@nixpkgs.nixlore.dev>
+References: <504364@nixpkgs.nixlore.dev> <504364.patch.445ba6c6c02c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504077#pullrequestreview-4043660176
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#discussion_r3021633060
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/raxml/package.nix b/pkgs/by-name/ra/raxml/package.nix
 
-@NixOS/nixpkgs-merge-bot merge
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504077`
-Commit: `4dcbc6c7c7e0a03bd9d3635db20120e6f7d793c8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fflogs
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+It would be good to use for platforms: `platforms = lib.platform.darwin ++ [ "x86_64-linux" ];` It just helps when the migration away from x86_64-darwin in 26.11.  Ref: #492160
