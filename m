@@ -1,38 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] ifstate: 2.2.4 -> 2.2.5
-Date: Wed, 01 Apr 2026 06:04:34 +0000
-Message-ID: <505563.patch.ce0425c5fdbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] qobuz-player: 0.7.4 -> 0.8.0
+Date: Wed, 01 Apr 2026 06:04:35 +0000
+Message-ID: <505563.patch.82eb2ed4eea7@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/ce0425c5fdbee49c5ff3b157dc2208ce90b49a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/82eb2ed4eea733dcd4823f4c3f36aa87e085c53a
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 309765413ecdbb2c865c5e5fe7427b7df41fd6a0)
+(cherry picked from commit 033d2321b865607b3dc916ddeed4fb72366f823f)
 ---
- pkgs/by-name/if/ifstate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qo/qobuz-player/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index 427dc86ac190..ff3e3042b26c 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -13,12 +13,12 @@
- }:
+diff --git a/pkgs/by-name/qo/qobuz-player/package.nix b/pkgs/by-name/qo/qobuz-player/package.nix
+index fe07042357ec..f5f795c9b229 100644
+--- a/pkgs/by-name/qo/qobuz-player/package.nix
++++ b/pkgs/by-name/qo/qobuz-player/package.nix
+@@ -10,16 +10,16 @@
  
- let
--  version = "2.2.4";
-+  version = "2.2.5";
-   src = fetchFromCodeberg {
-     owner = "routerkit";
-     repo = "ifstate";
-     tag = version;
--    hash = "sha256-vxRzSZ/sb8n4itLTb+608DbuJ/jK1IIukCwxiBHimoE=";
-+    hash = "sha256-KdOlKjs/Zv8TsCiMpA87gb7KKpl4Ohg512yiuNHcV9o=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "qobuz-player";
+-  version = "0.7.4";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SofusA";
+     repo = "qobuz-player";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1y4VvrxcUOCqOOcMgBuf7VsZ4CZTpF/3TQiVyZPZpcE=";
++    hash = "sha256-qAGaosIsS7IodzIJL/7kd5MNC/CW2fY7iYD6CrYSdmw=";
    };
-   docs = stdenv.mkDerivation {
-     pname = "ifstate-docs";
+ 
+-  cargoHash = "sha256-uOQflE3dYNOrpcg1W23MN7t8CW+3h4Z3Vp00LxBP0pk=";
++  cargoHash = "sha256-428sWFx+DYyf8RrsY6hzytGmtmO7lmIJIoS2TfnGoh4=";
+ 
+   nativeBuildInputs = [
+     pkg-config
