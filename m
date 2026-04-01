@@ -1,22 +1,42 @@
-From: "NyanCatForEver" <NyanCatForEver@users.noreply.github.com>
+From: "jdorel" <jdorel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numworks-udev-rules: unstable-2020-08-31 -> 0-unstable-2026-12-06
-Date: Thu, 10 Dec 2026 19:52:47 +0000
-Message-ID: <599502.rc4878287689@nixpkgs.nixlore.dev>
-In-Reply-To: <599502.rc4877694666@nixpkgs.nixlore.dev>
-References: <599502@nixpkgs.nixlore.dev> <599502.rc4877694666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bump version of mfcl8690cdwcupswrapper to 1.5.0-3
+Date: Wed, 01 Apr 2026 05:37:39 +0000
+Message-ID: <505556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502#discussion_r4878287689
-X-GitHub-Login: NyanCatForEver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505556
+X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numworks-udev-rules/update.sh b/pkgs/by-name/nu/numworks-udev-rules/update.sh
-> @@ -1,3 +1,3 @@
->  #!/bin/sh
->  
-> -wget -O 50-numworks-calculator.rules "https://workshop.numworks.com/files/drivers/linux/50-numworks-calculator.rules"
-> +wget -O 50-numworks-calculator.rules "https://cdn.numworks.com/7f1677ec/50-numworks-calculator.rules"
+File for version 1.4.0-0 is no longer available.
 
-I don't know honestly, I suspect it's a fixed URL, but the old URL is dead anyway. Do you think the update script should be removed in that case?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505556
+base-commit: c9971bfbabf2fa3f3b7e6e4cbeaa2abd6295b478
