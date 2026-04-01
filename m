@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typesense: 29.0 -> 30.2; python3Packages.typesense: 1.3.0 -> 2.0.0
-Date: Wed, 01 Apr 2026 05:32:59 +0000
-Message-ID: <503394.c4167574893@nixpkgs.nixlore.dev>
-In-Reply-To: <503394@nixpkgs.nixlore.dev>
-References: <503394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
+Date: Wed, 01 Apr 2026 05:47:38 +0000
+Message-ID: <503451.rc3019905150@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.r4041815932@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.r4041815932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503394#issuecomment-4167574893
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3019905150
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213, I don't have access to darwin I'd appreciate it if you can help fix the darwin build or I'm thinking of just disabling check phase for darwin to unblock this. This is a dependency for funkwhale.
+> diff --git a/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix b/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    libxcb-util
+> +    libxcb-wm
+> +    zlib
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  dontBuild = true;
+
+Is this needed?  Does it automatically skip?
