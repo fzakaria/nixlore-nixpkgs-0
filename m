@@ -1,17 +1,24 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.630 -> 4.2.653
-Date: Tue, 31 Mar 2026 22:54:58 +0000
-Message-ID: <501296.rc3018869309@nixpkgs.nixlore.dev>
-In-Reply-To: <501296.rc3018839494@nixpkgs.nixlore.dev>
-References: <501296@nixpkgs.nixlore.dev> <501296.rc3018839494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wpewebkit,webkitgtk_{6_0,4_1}: refactor to unified common.nix; add webkit WPE Port
+Date: Wed, 01 Apr 2026 00:09:44 +0000
+Message-ID: <501400.r4040949685@nixpkgs.nixlore.dev>
+In-Reply-To: <501400@nixpkgs.nixlore.dev>
+References: <501400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501296#discussion_r3018869309
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501400#pullrequestreview-4040949685
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+Changes requested.
 
-Decided to make it *.css in case there are any more file structure changes. As an aside, this `sed` always has the risk of breaking with upstream changes since it assumes the 2nd element is the update element.
+The PR's base branch is set to `staging`, but 231 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 67279b320a0417a893c1bfba01036e35f933d37a f0c2377f3c3608030d77c646458d39b8c974b079
+  git push --force-with-lease
+  ```
