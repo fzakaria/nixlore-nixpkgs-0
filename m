@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.kernels.linux_zen
-Date: Tue, 31 Mar 2026 17:51:18 +0000
-Message-ID: <498620.closed.1774979478@nixpkgs.nixlore.dev>
-In-Reply-To: <498620@nixpkgs.nixlore.dev>
-References: <498620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 1.1.12 -> 1.1.14
+Date: Wed, 01 Apr 2026 09:58:10 +0000
+Message-ID: <499008.c4168927780@nixpkgs.nixlore.dev>
+In-Reply-To: <499008@nixpkgs.nixlore.dev>
+References: <499008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498620
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499008#issuecomment-4168927780
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/502499
