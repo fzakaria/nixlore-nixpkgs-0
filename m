@@ -1,22 +1,21 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42), redux
-Date: Wed, 01 Apr 2026 05:21:23 +0000
-Message-ID: <500271.c4167535766@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 10:21:36 +0000
+Message-ID: <500271.c4169058082@nixpkgs.nixlore.dev>
 In-Reply-To: <500271@nixpkgs.nixlore.dev>
 References: <500271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4167535766
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500271#issuecomment-4169058082
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’m really interested in reverting the change that made the dovecot module load plugins from systemPackages – it was a nonsensical change that just causes problems and solves none and I vehemently argued against it at the time it was merged. Guess this is another thing that can accidentally go wrong as a result.
+I'm only talking about the NixOS module, the stuff in the package can stay! I don't want to break what you made work for running it as a normal user.
 
-If you revert to the previous option, in some cases will not be able to run Dovecot as a normal user.
-https://github.com/NixOS/nixpkgs/issues/158182
-https://github.com/NixOS/nixpkgs/issues/158182#issuecomment-2706681393
+There has to be a way to both have a store path containing only explicitly added plugins from the NixOS module that automatically triggers a restart when you change it, and also make the package usable as a normal user. 
 
-I wrote to the developers about the problem with loading additional modules, but nothing worked. Perhaps someone could explain this issue to the developers in more detail so we can fix it in Dovecot.
-https://dovecot.org/mailman3/archives/list/dovecot@dovecot.org/thread/P5LEA7GX463F5VHWXNAFEX5Z25BOC2UJ/#5GPOPN2IP625BFQ53Z7CY3ULQ3WVO3N7
+Worst case it's something along the lines of "dovecot.withPlugins [...]" which I really don't want to have to do but we'll see about that.
+
+Though I saw something else in your PR yesterday which I wasn't sure about the implications of and I wanted to look at more closer (your patch to the package that sets some kind of config path macro to /run/current-system/...). Because that similarly seems to me like it won't do for a normal user (especially a non-NixOS user).
