@@ -1,15 +1,15 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] goose-cli: 1.23.2 -> 1.28.0
-Date: Wed, 01 Apr 2026 13:08:09 +0000
-Message-ID: <501677.c4169981397@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 13:09:56 +0000
+Message-ID: <501677.closed.1775048996@nixpkgs.nixlore.dev>
 In-Reply-To: <501677@nixpkgs.nixlore.dev>
 References: <501677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501677#issuecomment-4169981397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501677
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that [v1.29.0](https://github.com/block/goose/releases/tag/v1.29.0) is out, but I chose not to bump it directly in this PR because this PR already does so many things. After this, I will probably open follow-ups to bump to v1.29.0.
+Closed without merging.
