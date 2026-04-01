@@ -1,15 +1,19 @@
-From: "NicoWeio" <NicoWeio@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kdotool
-Date: Tue, 31 Mar 2026 14:16:27 +0000
-Message-ID: <484350.c4162987830@nixpkgs.nixlore.dev>
-In-Reply-To: <484350@nixpkgs.nixlore.dev>
-References: <484350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vanilla-dmz: add missing cursor symlinks, add amaanq to maintainers
+Date: Wed, 01 Apr 2026 11:43:11 +0000
+Message-ID: <484289.r4043591728@nixpkgs.nixlore.dev>
+In-Reply-To: <484289@nixpkgs.nixlore.dev>
+References: <484289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484350#issuecomment-4162987830
-X-GitHub-Login: NicoWeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484289#pullrequestreview-4043591728
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just created #505360 asking to update from 0.2.2-pre to 0.2.2, which should include the patches that #485686 applied.
+Approved.
+
+Seems fine to me.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
