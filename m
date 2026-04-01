@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: Infinite Crash loop
-Date: Wed, 01 Apr 2026 08:26:11 +0000
-Message-ID: <502836.closed.1775031971@nixpkgs.nixlore.dev>
-In-Reply-To: <502836@nixpkgs.nixlore.dev>
-References: <502836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: fix build on darwin
+Date: Wed, 01 Apr 2026 08:26:39 +0000
+Message-ID: <502919.c4168407250@nixpkgs.nixlore.dev>
+In-Reply-To: <502919@nixpkgs.nixlore.dev>
+References: <502919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502836
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502919#issuecomment-4168407250
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
