@@ -1,51 +1,48 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xkcd-font: use installFonts hook
-Date: Wed, 01 Apr 2026 13:52:05 +0000
-Message-ID: <505701.patch.75ed07429729@nixpkgs.nixlore.dev>
-In-Reply-To: <505701@nixpkgs.nixlore.dev>
-References: <505701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xyzservices: 2025.11.0 -> 2026.3.0
+Date: Wed, 01 Apr 2026 13:52:09 +0000
+Message-ID: <505702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505701/commits/75ed07429729eab8e3f125b27c613f042e0ca7c1
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505702
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xk/xkcd-font/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/xk/xkcd-font/package.nix b/pkgs/by-name/xk/xkcd-font/package.nix
-index aab480042e9d..649cdbbb6794 100644
---- a/pkgs/by-name/xk/xkcd-font/package.nix
-+++ b/pkgs/by-name/xk/xkcd-font/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -15,14 +16,14 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-1DgSx2L+OpXuPVSXbbl/hcZUyBK9ikPyGWuk6wNzlwc=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
-+  preInstall = "rm xkcd/build/xkcd.otf";
- 
--    install -Dm444 -t $out/share/fonts/opentype/ xkcd/build/xkcd.otf
--    install -Dm444 -t $out/share/fonts/truetype/ xkcd-script/font/xkcd-script.ttf
-+  nativeBuildInputs = [ installFonts ];
- 
--    runHook postInstall
--  '';
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
- 
-   meta = {
-     description = "Xkcd font";
+update xyzservices
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505702
+base-commit: 5ad6f642a084785686cacf14d10d3f658d3f6cef
