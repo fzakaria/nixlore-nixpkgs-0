@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sparrow: add updateScript and 2.4.0 -> 2.4.2
-Date: Wed, 01 Apr 2026 17:55:48 +0000
-Message-ID: <505638.c4171943398@nixpkgs.nixlore.dev>
-In-Reply-To: <505638@nixpkgs.nixlore.dev>
-References: <505638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] bind: 9.20.18 -> 9.20.21
+Date: Wed, 01 Apr 2026 17:55:49 +0000
+Message-ID: <505757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505638#issuecomment-4171943398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `staging-25.11`, triggered by a label in #492947.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6670
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505757
+base-commit: 816bd767baecb07ff1850c2dddf64695bdca1820
