@@ -1,45 +1,46 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] behdad-fonts: switch to finalAttrs
-Date: Wed, 01 Apr 2026 19:31:45 +0000
-Message-ID: <505780.patch.eebb920112b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] besley: use installFonts hook
+Date: Wed, 01 Apr 2026 19:31:46 +0000
+Message-ID: <505780.patch.b84104fe9d44@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/eebb920112b1f45d691638a4ed6e65239e072df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/b84104fe9d44d9f338ab3a5a7ee337751f1049dc
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/behdad-fonts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/be/besley/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/be/behdad-fonts/package.nix b/pkgs/by-name/be/behdad-fonts/package.nix
-index 2029132a4b4d..0d910fe516e0 100644
---- a/pkgs/by-name/be/behdad-fonts/package.nix
-+++ b/pkgs/by-name/be/behdad-fonts/package.nix
-@@ -5,14 +5,14 @@
-   installFonts,
+diff --git a/pkgs/by-name/be/besley/package.nix b/pkgs/by-name/be/besley/package.nix
+index c39300459713..aed509d05c28 100644
+--- a/pkgs/by-name/be/besley/package.nix
++++ b/pkgs/by-name/be/besley/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
  }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "behdad-fonts";
-   version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "font-store";
-     repo = "BehdadFont";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-gKfzxo3/bCMKXl2d6SP07ahIiNrUyrk/SN5XLND2lWY=";
+ stdenvNoCC.mkDerivation {
+   pname = "besley";
+@@ -14,14 +15,7 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-N6QU3Pd6EnIrdbRtDT3mW5ny683DBWo0odADJBSdA2E=";
    };
  
-@@ -25,4 +25,4 @@ stdenvNoCC.mkDerivation rec {
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ pancaek ];
-   };
--}
-+})
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/truetype
+-    cp fonts/*/*.otf $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://indestructibletype.com/Besley.html";
