@@ -1,46 +1,43 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] takao: use installFonts hook
-Date: Wed, 01 Apr 2026 12:57:05 +0000
-Message-ID: <505691.patch.aad2baae4adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] takao: switch to finalAttrs
+Date: Wed, 01 Apr 2026 12:57:06 +0000
+Message-ID: <505691.patch.dfdde586a628@nixpkgs.nixlore.dev>
 In-Reply-To: <505691@nixpkgs.nixlore.dev>
 References: <505691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505691/commits/aad2baae4adf8453eff5b980e16ec17ebd2901a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505691/commits/dfdde586a628263afa2512ef35c9d4b3689bf64f
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/takao/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/ta/takao/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ta/takao/package.nix b/pkgs/by-name/ta/takao/package.nix
-index 58f9b29720bb..01e43d756acb 100644
+index 01e43d756acb..80ea2828316a 100644
 --- a/pkgs/by-name/ta/takao/package.nix
 +++ b/pkgs/by-name/ta/takao/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchurl,
-+  installFonts,
+@@ -5,12 +5,12 @@
+   installFonts,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "takao";
+   version = "00303.01";
+ 
+   src = fetchurl {
+-    url = "mirror://ubuntu/pool/universe/f/fonts-takao/fonts-takao_${version}.orig.tar.gz";
++    url = "mirror://ubuntu/pool/universe/f/fonts-takao/fonts-takao_${finalAttrs.version}.orig.tar.gz";
      hash = "sha256-0wjHNv1yStp0q9D0WfwjgUYoUKcCrXA5jFO8PEVgq5k=";
    };
  
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/fonts
--    cp *.ttf $out/share/fonts
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Japanese TrueType Gothic, P Gothic, Mincho, P Mincho fonts";
+@@ -23,4 +23,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with lib.maintainers; [ serge ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
