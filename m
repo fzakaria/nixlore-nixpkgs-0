@@ -1,35 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby LSP has arbitrary code execution through branch setting
-Date: Wed, 01 Apr 2026 06:56:29 +0000
-Message-ID: <505599@nixpkgs.nixlore.dev>
+Subject: AWS C Event Stream Streaming Decoder Stack Buffer Overflow
+Date: Wed, 01 Apr 2026 06:56:31 +0000
+Message-ID: <505600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505600
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-34060](https://nvd.nist.gov/vuln/detail/CVE-2026-34060)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0914)
+- [CVE-2026-5190](https://nvd.nist.gov/vuln/detail/CVE-2026-5190)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0915)
+- affected package maintainers: cc @orivej
 
 ## Description
 
-Ruby LSP is an implementation of the language server protocol for Ruby. Prior to Shopify.ruby-lsp version 0.10.2 and ruby-lsp version 0.26.9, the rubyLsp.branch VS Code workspace setting was interpolated without sanitization into a generated Gemfile, allowing arbitrary Ruby code execution when a user opens a project containing a malicious .vscode/settings.json. This issue has been patched in Shopify.ruby-lsp version 0.10.2 and ruby-lsp version 0.26.9.
+Out-of-bounds write in the streaming decoder component in aws-c-event-stream before 0.6.0 might allow a third party operating a server to cause memory corruption leading to arbitrary code execution on a client application that processes crafted event-stream messages.
+
+To remediate this issue, users should upgrade to version 0.6.0 or later.
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `ruby-lsp` (0.26.3@nixos-25.11, 0.26.3@nixos-unstable)
-- `rubyPackages.ruby-lsp` (0.26.3@nixos-25.11, 0.26.3@nixos-unstable)
-- `rubyPackages_3_1.ruby-lsp`
-- `rubyPackages_3_2.ruby-lsp`
-- `rubyPackages_3_3.ruby-lsp` (0.26.3@nixos-25.11, 0.26.3@nixos-unstable)
-- `rubyPackages_3_4.ruby-lsp` (0.26.3@nixos-25.11, 0.26.3@nixos-unstable)
-- `rubyPackages_4_0.ruby-lsp` (0.26.3@nixos-25.11, 0.26.3@nixos-unstable)
+- `aws-c-event-stream` (0.5.7@nixos-25.11, 0.5.7@nixos-unstable)
 
 ## Additional comment
 ```
-Advisory: https://github.com/Shopify/ruby-lsp/security/advisories/GHSA-c4r5-fxqw-vh93
+Advisory: https://github.com/awslabs/aws-c-event-stream/security/advisories/GHSA-xvjw-fjq5-68hf
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505599
+GitHub: https://github.com/NixOS/nixpkgs/issues/505600
