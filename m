@@ -1,34 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spyder-kernels: 3.1.3 -> 3.1.4
-Date: Wed, 01 Apr 2026 23:12:43 +0000
-Message-ID: <505847.c4173503481@nixpkgs.nixlore.dev>
-In-Reply-To: <505847@nixpkgs.nixlore.dev>
-References: <505847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: 0.80.4 -> 0.80.5
+Date: Wed, 01 Apr 2026 23:18:11 +0000
+Message-ID: <505835.c4173521662@nixpkgs.nixlore.dev>
+In-Reply-To: <505835@nixpkgs.nixlore.dev>
+References: <505835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505847#issuecomment-4173503481
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505835#issuecomment-4173521662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@devhell wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: devhell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: devhell is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 505847`
-Commit: `9a080ecec56192d8beab2aacd793ec96ae470392`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- spyder (python313Packages.spyder)
-- python313Packages.spyder-kernels
-- python313Packages.spyder-kernels.dist
-- spyder.dist (python313Packages.spyder.dist)
-- python314Packages.spyder
-- python314Packages.spyder-kernels
-- python314Packages.spyder-kernels.dist
-- python314Packages.spyder.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
