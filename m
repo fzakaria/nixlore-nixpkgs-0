@@ -1,12 +1,12 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] grive2: fix build with boost 1.89
-Date: Wed, 01 Apr 2026 21:43:33 +0000
-Message-ID: <505830.patch.f88a24a0b8d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] fileshelter: fix build with boost 1.89
+Date: Wed, 01 Apr 2026 21:43:34 +0000
+Message-ID: <505830.patch.b30abcfc5496@nixpkgs.nixlore.dev>
 In-Reply-To: <505830@nixpkgs.nixlore.dev>
 References: <505830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505830/commits/f88a24a0b8d59434e6fb044ceec44cb0ab782881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505830/commits/b30abcfc549612d079fb482cfb6cb2f2a58e94fe
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,22 @@ Content-Transfer-Encoding: 8bit
 Boost 1.89 removed the boost_system stub library. Remove the `system`
 component from the find_package call.
 ---
- pkgs/by-name/gr/grive2/package.nix | 5 +++++
+ pkgs/by-name/fi/fileshelter/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/gr/grive2/package.nix b/pkgs/by-name/gr/grive2/package.nix
-index 8c2c7260d9e1..a229eae30de3 100644
---- a/pkgs/by-name/gr/grive2/package.nix
-+++ b/pkgs/by-name/gr/grive2/package.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/fi/fileshelter/package.nix b/pkgs/by-name/fi/fileshelter/package.nix
+index f14f43ec3f30..b56c99aaa2dd 100644
+--- a/pkgs/by-name/fi/fileshelter/package.nix
++++ b/pkgs/by-name/fi/fileshelter/package.nix
+@@ -24,6 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace-fail 'cmake_minimum_required(VERSION 2.8)' 'cmake_minimum_required(VERSION 3.10)'
+     sed -i '1i #include <algorithm>' src/fileshelter/ui/ShareCreateFormView.cpp
 +
 +    # boost 1.89 removed the boost_system stub library
-+    substituteInPlace libgrive/CMakeLists.txt --replace-fail \
-+      'find_package(Boost 1.40.0 COMPONENTS program_options filesystem unit_test_framework regex system REQUIRED)' \
-+      'find_package(Boost 1.40.0 COMPONENTS program_options filesystem unit_test_framework regex REQUIRED)'
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'find_package(Boost REQUIRED COMPONENTS system program_options)' \
++      'find_package(Boost REQUIRED COMPONENTS program_options)'
    '';
  
-   nativeBuildInputs = [
+   enableParallelBuilding = true;
