@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.21.1 -> 2.22.1
-Date: Wed, 01 Apr 2026 14:41:26 +0000
-Message-ID: <501523.r4044718542@nixpkgs.nixlore.dev>
-In-Reply-To: <501523@nixpkgs.nixlore.dev>
-References: <501523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.630 -> 4.2.653
+Date: Wed, 01 Apr 2026 21:13:02 +0000
+Message-ID: <501296.c4173000891@nixpkgs.nixlore.dev>
+In-Reply-To: <501296@nixpkgs.nixlore.dev>
+References: <501296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501523#pullrequestreview-4044718542
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501296#issuecomment-4173000891
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No, the latest version is 2.21.2.
+@nelsonmestevao take a look when you can and we'll try to get this merged asap, since we're already several versions behind
