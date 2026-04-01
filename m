@@ -1,29 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steelix: 0-unstable-2026-03-19 -> 0-unstable-2026-03-29
-Date: Wed, 01 Apr 2026 08:42:24 +0000
-Message-ID: <505625.c4168497342@nixpkgs.nixlore.dev>
-In-Reply-To: <505625@nixpkgs.nixlore.dev>
-References: <505625@nixpkgs.nixlore.dev>
+Subject: Re: github-copilot-cli: versionCheckPhase error
+Date: Wed, 01 Apr 2026 08:44:38 +0000
+Message-ID: <505644.c4168510526@nixpkgs.nixlore.dev>
+In-Reply-To: <505644@nixpkgs.nixlore.dev>
+References: <505644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505625#issuecomment-4168497342
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505644#issuecomment-4168510526
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ra77a3l3-jar wants to merge this PR.
+I've just tried this, and it works just fine for me; logs below. Note the `2` before the `$` in the final prompt: that's [populated with `SHLVL`](https://github.com/me-and/nixcfg/blob/e4abcfee395215106ff7e461a61226ea41ca4c38/home-manager/default/bash/git-prompt-colors.sh#L18-L23) so it's indicating the final prompt is within the development subshell.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages.
+I'm guessing this might be a problem with your machine's setup; the EACCES error is the sort of thing I might expect to see there.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+✔ adamdinwoodie@desktop-4d6hh84-nixos ~/tmp
+100% Wed  1 Apr 09:39 1$ cat flake.nix
+{
+  description = "";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+        let
+            pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
+
+        in {
+            devShells = {
+                default = pkgs.mkShell {
+                    buildInputs = [pkgs.github-copilot-cli];
+                };
+            };
+        });
+}
+
+✔ adamdinwoodie@desktop-4d6hh84-nixos ~/tmp
+100% Wed  1 Apr 09:39 1$ nix develop
+warning: creating lock file "/home/adamdinwoodie/tmp/flake.lock":
+• Added input 'flake-utils':
+    'github:numtide/flake-utils/11707dc2f618dd54ca8739b309ec4fc024de578b?narHash=sha256-l0KFg5HjrsfsO/JpG%2Br7fRrqm12kzFHyUHqHCVpMMbI%3D' (2024-11-13)
+• Added input 'flake-utils/systems':
+    'github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e?narHash=sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768%3D' (2023-04-09)
+• Added input 'nixpkgs':
+    'github:nixos/nixpkgs/8110df5ad7abf5d4c0f6fb0f8f978390e77f9685?narHash=sha256-D3Q07BbIA2KnTcSXIqqu9P586uWxN74zNoCH3h2ESHg%3D' (2026-03-28)
+
+✔ adamdinwoodie@desktop-4d6hh84-nixos ~/tmp
+100% Wed  1 Apr 09:40 2$
+```
