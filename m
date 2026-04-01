@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 663 -> 665
-Date: Wed, 01 Apr 2026 14:34:41 +0000
-Message-ID: <504006.merged.1775054081@nixpkgs.nixlore.dev>
-In-Reply-To: <504006@nixpkgs.nixlore.dev>
-References: <504006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agent-client-protocol: 0.8.1 -> 0.9.0
+Date: Wed, 01 Apr 2026 14:47:26 +0000
+Message-ID: <503937.c4170626649@nixpkgs.nixlore.dev>
+In-Reply-To: <503937@nixpkgs.nixlore.dev>
+References: <503937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504006
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503937#issuecomment-4170626649
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b37b9a199a478b3e34ed13e05e25b2614d2e16.
+Handled in #502821.
