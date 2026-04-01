@@ -1,15 +1,19 @@
 From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LuLu: init at v4.3.1 [objective-see]
-Date: Wed, 01 Apr 2026 09:54:33 +0000
-Message-ID: <504981.closed.1775037273@nixpkgs.nixlore.dev>
-In-Reply-To: <504981@nixpkgs.nixlore.dev>
-References: <504981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BlockBlock: init at 2.4.2 [objective-see]
+Date: Wed, 01 Apr 2026 09:54:55 +0000
+Message-ID: <504997.c4168911102@nixpkgs.nixlore.dev>
+In-Reply-To: <504997@nixpkgs.nixlore.dev>
+References: <504997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504997#issuecomment-4168911102
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've realized that the set of packages `objective-see` provides do not really echo well with overall nix vision.
+
+They require manual interaction with installers or hiding the paths written outside of the nix store for the user. And as such are actually a weak link in the chain, and could be easily exploited.
+
+Closing these for now. And will ponder if there's a better approach to sandboxing or post-installation flow - that being said if I come up with anything healthy I'll reopen all relevant PRs again.
