@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dn42-registry-wizard: 0.4.17 -> 0.4.19
-Date: Wed, 01 Apr 2026 11:54:05 +0000
-Message-ID: <505624.c4169550253@nixpkgs.nixlore.dev>
-In-Reply-To: <505624@nixpkgs.nixlore.dev>
-References: <505624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-crx3: 1.6.0 -> 1.7.0
+Date: Wed, 01 Apr 2026 11:55:04 +0000
+Message-ID: <505670.merged.1775044504@nixpkgs.nixlore.dev>
+In-Reply-To: <505670@nixpkgs.nixlore.dev>
+References: <505670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505624#issuecomment-4169550253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505670
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #505675
+Merged into master as b794c071aaa705bc2145fa967fc7e00b19af5621.
