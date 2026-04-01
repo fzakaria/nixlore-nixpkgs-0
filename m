@@ -1,48 +1,110 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feedbackd: 0.8.5 -> 0.8.9
-Date: Wed, 01 Apr 2026 22:41:56 +0000
-Message-ID: <505842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feedbackd: 0.8.5 -> 0.8.9
+Date: Wed, 01 Apr 2026 22:41:57 +0000
+Message-ID: <505842.patch.0790cda9c44d@nixpkgs.nixlore.dev>
+In-Reply-To: <505842@nixpkgs.nixlore.dev>
+References: <505842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505842/commits/0790cda9c44d09709f7802afe87c3b840e7825bf
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is untested beyond "it builds", I just happened to notice that this was outdated while working on #505818.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505842
-base-commit: 59951d58f5543bbabbd6f276fb469e1b97dcdf66
+ pkgs/by-name/fe/feedbackd/package.nix | 29 ++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/fe/feedbackd/package.nix b/pkgs/by-name/fe/feedbackd/package.nix
+index 4c69db645be7..c7f33858bd52 100644
+--- a/pkgs/by-name/fe/feedbackd/package.nix
++++ b/pkgs/by-name/fe/feedbackd/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  testers,
+   docbook-xsl-nons,
+   docutils,
+   gi-docgen,
+@@ -27,7 +28,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "feedbackd";
+-  version = "0.8.5";
++  version = "0.8.9";
+ 
+   outputs = [
+     "out"
+@@ -37,12 +38,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+-    owner = "agx";
++    owner = "feedbackd";
+     repo = "feedbackd";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-m8jDn7gDrZOsdFl17IsIINgcpuHmmtNOCEEdQFwVj6g=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4cbH5jzbLROs/FtbiktlyZPGPYiIo3wgqgOCzyzNzzs=";
+   };
+ 
++  postPatch = ''
++    patchShebangs run.in
++
++    substituteInPlace data/72-feedbackd.rules \
++      --replace-fail '/usr/libexec/' "$out/libexec/"
++  '';
++
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -73,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dgtk_doc=true"
+     "-Dman=true"
++    "-Dmedia-roles=true"
+     # Make compiling work when doCheck = false
+     "-Dtests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+   ];
+@@ -84,11 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
+-  postInstall = ''
+-    mkdir -p $out/lib/udev/rules.d
+-    sed "s|/usr/libexec/|$out/libexec/|" < $src/data/90-feedbackd.rules > $out/lib/udev/rules.d/90-feedbackd.rules
+-  '';
+-
+   postFixup = ''
+     # Move developer documentation to devdoc output.
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+@@ -103,6 +107,10 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+ 
+   passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
+     updateScript = nix-update-script { };
+   };
+ 
+@@ -110,7 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Theme based Haptic, Visual and Audio Feedback";
+-    homepage = "https://gitlab.freedesktop.org/agx/feedbackd/";
++    homepage = "https://gitlab.freedesktop.org/feedbackd/feedbackd/";
+     license = with lib.licenses; [
+       # feedbackd
+       gpl3Plus
+@@ -122,6 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pacman99
+       Luflosi
+     ];
++    pkgConfigModules = [ "libfeedback-0.0" ];
+     platforms = lib.platforms.linux;
+   };
+ })
