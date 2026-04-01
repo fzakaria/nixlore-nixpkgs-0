@@ -1,19 +1,15 @@
-From: "ninjack-dev" <ninjack-dev@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Appears as "electron" After Launch
-Date: Wed, 01 Apr 2026 03:40:50 +0000
-Message-ID: <505078.c4167204870@nixpkgs.nixlore.dev>
-In-Reply-To: <505078@nixpkgs.nixlore.dev>
-References: <505078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: fix missing startupwmclass
+Date: Wed, 01 Apr 2026 03:46:02 +0000
+Message-ID: <505407.c4167221604@nixpkgs.nixlore.dev>
+In-Reply-To: <505407@nixpkgs.nixlore.dev>
+References: <505407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-4167204870
-X-GitHub-Login: ninjack-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505407#issuecomment-4167221604
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > By the way, I'd be careful with the direct modification
-> 
-> Yes, that's why I used `app/package.json > package.json` which doesn't override the original file (they are not in the same directory)
-
-I'm completely blind; sorry, glad we're on the same page lol.
+closing in favor of https://github.com/NixOS/nixpkgs/pull/505535
