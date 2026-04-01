@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.138.0 -> 1.122.17
+Subject: [PATCH 1/1] pyradio: 0.9.3.11.28 -> 0.9.3.11.29
 Date: Wed, 01 Apr 2026 01:56:00 +0000
-Message-ID: <505525.patch.fc4d06344bce@nixpkgs.nixlore.dev>
-In-Reply-To: <505525@nixpkgs.nixlore.dev>
-References: <505525@nixpkgs.nixlore.dev>
+Message-ID: <505526.patch.21034746d666@nixpkgs.nixlore.dev>
+In-Reply-To: <505526@nixpkgs.nixlore.dev>
+References: <505526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505525/commits/fc4d06344bce970c6c62db34e2745df4cd3bcb44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505526/commits/21034746d666256ad61800e0300f95a006327baa
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/coderholic/pyradio/releases/tag/0.9.3.11.29
+(cherry picked from commit adabc7f62958db2d654ebe517a1d8e4c89ea7412)
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ pkgs/by-name/py/pyradio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 6568a50e06fd..024f741a312e 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
+index 66c34cb712d8..9c083f79ab35 100644
+--- a/pkgs/by-name/py/pyradio/package.nix
++++ b/pkgs/by-name/py/pyradio/package.nix
+@@ -7,14 +7,14 @@
  
- buildGo126Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.138.0";
-+  version = "1.122.17";
+ python3Packages.buildPythonApplication rec {
+   pname = "pyradio";
+-  version = "0.9.3.11.28";
++  version = "0.9.3.11.29";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7gEmaslhTmk72/GiL2xfWn4Pb/e/35wDXePGrvmuTUg=";
-+    hash = "sha256-ujYRUYx+jr5KyNnH5bI98nM85AFNPPAUMTqXV+a6IsU=";
+     owner = "coderholic";
+     repo = "pyradio";
+     tag = version;
+-    hash = "sha256-a5nRSpGEbRNCZY5q2/QdlksuIXv+31OpifXY1a449ls=";
++    hash = "sha256-WvvNgo5ajhKqArFYM5+IwEPX4yzoali9iZdGoxEKbFM=";
    };
  
-   vendorHash = null;
+   nativeBuildInputs = [
