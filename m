@@ -1,16 +1,68 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_globalprotect-openconnect_1.4.9_=E2=86=92_2?= =?utf-8?q?.5.1?=
-Date: Wed, 01 Apr 2026 07:48:47 +0000
-Message-ID: <505440.c4168215147@nixpkgs.nixlore.dev>
-In-Reply-To: <505440@nixpkgs.nixlore.dev>
-References: <505440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_background: 1.8 -> 1.9.1
+Date: Wed, 01 Apr 2026 07:57:32 +0000
+Message-ID: <505550.c4168256667@nixpkgs.nixlore.dev>
+In-Reply-To: <505550@nixpkgs.nixlore.dev>
+References: <505550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505440#issuecomment-4168215147
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505550#issuecomment-4168256667
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/8110df5ad7abf5d4c0f6fb0f8f978390e77f9685/nixos/modules/services/networking/globalprotect-vpn.nix
-It seems the nixos module also uses 1.x. What to do about that? Similar considerations apply: I don't particularly care about globalprotect, and would be happy to drop - if there is an interest in keeping that around with 2.x, someone will have to step up and implement an upgrade.
+So sad to see the vibe-coding continue.
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505550`
+Commit: `84dd51c6afd381488ca3986e02a98cbf449027ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_background
+- postgresql15Packages.pg_background
+- postgresql16Packages.pg_background
+- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
+- postgresql18Packages.pg_background
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_background
+- postgresql15Packages.pg_background
+- postgresql16Packages.pg_background
+- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
+- postgresql18Packages.pg_background
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_background
+- postgresql15Packages.pg_background
+- postgresql16Packages.pg_background
+- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
+- postgresql18Packages.pg_background
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_background
+- postgresql15Packages.pg_background
+- postgresql16Packages.pg_background
+- postgresqlPackages.pg_background (postgresql17Packages.pg_background)
+- postgresql18Packages.pg_background
