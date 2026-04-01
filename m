@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] python3Packages.mypy-boto3-elasticache: 1.42.3 -> 1.42.81
-Date: Wed, 01 Apr 2026 13:53:25 +0000
-Message-ID: <505703.patch.943026159c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] python3Packages.mypy-boto3-es: 1.42.61 -> 1.42.81
+Date: Wed, 01 Apr 2026 13:53:26 +0000
+Message-ID: <505703.patch.e129bf53a0db@nixpkgs.nixlore.dev>
 In-Reply-To: <505703@nixpkgs.nixlore.dev>
 References: <505703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703/commits/943026159c01aa54a0d87ccc94a640a2652b11cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703/commits/e129bf53a0db86f0ff9033ff8c9502f3628a2c64
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3e6d8be843e8..d9443532bf83 100644
+index d9443532bf83..8bd7f68fa2d9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -475,8 +475,8 @@ in
-       "sha256-duU3LIeW3FNiplVmduZsNXBoDK7vbO6ecrBt1Y7C9rU=";
+@@ -511,8 +511,8 @@ in
+       "sha256-DyAxO4HPA98ON9Q2Sp5HF1lQNp8yecGiEaV12m0E7zM=";
  
-   mypy-boto3-elasticache =
--    buildMypyBoto3Package "elasticache" "1.42.3"
--      "sha256-4+ujCgzi4N92QEhsBbE8RSsKA1JAu4oJtlAlQ4uwXcU=";
-+    buildMypyBoto3Package "elasticache" "1.42.81"
-+      "sha256-kTf5q/0orWbvDDO42dIGbFNgqVXMHVbtaJ+4dpEDWV4=";
+   mypy-boto3-es =
+-    buildMypyBoto3Package "es" "1.42.61"
+-      "sha256-bA+O4kGsDPQC+dn5+izZCKnI0mN7k5wBBC5Bs6ZGhRo=";
++    buildMypyBoto3Package "es" "1.42.81"
++      "sha256-1u92YJbRkzn8OK8Igcg0H4bTPcxkWgoHRwPXzAv9Cgk=";
  
-   mypy-boto3-elasticbeanstalk =
-     buildMypyBoto3Package "elasticbeanstalk" "1.42.61"
+   mypy-boto3-events =
+     buildMypyBoto3Package "events" "1.42.3"
