@@ -1,10 +1,12 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensc: 0.26.1 -> 0.27.1
-Date: Wed, 01 Apr 2026 06:17:11 +0000
-Message-ID: <505568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensc: 0.26.1 -> 0.27.1
+Date: Wed, 01 Apr 2026 06:17:12 +0000
+Message-ID: <505568.patch.0553a6c60ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <505568@nixpkgs.nixlore.dev>
+References: <505568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505568/commits/0553a6c60ccc5eb74ae67f3a69e7dc3bad648cca
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Many security fixes:
 
-- CVE-2025-13763: Several uses of potentially uninitialized memory detected by fuzzers
-- CVE-2025-49010: Possible write beyond buffer bounds during processing of GET RESPONSE APDU
-- CVE-2025-66215: Possible write beyond buffer bounds in oberthur driver
-- CVE-2025-66038: Possible read beyond buffer bounds when parsing historical bytes in PIV driver
-- CVE-2025-66037: Possible buffer overrun while parsing SPKI
-- More low-severity data handling issues when parsing profile configuration
-
-Closes #505299 #505317 #505313 #505304
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+CVE-2025-13763: Several uses of potentially uninitialized memory detected by fuzzers
+CVE-2025-49010: Possible write beyond buffer bounds during processing of GET RESPONSE APDU
+CVE-2025-66215: Possible write beyond buffer bounds in oberthur driver
+CVE-2025-66038: Possible read beyond buffer bounds when parsing historical bytes in PIV driver
+CVE-2025-66037: Possible buffer overrun while parsing SPKI
+More low-severity data handling issues when parsing profile configuration
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505568
-base-commit: c9971bfbabf2fa3f3b7e6e4cbeaa2abd6295b478
+ pkgs/by-name/op/opensc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
+index 8d8d27d337b8..4206d8e002e7 100644
+--- a/pkgs/by-name/op/opensc/package.nix
++++ b/pkgs/by-name/op/opensc/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opensc";
+-  version = "0.26.1";
++  version = "0.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "OpenSC";
+     tag = finalAttrs.version;
+-    hash = "sha256-H5df+x15fz28IlL/G9zPBxbNBzc+BlDmmgNZVEYQgac=";
++    hash = "sha256-s/3bIhPGa3+SKjMh0CNgsU3nOkhEaxPTpmEbc6VIn3Q=";
+   };
+ 
+   nativeBuildInputs = [
