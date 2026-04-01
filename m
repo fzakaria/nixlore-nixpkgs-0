@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: Generated Nix Path Changed
-Date: Wed, 01 Apr 2026 14:25:04 +0000
-Message-ID: <502921.c4170475825@nixpkgs.nixlore.dev>
-In-Reply-To: <502921@nixpkgs.nixlore.dev>
-References: <502921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{qcelemental,qcengine}: updates
+Date: Wed, 01 Apr 2026 18:33:01 +0000
+Message-ID: <502691.merged.1775068381@nixpkgs.nixlore.dev>
+In-Reply-To: <502691@nixpkgs.nixlore.dev>
+References: <502691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502921#issuecomment-4170475825
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502691
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2906
+Merged into master as 51e0da6583424d650a951be73556c3f064297aae.
