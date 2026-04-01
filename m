@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauc: 1.15.1 -> 1.15.2
-Date: Wed, 01 Apr 2026 07:09:50 +0000
-Message-ID: <505180.c4168017722@nixpkgs.nixlore.dev>
-In-Reply-To: <505180@nixpkgs.nixlore.dev>
-References: <505180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rio-tiler: 8.0.5 -> 9.0.4
+Date: Wed, 01 Apr 2026 07:12:46 +0000
+Message-ID: <505365.rc3020242270@nixpkgs.nixlore.dev>
+In-Reply-To: <505365.patch.c0715220056a@nixpkgs.nixlore.dev>
+References: <505365@nixpkgs.nixlore.dev> <505365.patch.c0715220056a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505180#issuecomment-4168017722
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505365#discussion_r3020242270
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/async-geotiff/default.nix b/pkgs/development/python-modules/async-geotiff/default.nix
+> @@ -0,0 +1,77 @@
+> +{
+> +
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-505180-to-release-25.11 origin/release-25.11
-cd .worktree/backport-505180-to-release-25.11
-git switch --create backport-505180-to-release-25.11
-git cherry-pick -x fb352e63da110aaa61cb1e381f64c0348172681a
+```suggestion
 ```
