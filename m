@@ -1,43 +1,47 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/27] wqy_microhei: switch to finalAttrs
-Date: Wed, 01 Apr 2026 19:31:38 +0000
-Message-ID: <505780.patch.69d3932e8593@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/27] mph_2b_damase: use installFonts hook
+Date: Wed, 01 Apr 2026 19:31:39 +0000
+Message-ID: <505780.patch.f6cd92e5c3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/69d3932e8593e389443d25c1fe23c48e49d0b074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/f6cd92e5c3e43aad786610e1c63907ae32a116a8
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wq/wqy_microhei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mp/mph_2b_damase/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/wq/wqy_microhei/package.nix b/pkgs/by-name/wq/wqy_microhei/package.nix
-index 388fcc0fc517..5e4b18a16d5f 100644
---- a/pkgs/by-name/wq/wqy_microhei/package.nix
-+++ b/pkgs/by-name/wq/wqy_microhei/package.nix
-@@ -5,12 +5,12 @@
-   installFonts,
- }:
+diff --git a/pkgs/by-name/mp/mph_2b_damase/package.nix b/pkgs/by-name/mp/mph_2b_damase/package.nix
+index a06c04533ff4..07601746979a 100644
+--- a/pkgs/by-name/mp/mph_2b_damase/package.nix
++++ b/pkgs/by-name/mp/mph_2b_damase/package.nix
+@@ -1,4 +1,8 @@
+-{ stdenvNoCC, fetchzip }:
++{
++  stdenvNoCC,
++  fetchzip,
++  installFonts,
++}:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wqy-microhei";
-   version = "0.2.0";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/wqy/wqy-microhei-${version}-beta.tar.gz";
-+    url = "mirror://sourceforge/wqy/wqy-microhei-${finalAttrs.version}-beta.tar.gz";
-     hash = "sha256-KAKsgCOqNqZupudEWFTjoHjTd///QhaTQb0jeHH3IT4=";
+ stdenvNoCC.mkDerivation {
+   pname = "mph-2b-damase";
+@@ -9,13 +13,7 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-4x78D+c3ZBxfhTQQ4+gyxvrsuztHF2ItXLh4uA0PxvU=";
    };
  
-@@ -23,4 +23,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = [ lib.maintainers.pkmx ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 *.ttf -t $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = { };
+ }
