@@ -1,10 +1,12 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcloud: 2.0.3 -> 2.0.4
-Date: Wed, 01 Apr 2026 16:44:34 +0000
-Message-ID: <505741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcloud: 2.0.3 -> 2.0.4
+Date: Wed, 01 Apr 2026 16:44:35 +0000
+Message-ID: <505741.patch.fb8a1c6bcf61@nixpkgs.nixlore.dev>
+In-Reply-To: <505741@nixpkgs.nixlore.dev>
+References: <505741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505741/commits/fb8a1c6bcf61e673917c4c90b357ede70e565329
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 - 2.0.4 (31/03/2026)
   - This update improves overall performance and reliability. We’ve fixed issues affecting sync stability, Crypto folder crashes, and peer-to-peer connections.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505741
-base-commit: bddcca9c0001f7de8f88c5c3d92a9e9822d04c92
+ pkgs/by-name/pc/pcloud/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
+index 0456b7aa8d1d..7b63b0d96d30 100644
+--- a/pkgs/by-name/pc/pcloud/package.nix
++++ b/pkgs/by-name/pc/pcloud/package.nix
+@@ -40,13 +40,13 @@
+ 
+ let
+   pname = "pcloud";
+-  version = "2.0.3";
+-  code = "XZ8opl5ZaaYsnBeCX3fLU3v8ngqAv8VMqq7k";
++  version = "2.0.4";
++  code = "XZNttt5ZD5h5yXmbVPHHIIr4nEUwduLH837X";
+ 
+   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
+   src = fetchzip {
+     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
+-    hash = "sha256-Few8BsMUwL5qfdtFyezoWifZcZufAhUthxQXEQwm52w=";
++    hash = "sha256-VINx6xM8/unPC9xopV2ml64wqU0FdhZdGTnxLUpCiyY=";
+   };
+ 
+ in
