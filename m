@@ -1,15 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-qs: 0.0.10 -> 0.0.12
-Date: Wed, 01 Apr 2026 02:52:56 +0000
-Message-ID: <505125.c4167076467@nixpkgs.nixlore.dev>
-In-Reply-To: <505125@nixpkgs.nixlore.dev>
-References: <505125@nixpkgs.nixlore.dev>
+Subject: Re: obsidian: Appears as "electron" After Launch
+Date: Wed, 01 Apr 2026 02:55:15 +0000
+Message-ID: <505078.c4167082701@nixpkgs.nixlore.dev>
+In-Reply-To: <505078@nixpkgs.nixlore.dev>
+References: <505078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505125#issuecomment-4167076467
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-4167082701
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-noctalia-qs 0.0.12 has been released.
+> Can we modify `package.json` in Nixpkgs packaging?
+
+Yes, though I would only modify after building the app, if possible. Just run a script using `jq in `postInstall` or `postFixup`, something like that would be my suggestion.
