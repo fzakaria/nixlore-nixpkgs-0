@@ -1,19 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot: 3rd party libraries patches
-Date: Wed, 01 Apr 2026 16:57:25 +0000
-Message-ID: <505677.c4171540244@nixpkgs.nixlore.dev>
-In-Reply-To: <505677@nixpkgs.nixlore.dev>
-References: <505677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gbdfed: fix build with gcc15
+Date: Wed, 01 Apr 2026 16:58:23 +0000
+Message-ID: <505743.c4171545468@nixpkgs.nixlore.dev>
+In-Reply-To: <505743@nixpkgs.nixlore.dev>
+References: <505743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505677#issuecomment-4171540244
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505743#issuecomment-4171545468
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be nice if we could somehow know which dependencies are safe to replace.  Harfbuzz for example is listed as unmodified, but what if that changes?  ICU supposedly has some custom config, but should that really supersede whatever changes the nixpkgs one has?
+## `nixpkgs-review` result
 
-Also, a lot of these patches look like they have been merged upstream.  Perhaps some of them are in the nixpkgs versions.  I'm not sure how actively they update the godot dependencies.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If there's anything that's definitely causing problems, we can switch to builtin.
+Command: `nixpkgs-review pr 505743`
+Commit: `71b7c7713a0056be7a2fa24658a67e5553349086`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gbdfed
