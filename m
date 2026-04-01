@@ -1,43 +1,39 @@
-From: "GraysonTinker" <graysontinker@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] kargo: 1.7.5 -> 1.7.9
-Date: Wed, 01 Apr 2026 06:03:03 +0000
-Message-ID: <505563.patch.6767491d1ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] tinyssh: 20250501 -> 20260301
+Date: Wed, 01 Apr 2026 06:03:04 +0000
+Message-ID: <505563.patch.aaced0b186b5@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/6767491d1cebb11d0635df78da153dd941e07984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/aaced0b186b57b4d62a24432c19d12dba20f636b
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: Unstable has advanced to version with breaking changes
+(cherry picked from commit 79333a86a6d36263d4965e72d00703b9cb447106)
 ---
- pkgs/by-name/ka/kargo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
-index a13234482fc6..30a7d3a2922c 100644
---- a/pkgs/by-name/ka/kargo/package.nix
-+++ b/pkgs/by-name/ka/kargo/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
+index 254afaa63513..f7715c5f2e5c 100644
+--- a/pkgs/by-name/ti/tinyssh/package.nix
++++ b/pkgs/by-name/ti/tinyssh/package.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "kargo";
--  version = "1.7.5";
-+  version = "1.7.9";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tinyssh";
+-  version = "20250501";
++  version = "20260301";
  
    src = fetchFromGitHub {
-     owner = "akuity";
-     repo = "kargo";
-     tag = "v${version}";
--    hash = "sha256-HYTtZ2+eZ5DXXif26t7Q9RnsIRhIxJ88YZHQFNN22Vo=";
-+    hash = "sha256-MGnBxpArGMFvMSGOmUJs9PMPIzvPUqUfsvSPJDAQcMA=";
+     owner = "janmojzis";
+     repo = "tinyssh";
+     tag = finalAttrs.version;
+-    hash = "sha256-72UHCJ8XaJ2lwXAOnLlhDUQOEElFkyCVswgFtYEuxPA=";
++    hash = "sha256-tg4Qi+0yQ0aObqDb1e/hFyJdvtsnW9pC3CYJ9vzZ8aY=";
    };
  
--  vendorHash = "sha256-zo3aEs0xrWbjj5nCtZ1GEfAYXy2cnaUCUbN5bjYFZ+Y=";
-+  vendorHash = "sha256-0/gJb5bYKrOJyp2Fg1OHCS8MEsdpT4Fn4kbSCJODXD4=";
- 
-   subPackages = [ "cmd/cli" ];
- 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
