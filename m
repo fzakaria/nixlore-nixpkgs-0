@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use default python3 for kluctl
-Date: Mon, 16 Feb 2026 05:58:21 +0000
-Message-ID: <452519.closed.1771221501@nixpkgs.nixlore.dev>
-In-Reply-To: <452519@nixpkgs.nixlore.dev>
-References: <452519@nixpkgs.nixlore.dev>
+Subject: Re: vanilla-dmz: cursor links missing
+Date: Wed, 01 Apr 2026 11:49:45 +0000
+Message-ID: <452489.closed.1775044185@nixpkgs.nixlore.dev>
+In-Reply-To: <452489@nixpkgs.nixlore.dev>
+References: <452489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452519
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452489
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
