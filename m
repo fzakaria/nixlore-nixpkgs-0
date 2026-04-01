@@ -1,48 +1,36 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archipelago: 0.6.6 -> 0.6.7
-Date: Wed, 01 Apr 2026 20:01:04 +0000
-Message-ID: <505791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archipelago: 0.6.6 -> 0.6.7
+Date: Wed, 01 Apr 2026 20:01:05 +0000
+Message-ID: <505791.patch.e23a07ffd9fe@nixpkgs.nixlore.dev>
+In-Reply-To: <505791@nixpkgs.nixlore.dev>
+References: <505791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505791/commits/e23a07ffd9fef2808eb510c1cd04eb4e3fe1a52c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ArchipelagoMW/Archipelago/releases/tag/0.6.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505791
-base-commit: 70b3172dc581d6b0107453ed4d0b22a85ebb57c4
+ pkgs/by-name/ar/archipelago/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
+index 896c6224ab90..84636d1c40e0 100644
+--- a/pkgs/by-name/ar/archipelago/package.nix
++++ b/pkgs/by-name/ar/archipelago/package.nix
+@@ -17,10 +17,10 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "archipelago";
+-  version = "0.6.6";
++  version = "0.6.7";
+   src = fetchurl {
+     url = "https://github.com/ArchipelagoMW/Archipelago/releases/download/${finalAttrs.version}/Archipelago_${finalAttrs.version}_linux-x86_64.AppImage";
+-    hash = "sha256-mJ0bPBBou3BRqEW5QierjD0ohDBQ9J0jnoV4TCf9XOM=";
++    hash = "sha256-a5UazzqGu7q4Zg1AYHnbQjCTQNdcNaL/gZUjYV3Rk5Q=";
+   };
+ 
+   dontUnpack = true;
