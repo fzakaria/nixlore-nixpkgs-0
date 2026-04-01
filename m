@@ -1,74 +1,89 @@
 From: "n3tcat" <webmaster@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] kicad: add patch to handle zipped stpZ files properly
-Date: Wed, 01 Apr 2026 23:35:43 +0000
-Message-ID: <505852.patch.21302d533131@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] interactive-html-bom-inti-cmnb: init at 2.11.0-1
+Date: Wed, 01 Apr 2026 23:35:44 +0000
+Message-ID: <505852.patch.b9838f928c64@nixpkgs.nixlore.dev>
 In-Reply-To: <505852@nixpkgs.nixlore.dev>
 References: <505852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852/commits/21302d533131e2b0b2d1f894b09469231ae8fa01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852/commits/b9838f928c6463e10bdc2cf33ddc3487c3725b6b
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kicad/base.nix         | 12 +++++++++++-
- pkgs/by-name/ki/kicad/uncompress.patch | 25 +++++++++++++++++++++++++
- 2 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ki/kicad/uncompress.patch
+ .../package.nix                               | 64 +++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
 
-diff --git a/pkgs/by-name/ki/kicad/base.nix b/pkgs/by-name/ki/kicad/base.nix
-index 55976ff0e8c9..1420a0511659 100644
---- a/pkgs/by-name/ki/kicad/base.nix
-+++ b/pkgs/by-name/ki/kicad/base.nix
-@@ -89,7 +89,17 @@ stdenv.mkDerivation (finalAttrs: {
-     ./writable.patch
-     # https://gitlab.com/kicad/code/kicad/-/issues/15687
-     ./runtime_stock_data_path.patch
--  ];
-+  ]
-+  ++ (
-+    if stable && !testing then
-+      [
-+        # don't throw non-zero error codes when working with zipped stlZ files
-+        # (upstreamed into Kicad 10: https://gitlab.com/kicad/code/kicad/-/merge_requests/2531)
-+        ./uncompress.patch
-+      ]
-+    else
-+      [ ]
-+  );
- 
-   # tagged releases don't have "unknown"
-   # kicad testing and nightlies use git describe --dirty
-diff --git a/pkgs/by-name/ki/kicad/uncompress.patch b/pkgs/by-name/ki/kicad/uncompress.patch
+diff --git a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
 new file mode 100644
-index 000000000000..b5db5f2039a7
+index 000000000000..2c0566cd78ff
 --- /dev/null
-+++ b/pkgs/by-name/ki/kicad/uncompress.patch
-@@ -0,0 +1,25 @@
-+--- a/pcbnew/exporters/step/step_pcb_model.cpp
-++++ b/pcbnew/exporters/step/step_pcb_model.cpp
-+@@ -3365,9 +3365,7 @@ bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& a
-+                 }
-+                 catch( ... )
-+                 {
-+-                    m_reporter->Report(
-+-                            wxString::Format( wxT( "failed to decompress '%s'." ), aFileName ),
-+-                            RPT_SEVERITY_ERROR );
-++                    // ignore - we try unzipping it below
-+                 }
++++ b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+@@ -0,0 +1,64 @@
++{
++  fetchFromGitHub,
++  lib,
++  kicad,
++  python3Packages,
++  xvfb-run,
++}:
 +
-+                 if( expanded.empty() )
-+@@ -3382,6 +3380,11 @@ bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& a
-+                         izipfile.Read( ofile );
-+                         success = true;
-+                     }
-++                    else
-++                    {
-++                        m_reporter->Report( wxString::Format( wxT( "failed to decompress '%s'." ), aFileName ),
-++                                            RPT_SEVERITY_ERROR );
-++                    }
-+                 }
-+                 else
-+                 {
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "interactive-html-bom-inti-cmnb";
++  version = "2.11.0-1";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "INTI-CMNB";
++    repo = "InteractiveHtmlBom";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1yjYkNSAuYt1H030Wg9mbmOLuufxzjgshhhWkptbomw=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = [
++    python3Packages.jsonschema
++    python3Packages.wxpython
++    python3Packages.kicad
++  ];
++
++  nativeCheckInputs = [
++    xvfb-run
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    ln -s ${kicad.base}/share/kicad/demos/stickhub/StickHub.kicad_pcb .
++    HOME=$(mktemp -d) xvfb-run $out/bin/generate_interactive_bom.py --no-browser StickHub.kicad_pcb
++
++    runHook postCheck
++  '';
++
++  buildPhase = ''
++    python setup.py build
++  '';
++
++  installPhase = ''
++    python setup.py install --prefix=$out
++  '';
++
++  postInstall = ''
++    mv $out/bin/generate_interactive_bom $out/bin/generate_interactive_bom.py
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Interactive HTML BOM generation for KiCad, EasyEDA, Eagle, Fusion360 and Allegro PCB designer";
++    homepage = "https://github.com/INTI-CMNB/InteractiveHtmlBom";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ scd31 ];
++    mainProgram = "generate_interactive_bom.py";
++  };
++})
