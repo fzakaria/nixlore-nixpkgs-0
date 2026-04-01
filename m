@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: 0.42.0 -> 1.0.0
-Date: Wed, 01 Apr 2026 13:55:56 +0000
-Message-ID: <498876.c4170284220@nixpkgs.nixlore.dev>
-In-Reply-To: <498876@nixpkgs.nixlore.dev>
-References: <498876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wivrn: remove defaultRuntime
+Date: Wed, 01 Apr 2026 17:26:53 +0000
+Message-ID: <498724.c4171747454@nixpkgs.nixlore.dev>
+In-Reply-To: <498724@nixpkgs.nixlore.dev>
+References: <498724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498876#issuecomment-4170284220
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498724#issuecomment-4171747454
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2905
+What am I supposed to do now that this option was removed? I was previously setting it. This PR isn't following the contributing guidelines because it doesn't create any renamed module options, or deprecated module options.
