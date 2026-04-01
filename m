@@ -1,79 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] beszel: move to finalAttrs
+Subject: Re: [PATCH 000/100] [FIX] Bump version to 1.5.0-3
 Date: Wed, 01 Apr 2026 06:03:34 +0000
-Message-ID: <505563.patch.352efb777850@nixpkgs.nixlore.dev>
+Message-ID: <505563.r4041875010@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/352efb77785068a7472e8ccba8cfec6d3bd2a7df
-X-GitHub-Login: jdorel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563#pullrequestreview-4041875010
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a625b2b8ad686cd818d7b2fa63274021fd52d23)
----
- pkgs/by-name/be/beszel/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index 018dc284d5b4..a14c962232d8 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -6,19 +6,19 @@
-   buildNpmPackage,
-   nixosTests,
- }:
--buildGo126Module rec {
-+buildGo126Module (finalAttrs: {
-   pname = "beszel";
-   version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "henrygd";
-     repo = "beszel";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Ugxy23bLrKIDclrYRFJc6Nq4Ak2S3OLeyMaxuRkS/tY=";
-   };
- 
-   webui = buildNpmPackage {
--    inherit
-+    inherit (finalAttrs)
-       pname
-       version
-       src
-@@ -46,7 +46,7 @@ buildGo126Module rec {
-       runHook postInstall
-     '';
- 
--    sourceRoot = "${src.name}/internal/site";
-+    sourceRoot = "${finalAttrs.src.name}/internal/site";
- 
-     npmDepsHash = "sha256-509/n5OH4z6LZH+jlmDLl2DlqKrD7M5ajtalmF/4n1o=";
-   };
-@@ -55,7 +55,7 @@ buildGo126Module rec {
- 
-   preBuild = ''
-     mkdir -p internal/site/dist
--    cp -r ${webui}/* internal/site/dist
-+    cp -r ${finalAttrs.webui}/* internal/site/dist
-   '';
- 
-   postInstall = ''
-@@ -75,7 +75,7 @@ buildGo126Module rec {
- 
-   meta = {
-     homepage = "https://github.com/henrygd/beszel";
--    changelog = "https://github.com/henrygd/beszel/releases/tag/v${version}";
-+    changelog = "https://github.com/henrygd/beszel/releases/tag/v${finalAttrs.version}";
-     description = "Lightweight server monitoring hub with historical data, docker stats, and alerts";
-     maintainers = with lib.maintainers; [
-       bot-wxt1221
-@@ -84,4 +84,4 @@ buildGo126Module rec {
-     ];
-     license = lib.licenses.mit;
-   };
--}
-+})
+The PR's base branch is set to `master`, but 8352 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 107cba9eb4a8d8c9f8e9e61266d78d340867913a
+  git push --force-with-lease
+  ```
