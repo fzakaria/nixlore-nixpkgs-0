@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noto-fonts-monochrome-emoji: 3.000 ->
-Date: Wed, 01 Apr 2026 08:36:56 +0000
-Message-ID: <505645.patch.c52779162329@nixpkgs.nixlore.dev>
-In-Reply-To: <505645@nixpkgs.nixlore.dev>
-References: <505645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buffybox: 3.4.2-unstable-2025-10-25 -> 3.5.1
+Date: Wed, 01 Apr 2026 08:38:14 +0000
+Message-ID: <505646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505645/commits/c52779162329bac2d5d7050e0f179e264ac8912d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505646
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bumps unl0kr to 3.5.1. Keys dropping are supposed to not be an issue anymore.
 
-diff --git a/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix b/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
-index 1cc052beeeee..ebd503833f47 100644
---- a/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
-+++ b/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "noto-fonts-monochrome-emoji";
--  version = "3.000";
-+  version = "";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fonts";
--    rev = "a73b9ab0a5df191bcfed817159a903911ea7958a";
--    hash = "sha256-qVFU4uZius8oFPJCIL9ek2YdS3jru5mmTHp2L9RIXfg=";
-+    rev = "b979dba422e445492b0eb9951ac52ee0b4d648c3";
-+    hash = "sha256-cZeMMVUUXGjShTrD5PkPEDMkqnXSuyfIlp6hP8nkXUU=";
-     sparseCheckout = [ "ofl/notoemoji" ];
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505646
+base-commit: 4def14e4babaca6a57700bb96001af41fdea1965
