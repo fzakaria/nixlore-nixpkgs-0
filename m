@@ -1,48 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plemoljp, plemoljp-{nf,hs}: use installFonts
-Date: Wed, 01 Apr 2026 17:57:07 +0000
-Message-ID: <505755.c4171950962@nixpkgs.nixlore.dev>
-In-Reply-To: <505755@nixpkgs.nixlore.dev>
-References: <505755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-25.11] bind: 9.20.18 -> 9.20.21
+Date: Wed, 01 Apr 2026 17:57:26 +0000
+Message-ID: <505758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505755#issuecomment-4171950962
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `staging-next-25.11`, triggered by a label in #492947.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 505755`
-Commit: `c05149e55062a816e117686efae804799c4f91c6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- plemoljp
-- plemoljp-hs
-- plemoljp-nf
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- plemoljp
-- plemoljp-hs
-- plemoljp-nf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- plemoljp
-- plemoljp-hs
-- plemoljp-nf
+GitHub: https://github.com/NixOS/nixpkgs/pull/505758
+base-commit: a53f3dd33d8d3fe530c0bf71624fc991518fa3a0
