@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/network-interfaces: remove network-setup
-Date: Wed, 01 Apr 2026 06:13:12 +0000
-Message-ID: <481473.rc3019994638@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 06:55:03 +0000
+Message-ID: <481473.rc3020171333@nixpkgs.nixlore.dev>
 In-Reply-To: <481473.rc3019642976@nixpkgs.nixlore.dev>
 References: <481473@nixpkgs.nixlore.dev> <481473.rc3019642976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r3019994638
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473#discussion_r3020171333
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # to multi-user.target, this has the same result.
 > +    systemd.targets.network.wantedBy = [ "multi-user.target" ];
 
-Uhm, I will try to see if this works. Only `network-local-command.service` the `*-netdev.service`s should be pulled into `multi-user.target` as the `network-addresses-*.service`s are asynchronous.
+What do you mean they're "asynchronous"? And why would that mean they shouldn't be pulled into `multi-user.target`?
