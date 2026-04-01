@@ -1,17 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc,iconv,libc,mtrace: move NIX_NO_SELF_RPATH into env
-Date: Wed, 01 Apr 2026 11:00:21 +0000
-Message-ID: <502497.r4043368058@nixpkgs.nixlore.dev>
-In-Reply-To: <502497@nixpkgs.nixlore.dev>
-References: <502497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages: move env variables into env for structuredAttrs
+Date: Wed, 01 Apr 2026 11:04:05 +0000
+Message-ID: <502553.merged.1775041445@nixpkgs.nixlore.dev>
+In-Reply-To: <502553@nixpkgs.nixlore.dev>
+References: <502553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502497#pullrequestreview-4043368058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502553
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as ca2edd4a22064b179b94f68d6cdafd0ca27b5fef.
