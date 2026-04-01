@@ -1,45 +1,29 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aleo-fonts: use installFonts hook
-Date: Wed, 01 Apr 2026 13:46:15 +0000
-Message-ID: <505699.patch.2a0f4802a742@nixpkgs.nixlore.dev>
-In-Reply-To: <505699@nixpkgs.nixlore.dev>
-References: <505699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-careful: 0.4.9 -> 0.4.10
+Date: Wed, 01 Apr 2026 13:48:15 +0000
+Message-ID: <505688.c4170234768@nixpkgs.nixlore.dev>
+In-Reply-To: <505688@nixpkgs.nixlore.dev>
+References: <505688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505699/commits/2a0f4802a7420830f5c8aa6834a2ebc6a1f2b9cf
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505688#issuecomment-4170234768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aleo-fonts/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/al/aleo-fonts/package.nix b/pkgs/by-name/al/aleo-fonts/package.nix
-index 0bcb4294fab2..d5bfadced1fa 100644
---- a/pkgs/by-name/al/aleo-fonts/package.nix
-+++ b/pkgs/by-name/al/aleo-fonts/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -15,13 +16,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-HSxP5/sLHQTujBVt1u93625EXEc42lxpt8W1//6ngWM=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 fonts/variable/*.ttf -t $out/share/fonts/truetype
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Slab serif typeface designed by Alessio Laiso";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
