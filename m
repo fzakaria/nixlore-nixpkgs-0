@@ -1,15 +1,17 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: init kaynetik
-Date: Wed, 01 Apr 2026 15:40:36 +0000
-Message-ID: <505665.c4170981684@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 15:40:42 +0000
+Message-ID: <505665.r4045145118@nixpkgs.nixlore.dev>
 In-Reply-To: <505665@nixpkgs.nixlore.dev>
 References: <505665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505665#issuecomment-4170981684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505665#pullrequestreview-4045145118
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to reviewers: user already in maintainer-list.nix
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
