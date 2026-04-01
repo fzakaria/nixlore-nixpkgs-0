@@ -1,34 +1,65 @@
 From: "markhakansson" <mark.hakansson@kiteshield.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add markhakansson
-Date: Wed, 01 Apr 2026 06:00:27 +0000
-Message-ID: <505562.patch.3802340c8527@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdbook-bib: init at 0.5.2
+Date: Wed, 01 Apr 2026 06:00:28 +0000
+Message-ID: <505562.patch.0e0ba2f5410d@nixpkgs.nixlore.dev>
 In-Reply-To: <505562@nixpkgs.nixlore.dev>
 References: <505562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505562/commits/3802340c85271af6f303f4f8c2d7372ed11e8bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505562/commits/0e0ba2f5410d2ef7f85c33eb3782ce3d5b2fae6b
 X-GitHub-Login: markhakansson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ulysses Zhan <ulysseszhan@pm.me>
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/md/mdbook-bib/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-bib/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3a33fef8b98c..a53e89202c58 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16875,6 +16875,11 @@
-     name = "Marcus";
-     matrix = "@marker06:matrix.org";
-   };
-+  markhakansson = {
-+    name = "Mark Håkansson";
-+    github = "markhakansson";
-+    githubId = 44841869;
+diff --git a/pkgs/by-name/md/mdbook-bib/package.nix b/pkgs/by-name/md/mdbook-bib/package.nix
+new file mode 100644
+index 000000000000..8f6955dbba22
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-bib/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mdbook-bib";
++  version = "0.5.2";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "francisco-perez-sorrosal";
++    repo = "mdbook-bib";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xgGJYnOYUuxHs2sXzYKSZd0jLm/x/PoPsNHQcWpXkn8=";
 +  };
-   markus1189 = {
-     email = "markus1189@gmail.com";
-     github = "markus1189";
++
++  cargoHash = "sha256-QyP+Mw/95NvjaAkr5eoeC49nLXCE9/TMPIWahJayqBQ=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  meta = {
++    description = "mdBook plugin for creating a bibliography & citations in your books";
++    homepage = "https://github.com/francisco-perez-sorrosal/mdbook-bib";
++    changelog = "https://github.com/francisco-perez-sorrosal/mdbook-bib/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ markhakansson ];
++    mainProgram = "mdbook-bib";
++  };
++})
