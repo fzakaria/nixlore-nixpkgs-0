@@ -1,40 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "one-d-wide" <one-d-wide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2026.3.1 -> 2026.3.2
-Date: Wed, 01 Apr 2026 20:27:53 +0000
-Message-ID: <505806.patch.201b337d8824@nixpkgs.nixlore.dev>
-In-Reply-To: <505806@nixpkgs.nixlore.dev>
-References: <505806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.pandoc: build with -f+embed_data_files
+Date: Wed, 01 Apr 2026 20:29:45 +0000
+Message-ID: <505790.c4172786817@nixpkgs.nixlore.dev>
+In-Reply-To: <505790@nixpkgs.nixlore.dev>
+References: <505790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505806/commits/201b337d8824392eaaecb384d768b7dd27a374b1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505790#issuecomment-4172786817
+X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2026.3.2
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks fine at a glace. We probably can set `enableSeparateDataOutput = false` to avoid unused data in runtime dependencies.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 6d12bfdb2658..50add263db9a 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2026.3.1";
-+  version = "2026.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-lAqoL0bd0ATLPkbehYLLC83ZIg0J3WtnsH+clD7HP/0=";
-+    hash = "sha256-0v9K2zXIfp5Ka/DJarnVB4kmhgXh95Yvzm8Ts72eCZE=";
-   };
- 
-   patches = [
+Edit: Shouldn't it rather go into configuration-common.nix?
+
+> pkgs/development/haskell-modules/configuration-nix.nix:
+> ```
+> # NIX-SPECIFIC OVERRIDES/PATCHES FOR HASKELL PACKAGES
+> # [...]
+> # In general, this file should *not* contain overrides that fix build failures that could
+> # also occur on standard, FHS-compliant non-Nix systems. For example, if tests have a compile
+> # error, that is a bug in the package, and that failure has nothing to do with Nix.
+> #
+> # Common examples which should *not* be a part of this file:
+> # [...]
+> # * enabling/disabling certain features in packages
+> #
+> # If you have an override of this kind, see configuration-common.nix instead.
+> ```
