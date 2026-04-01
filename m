@@ -1,17 +1,55 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: add patch to fix syslogd local logging
-Date: Wed, 01 Apr 2026 02:03:34 +0000
-Message-ID: <505527.r4041259656@nixpkgs.nixlore.dev>
-In-Reply-To: <505527@nixpkgs.nixlore.dev>
-References: <505527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyradio: 0.9.3.11.28 -> 0.9.3.11.29
+Date: Wed, 01 Apr 2026 02:03:42 +0000
+Message-ID: <505526.c4166922064@nixpkgs.nixlore.dev>
+In-Reply-To: <505526@nixpkgs.nixlore.dev>
+References: <505526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505527#pullrequestreview-4041259656
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505526#issuecomment-4166922064
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505526`
+Commit: [`21034746d666256ad61800e0300f95a006327baa`](https://github.com/NixOS/nixpkgs/commit/21034746d666256ad61800e0300f95a006327baa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21034746d666256ad61800e0300f95a006327baa..pull/505526/head))
+Merge: [`88a692538d0a025aa114ef9436346c01cc1eb10a`](https://github.com/NixOS/nixpkgs/commit/88a692538d0a025aa114ef9436346c01cc1eb10a)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/23828220539
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
