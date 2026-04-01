@@ -1,70 +1,48 @@
-From: "MogelijksMathijs" <79464596+CouldBeMathijs@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kwin-effect-geometry-change: init at 1.5.0
-Date: Wed, 01 Apr 2026 08:08:57 +0000
-Message-ID: <505637.patch.2614d7e1dad3@nixpkgs.nixlore.dev>
-In-Reply-To: <505637@nixpkgs.nixlore.dev>
-References: <505637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sparrow: add updateScript and 2.4.0 -> 2.4.2
+Date: Wed, 01 Apr 2026 08:09:33 +0000
+Message-ID: <505638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505637/commits/2614d7e1dad3172889a53d443903875017aa3028
-X-GitHub-Login: CouldBeMathijs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505638
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../kwin-script-geometry-change/package.nix   | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/kw/kwin-script-geometry-change/package.nix
+Closes #479870
 
-diff --git a/pkgs/by-name/kw/kwin-script-geometry-change/package.nix b/pkgs/by-name/kw/kwin-script-geometry-change/package.nix
-new file mode 100644
-index 000000000000..306e86165c02
---- /dev/null
-+++ b/pkgs/by-name/kw/kwin-script-geometry-change/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  kdePackages,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "kwin-effect-geometry-change";
-+  version = "1.5";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "peterfajdiga";
-+    repo = "kwin4_effect_geometry_change";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-p4FpqagR8Dxi+r9A8W5rGM5ybaBXP0gRKAuzigZ1lyA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    kdePackages.kpackage
-+    kdePackages.kwin
-+  ];
-+
-+  dontBuild = true;
-+
-+  dontWrapQtApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    kpackagetool6 --type=KWin/Effect --install=./package --packageroot=$out/share/kwin/effects
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "KWin animation for windows moved or resized by programs or scripts";
-+    homepage = "https://github.com/peterfajdiga/kwin4_effect_geometry_change";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ couldbemathijs ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505638
+base-commit: 9c45cb79ec1f697ea29f210865460b5eb567e309
