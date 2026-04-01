@@ -1,52 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-lsp-ruff: 2.3.0 -> 2.3.1
-Date: Wed, 01 Apr 2026 18:27:14 +0000
-Message-ID: <505764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-lsp-ruff: 2.3.0 -> 2.3.1
+Date: Wed, 01 Apr 2026 18:27:15 +0000
+Message-ID: <505764.patch.3c70acb8b529@nixpkgs.nixlore.dev>
+In-Reply-To: <505764@nixpkgs.nixlore.dev>
+References: <505764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505764/commits/3c70acb8b5295f3bd36c668abc05cb7007c47e82
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/python-lsp/python-lsp-ruff/compare/v2.3.0...v2.3.1
+
 Changelog: https://github.com/python-lsp/python-lsp-ruff/releases/tag/v2.3.1
-
-cc @linsui
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505764
-base-commit: 1b0a0c9388a6b40a2ecbf7b5cd6e3333d100e67d
+ .../python-modules/python-lsp-ruff/default.nix       | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-lsp-ruff/default.nix b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+index 08f2d8b1fbd5..c793da08d7f5 100644
+--- a/pkgs/development/python-modules/python-lsp-ruff/default.nix
++++ b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+@@ -14,16 +14,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "python-lsp-ruff";
+-  version = "2.3.0";
++  version = "2.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-lsp";
+     repo = "python-lsp-ruff";
+-    tag = "v${version}";
+-    hash = "sha256-jtfDdZ68AroXlmR+AIVk/b3WpZk78BCtT8TUh4ELZZI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1dgtuUX1GWKRiZOl5BYB/U8ecg42eTUMZqRYPKzHW/Y=";
+   };
+ 
+   postPatch =
+@@ -70,8 +70,8 @@ buildPythonPackage rec {
+   meta = {
+     homepage = "https://github.com/python-lsp/python-lsp-ruff";
+     description = "Ruff linting plugin for pylsp";
+-    changelog = "https://github.com/python-lsp/python-lsp-ruff/releases/tag/v${version}";
++    changelog = "https://github.com/python-lsp/python-lsp-ruff/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ linsui ];
+   };
+-}
++})
