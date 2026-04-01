@@ -1,44 +1,52 @@
-From: "emilylange" <git@emilylange.de>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] openbao: 2.5.0 -> 2.5.1
-Date: Wed, 01 Apr 2026 06:04:40 +0000
-Message-ID: <505563.patch.f96f350b87de@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] matrix-authentication-service: 1.13.0 -> 1.14.0
+Date: Wed, 01 Apr 2026 06:04:41 +0000
+Message-ID: <505563.patch.ae6795110e08@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/f96f350b87dedacad24ede23903fec94c5b07870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/ae6795110e086bb7c02da947497ab439a4b4b2a0
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openbao/openbao/releases/tag/v2.5.1
-(cherry picked from commit 5acb14381c2bac819cefa2a7cee40561f30a0299)
----
- pkgs/by-name/op/openbao/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/element-hq/matrix-authentication-service/compare/v1.13.0...v1.14.0
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 1a49f34e38d1..1b71385e52ca 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -14,16 +14,16 @@
+Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.14.0
+(cherry picked from commit 5a0b389e4800f29c06f1b32d6206088870762744)
+---
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 9486a8928350..dd2e05abff2d 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -18,21 +18,21 @@
  
- buildGoModule (finalAttrs: {
-   pname = "openbao";
--  version = "2.5.0";
-+  version = "2.5.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+-  version = "1.13.0";
++  version = "1.14.0";
  
    src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao";
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4w+CkYhFS/P9ZeHiR2daK+DujqCKzF/aUAZbMcHqvyk=";
-+    hash = "sha256-pVFsyNg9ccSFAdHb/fjeVoMBh1nKcjwcFfVBBqFalIo=";
+-    hash = "sha256-fG38JMOQY988b6l7lPSf5rCu52ZdgcOd3edxB5TJR2E=";
++    hash = "sha256-/13RYd5p46eM2rX5y9bPzHB63zCeZ2NbLDqTnk3+Vn8=";
    };
  
--  vendorHash = "sha256-3QNiw3q0dhgWeGFBq4a5GCE3bIIa4YiJRKMU+Hakvx0=";
-+  vendorHash = "sha256-lfabvwO+p54SREvpCZdw5z/QMLDZqaf1UZTXWGm6sdg=";
+-  cargoHash = "sha256-AOWtPElfn3T88LxgcWpLTLOIzoGhMPZBCjeWp61T7Fo=";
++  cargoHash = "sha256-eNmD/O7t2YykGlVqovBxi/DKPQ2W2mxxCOaMBzqhTZo=";
  
-   proxyVendor = true;
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
+-    hash = "sha256-aneS64awfjhkUpkVWNmzVPb5kshrONVvUnom7rxdU1k=";
++    hash = "sha256-lWFJEjTVHMkmFnfjjIDtE/T3nw4qF3IJhUayfFVLPQo=";
+   };
  
+   npmRoot = "frontend";
