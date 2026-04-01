@@ -1,19 +1,32 @@
-From: "fauxmight" <fauxmight@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webull-desktop: fix un-findable .desktop file
-Date: Wed, 01 Apr 2026 15:30:26 +0000
-Message-ID: <502014.c4170915058@nixpkgs.nixlore.dev>
-In-Reply-To: <502014@nixpkgs.nixlore.dev>
-References: <502014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: make sudo wrappers compatible with nspawn containers
+Date: Wed, 01 Apr 2026 16:53:45 +0000
+Message-ID: <501951.r4045619420@nixpkgs.nixlore.dev>
+In-Reply-To: <501951@nixpkgs.nixlore.dev>
+References: <501951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502014#issuecomment-4170915058
-X-GitHub-Login: fauxmight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501951#pullrequestreview-4045619420
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GodTamIt Yes to the major version issue. I have a functioning package built for 9.3, but I am also trying to address issue #426675 in that build and I don't yet have that locked down.
+In general this looks reasonable, but I noticed this now requires the experimental feature `auto-allocate-uids` to be enabled in order to build the tests.
 
-I don't have easy access to a "normal" launcher and cannot see icons, but I believe that the latest push here will resolve the missing icon issue you have described.
+I don't like that one would have to have a specially configured nix installation to be able to test the Mastodon module…
 
-Thank you for the testing and the feedback.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501951 --package nixosTests.mastodon`
+Commit: `c7933357292a3d6871b97198525a3acff40ea210`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.mastodon.remote-databases
+- nixosTests.mastodon.standard
