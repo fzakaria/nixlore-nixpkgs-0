@@ -1,31 +1,67 @@
-From: "Patrick Chilton" <chpatrick@gmail.com>
+From: "dev-komenzar" <dev-komenzar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anyk: 3.45.0 -> 3.48.0
-Date: Wed, 01 Apr 2026 13:22:52 +0000
-Message-ID: <505693.patch.3d1b1be0efb8@nixpkgs.nixlore.dev>
-In-Reply-To: <505693@nixpkgs.nixlore.dev>
-References: <505693@nixpkgs.nixlore.dev>
+Subject: logseq: fails to start with "ReferenceError: regexpCode is not defined" (ajv typo introduced during build)
+Date: Wed, 01 Apr 2026 13:25:55 +0000
+Message-ID: <505694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505693/commits/3d1b1be0efb8c25935eabe26ad075aa9ab7cf45b
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505694
+X-GitHub-Login: dev-komenzar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anyk/version.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/an/anyk/version.json b/pkgs/by-name/an/anyk/version.json
-index c0bdfd9940da..cc976fd2b6d5 100644
---- a/pkgs/by-name/an/anyk/version.json
-+++ b/pkgs/by-name/an/anyk/version.json
-@@ -1,5 +1,5 @@
- {
--  "url": "https://web.archive.org/web/20251201151010/https://nav.gov.hu/pfile/programFile?path=%252Fnyomtatvanyok%252Fletoltesek%252Fnyomtatvanykitolto_programok%252Fnyomtatvany_apeh%252Fkeretprogramok%252FAbevJava",
--  "sha256": "12l1ghjcaxqi80bpxqwvsy3krz7qkdcg3zcvvif3g3hvqz5wc31s",
--  "version": "3.45.0"
-+  "url": "https://web.archive.org/web/20260401131728/https://nav.gov.hu/pfile/programFile?path=%2Fnyomtatvanyok%2Fletoltesek%2Fnyomtatvanykitolto_programok%2Fnyomtatvany_apeh%2Fkeretprogramok%2FAbevJava",
-+  "sha256": "1y6p2h7y7a376k2y02sx77gxm1jndfg9ikmz1z5nikk1klp5sdmw",
-+  "version": "3.48.0"
- }
+Logseq 0.10.15 on nixpkgs-unstable fails to start with the following error:
+```
+App threw an error during load
+ReferenceError: regexpCode is not defined
+    at Object.<anonymous> (.../logseq-0.10.15/share/logseq/resources/app/node_modules/ajv/dist/compile/codegen/code.js:155:22)
+```
+## Root Cause
+
+In the built package, `node_modules/ajv/dist/compile/codegen/code.js` line 152 reads:
+```js
+function regeypCode(rx) {   // ← typo: "regeypCode"
+    return new _Code(rx.toString());
+}
+exports.regexpCode = regexpCode;  // ← references "regexpCode" which is not defined
+```
+The function is named `regeypCode` (typo) but exported as `regexpCode`, causing a `ReferenceError` at load time.
+
+The upstream ajv 8.17.1 source has the correct spelling (`function regexpCode`), so this typo is introduced during the nixpkgs build process (possibly by yarn/node dependency resolution or patching).
+
+- Upstream source: https://unpkg.com/ajv@8.17.1/dist/compile/codegen/code.js (correct `regexpCode`)
+- TypeScript source: https://github.com/ajv-validator/ajv/blob/v8.17.1/lib/compile/codegen/code.ts#L167 (correct `regexpCode`)
+
+## Steps To Reproduce
+```bash
+nix run nixpkgs#logseq
+```
+## Expected behavior
+
+Logseq starts normally.
+
+## Workaround
+
+Override with `postFixup` to fix the typo:
+```nix
+logseq = prev.logseq.overrideAttrs (old: {
+  postFixup = (old.postFixup or "") + ''
+    find $out -name 'code.js' -path '*/ajv/dist/compile/codegen/*' \
+      -exec sed -i 's/function regeypCode/function regexpCode/' {} \;
+  '';
+});
+```
+## Additional context
+
+- `nixos-version`: 26.05.20260223.2fc6539 (Yarara)
+- `logseq` version: 0.10.15
+- Electron version: 41.0.2
+
+## Notify maintainers
+
+@TomaSajt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505694
