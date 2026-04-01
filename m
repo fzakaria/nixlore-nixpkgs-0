@@ -1,48 +1,49 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] material-icons: use installFonts hook
-Date: Wed, 01 Apr 2026 14:04:23 +0000
-Message-ID: <505707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] material-icons: use installFonts hook
+Date: Wed, 01 Apr 2026 14:04:24 +0000
+Message-ID: <505707.patch.a5d25d004abb@nixpkgs.nixlore.dev>
+In-Reply-To: <505707@nixpkgs.nixlore.dev>
+References: <505707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505707/commits/a5d25d004abb0c8e341a11a03700dbd8a66510c1
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505707
-base-commit: f2e835f48b16c6a26d3b9249362e93867b262f9d
+ pkgs/by-name/ma/material-icons/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ma/material-icons/package.nix b/pkgs/by-name/ma/material-icons/package.nix
+index 33559df909b4..5a9f94bae8fa 100644
+--- a/pkgs/by-name/ma/material-icons/package.nix
++++ b/pkgs/by-name/ma/material-icons/package.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   nix-update-script,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -19,17 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   dontConfigure = true;
+   dontBuild = true;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/truetype
+-    cp font/*.ttf $out/share/fonts/truetype
+-
+-    mkdir -p $out/share/fonts/opentype
+-    cp font/*.otf $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
