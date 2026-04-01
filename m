@@ -1,15 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.0.3 -> 10.1.0
-Date: Wed, 01 Apr 2026 00:27:50 +0000
-Message-ID: <502839.merged.1775003270@nixpkgs.nixlore.dev>
-In-Reply-To: <502839@nixpkgs.nixlore.dev>
-References: <502839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: 2.0.0-rc4 -> 2.0.1
+Date: Wed, 01 Apr 2026 03:42:22 +0000
+Message-ID: <503011.c4167210088@nixpkgs.nixlore.dev>
+In-Reply-To: <503011@nixpkgs.nixlore.dev>
+References: <503011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502839
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503011#issuecomment-4167210088
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62c6ee843f3e822ecc83791a0c6092d670f0592e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503011`
+Commit: `acd06e9fd9e1ea0ab6bac8690308ad028fd0e87b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zrok
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zrok
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zrok
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zrok
