@@ -1,31 +1,19 @@
-From: "mlncn" <mlncn@users.noreply.github.com>
+From: "wolcen" <wolcen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddev: make docker-buildx available
-Date: Wed, 01 Apr 2026 19:14:04 +0000
-Message-ID: <494539.c4172402221@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 19:22:45 +0000
+Message-ID: <494539.c4172446756@nixpkgs.nixlore.dev>
 In-Reply-To: <494539@nixpkgs.nixlore.dev>
 References: <494539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494539#issuecomment-4172402221
-X-GitHub-Login: mlncn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494539#issuecomment-4172446756
+X-GitHub-Login: wolcen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though this is supposed to be merged in, this is not working for me, and now i have no workarounds— the branch is gone, `nix-shell -p ddev` has the same problems as below…
+Yeah, I'm confused why...not sure I understand how this happens - unless something else changed on the docker side, maybe?
 
-```shell
-ddev --version
-ddev version v1.25.1
-```
+It **does** work for me I specifically link the current `cli-plugins` into `~/.docker` (since the custom folders are still also checked).
 
-```shell
-docker-buildx version
-github.com/docker/buildx v0.31.1 
-```
-
-```shell
-ddev start
-Docker buildx check failed: compose build requires buildx 0.17.0 or later: docker CLI plugin "buildx" not found.
-Please install buildx: https://github.com/docker/buildx#installing
-```
+`ln -s $(dirname $(readlink -f $(which docker-buildx))) ~/.docker`
