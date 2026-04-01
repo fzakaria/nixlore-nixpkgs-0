@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mesen: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
-Date: Wed, 01 Apr 2026 09:18:45 +0000
-Message-ID: <505560.merged.1775035125@nixpkgs.nixlore.dev>
-In-Reply-To: <505560@nixpkgs.nixlore.dev>
-References: <505560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jellyfin{,-web}: 10.11.6 -> 10.11.7
+Date: Wed, 01 Apr 2026 09:20:16 +0000
+Message-ID: <505626.merged.1775035216@nixpkgs.nixlore.dev>
+In-Reply-To: <505626@nixpkgs.nixlore.dev>
+References: <505626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505560
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505626
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d029aa64915e54b7846873d9583af4c9fd21ea4.
+Merged into release-25.11 as e4f687fc1caadcb540453a2ce7ea9c9f2763434d.
