@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] python3Packages.mypy-boto3-dms: 1.42.65 -> 1.42.80
-Date: Wed, 01 Apr 2026 13:53:14 +0000
-Message-ID: <505703.patch.6eb464e0b272@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] python3Packages.mypy-boto3-ec2: 1.42.72 -> 1.42.80
+Date: Wed, 01 Apr 2026 13:53:15 +0000
+Message-ID: <505703.patch.ff52e5aa114b@nixpkgs.nixlore.dev>
 In-Reply-To: <505703@nixpkgs.nixlore.dev>
 References: <505703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703/commits/6eb464e0b272f05507177b2f2feb57dd31ac643d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703/commits/ff52e5aa114b2bd5201ea8e30548719310e8bd51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 65bc201699ee..2d2bec4f16b3 100644
+index 2d2bec4f16b3..e023dd482ec2 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -411,8 +411,8 @@ in
-       "sha256-oqmjFYk0Wfo+PF2ho1+noYSXlpivcwLCoLL66d052Q0=";
+@@ -443,8 +443,8 @@ in
+       "sha256-92qhSUqTiLgbtvCdi/Mmgve18mcYR00ABL+bNy7/OnY=";
  
-   mypy-boto3-dms =
--    buildMypyBoto3Package "dms" "1.42.65"
--      "sha256-6v8/Ck7GcN8o1JVdqdvq0G4HeumWpe1M8YHf4RCQYyw=";
-+    buildMypyBoto3Package "dms" "1.42.80"
-+      "sha256-pkUCCZiYPvenvC/+Drd5SHImQTdJEDTGEJKz53cMhZ0=";
+   mypy-boto3-ec2 =
+-    buildMypyBoto3Package "ec2" "1.42.72"
+-      "sha256-UPFFQExnYTNMXUMU0MojPlWMa8V6aDG9te6yu464F5k=";
++    buildMypyBoto3Package "ec2" "1.42.80"
++      "sha256-+5ewoVXTNL5hAqBPke4PwMys2wR71tNWnuQOPMNOJOw=";
  
-   mypy-boto3-docdb =
-     buildMypyBoto3Package "docdb" "1.42.3"
+   mypy-boto3-ec2-instance-connect =
+     buildMypyBoto3Package "ec2-instance-connect" "1.42.3"
