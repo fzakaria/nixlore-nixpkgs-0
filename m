@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 01 Apr 2026 18:26:15 +0000
-Message-ID: <504935.c4172110937@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: restore tg_owt patches for older version
+Date: Wed, 01 Apr 2026 18:29:53 +0000
+Message-ID: <504847.merged.1775068193@nixpkgs.nixlore.dev>
+In-Reply-To: <504847@nixpkgs.nixlore.dev>
+References: <504847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4172110937
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504847
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for bazel would be nice to get https://github.com/NixOS/nixpkgs/pull/475668 and https://github.com/NixOS/nixpkgs/pull/476183 in, but not a hard blocker
+Merged into master as f3c7b6de29d08ee4bb90ce91c2759a437255ea91.
