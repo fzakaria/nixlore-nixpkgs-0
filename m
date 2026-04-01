@@ -1,12 +1,12 @@
 From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlib: disable vectorized CRC32 when cross-compiling for s390x
-Date: Wed, 01 Apr 2026 11:22:22 +0000
-Message-ID: <505640.rc3021449101@nixpkgs.nixlore.dev>
-In-Reply-To: <505640.rc3021423823@nixpkgs.nixlore.dev>
-References: <505640@nixpkgs.nixlore.dev> <505640.rc3021423823@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 11:22:23 +0000
+Message-ID: <505640.rc3021449199@nixpkgs.nixlore.dev>
+In-Reply-To: <505640.rc3021426914@nixpkgs.nixlore.dev>
+References: <505640@nixpkgs.nixlore.dev> <505640.rc3021426914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505640#discussion_r3021449101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505640#discussion_r3021449199
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 > +  # Disable vectorized CRC32 when cross-compiling for s390x.
 > +  # The crc32_vx.c code requires -mvx but the build does not pass it.
+> +  ++ lib.optional (stdenv.hostPlatform.isS390 && stdenv.hostPlatform != stdenv.buildPlatform) "--disable-crcvx";
 
-Done, updated the comment to explain that zlib's configure only recognizes `--disable-crcvx` (no `--enable-crcvx`), so `lib.enableFeature` cannot be used.
+Yes, that upstream commit fixes the root cause. It's not in any release yet though (latest is v1.3.2), so we still need the workaround. Added a TODO to remove it once a release includes that fix.
