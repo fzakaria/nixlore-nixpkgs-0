@@ -1,17 +1,17 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
-Date: Wed, 01 Apr 2026 02:13:56 +0000
-Message-ID: <504002.r4041279720@nixpkgs.nixlore.dev>
-In-Reply-To: <504002@nixpkgs.nixlore.dev>
-References: <504002@nixpkgs.nixlore.dev>
+Subject: Re: finamp: add aarch64 support
+Date: Wed, 01 Apr 2026 06:42:27 +0000
+Message-ID: <503742.c4167895555@nixpkgs.nixlore.dev>
+In-Reply-To: <503742@nixpkgs.nixlore.dev>
+References: <503742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#pullrequestreview-4041279720
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503742#issuecomment-4167895555
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here's a commit with `libisar` packaged that can be used as a build input in `finamp`: https://github.com/azban/nixpkgs/commit/5b952efb8d39f744855a08cdda08f513c89933d7
 
-Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
+Although I'm wondering if https://github.com/isar-community/isar-community/pull/120 will fix the build such that the extra steps in https://github.com/UnicornsOnLSD/finamp/pull/1484 wouldn't be required. We should maybe wait to see if it's worth packaging `libisar` and going that route.
