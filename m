@@ -1,19 +1,21 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.beets: 2.6.2 -> 2.8.0
-Date: Wed, 01 Apr 2026 14:29:20 +0000
-Message-ID: <504670.r4044629835@nixpkgs.nixlore.dev>
-In-Reply-To: <504670@nixpkgs.nixlore.dev>
-References: <504670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.5.2 -> 1.4.5.3
+Date: Wed, 01 Apr 2026 15:02:35 +0000
+Message-ID: <504937.r4044878164@nixpkgs.nixlore.dev>
+In-Reply-To: <504937@nixpkgs.nixlore.dev>
+References: <504937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504670#pullrequestreview-4044629835
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504937#pullrequestreview-4044878164
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good, and worked on a quick test locally!
+Builds and test passes.
 
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
