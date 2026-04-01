@@ -1,12 +1,12 @@
 From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: fix unit: RequiresMountsFor for stateful directories
-Date: Wed, 01 Apr 2026 17:35:04 +0000
-Message-ID: <505449.c4171819066@nixpkgs.nixlore.dev>
-In-Reply-To: <505449@nixpkgs.nixlore.dev>
-References: <505449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/seerr: fix unit: RequiresMountsFor for config directory
+Date: Wed, 01 Apr 2026 17:35:14 +0000
+Message-ID: <505450.c4171820014@nixpkgs.nixlore.dev>
+In-Reply-To: <505450@nixpkgs.nixlore.dev>
+References: <505450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505449#issuecomment-4171819066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505450#issuecomment-4171820014
 X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 505449`
-Commit: `6d727e7a88d7edca81c7755d91c711c4255f6ae9`
+Command: `nixpkgs-review pr 505450`
+Commit: `617918980fc826f8f92330fb1300204d4ae3f90e`
 
 ---
 ### `x86_64-linux`
