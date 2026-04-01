@@ -1,40 +1,55 @@
-From: "Dima Ryskin" <dima.ryskin@gmail.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pango: 1.57.0 -> 1.57.1
-Date: Wed, 01 Apr 2026 13:05:14 +0000
-Message-ID: <505692.patch.894ea867c47a@nixpkgs.nixlore.dev>
-In-Reply-To: <505692@nixpkgs.nixlore.dev>
-References: <505692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seshat: use installFonts hook
+Date: Wed, 01 Apr 2026 13:07:44 +0000
+Message-ID: <505686.c4169978934@nixpkgs.nixlore.dev>
+In-Reply-To: <505686@nixpkgs.nixlore.dev>
+References: <505686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505692/commits/894ea867c47a49a775373107d31161d62d6ddad1
-X-GitHub-Login: aSapien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505686#issuecomment-4169978934
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pango/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
-index 964396c84070..e05febccd593 100644
---- a/pkgs/by-name/pa/pango/package.nix
-+++ b/pkgs/by-name/pa/pango/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pango";
--  version = "1.57.0";
-+  version = "1.57.1";
- 
-   outputs = [
-     "bin"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iQZAyEHa530649j+iVN4S5MPokGxdCPmEgx7/fi4kec=";
-+    hash = "sha256-5l1tEXCA3Drut9i0s7UY9zg6oubPziMRfGI81iR2TC8=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505686`
+Commit: [`e9fca237bf5debfafcb7f3018fcaf95def71a716`](https://github.com/NixOS/nixpkgs/commit/e9fca237bf5debfafcb7f3018fcaf95def71a716) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9fca237bf5debfafcb7f3018fcaf95def71a716..pull/505686/head))
+Merge: [`71582277e128076d43f278cfeeec171cfd1a8688`](https://github.com/NixOS/nixpkgs/commit/71582277e128076d43f278cfeeec171cfd1a8688)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/23849966437
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dotcolon-fonts
+- seshat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dotcolon-fonts
+- seshat
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- dotcolon-fonts
+- seshat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- dotcolon-fonts
+- seshat
