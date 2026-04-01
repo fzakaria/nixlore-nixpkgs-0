@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nglview: fix build
-Date: Wed, 01 Apr 2026 13:00:34 +0000
-Message-ID: <502634.merged.1775048434@nixpkgs.nixlore.dev>
-In-Reply-To: <502634@nixpkgs.nixlore.dev>
-References: <502634@nixpkgs.nixlore.dev>
+Subject: Re: SiYuan has an Unauthenticated WebSocket DoS via Auth Keepalive Bypass
+Date: Wed, 01 Apr 2026 18:52:07 +0000
+Message-ID: <502627.closed.1775069527@nixpkgs.nixlore.dev>
+In-Reply-To: <502627@nixpkgs.nixlore.dev>
+References: <502627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502634
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502627
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb83e7058f8640ec0e14845d1bfe02615337e766.
+Closed.
