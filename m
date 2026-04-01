@@ -1,15 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{qcelemental,qcengine}: updates
-Date: Wed, 01 Apr 2026 13:39:57 +0000
-Message-ID: <502691.c4170182309@nixpkgs.nixlore.dev>
-In-Reply-To: <502691@nixpkgs.nixlore.dev>
-References: <502691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: init at 0-unstable-2026-03-30
+Date: Wed, 01 Apr 2026 14:04:50 +0000
+Message-ID: <502716.r4044451527@nixpkgs.nixlore.dev>
+In-Reply-To: <502716@nixpkgs.nixlore.dev>
+References: <502716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502691#issuecomment-4170182309
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502716#pullrequestreview-4044451527
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master after https://github.com/NixOS/nixpkgs/pull/502634 merge. Both packages should work now.
+Approved.
+
+Looks Good to me now. Thank you for your effort!
+
+Reviewed-by: messemar <messemar@users.noreply.github.com>
