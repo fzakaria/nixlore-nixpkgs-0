@@ -1,21 +1,61 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] processing: Use jogl from nixpkgs
-Date: Wed, 01 Apr 2026 19:06:19 +0000
-Message-ID: <502018.c4172360114@nixpkgs.nixlore.dev>
-In-Reply-To: <502018@nixpkgs.nixlore.dev>
-References: <502018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] katana-usb-audio: init at unstable-2026-03-20; nixos/katana-usb-audio: init
+Date: Wed, 01 Apr 2026 20:45:43 +0000
+Message-ID: <501771.c4172865320@nixpkgs.nixlore.dev>
+In-Reply-To: <501771@nixpkgs.nixlore.dev>
+References: <501771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502018#issuecomment-4172360114
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501771#issuecomment-4172865320
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weirdly enough I still need the extra patch from https://github.com/NixOS/nixpkgs/issues/501949#issuecomment-4103821847 to get 3D examples working. Maybe there is some difference between nixos and non-nixos here? (I'm running non-nixos with wayland)
+Closing this as @mrworf has commited an upstream patch for this:
+https://github.com/torvalds/linux/commit/435ed8045aa6fb8d7dbef16b618d5341d88aa6e3
 
-OK, I added libXxf86vm as a builtInput. That could be it, I haven't tested on non-NixOS.
+If you don't want to wait for this patch, here is how I fixed it for me:
+```nix
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 
-> I tried removing it locally and it seemed fine after updating the mitmCache. Maybe worth double-checking? Otherwise we can keep it (arguably better anyway since the customizations in the nixpkgs package probably exist for a reason).
+let
+  inherit (config.boot) kernelPackages;
+  module = "sound/usb";
+  snd-usb-audio = kernelPackages.stdenv.mkDerivation {
+    pname = baseNameOf module;
+    inherit (kernelPackages.kernel) version src;
 
-Yes, removing it works after updating the mitmCache, so I took it out. I'm not even sure whether nixpkgs batik was truly being used. I don't see anything special in the batik nixpkg, so we could use the Maven package for now.
+    patches = [
+      (pkgs.fetchpatch {
+        url = "https://github.com/torvalds/linux/commit/435ed8045aa6fb8d7dbef16b618d5341d88aa6e3.patch";
+        hash = "sha256-T1eMOoVHXFt9uS7QYR116NfIi7ev64PVC2qrdLvWts8=";
+      })
+    ];
+
+    nativeBuildInputs = kernelPackages.kernel.moduleBuildDependencies;
+
+    enableParallelBuilding = true;
+
+    makeFlags = kernelPackages.kernelModuleMakeFlags ++ [
+      "INSTALL_MOD_PATH=$(out)"
+      "INSTALL_MOD_DIR=kernel/${module}"
+      "M=$(PWD)/${module}"
+    ];
+
+    buildFlags = [ "modules" ];
+
+    installFlags = [ "modules_install" ];
+  };
+in
+{
+  boot.extraModulePackages = [
+    (lib.hiPrio snd-usb-audio)
+  ];
+}
+```
