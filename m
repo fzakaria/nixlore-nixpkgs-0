@@ -1,70 +1,82 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "WolframCrem" <WolframCrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.weatherflow4py: 1.4.1 -> 1.5.2
-Date: Wed, 01 Apr 2026 20:02:29 +0000
-Message-ID: <505792.patch.5111a972d9fe@nixpkgs.nixlore.dev>
-In-Reply-To: <505792@nixpkgs.nixlore.dev>
-References: <505792@nixpkgs.nixlore.dev>
+Subject: Build failure: snapraid
+Date: Wed, 01 Apr 2026 20:02:46 +0000
+Message-ID: <505793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505792/commits/5111a972d9fe31a9f5ab05aaf6bc3fe8667b25af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505793
+X-GitHub-Login: WolframCrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jeeftor/weatherflow4py/releases/tag/v1.5.2
----
- .../python-modules/weatherflow4py/default.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/weatherflow4py/default.nix b/pkgs/development/python-modules/weatherflow4py/default.nix
-index 35e4e1883e86..0f10d74990d3 100644
---- a/pkgs/development/python-modules/weatherflow4py/default.nix
-+++ b/pkgs/development/python-modules/weatherflow4py/default.nix
-@@ -5,29 +5,26 @@
-   buildPythonPackage,
-   dataclasses-json,
-   fetchFromGitHub,
-+  hatchling,
-   marshmallow,
--  poetry-core,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   websockets,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "weatherflow4py";
--  version = "1.4.1";
-+  version = "1.5.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "jeeftor";
-     repo = "weatherflow4py";
--    tag = "v${version}";
--    hash = "sha256-nHpLdzO49HhX5+gtYrgche4whs7Onzp4HeRNFwLHcVI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cfQWdQhjW6KjBLQWO9BSAVZ2btRCMjx1CpUifoOwPsU=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
-@@ -54,8 +51,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to interact with the WeatherFlow REST API";
-     homepage = "https://github.com/jeeftor/weatherflow4py";
--    changelog = "https://github.com/jeeftor/weatherflow4py/releases/tag/${src.tag}";
-+    changelog = "https://github.com/jeeftor/weatherflow4py/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+- Stable (25.11)
+
+### Steps to reproduce
+
+the latest snapraid 14.0 (and maybe: 14.1) won't complete the build checks in github.
+- https://github.com/NixOS/nixpkgs/runs/69157431580
+- 
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+> WARNING! Without a working disk3 disk, it isn't possible to continue.
+       > Error reading file 'bench/disk5/MOVE5' at offset 0 for size 1024. Invalid argument.
+       > WARNING! Without a working disk5 disk, it isn't possible to continue.
+       > Stopping to allow recovery. Try with 'snapraid check -f /MOVE5'
+       > Stopping to allow recovery. Try with 'snapraid check -f /a/+-p'
+       > make[1]: *** [Makefile:1500: check-local] Error 1
+       > make[1]: Leaving directory '/build/source'
+       > make: *** [Makefile:1092: check-am] Error 2
+       For full logs, run:
+         nix log /nix/store/ky25l89g7kqmq5fyq8rg6igk3milawmm-snapraid-14.0.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.74, NixOS, 25.11 (Xantusia), 25.11.20260304.fabb8c9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/6506wv90034i61g33h3i7jn1bv2fqm8a-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505793
