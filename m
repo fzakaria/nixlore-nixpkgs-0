@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mfcj4540dw driver
-Date: Wed, 01 Apr 2026 10:03:59 +0000
-Message-ID: <483119.rc3021079085@nixpkgs.nixlore.dev>
-In-Reply-To: <483119.patch.dff6df4a8e03@nixpkgs.nixlore.dev>
-References: <483119@nixpkgs.nixlore.dev> <483119.patch.dff6df4a8e03@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 10:27:55 +0000
+Message-ID: <483119.rc3021198670@nixpkgs.nixlore.dev>
+In-Reply-To: <483119.rc3021079085@nixpkgs.nixlore.dev>
+References: <483119@nixpkgs.nixlore.dev> <483119.rc3021079085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3021079085
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3021198670
+X-GitHub-Login: TwoUnderscorez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = with lib.licenses; unfree;
 > +    maintainers = [ ];
 
-The maintainer field can't stay empty. If you want it, you maintain it.
+Done.
