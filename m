@@ -1,17 +1,25 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mlx: 0.30.5 -> 0.31.1
-Date: Wed, 01 Apr 2026 17:52:17 +0000
-Message-ID: <504828.c4171919196@nixpkgs.nixlore.dev>
-In-Reply-To: <504828@nixpkgs.nixlore.dev>
-References: <504828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] home-assistant: 2026.3.4 -> 2026.4.0
+Date: Wed, 01 Apr 2026 18:00:06 +0000
+Message-ID: <504899.c4171967285@nixpkgs.nixlore.dev>
+In-Reply-To: <504899@nixpkgs.nixlore.dev>
+References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504828#issuecomment-4171919196
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899#issuecomment-4171967285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this brought up to mlx-lm project? We probably don't want to skip tests without some plan to unskip them.
+> > home-assistant.tests.components.sonos fails
+> 
+> It's far from the only one.
 
-Also, let's structure the series so that we first disable the test, then bump the version, so that if someone bisects, they don't stumble on a broken package.
+Hmmm, it just seems to be super flaky together with 3 other tests. When deploying it just went through with no error... I use this to validate my enabled components:
+
+```nix
+system.checks = map (comp: (pkgs.home-assistant.tests.components // {
+  "picotts" = pkgs.emptyDirectory; # has no test
+}).${comp}) config.services.home-assistant.extraComponents;
+  ```
