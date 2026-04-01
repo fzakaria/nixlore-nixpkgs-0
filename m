@@ -1,46 +1,51 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] besley: use installFonts hook
-Date: Wed, 01 Apr 2026 19:31:46 +0000
-Message-ID: <505780.patch.b84104fe9d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] sniglet: use installFonts hook
+Date: Wed, 01 Apr 2026 19:31:47 +0000
+Message-ID: <505780.patch.55d514b90efe@nixpkgs.nixlore.dev>
 In-Reply-To: <505780@nixpkgs.nixlore.dev>
 References: <505780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/b84104fe9d44d9f338ab3a5a7ee337751f1049dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780/commits/55d514b90efe4e4020494dff262f34932a579e4e
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/besley/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/sn/sniglet/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/be/besley/package.nix b/pkgs/by-name/be/besley/package.nix
-index c39300459713..aed509d05c28 100644
---- a/pkgs/by-name/be/besley/package.nix
-+++ b/pkgs/by-name/be/besley/package.nix
+diff --git a/pkgs/by-name/sn/sniglet/package.nix b/pkgs/by-name/sn/sniglet/package.nix
+index 5f12432be069..39c98288447a 100644
+--- a/pkgs/by-name/sn/sniglet/package.nix
++++ b/pkgs/by-name/sn/sniglet/package.nix
 @@ -2,6 +2,7 @@
    lib,
-   stdenvNoCC,
    fetchFromGitHub,
+   stdenvNoCC,
 +  installFonts,
  }:
+ 
  stdenvNoCC.mkDerivation {
-   pname = "besley";
-@@ -14,14 +15,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-N6QU3Pd6EnIrdbRtDT3mW5ny683DBWo0odADJBSdA2E=";
+@@ -15,14 +16,14 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-fLT2hZT9o1Ka30EB/6oWwmalhVJ+swXLRFG99yRWd2c=";
    };
  
 -  installPhase = ''
 -    runHook preInstall
--
--    mkdir -p $out/share/fonts/truetype
--    cp fonts/*/*.otf $out/share/fonts/truetype
--
--    runHook postInstall
--  '';
++  preInstall = "rm webfonts/Sniglet-webfont.ttf";
+ 
+-    install -D -m444 -t $out/share/fonts/truetype $src/*.ttf
+-    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
 +  nativeBuildInputs = [ installFonts ];
  
+-    runHook postInstall
+-  '';
++  outputs = [
++    "out"
++    "webfont"
++  ];
+ 
    meta = {
-     homepage = "https://indestructibletype.com/Besley.html";
+     description = "Fun rounded display face that’s great for headlines";
