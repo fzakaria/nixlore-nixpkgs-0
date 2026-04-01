@@ -1,62 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_libgedit-gtksourceview:_299.6.0_=E2=86=92_299.7.0?=
-Date: Wed, 01 Apr 2026 02:58:46 +0000
-Message-ID: <505533.patch.90966d37ba00@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_gedit:_49.0_=E2=86=92_50.0?=
+Date: Wed, 01 Apr 2026 02:58:47 +0000
+Message-ID: <505533.patch.96de73520ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <505533@nixpkgs.nixlore.dev>
 References: <505533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505533/commits/90966d37ba00225bd49817fb5c9d31243494f9c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505533/commits/96de73520ae4edb4f4f5cb2efa338a8e76e766c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gedit/libgedit-gtksourceview/-/compare/299.6.0...299.7.0
+https://gitlab.gnome.org/World/gedit/gedit/-/compare/49.0...50.0
 ---
- pkgs/by-name/li/libgedit-gtksourceview/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/ge/gedit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgedit-gtksourceview/package.nix b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-index c1b7dfed6832..21cc59c282a7 100644
---- a/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-+++ b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-@@ -8,6 +8,8 @@
-   meson,
-   ninja,
-   pkg-config,
-+  libgedit-amtk,
-+  libgedit-gfls,
-   libxml2,
-   glib,
-   gtk3,
-@@ -17,7 +19,7 @@
+diff --git a/pkgs/by-name/ge/gedit/package.nix b/pkgs/by-name/ge/gedit/package.nix
+index df81fb5b2d06..e9902f20413a 100644
+--- a/pkgs/by-name/ge/gedit/package.nix
++++ b/pkgs/by-name/ge/gedit/package.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libgedit-gtksourceview";
--  version = "299.6.0";
-+  version = "299.7.0";
+   pname = "gedit";
+-  version = "49.0";
++  version = "50.0";
  
    outputs = [
      "out"
-@@ -30,8 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
-     group = "World";
-     owner = "gedit";
-     repo = "libgedit-gtksourceview";
--    rev = finalAttrs.version;
--    hash = "sha256-PBayAXttEFB1nHXOFTHvc4/vSL8+VZjuuwyeMKHKd9I=";
-+    tag = finalAttrs.version;
-+    forceFetchGit = true; # To avoid occasional 501 failures.
-+    hash = "sha256-CU9EO0oHfkdWPyicmIG6eaN+wUvvkUhrb6wgNosnm2Q=";
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "gedit";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-IW3zBQOq/eeIjJbgJooHlOd+6/ZHOG6DUspHUlopG8A=";
++    hash = "sha256-UkKd1H7twf9r9Jf5Cx6br/8lVT2F2O9U5jR2Ihom0ZA=";
    };
  
    patches = [
-@@ -51,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libgedit-amtk
-+    libgedit-gfls
-     libxml2
-   ];
- 
