@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyais: 2.20.0 -> 2.20.1
-Date: Wed, 01 Apr 2026 04:14:36 +0000
-Message-ID: <505545.patch.34e4d06a509a@nixpkgs.nixlore.dev>
-In-Reply-To: <505545@nixpkgs.nixlore.dev>
-References: <505545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.57.1 -> 0.58.0
+Date: Wed, 01 Apr 2026 04:17:43 +0000
+Message-ID: <505491.merged.1775017063@nixpkgs.nixlore.dev>
+In-Reply-To: <505491@nixpkgs.nixlore.dev>
+References: <505491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505545/commits/34e4d06a509a526c113894005479625e73748d4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyais/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyais/default.nix b/pkgs/development/python-modules/pyais/default.nix
-index 66011b695cd9..90a21c204ed8 100644
---- a/pkgs/development/python-modules/pyais/default.nix
-+++ b/pkgs/development/python-modules/pyais/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyais";
--  version = "2.20.0";
-+  version = "2.20.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "M0r13n";
-     repo = "pyais";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bU4EYVAZ0LRjMvyYaqt0KjyfbDsNm/W4KFVuDdUcStw=";
-+    hash = "sha256-ZyVXZZd9JXTkfucJ5tAcP813FLWapoiTUrzj27SrLlk=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Merged into release-25.11 as f63707b19390be30ae4886644dbfc62cb25ed5c9.
