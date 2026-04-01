@@ -1,48 +1,102 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.torchio: 0.21.2 -> 1.0.1
-Date: Wed, 01 Apr 2026 04:04:00 +0000
-Message-ID: <505544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.torchio: 0.21.2 -> 1.0.1
+Date: Wed, 01 Apr 2026 04:04:01 +0000
+Message-ID: <505544.patch.d6f46e60b01e@nixpkgs.nixlore.dev>
+In-Reply-To: <505544@nixpkgs.nixlore.dev>
+References: <505544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505544/commits/d6f46e60b01ed28b3f333566b05b21770a61b593
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[diff](https://github.com/TorchIO-project/torchio/compare/v0.21.2...v1.0.1)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505544
-base-commit: 086dd0cb4d04dd0df95cc30808ff4907045b952a
+ .../python-modules/torchio/default.nix        | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
+index 7060b38a1a88..fe56d66701e8 100644
+--- a/pkgs/development/python-modules/torchio/default.nix
++++ b/pkgs/development/python-modules/torchio/default.nix
+@@ -11,6 +11,7 @@
+   deprecated,
+   einops,
+   humanize,
++  jaxtyping,
+   nibabel,
+   numpy,
+   packaging,
+@@ -24,6 +25,7 @@
+   # optional dependencies
+   colorcet,
+   matplotlib,
++  monai,
+   pandas,
+   ffmpeg-python,
+   scikit-learn,
+@@ -35,14 +37,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "torchio";
+-  version = "0.21.2";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TorchIO-project";
+     repo = "torchio";
+     tag = "v${version}";
+-    hash = "sha256-HyhoF3F4EsJCOkWmoQkFqNsx8YbBsUFlQC+AggaXLXI=";
++    hash = "sha256-b6ED3IyQgC0A0dqYiXC0GTf6ZqwE1Ka7ojM7OJu1xfI=";
+   };
+ 
+   build-system = [
+@@ -53,6 +55,7 @@ buildPythonPackage rec {
+     deprecated
+     einops
+     humanize
++    jaxtyping
+     nibabel
+     numpy
+     packaging
+@@ -64,21 +67,28 @@ buildPythonPackage rec {
+     typer
+   ];
+ 
+-  optional-dependencies = {
+-    csv = [ pandas ];
+-    plot = [
+-      colorcet
+-      matplotlib
+-    ];
+-    video = [ ffmpeg-python ];
+-    sklearn = [ scikit-learn ];
+-  };
++  optional-dependencies =
++    let
++      extras = {
++        csv = [ pandas ];
++        monai = [ monai ];
++        plot = [
++          colorcet
++          matplotlib
++        ];
++        video = [ ffmpeg-python ];
++        sklearn = [ scikit-learn ];
++      };
++    in
++    extras // { all = lib.concatLists (lib.attrValues extras); };
+ 
+   nativeCheckInputs = [
+     matplotlib
+     parameterized
+     pytestCheckHook
+-  ];
++  ]
++  ++ optional-dependencies.monai
++  ++ optional-dependencies.sklearn;
+ 
+   disabledTests = [
+     # tries to download models:
