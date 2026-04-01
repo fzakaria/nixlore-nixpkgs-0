@@ -1,204 +1,123 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.seleniumbase: init at 4.47.9
-Date: Wed, 01 Apr 2026 21:20:12 +0000
-Message-ID: <505822.patch.e0464c10eb96@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] shelfmark: add `withInternalBypasser` feature flag
+Date: Wed, 01 Apr 2026 21:20:13 +0000
+Message-ID: <505822.patch.fce9e918cd7a@nixpkgs.nixlore.dev>
 In-Reply-To: <505822@nixpkgs.nixlore.dev>
 References: <505822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505822/commits/e0464c10eb9662fdf2d2327afefb7ecfa15603e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505822/commits/fce9e918cd7a0a8720508bf826ac04eb9102e5c3
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allows using the internal Bypasser that requires seleniumbase
 ---
- .../python-modules/seleniumbase/default.nix   | 165 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 167 insertions(+)
- create mode 100644 pkgs/development/python-modules/seleniumbase/default.nix
+ pkgs/by-name/sh/shelfmark/package.nix | 72 ++++++++++++++++-----------
+ 1 file changed, 42 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seleniumbase/default.nix b/pkgs/development/python-modules/seleniumbase/default.nix
-new file mode 100644
-index 000000000000..7d0a0c0017c6
---- /dev/null
-+++ b/pkgs/development/python-modules/seleniumbase/default.nix
-@@ -0,0 +1,165 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
+diff --git a/pkgs/by-name/sh/shelfmark/package.nix b/pkgs/by-name/sh/shelfmark/package.nix
+index ca13ad35ae59..ba31f52e4623 100644
+--- a/pkgs/by-name/sh/shelfmark/package.nix
++++ b/pkgs/by-name/sh/shelfmark/package.nix
+@@ -7,34 +7,43 @@
+   nixosTests,
+   shelfmark-frontend,
+   unrar-free,
++  chromedriver,
 +
-+  # Python dependencies
-+  attrs,
-+  certifi,
-+  exceptiongroup,
-+  websockets,
-+  filelock,
-+  fasteners,
-+  mycdp,
-+  platformdirs,
-+  typing-extensions,
-+  sbvirtualdisplay,
-+  markupsafe,
-+  jinja2,
-+  parse,
-+  parse-type,
-+  colorama,
-+  pyyaml,
-+  pygments,
-+  idna,
-+  charset-normalizer,
-+  requests,
-+  sniffio,
-+  h11,
-+  outcome,
-+  trio,
-+  trio-websocket,
-+  wsproto,
-+  websocket-client,
-+  selenium,
-+  cssselect,
-+  nest-asyncio,
-+  sortedcontainers,
-+  execnet,
-+  iniconfig,
-+  soupsieve,
-+  beautifulsoup4,
-+  pyotp,
-+  xlib,
-+  pyautogui,
-+  markdown-it-py,
-+  mdurl,
-+  rich,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "seleniumbase";
-+  version = "4.47.9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "seleniumbase";
-+    repo = "SeleniumBase";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GjGSLhNYfwTikUcTxF2P3YmdoHpFuJoVhPGtrht9zG0=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "pip"
-+    "mycdp"
-+    "pynose"
-+    "sbvirtualdisplay"
-+    "pdbp"
-+    "setuptools"
-+    "packaging"
-+    "wheel"
-+    "tabcompleter"
-+    "pluggy"
-+    "pytest"
-+    "pytest-html"
-+    "pytest-metadata"
-+    "pytest-ordering"
-+    "pytest-rerunfailures"
-+    "pytest-xdist"
-+    "parameterized"
-+    "behave"
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "attrs"
-+    "certifi"
-+    "filelock"
-+    "platformdirs"
-+    "parse"
-+    "pygments"
-+    "charset-normalizer"
-+    "requests"
-+    "trio"
-+    "selenium"
-+    "cssselect"
-+    "nest-asyncio"
-+    "pyautogui"
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    attrs
-+    certifi
-+    exceptiongroup
-+    websockets
-+    filelock
-+    fasteners
-+    mycdp
-+    platformdirs
-+    typing-extensions
-+    sbvirtualdisplay
-+    markupsafe
-+    jinja2
-+    parse
-+    parse-type
-+    colorama
-+    pyyaml
-+    pygments
-+    idna
-+    charset-normalizer
-+    requests
-+    sniffio
-+    h11
-+    outcome
-+    trio
-+    trio-websocket
-+    wsproto
-+    websocket-client
-+    selenium
-+    cssselect
-+    nest-asyncio
-+    sortedcontainers
-+    execnet
-+    iniconfig
-+    soupsieve
-+    beautifulsoup4
-+    pyotp
-+    xlib
-+    pyautogui
-+    markdown-it-py
-+    mdurl
-+    rich
-+  ];
-+
-+  # Tests all require network access
-+  doCheck = false;
-+
-+  pythonCheckImports = [
-+    "seleniumbase"
-+    "sbase"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/seleniumbase/SeleniumBase/releases/tag/v${finalAttrs.version}";
-+    description = "APIs for browser automation, testing, and bypassing bot-detection";
-+    homepage = "https://seleniumbase.io/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      pyrox0
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb7a31f4304b..14487b09115a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17423,6 +17423,8 @@ self: super: with self; {
++  withInternalBypasser ? false,
+ }:
  
-   selenium-wire = callPackage ../development/python-modules/selenium-wire { };
- 
-+  seleniumbase = callPackage ../development/python-modules/seleniumbase { };
+ let
+-  pythonDeps = with python3Packages; [
+-    flask
+-    flask-cors
+-    flask-socketio
+-    python-socketio
+-    requests
+-    pysocks
+-    defusedxml
+-    beautifulsoup4
+-    tqdm
+-    dnspython
+-    gunicorn
+-    gevent
+-    gevent-websocket
+-    psutil
+-    emoji
+-    rarfile
+-    qbittorrent-api
+-    transmission-rpc
+-    authlib
+-    apprise
+-  ];
++  pythonDeps =
++    with python3Packages;
++    [
++      flask
++      flask-cors
++      flask-socketio
++      python-socketio
++      requests
++      pysocks
++      defusedxml
++      beautifulsoup4
++      tqdm
++      dnspython
++      gunicorn
++      gevent
++      gevent-websocket
++      psutil
++      emoji
++      rarfile
++      qbittorrent-api
++      transmission-rpc
++      authlib
++      apprise
++    ]
++    ++ lib.optionals withInternalBypasser [ python3Packages.seleniumbase ];
 +
-   semantic-version = callPackage ../development/python-modules/semantic-version { };
++  descriptionSuffix = if withInternalBypasser then ", including internal bypasser" else "";
++  pnameSuffix = if withInternalBypasser then "-full" else "";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "shelfmark";
++  pname = "shelfmark${pnameSuffix}";
+   version = "1.2.1";
  
-   semaphore-bot = callPackage ../development/python-modules/semaphore-bot { };
+   src = fetchFromGitHub {
+@@ -64,14 +73,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     makeWrapper ${python3Packages.python.interpreter} $out/bin/shelfmark \
+       --prefix PATH : ${
+-        lib.makeBinPath [
+-          python3Packages.python
+-          unrar-free
+-        ]
++        lib.makeBinPath (
++          [
++            python3Packages.python
++            unrar-free
++          ]
++          ++ lib.optionals withInternalBypasser [ chromedriver ]
++        )
+       } \
+       --set PYTHONPATH "$out/libexec:$program_PYTHONPATH" \
+-      --set USING_EXTERNAL_BYPASSER true \
+-      --add-flags "-m gunicorn.app.wsgiapp --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker --workers 1 -t 300 shelfmark.main:app"
++      --add-flags "-m gunicorn.app.wsgiapp --worker-class geventwebsocket.gunicorn.workers.GeventWebSocketWorker --workers 1 -t 300 shelfmark.main:app" \
++      ${if !withInternalBypasser then "--set USING_EXTERNAL_BYPASSER true" else ""}
+ 
+     runHook postInstall
+   '';
+@@ -86,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "Self-hosted web interface for searching and downloading books and audiobooks";
++    description = "Self-hosted web interface for searching and downloading books and audiobooks${descriptionSuffix}";
+     homepage = "https://github.com/calibrain/shelfmark";
+     changelog = "https://github.com/calibrain/shelfmark/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
