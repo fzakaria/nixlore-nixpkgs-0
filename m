@@ -1,15 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.odfdo: init at 3.22.3
-Date: Wed, 01 Apr 2026 12:16:55 +0000
-Message-ID: <504955.c4169671482@nixpkgs.nixlore.dev>
-In-Reply-To: <504955@nixpkgs.nixlore.dev>
-References: <504955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 01 Apr 2026 12:27:14 +0000
+Message-ID: <504935.c4169743320@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504955#issuecomment-4169671482
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4169743320
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added odsgenerator and odsparsator, two tools using odfdo by the same developer
+No blockers for Haskell.
