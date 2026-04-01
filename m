@@ -1,42 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SciTokens C++: Sibling-Path Authorization Bypass
-Date: Wed, 01 Apr 2026 06:56:57 +0000
-Message-ID: <505607@nixpkgs.nixlore.dev>
+Subject: SiYuan: Stored XSS in Attribute View gallery/kanban cover rendering allows arbitrary command execution in the desktop client
+Date: Wed, 01 Apr 2026 06:56:59 +0000
+Message-ID: <505608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505608
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32726](https://nvd.nist.gov/vuln/detail/CVE-2026-32726)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0922)
-- affected package maintainers: cc @lub-dub
+- [CVE-2026-34448](https://nvd.nist.gov/vuln/detail/CVE-2026-34448)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0923)
+- affected package maintainers: cc @TomaSajt, @L-Trump
 
 ## Description
 
-SciTokens C++ is a minimal library for creating and using SciTokens from C or C++. Prior to version 1.4.1, scitokens-cpp is vulnerable to an authorization bypass in path-based scope validation. The enforcer used a simple string-prefix comparison when checking whether a requested resource path was covered by a token's authorized scope path. Because the check did not require a path-segment boundary, a token scoped to one path could incorrectly authorize access to sibling paths that merely started with the same prefix. This issue has been patched in version 1.4.1.
+SiYuan is a personal knowledge management system. Prior to version 3.6.2, an attacker who can place a malicious URL in an Attribute View mAsse field can trigger stored XSS when a victim opens the Gallery or Kanban view with “Cover From -> Asset Field” enabled. The vulnerable code accepts arbitrary http(s) URLs without extensions as images, stores the attacker-controlled string in coverURL, and injects it directly into an ... attribute without escaping. In the Electron desktop client, the injected JavaScript executes with nodeIntegration enabled and contextIsolation disabled, so the XSS reaches arbitrary OS command execution under the victim’s account. This issue has been patched in version 3.6.2.
 
-**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N
+**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
 - Confidentiality (C): High (H)
 - Integrity (I): High (H)
-- Availability (A): None (N)
+- Availability (A): High (H)
 
 Affected packages
-- `scitokens-cpp` (1.1.3@nixos-25.11, 1.3.0@nixos-unstable)
+- `siyuan` (3.6.1@nixos-25.11, 3.6.1@nixos-unstable)
 
 ## Additional comment
 ```
-Advisory: https://github.com/scitokens/scitokens-cpp/security/advisories/GHSA-q5fm-fgvx-32jq
-Patch: https://github.com/scitokens/scitokens-cpp/commit/decfe2f00cb9cabbf1e17a3bb2cd4ea1bbbd8a73
+Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-rx4h-526q-4458
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505607
+GitHub: https://github.com/NixOS/nixpkgs/issues/505608
