@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mlx: 0.30.5 -> 0.31.1
-Date: Wed, 01 Apr 2026 18:25:51 +0000
-Message-ID: <504828.c4172108786@nixpkgs.nixlore.dev>
-In-Reply-To: <504828@nixpkgs.nixlore.dev>
-References: <504828@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 01 Apr 2026 18:26:15 +0000
+Message-ID: <504935.c4172110937@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504828#issuecomment-4172108786
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4172110937
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was this brought up to mlx-lm project? We probably don't want to skip tests without some plan to unskip them.
-> 
-> Also, let's structure the series so that we first disable the test, then bump the version, so that if someone bisects, they don't stumble on a broken package.
-
-Sorry, the churn is absolutely massive on nixpkgs right now, I'm struggling to keep everything alive with the limited spare time I have. So, sometimes I cut a few corners, especially on packages I'm not the maintainer of.
-
-Nevertheless I
-- reordered the commits
-- reported the failure upstream (https://github.com/ml-explore/mlx-lm/issues/1089)
+for bazel would be nice to get https://github.com/NixOS/nixpkgs/pull/475668 and https://github.com/NixOS/nixpkgs/pull/476183 in, but not a hard blocker
