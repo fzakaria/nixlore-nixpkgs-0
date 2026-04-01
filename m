@@ -1,15 +1,36 @@
-From: "jdorel" <jdorel@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [Backport release-25.11] forgejo-runner: 12.7.2 -> 12.7.3 (#503099)
-Date: Wed, 01 Apr 2026 06:04:18 +0000
-Message-ID: <505563.patch.d9ada3f16ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] radicle-node-unstable: 1.7.1 -> 1.8.0-rc.2
+Date: Wed, 01 Apr 2026 06:04:19 +0000
+Message-ID: <505563.patch.60b97278f9eb@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/d9ada3f16ae1e15e696a9fdda4388f2c9f4abeef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/60b97278f9eb4b36de071425fa17c903066dea41
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d9ada3f16ae1e15e696a9fdda4388f2c9f4abeef is a merge and has no patch of its own.]
+Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
+(cherry picked from commit c27ab5eecb5723bbdebcd4dc749d86fe86726690)
+---
+ pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
+index f078ed0aafe5..ea393a208551 100644
+--- a/pkgs/by-name/ra/radicle-node/unstable.nix
++++ b/pkgs/by-name/ra/radicle-node/unstable.nix
+@@ -1,8 +1,8 @@
+ { radicle-node }:
+ 
+ radicle-node.override {
+-  version = "1.7.1";
+-  srcHash = "sha256-MPanUDVKol7mWVJDrGoGUkKqmcje+MsiK0WfqXQ27iI=";
+-  cargoHash = "sha256-Lru4ps9FYi03NVtRLtwZX9jhozAvBDsJ72ihdIpQcQ8=";
++  version = "1.8.0-rc.2";
++  srcHash = "sha256-J+1URp8mzxdKwlNpgYtaEQBDSyDVYqsAMnxwogZWVWM=";
++  cargoHash = "sha256-9+mlNQwV2bUyAXkPN7aflGuN/Xd32uT+JEjl48ZDeXY=";
+   updateScript = ./update-unstable.sh;
+ }
