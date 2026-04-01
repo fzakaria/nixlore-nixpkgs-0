@@ -1,30 +1,21 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raxml: Add Darwin and introduce AVX and AVX2 builds
-Date: Wed, 01 Apr 2026 14:39:40 +0000
-Message-ID: <504364.c4170573349@nixpkgs.nixlore.dev>
-In-Reply-To: <504364@nixpkgs.nixlore.dev>
-References: <504364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 8.0.3 -> 8.0.5
+Date: Wed, 01 Apr 2026 14:56:00 +0000
+Message-ID: <504115.c4170686406@nixpkgs.nixlore.dev>
+In-Reply-To: <504115@nixpkgs.nixlore.dev>
+References: <504115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504364#issuecomment-4170573349
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504115#issuecomment-4170686406
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I know some of the tests are flaky, and that's one of the reasons testing is disabled by default.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Oops! That's right, I remember this coming up in a previous PR.
 
-Command: `nixpkgs-review pr 504364`
-Commit: `84e01306e78f346a498e1e165a4c8f31682e4bba`
+I ran the tests another time and had just one (1) test fail this time (a different one though).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- phylophlan
-- phylophlan.dist
-- raxml
-- raxml-mpi
+In any case, I've been running the build without issues for a little bit now and I see no reason not to merge this. Thanks!
