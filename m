@@ -1,48 +1,57 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] vikunja: 2.2.0 -> 2.2.2
-Date: Wed, 01 Apr 2026 06:04:38 +0000
-Message-ID: <505563.patch.8061741330f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] openbao: 2.4.4 -> 2.5.0
+Date: Wed, 01 Apr 2026 06:04:39 +0000
+Message-ID: <505563.patch.8a79c68efca1@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/8061741330f1565af3092ef56c9be0f843de19a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/8a79c68efca18028d228887d5cc5c9dcf899ed0f
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-vikunja/vikunja/blob/v2.2.2/CHANGELOG.md
-(cherry picked from commit 28f9c34b050ff55036c3ecdf6d2ae4a226242c9a)
+(cherry picked from commit 2ce7014b17480494a28f16e0e9a7a1143a7fa3a1)
 ---
- pkgs/by-name/vi/vikunja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openbao/package.nix | 6 +++---
+ pkgs/by-name/op/openbao/ui.nix      | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 5dcfb4539af0..d647421c7dad 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -14,12 +14,12 @@
- }:
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index a1c867874c1e..1a49f34e38d1 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -14,16 +14,16 @@
  
- let
--  version = "2.2.0";
-+  version = "2.2.2";
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.4.4";
++  version = "2.5.0";
+ 
    src = fetchFromGitHub {
-     owner = "go-vikunja";
-     repo = "vikunja";
-     rev = "v${version}";
--    hash = "sha256-QmFuPKbhPX+pgUPmeUglmg2OvqBRpeeA9Xz0l1tscfM=";
-+    hash = "sha256-+Tqo9z+QXzcYNWZl+DoHaClkMokTa6a2S1FlazZBDyI=";
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V3lYm+FWqy0x7dTIE/Ii6W29BlspwBLlFFVIyohZzE8=";
++    hash = "sha256-4w+CkYhFS/P9ZeHiR2daK+DujqCKzF/aUAZbMcHqvyk=";
    };
  
-   frontend = stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +37,7 @@ let
-         ;
-       pnpm = pnpm_10;
-       fetcherVersion = 3;
--      hash = "sha256-5eTw3W5cmdD8dEfZyJ+2cUBMbkPhF1S5gJMEojJYV2w=";
-+      hash = "sha256-M1bAP9FRrMQ9TggQaXx3+PCZMTPvIxF9QVO0gKr1Irg=";
-     };
+-  vendorHash = "sha256-JlUvnY5UlIuSxjtejjIcQTwFdQcMJrRWH5qNKIio2Jo=";
++  vendorHash = "sha256-3QNiw3q0dhgWeGFBq4a5GCE3bIIa4YiJRKMU+Hakvx0=";
  
-     nativeBuildInputs = [
+   proxyVendor = true;
+ 
+diff --git a/pkgs/by-name/op/openbao/ui.nix b/pkgs/by-name/op/openbao/ui.nix
+index 31e229ae1eba..eac4ae7c6bf9 100644
+--- a/pkgs/by-name/op/openbao/ui.nix
++++ b/pkgs/by-name/op/openbao/ui.nix
+@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
+     inherit (finalAttrs) src sourceRoot;
+-    hash = "sha256-ZG/br4r2YzPPgsysx7MBy1WtUBkar1U84nkKecZ5bvU=";
++    hash = "sha256-XK3ZVnzOTbFzrpPgaz1cx7okTycLhrvBHk9P2Nwv1cg=";
+   };
+ 
+   nativeBuildInputs = [
