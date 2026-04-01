@@ -1,15 +1,15 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: use sdl3 directly; fix Darwin build
-Date: Tue, 31 Mar 2026 22:24:43 +0000
-Message-ID: <495586.c4165977306@nixpkgs.nixlore.dev>
-In-Reply-To: <495586@nixpkgs.nixlore.dev>
-References: <495586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.0 -> 2.20.1; heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
+Date: Wed, 01 Apr 2026 06:57:09 +0000
+Message-ID: <495568.c4167958792@nixpkgs.nixlore.dev>
+In-Reply-To: <495568@nixpkgs.nixlore.dev>
+References: <495568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495586#issuecomment-4165977306
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568#issuecomment-4167958792
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. Trying to track down what might be going on with that build failure you're getting. [It seemed to build okay on OfBorg.](https://github.com/NixOS/nixpkgs/pull/495586/checks?check_run_id=67274708896) Keeps getting OOM-killed locally - I'm trying to bump the RAM on the `darwin.linux-builder` VM to see if I can test it properly.
+@marcin-serwin done
