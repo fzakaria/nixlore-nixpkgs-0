@@ -1,31 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] nixos/radicle: add defelo as maintainer
-Date: Wed, 01 Apr 2026 06:03:37 +0000
-Message-ID: <505563.patch.8275f65eb71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] nixos/tests/radicle: add defelo as maintainer
+Date: Wed, 01 Apr 2026 06:03:38 +0000
+Message-ID: <505563.patch.cec4492d7bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/8275f65eb71b20d7b83574a8b94cf26ef10e9f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/cec4492d7bddfc895668df78546cd82907e2287b
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64fb8b8c88c0ef5700fa62de8ee18bf4325bd80e)
+(cherry picked from commit 392642c7db3b99a0754028297f4a523410bdfbfc)
 ---
- nixos/modules/services/misc/radicle.nix | 1 +
+ nixos/tests/radicle.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-index 37b59003fdd4..09a3df6245d7 100644
---- a/nixos/modules/services/misc/radicle.nix
-+++ b/nixos/modules/services/misc/radicle.nix
-@@ -407,6 +407,7 @@ in
-   );
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index d3c1136a70bf..174d3d48b50d 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -65,6 +65,7 @@ in
  
-   meta.maintainers = with lib.maintainers; [
-+    defelo
-     julm
-     lorenzleutgeb
-   ];
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [
++      defelo
+       julm
+       lorenzleutgeb
+     ];
