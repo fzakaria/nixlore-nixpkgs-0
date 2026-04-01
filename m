@@ -1,28 +1,29 @@
-From: "nicdumz" <nicdumz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grocy: enforce data directory presence
-Date: Wed, 01 Apr 2026 17:34:28 +0000
-Message-ID: <500821.c4171815898@nixpkgs.nixlore.dev>
-In-Reply-To: <500821@nixpkgs.nixlore.dev>
-References: <500821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oci-cli: 3.74.0 -> 3.76.0; Minor improvements
+Date: Wed, 01 Apr 2026 21:01:06 +0000
+Message-ID: <500664.rc3024636503@nixpkgs.nixlore.dev>
+In-Reply-To: <500664.patch.8bd3f73b331b@nixpkgs.nixlore.dev>
+References: <500664@nixpkgs.nixlore.dev> <500664.patch.8bd3f73b331b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500821#issuecomment-4171815898
-X-GitHub-Login: nicdumz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500664#discussion_r3024636503
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
+> @@ -100,6 +101,9 @@ py.pkgs.buildPythonApplication rec {
+>      "oci_cli"
+>    ];
+>  
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think `doInstallCheck` is true by default for python packages? No need to set it explicitly.
 
-Command: `nixpkgs-review pr 500821`
-Commit: `10183441d061a972f33975746fc78f49d439eaa6`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+```
+doc/hooks/versionCheckHook.section.md
+19:  doInstallCheck = true;
+25:Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+```
