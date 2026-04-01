@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jdorel" <jdorel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] natscli: 0.3.1 -> 0.3.2
-Date: Wed, 01 Apr 2026 06:04:26 +0000
-Message-ID: <505563.patch.dc8aa57fadce@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_[Backport_release-25.11]_radicle-node-unstable:?= =?utf-8?q?_1.7.1_->_1.8.0-rc.2_(=E2=80=A6?=
+Date: Wed, 01 Apr 2026 06:04:27 +0000
+Message-ID: <505563.patch.985939843d57@nixpkgs.nixlore.dev>
 In-Reply-To: <505563@nixpkgs.nixlore.dev>
 References: <505563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/dc8aa57fadce9a2269565f94adedf9176132ac00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505563/commits/985939843d571b8c5e61c778028a11194d419598
 X-GitHub-Login: jdorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 385433d5cdc1b697ed1953e362b0a5dcb8a2448f)
----
- pkgs/by-name/na/natscli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/na/natscli/package.nix b/pkgs/by-name/na/natscli/package.nix
-index db237076fc25..44f22a007176 100644
---- a/pkgs/by-name/na/natscli/package.nix
-+++ b/pkgs/by-name/na/natscli/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "natscli";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "natscli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y68AnYHud7tUVwd7+3/XmuQcyzFWVrh3UlKQ7uvsDxE=";
-+    hash = "sha256-RvAmILkVPGZ5NS50uXN2dUfelwIelSpgPpOaZJMpjWs=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-nPdLCRhTbj1gBm1oXOM3tUEYk5iwBS6lpzfY8fqoMBM=";
-+  vendorHash = "sha256-YjSURSY0oLdQWyBWoMe8V0sOrB2TXwmis/QUdB7T8E4=";
- 
-   subPackages = [ "nats" ];
- 
+[nixlore: commit 985939843d571b8c5e61c778028a11194d419598 is a merge and has no patch of its own.]
