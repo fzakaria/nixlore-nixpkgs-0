@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsie: 4.16.3 -> 5.0.0
-Date: Wed, 01 Apr 2026 18:05:23 +0000
-Message-ID: <505729.c4171997677@nixpkgs.nixlore.dev>
-In-Reply-To: <505729@nixpkgs.nixlore.dev>
-References: <505729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.3.4.1 -> 6.4.0
+Date: Wed, 01 Apr 2026 18:06:39 +0000
+Message-ID: <505721.merged.1775066799@nixpkgs.nixlore.dev>
+In-Reply-To: <505721@nixpkgs.nixlore.dev>
+References: <505721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505729#issuecomment-4171997677
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505721
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skimmed the upstream diff and tested (by messaging my dad).
+Merged into master as 17979158fd15f298b8a9eba0c08fd1b60b5572a7.
