@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.69 -> 3.16.72
+Subject: Re: [PATCH 0/1] cyclonedx-python: 7.2.2 -> 7.3.0
 Date: Wed, 01 Apr 2026 18:35:21 +0000
-Message-ID: <505278.merged.1775068521@nixpkgs.nixlore.dev>
-In-Reply-To: <505278@nixpkgs.nixlore.dev>
-References: <505278@nixpkgs.nixlore.dev>
+Message-ID: <505337.merged.1775068521@nixpkgs.nixlore.dev>
+In-Reply-To: <505337@nixpkgs.nixlore.dev>
+References: <505337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505337
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 051886a7b6cfe13162bed86323e84ce828d70442.
+Merged into master as 8a1f8ace28ffa9188907090a2d035132277cb693.
