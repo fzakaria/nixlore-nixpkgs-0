@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.96.4 -> 1.96.5
-Date: Wed, 01 Apr 2026 16:55:02 +0000
-Message-ID: <505713.merged.1775062502@nixpkgs.nixlore.dev>
-In-Reply-To: <505713@nixpkgs.nixlore.dev>
-References: <505713@nixpkgs.nixlore.dev>
+Subject: Re: godot: 3rd party libraries patches
+Date: Wed, 01 Apr 2026 16:57:25 +0000
+Message-ID: <505677.c4171540244@nixpkgs.nixlore.dev>
+In-Reply-To: <505677@nixpkgs.nixlore.dev>
+References: <505677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505713
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505677#issuecomment-4171540244
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea8b656fe3ed8b8a6ef6da0c3d70430abc1b0c97.
+I would be nice if we could somehow know which dependencies are safe to replace.  Harfbuzz for example is listed as unmodified, but what if that changes?  ICU supposedly has some custom config, but should that really supersede whatever changes the nixpkgs one has?
+
+Also, a lot of these patches look like they have been merged upstream.  Perhaps some of them are in the nixpkgs versions.  I'm not sure how actively they update the godot dependencies.
+
+If there's anything that's definitely causing problems, we can switch to builtin.
