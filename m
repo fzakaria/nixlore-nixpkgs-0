@@ -1,30 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "sebschmi" <sebschmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Wed, 01 Apr 2026 08:44:28 +0000
-Message-ID: <504327.rc3020669801@nixpkgs.nixlore.dev>
-In-Reply-To: <504327.patch.3ef9929bb2d5@nixpkgs.nixlore.dev>
-References: <504327@nixpkgs.nixlore.dev> <504327.patch.3ef9929bb2d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: support old CPUs for 2.4.0+
+Date: Wed, 01 Apr 2026 09:08:44 +0000
+Message-ID: <504426.rc3020796923@nixpkgs.nixlore.dev>
+In-Reply-To: <504426.rc3014609043@nixpkgs.nixlore.dev>
+References: <504426@nixpkgs.nixlore.dev> <504426.rc3014609043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504327#discussion_r3020669801
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504426#discussion_r3020796923
+X-GitHub-Login: sebschmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -1,94 +1,206 @@
+> diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+> @@ -63,6 +63,16 @@ buildPythonPackage (finalAttrs: {
 > [...]
-> -  openssl,
-> -  yubico-piv-tool,
-> -  yubikey-manager,
-> +  installShellFiles,
-> +  pcsclite,
-> +  pkg-config,
-> +  ccid,
-> +  vsmartcard-vpcd,
+> +  # This is required to support CPUs with feature-sets earlier than x86-64-v2. This will still build
+> +  #  optimizations for newer features, but allow for importing with older machines. A future optimization
+> +  #  would check the supported features for a given machine, and build the package with a more recent baseline.
+> +  #  See for more information:
+> +  #    https://github.com/NixOS/nixpkgs/issues/496822
+> +  #    https://numpy.org/devdocs//reference/simd/build-options.html#cpu-build-options
+> +  mesonFlags = [
+> +    "-Dcpu-baseline=none"
 
-`ccid` and `vsmartcard-vpcd` are declared as function parameters but the body uses `pkgs.ccid` / `pkgs.vsmartcard-vpcd` instead, leaving these inputs unused. Consider either using the passed-in arguments (for consistency/overrides) or removing them from the argument list to avoid confusion.
-```suggestion
-
-```
+Maybe we can agree that we state that numpy builds with optimisations according to our experiments? Could also link [this issue](https://github.com/numpy/numpy/issues/31073) in numpy, which will hopefully receive an official response from a numpy maintainer at some point.
