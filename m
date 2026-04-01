@@ -1,15 +1,28 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mumble: 1.5.939 -> 1.6.0-alpha2
-Date: Wed, 01 Apr 2026 07:03:58 +0000
-Message-ID: <495932.c4167990462@nixpkgs.nixlore.dev>
-In-Reply-To: <495932@nixpkgs.nixlore.dev>
-References: <495932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.0 -> 2.20.1; heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
+Date: Wed, 01 Apr 2026 07:05:07 +0000
+Message-ID: <495568.c4167995871@nixpkgs.nixlore.dev>
+In-Reply-To: <495568@nixpkgs.nixlore.dev>
+References: <495568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495932#issuecomment-4167990462
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568#issuecomment-4167995871
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has the same problem -> ticket mumble-voip/mumble#7147
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 495568`
+Commit: `428dab90da1a231e3685fcd312dedb51fa02a0a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped
