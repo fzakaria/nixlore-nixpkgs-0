@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix create_machine return type
-Date: Wed, 01 Apr 2026 14:05:31 +0000
-Message-ID: <504626.merged.1775052331@nixpkgs.nixlore.dev>
-In-Reply-To: <504626@nixpkgs.nixlore.dev>
-References: <504626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libnvshmem: make the build customizable
+Date: Wed, 01 Apr 2026 14:19:21 +0000
+Message-ID: <504961.r4044553251@nixpkgs.nixlore.dev>
+In-Reply-To: <504961@nixpkgs.nixlore.dev>
+References: <504961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504626
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504961#pullrequestreview-4044553251
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 01d640b49438516284c549b42d2b650c4ffd14c0.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
