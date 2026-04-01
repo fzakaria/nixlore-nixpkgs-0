@@ -1,19 +1,33 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.34 -> LTS 24.36
-Date: Wed, 01 Apr 2026 09:41:11 +0000
-Message-ID: <504509.c4168836665@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 09:52:00 +0000
+Message-ID: <504509.c4168895608@nixpkgs.nixlore.dev>
 In-Reply-To: <504509@nixpkgs.nixlore.dev>
 References: <504509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509#issuecomment-4168836665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504509#issuecomment-4168895608
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't feel like we are gaining much with continuing to bump LTS while we probably do want newer versions of pandoc etc. rather sooner than later (though 9.12 default for 26.05 doesn't seem doable anymore).
+Pinging maintainers of all packages failing to build right now (with the exception of everything that fails to build because of `criterion` or `pandoc`):
 
-Well, if we won't make 26.05 with Nightly, then there's an argument to make to keep bumping LTS until haskell-updates can't make it to 26.05 anymore - since this will be stuff that 26.05 will stick with for half a year. `staging` branch-off will be on 2026-05-11, so we could possibly get this and one more cycle in.
+#### Maintained Linux packages with build failure
 
-Just a suggestion, I'm not set on that. I'd be fine with doing Nightly with the next cycle after this PR, too.
+- [x] [hledger-interest](https://hydra.nixos.org/eval/1824066?filter=hledger-interest) @peti
+  - [[🐧❌]](https://hydra.nixos.org/build/325271578) [toplevel](https://hydra.nixos.org/eval/1824066?filter=hledger-interest)
+  - [[🐧❌]](https://hydra.nixos.org/build/325267497) [haskellPackages](https://hydra.nixos.org/eval/1824066?filter=haskellPackages.hledger-interest)
+- [x] [hledger-web](https://hydra.nixos.org/eval/1824066?filter=hledger-web) @maralorn
+  - [[🐧❌]](https://hydra.nixos.org/build/325271579) [toplevel](https://hydra.nixos.org/eval/1824066?filter=hledger-web)
+  - [[🐧❌]](https://hydra.nixos.org/build/325267525) [haskellPackages](https://hydra.nixos.org/eval/1824066?filter=haskellPackages.hledger-web)
+- [x] [[🐧❌]](https://hydra.nixos.org/build/325268560) [haskellPackages.mighttpd2](https://hydra.nixos.org/eval/1824066?filter=haskellPackages.mighttpd2) @sternenseemann
+- [x] [pandoc](https://hydra.nixos.org/eval/1824066?filter=pandoc) @maralorn @sternenseemann
+  - [[🐧❗]](https://hydra.nixos.org/build/325271607) [toplevel](https://hydra.nixos.org/eval/1824066?filter=pandoc)
+  - [[🐧❌]](https://hydra.nixos.org/build/325269089) [haskellPackages](https://hydra.nixos.org/eval/1824066?filter=haskellPackages.pandoc)
+
+#### Maintained Linux packages with failed dependency
+- [x] [spacecookie](https://hydra.nixos.org/eval/1824066?filter=spacecookie) @sternenseemann
+  - [[🐧❗]](https://hydra.nixos.org/build/325271682) [toplevel](https://hydra.nixos.org/eval/1824066?filter=spacecookie)
+  - [[🐧❗]](https://hydra.nixos.org/build/325270283) [haskellPackages](https://hydra.nixos.org/eval/1824066?filter=haskellPackages.spacecookie)
