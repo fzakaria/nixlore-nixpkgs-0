@@ -1,69 +1,48 @@
-From: "Moraxyc" <i@qaq.li>
+From: "H3rmt" <H3rmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nhost-cli: 1.31.3 -> 1.42.1
-Date: Wed, 01 Apr 2026 14:37:07 +0000
-Message-ID: <505710.patch.90f0af71f27f@nixpkgs.nixlore.dev>
-In-Reply-To: <505710@nixpkgs.nixlore.dev>
-References: <505710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprshell: add missing libdrm headers
+Date: Wed, 01 Apr 2026 14:37:13 +0000
+Message-ID: <505711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505710/commits/90f0af71f27f3baa60054a1a4e23782754dffb9d
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505711
+X-GitHub-Login: H3rmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nhost-cli/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+adds libdrm to headers available at runtime to build hyprland plugin
 
-diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
-index 7c5d9d70a21d..48e150b3f065 100644
---- a/pkgs/by-name/nh/nhost-cli/package.nix
-+++ b/pkgs/by-name/nh/nhost-cli/package.nix
-@@ -2,24 +2,26 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "nhost-cli";
--  version = "1.31.3";
-+  version = "1.42.1";
- 
-   src = fetchFromGitHub {
-     owner = "nhost";
--    repo = "cli";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-hUltJCehmlIDRLdJNGC/Oyjl6rnQHzjxSjrQEaDCdAo=";
-+    repo = "nhost";
-+    tag = "cli@${finalAttrs.version}";
-+    hash = "sha256-n61YgU1/Ad1NMZr/1/jnmuZpN8PemPUW/gomf+ETvRw=";
-   };
- 
-+  sourceRoot = "${finalAttrs.src.name}/cli";
-+
-   vendorHash = null;
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=main.Version=v${finalAttrs.version}"
-   ];
- 
-@@ -30,10 +32,13 @@ buildGoModule (finalAttrs: {
-   # require network access
-   checkFlags = [ "-skip=^TestMakeJSONRequest$" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Tool for setting up a local development environment for Nhost";
-     homepage = "https://github.com/nhost/cli";
--    changelog = "https://github.com/nhost/cli/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/nhost/nhost/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ moraxyc ];
-     mainProgram = "nhost";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505711
+base-commit: 71b37b9a199a478b3e34ed13e05e25b2614d2e16
