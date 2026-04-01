@@ -1,39 +1,39 @@
 From: "Nazar Vinnichuk" <nazar@vinnich.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.modal: 1.3.5 -> 1.4.1
-Date: Wed, 01 Apr 2026 19:23:56 +0000
-Message-ID: <505776.patch.3c02f18bb233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.synchronicity: 0.11.1 -> 0.12.1
+Date: Wed, 01 Apr 2026 19:23:57 +0000
+Message-ID: <505776.patch.d6e71728482e@nixpkgs.nixlore.dev>
 In-Reply-To: <505776@nixpkgs.nixlore.dev>
 References: <505776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505776/commits/3c02f18bb2338e1001c26c22c1fa636c1e577d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505776/commits/d6e71728482efd177a7a31aeb795b4eedb1ab8cc
 X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/modal/default.nix | 4 ++--
+ pkgs/development/python-modules/synchronicity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/modal/default.nix b/pkgs/development/python-modules/modal/default.nix
-index 41e6c4ad3b5e..472504368099 100644
---- a/pkgs/development/python-modules/modal/default.nix
-+++ b/pkgs/development/python-modules/modal/default.nix
-@@ -38,14 +38,14 @@
+diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
+index 1509b56d96db..45ff33aad211 100644
+--- a/pkgs/development/python-modules/synchronicity/default.nix
++++ b/pkgs/development/python-modules/synchronicity/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "modal";
--  version = "1.3.5";
-+  version = "1.4.1";
+   pname = "synchronicity";
+-  version = "0.11.1";
++  version = "0.12.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "modal-labs";
-     repo = "modal-client";
-     tag = "py/v${finalAttrs.version}";
--    hash = "sha256-DjCEnQ+H03Ga0My2qHGEEF4Ae5HnmlWNvwL+jLdo0pg=";
-+    hash = "sha256-Ol6KYncP1F9EHbcyJmScuBwev79/vxrKWlO/ZkoxOhQ=";
+     repo = "synchronicity";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Uyn4apHILBwjHoMkr52IkcFlaX7jx3WzuzZfvdxcDFo=";
++    hash = "sha256-/yN7FrOIVB30MVUZxqy607uG+niF7flxOLh94DvIrhM=";
    };
-   sourceRoot = "${finalAttrs.src.name}/py";
  
+   build-system = [ hatchling ];
