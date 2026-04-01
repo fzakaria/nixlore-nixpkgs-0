@@ -1,42 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dolibarr Core Discloses Sensitive Data via Authenticated Local File Inclusion in selectobject.php
-Date: Wed, 01 Apr 2026 06:56:53 +0000
-Message-ID: <505605@nixpkgs.nixlore.dev>
+Subject: RAUC: Improper Signing of Plain Bundles Exceeding 2 GiB
+Date: Wed, 01 Apr 2026 06:56:55 +0000
+Message-ID: <505606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505606
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-34036](https://nvd.nist.gov/vuln/detail/CVE-2026-34036)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0920)
-- affected package maintainers: cc @GaetanLepage
+- [CVE-2026-34155](https://nvd.nist.gov/vuln/detail/CVE-2026-34155)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0921)
+- affected package maintainers: cc @Emantor
 
 ## Description
 
-Dolibarr is an enterprise resource planning (ERP) and customer relationship management (CRM) software package. In versions 22.0.4 and prior, there is a Local File Inclusion (LFI) vulnerability in the core AJAX endpoint /core/ajax/selectobject.php. By manipulating the objectdesc parameter and exploiting a fail-open logic flaw in the core access control function restrictedArea(), an authenticated user with no specific privileges can read the contents of arbitrary non-PHP files on the server (such as .env, .htaccess, configuration backups, or logs…). At time of publication, there are no publicly available patches.
-
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+RAUC controls the update process on embedded Linux systems. Prior to version 1.15.2, RAUC bundles using the 'plain' format exceeding a payload size of 2 GiB cause an integer overflow which results in a signature which covers only the first few bytes of the payload. Given such a bundle with a legitimate signature, an attacker can modify the part of the payload which is not covered by the signature. This issue has been patched in version 1.15.2.
 
 Affected packages
-- `dolibarr` (22.0.4@nixos-25.11, 23.0.0@nixos-unstable)
+- `rauc` (1.15.1@nixos-25.11, 1.15.1@nixos-unstable)
 
 ## Additional comment
 ```
-Advisory: https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r
-Patch: https://github.com/Dolibarr/dolibarr/commit/743c22e57c0b2a017d6b92bec865d71ce6177a6a
+Upstream advisory: https://github.com/rauc/rauc/security/advisories/GHSA-6hj7-q844-m2hx
+Patch: https://github.com/rauc/rauc/commit/4fb7c798d6ae412344fb8f8d310d773046af3441
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/505605
+GitHub: https://github.com/NixOS/nixpkgs/issues/505606
