@@ -1,48 +1,135 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nim_lk: SIGSEGV: Illegal storage access on darwin using nim 2.2.8.
-Date: Wed, 01 Apr 2026 14:46:21 +0000
-Message-ID: <505700.c4170618845@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2026 14:52:52 +0000
+Message-ID: <505700.c4170665272@nixpkgs.nixlore.dev>
 In-Reply-To: <505700@nixpkgs.nixlore.dev>
 References: <505700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505700#issuecomment-4170618845
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505700#issuecomment-4170665272
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-I don't have an arm mac to test this so if you could provide me with more information I can try to help. Based on the stack I think the issues is in the dynamic loading of `ssl`. Is `libssl.43.dylib` not from nixos?
-
+I have ran the commands above:
+1. 
 ```
-  * frame #0: 0x00000002809008c8 libssl.43.dylib`tls1_cleanup_key_block + 24
-    frame #1: 0x00000002808e6fb0 libssl.43.dylib`ssl3_clear + 32
-    frame #2: 0x0000000280902a98 libssl.43.dylib`tls1_clear + 24
-    frame #3: 0x0000000100309fdc libssl.3.dylib`SSL_CTX_new_ex + 204
+❯ nix run "github:nixos/nixpkgs/master#nim_lk" $(nix build "github:nixos/nixpkgs/master#nph.src" --print-out-paths)
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+SIGSEGV: Illegal storage access. (Attempt to read from nil?)
+[1]    9811 segmentation fault  nix run "github:nixos/nixpkgs/master#nim_lk"
 ```
-
-Does `nim_lk` compile and **run** without error on `master`.
-
-`nix run "github:nixos/nixpkgs/master#nim_lk" $(nix build "github:nixos/nixpkgs/master#nph.src" --print-out-paths)`
-
-Do the following commands compile and run for you:
-
+2. 
 ```
-nix-shell \
+❯ nix-shell \
   --expr 'with import (fetchTarball "https://github.com/nixos/nixpkgs/archive/master.tar.gz") {}; mkShell { buildInputs = [ nim openssl ]; }' \
   --pure \
   --command 'nim r -d:ssl --eval:"import std/httpclient;assert newHttpClient().getContent(\"https://google.com\").len > 0"'
+unpacking 'https://github.com/nixos/nixpkgs/archive/master.tar.gz' into the Git cache...
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+this path will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/qkqlwh8m8d6ljc4ax801vvpv4ysq8rnn-arm64-apple-darwin-nim-wrapper-2.2.4
+copying path '/nix/store/qkqlwh8m8d6ljc4ax801vvpv4ysq8rnn-arm64-apple-darwin-nim-wrapper-2.2.4' from 'https://cache.nixos.org'...
+Hint: used config file '/nix/store/iqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4/nim/config/nim.cfg' [Conf]
+Hint: used config file '/nix/store/iqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4/nim/config/config.nims' [Conf]
+.........................................................................................................................................................
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@ssystem@sexceptions.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@sprivate@sdigitsutils.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@sassertions.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@ssystem@sdollars.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@ssyncio.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@ssystem.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sparseutils.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@smath.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@salgorithm.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sstrutils.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@spathnorm.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@soserrors.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sposix@sposix.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@sprivate@soscommon.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@sprivate@sospaths2.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@stimes.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@senvvars.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@scmdline.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sos.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@snativesockets.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@shashes.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@scollections@ssets.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@sstd@smonotimes.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sdynlib.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@swrappers@sopenssl.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sssl_certs.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@snet.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sbase64.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@suri.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@scollections@stables.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@srandom.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@shttpcore.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sstreams.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sasyncfutures.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@sasyncdispatch.nim
+CC: @m..@s..@s..@s..@s..@snix@sstore@siqr7isd25fkjmy827p8gq4mjlpbyzf0p-nim-unwrapped-2.2.4@snim@slib@spure@shttpclient.nim
+CC: @mcmdfile.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+76587 lines; 1.859s; 141.227MiB peakmem; proj: cmdfile; out: /Users/eveeifyeve/.cache/nim/cmdfile_d/cmdfile_69BAE0DB483C59BBAD06E9A26740BB6FC7F9E81A [SuccessX]
+Hint: /Users/eveeifyeve/.cache/nim/cmdfile_d/cmdfile_69BAE0DB483C59BBAD06E9A26740BB6FC7F9E81A [Exec]
 ```
-
+3. 
 ```
-nix-shell \
+❯ nix-shell \
   --expr 'with import (fetchTarball "https://github.com/Eveeifyeve/nixpkgs/archive/nim-refractor-1.tar.gz") {}; mkShell { buildInputs = [ nim openssl ]; }' \
   --pure \
   --command 'nim r -d:ssl --eval:"import std/httpclient;assert newHttpClient().getContent(\"https://google.com\").len > 0"'
+
+unpacking 'https://github.com/Eveeifyeve/nixpkgs/archive/nim-refractor-1.tar.gz' into the Git cache...
+warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
+Hint: used config file '/nix/store/scsv40cmmnl6fz66972naxwsgzy7h70l-nim-unwrapped-2.2.8/nim/config/nim.cfg' [Conf]
+Hint: used config file '/nix/store/scsv40cmmnl6fz66972naxwsgzy7h70l-nim-unwrapped-2.2.8/nim/config/config.nims' [Conf]
+...........................................................................................................................................................
+CC: system/exceptions.nim
+CC: std/private/digitsutils.nim
+CC: std/assertions.nim
+CC: system/dollars.nim
+CC: std/syncio.nim
+CC: system.nim
+CC: parseutils.nim
+CC: math.nim
+CC: algorithm.nim
+CC: strutils.nim
+CC: pathnorm.nim
+CC: std/oserrors.nim
+CC: posix.nim
+CC: std/private/oscommon.nim
+CC: std/private/ospaths2.nim
+CC: times.nim
+CC: std/envvars.nim
+CC: std/cmdline.nim
+CC: os.nim
+CC: nativesockets.nim
+CC: hashes.nim
+CC: sets.nim
+CC: std/monotimes.nim
+CC: dynlib.nim
+CC: openssl.nim
+CC: ssl_certs.nim
+CC: net.nim
+CC: base64.nim
+CC: uri.nim
+CC: tables.nim
+CC: random.nim
+CC: httpcore.nim
+CC: streams.nim
+CC: asyncfutures.nim
+CC: asyncdispatch.nim
+CC: httpclient.nim
+CC: cmdfile.nim
+Hint:  [Link]
+Hint: mm: orc; threads: on; opt: none (DEBUG BUILD, `-d:release` generates faster code)
+77346 lines; 1.682s; 139.777MiB peakmem; proj: cmdfile; out: /Users/eveeifyeve/.cache/nim/cmdfile_d/cmdfile_027C264BF0FB561D22A764CE0977C933501590A7 [SuccessX]
+Hint: /Users/eveeifyeve/.cache/nim/cmdfile_d/cmdfile_027C264BF0FB561D22A764CE0977C933501590A7 [Exec]
 ```
-
-Is this related to skipping the wrapper args on arm macos? (i don't know why this was added in the first place...)
-Without the wrapper args it it's not getting the dynlib patch changes paths because it's not getting `define:nixbuild` from the config file that is set by NIX_CONFIG_PATH
-
-https://github.com/Eveeifyeve/nixpkgs/blob/965ee7621c21fb172685cf40002e828edf42d74c/pkgs/by-name/ni/nim/package.nix#L89-L105
