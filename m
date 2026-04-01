@@ -1,49 +1,38 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cardpeek: fix build with gcc15
-Date: Wed, 01 Apr 2026 18:05:08 +0000
-Message-ID: <505759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cardpeek: fix build with gcc15
+Date: Wed, 01 Apr 2026 18:05:09 +0000
+Message-ID: <505759.patch.586643fa3468@nixpkgs.nixlore.dev>
+In-Reply-To: <505759@nixpkgs.nixlore.dev>
+References: <505759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505759/commits/586643fa34689ff8df9edcd474a14409bda3376d
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/324209901
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505759
-base-commit: 6ebfbc38bdc6b22822a6f991f2d922306f33cfbc
+ pkgs/by-name/ca/cardpeek/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ca/cardpeek/package.nix b/pkgs/by-name/ca/cardpeek/package.nix
+index 6d10b364f128..895415be4780 100644
+--- a/pkgs/by-name/ca/cardpeek/package.nix
++++ b/pkgs/by-name/ca/cardpeek/package.nix
+@@ -25,7 +25,14 @@ stdenv.mkDerivation {
+     sha256 = "1ighpl7nvcvwnsd6r5h5n9p95kclwrq99hq7bry7s53yr57l6588";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postPatch = ''
++    # gcc15
++    substituteInPlace lua_nodes.c \
++      --replace-fail "ui_update(1)" "ui_update()"
++    substituteInPlace ui/gtk/gui_cardview.c \
++      --replace-fail "ui_update(0)" "ui_update()"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # replace xcode check and hard-coded PCSC framework path
+     substituteInPlace configure.ac \
+       --replace-fail 'if test ! -e "/Applications/Xcode.app/"; then' 'if test yes != yes; then' \
