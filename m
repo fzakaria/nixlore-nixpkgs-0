@@ -1,23 +1,18 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
-Date: Wed, 01 Apr 2026 19:56:05 +0000
-Message-ID: <505221.c4172617604@nixpkgs.nixlore.dev>
-In-Reply-To: <505221@nixpkgs.nixlore.dev>
-References: <505221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjwt: 1.18.1 -> 3.3.2
+Date: Wed, 01 Apr 2026 20:02:19 +0000
+Message-ID: <505488.c4172649540@nixpkgs.nixlore.dev>
+In-Reply-To: <505488@nixpkgs.nixlore.dev>
+References: <505488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#issuecomment-4172617604
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505488#issuecomment-4172649540
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann thanks again for the earlier review!
+> I suggest adding `libjwt_1` as a separate version.
 
-> Initial question: Why not follow Stackage? We can just pin IHP to match for now. Updating to Stackage Nightly is planned.
-
-I've now changed the PR to only override the deps specifically for the IHP packages (structured similiar to the amazonka changes I did a while ago). It works, but it adds many overrides.
-
-I've checked how a switch to stackage nightly will impact this and it looks like it will only drop the `text-builder` override, the rest remains until the default hasql version is upgraded.
-
-Btw `postgresqlTestHook` didn't help because the tests use postgres via docker
+I won't add a version without the fix for CVE-2026-33996.
+EDIT: Never mind, that only applies to libjwt >= 3.0.0. So yes, I'll add `libjwt_1` when I get around to it.
