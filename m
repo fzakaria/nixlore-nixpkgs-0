@@ -1,27 +1,21 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
-Date: Thu, 02 Apr 2026 14:32:09 +0000
-Message-ID: <506018.rc3028427158@nixpkgs.nixlore.dev>
-In-Reply-To: <506018.patch.58e9cd46af3c@nixpkgs.nixlore.dev>
-References: <506018@nixpkgs.nixlore.dev> <506018.patch.58e9cd46af3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samrewritten: 20251229.1 -> 1.2.3
+Date: Thu, 02 Apr 2026 14:32:35 +0000
+Message-ID: <506021.r4051085786@nixpkgs.nixlore.dev>
+In-Reply-To: <506021@nixpkgs.nixlore.dev>
+References: <506021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#discussion_r3028427158
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506021#pullrequestreview-4051085786
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib
-> +    mv imgborders.so $out/lib/libimgborders.so
-> +
-> +    runHook postInstall
-> +  '';
+Approved.
 
-This should already be done automatically by CMake, no?
+built successfully, and tested functionality.
+
+lgtm
+
+Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
