@@ -1,12 +1,12 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.ruby-mine: 2025.3.4 -> 2026.1
-Date: Thu, 02 Apr 2026 23:31:12 +0000
-Message-ID: <506163.c4180997972@nixpkgs.nixlore.dev>
-In-Reply-To: <506163@nixpkgs.nixlore.dev>
-References: <506163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.webstorm: 2025.3.3 -> 2026.1
+Date: Thu, 02 Apr 2026 23:31:23 +0000
+Message-ID: <506164.c4180998417@nixpkgs.nixlore.dev>
+In-Reply-To: <506164@nixpkgs.nixlore.dev>
+References: <506164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506163#issuecomment-4180997972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506164#issuecomment-4180998417
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 506163`
-Commit: [`d8b43590aa448dea43aca049c3b5ba0e0f9b4dae`](https://github.com/NixOS/nixpkgs/commit/d8b43590aa448dea43aca049c3b5ba0e0f9b4dae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8b43590aa448dea43aca049c3b5ba0e0f9b4dae..pull/506163/head))
-Merge: [`c65f062db53f5e8263a16b1938130b132e34708b`](https://github.com/NixOS/nixpkgs/commit/c65f062db53f5e8263a16b1938130b132e34708b)
+Command: `nixpkgs-review pr 506164`
+Commit: [`42a6c5933ef6f7c8684a3e82b6d89e7d0d9b8413`](https://github.com/NixOS/nixpkgs/commit/42a6c5933ef6f7c8684a3e82b6d89e7d0d9b8413) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42a6c5933ef6f7c8684a3e82b6d89e7d0d9b8413..pull/506164/head))
+Merge: [`e098b136404a9998ff38cd578ffc10e9e31deac5`](https://github.com/NixOS/nixpkgs/commit/e098b136404a9998ff38cd578ffc10e9e31deac5)
 
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23926510439
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23926514327
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- jetbrains.ruby-mine
+- jetbrains.webstorm
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- jetbrains.ruby-mine
+- jetbrains.webstorm
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- jetbrains.ruby-mine
+- jetbrains.webstorm
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- jetbrains.ruby-mine
+- jetbrains.webstorm
