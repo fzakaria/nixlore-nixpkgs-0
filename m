@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.curses: 1.0.11 -> 1.0.12
-Date: Thu, 02 Apr 2026 04:22:44 +0000
-Message-ID: <505882.r4048269181@nixpkgs.nixlore.dev>
-In-Reply-To: <505882@nixpkgs.nixlore.dev>
-References: <505882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.4 -> 2.1.5
+Date: Thu, 02 Apr 2026 04:30:22 +0000
+Message-ID: <505877.r4048286434@nixpkgs.nixlore.dev>
+In-Reply-To: <505877@nixpkgs.nixlore.dev>
+References: <505877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505882#pullrequestreview-4048269181
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505877#pullrequestreview-4048286434
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This PR is SPAM.
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
