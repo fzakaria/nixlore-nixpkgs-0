@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hooky: init at 1.0.3
-Date: Wed, 01 Apr 2026 06:48:14 +0000
-Message-ID: <493902.merged.1775026094@nixpkgs.nixlore.dev>
-In-Reply-To: <493902@nixpkgs.nixlore.dev>
-References: <493902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-php-only: 0.24.2-unstable-2025-11-24 -> 0.24.2-unstable-2026-03-19
+Date: Thu, 02 Apr 2026 08:36:45 +0000
+Message-ID: <493966.c4175621055@nixpkgs.nixlore.dev>
+In-Reply-To: <493966@nixpkgs.nixlore.dev>
+References: <493966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493902
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493966#issuecomment-4175621055
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 278ed24e464afac7d3c7198ec622c22934f7df55.
+@NixOS/nixpkgs-merge-bot merge
