@@ -1,65 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nikolaiser" <nikolaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gguf: 8292 -> 8545
-Date: Wed, 01 Apr 2026 23:04:01 +0000
-Message-ID: <503904.c4173470086@nixpkgs.nixlore.dev>
-In-Reply-To: <503904@nixpkgs.nixlore.dev>
-References: <503904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-scala: 0.5.0 -> 0.5.1
+Date: Thu, 02 Apr 2026 05:10:02 +0000
+Message-ID: <503829.r4048395666@nixpkgs.nixlore.dev>
+In-Reply-To: <503829@nixpkgs.nixlore.dev>
+References: <503829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503904#issuecomment-4173470086
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503829#pullrequestreview-4048395666
+X-GitHub-Login: nikolaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503904`
-Commit: `aff243e0199dc08a2d47e12dde461b618e2e4add`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.gguf
-- python313Packages.gguf.dist
-- python314Packages.gguf
-- python314Packages.gguf.dist
-
----
-
-Error logs: `x86_64-linux`
-
-vllm
-<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 370, in run
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
-    _build_ext.run(self)
-    ~~~~~~~~~~~~~~^^^^^^
-  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
-    self.build_extensions()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
-  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=8&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+Reviewed-by: nikolaiser <nikolaiser@users.noreply.github.com>
