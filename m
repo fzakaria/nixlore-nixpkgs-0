@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.pandoc: build with -f+embed_data_files
-Date: Thu, 02 Apr 2026 12:14:58 +0000
-Message-ID: <505790.c4177389119@nixpkgs.nixlore.dev>
-In-Reply-To: <505790@nixpkgs.nixlore.dev>
-References: <505790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
+Date: Thu, 02 Apr 2026 12:18:34 +0000
+Message-ID: <505658.rc3027706689@nixpkgs.nixlore.dev>
+In-Reply-To: <505658.rc3026878163@nixpkgs.nixlore.dev>
+References: <505658@nixpkgs.nixlore.dev> <505658.rc3026878163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505790#issuecomment-4177389119
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#discussion_r3027706689
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks fine at a glace. We probably can set `enableSeparateDataOutput = false` to avoid unused data in runtime dependencies.
+> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
+> @@ -51,20 +58,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>    passthru = {
+>      updateScript = nix-update-script { };
+>    };
+>  
+>    meta = {
+>      homepage = "https://github.com/zdharma-continuum/zinit";
+>      description = "Flexible zsh plugin manager";
+> +    changelog = "https://github.com/zdharma-continuum/zinit/blob/v${finalAttrs.version}/doc/CHANGELOG.md";
 
-Good idea, done. Still unnecessarily installed data files unfortunately, but not much you can do.
-
-
-
-> Edit: Shouldn't it rather go into configuration-common.nix?
-
-No, the initial descriptions don't really correspond to how these files are used nowadays, we should probably fix that.
+Thanks, actually way smarter this way!
