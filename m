@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] utfcpp: make it an alias to utf8cpp
-Date: Thu, 02 Apr 2026 19:16:57 +0000
-Message-ID: <506096.r4052697908@nixpkgs.nixlore.dev>
-In-Reply-To: <506096@nixpkgs.nixlore.dev>
-References: <506096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.silenceAliasWarnings: add nixpkgs config option to silence warnings from aliases
+Date: Thu, 02 Apr 2026 19:23:36 +0000
+Message-ID: <506065.r4052727236@nixpkgs.nixlore.dev>
+In-Reply-To: <506065@nixpkgs.nixlore.dev>
+References: <506065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506096#pullrequestreview-4052697908
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506065#pullrequestreview-4052727236
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1824 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Changes requested.
+
+I think this goes in the wrong direction. I welcome warnings when there's something that needs attention, and they're actionable. This feels like sweeping the problem under the rug/giving the end user more technical debt.
