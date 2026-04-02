@@ -1,33 +1,31 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Thu, 02 Apr 2026 01:02:01 +0000
-Message-ID: <503451.rc3025368846@nixpkgs.nixlore.dev>
-In-Reply-To: <503451.r4047820894@nixpkgs.nixlore.dev>
-References: <503451@nixpkgs.nixlore.dev> <503451.r4047820894@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 01:02:58 +0000
+Message-ID: <503451.rc3025370932@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3025368846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3025370932
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix b/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix
-> @@ -0,0 +1,129 @@
+> diff --git a/pkgs/by-name/bi/bitwig-studio6/package.nix b/pkgs/by-name/bi/bitwig-studio6/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  version = "6.0";
+> +  bubblewrap,
+> +  writeShellScript,
+> +  makeBinaryWrapper,
+> +  bitwig-studio6-unwrapped,
+> +}:
 > +
-> +  src = fetchurl {
-> +    name = "bitwig-studio-${finalAttrs.version}.deb";
-> +    url = "https://www.bitwig.com/dl/Bitwig%20Studio/${finalAttrs.version}/installer_linux/";
-> +    hash = "sha256-jrCTgaxfeWhfKwLeKLmqTQWS7RVbVnHqJ0InCipmm8k=";
-> +  };
-> +
+> +stdenvNoCC.mkDerivation {
+> +  inherit (bitwig-studio6-unwrapped) version;
 
 ```suggestion
-
-    strictDeps = true;
-
+  inherit (bitwig-studio6-unwrapped) version meta;
 ```
 
-I think you removed this by accident.
+You should probably also inherit `meta` here.
