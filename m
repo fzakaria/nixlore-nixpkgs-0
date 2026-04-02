@@ -1,85 +1,29 @@
-From: "comonad" <comonad@a-stable.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.tikv-client: init at 0.0.4
-Date: Thu, 02 Apr 2026 16:07:24 +0000
-Message-ID: <506052.patch.8f33b3b3399c@nixpkgs.nixlore.dev>
-In-Reply-To: <506052@nixpkgs.nixlore.dev>
-References: <506052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.11.3 -> 0.11.4
+Date: Thu, 02 Apr 2026 16:09:49 +0000
+Message-ID: <506010.c4178926742@nixpkgs.nixlore.dev>
+In-Reply-To: <506010@nixpkgs.nixlore.dev>
+References: <506010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506052/commits/8f33b3b3399c51d51d49326cdde1456d681db65e
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506010#issuecomment-4178926742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tikv-client/default.nix    | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/tikv-client/default.nix
+@pilz0 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/tikv-client/default.nix b/pkgs/development/python-modules/tikv-client/default.nix
-new file mode 100644
-index 000000000000..ada798305b48
---- /dev/null
-+++ b/pkgs/development/python-modules/tikv-client/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "tikv-client";
-+  version = "0.0.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tikv";
-+    repo = "client-py";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/Q8fuGBaPpLpGRIHcIfAKtk0d03HW34LBgWvLRzlyIU=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-HC1KUg3r6nX2PhetPUKFduERTNKgG5dxsxi1sDOmDsE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  env = {
-+    RUSTC_BOOTSTRAP = true;
-+    OPENSSL_NO_VENDOR = true;
-+  };
-+
-+  meta = {
-+    description = "TiKV client in Python, supporting both synchronous and asynchronous API";
-+    maintainers = [ lib.maintainers.definfo ];
-+    license = lib.licenses.asl20;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62f1694ede0a..e88f147eee97 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19295,6 +19295,8 @@ self: super: with self; {
- 
-   tiktoken = callPackage ../development/python-modules/tiktoken { };
- 
-+  tikv-client = callPackage ../development/python-modules/tikv-client { };
-+
-   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
- 
-   tilequant = callPackage ../development/python-modules/tilequant { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: pilz0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pilz0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
