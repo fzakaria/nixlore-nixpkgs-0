@@ -1,10 +1,10 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.ruby-mine: 2025.3.4 -> 2026.1
+Subject: [PATCH 0/1] jetbrains.webstorm: 2025.3.3 -> 2026.1
 Date: Thu, 02 Apr 2026 23:19:14 +0000
-Message-ID: <506163@nixpkgs.nixlore.dev>
+Message-ID: <506164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506164
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,5 +44,5 @@ Untested.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506163
+GitHub: https://github.com/NixOS/nixpkgs/pull/506164
 base-commit: 306d3438ad768b4056c4f1a21a53742695016649
