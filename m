@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yolink-api: 0.6.3 -> 0.6.4
-Date: Thu, 02 Apr 2026 09:13:15 +0000
-Message-ID: <505795.merged.1775121195@nixpkgs.nixlore.dev>
-In-Reply-To: <505795@nixpkgs.nixlore.dev>
-References: <505795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skl2onnx: 1.19.1 -> 1.20.0
+Date: Thu, 02 Apr 2026 09:13:53 +0000
+Message-ID: <505944.c4175835087@nixpkgs.nixlore.dev>
+In-Reply-To: <505944@nixpkgs.nixlore.dev>
+References: <505944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505944#issuecomment-4175835087
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1a25f2175c06a19bbd0a293267c5f79dc00bf55.
+https://github.com/NixOS/nixpkgs/pull/505958
