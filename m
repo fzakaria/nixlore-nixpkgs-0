@@ -1,28 +1,28 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mcp-server-git: init at 2026.1.26
-Date: Thu, 02 Apr 2026 19:35:25 +0000
-Message-ID: <506102.patch.ef9aa3ae88f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] mcp-server-time: init at 2026.1.26
+Date: Thu, 02 Apr 2026 19:35:26 +0000
+Message-ID: <506102.patch.14a7c47d41aa@nixpkgs.nixlore.dev>
 In-Reply-To: <506102@nixpkgs.nixlore.dev>
 References: <506102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/ef9aa3ae88f3c2dc3a2b99d0f9c19166d06c7ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/14a7c47d41aa628b42366af9eefe18274f37b71c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mc/mcp-server-git/package.nix | 47 ++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcp-server-git/package.nix
+ pkgs/by-name/mc/mcp-server-time/package.nix | 48 +++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-server-time/package.nix
 
-diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
+diff --git a/pkgs/by-name/mc/mcp-server-time/package.nix b/pkgs/by-name/mc/mcp-server-time/package.nix
 new file mode 100644
-index 000000000000..f5f78899a692
+index 000000000000..0739e45953e3
 --- /dev/null
-+++ b/pkgs/by-name/mc/mcp-server-git/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/mc/mcp-server-time/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  python3Packages,
@@ -30,7 +30,7 @@ index 000000000000..f5f78899a692
 +}:
 +
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "mcp-server-git";
++  pname = "mcp-server-time";
 +  version = "2026.1.26";
 +  pyproject = true;
 +
@@ -41,28 +41,29 @@ index 000000000000..f5f78899a692
 +    hash = "sha256-uULXUEHFZpYm/fmF6PkOFCxS+B+0q3dMveLG+3JHrhk=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/src/git/";
++  sourceRoot = "${finalAttrs.src.name}/src/time/";
 +
 +  build-system = with python3Packages; [
 +    hatchling
 +  ];
 +
 +  dependencies = with python3Packages; [
-+    click
-+    gitpython
 +    mcp
 +    pydantic
++    tzdata
++    tzlocal
 +  ];
 +
 +  nativeCheckInputs = with python3Packages; [
++    freezegun
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "mcp_server_git" ];
++  pythonImportsCheck = [ "mcp_server_time" ];
 +
 +  meta = {
 +    changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
-+    description = "Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs";
++    description = "Model Context Protocol server providing tools for time queries and timezone conversions for LLMs";
 +    homepage = "https://github.com/modelcontextprotocol/servers";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
