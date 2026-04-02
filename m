@@ -1,17 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprgrass: 0.8.2-unstable-2025-10-08 -> 0.54.2
-Date: Thu, 02 Apr 2026 19:02:18 +0000
-Message-ID: <502329.c4179893039@nixpkgs.nixlore.dev>
-In-Reply-To: <502329@nixpkgs.nixlore.dev>
-References: <502329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
+Date: Thu, 02 Apr 2026 19:02:56 +0000
+Message-ID: <502388.r4052614309@nixpkgs.nixlore.dev>
+In-Reply-To: <502388@nixpkgs.nixlore.dev>
+References: <502388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502329#issuecomment-4179893039
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#pullrequestreview-4052614309
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I open a new PR with all the changes in one commit or is there something else I should do?
+Approved.
 
-You can just squash the commits into one.
+I tested the package + module end-to-end on `x86_64-linux` with Home Assistant, `services.matter-server`, a home-assistant ZBT-1 dongle, and an ikea timmerflotte temperature sensor, everything is still working great.  Thanks for reviving the PR.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
