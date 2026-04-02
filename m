@@ -1,17 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 02:59:52 +0000
-Message-ID: <505874.r4048080061@nixpkgs.nixlore.dev>
-In-Reply-To: <505874@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev>
+Subject: Re: cosmic-comp: incorrect version reported
+Date: Thu, 02 Apr 2026 03:10:32 +0000
+Message-ID: <505768.c4174335399@nixpkgs.nixlore.dev>
+In-Reply-To: <505768@nixpkgs.nixlore.dev>
+References: <505768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#pullrequestreview-4048080061
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505768#issuecomment-4174335399
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
+Fair enough. Has it been reported upstream yet?
