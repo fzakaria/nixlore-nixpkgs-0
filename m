@@ -1,83 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "glenernstrom" <glenernstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-{*}: init at 2026.1.26
-Date: Thu, 02 Apr 2026 21:48:56 +0000
-Message-ID: <506102.c4180672979@nixpkgs.nixlore.dev>
-In-Reply-To: <506102@nixpkgs.nixlore.dev>
-References: <506102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-weather: 49.0 -> 50.0
+Date: Thu, 02 Apr 2026 21:50:22 +0000
+Message-ID: <506137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102#issuecomment-4180672979
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506137
+X-GitHub-Login: glenernstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+<!--
+^ Please summarise the changes you have done and explain why they are necessary here ^
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+gnome-weather: 49.0 -> 50.0
 
-Command: `nixpkgs-review pr 506102`
-Commit: [`14a7c47d41aa628b42366af9eefe18274f37b71c`](https://github.com/NixOS/nixpkgs/commit/14a7c47d41aa628b42366af9eefe18274f37b71c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14a7c47d41aa628b42366af9eefe18274f37b71c..pull/506102/head))
-Merge: [`97be508ce591ebc670b987fadf8b1e654513203e`](https://github.com/NixOS/nixpkgs/commit/97be508ce591ebc670b987fadf8b1e654513203e)
+Version bump to latest GNOME 50 release.
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23921900391
+## Things done
 
----
-### `x86_64-linux`
+Tested:
+- nix build .#gnome-weather
+- Application launches successfully
 
-  :white_check_mark: 9 packages built:
-
-- mcp-server-fetch
-- mcp-server-fetch.dist
-- mcp-server-filesystem
-- mcp-server-git
-- mcp-server-git.dist
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-time
-- mcp-server-time.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- mcp-server-fetch
-- mcp-server-fetch.dist
-- mcp-server-filesystem
-- mcp-server-git
-- mcp-server-git.dist
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-time
-- mcp-server-time.dist
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- mcp-server-fetch
-- mcp-server-fetch.dist
-- mcp-server-filesystem
-- mcp-server-git
-- mcp-server-git.dist
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-time
-- mcp-server-time.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- mcp-server-fetch
-- mcp-server-fetch.dist
-- mcp-server-filesystem
-- mcp-server-git
-- mcp-server-git.dist
-- mcp-server-memory
-- mcp-server-sequential-thinking
-- mcp-server-time
-- mcp-server-time.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/506137
+base-commit: e0c4b2c8dbc3a99b63d44a395b6e3e39ed80e276
