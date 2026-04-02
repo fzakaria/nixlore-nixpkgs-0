@@ -1,50 +1,60 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "LeGarbage" <LeGarbage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ml-dtypes: include upstream patch for numpy 2.4.3
-Date: Thu, 02 Apr 2026 03:17:27 +0000
-Message-ID: <505893.patch.973d6242fb7e@nixpkgs.nixlore.dev>
-In-Reply-To: <505893@nixpkgs.nixlore.dev>
-References: <505893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_neovide_0.15.2_=E2=86=92_0.16.0?=
+Date: Thu, 02 Apr 2026 03:27:15 +0000
+Message-ID: <505894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505893/commits/973d6242fb7ebec71c0d948436be00f85bdf63cc
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505894
+X-GitHub-Login: LeGarbage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Numpy 2.4.3 (currently present on staging) changes the float equality
-semantics for NaN-equivalence, which breaks ml_dtypes' tests. We
-include an upstream commit to fix this:
-https://github.com/jax-ml/ml_dtypes/commit/04c4dc8b23720d9d92f3cc849ffc387d5798db84
----
- pkgs/development/python-modules/ml-dtypes/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
-index fb7f135e6462..a7a8b8cdef9b 100644
---- a/pkgs/development/python-modules/ml-dtypes/default.nix
-+++ b/pkgs/development/python-modules/ml-dtypes/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   # build-system
-   setuptools,
-@@ -30,6 +31,15 @@ buildPythonPackage rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # Fix tests for numpy 2.4.3, which changed the way testing assertions
-+    # handle behaviors with NaN equivalence on the custom numeric types.
-+    (fetchpatch2 {
-+      url = "https://github.com/jax-ml/ml_dtypes/commit/04c4dc8b23720d9d92f3cc849ffc387d5798db84.patch?full_index=1";
-+      hash = "sha256-jqqiDYcHq58JxSqtHfXcNWFbMFhvufqafDPHmORe6F0=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools~=" "setuptools>="
+- Unstable (26.05)
+
+### Package name
+
+neovide
+
+### Upstream version
+
+0.16.0
+
+### Nixpkgs version
+
+0.15.2
+
+### Changelog
+
+https://github.com/neovide/neovide/releases/tag/0.16.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ck3d
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505894
