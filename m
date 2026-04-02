@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Extract xiso init
-Date: Thu, 02 Apr 2026 18:47:25 +0000
-Message-ID: <504292.c4179801013@nixpkgs.nixlore.dev>
-In-Reply-To: <504292@nixpkgs.nixlore.dev>
-References: <504292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
+Date: Thu, 02 Apr 2026 19:23:32 +0000
+Message-ID: <504260.c4180000361@nixpkgs.nixlore.dev>
+In-Reply-To: <504260@nixpkgs.nixlore.dev>
+References: <504260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292#issuecomment-4179801013
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4180000361
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nah, bring those tests back (i already admitted i mistook it for a different builder)
+Updated this PR to Gridix 3.4.0.\n\n- refreshed  and \n- verified locally with \n- the build completed successfully and ran the package test suite during \n\nAUR/Homebrew and the upstream GitHub release have already been updated as well.
