@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docstrfmt: 1.11.0 -> 2.0.2
-Date: Thu, 02 Apr 2026 19:20:23 +0000
-Message-ID: <505862.c4179985680@nixpkgs.nixlore.dev>
-In-Reply-To: <505862@nixpkgs.nixlore.dev>
-References: <505862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.11.3 -> 3.11.4
+Date: Thu, 02 Apr 2026 19:34:20 +0000
+Message-ID: <506005.r4052776829@nixpkgs.nixlore.dev>
+In-Reply-To: <506005@nixpkgs.nixlore.dev>
+References: <506005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505862#issuecomment-4179985680
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506005#pullrequestreview-4052776829
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's give upstream a day or two to reply to https://github.com/LilSpazJoekp/docstrfmt/issues/186 and then merge this.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
