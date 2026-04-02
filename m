@@ -1,15 +1,15 @@
-From: "backspace-phill" <backspace-phill@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcrl2: fixed darwin build
-Date: Thu, 02 Apr 2026 12:07:44 +0000
-Message-ID: <499239.c4177301098@nixpkgs.nixlore.dev>
-In-Reply-To: <499239@nixpkgs.nixlore.dev>
-References: <499239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-scala: 0.24.0 -> 0.25.0
+Date: Thu, 02 Apr 2026 15:13:35 +0000
+Message-ID: <499229.merged.1775142815@nixpkgs.nixlore.dev>
+In-Reply-To: <499229@nixpkgs.nixlore.dev>
+References: <499229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499239#issuecomment-4177301098
-X-GitHub-Login: backspace-phill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499229
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found out I forgot to add a Wrapper to run the executable from the terminal on macOS
+Merged into master as 884074d72eb94e3431c1f41b9bf6624a9508c46d.
