@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-audit-log: 0.4.0 -> 0.6.0
-Date: Thu, 02 Apr 2026 12:13:14 +0000
-Message-ID: <505997.patch.e3476e0aae98@nixpkgs.nixlore.dev>
-In-Reply-To: <505997@nixpkgs.nixlore.dev>
-References: <505997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: cleanup build files
+Date: Thu, 02 Apr 2026 12:13:24 +0000
+Message-ID: <505975.rc3027683935@nixpkgs.nixlore.dev>
+In-Reply-To: <505975.rc3027569122@nixpkgs.nixlore.dev>
+References: <505975@nixpkgs.nixlore.dev> <505975.rc3027569122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505997/commits/e3476e0aae988ce076e78bbc0fd394c0fd72f404
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505975#discussion_r3027683935
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-audit-log/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
+> @@ -36,6 +36,11 @@ vimUtils.buildVimPlugin rec {
+>      ln -s ${stdenv.cc.cc.lib}/lib/libgomp.so.1 $out/libgomp.so.1
+>    '';
+>  
+> +  # Cleanup
+> +  preCheck = ''
 
-diff --git a/pkgs/development/python-modules/google-cloud-audit-log/default.nix b/pkgs/development/python-modules/google-cloud-audit-log/default.nix
-index 6134320bad67..8ee44699de64 100644
---- a/pkgs/development/python-modules/google-cloud-audit-log/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-audit-log/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-audit-log";
--  version = "0.4.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_audit_log";
-     inherit version;
--    hash = "sha256-hGfU3MqfPmFgUgwk1xWS5J6HSDjxdHYicuwQ55ULb+s=";
-+    hash = "sha256-TdNDaDwLsxGH6+80JoA/ExWelQ++o/5gqGSFXP7ZWbg=";
-   };
- 
-   build-system = [ setuptools ];
+Even though `checkPhase` is empty here, I think clearing temp files before running tests is a good preemptive measure to prevent environment contamination. But placing it in `preInstall` is also ok.
