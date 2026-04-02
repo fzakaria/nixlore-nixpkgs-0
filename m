@@ -1,46 +1,96 @@
-From: "nomadium" <nomadium@users.noreply.github.com>
+From: "Miguel Landaeta" <miguel@miguel.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcpucycles: 20250925 -> 20260105
-Date: Thu, 02 Apr 2026 22:16:18 +0000
-Message-ID: <506147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcpucycles: 20250925 -> 20260105
+Date: Thu, 02 Apr 2026 22:16:19 +0000
+Message-ID: <506147.patch.31f9ceaa93a0@nixpkgs.nixlore.dev>
+In-Reply-To: <506147@nixpkgs.nixlore.dev>
+References: <506147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506147/commits/31f9ceaa93a0fb0da068667515e43715bf21b30b
 X-GitHub-Login: nomadium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506147
-base-commit: 7ecba42c989cdfb96d34749451b5d2c2b4271763
+ .../environment-variable-tools.patch          | 27 +++++++++----------
+ pkgs/by-name/li/libcpucycles/package.nix      |  4 +--
+ 2 files changed, 14 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch b/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
+index b194e68c06b7..a757cc125ced 100644
+--- a/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
++++ b/pkgs/by-name/li/libcpucycles/environment-variable-tools.patch
+@@ -2,31 +2,27 @@ diff --git a/configure b/configure
+ index 87d5c14..5e2a1a4 100755
+ --- a/configure
+ +++ b/configure
+-@@ -112,21 +112,26 @@ def compilerversion(c):
++@@ -120,21 +120,25 @@ def compilerversion(c):
+    except:
+      pass
+  
+ -firstcompiler = None
+--
+++if c := os.getenv("CC"):
+++  firstcompiler = c
+++  print('using default compiler %s' % c)
+++else:
+++  firstcompiler = None
++ 
+ -with open('compilers/default') as f:
+ -  for c in f.readlines():
+ -    c = c.strip()
+ -    cv = compilerversion(c)
+ -    if cv == None:
+--      print('skipping default compiler %s' % c)
++-      log('skipping default compiler %s' % c)
+ -      continue
+--    print('using default compiler %s' % c)
++-    log('using default compiler %s' % c)
+ -    firstcompiler = c
+ -    break
+--
+--if firstcompiler is None:
+--  raise ValueError('did not find a working compiler')
+-+if c := os.getenv("CC"):
+-+  firstcompiler = c
+-+  print('using default compiler %s' % c)
+-+else:
+-+  firstcompiler = None
+-+
+ +  with open('compilers/default') as f:
+ +    for c in f.readlines():
+ +      c = c.strip()
+@@ -37,10 +33,11 @@ index 87d5c14..5e2a1a4 100755
+ +      print('using default compiler %s' % c)
+ +      firstcompiler = c
+ +      break
+-+
++ 
++-if firstcompiler is None:
++-  raise ValueError('did not find a working compiler')
+ +  if firstcompiler is None:
+ +    raise ValueError('did not find a working compiler')
+-+
+  
+  with open('build/%s/scripts/compiledefault' % host,'w') as f:
+    f.write('#!/bin/sh\n')
+diff --git a/pkgs/by-name/li/libcpucycles/package.nix b/pkgs/by-name/li/libcpucycles/package.nix
+index fc1a46d76d8d..ae3dd8327edb 100644
+--- a/pkgs/by-name/li/libcpucycles/package.nix
++++ b/pkgs/by-name/li/libcpucycles/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcpucycles";
+-  version = "20250925";
++  version = "20260105";
+ 
+   src = fetchzip {
+     url = "https://cpucycles.cr.yp.to/libcpucycles-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-hYHNTuohYztLJJonm9wAkx/wlINWfgX8eL2m31xBuwM=";
++    hash = "sha256-hWmMLBadM/E/kF8D/cTjU+G0f2HTkZQlKoIWsgzAFj0=";
+   };
+ 
+   patches = [ ./environment-variable-tools.patch ];
