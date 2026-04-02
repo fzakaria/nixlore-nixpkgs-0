@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
-Date: Thu, 02 Apr 2026 19:29:51 +0000
-Message-ID: <501334.rc3029933793@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 19:36:57 +0000
+Message-ID: <501334.rc3029965364@nixpkgs.nixlore.dev>
 In-Reply-To: <501334.rc3029587880@nixpkgs.nixlore.dev>
 References: <501334@nixpkgs.nixlore.dev> <501334.rc3029587880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#discussion_r3029933793
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#discussion_r3029965364
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "out"
 > +    "bin"
 
-> In my case, I'm actually shipping build artifacts separately from the thing that runs them, similar to generating a container, so it does make a difference.
-
-I can see your point. Actually, "bin" is a default in "outputsToInstall". You can keep the bin split.
+Ok. I'll add it back, but I'm willing to drop it if you prefer. I think `dev` might not be in the default `outputsToInstall` though. Should we add it so that users get compilers when they install `mpich` to a profile?
