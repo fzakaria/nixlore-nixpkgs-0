@@ -1,57 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] klipper-{firmware,flash}: update simulator configs
-Date: Thu, 02 Apr 2026 15:45:39 +0000
-Message-ID: <506045.patch.af1a75d97cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <506045@nixpkgs.nixlore.dev>
-References: <506045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernix: 0.2.0-unstable-2021-11-16 -> 0.3.1
+Date: Thu, 02 Apr 2026 15:45:47 +0000
+Message-ID: <506046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506045/commits/af1a75d97cfe1a7f8e582d6ef7ef65911f2d0025
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506046
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kl/klipper-firmware/simulator.cfg | 3 +++
- pkgs/by-name/kl/klipper-flash/simulator.cfg    | 3 +++
- 2 files changed, 6 insertions(+)
+License was changed to Apache 2.0, and no need for patches anymore
 
-diff --git a/pkgs/by-name/kl/klipper-firmware/simulator.cfg b/pkgs/by-name/kl/klipper-firmware/simulator.cfg
-index adabf7f95afc..f6adc8a60c8d 100644
---- a/pkgs/by-name/kl/klipper-firmware/simulator.cfg
-+++ b/pkgs/by-name/kl/klipper-firmware/simulator.cfg
-@@ -30,11 +30,14 @@ CONFIG_WANT_ST7920=y
- CONFIG_WANT_HD44780=y
- CONFIG_WANT_ADXL345=y
- CONFIG_WANT_LIS2DW=y
-+CONFIG_WANT_BMI160=y
- CONFIG_WANT_THERMOCOUPLE=y
- CONFIG_WANT_HX71X=y
- CONFIG_WANT_ADS1220=y
- CONFIG_WANT_SENSOR_ANGLE=y
- CONFIG_NEED_SENSOR_BULK=y
-+CONFIG_WANT_TRIGGER_ANALOG=y
-+CONFIG_NEED_SOS_FILTER=y
- CONFIG_CANBUS_FREQUENCY=1000000
- CONFIG_INLINE_STEPPER_HACK=y
- CONFIG_HAVE_GPIO=y
-diff --git a/pkgs/by-name/kl/klipper-flash/simulator.cfg b/pkgs/by-name/kl/klipper-flash/simulator.cfg
-index adabf7f95afc..f6adc8a60c8d 100644
---- a/pkgs/by-name/kl/klipper-flash/simulator.cfg
-+++ b/pkgs/by-name/kl/klipper-flash/simulator.cfg
-@@ -30,11 +30,14 @@ CONFIG_WANT_ST7920=y
- CONFIG_WANT_HD44780=y
- CONFIG_WANT_ADXL345=y
- CONFIG_WANT_LIS2DW=y
-+CONFIG_WANT_BMI160=y
- CONFIG_WANT_THERMOCOUPLE=y
- CONFIG_WANT_HX71X=y
- CONFIG_WANT_ADS1220=y
- CONFIG_WANT_SENSOR_ANGLE=y
- CONFIG_NEED_SENSOR_BULK=y
-+CONFIG_WANT_TRIGGER_ANALOG=y
-+CONFIG_NEED_SOS_FILTER=y
- CONFIG_CANBUS_FREQUENCY=1000000
- CONFIG_INLINE_STEPPER_HACK=y
- CONFIG_HAVE_GPIO=y
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506046
+base-commit: 11789a6834bdd089d93e44894fa043671544af0e
