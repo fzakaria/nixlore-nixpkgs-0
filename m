@@ -1,22 +1,63 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] processing: Use jogl from nixpkgs
-Date: Wed, 01 Apr 2026 22:42:49 +0000
-Message-ID: <502018.rc3025016898@nixpkgs.nixlore.dev>
-In-Reply-To: <502018.rc3024902338@nixpkgs.nixlore.dev>
-References: <502018@nixpkgs.nixlore.dev> <502018.rc3024902338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyads: fix build failure; 3.5.1 -> 3.5.2
+Date: Thu, 02 Apr 2026 00:48:15 +0000
+Message-ID: <501815.c4173842829@nixpkgs.nixlore.dev>
+In-Reply-To: <501815@nixpkgs.nixlore.dev>
+References: <501815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502018#discussion_r3025016898
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501815#issuecomment-4173842829
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/processing/deps.json b/pkgs/by-name/pr/processing/deps.json
-> @@ -1127,10 +1071,6 @@
->     "jar": "sha256-jWPZLGbPlPtqixUoCQA51zQfoopQbx3xEytbS7St/dI=",
->     "pom": "sha256-/5OJLge2yN5cvikxonTv47vhrW5MHkiMhrbOU6zlwHk="
->    },
-> -  "org/jetbrains/skiko#skiko-awt-runtime-linux-arm64/0.8.18": {
+## `nixpkgs-review` result
 
-Right, thanks. I don't have an aarch64-linux system handy to verify, but those are the only "x64" entries.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 501815`
+Commit: [`d29cdbd3473796bed0d8852464cd6b1124cd3063`](https://github.com/NixOS/nixpkgs/commit/d29cdbd3473796bed0d8852464cd6b1124cd3063) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d29cdbd3473796bed0d8852464cd6b1124cd3063..pull/501815/head))
+Merge: [`d3de3fa082e30f9fef4cd4c53d69587038675c71`](https://github.com/NixOS/nixpkgs/commit/d3de3fa082e30f9fef4cd4c53d69587038675c71)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23877971432
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyads
+- python313Packages.pyads.dist
+- python314Packages.pyads
+- python314Packages.pyads.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyads
+- python313Packages.pyads.dist
+- python314Packages.pyads
+- python314Packages.pyads.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyads
+- python313Packages.pyads.dist
+- python314Packages.pyads
+- python314Packages.pyads.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyads
+- python313Packages.pyads.dist
+- python314Packages.pyads
+- python314Packages.pyads.dist
