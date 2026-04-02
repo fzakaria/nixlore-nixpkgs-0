@@ -1,19 +1,29 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: Add Krokiet .desktop, icon and metainfo
-Date: Wed, 01 Apr 2026 22:37:52 +0000
-Message-ID: <503126.r4047457751@nixpkgs.nixlore.dev>
-In-Reply-To: <503126@nixpkgs.nixlore.dev>
-References: <503126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
+Date: Thu, 02 Apr 2026 00:34:37 +0000
+Message-ID: <503451.rc3025304674@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.rc3019905150@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.rc3019905150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503126#pullrequestreview-4047457751
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3025304674
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix b/pkgs/by-name/bi/bitwig-studio6-unwrapped/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    libxcb-util
+> +    libxcb-wm
+> +    zlib
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  dontBuild = true;
 
-Already check that one is `io.github` and the other is `com.github`.  Looks good from my end.
+> Is this needed? Does it automatically skip?
 
-Reviewed-by: yanganto <yanganto@users.noreply.github.com>
+It does skip; I realize I wasn't checking for this properly at first. Thanks for the heads up! I removed those redundant lines and similar in `pkgs/by-name/bi/bitwig-studio6/package.nix` in the latest push.
