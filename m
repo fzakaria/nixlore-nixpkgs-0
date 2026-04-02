@@ -1,36 +1,55 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/77] nixos/release-notes: explain network-interfaces changes
-Date: Thu, 02 Apr 2026 13:19:04 +0000
-Message-ID: <506019.patch.1623fe233169@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/77] libiscsi: 1.20.0 -> 1.20.3
+Date: Thu, 02 Apr 2026 13:19:05 +0000
+Message-ID: <506019.patch.6ffb2e7e2015@nixpkgs.nixlore.dev>
 In-Reply-To: <506019@nixpkgs.nixlore.dev>
 References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/1623fe233169fc86917ee79b23710eaa6695d109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/6ffb2e7e2015d681d4457cda0a267121ab5ce2b9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2605.section.md | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/li/libiscsi/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index b6df37e26327..a98528159278 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -178,6 +178,13 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+diff --git a/pkgs/by-name/li/libiscsi/package.nix b/pkgs/by-name/li/libiscsi/package.nix
+index 7b8f5d74aea0..b6d93ee53bb2 100644
+--- a/pkgs/by-name/li/libiscsi/package.nix
++++ b/pkgs/by-name/li/libiscsi/package.nix
+@@ -7,13 +7,13 @@
  
-   Note for NetworkManager users: before these changes NetworkManager used to spawn its own wpa_supplicant daemon, but now it relies on `networking.wireless`. So, if you had `networking.wireless.enable = false` in your configuration, you should remove that line.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libiscsi";
+-  version = "1.20.0";
++  version = "1.20.3";
  
-+- Some implementation details of the NixOS network-interfaces module have been changed:
-+
-+  - In the "scripted" backend, `network-setup.service` has been removed and the network configuration services are now part of `network.target`, which is now directly pulled into `multi-user.target`.
-+  - Interface addresses, routes and default gateways are now configured asynchronously as soon as the underlying network devices become available (fixes issue [#154737](https://github.com/NixOS/nixpkgs/issues/154737)).
-+  - In both "networkd" and "scripted" backends, the configuration of name servers is now part of `network-local-commands.service` (fixes issue [#445496](https://github.com/NixOS/nixpkgs/issues/445496)).
-+  - The issue that resulted in a completely unconfigured network if both `resolvconf` was disabled and no default gateway configured, has also been fixed.
-+
- - `kratos` has been updated from 1.3.1 to [25.4.0](https://github.com/ory/kratos/releases/tag/v25.4.0). Upstream switched to a new versioning scheme (year.major.minor). Notable breaking changes:
+   src = fetchFromGitHub {
+     owner = "sahlberg";
+     repo = "libiscsi";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-idiK9JowKhGAk5F5qJ57X14Q2Y0TbIKRI02onzLPkas=";
++    sha256 = "sha256-ARajWZ5/LIfFNCdp3HvQiyhR455+sJNzUPbBrz/pZ7E=";
+   };
  
-   - The `migrate sql` CLI command is now `migrate sql up`
+   postPatch = ''
+@@ -24,8 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   env = lib.optionalAttrs (stdenv.hostPlatform.is32bit || stdenv.hostPlatform.isDarwin) {
+-    # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
+-    NIX_CFLAGS_COMPILE = "-Wno-error=format";
++    NIX_CFLAGS_COMPILE = toString [
++      # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
++      "-Wno-error=format"
++      # multithreading.c:257:16: error: 'sem_init' is deprecated [-Werror,-Wdeprecated-declarations]
++      "-Wno-error=deprecated-declarations"
++      # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
++      "-Wno-error=cast-align"
++    ];
+   };
+ 
+   meta = {
