@@ -1,30 +1,51 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 08:53:54 +0000
-Message-ID: <505874.c4175724600@nixpkgs.nixlore.dev>
-In-Reply-To: <505874@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feedr: 0.5.0 -> 0.7.0
+Date: Thu, 02 Apr 2026 08:54:12 +0000
+Message-ID: <505952.c4175726253@nixpkgs.nixlore.dev>
+In-Reply-To: <505952@nixpkgs.nixlore.dev>
+References: <505952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4175724600
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505952#issuecomment-4175726253
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think Copilot is correct here. This won't work. The `buildInput` attribute, as the name suggests, only specifies build dependencies. nix automatically figures out runtime dependencies by searching for store paths in the build result.
+## `nixpkgs-review` result
 
-You can use the following command to check the dependency of a package.
-```
-nix-store --query --references <nix store path>
-```
-The result I got for this PR:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-505874/logs]$ nix-store --query --references /nix/store/9g835hzhhb09fv4w11m1lhypb918pjba-ssh-tpm-agent-0.8.0
-/nix/store/2ly61i1c0ipwq73w2102lr6px5mlfsjb-iana-etc-20251215
-/nix/store/a6kd5v5x97jnyyzbmiild0m1ikn5yfmg-mailcap-2.1.54
-/nix/store/jms7zxzm7w1whczwny5m3gkgdjghmi2r-glibc-2.42-51
-/nix/store/bga5xf95jaypy385hvxm4h3yxl3m1566-openssl-3.6.1
-/nix/store/h15ranlgwagilr6ajd7ich6d896kf9zd-tzdata-2026a
-```
-You can read this [nixpills article](https://nixos.org/guides/nix-pills/09-automatic-runtime-dependencies.html) for more information.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505952`
+Commit: [`31cd0fc879f4594374c024d8c0208adef45512e6`](https://github.com/NixOS/nixpkgs/commit/31cd0fc879f4594374c024d8c0208adef45512e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31cd0fc879f4594374c024d8c0208adef45512e6..pull/505952/head))
+Merge: [`4ce9510ad653851b493c5fa3d7e145654e0defbf`](https://github.com/NixOS/nixpkgs/commit/4ce9510ad653851b493c5fa3d7e145654e0defbf)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23892032723
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feedr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feedr
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- feedr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- feedr
