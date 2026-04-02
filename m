@@ -1,17 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.5.1 -> 1.5.2
-Date: Thu, 02 Apr 2026 17:52:02 +0000
-Message-ID: <503332.c4179480128@nixpkgs.nixlore.dev>
-In-Reply-To: <503332@nixpkgs.nixlore.dev>
-References: <503332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owntracks-frontend: init at 2.15.3
+Date: Thu, 02 Apr 2026 19:11:15 +0000
+Message-ID: <503243.c4179936079@nixpkgs.nixlore.dev>
+In-Reply-To: <503243@nixpkgs.nixlore.dev>
+References: <503243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503332#issuecomment-4179480128
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503243#issuecomment-4179936079
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I need to do something else? :)
-
-Well, [version 1.5.3](https://github.com/CyberTimon/RapidRAW/releases/tag/v1.5.3) released yesterday... Seems like an easy update, so you might as well update this PR :)
+I removed the comment about configuration and cleaned up the commit history. Could you please take another look @phaer?
