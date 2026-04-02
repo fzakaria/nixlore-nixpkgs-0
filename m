@@ -1,29 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-{*}: init at 2026.1.26
-Date: Thu, 02 Apr 2026 19:52:51 +0000
-Message-ID: <506102.rc3030030804@nixpkgs.nixlore.dev>
-In-Reply-To: <506102.patch.14a7c47d41aa@nixpkgs.nixlore.dev>
-References: <506102@nixpkgs.nixlore.dev> <506102.patch.14a7c47d41aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keycloak: 26.5.6 -> 26.5.7
+Date: Thu, 02 Apr 2026 19:53:37 +0000
+Message-ID: <506094.merged.1775159617@nixpkgs.nixlore.dev>
+In-Reply-To: <506094@nixpkgs.nixlore.dev>
+References: <506094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102#discussion_r3030030804
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506094
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-server-time/package.nix b/pkgs/by-name/mc/mcp-server-time/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mcp_server_time" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
-> +    description = "A Model Context Protocol server providing tools for time queries and timezone conversions for LLMs";
-
-```suggestion
-    description = "Model Context Protocol server providing tools for time queries and timezone conversions for LLMs";
-```
+Merged into release-25.11 as df5618d8904b0318d75b381aa3b73bc86d262204.
