@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-ly: 0.9.9 -> 0.9.10
-Date: Thu, 02 Apr 2026 20:49:50 +0000
-Message-ID: <505871.c4180403739@nixpkgs.nixlore.dev>
-In-Reply-To: <505871@nixpkgs.nixlore.dev>
-References: <505871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
+Date: Thu, 02 Apr 2026 20:51:14 +0000
+Message-ID: <505874.c4180409666@nixpkgs.nixlore.dev>
+In-Reply-To: <505874@nixpkgs.nixlore.dev>
+References: <505874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505871#issuecomment-4180403739
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4180409666
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to wait for that commit to be in a release.
-
-Agree.
+Yet, /run/current-system/sw/bin/request-key doesn't exist on my system and I'm assuming on his too, so the kernel will try to call into userspace and fail and the program interprets that as keyutils don't exist.
