@@ -1,17 +1,15 @@
-From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
+From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1104.0 -> 2.1118.0
-Date: Tue, 31 Mar 2026 06:03:06 +0000
-Message-ID: <488090.r4034884478@nixpkgs.nixlore.dev>
-In-Reply-To: <488090@nixpkgs.nixlore.dev>
-References: <488090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] bookokrat: init at 0.3.5
+Date: Thu, 02 Apr 2026 05:10:04 +0000
+Message-ID: <488100.closed.1775106604@nixpkgs.nixlore.dev>
+In-Reply-To: <488100@nixpkgs.nixlore.dev>
+References: <488100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488090#pullrequestreview-4034884478
-X-GitHub-Login: joshgodsiff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488100
+X-GitHub-Login: ruiiiijiiiiang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: joshgodsiff <joshgodsiff@users.noreply.github.com>
+Closed without merging.
