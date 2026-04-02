@@ -1,50 +1,57 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] config.silenceAliasWarnings: add nixpkgs config option to silence warnings from aliases
-Date: Thu, 02 Apr 2026 17:06:03 +0000
-Message-ID: <506065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] config.silenceAliasWarnings: add nixpkgs config option to silence warnings from aliases
+Date: Thu, 02 Apr 2026 17:06:04 +0000
+Message-ID: <506065.patch.681d476e2fb0@nixpkgs.nixlore.dev>
+In-Reply-To: <506065@nixpkgs.nixlore.dev>
+References: <506065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506065/commits/681d476e2fb09b508ad6b4822fa711593e45eefc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 solves problem described in and thus resolves #493853
-
-does this need release notes?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506065
-base-commit: 4874b7845307b1dfb0cc993259344733a8172672
+ pkgs/top-level/aliases.nix |  4 +++-
+ pkgs/top-level/config.nix  | 11 +++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 616a7fb71c05..f5ae461446ba 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -223,7 +223,9 @@ let
+ 
+   warnAlias =
+     msg: v:
+-    if lib.isDerivation v then
++    if super.config.silenceAliasWarnings then
++      v
++    else if lib.isDerivation v then
+       lib.warnOnInstantiate msg v
+     else if lib.isAttrs v then
+       lib.mapAttrs (_: lib.warn msg) v
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index fc96145da851..87be56756557 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -221,6 +221,17 @@ let
+       '';
+     };
+ 
++    silenceAliasWarnings = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Silence warnings for aliases such as:
++        > warning: 'foo' has been renamed to/replaced by 'foo2'
++
++        Enabling this will remove all warnings made with `warnAlias` in `pkgs/top-level/aliases.nix`.
++      '';
++    };
++
+     allowUnfree = mkOption {
+       type = types.bool;
+       default = false;
