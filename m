@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "one-d-wide" <one-d-wide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ufbt: init at 0.2.6
-Date: Thu, 02 Apr 2026 12:00:47 +0000
-Message-ID: <504844.rc3027628261@nixpkgs.nixlore.dev>
-In-Reply-To: <504844.patch.dae51edc78c6@nixpkgs.nixlore.dev>
-References: <504844@nixpkgs.nixlore.dev> <504844.patch.dae51edc78c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc: fix pandoc server
+Date: Thu, 02 Apr 2026 12:44:25 +0000
+Message-ID: <505036.c4177611116@nixpkgs.nixlore.dev>
+In-Reply-To: <505036@nixpkgs.nixlore.dev>
+References: <505036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504844#discussion_r3027628261
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505036#issuecomment-4177611116
+X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uf/ufbt/ufbt-unwrapped.nix b/pkgs/by-name/uf/ufbt/ufbt-unwrapped.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "flipperdevices";
-> +    repo = "flipperzero-ufbt";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-PhuUzw/szzPakxgDf/7DYiL7reMGoFrG4CiOa2bBGd4=";
-
-```suggestion
-    hash = "sha256-PhuUzw/szzPakxgDf/7DYiL7reMGoFrG4CiOa2bBGd4=";
-```
+Closing in favor of #505790.
