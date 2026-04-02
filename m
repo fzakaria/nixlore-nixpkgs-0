@@ -1,15 +1,29 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.84.1 -> 0.85.0
-Date: Thu, 02 Apr 2026 10:39:11 +0000
-Message-ID: <505897.c4176288345@nixpkgs.nixlore.dev>
-In-Reply-To: <505897@nixpkgs.nixlore.dev>
-References: <505897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.7.5
+Date: Thu, 02 Apr 2026 10:39:38 +0000
+Message-ID: <505892.rc3027272053@nixpkgs.nixlore.dev>
+In-Reply-To: <505892.patch.1fce24e4051b@nixpkgs.nixlore.dev>
+References: <505892@nixpkgs.nixlore.dev> <505892.patch.1fce24e4051b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505897#issuecomment-4176288345
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505892#discussion_r3027272053
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "surge";
+> +  version = "v0.7.5";
+
+```suggestion
+  version = "0.7.5";
+```
