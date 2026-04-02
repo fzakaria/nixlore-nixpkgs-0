@@ -1,62 +1,59 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.datagrip: 2026.1 -> 2026.1.1
-Date: Thu, 02 Apr 2026 17:51:27 +0000
-Message-ID: <506070.patch.0410e5282f15@nixpkgs.nixlore.dev>
-In-Reply-To: <506070@nixpkgs.nixlore.dev>
-References: <506070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] engauge-digitizer: migrate to by-name, refactor
+Date: Thu, 02 Apr 2026 17:54:07 +0000
+Message-ID: <506071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506070/commits/0410e5282f153b2b2e690709d19ec3c6366ac05e
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506071
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/datagrip.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+This pull request refactors the packaging of `engauge-digitizer` to modernize its Nix packaging and improve maintainability. The package definition is moved to the `by-name` directory and updated to consistently use `libsForQt5` for all Qt5 dependencies, aligning with current best practices.
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/datagrip.nix b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-index bcb7c530099f..ee67d4f274f4 100644
---- a/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-@@ -12,20 +12,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.tar.gz";
--      hash = "sha256-iO08H4cMYVKx2p1iJsKqooC5YNGIjTbdqwnM98JC2W8=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.1.tar.gz";
-+      hash = "sha256-XX5Gh+wTep4EqW7pP1nBVtxmSpuYRFg7xK+AUV0qPt4=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1-aarch64.tar.gz";
--      hash = "sha256-8omllZC5WbYOsXsZ6JTVaDNh/QIyUVgmw3zBwY2nfkY=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.1-aarch64.tar.gz";
-+      hash = "sha256-B/0W4u41PUJzF1Lrpkq5I+ZFwTmszFjBTCZncwiNCi0=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.dmg";
--      hash = "sha256-UBKNSUVhzJ932Ja7rrugKzqlzxiE5Ynv91yDT6onCNM=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.1.dmg";
-+      hash = "sha256-NcfFMsdTIcsp4fd8PjchO+FdIYo3+Zy2nqrJPjsH5LQ=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1-aarch64.dmg";
--      hash = "sha256-V7ip2Er8bQL0feLvovF/rpJpCTYM/MhEywNax91F8Gk=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.1-aarch64.dmg";
-+      hash = "sha256-W5fpsJp9QlKaVTEoanOf0tbLhhka3OkI4pdQPsdUauU=";
-     };
-   };
-   # update-script-end: urls
-@@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "DataGrip";
- 
-   # update-script-start: version
--  version = "2026.1";
--  buildNumber = "261.22158.299";
-+  version = "2026.1.1";
-+  buildNumber = "261.22158.354";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+**Refactoring and Modernization:**
+
+* Moved and renamed the package definition from `pkgs/applications/science/math/engauge-digitizer/default.nix` to `pkgs/by-name/en/engauge-digitizer/package.nix` for better organization and discoverability.
+* Updated the package to use `libsForQt5` for all Qt5-related dependencies (`qtbase`, `qttools`, `poppler`, `qmake`, `wrapQtAppsHook`), ensuring consistency and compatibility with other Qt5 packages.
+* Adjusted environment variables to reference Qt5 libraries from `libsForQt5`, fixing include and library paths for `poppler` and `openjpeg`.
+* Refactored the derivation to use the new function argument style (`stdenv.mkDerivation (finalAttrs: { ... })`).
+
+**Package Set Integration:**
+
+* Removed the legacy `engauge-digitizer` entry from `all-packages.nix`, as the package is now provided via the `by-name` directory.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506071
+base-commit: 5c6966bdd57fe30e8d7c9db0290543700969bcff
