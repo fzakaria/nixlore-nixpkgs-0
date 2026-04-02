@@ -1,23 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 01:31:48 +0000
-Message-ID: <505874.rc3025431397@nixpkgs.nixlore.dev>
-In-Reply-To: <505874.patch.45d3b4607618@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev> <505874.patch.45d3b4607618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
+Date: Thu, 02 Apr 2026 01:32:08 +0000
+Message-ID: <505715.rc3025432146@nixpkgs.nixlore.dev>
+In-Reply-To: <505715@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#discussion_r3025431397
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025432146
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/ssh-tpm-agent/package.nix b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-> @@ -24,6 +25,7 @@ buildGoModule (finalAttrs: {
->  
->    buildInputs = [
->      openssl
-> +    keyutils
->    ];
+> diff --git a/pkgs/by-name/al/alt-tab-macos/0001-remove-trailing-commas-for-Swift-5.10-compatibility.patch b/pkgs/by-name/al/alt-tab-macos/0001-remove-trailing-commas-for-Swift-5.10-compatibility.patch
+> @@ -0,0 +1,22 @@
+> [...]
+> +--- a/src/ui/permission-window/PermissionsWindow.swift
+> ++++ b/src/ui/permission-window/PermissionsWindow.swift
+> +@@ -55,7 +55,7 @@ class PermissionsWindow: NSWindow {
+> +             NSLocalizedString("Accessibility", comment: ""),
+> +             NSLocalizedString("This permission is needed to focus windows after you release the shortcut", comment: ""),
+> +             NSLocalizedString("Open Accessibility Settings…", comment: ""),
+> +-            "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+> ++            "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
 
-Adding `keyutils` to `buildInputs` alone typically won’t make `keyctl` available at runtime for `ssh-tpm-agent` (the Go binary won’t reference the `keyutils` store path, and systemd/user shells may not have it on `PATH`). To actually fix the missing `keyctl` dependency, wrap `ssh-tpm-agent` (e.g., via `makeWrapper` + `postInstall` with `--prefix PATH : ${lib.makeBinPath [ keyutils ]}`) or otherwise ensure `keyutils` ends up in the runtime closure and `PATH`.
+NITPICK: for a simple patch, using `substituteInPlace` in the `postPatch` hook could be easier to maintain
