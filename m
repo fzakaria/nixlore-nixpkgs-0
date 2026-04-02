@@ -1,87 +1,78 @@
 From: "djmaxus" <44438314+djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] mpm-unwrapped: init at 2026.3
-Date: Thu, 02 Apr 2026 22:25:47 +0000
-Message-ID: <506150.patch.2c4d8b48c2cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] mpm: init at 2026.3
+Date: Thu, 02 Apr 2026 22:25:48 +0000
+Message-ID: <506150.patch.66e3eefa19cf@nixpkgs.nixlore.dev>
 In-Reply-To: <506150@nixpkgs.nixlore.dev>
 References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150/commits/2c4d8b48c2cc1f4a2dbc9f64ae9d5f04b2f41734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150/commits/66e3eefa19cf78177f1e017d95cdeb4574b35c59
 X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce MATLAB Package Manager:
-https://www.mathworks.com/products/mpm.html
----
- pkgs/by-name/mp/mpm-unwrapped/package.nix | 60 +++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/mp/mpm-unwrapped/package.nix
+Wrapped `pkgs.mpm-unwrapped` for NixOS with `buildFHSEnv`
+to work around dynamic linking issues.
 
-diff --git a/pkgs/by-name/mp/mpm-unwrapped/package.nix b/pkgs/by-name/mp/mpm-unwrapped/package.nix
+The executable provided by MathWorks for Linux platforms
+is a self-extracting binary.
+It contains a ZIP of binaries and many proprietary dynamic libraries
+that are not available in nixpkgs.
+On NixOS, it causes dynamic linking issues.
+
+https://nix.dev/guides/faq#how-to-run-non-nix-executables
+
+I tried to fix it with autoPatchelfHook
+on files extracted manually with binwalk,
+but again, I'd have to work around both the unclear self-extracting logic
+and who knows how many of their dynamic libraries.
+
+Instead, I decided to package the binary for Linux platforms
+as is but wrapped with buildFHSEnv.
+
+https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments
+---
+ pkgs/by-name/mp/mpm/package.nix | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpm/package.nix
+
+diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
 new file mode 100644
-index 000000000000..ae6907697011
+index 000000000000..d0d95864d99e
 --- /dev/null
-+++ b/pkgs/by-name/mp/mpm-unwrapped/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/mp/mpm/package.nix
+@@ -0,0 +1,33 @@
 +{
-+  stdenvNoCC,
-+  fetchurl,
++  mpm-unwrapped,
 +  lib,
 +  versionCheckHook,
++  buildFHSEnv,
 +}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "mpm-unwrapped";
-+  version = "2026.3";
++(buildFHSEnv {
++  pname = "mpm";
++  inherit (mpm-unwrapped) version;
 +
-+  passthru.supportedPlatforms = {
-+    "aarch64-darwin" = {
-+      mathworks_platform = "maca64";
-+      hash = "sha256-ESqG7cmVvWfilKN/pM/f6bxPv5Vs8wJ5p2Ne8DD4dI8=";
-+    };
-+    "x86_64-linux" = {
-+      mathworks_platform = "glnxa64";
-+      hash = "sha256-lsCa2xT0mXUGunNcs2PsE04ItOOybxlQhmNuKa/qs6M=";
-+    };
++  executableName = mpm-unwrapped.meta.mainProgram;
++  runScript = lib.getExe mpm-unwrapped;
++
++  targetPkgs =
++    pkgs: with pkgs; [
++      pam
++      zlib
++    ];
++
++  meta = mpm-unwrapped.meta // {
++    # Support only Linux platforms for the wrapped binary.
++    # List not hardcoded in case other Linux/Darwin platforms become supported.
++    platforms = lib.intersectLists mpm-unwrapped.meta.platforms lib.platforms.linux;
 +  };
++}).overrideAttrs # attributes which don't work as intended otherwise
++  {
++    doInstallCheck = true;
++    nativeInstallCheckInputs = [ versionCheckHook ];
 +
-+  src =
-+    let
-+      inherit (stdenvNoCC.hostPlatform) system;
-+      source =
-+        finalAttrs.passthru.supportedPlatforms.${system}
-+          or (throw "Platform ${system} is not supported by mpm");
-+    in
-+    fetchurl {
-+      url = "https://ssd.mathworks.com/supportfiles/downloads/mpm/${finalAttrs.version}/${source.mathworks_platform}/mpm";
-+      inherit (source) hash;
-+    };
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D "$src" "$out"/bin/mpm
-+    runHook postInstall
-+  '';
-+
-+  # NOTE: Sandboxed binary can't run on Linux hosts during build.
-+  # However, it will work on non-NixOS Linux after installation.
-+  # Use `pkgs.mpm` on NixOS and/or if you need `versionCheckHook` enabled
-+  doInstallCheck = stdenvNoCC.hostPlatform.isDarwin;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "MATLAB Package Manager";
-+    homepage = "https://www.mathworks.com/products/mpm.html";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ djmaxus ];
-+    platforms = lib.attrNames finalAttrs.passthru.supportedPlatforms;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "mpm";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+})
++    # for nixpkgs-vet
++    strictDeps = true;
++    __structuredAttrs = true;
++  }
