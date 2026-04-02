@@ -1,19 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 22:00:51 +0000
-Message-ID: <505874.c4180717185@nixpkgs.nixlore.dev>
-In-Reply-To: <505874@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] Nextcloud updates
+Date: Thu, 02 Apr 2026 22:09:53 +0000
+Message-ID: <505698.c4180753130@nixpkgs.nixlore.dev>
+In-Reply-To: <505698@nixpkgs.nixlore.dev>
+References: <505698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4180717185
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505698#issuecomment-4180753130
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Then this is the solution. @vorburger, you can create a module for this package that starts up a service as well as adds the keyutils package to systemPackages.
-> 
-> Sounds like a plan! We'll close this?
+~~@provokateurin Oh sorry, looks like I was ninja'd. Didn't mean to clobber your commits.~~
 
-Sure.
+I may just be confused by the GitHub UI. 😵‍💫
