@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ryzen-monitor-ng: 2.0.5-unstable-2023-11-05 -> 0-unstable-2026-03-28
-Date: Thu, 02 Apr 2026 10:09:15 +0000
-Message-ID: <505973.patch.5930fe64219f@nixpkgs.nixlore.dev>
-In-Reply-To: <505973@nixpkgs.nixlore.dev>
-References: <505973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoolap: 0.3.7 -> 0.4.0
+Date: Thu, 02 Apr 2026 10:09:39 +0000
+Message-ID: <505895.c4176134570@nixpkgs.nixlore.dev>
+In-Reply-To: <505895@nixpkgs.nixlore.dev>
+References: <505895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505973/commits/5930fe64219f09e31ca1db8be9de57b815975e1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505895#issuecomment-4176134570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ry/ryzen-monitor-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@atlarator wants to merge this PR.
 
-diff --git a/pkgs/by-name/ry/ryzen-monitor-ng/package.nix b/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
-index 7a90bf59b362..3d179324933f 100644
---- a/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
-+++ b/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation {
-   pname = "ryzen-monitor-ng";
--  version = "2.0.5-unstable-2023-11-05";
-+  version = "0-unstable-2026-03-28";
- 
-   # Upstream has not updated ryzen_smu header version
-   # This fork corrects ryzen_smu header version and
-@@ -15,8 +15,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "plasmin";
-     repo = "ryzen_monitor_ng";
--    rev = "8b7854791d78de731a45ce7d30dd17983228b7b1";
--    hash = "sha256-xdYNtXCbNy3/y5OAHZEi9KgPtwr1LTtLWAZC5DDCfmE=";
-+    rev = "d62a4304b2f1727de3970b81d81875133b5f8a68";
-+    hash = "sha256-irX+Y3H16mNVOfh7Hi8jZ0+DbG7un7MvKaMqp+isjoo=";
-     # Upstream repo contains pre-compiled binaries and object files
-     # that are out of date.
-     # These need to be removed before build stage.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: atlarator is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: atlarator is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
