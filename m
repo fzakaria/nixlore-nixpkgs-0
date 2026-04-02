@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: 25.3.0 -> 25.3.1
-Date: Thu, 02 Apr 2026 18:13:11 +0000
-Message-ID: <505872.c4179592314@nixpkgs.nixlore.dev>
-In-Reply-To: <505872@nixpkgs.nixlore.dev>
-References: <505872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 18:17:29 +0000
+Message-ID: <506018.merged.1775153849@nixpkgs.nixlore.dev>
+In-Reply-To: <506018@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505872#issuecomment-4179592314
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e11cc503cdc21c512709856d4cdce92957ae8140.
