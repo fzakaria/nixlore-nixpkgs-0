@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-secret-manager: 2.26.0 -> 2.27.0
-Date: Thu, 02 Apr 2026 20:31:35 +0000
-Message-ID: <505994.merged.1775161895@nixpkgs.nixlore.dev>
-In-Reply-To: <505994@nixpkgs.nixlore.dev>
-References: <505994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attyx: 0.2.47 -> 0.3.6
+Date: Thu, 02 Apr 2026 20:31:48 +0000
+Message-ID: <505900.c4180325688@nixpkgs.nixlore.dev>
+In-Reply-To: <505900@nixpkgs.nixlore.dev>
+References: <505900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505994
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505900#issuecomment-4180325688
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34f4dc3a758f0c2b448494fdd63e68d8c7f8b4a2.
+@sophronesis wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sophronesis is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
