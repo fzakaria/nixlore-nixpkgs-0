@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.mypy-boto3-*: updates
-Date: Thu, 02 Apr 2026 22:10:01 +0000
-Message-ID: <505703.merged.1775167801@nixpkgs.nixlore.dev>
-In-Reply-To: <505703@nixpkgs.nixlore.dev>
-References: <505703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] Nextcloud updates
+Date: Thu, 02 Apr 2026 22:11:57 +0000
+Message-ID: <505698.c4180761433@nixpkgs.nixlore.dev>
+In-Reply-To: <505698@nixpkgs.nixlore.dev>
+References: <505698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505698#issuecomment-4180761433
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2a0bd449abc0b881d4a0d662b7fe28027b47ce0.
+> The sole reason it didn't exist was that there was no release for nc33, so IMHO it's fine to just add it now.
+
+@Ma27 Got it. Just updated the PR.
