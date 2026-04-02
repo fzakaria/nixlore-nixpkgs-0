@@ -1,19 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pomo: init at 1.2.1
-Date: Thu, 02 Apr 2026 17:27:24 +0000
-Message-ID: <504796.r4052086012@nixpkgs.nixlore.dev>
-In-Reply-To: <504796@nixpkgs.nixlore.dev>
-References: <504796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] constrict: 25.12.1 -> 26.2
+Date: Thu, 02 Apr 2026 17:43:38 +0000
+Message-ID: <505053.rc3029436167@nixpkgs.nixlore.dev>
+In-Reply-To: <505053.patch.1bbe0630952b@nixpkgs.nixlore.dev>
+References: <505053@nixpkgs.nixlore.dev> <505053.patch.1bbe0630952b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504796#pullrequestreview-4052086012
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505053#discussion_r3029436167
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
+> @@ -1,33 +1,35 @@
+> [...]
+> -  gst-thumbnailers,
+> -  glycin-loaders,
+> +  meson,
+> +  ninja,
+> +  nix-update-script,
+> +  pkg-config,
+> +  python3Packages,
+> +  wrapGAppsHook4,
 
-Alright! Looks good now
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Could you avoid this diff hunk and only leave the `fetchFromGit{Hub - > Lab}` diff line? I think there's sense in putting first nativeBuildInputs' arguments, and the previous order was fine. If you wish to change the order of arguments according to another principle, do that in a separate commit.
