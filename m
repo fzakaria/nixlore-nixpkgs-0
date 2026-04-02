@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-directory-connector: 2026.2.0 -> 2026.3.0
-Date: Thu, 02 Apr 2026 21:03:36 +0000
-Message-ID: <506128.patch.1bafbc011d73@nixpkgs.nixlore.dev>
-In-Reply-To: <506128@nixpkgs.nixlore.dev>
-References: <506128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2026.1 -> 2026.1.1
+Date: Thu, 02 Apr 2026 21:04:34 +0000
+Message-ID: <506070.c4180468781@nixpkgs.nixlore.dev>
+In-Reply-To: <506070@nixpkgs.nixlore.dev>
+References: <506070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506128/commits/1bafbc011d73d02c47e3f593aae67178e1f095c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506070#issuecomment-4180468781
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/bitwarden-directory-connector/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index e5a55df9fa2c..8b081f53525c 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     buildNpmPackage rec {
-       pname = name;
--      version = "2026.2.0";
-+      version = "2026.3.0";
-       nodejs = nodejs_22;
- 
-       src = fetchFromGitHub {
-         owner = "bitwarden";
-         repo = "directory-connector";
-         rev = "v${version}";
--        hash = "sha256-frlBYdyAuqHBDsxweVpbgHuwCpLkH60RIA1vDRb+Mv8=";
-+        hash = "sha256-MfYFxcK0pqwIGBJFMVbmSUaGyrwLhMzdSoO6q46F9l8=";
-       };
- 
-       postPatch = ''
-@@ -38,7 +38,7 @@ let
-           --replace-fail "AppImage" "dir"
-       '';
- 
--      npmDepsHash = "sha256-KlNveZmDv8YrcDpZG7aWQ9h1ONQ1E3ZZVfyFZAOELXE=";
-+      npmDepsHash = "sha256-c3Q+b+ZS6nXPuSPq8CZliDYfpN/HIH49tIcGj3bVmLg=";
- 
-       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506070`
+Commit: [`0410e5282f153b2b2e690709d19ec3c6366ac05e`](https://github.com/NixOS/nixpkgs/commit/0410e5282f153b2b2e690709d19ec3c6366ac05e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0410e5282f153b2b2e690709d19ec3c6366ac05e..pull/506070/head))
+Merge: [`de247bc2daaba959ba87c0d1c066151fcb251cde`](https://github.com/NixOS/nixpkgs/commit/de247bc2daaba959ba87c0d1c066151fcb251cde)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23921719918
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.datagrip
