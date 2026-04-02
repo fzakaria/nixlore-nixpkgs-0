@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotenberg: 8.27.0 -> 8.29.1
-Date: Thu, 02 Apr 2026 08:53:40 +0000
-Message-ID: <505954.patch.7a1e3b9b68aa@nixpkgs.nixlore.dev>
-In-Reply-To: <505954@nixpkgs.nixlore.dev>
-References: <505954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
+Date: Thu, 02 Apr 2026 08:53:54 +0000
+Message-ID: <505874.c4175724600@nixpkgs.nixlore.dev>
+In-Reply-To: <505874@nixpkgs.nixlore.dev>
+References: <505874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505954/commits/7a1e3b9b68aa718dadb00ab12fc813e5a520c717
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4175724600
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotenberg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think Copilot is correct here. This won't work. The `buildInput` attribute, as the name suggests, only specifies build dependencies. nix automatically figures out runtime dependencies by searching for store paths in the build result.
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index c8799002d678..cada59eedc1f 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -24,7 +24,7 @@ let
- in
- buildGo126Module (finalAttrs: {
-   pname = "gotenberg";
--  version = "8.27.0";
-+  version = "8.29.1";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGo126Module (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TLfIsvxKrlqNTJtdnASlGCA1XrOx7huMJ11aohVyuKI=";
-+    hash = "sha256-Sgpx4ewBe88RuXRWi7JEgCAHjtpt3+8uo1ZFcXfPYs4=";
-   };
- 
--  vendorHash = "sha256-AzaN0xpQWw+Nfw22G7xgww8UsgpTIHpTPK3Bicf6gMY=";
-+  vendorHash = "sha256-XhKf0Kucp6bGjw3UXXV86gsyaDyk5nS2acc4PgVs9yw=";
- 
-   postPatch = ''
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
+You can use the following command to check the dependency of a package.
+```
+nix-store --query --references <nix store path>
+```
+The result I got for this PR:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-505874/logs]$ nix-store --query --references /nix/store/9g835hzhhb09fv4w11m1lhypb918pjba-ssh-tpm-agent-0.8.0
+/nix/store/2ly61i1c0ipwq73w2102lr6px5mlfsjb-iana-etc-20251215
+/nix/store/a6kd5v5x97jnyyzbmiild0m1ikn5yfmg-mailcap-2.1.54
+/nix/store/jms7zxzm7w1whczwny5m3gkgdjghmi2r-glibc-2.42-51
+/nix/store/bga5xf95jaypy385hvxm4h3yxl3m1566-openssl-3.6.1
+/nix/store/h15ranlgwagilr6ajd7ich6d896kf9zd-tzdata-2026a
+```
+You can read this [nixpills article](https://nixos.org/guides/nix-pills/09-automatic-runtime-dependencies.html) for more information.
