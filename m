@@ -1,47 +1,75 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] utfcpp: make it an alias to utf8cpp
-Date: Thu, 02 Apr 2026 19:11:40 +0000
-Message-ID: <506096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] utfcpp: make it an alias to utf8cpp
+Date: Thu, 02 Apr 2026 19:11:41 +0000
+Message-ID: <506096.patch.e8f7a54b2852@nixpkgs.nixlore.dev>
+In-Reply-To: <506096@nixpkgs.nixlore.dev>
+References: <506096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506096/commits/e8f7a54b28527d72be98d56f1535fb69b501a37a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Closes #505740 .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506096
-base-commit: b32734f4ff86e389c637b8f981cab6eed7e45990
+ pkgs/by-name/ut/utfcpp/package.nix | 36 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/by-name/ut/utfcpp/package.nix
+
+diff --git a/pkgs/by-name/ut/utfcpp/package.nix b/pkgs/by-name/ut/utfcpp/package.nix
+deleted file mode 100644
+index 311eef582cbb..000000000000
+--- a/pkgs/by-name/ut/utfcpp/package.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "utfcpp";
+-  version = "4.0.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "nemtrif";
+-    repo = "utfcpp";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-0FgMKHymFOA3BM7VS8US2is8TmQlL/wWj4nSRihqcDo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "UTF8CPP_ENABLE_TESTS" true)
+-  ];
+-  doCheck = true;
+-
+-  meta = {
+-    description = "UTF-8 with C++ in a Portable Way";
+-    homepage = "https://github.com/nemtrif/utfcpp";
+-    license = lib.licenses.boost;
+-    maintainers = with lib.maintainers; [ doronbehar ];
+-    mainProgram = "utfcpp";
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1e51664720bd..e1e21c97de12 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -256,6 +256,7 @@ mapAliases {
+   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve, reason: common typo
+   fuse2fs = if stdenv.hostPlatform.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
+   uclibc = uclibc-ng; # preserve, because uclibc-ng can't be used in config string
++  utfcpp = utf8cpp; # Added 2026-04-02. preserve, reason: Upstream calls it `utfcpp`, but `utf8cpp` is as common as `utfcpp` in other distros, see https://repology.org/project/utfcpp/information
+   wlroots = wlroots_0_20; # preserve, reason: wlroots is unstable, we must keep depending on 'wlroots_0_*', convert to package after a stable(1.x) release
+   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
+ 
