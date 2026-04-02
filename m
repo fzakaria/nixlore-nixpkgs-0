@@ -1,49 +1,52 @@
-From: "jqssun" <jqssun@users.noreply.github.com>
+From: "S" <195176069+jqssun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] img4lib: add darwin support
-Date: Thu, 02 Apr 2026 10:24:42 +0000
-Message-ID: <505976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] img4lib: add darwin support
+Date: Thu, 02 Apr 2026 10:24:43 +0000
+Message-ID: <505976.patch.bf8227e0b09b@nixpkgs.nixlore.dev>
+In-Reply-To: <505976@nixpkgs.nixlore.dev>
+References: <505976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505976/commits/bf8227e0b09b82d8a605cec4c9b1f9feafc82a46
 X-GitHub-Login: jqssun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/435847
-- Added and tested `{aarch64,x86_64}-darwin` support
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505976
-base-commit: ad65d9a2476d80112a84ef5ed89cf163d8a4353c
+ pkgs/by-name/im/img4lib/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/im/img4lib/package.nix b/pkgs/by-name/im/img4lib/package.nix
+index 6e66b62d5103..df2511ab5066 100644
+--- a/pkgs/by-name/im/img4lib/package.nix
++++ b/pkgs/by-name/im/img4lib/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   openssl,
+   lzfse,
++  gcc,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "img4lib";
+@@ -17,9 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-xCWovBJ9cxT17u1uo+aUQnxDoYFQXYy9Qer0mD45aOU=";
+   };
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs =
++    [ pkg-config ]
++    ++ lib.optional stdenv.hostPlatform.isDarwin gcc;
+ 
+   buildInputs = [
+     lzfse
+@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # No licensing information available
+     # https://github.com/xerub/img4lib/issues/14
+     license = lib.licenses.unfree;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ onny ];
+     mainProgram = "img4";
+   };
