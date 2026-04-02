@@ -1,47 +1,50 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper,klipper-{flash,firmware,genconf}: migrate to by-name, update simulator configs
-Date: Thu, 02 Apr 2026 15:52:29 +0000
-Message-ID: <506045.c4178826417@nixpkgs.nixlore.dev>
-In-Reply-To: <506045@nixpkgs.nixlore.dev>
-References: <506045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] glances: 4.3.3 -> 4.5.2
+Date: Thu, 02 Apr 2026 15:57:12 +0000
+Message-ID: <506048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506045#issuecomment-4178826417
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506048
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Manual backport of
+  - https://github.com/NixOS/nixpkgs/pull/489172
+  - https://github.com/NixOS/nixpkgs/pull/503276
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 506045`
-Commit: [`0fe1ae5515d1663ee6aa38c9220dea93ae2eef62`](https://github.com/NixOS/nixpkgs/commit/0fe1ae5515d1663ee6aa38c9220dea93ae2eef62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fe1ae5515d1663ee6aa38c9220dea93ae2eef62..pull/506045/head))
-Merge: [`6fb8aa736df8f28e6bd8ad17258bc1f5c622074c`](https://github.com/NixOS/nixpkgs/commit/6fb8aa736df8f28e6bd8ad17258bc1f5c622074c)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23909078218
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- klipper-firmware
-- klipper-flash
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- klipper-firmware
-- klipper-flash
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/506048
+base-commit: 3bbde43cb00433f48eced737e03aaa0c1ff75f49
