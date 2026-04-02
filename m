@@ -1,15 +1,19 @@
-From: "definfo" <definfo@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tikv: init at 8.5.5
-Date: Thu, 02 Apr 2026 16:59:52 +0000
-Message-ID: <506052.c4179194690@nixpkgs.nixlore.dev>
-In-Reply-To: <506052@nixpkgs.nixlore.dev>
-References: <506052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmaes: 0.12.0 -> 0.13.0
+Date: Thu, 02 Apr 2026 17:01:23 +0000
+Message-ID: <505774.r4051954578@nixpkgs.nixlore.dev>
+In-Reply-To: <505774@nixpkgs.nixlore.dev>
+References: <505774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506052#issuecomment-4179194690
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505774#pullrequestreview-4051954578
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The huge let-chain patch can be removed safely as long as https://github.com/tikv/tikv/pull/19464 is merged.
+Approved.
+
+[diff](https://github.com/CyberAgentAILab/cmaes/compare/v0.12.0...v0.13.0)
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
