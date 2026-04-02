@@ -1,18 +1,27 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.53.1 -> 0.54.2
-Date: Thu, 02 Apr 2026 22:42:50 +0000
-Message-ID: <505986.c4180859143@nixpkgs.nixlore.dev>
-In-Reply-To: <505986@nixpkgs.nixlore.dev>
-References: <505986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veryl: 0.19.0 -> 0.19.1
+Date: Thu, 02 Apr 2026 22:50:14 +0000
+Message-ID: <505766.c4180885018@nixpkgs.nixlore.dev>
+In-Reply-To: <505766@nixpkgs.nixlore.dev>
+References: <505766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505986#issuecomment-4180859143
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505766#issuecomment-4180885018
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @NixOS/hyprland Someone can review the PR ?
- 
- The maintainer seems to be busy currently. (No reply to Ryantm bot with the previous update after one months).
- I added myself as maintainer
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505766`
+Commit: `ebfb9344abf7c549072bef6ed801583887f7ab8c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- veryl
