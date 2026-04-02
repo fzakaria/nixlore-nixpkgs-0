@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
-Date: Thu, 02 Apr 2026 17:21:25 +0000
-Message-ID: <506018.c4179310514@nixpkgs.nixlore.dev>
-In-Reply-To: <506018@nixpkgs.nixlore.dev>
-References: <506018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-mcp: init at 0.4.0
+Date: Thu, 02 Apr 2026 17:21:33 +0000
+Message-ID: <506049.c4179311232@nixpkgs.nixlore.dev>
+In-Reply-To: <506049@nixpkgs.nixlore.dev>
+References: <506049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#issuecomment-4179310514
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506049#issuecomment-4179311232
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fufexan I also updated this #505986 but the maintainer not seems to be active. Ryantm bot have ask to update since one month ago but no reply #486486 . The old version cause build failure with latest version of hyprland. How i can contact "upper" maintainer to ask merge ?
-
-We can ask the @NixOS/hyprland committers.
+This package has no user, since this is a new package. Sole maintainer has approved. Reviewers have approved. Despite being new. IMO should be fine merging this PR.
