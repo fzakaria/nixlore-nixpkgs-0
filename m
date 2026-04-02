@@ -1,15 +1,17 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.53.1 -> 0.54.1
-Date: Thu, 02 Apr 2026 11:29:36 +0000
-Message-ID: <486486.closed.1775129376@nixpkgs.nixlore.dev>
-In-Reply-To: <486486@nixpkgs.nixlore.dev>
-References: <486486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsongrep: init at 0.7.0
+Date: Thu, 02 Apr 2026 17:41:36 +0000
+Message-ID: <486338.r4052172062@nixpkgs.nixlore.dev>
+In-Reply-To: <486338@nixpkgs.nixlore.dev>
+References: <486338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486486
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486338#pullrequestreview-4052172062
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
