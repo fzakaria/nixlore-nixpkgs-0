@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxglove-cli: 1.0.30 -> 1.0.31
-Date: Thu, 02 Apr 2026 10:01:32 +0000
-Message-ID: <505970.patch.757a3384cb71@nixpkgs.nixlore.dev>
-In-Reply-To: <505970@nixpkgs.nixlore.dev>
-References: <505970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.89.0 -> 1.91.0
+Date: Thu, 02 Apr 2026 10:02:22 +0000
+Message-ID: <505969.r4049645721@nixpkgs.nixlore.dev>
+In-Reply-To: <505969@nixpkgs.nixlore.dev>
+References: <505969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505970/commits/757a3384cb7109d42fe01ea6d5b6a70a27909f9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505969#pullrequestreview-4049645721
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxglove-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/fo/foxglove-cli/package.nix b/pkgs/by-name/fo/foxglove-cli/package.nix
-index 5dc8cf6dca2d..659e167c9c2c 100644
---- a/pkgs/by-name/fo/foxglove-cli/package.nix
-+++ b/pkgs/by-name/fo/foxglove-cli/package.nix
-@@ -11,13 +11,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "foxglove-cli";
--  version = "1.0.30";
-+  version = "1.0.31";
- 
-   src = fetchFromGitHub {
-     owner = "foxglove";
-     repo = "foxglove-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1PfCiCayRJYian+KY6A3WB68o+m+QAufPUx9X4uVqvc=";
-+    hash = "sha256-BBvkvh1OZ+HJHJzSxCf8aCQklpZ536bkLNVlbKX9obY=";
-   };
- 
-   vendorHash = "sha256-nRd9d3LJIrWoO+CQdbWLs249rOYmzfIf4u6x5dBDA2Y=";
+Updates the Nix package definition for GitLab’s `glab` CLI to the latest upstream release, keeping nixpkgs’ packaged version current.
+
+**Changes:**
+- Bumped `glab` from `1.89.0` to `1.91.0`.
+- Updated the upstream source hash and Go `vendorHash` to match the new release.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
