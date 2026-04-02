@@ -1,21 +1,27 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Wed, 01 Apr 2026 06:01:53 +0000
-Message-ID: <489526.r4041869304@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mermaid-rs-renderer: init at 0.3.1
+Date: Thu, 02 Apr 2026 15:31:15 +0000
+Message-ID: <489092.rc3028790205@nixpkgs.nixlore.dev>
+In-Reply-To: <489092.patch.0c2df7fab59d@nixpkgs.nixlore.dev>
+References: <489092@nixpkgs.nixlore.dev> <489092.patch.0c2df7fab59d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#pullrequestreview-4041869304
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489092#discussion_r3028790205
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/mermaid-rs-renderer/package.nix b/pkgs/by-name/me/mermaid-rs-renderer/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "mermaid-rs-renderer";
+> +  version = "0.2.0";
 
-Big thumbs up from me. I've already reviewed it a few weeks ago and I just forgot to approve and reply.
-
-By the way, when https://github.com/NixOS/nixpkgs/pull/504701 lands, it's going to require `simdutf` support from `librusty`, so one of these two PRs will need a small adjustment.
-
-Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
+Upstream is at 0.2.1 already
