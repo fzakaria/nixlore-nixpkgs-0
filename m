@@ -1,32 +1,36 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elogind: fixup rules to work with eudev
-Date: Thu, 02 Apr 2026 20:56:22 +0000
-Message-ID: <506122.patch.90187790bc8f@nixpkgs.nixlore.dev>
-In-Reply-To: <506122@nixpkgs.nixlore.dev>
-References: <506122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
+Date: Thu, 02 Apr 2026 20:56:23 +0000
+Message-ID: <506121.r4053174148@nixpkgs.nixlore.dev>
+In-Reply-To: <506121@nixpkgs.nixlore.dev>
+References: <506121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506122/commits/90187790bc8fbace37b65ef404ed95f7dde1bb70
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121#pullrequestreview-4053174148
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elogind/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Pull request overview
 
-diff --git a/pkgs/by-name/el/elogind/package.nix b/pkgs/by-name/el/elogind/package.nix
-index c04853ffc773..5861d9926dcf 100644
---- a/pkgs/by-name/el/elogind/package.nix
-+++ b/pkgs/by-name/el/elogind/package.nix
-@@ -86,6 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace meson.build --replace-fail "install_emptydir(elogindstatedir)" ""
-+  ''
-+  + lib.optionalString (!enableSystemd) ''
-+    substituteInPlace ./rules.d/71-seat.rules.in --replace-fail "{{BINDIR}}/udevadm" "${eudev}/bin/udevadm"
-   '';
- 
-   patches = [
+This PR adds Nixpkgs packaging for the Neovim plugin **ipynb.nvim** and wires its bundled **tree-sitter-ipynb** grammar into both the tree-sitter grammar set and `nvim-treesitter`’s generated grammar plugins, using the existing `location` pattern for grammars living in subdirectories.
+
+**Changes:**
+- Added `tree-sitter-ipynb` grammar source entry (with `location = "tree-sitter-ipynb"`) to tree-sitter `grammar-sources.nix`.
+- Added `ipynb` grammar plugin entry to `nvim-treesitter`’s `generated.nix`.
+- Introduced a new non-generated Vim plugin package `vimPlugins.ipynb-nvim` for `ipynb.nvim`.
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| `pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix` | Registers the `ipynb` grammar source pointing at the plugin repo subdir via `location`. |
+| `pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix` | Adds the `ipynb` grammar to `nvim-treesitter` grammar plugins with matching `rev/hash` and `location`. |
+| `pkgs/applications/editors/vim/plugins/non-generated/ipynb-nvim/default.nix` | Defines the `ipynb.nvim` Neovim plugin derivation with update script and metadata. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
