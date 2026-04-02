@@ -1,17 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] Nextcloud updates
-Date: Thu, 02 Apr 2026 22:09:53 +0000
-Message-ID: <505698.c4180753130@nixpkgs.nixlore.dev>
-In-Reply-To: <505698@nixpkgs.nixlore.dev>
-References: <505698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.mypy-boto3-*: updates
+Date: Thu, 02 Apr 2026 22:10:01 +0000
+Message-ID: <505703.merged.1775167801@nixpkgs.nixlore.dev>
+In-Reply-To: <505703@nixpkgs.nixlore.dev>
+References: <505703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505698#issuecomment-4180753130
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505703
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@provokateurin Oh sorry, looks like I was ninja'd. Didn't mean to clobber your commits.~~
-
-I may just be confused by the GitHub UI. 😵‍💫
+Merged into master as e2a0bd449abc0b881d4a0d662b7fe28027b47ce0.
