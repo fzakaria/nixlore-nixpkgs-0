@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fceux: fix build failure (minizip)
-Date: Thu, 02 Apr 2026 13:36:42 +0000
-Message-ID: <505145.c4177940802@nixpkgs.nixlore.dev>
-In-Reply-To: <505145@nixpkgs.nixlore.dev>
-References: <505145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leanPackages: own toolchain, lake --packages, Hydra visibility, manual
+Date: Thu, 02 Apr 2026 14:04:55 +0000
+Message-ID: <505174.r4050895208@nixpkgs.nixlore.dev>
+In-Reply-To: <505174@nixpkgs.nixlore.dev>
+References: <505174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505145#issuecomment-4177940802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505174#pullrequestreview-4050895208
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6674
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
