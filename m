@@ -1,28 +1,15 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.0 -> 2.20.1; heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
-Date: Wed, 01 Apr 2026 07:05:07 +0000
-Message-ID: <495568.c4167995871@nixpkgs.nixlore.dev>
-In-Reply-To: <495568@nixpkgs.nixlore.dev>
-References: <495568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-elixir: 0.3.4 -> 0.3.5
+Date: Thu, 02 Apr 2026 15:04:03 +0000
+Message-ID: <495874.merged.1775142243@nixpkgs.nixlore.dev>
+In-Reply-To: <495874@nixpkgs.nixlore.dev>
+References: <495874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568#issuecomment-4167995871
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495874
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495568`
-Commit: `428dab90da1a231e3685fcd312dedb51fa02a0a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- heroic
-- heroic-unwrapped
+Merged into master as 4f04ba19d3a83bc3a69fee989b7c7e6ef7af3ddd.
