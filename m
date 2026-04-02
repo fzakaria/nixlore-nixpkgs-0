@@ -1,23 +1,23 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: cleanup build files
-Date: Thu, 02 Apr 2026 12:13:24 +0000
-Message-ID: <505975.rc3027683935@nixpkgs.nixlore.dev>
-In-Reply-To: <505975.rc3027569122@nixpkgs.nixlore.dev>
-References: <505975@nixpkgs.nixlore.dev> <505975.rc3027569122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.pandoc: build with -f+embed_data_files
+Date: Thu, 02 Apr 2026 12:14:58 +0000
+Message-ID: <505790.c4177389119@nixpkgs.nixlore.dev>
+In-Reply-To: <505790@nixpkgs.nixlore.dev>
+References: <505790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505975#discussion_r3027683935
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505790#issuecomment-4177389119
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
-> @@ -36,6 +36,11 @@ vimUtils.buildVimPlugin rec {
->      ln -s ${stdenv.cc.cc.lib}/lib/libgomp.so.1 $out/libgomp.so.1
->    '';
->  
-> +  # Cleanup
-> +  preCheck = ''
+> Looks fine at a glace. We probably can set `enableSeparateDataOutput = false` to avoid unused data in runtime dependencies.
 
-Even though `checkPhase` is empty here, I think clearing temp files before running tests is a good preemptive measure to prevent environment contamination. But placing it in `preInstall` is also ok.
+Good idea, done. Still unnecessarily installed data files unfortunately, but not much you can do.
+
+
+
+> Edit: Shouldn't it rather go into configuration-common.nix?
+
+No, the initial descriptions don't really correspond to how these files are used nowadays, we should probably fix that.
