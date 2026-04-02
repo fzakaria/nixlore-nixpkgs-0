@@ -1,15 +1,15 @@
-From: "H3rmt" <H3rmt@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshell: add missing libdrm headers
-Date: Thu, 02 Apr 2026 15:43:56 +0000
-Message-ID: <505711.c4178779377@nixpkgs.nixlore.dev>
-In-Reply-To: <505711@nixpkgs.nixlore.dev>
-References: <505711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.11.3 -> 0.11.4
+Date: Thu, 02 Apr 2026 15:44:42 +0000
+Message-ID: <506010.c4178783418@nixpkgs.nixlore.dev>
+In-Reply-To: <506010@nixpkgs.nixlore.dev>
+References: <506010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505711#issuecomment-4178779377
-X-GitHub-Login: H3rmt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506010#issuecomment-4178783418
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see you use hyprutils 0.11.1 and your plugin works. seems like this was only broken for arch.
+@NixOS/nixpkgs-merge-bot merge
