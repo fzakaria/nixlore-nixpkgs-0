@@ -1,74 +1,56 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] glances: 4.5.0.5 -> 4.5.2
-Date: Thu, 02 Apr 2026 15:57:16 +0000
-Message-ID: <506048.patch.04a10932f9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <506048@nixpkgs.nixlore.dev>
-References: <506048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.2 -> 0.11.3
+Date: Thu, 02 Apr 2026 15:58:49 +0000
+Message-ID: <505910.c4178862795@nixpkgs.nixlore.dev>
+In-Reply-To: <505910@nixpkgs.nixlore.dev>
+References: <505910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506048/commits/04a10932f9c6e8e1280aae6663240f8cfbf8f54e
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505910#issuecomment-4178862795
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5633be819b3662d500d7f1eb2e2b60df34f23f95)
----
- pkgs/applications/system/glances/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-index 91d300b13f91..3feb79caab1a 100644
---- a/pkgs/applications/system/glances/default.nix
-+++ b/pkgs/applications/system/glances/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   isPyPy,
-   lib,
-+  chevron,
-   defusedxml,
-   packaging,
-   psutil,
-@@ -28,7 +29,7 @@
- 
- buildPythonApplication (finalAttrs: {
-   pname = "glances";
--  version = "4.5.0.5";
-+  version = "4.5.2";
-   pyproject = true;
- 
-   disabled = isPyPy;
-@@ -37,7 +38,7 @@ buildPythonApplication (finalAttrs: {
-     owner = "nicolargo";
-     repo = "glances";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IHgMZw+X7C/72w4vXaP37GgnhLVg7EF5/sd9QlmE0NM=";
-+    hash = "sha256-o/q/zW7lRKQg+u4XblwNIswCVIroMdeUaPTNkN8QKwo=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -77,6 +78,7 @@ buildPythonApplication (finalAttrs: {
-   };
- 
-   nativeCheckInputs = [
-+    chevron
-     which
-     pytestCheckHook
-     selenium
-@@ -100,6 +102,8 @@ buildPythonApplication (finalAttrs: {
-     # Test always returns 3 plugin updates, but needs >=5 to not fail
-     # May be an upstream bug, see: https://github.com/nicolargo/glances/issues/3430
-     "test_perf_update"
-+    # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
-+    "test_pipe"
-   ];
- 
-   meta = {
-@@ -110,6 +114,7 @@ buildPythonApplication (finalAttrs: {
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [
-       koral
-+      miniharinn
-     ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505910 --package uv --package uv.tests`
+Commit: `904c3778efd102ec5ecf31c353e91f9cf287de04`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
