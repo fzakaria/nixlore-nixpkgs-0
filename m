@@ -1,17 +1,15 @@
-From: "acesyde" <acesyde@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.15.3 -> 1.16.2
-Date: Wed, 01 Apr 2026 19:40:01 +0000
-Message-ID: <498632.r4046620725@nixpkgs.nixlore.dev>
-In-Reply-To: <498632@nixpkgs.nixlore.dev>
-References: <498632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Thu, 02 Apr 2026 03:13:50 +0000
+Message-ID: <498612.c4174345889@nixpkgs.nixlore.dev>
+In-Reply-To: <498612@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498632#pullrequestreview-4046620725
-X-GitHub-Login: acesyde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#issuecomment-4174345889
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: acesyde <acesyde@users.noreply.github.com>
+@Kiskae Can you have a look?
