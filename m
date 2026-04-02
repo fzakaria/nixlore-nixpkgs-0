@@ -1,15 +1,15 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.4.0 -> 0.5.0
-Date: Thu, 02 Apr 2026 06:02:06 +0000
-Message-ID: <505888.c4174875321@nixpkgs.nixlore.dev>
-In-Reply-To: <505888@nixpkgs.nixlore.dev>
-References: <505888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ddgs: 9.11.4 -> 9.12.0, python3Packages.primp: 1.1.2 -> 1.2.0
+Date: Thu, 02 Apr 2026 06:02:08 +0000
+Message-ID: <505839.merged.1775109728@nixpkgs.nixlore.dev>
+In-Reply-To: <505839@nixpkgs.nixlore.dev>
+References: <505839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505888#issuecomment-4174875321
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505839
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1ed11caa8bae7eda9b2415cef515f7a73ea5524a.
