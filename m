@@ -1,27 +1,56 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "ZariTen" <ZariTen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
-Date: Thu, 02 Apr 2026 13:23:39 +0000
-Message-ID: <506018.c4177841953@nixpkgs.nixlore.dev>
-In-Reply-To: <506018@nixpkgs.nixlore.dev>
-References: <506018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] samrewritten: 20251229.1 -> 1.2.3
+Date: Thu, 02 Apr 2026 13:24:21 +0000
+Message-ID: <506021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#issuecomment-4177841953
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506021
+X-GitHub-Login: ZariTen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upstream switched from date-based versioning to semver and added a `v` prefix
+to tags, which caused the auto-updater to miss this release. Updated the tag
+to use `v${version}` so future auto-updates work correctly.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Also fixed a runtime crash on launch upstream ships a GSettings schema
+(`org.samrewritten.SamRewritten.gschema.xml`) that was not being installed
+by the build system. Added a `postInstall` step to install and compile it.
 
-Command: `nixpkgs-review pr 506018`
-Commit: `18b91b15589e186c374ae95dfa2326dccf49f01e`
+Changelog: https://github.com/PaulCombal/SamRewritten/releases/tag/v1.2.3
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprlandPlugins.imgborders
+GitHub: https://github.com/NixOS/nixpkgs/pull/506021
+base-commit: 30ecd0f0867ba816728437b66ee3d755be3e658c
