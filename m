@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemdgenie: 0.99.0-unstable-2026-03-07 -> 0.99.0-unstable-2026-04-16
-Date: Thu, 02 Apr 2026 18:48:06 +0000
-Message-ID: <506087.patch.e81bdfea984f@nixpkgs.nixlore.dev>
-In-Reply-To: <506087@nixpkgs.nixlore.dev>
-References: <506087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: 1.138.0 -> 1.139.0
+Date: Thu, 02 Apr 2026 18:52:52 +0000
+Message-ID: <506088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506087/commits/e81bdfea984f4e4d305ef22e5e3a684455ca9261
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506088
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systemdgenie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.139.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.138.0...v1.139.0
 
-diff --git a/pkgs/by-name/sy/systemdgenie/package.nix b/pkgs/by-name/sy/systemdgenie/package.nix
-index df077c5bb03b..92ff0ee58a2a 100644
---- a/pkgs/by-name/sy/systemdgenie/package.nix
-+++ b/pkgs/by-name/sy/systemdgenie/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation {
-   pname = "systemdgenie";
--  version = "0.99.0-unstable-2026-03-07";
-+  version = "0.99.0-unstable-2026-04-16";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     repo = "SystemdGenie";
-     owner = "system";
--    rev = "1905e25d93a2c5e9851fc9516f0f61dce1ac2812";
--    hash = "sha256-kkqJS1mqLgUlzW35SWQKTHJEcXz4SK0fL8rauwjFBd0=";
-+    rev = "283973fcde1eeb457cd082af8004e099aa8b3b86";
-+    hash = "sha256-QRbATmdJ78N2mGyt4XCVzQ3nKk0FlnTuYkoi3/XC9DY=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506088
+base-commit: 8cc3407d934dfbbfe74d3e5293177f0ac8573cd7
