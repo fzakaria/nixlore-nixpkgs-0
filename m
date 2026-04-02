@@ -1,50 +1,68 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/77] nixos/test-driver: fix create_machine return type
-Date: Thu, 02 Apr 2026 13:19:33 +0000
-Message-ID: <506019.patch.5fd1a7194ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/77] busybox: fix potential build-time buffer overflow
+Date: Thu, 02 Apr 2026 13:19:34 +0000
+Message-ID: <506019.patch.4c3f8b7bb9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <506019@nixpkgs.nixlore.dev>
 References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/5fd1a7194edef843c2df3b3451c41169326dcaf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/4c3f8b7bb9d8dba42efefa9854a744fe811e420d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This always returns a QemuMachine, which may need to have
-QEMU-specific methods called on it.
-
-Fixes: 23f1e6370d1e ("nixos/test-driver: add support for nspawn containers")
-Fixes: 799cafcc2338 ("nixos/test-driver: refactor Machine to BaseMachine and QemuMachine")
+d8bcd4850391 ("fortify-headers: 1.1 -> 3.0.1") (currently on staging)
+breaks the musl build by identifying this issue.
 ---
- nixos/lib/test-driver/src/test_driver/driver.py | 2 +-
- nixos/lib/test-script-prepend.py                | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../build-system-buffer-overflow.patch        | 27 +++++++++++++++++++
+ pkgs/os-specific/linux/busybox/default.nix    |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
 
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 8cbcb052be49..dacdfd015e10 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -369,7 +369,7 @@ class Driver:
-         *,
-         name: str | None = None,
-         keep_machine_state: bool = False,
--    ) -> BaseMachine:
-+    ) -> QemuMachine:
-         """
-         Create a `QemuMachine`. This currently only supports qemu "nodes", not containers.
-         """
-diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
-index b9a12d5f2f54..dd9861f04441 100644
---- a/nixos/lib/test-script-prepend.py
-+++ b/nixos/lib/test-script-prepend.py
-@@ -36,7 +36,7 @@ class CreateMachineProtocol(Protocol):
-         name: Optional[str] = None,
-         keep_machine_state: bool = False,
-         **kwargs: Any, # to allow usage of deprecated keep_vm_state
--    ) -> BaseMachine:
-+    ) -> QemuMachine:
-         raise Exception("This is just type information for the Nix test driver")
- 
+diff --git a/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch b/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
+new file mode 100644
+index 000000000000..7fdb83a1596d
+--- /dev/null
++++ b/pkgs/os-specific/linux/busybox/build-system-buffer-overflow.patch
+@@ -0,0 +1,27 @@
++From 3cf1ca7491bd5b6680e80355d76442ae14db681e Mon Sep 17 00:00:00 2001
++From: Alyssa Ross <hi@alyssa.is>
++Date: Sun, 29 Mar 2026 13:18:09 +0200
++Subject: [PATCH] build system: fix potential buffer overflow
++
++This could potentially write one byte past the end of line.
++Identified by fortify-headers.
++---
++ scripts/basic/split-include.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/scripts/basic/split-include.c b/scripts/basic/split-include.c
++index 6ef29195e..93011d511 100644
++--- a/scripts/basic/split-include.c
+++++ b/scripts/basic/split-include.c
++@@ -195,7 +195,7 @@ int main(int argc, const char * argv [])
++ 	ERROR_EXIT( "find" );
++ 
++     line[0] = '\n';
++-    while (fgets(line+1, buffer_size, fp_find))
+++    while (fgets(line+1, buffer_size-1, fp_find))
++     {
++ 	if (strstr(list_target, line) == NULL)
++ 	{
++-- 
++2.53.0
++
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 8402337be16d..677b884d1c6d 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -90,6 +90,8 @@ stdenv.mkDerivation rec {
+       excludes = [ "networking/httpd_ratelimit_cgi.c" ]; # New since release.
+       hash = "sha256-Msm9sDZrVx7ofunnvnTS73SPKUUpR3Tv5xZ/wBd+rts=";
+     })
++    # https://lists.busybox.net/pipermail/busybox/2026-March/092010.html
++    ./build-system-buffer-overflow.patch
+   ]
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
  
