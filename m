@@ -1,17 +1,26 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protontricks: Returned empty string
-Date: Thu, 02 Apr 2026 22:47:11 +0000
-Message-ID: <503592.c4180875833@nixpkgs.nixlore.dev>
-In-Reply-To: <503592@nixpkgs.nixlore.dev>
-References: <503592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
+Date: Thu, 02 Apr 2026 22:51:22 +0000
+Message-ID: <503933.rc3030718522@nixpkgs.nixlore.dev>
+In-Reply-To: <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev> <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503592#issuecomment-4180875833
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3030718522
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this issue is related to https://github.com/NixOS/nixpkgs/issues/479497, I submitted a fix here https://github.com/NixOS/nixpkgs/pull/504853 for it, but I don't think it's going to fix the issue you're running into.
+> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+> @@ -58,9 +54,15 @@ python.pkgs.buildPythonApplication rec {
+>        ffprobe = "${lib.getBin ffmpeg_7-headless}/bin/ffprobe";
+>      })
+>  
+> +    # Look up librespot from PATH at runtime
 
-I can't reproduce this on my system, maybe it's related to using the glorious egg roll version of proton?
+Wrong comment
+
+```suggestion
+    # Look up ariacast from PATH at runtime
+```
