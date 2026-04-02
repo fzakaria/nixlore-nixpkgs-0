@@ -1,50 +1,35 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] calibre: backport some CVEs and maintainer add
-Date: Thu, 02 Apr 2026 07:54:08 +0000
-Message-ID: <505938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add sempiternal-aurora
+Date: Thu, 02 Apr 2026 07:54:09 +0000
+Message-ID: <505938.patch.c527ad92bf18@nixpkgs.nixlore.dev>
+In-Reply-To: <505938@nixpkgs.nixlore.dev>
+References: <505938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505938/commits/c527ad92bf1827996f173139c4ff91c332436b2b
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport adding myself as maintainer, and also a bunch of CVE fixes included in 9.6.0 backported to stable.
-
-Fixes: #504457 and #504458
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit bc38aa55f5d7bdbbdae658b576da0890217067d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/505938
-base-commit: 286c9ea86f46f5d0ab503d9d2c57d4542e2b51f3
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8ff34fe8e368..10b671196d5c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23780,6 +23780,11 @@
+     githubId = 33031;
+     name = "Greg Pfeil";
+   };
++  sempiternal-aurora = {
++    github = "sempiternal-aurora";
++    githubId = 78790545;
++    name = "Myria Sarvay";
++  };
+   semtexerror = {
+     email = "github@spampert.com";
+     github = "SemtexError";
