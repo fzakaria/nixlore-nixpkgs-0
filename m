@@ -1,33 +1,24 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fmd-server
-Date: Thu, 02 Apr 2026 19:13:24 +0000
-Message-ID: <505992.c4179947609@nixpkgs.nixlore.dev>
-In-Reply-To: <505992@nixpkgs.nixlore.dev>
-References: <505992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: disable vectorized CRC32 when cross-compiling for s390x
+Date: Thu, 02 Apr 2026 19:14:52 +0000
+Message-ID: <505640.rc3029869424@nixpkgs.nixlore.dev>
+In-Reply-To: <505640.patch.dcb1e1215068@nixpkgs.nixlore.dev>
+References: <505640@nixpkgs.nixlore.dev> <505640.patch.dcb1e1215068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505992#issuecomment-4179947609
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505640#discussion_r3029869424
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@MiniHarinn](https://github.com/MiniHarinn) the update has already been merged in nixpkgs, see [#502650](https://github.com/NixOS/nixpkgs/pull/502650).
->
-> [@j0hax](https://github.com/j0hax) I cannot reproduce this issue locally:
->
-> $ cd nixpkgs
-> $ git co 1a5741a079d9214ded7e3b4cac5ecc9a13edf4a4
-> $ nix run .#fmd-server version
-> 1.14.1
-> $
->
-> Furthermore, I actually run `fmd-server` in production without any issue.
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -46,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        hash = "sha256-uzKaCizQJ00FUZ1hxmfAYuBpkNcuEl7i36jeZPARnRY=";
+>      };
+>  
+> +  # https://github.com/madler/zlib/commit/60ab906ea29f4f67204c4398be4ec5af8d7e87c7
+> +  # Fix s390x vectorized CRC32 build by passing VGFMAFLAG through configure.
+> +  patches = lib.optional stdenv.hostPlatform.isS390 ./fix-s390x-vgfmaflag.patch;
 
-I was able to reproduce the issue on master.
-
-Interestingly, switching to commit 1a5741a079d9214ded7e3b4cac5ecc9a13edf4a4 after building successfully once like you did and building it worked initially, but after performing a system garbage collection it failed again. Not sure what causes this.
-
-https://github.com/user-attachments/assets/64ef9539-0cbc-4e77-81aa-923a47e4ca04
-
-This should now be fully fixed in #506090.
+Hey you know I just thought, this patch won't hurt any other user, and it would be easier to spot it doesn't apply on the next version if you'd apply it unconditionally. You'd have to make the PR target branch `staging` though. If you agree to this, please mention this consideration in the comment too.
