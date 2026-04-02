@@ -1,77 +1,33 @@
 From: "Kevin Deldycke" <kevin@deldycke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.cloup: 3.1.0 -> 4.0.0
-Date: Thu, 02 Apr 2026 22:12:01 +0000
-Message-ID: <506145.patch.ae599316ee48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pdk-ciel: relax click dependency
+Date: Thu, 02 Apr 2026 22:12:02 +0000
+Message-ID: <506145.patch.9588af3a7fea@nixpkgs.nixlore.dev>
 In-Reply-To: <506145@nixpkgs.nixlore.dev>
 References: <506145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145/commits/ae599316ee482fb8906b936a27ebda8cca014a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145/commits/9588af3a7feaa3cccf1e20f947d079aed633a1fd
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloup/default.nix          | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ pkgs/by-name/pd/pdk-ciel/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-index da7da13f6665..d4c121f70ba9 100644
---- a/pkgs/development/python-modules/cloup/default.nix
-+++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -1,32 +1,40 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  pythonOlder,
-   pytestCheckHook,
-   click,
--  setuptools-scm,
-+  hatch-vcs,
-+  hatchling,
-+  typing-extensions,
- }:
+diff --git a/pkgs/by-name/pd/pdk-ciel/package.nix b/pkgs/by-name/pd/pdk-ciel/package.nix
+index 933acc076a86..e60c4022287f 100644
+--- a/pkgs/by-name/pd/pdk-ciel/package.nix
++++ b/pkgs/by-name/pd/pdk-ciel/package.nix
+@@ -18,6 +18,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "cloup";
--  version = "3.1.0";
-+  version = "4.0.0";
-   pyproject = true;
+   build-system = [ python3Packages.poetry-core ];
  
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-Y3weYo/pjz8gpeRNpZGnK0K/VNfUUnGQvzntX2SvdYU=";
-+  src = fetchFromGitHub {
-+    owner = "janluke";
-+    repo = "cloup";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sXJvGVw6TZoZ/tnalRDPyX9WN9GJg6PdiRYYRJYVMOE=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "setuptools_scm<10" setuptools_scm
--  '';
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
- 
--  build-system = [ setuptools-scm ];
-+  dependencies = [ click ] ++ lib.optionals (pythonOlder "3.12") [ typing-extensions ];
- 
--  dependencies = [ click ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    # tests/test_styling.py and tests/test_typing.py import it on every Python
-+    # version, not only below the 3.12 the package needs it for.
-+    typing-extensions
-+  ];
- 
-   pythonImportsCheck = [ "cloup" ];
- 
++  # ciel pins click<8.5, still in 3.3.0, but only calls the public API of
++  # click: its decorators, Context, the Parameter classes and their errors.
++  pythonRelaxDeps = [ "click" ];
++
+   dependencies = with python3Packages; [
+     pyyaml
+     click
