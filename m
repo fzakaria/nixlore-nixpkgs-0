@@ -1,17 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 20:52:48 +0000
-Message-ID: <505874.c4180416253@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 20:53:17 +0000
+Message-ID: <505874.c4180418420@nixpkgs.nixlore.dev>
 In-Reply-To: <505874@nixpkgs.nixlore.dev>
 References: <505874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4180416253
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4180418420
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yet, /run/current-system/sw/bin/request-key doesn't exist on my system and I'm assuming on his too, so the kernel will try to call into userspace and fail and the program interprets that as keyutils don't exist.
+> Yes, but the request-key helper does not come from PATH, See `pkgs/os-specific/linux/kernel/request-key-helper.patch`
 
-In that case, add `environment.systemPackages = with pkgs; [ keyutils ];` to your system configuration.
+Nevermind. I misunderstood what you mean.
+Anyway, this is an indirect call and I have no idea of the idiomatic way of handling this (or do we handle this at all?).
