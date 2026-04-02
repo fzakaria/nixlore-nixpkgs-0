@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 22.39.0 -> 22.40.0
-Date: Thu, 02 Apr 2026 19:51:08 +0000
-Message-ID: <505853.merged.1775159468@nixpkgs.nixlore.dev>
-In-Reply-To: <505853@nixpkgs.nixlore.dev>
-References: <505853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-cli: 1.28.4 -> 1.28.6
+Date: Thu, 02 Apr 2026 19:52:21 +0000
+Message-ID: <505737.r4052861883@nixpkgs.nixlore.dev>
+In-Reply-To: <505737@nixpkgs.nixlore.dev>
+References: <505737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505737#pullrequestreview-4052861883
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c201a786e11f68c299661b3243e6587cbaaa40.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
