@@ -1,17 +1,15 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smassh: 3.1.7 -> 3.2.1
-Date: Thu, 02 Apr 2026 15:07:16 +0000
-Message-ID: <504750.r4051332875@nixpkgs.nixlore.dev>
-In-Reply-To: <504750@nixpkgs.nixlore.dev>
-References: <504750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: enable libkrun support when applicable
+Date: Thu, 02 Apr 2026 16:26:23 +0000
+Message-ID: <504644.c4179016670@nixpkgs.nixlore.dev>
+In-Reply-To: <504644@nixpkgs.nixlore.dev>
+References: <504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504750#pullrequestreview-4051332875
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504644#issuecomment-4179016670
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kraanzu <kraanzu@users.noreply.github.com>
+@saschagrunert hi, would you be able to land this one?
