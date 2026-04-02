@@ -1,15 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop: 1.17.15 -> 1.17.17
-Date: Thu, 02 Apr 2026 14:43:23 +0000
-Message-ID: <505939.c4178404868@nixpkgs.nixlore.dev>
-In-Reply-To: <505939@nixpkgs.nixlore.dev>
-References: <505939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 14:43:53 +0000
+Message-ID: <506018.rc3028498565@nixpkgs.nixlore.dev>
+In-Reply-To: <506018.rc3028427158@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev> <506018.rc3028427158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505939#issuecomment-4178404868
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#discussion_r3028498565
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib
+> +    mv imgborders.so $out/lib/libimgborders.so
+> +
+> +    runHook postInstall
+> +  '';
+
+Maybe https://codeberg.org/zacoons/imgborders/src/commit/63d3508aa3367f82f8ba1c31b562f8964e7b250c/CMakeLists.txt#L22 is source of the missing prefix
