@@ -1,55 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/77] libiscsi: 1.20.0 -> 1.20.3
-Date: Thu, 02 Apr 2026 13:19:05 +0000
-Message-ID: <506019.patch.6ffb2e7e2015@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/77] nixos/test-driver: provide machines, machines_qemu, machines_nspawn to testScript
+Date: Thu, 02 Apr 2026 13:19:06 +0000
+Message-ID: <506019.patch.ccdcdd7cb6d7@nixpkgs.nixlore.dev>
 In-Reply-To: <506019@nixpkgs.nixlore.dev>
 References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/6ffb2e7e2015d681d4457cda0a267121ab5ce2b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/ccdcdd7cb6d70c998805f7bf0841328c6b346902
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libiscsi/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ nixos/lib/test-driver/src/test_driver/driver.py | 1 +
+ nixos/lib/test-script-prepend.py                | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/li/libiscsi/package.nix b/pkgs/by-name/li/libiscsi/package.nix
-index 7b8f5d74aea0..b6d93ee53bb2 100644
---- a/pkgs/by-name/li/libiscsi/package.nix
-+++ b/pkgs/by-name/li/libiscsi/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libiscsi";
--  version = "1.20.0";
-+  version = "1.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "sahlberg";
-     repo = "libiscsi";
-     rev = finalAttrs.version;
--    sha256 = "sha256-idiK9JowKhGAk5F5qJ57X14Q2Y0TbIKRI02onzLPkas=";
-+    sha256 = "sha256-ARajWZ5/LIfFNCdp3HvQiyhR455+sJNzUPbBrz/pZ7E=";
-   };
- 
-   postPatch = ''
-@@ -24,8 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   env = lib.optionalAttrs (stdenv.hostPlatform.is32bit || stdenv.hostPlatform.isDarwin) {
--    # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
--    NIX_CFLAGS_COMPILE = "-Wno-error=format";
-+    NIX_CFLAGS_COMPILE = toString [
-+      # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
-+      "-Wno-error=format"
-+      # multithreading.c:257:16: error: 'sem_init' is deprecated [-Werror,-Wdeprecated-declarations]
-+      "-Wno-error=deprecated-declarations"
-+      # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
-+      "-Wno-error=cast-align"
-+    ];
-   };
- 
-   meta = {
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 8cbcb052be49..a457f7ed1be3 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -228,6 +228,7 @@ class Driver:
+         general_symbols = dict(
+             start_all=self.start_all,
+             test_script=self.test_script,
++            machines=self.machines,
+             machines_qemu=self.machines_qemu,
+             machines_nspawn=self.machines_nspawn,
+             vlans=self.vlans,
+diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
+index b9a12d5f2f54..d4b6d612e410 100644
+--- a/nixos/lib/test-script-prepend.py
++++ b/nixos/lib/test-script-prepend.py
+@@ -45,6 +45,8 @@ subtest: Callable[[str], ContextManager[None]]
+ retry: RetryProtocol
+ test_script: Callable[[], None]
+ machines: List[BaseMachine]
++machines_qemu: List[QemuMachine]
++machines_nspawn: List[NspawnMachine]
+ vlans: List[VLan]
+ driver: Driver
+ log: AbstractLogger
