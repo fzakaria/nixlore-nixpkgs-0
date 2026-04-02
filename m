@@ -1,74 +1,70 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] mcp-server-fetch: init at 2026.1.26
-Date: Thu, 02 Apr 2026 19:35:21 +0000
-Message-ID: <506102.patch.2d7a9fbcef47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] mcp-server-filesystem: init at 2026.1.26
+Date: Thu, 02 Apr 2026 19:35:22 +0000
+Message-ID: <506102.patch.f8c34bea53c7@nixpkgs.nixlore.dev>
 In-Reply-To: <506102@nixpkgs.nixlore.dev>
 References: <506102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/2d7a9fbcef477052676909056547cc707a768763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/f8c34bea53c74afe803865dd30b3d7039b3ab282
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mc/mcp-server-fetch/package.nix | 49 ++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcp-server-fetch/package.nix
+ .../mc/mcp-server-filesystem/package.nix      | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-server-filesystem/package.nix
 
-diff --git a/pkgs/by-name/mc/mcp-server-fetch/package.nix b/pkgs/by-name/mc/mcp-server-fetch/package.nix
+diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
 new file mode 100644
-index 000000000000..4030c46e1118
+index 000000000000..190cba24a12d
 --- /dev/null
-+++ b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  python3Packages,
++  buildNpmPackage,
++  typescript,
 +  fetchFromGitHub,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "mcp-server-fetch";
-+  version = "2026.1.26-unstable-2026-05-17";
-+  pyproject = true;
++buildNpmPackage (finalAttrs: {
++  pname = "mcp-server-filesystem";
++  version = "2026.1.26";
 +
 +  src = fetchFromGitHub {
 +    owner = "modelcontextprotocol";
 +    repo = "servers";
-+    rev = "f4244583a6af9425633e433a3eec000d23f4e011";
-+    hash = "sha256-bHknioQu8i5RcFlBBdXUQjsV4WN1IScnwohGRxXgGDk=";
++    tag = finalAttrs.version;
++    hash = "sha256-uULXUEHFZpYm/fmF6PkOFCxS+B+0q3dMveLG+3JHrhk=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/src/fetch/";
-+
-+  build-system = with python3Packages; [
-+    hatchling
++  nativeBuildInputs = [
++    typescript
 +  ];
 +
-+  dependencies = with python3Packages; [
-+    httpx
-+    markdownify
-+    mcp
-+    protego
-+    pydantic
-+    readabilipy
-+    requests
-+  ];
++  dontNpmPrune = true;
++  npmWorkspace = "src/filesystem";
++  npmDepsHash = "sha256-jmz4JdpeHH07vJQFntBwrENbJaIcOuZMb7+qf497VOE=";
 +
-+  # Tests require network access
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "mcp_server_fetch" ];
++  # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
++  postInstall = ''
++    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-filesystem
++    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-memory
++    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-everything
++    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-sequential-thinking
++    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/.bin
++  '';
 +
 +  meta = {
 +    changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
-+    description = "Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs";
++    description = "MCP server for filesystem access";
 +    homepage = "https://github.com/modelcontextprotocol/servers";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "mcp-server-fetch";
++    mainProgram = "mcp-server-filesystem";
 +    platforms = lib.platforms.all;
 +  };
 +})
