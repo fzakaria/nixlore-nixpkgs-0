@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.yarl: bump hash in response to minor upstream changes
-Date: Thu, 02 Apr 2026 00:39:06 +0000
-Message-ID: <498115.closed.1775090346@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 00:39:08 +0000
+Message-ID: <498115.reopened.1775090348@nixpkgs.nixlore.dev>
 In-Reply-To: <498115@nixpkgs.nixlore.dev>
 References: <498115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
