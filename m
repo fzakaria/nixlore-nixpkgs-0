@@ -1,27 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Thu, 02 Apr 2026 02:10:51 +0000
-Message-ID: <505715.rc3025514028@nixpkgs.nixlore.dev>
-In-Reply-To: <505715.rc3025485385@nixpkgs.nixlore.dev>
-References: <505715@nixpkgs.nixlore.dev> <505715.rc3025485385@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 02:11:09 +0000
+Message-ID: <505715.rc3025514702@nixpkgs.nixlore.dev>
+In-Reply-To: <505715.rc3025482167@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev> <505715.rc3025482167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025514028
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025514702
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-> @@ -1,29 +1,312 @@
+> diff --git a/pkgs/by-name/al/alt-tab-macos/0002-replace-.extraLarge-with-.large-for-macOS-14-SDK.patch b/pkgs/by-name/al/alt-tab-macos/0002-replace-.extraLarge-with-.large-for-macOS-14-SDK.patch
+> @@ -0,0 +1,35 @@
 > [...]
-> +        "$buildDir"
-> +        "-lAppCenter"
-> +      ];
-> +    }}
-> +
-> +    nixLog "=== Compiling AppCenterApplication ==="
-> +    clang -fobjc-arc -fmodules -O2 \
-> +      -c ${./stubs/AppCenterApplication.m} -o "$buildDir/AppCenterApplication.o"
+> +@@ -137,7 +137,7 @@ class TilesView {
+> +         searchField.sendsWholeSearchString = true
+> +         searchField.bezelStyle = .roundedBezel
+> +         if #available(macOS 26.0, *) {
+> +-            searchField.controlSize = .extraLarge
+> ++            searchField.controlSize = .large
+> +         } else if #available(macOS 13.0, *) {
+> +             searchField.controlSize = .large
 
-I'm checking why we carry those files in nixpkgs in this PR (like `pkgs/by-name/al/alt-tab-macos/stubs/AppCenterApplication.m`) - why do we need them? I expect upstream compiles without them getting dropped in at build time, right?
+`#available / @available` are runtime checks and `.extraLarge` and `NSGlassEffectView` don't exist in SDK 14 headers
