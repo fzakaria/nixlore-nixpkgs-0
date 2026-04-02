@@ -1,31 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
-Date: Thu, 02 Apr 2026 09:16:32 +0000
-Message-ID: <505658.rc3026878163@nixpkgs.nixlore.dev>
-In-Reply-To: <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
-References: <505658@nixpkgs.nixlore.dev> <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv-migrate: 3.0.0 -> 3.2.0
+Date: Thu, 02 Apr 2026 09:17:47 +0000
+Message-ID: <505881.merged.1775121467@nixpkgs.nixlore.dev>
+In-Reply-To: <505881@nixpkgs.nixlore.dev>
+References: <505881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#discussion_r3026878163
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
-> @@ -51,20 +58,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->    passthru = {
->      updateScript = nix-update-script { };
->    };
->  
->    meta = {
->      homepage = "https://github.com/zdharma-continuum/zinit";
->      description = "Flexible zsh plugin manager";
-> +    changelog = "https://github.com/zdharma-continuum/zinit/blob/v${finalAttrs.version}/doc/CHANGELOG.md";
-
-```suggestion
-    changelog = "https://github.com/zdharma-continuum/zinit/blob/${finalAttrs.src.rev}/doc/CHANGELOG.md";
-```
-
-To ensure it exists.
+Merged into master as 3a197258a958ab9f653f6f2c8b3534f700ad04dd.
