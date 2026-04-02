@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_capi: fix pkg-config integration
-Date: Thu, 02 Apr 2026 13:08:15 +0000
-Message-ID: <506013.c4177756993@nixpkgs.nixlore.dev>
-In-Reply-To: <506013@nixpkgs.nixlore.dev>
-References: <506013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel updates for 2026-04-02
+Date: Thu, 02 Apr 2026 13:11:38 +0000
+Message-ID: <505993.merged.1775135498@nixpkgs.nixlore.dev>
+In-Reply-To: <505993@nixpkgs.nixlore.dev>
+References: <505993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506013#issuecomment-4177756993
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505993
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging-nixos as 20f0c1c35d303f7c3e538f12cefeba4d99cea240.
