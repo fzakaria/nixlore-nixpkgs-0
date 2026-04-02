@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kopf: 1.44.4 -> 1.44.5
-Date: Thu, 02 Apr 2026 20:38:18 +0000
-Message-ID: <505961.merged.1775162298@nixpkgs.nixlore.dev>
-In-Reply-To: <505961@nixpkgs.nixlore.dev>
-References: <505961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-resource-manager: 1.16.0 -> 1.17.0
+Date: Thu, 02 Apr 2026 20:39:13 +0000
+Message-ID: <505965.merged.1775162353@nixpkgs.nixlore.dev>
+In-Reply-To: <505965@nixpkgs.nixlore.dev>
+References: <505965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505965
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e600fa73aa400e4ab6fabeb945aae76264952d1.
+Merged into master as 961ac626efcb8af8f4b97c55a12cef5b015845b3.
