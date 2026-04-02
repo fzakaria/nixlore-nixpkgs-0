@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyliebherrhomeapi: 0.3.0 -> 0.4.1
-Date: Thu, 02 Apr 2026 08:06:15 +0000
-Message-ID: <505940.patch.ba0ec822d39b@nixpkgs.nixlore.dev>
-In-Reply-To: <505940@nixpkgs.nixlore.dev>
-References: <505940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] roundcube: 1.6.14 -> 1.6.15
+Date: Thu, 02 Apr 2026 08:07:59 +0000
+Message-ID: <505941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505940/commits/ba0ec822d39bdc4b9a1ce223caedab9efe9937b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyliebherrhomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #504684.
 
-diff --git a/pkgs/development/python-modules/pyliebherrhomeapi/default.nix b/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-index df6c3ae728ab..77071a755866 100644
---- a/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-+++ b/pkgs/development/python-modules/pyliebherrhomeapi/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyliebherrhomeapi";
--  version = "0.3.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mettolen";
-     repo = "pyliebherrhomeapi";
-     tag = finalAttrs.version;
--    hash = "sha256-J+s9oRKK2DWZV05M1bvDEBqczaJXuif4t3eOJUgrAu0=";
-+    hash = "sha256-f0+2gqNLeyLP6rOAWay+T04ry21SPA79pm+prG7kJtc=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505941
+base-commit: 286c9ea86f46f5d0ab503d9d2c57d4542e2b51f3
