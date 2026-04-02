@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardened: remove
-Date: Thu, 02 Apr 2026 16:10:16 +0000
-Message-ID: <502342.r4051699860@nixpkgs.nixlore.dev>
-In-Reply-To: <502342@nixpkgs.nixlore.dev>
-References: <502342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-02-26 -> 0-unstable-2026-03-30
+Date: Thu, 02 Apr 2026 16:33:14 +0000
+Message-ID: <502391.r4051816278@nixpkgs.nixlore.dev>
+In-Reply-To: <502391@nixpkgs.nixlore.dev>
+References: <502391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502342#pullrequestreview-4051699860
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502391#pullrequestreview-4051816278
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Just noticed this PR is >2 weeks, leaving an approval seems like sufficient time has elapsed.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Reviewed-by: siphc <siphc@users.noreply.github.com>
