@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docstrfmt: 1.11.0 -> 2.0.2
-Date: Thu, 02 Apr 2026 17:16:45 +0000
-Message-ID: <505862.rc3029303044@nixpkgs.nixlore.dev>
-In-Reply-To: <505862.patch.633f9c7ece87@nixpkgs.nixlore.dev>
-References: <505862@nixpkgs.nixlore.dev> <505862.patch.633f9c7ece87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 17:19:04 +0000
+Message-ID: <506018.r4052043328@nixpkgs.nixlore.dev>
+In-Reply-To: <506018@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505862#discussion_r3029303044
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#pullrequestreview-4052043328
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docstrfmt/package.nix b/pkgs/by-name/do/docstrfmt/package.nix
-> @@ -6,29 +6,41 @@
-> [...]
->    };
->  
->    build-system = [
->      python3.pkgs.flit-core
->    ];
->  
-> +  pythonRelaxDeps = [
-> +    "coverage"
+Approved.
 
-Not needed according to my tests.
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
