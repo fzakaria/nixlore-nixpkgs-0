@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.30 -> 1.0.31
-Date: Thu, 02 Apr 2026 20:15:30 +0000
-Message-ID: <505970.r4052972003@nixpkgs.nixlore.dev>
-In-Reply-To: <505970@nixpkgs.nixlore.dev>
-References: <505970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.33 -> 0.1.34
+Date: Thu, 02 Apr 2026 20:16:10 +0000
+Message-ID: <505885.r4052975255@nixpkgs.nixlore.dev>
+In-Reply-To: <505885@nixpkgs.nixlore.dev>
+References: <505885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505970#pullrequestreview-4052972003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505885#pullrequestreview-4052975255
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
