@@ -1,49 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elogind: various fixes
-Date: Thu, 02 Apr 2026 20:56:20 +0000
-Message-ID: <506122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elogind: fixup hardcoded references to /sbin
+Date: Thu, 02 Apr 2026 20:56:21 +0000
+Message-ID: <506122.patch.57cbe42cc2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <506122@nixpkgs.nixlore.dev>
+References: <506122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506122/commits/57cbe42cc2e91853217408168607ac14b16792f2
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- 1st commit - fix `loginctl poweroff` not working with our `elogind` because of hard coded paths
-- 2nd commit - fix eudev rule composition
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506122
-base-commit: 8c17e9054ed6d08887859a1f5962e1746f1da2ca
+ pkgs/by-name/el/elogind/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/el/elogind/package.nix b/pkgs/by-name/el/elogind/package.nix
+index b08378bb96a1..c04853ffc773 100644
+--- a/pkgs/by-name/el/elogind/package.nix
++++ b/pkgs/by-name/el/elogind/package.nix
+@@ -35,6 +35,9 @@
+   enableSystemd ? false,
+ }:
+ 
++let
++  system = "/run/current-system/sw";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "elogind";
+   version = "255.5";
+@@ -148,6 +151,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "dbuspolicydir" "${placeholder "out"}/share/dbus-1/system.d")
+     (lib.mesonOption "dbussystemservicedir" "${placeholder "out"}/share/dbus-1/system-services")
+     (lib.mesonOption "sysconfdir" "${placeholder "out"}/etc")
++    (lib.mesonOption "halt-path" "${system}/bin/halt")
++    (lib.mesonOption "poweroff-path" "${system}/bin/poweroff")
++    (lib.mesonOption "reboot-path" "${system}/bin/reboot")
+     (lib.mesonBool "utmp" (!stdenv.hostPlatform.isMusl))
+     (lib.mesonEnable "xenctrl" false)
+   ];
