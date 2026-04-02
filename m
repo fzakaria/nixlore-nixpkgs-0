@@ -1,17 +1,27 @@
-From: "robgssp" <robgssp@users.noreply.github.com>
+From: "mart-w" <mart-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: reference version by envar in build
-Date: Thu, 02 Apr 2026 18:36:41 +0000
-Message-ID: <504603.c4179725483@nixpkgs.nixlore.dev>
-In-Reply-To: <504603@nixpkgs.nixlore.dev>
-References: <504603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ufbt: init at 0.2.6
+Date: Thu, 02 Apr 2026 19:03:48 +0000
+Message-ID: <504844.rc3029813058@nixpkgs.nixlore.dev>
+In-Reply-To: <504844.rc3027625287@nixpkgs.nixlore.dev>
+References: <504844@nixpkgs.nixlore.dev> <504844.rc3027625287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504603#issuecomment-4179725483
-X-GitHub-Login: robgssp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504844#discussion_r3029813058
+X-GitHub-Login: mart-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would imagine this could just be solved with finalAttrs as well, I'm not sure if one has an advantage over the other in this case
+> diff --git a/pkgs/by-name/uf/ufbt/ufbt-unwrapped.nix b/pkgs/by-name/uf/ufbt/ufbt-unwrapped.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  inherit version;
+> +
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flipperdevices";
+> +    repo = "flipperzero-ufbt";
+> +    rev = "v${version}";
 
-Yeah, that would work too. I don't know that there's any reason to prefer one or the other.
+What’s the benefit of doing it that way?
