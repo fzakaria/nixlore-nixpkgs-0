@@ -1,15 +1,50 @@
-From: "grandjeanlab" <grandjeanlab@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'NixOS:master' into octobot
-Date: Thu, 02 Apr 2026 10:03:19 +0000
-Message-ID: <505971.patch.c341022581d4@nixpkgs.nixlore.dev>
-In-Reply-To: <505971@nixpkgs.nixlore.dev>
-References: <505971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ente-desktop: 1.7.21 -> 1.7.22
+Date: Thu, 02 Apr 2026 10:07:50 +0000
+Message-ID: <505972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505971/commits/c341022581d4783172467fcddfd8b846b1e5e7e3
-X-GitHub-Login: grandjeanlab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505972
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c341022581d4783172467fcddfd8b846b1e5e7e3 is a merge and has no patch of its own.]
+Diff: https://github.com/ente-io/ente/compare/photosd-v1.7.21...photosd-v1.7.22
+
+Changelog: https://github.com/ente-io/photos-desktop/releases
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505972
+base-commit: d56d03846bc58377df0610516fee2d3693638f2b
