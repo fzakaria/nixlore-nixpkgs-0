@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.23.5 -> 5.23.6
-Date: Thu, 02 Apr 2026 12:57:58 +0000
-Message-ID: <506014.patch.94c83432d4b1@nixpkgs.nixlore.dev>
-In-Reply-To: <506014@nixpkgs.nixlore.dev>
-References: <506014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: include upstream patch for numpy 2.4.3
+Date: Thu, 02 Apr 2026 12:58:22 +0000
+Message-ID: <505893.r4050487075@nixpkgs.nixlore.dev>
+In-Reply-To: <505893@nixpkgs.nixlore.dev>
+References: <505893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506014/commits/94c83432d4b180137280b020653582a5dab1b708
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505893#pullrequestreview-4050487075
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/pluto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pl/pluto/package.nix b/pkgs/by-name/pl/pluto/package.nix
-index 4adba57309c3..4e8bdcb1473d 100644
---- a/pkgs/by-name/pl/pluto/package.nix
-+++ b/pkgs/by-name/pl/pluto/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pluto";
--  version = "5.23.5";
-+  version = "5.23.6";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jV5osPpAQk161IBQZkL5J+zZH0ewWeSW8D/8Zlj+6JE=";
-+    hash = "sha256-P/N36LCoXLRDD4ASN4YQovgQFrW2WgS+tKRUlWTNZIs=";
-   };
- 
--  vendorHash = "sha256-gk4AhSbFdbC3bTy/bFL1Evm8b6RlgoMybWdacRlluN8=";
-+  vendorHash = "sha256-EAgfzwGt/kHMP5mJ9D+WW6KMV7P0r/gUf6EYTppLWIA=";
- 
-   ldflags = [
-     "-w"
+diff lgtm, happy to merge with a passing nixpkgs-review. thanks @whispersofthedawn !
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
