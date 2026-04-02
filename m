@@ -1,130 +1,71 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: 0.25.10 -> 0.26.8
-Date: Thu, 02 Apr 2026 18:08:27 +0000
-Message-ID: <506080.patch.6838ca1e146f@nixpkgs.nixlore.dev>
-In-Reply-To: <506080@nixpkgs.nixlore.dev>
-References: <506080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 4.6.1-stable -> 4.6.2-stable
+Date: Thu, 02 Apr 2026 18:08:33 +0000
+Message-ID: <506062.c4179569905@nixpkgs.nixlore.dev>
+In-Reply-To: <506062@nixpkgs.nixlore.dev>
+References: <506062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506080/commits/6838ca1e146f25c9fc016e3e7abe13aaff625bd6
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506062#issuecomment-4179569905
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/tree-sitter/tree-sitter/releases/tag/v0.26.8
+## `nixpkgs-review` result
 
-diff: https://github.com/tree-sitter/tree-sitter/compare/v0.25.10...v0.26.8
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Co-authored-by: Eldritch Cookie <eldritch.cookie@disroot.org>
+Command: `nixpkgs-review pr 506062`
+Commit: `dbb6716c93732364ae58bd26f5cdd4c4d73eadd9`
+
 ---
- .../tools/parsing/tree-sitter/default.nix     |  7 +--
- .../tree-sitter/remove-web-interface.patch    | 54 ++++++++++---------
- 2 files changed, 33 insertions(+), 28 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index b54f3967ead2..a0683acf66ad 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -112,17 +112,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tree-sitter";
--  version = "0.25.10";
-+  version = "0.26.8";
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aHszbvLCLqCwAS4F4UmM3wbSb81QuG9FM7BDHTu1ZvM=";
-+    hash = "sha256-fcFEfoALrbpBD6rWogxJ7FNVlvDQgswoX9ylRgko+8Q=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-4R5Y9yancbg/w3PhACtsWq0+gieUd2j8YnmEj/5eqkg=";
-+  cargoHash = "sha256-9FeWnWWPUWmMF15Psmul8GxGv2JceHWc2WZPmOr81gw=";
- 
-   buildInputs = [
-     installShellFiles
-@@ -131,6 +131,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-   ];
-   nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-     which
-   ]
-   ++ lib.optionals webUISupport [
-diff --git a/pkgs/development/tools/parsing/tree-sitter/remove-web-interface.patch b/pkgs/development/tools/parsing/tree-sitter/remove-web-interface.patch
-index 9f3504f33b53..7a3880a42806 100644
---- a/pkgs/development/tools/parsing/tree-sitter/remove-web-interface.patch
-+++ b/pkgs/development/tools/parsing/tree-sitter/remove-web-interface.patch
-@@ -1,39 +1,43 @@
--diff --git a/cli/src/lib.rs b/cli/src/lib.rs
--index 4a00747e..e17d253b 100644
----- a/cli/src/lib.rs
--+++ b/cli/src/lib.rs
--@@ -6,7 +6,6 @@ pub mod highlight;
-- pub mod init;
-- pub mod input;
-- pub mod logger;
-- pub mod parse;
---pub mod playground;
-- pub mod query;
-- pub mod query_testing;
-- pub mod tags;
--diff --git a/cli/src/main.rs b/cli/src/main.rs
--index 1758fada..4bc56cc2 100644
----- a/cli/src/main.rs
--+++ b/cli/src/main.rs
--@@ -23,7 +23,7 @@ use tree_sitter_cli::{
-+diff --git a/crates/cli/src/main.rs b/crates/cli/src/main.rs
-+index c6d845fc..d1aa1b1c 100644
-+--- a/crates/cli/src/main.rs
-++++ b/crates/cli/src/main.rs
-+@@ -24,7 +24,6 @@ use tree_sitter_cli::{
-      input::{get_input, get_tmp_source_file, CliInput},
-      logger,
-      parse::{self, ParseDebugType, ParseFileOptions, ParseOutput, ParseTheme},
---    playground, query,
--+    query,
-+-    playground,
-+     query::{self, QueryFileOptions},
-      tags::{self, TagsOptions},
--     test::{self, TestOptions, TestStats},
--     test_highlight, test_tags, util, version, wasm,
--@@ -1614,10 +1614,8 @@ impl Tags {
-+     test::{self, TestOptions, TestStats, TestSummary},
-+@@ -1933,16 +1932,8 @@ impl Tags {
-  
-  impl Playground {
-      fn run(self, current_dir: &Path) -> Result<()> {
---        let open_in_browser = !self.quiet;
- -        let grammar_path = self.grammar_path.as_deref().map_or(current_dir, Path::new);
---        playground::serve(grammar_path, open_in_browser)?;
-+-
-+-        if let Some(export_path) = self.export {
-+-            playground::export(grammar_path, &export_path)?;
-+-        } else {
-+-            let open_in_browser = !self.quiet;
-+-            playground::serve(grammar_path, open_in_browser)?;
-+-        }
-+-
- -        Ok(())
- +        println!("ERROR: web-ui is not available in this nixpkgs build; enable the webUISupport");
- +        std::process::exit(1);
-      }
-  }
-  
-+diff --git a/crates/cli/src/tree_sitter_cli.rs b/crates/cli/src/tree_sitter_cli.rs
-+index 3960d961..55f8e2e4 100644
-+--- a/crates/cli/src/tree_sitter_cli.rs
-++++ b/crates/cli/src/tree_sitter_cli.rs
-+@@ -6,7 +6,6 @@ pub mod init;
-+ pub mod input;
-+ pub mod logger;
-+ pub mod parse;
-+-pub mod playground;
-+ pub mod query;
-+ pub mod query_testing;
-+ pub mod tags;
+  :x: 1 package failed to build:
+
+- opengamepadui
+
+  :white_check_mark: 15 packages built:
+
+- find-billy
+- godot
+- godot-export-templates-bin
+- godot-mono
+- godot-mono.debug
+- godot-mono.man
+- godot.debug
+- godot.man
+- godotPackages.export-template
+- godotPackages.export-template-mono
+- godotPackages.export-template-mono.debug
+- godotPackages.export-template.debug
+- godotPackages.export-templates-mono-bin
+- godsvg
+- nixpkgs-manual
+
+---
+
+Error logs: `x86_64-linux`
+
+opengamepadui
+<pre>   --&gt; /build/cargo-deps-vendor/source-registry-0/godot-core-0.3.4/src/private.rs:339:36
+    |
+336 |     unsafe fn push_function(&amp;mut self, function: &amp;dyn Fn() -&gt; String) {
+    |                                                  - let&#x27;s call the lifetime of this reference `&#x27;1`
+...
+339 |         let function = function as *const (dyn Fn() -&gt; String + &#x27;static);
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ type annotation requires that `&#x27;1` must outlive `&#x27;static`
+    |
+note: raw pointer casts of trait objects cannot extend lifetimes
+   --&gt; /build/cargo-deps-vendor/source-registry-0/godot-core-0.3.4/src/private.rs:339:24
+    |
+339 |         let function = function as *const (dyn Fn() -&gt; String + &#x27;static);
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: this was previously accepted by the compiler but was changed recently
+    = help: see &lt;https://github.com/rust-lang/rust/issues/141402&gt; for more information
+
+error: could not compile `godot-core` (lib) due to 1 previous error
+make[1]: *** [Makefile:48: ../addons/core/bin/libopengamepadui-core.linux.template_debug.x86_64.so] Error 101
+make[1]: Leaving directory &#x27;/build/source/extensions&#x27;
+make: *** [Makefile:164: addons/core/bin/libopengamepadui-core.linux.template_release.x86_64.so] Error 2</pre>
