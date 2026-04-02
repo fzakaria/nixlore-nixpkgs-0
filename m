@@ -1,17 +1,24 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.53.1 -> 0.54.2
-Date: Thu, 02 Apr 2026 11:45:32 +0000
-Message-ID: <505986.c4177029397@nixpkgs.nixlore.dev>
-In-Reply-To: <505986@nixpkgs.nixlore.dev>
-References: <505986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: cleanup build files
+Date: Thu, 02 Apr 2026 11:47:13 +0000
+Message-ID: <505975.rc3027569122@nixpkgs.nixlore.dev>
+In-Reply-To: <505975.patch.5ce65923e922@nixpkgs.nixlore.dev>
+References: <505975@nixpkgs.nixlore.dev> <505975.patch.5ce65923e922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505986#issuecomment-4177029397
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505975#discussion_r3027569122
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
+> @@ -36,6 +36,11 @@ vimUtils.buildVimPlugin rec {
+>      ln -s ${stdenv.cc.cc.lib}/lib/libgomp.so.1 $out/libgomp.so.1
+>    '';
+>  
+> +  # Cleanup
+> +  preCheck = ''
 
-I try to merge. I don't know if i can.
+question: Why is this in the `preCheck` phase? 
+Wouldn't one of the `Install` hooks be better suited?
