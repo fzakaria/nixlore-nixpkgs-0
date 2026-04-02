@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.27.0 -> 0.27.1
-Date: Thu, 02 Apr 2026 07:46:34 +0000
-Message-ID: <505904.c4175335123@nixpkgs.nixlore.dev>
-In-Reply-To: <505904@nixpkgs.nixlore.dev>
-References: <505904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: 0.2.0 -> 0.2.2
+Date: Thu, 02 Apr 2026 07:47:51 +0000
+Message-ID: <505889.c4175340970@nixpkgs.nixlore.dev>
+In-Reply-To: <505889@nixpkgs.nixlore.dev>
+References: <505889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505904#issuecomment-4175335123
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505889#issuecomment-4175340970
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilioziniades wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: emilioziniades is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: emilioziniades is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 505889`
+Commit: `3f59cb03fee898e8cc1b5f1b10e3789773f6fceb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- temporal_capi
