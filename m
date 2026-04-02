@@ -1,15 +1,52 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "johnbenjaminlewis" <johnbenjaminlewis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 3.7.10 -> 3.7.11
-Date: Thu, 10 Dec 2026 19:51:15 +0000
-Message-ID: <598774.merged.1796932275@nixpkgs.nixlore.dev>
-In-Reply-To: <598774@nixpkgs.nixlore.dev>
-References: <598774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogcli: 0.11.0 -> 0.12.0
+Date: Thu, 02 Apr 2026 16:37:02 +0000
+Message-ID: <506056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598774
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506056
+X-GitHub-Login: johnbenjaminlewis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c2b93bb90339ffdeeac94b9910db8abd965eb9.
+https://github.com/steipete/gogcli/releases/tag/v0.12.0
+
+Changelog: https://github.com/steipete/gogcli/blob/main/CHANGELOG.md#0120---2026-03-09
+
+Refresh src/vendor hashes, add meta.changelog, and set ldflags date to the v0.12.0 tag commit time
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506056
+base-commit: 2d4672af3da4241781d1e8f1483619450fa6155f
