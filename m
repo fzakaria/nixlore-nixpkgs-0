@@ -1,15 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.66.1 -> 1.67.0
-Date: Thu, 02 Apr 2026 10:30:45 +0000
-Message-ID: <505844.c4176245241@nixpkgs.nixlore.dev>
-In-Reply-To: <505844@nixpkgs.nixlore.dev>
-References: <505844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garble: 0.14.1 -> 0.15.0
+Date: Thu, 02 Apr 2026 10:31:04 +0000
+Message-ID: <505726.r4049781149@nixpkgs.nixlore.dev>
+In-Reply-To: <505726@nixpkgs.nixlore.dev>
+References: <505726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505844#issuecomment-4176245241
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505726#pullrequestreview-4049781149
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
