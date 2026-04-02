@@ -1,29 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgpd: 4.3.0 -> 4.4.0
-Date: Thu, 02 Apr 2026 11:03:36 +0000
-Message-ID: <505815.c4176533041@nixpkgs.nixlore.dev>
-In-Reply-To: <505815@nixpkgs.nixlore.dev>
-References: <505815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
+Date: Thu, 02 Apr 2026 11:03:57 +0000
+Message-ID: <505968.r4049940335@nixpkgs.nixlore.dev>
+In-Reply-To: <505968@nixpkgs.nixlore.dev>
+References: <505968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505815#issuecomment-4176533041
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968#pullrequestreview-4049940335
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@higebu wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: higebu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: higebu is a maintainer of all touched packages.
+Hii @MrProgrammerMan, Please make sure to follows our [commit convention](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+In this case you actually create new package, so it should be: 
+`wasm-bindgen-cli_0_2_117: init at 0.2.117`
+
+Also please change the [top-level alias](https://github.com/NixOS/nixpkgs/blob/8d8c1fa5b412c223ffa47410867813290cdedfef/pkgs/top-level/aliases.nix#L2065) to point to this new version too.
