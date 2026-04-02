@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.457.1 -> 1.463.0
-Date: Thu, 02 Apr 2026 23:21:55 +0000
-Message-ID: <506116.c4180972385@nixpkgs.nixlore.dev>
-In-Reply-To: <506116@nixpkgs.nixlore.dev>
-References: <506116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.gateway: 2025.3.2 -> 2026.1
+Date: Thu, 02 Apr 2026 23:26:21 +0000
+Message-ID: <506161.c4180985641@nixpkgs.nixlore.dev>
+In-Reply-To: <506161@nixpkgs.nixlore.dev>
+References: <506161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506116#issuecomment-4180972385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506161#issuecomment-4180985641
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 506161`
+Commit: [`20a0fcb8a51db046a5b623b84887bf1534d39bab`](https://github.com/NixOS/nixpkgs/commit/20a0fcb8a51db046a5b623b84887bf1534d39bab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20a0fcb8a51db046a5b623b84887bf1534d39bab..pull/506161/head))
+Merge: [`c097defa1a495a086e00b3b1c46a9e5060244433`](https://github.com/NixOS/nixpkgs/commit/c097defa1a495a086e00b3b1c46a9e5060244433)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/23926503478
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.gateway
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.gateway
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.gateway
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.gateway
