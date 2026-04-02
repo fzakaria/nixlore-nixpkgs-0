@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x2005: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
-Date: Thu, 02 Apr 2026 20:10:40 +0000
-Message-ID: <506084.merged.1775160640@nixpkgs.nixlore.dev>
-In-Reply-To: <506084@nixpkgs.nixlore.dev>
-References: <506084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.silenceAliasWarnings: add nixpkgs config option to silence warnings from aliases
+Date: Thu, 02 Apr 2026 20:11:09 +0000
+Message-ID: <506065.c4180225533@nixpkgs.nixlore.dev>
+In-Reply-To: <506065@nixpkgs.nixlore.dev>
+References: <506065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506084
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506065#issuecomment-4180225533
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7e1c11187440f292fcc314613d60cbaae0778e8.
+Agreed, this seems to be the wrong direction to take.
