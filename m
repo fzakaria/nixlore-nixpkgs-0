@@ -1,15 +1,17 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 1.11.0 -> 1.12.1
-Date: Thu, 02 Apr 2026 02:16:09 +0000
-Message-ID: <505261.c4174167556@nixpkgs.nixlore.dev>
-In-Reply-To: <505261@nixpkgs.nixlore.dev>
-References: <505261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.fetchDeps: add opt-in option for fetching all deps
+Date: Thu, 02 Apr 2026 02:27:54 +0000
+Message-ID: <505542.r4048004474@nixpkgs.nixlore.dev>
+In-Reply-To: <505542@nixpkgs.nixlore.dev>
+References: <505542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505261#issuecomment-4174167556
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505542#pullrequestreview-4048004474
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
