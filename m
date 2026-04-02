@@ -1,62 +1,62 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.ruby-mine: 2025.3.4 -> 2026.1
+Subject: [PATCH 1/1] jetbrains.webstorm: 2025.3.3 -> 2026.1
 Date: Thu, 02 Apr 2026 23:19:15 +0000
-Message-ID: <506163.patch.d8b43590aa44@nixpkgs.nixlore.dev>
-In-Reply-To: <506163@nixpkgs.nixlore.dev>
-References: <506163@nixpkgs.nixlore.dev>
+Message-ID: <506164.patch.42a6c5933ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <506164@nixpkgs.nixlore.dev>
+References: <506164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506163/commits/d8b43590aa448dea43aca049c3b5ba0e0f9b4dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506164/commits/42a6c5933ef6f7c8684a3e82b6d89e7d0d9b8413
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/jetbrains/ides/ruby-mine.nix      | 20 +++++++++----------
+ .../editors/jetbrains/ides/webstorm.nix       | 20 +++++++++----------
  1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-index 3d2f488b0e82..be3499f5ce26 100644
---- a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
+diff --git a/pkgs/applications/editors/jetbrains/ides/webstorm.nix b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
+index 306e9235b899..d746f5be4bac 100644
+--- a/pkgs/applications/editors/jetbrains/ides/webstorm.nix
++++ b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
 @@ -12,20 +12,20 @@ let
    # update-script-start: urls
    urls = {
      x86_64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2025.3.4.tar.gz";
--      hash = "sha256-i96xMtC10f1V55WvF5iovk0JtixILe5r2snX0iCWH8A=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.tar.gz";
-+      hash = "sha256-BZsRMuFek5UEo16GHFcEd6gki1IaftWPA692mgefOXo=";
+-      url = "https://download.jetbrains.com/webstorm/WebStorm-2025.3.3.tar.gz";
+-      hash = "sha256-T8HrCvG9KBb+dggeftxbCu1DyUKsqWwotzr1Kmpdza4=";
++      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.tar.gz";
++      hash = "sha256-lkyiGgehIMkeI09de2diNpaWwaZlQ3hiTBUQO4chX+w=";
      };
      aarch64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2025.3.4-aarch64.tar.gz";
--      hash = "sha256-lApU0A1aFqAU7+mT1etk7P+2IsSOBhrJgYUx9SYEpms=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1-aarch64.tar.gz";
-+      hash = "sha256-0bPG2f/RmUO8ZmxNtsEiXGdSahn4aVw/0OHCuGuMJDY=";
+-      url = "https://download.jetbrains.com/webstorm/WebStorm-2025.3.3-aarch64.tar.gz";
+-      hash = "sha256-O3ZyMzazc3OIpqhBFDFBc6IXmagYsvHJDgMjEDUC2zY=";
++      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1-aarch64.tar.gz";
++      hash = "sha256-U9e941cElJMrIFK35WLD9qACy7HJ7YEzYvfroNmtSmw=";
      };
      x86_64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2025.3.4.dmg";
--      hash = "sha256-1Yf50KibE5b83wiuNmEwe+YknSRCZ9ANAoi4jU/vyDk=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.dmg";
-+      hash = "sha256-3FC80XSQ/zLPGLw/ois45ikZ2Y0a25/eWEqlbd1TyI8=";
+-      url = "https://download.jetbrains.com/webstorm/WebStorm-2025.3.3.dmg";
+-      hash = "sha256-EYCr1k4wXXcVGOOPYVDWeY9rd2+UE7sgVu+gGG/w/RM=";
++      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.dmg";
++      hash = "sha256-3yARqkoD7YBPnTixdWuDFjZJVRrTdOzBx4TwVBqA2Io=";
      };
      aarch64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2025.3.4-aarch64.dmg";
--      hash = "sha256-mI3b1xu/fWbWBbb9/2TIhFSuSXvzYGCmQEgSQp8BaHg=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1-aarch64.dmg";
-+      hash = "sha256-xD+JYmiudMJGCCJB3Pf8+mNGURJFRxMDh+Nj7xUrfz8=";
+-      url = "https://download.jetbrains.com/webstorm/WebStorm-2025.3.3-aarch64.dmg";
+-      hash = "sha256-Q0couYUYZ+/5IVsfAAQ0GmDHHMV+PjrxCLy3ys3VXmw=";
++      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1-aarch64.dmg";
++      hash = "sha256-QRpWeViKjGmyzhKkNiz9go3wDFk/BIuR2d7NBiWJ7Ys=";
      };
    };
    # update-script-end: urls
 @@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "RubyMine";
+   product = "WebStorm";
  
    # update-script-start: version
--  version = "2025.3.4";
--  buildNumber = "253.32098.44";
+-  version = "2025.3.3";
+-  buildNumber = "253.31033.133";
 +  version = "2026.1";
-+  buildNumber = "261.22158.284";
++  buildNumber = "261.22158.274";
    # update-script-end: version
  
    src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
