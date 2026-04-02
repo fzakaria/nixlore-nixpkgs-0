@@ -1,32 +1,23 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.transformers-rb: init at 0.1.7
-Date: Thu, 02 Apr 2026 21:22:31 +0000
-Message-ID: <505779.rc3030443045@nixpkgs.nixlore.dev>
-In-Reply-To: <505779.patch.a937915ccb45@nixpkgs.nixlore.dev>
-References: <505779@nixpkgs.nixlore.dev> <505779.patch.a937915ccb45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri-qt6.suru-icon-theme: 2025.05.0 -> 2026.03.0
+Date: Thu, 02 Apr 2026 21:24:00 +0000
+Message-ID: <505875.c4180558811@nixpkgs.nixlore.dev>
+In-Reply-To: <505875@nixpkgs.nixlore.dev>
+References: <505875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505779#discussion_r3030443045
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505875#issuecomment-4180558811
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -1125,6 +1160,46 @@ in
-> [...]
-> +      find $out -type f -name .rustc_info.json -delete
-> +    '';
-> +  };
-> +
-> +  torch-rb = attrs: {
-> +    buildFlags = [ "--with-torch-dir=${libtorch-bin}" ];
-> +    nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [
-> +      (libtorch-bin.dev)
+> * index.theme: Inherit from Adwaita instead of Humanity,gnome
 
-This is just a nit, but parenthesis are redundant here:
+Config is now:
 
-
-```suggestion
-      libtorch-bin.dev
 ```
+Inherits=Adwaita,hicolor
+```
+
+So should prolly adjust the `propagatedBuildInputs` to `adwaita-icon-theme`, and check if everything looks fine with that. The workaround for Lomiri startup could also use another check, to see if it's still necessary…
