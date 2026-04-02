@@ -1,38 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mcp-server-sequential-thinking: init at 2026.1.26
-Date: Thu, 02 Apr 2026 19:35:24 +0000
-Message-ID: <506102.patch.d6fa308ff096@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mcp-server-git: init at 2026.1.26
+Date: Thu, 02 Apr 2026 19:35:25 +0000
+Message-ID: <506102.patch.ef9aa3ae88f3@nixpkgs.nixlore.dev>
 In-Reply-To: <506102@nixpkgs.nixlore.dev>
 References: <506102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/d6fa308ff0961afe9ed5220f11f01f8a15a79ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/ef9aa3ae88f3c2dc3a2b99d0f9c19166d06c7ec4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
+ pkgs/by-name/mc/mcp-server-git/package.nix | 47 ++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-server-git/package.nix
 
-diff --git a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
+diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
 new file mode 100644
-index 000000000000..3fd8b4ba0ec5
+index 000000000000..f5f78899a692
 --- /dev/null
-+++ b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/mc/mcp-server-git/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  buildNpmPackage,
-+  typescript,
++  python3Packages,
 +  fetchFromGitHub,
 +}:
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "mcp-server-sequential-thinking";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "mcp-server-git";
 +  version = "2026.1.26";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "modelcontextprotocol";
@@ -41,30 +41,32 @@ index 000000000000..3fd8b4ba0ec5
 +    hash = "sha256-uULXUEHFZpYm/fmF6PkOFCxS+B+0q3dMveLG+3JHrhk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    typescript
++  sourceRoot = "${finalAttrs.src.name}/src/git/";
++
++  build-system = with python3Packages; [
++    hatchling
 +  ];
 +
-+  dontNpmPrune = true;
-+  npmWorkspace = "src/sequentialthinking";
-+  npmDepsHash = "sha256-jmz4JdpeHH07vJQFntBwrENbJaIcOuZMb7+qf497VOE=";
++  dependencies = with python3Packages; [
++    click
++    gitpython
++    mcp
++    pydantic
++  ];
 +
-+  # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
-+  postInstall = ''
-+    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-filesystem
-+    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-memory
-+    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-everything
-+    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-sequential-thinking
-+    rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/.bin
-+  '';
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "mcp_server_git" ];
 +
 +  meta = {
 +    changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
-+    description = "MCP server for sequential thinking and problem solving";
++    description = "Model Context Protocol server providing tools to read, search, and manipulate Git repositories programmatically via LLMs";
 +    homepage = "https://github.com/modelcontextprotocol/servers";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "mcp-server-memory";
++    mainProgram = "mcp-server-git";
 +    platforms = lib.platforms.all;
 +  };
 +})
