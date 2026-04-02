@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setxkbmap: 1.3.4 -> 1.3.5
-Date: Thu, 02 Apr 2026 10:41:17 +0000
-Message-ID: <505980.patch.150b33830b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <505980@nixpkgs.nixlore.dev>
-References: <505980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.7.5
+Date: Thu, 02 Apr 2026 10:41:26 +0000
+Message-ID: <505892.rc3027280213@nixpkgs.nixlore.dev>
+In-Reply-To: <505892.patch.1fce24e4051b@nixpkgs.nixlore.dev>
+References: <505892@nixpkgs.nixlore.dev> <505892.patch.1fce24e4051b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505980/commits/150b33830b1ad331fe44386eb747d2c8a26584b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505892#discussion_r3027280213
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/setxkbmap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    "-w"
+> +    "-X=github.com/surge-downloader/surge/cmd.Version=${finalAttrs.version}"
+> +    "-X=github.com/surge-downloader/surge/cmd.BuildTime=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  # Workaround for a test that requires the root path /homeless-shelter to be writeable
+> +  postPatch = ''
+> +    sed -i 's|logsDir := config.GetLogsDir()|logsDir := config.GetLogsDir(); if v := os.Getenv("TMPDIR"); v != "" { logsDir = filepath.Join(v, "surge-logs") }|' internal/utils/debug_test.go
 
-diff --git a/pkgs/by-name/se/setxkbmap/package.nix b/pkgs/by-name/se/setxkbmap/package.nix
-index 0b487e787508..2fc13b703422 100644
---- a/pkgs/by-name/se/setxkbmap/package.nix
-+++ b/pkgs/by-name/se/setxkbmap/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "setxkbmap";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "app";
-     repo = "setxkbmap";
-     tag = "setxkbmap-${finalAttrs.version}";
--    hash = "sha256-eEh1rifV+XY5RuKbA3Rgn9vmQPnyWvSae/m5lZA3FGE=";
-+    hash = "sha256-KH9AHiPL6OqsYjRUga8pkzKee/sG3dwNF3e8VXMx6Es=";
-   };
- 
-   strictDeps = true;
+Change to `substituteInPlace` with `--replace-fail` for better readability and non silent failing behavior.
