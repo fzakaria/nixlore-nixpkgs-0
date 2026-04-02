@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] berglas: 2.0.10 -> 2.0.11
-Date: Thu, 02 Apr 2026 06:33:51 +0000
-Message-ID: <505912.patch.eab0a9d028b5@nixpkgs.nixlore.dev>
-In-Reply-To: <505912@nixpkgs.nixlore.dev>
-References: <505912@nixpkgs.nixlore.dev>
+Subject: File Browser is vulnerable to Stored Cross-site Scripting via crafted EPUB file
+Date: Thu, 02 Apr 2026 06:38:42 +0000
+Message-ID: <505913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505912/commits/eab0a9d028b5651b12e445cb6d8411ffbe581164
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505913
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/berglas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-34529](https://nvd.nist.gov/vuln/detail/CVE-2026-34529)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0936)
+- affected package maintainers: cc @HritwikSinghal
 
-diff --git a/pkgs/by-name/be/berglas/package.nix b/pkgs/by-name/be/berglas/package.nix
-index cf9aac51f1a5..71807c43c84e 100644
---- a/pkgs/by-name/be/berglas/package.nix
-+++ b/pkgs/by-name/be/berglas/package.nix
-@@ -35,16 +35,16 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "berglas";
--  version = "2.0.10";
-+  version = "2.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "berglas";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-zrNHBlq8ZdsviXws29Dui51HOLJxy5B0OkrRZR8lUdQ=";
-+    sha256 = "sha256-NIAnVjZZKey+XFxS1jryr4cWEmjtznXaLc1DZJldjxY=";
-   };
- 
--  vendorHash = "sha256-tTZQZv5b68AaMLbVtddmlbWerbwvIeYSIX8/Vy0P0HU=";
-+  vendorHash = "sha256-I0Tdjw9cd9eufEwnxC4E0tB7KPE7jQKJPrUQbFgqQVI=";
- 
-   ldflags = [
-     "-s"
+## Description
+
+File Browser is a file managing interface for uploading, deleting, previewing, renaming, and editing files within a specified directory. Prior to version 2.62.2, the EPUB preview function in File Browser is vulnerable to Stored Cross-Site Scripting (XSS). JavaScript embedded in a crafted EPUB file executes in the victim's browser when they preview the file. This issue has been patched in version 2.62.2.
+
+## References
+
+- [https://github.com/filebrowser/filebrowser/security/advisories/GHSA-5vpr-4fgw-f69h](https://github.com/filebrowser/filebrowser/security/advisories/GHSA-5vpr-4fgw-f69h) (`x_refsource_CONFIRM`)
+- [https://github.com/filebrowser/filebrowser/releases/tag/v2.62.2](https://github.com/filebrowser/filebrowser/releases/tag/v2.62.2) (`x_refsource_MISC`)
+
+**7.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+
+Affected packages
+- `filebrowser` (2.61.2@nixos-25.11, 2.61.2@nixos-unstable)
+
+## Additional comment
+```
+Advisory: https://github.com/filebrowser/filebrowser/security/advisories/GHSA-5vpr-4fgw-f69h
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/505913
