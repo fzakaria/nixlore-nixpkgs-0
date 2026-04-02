@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deltachat-desktop: 2.43.0 -> 2.48.0
-Date: Thu, 02 Apr 2026 04:34:52 +0000
-Message-ID: <505480.merged.1775104492@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 04:35:31 +0000
+Message-ID: <505480.c4174580616@nixpkgs.nixlore.dev>
 In-Reply-To: <505480@nixpkgs.nixlore.dev>
 References: <505480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505480
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505480#issuecomment-4174580616
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcebff32cac1983d2229d626e8dd9a3fe79098e7.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-505480-to-release-25.11 origin/release-25.11
+cd .worktree/backport-505480-to-release-25.11
+git switch --create backport-505480-to-release-25.11
+git cherry-pick -x 47505825fb7217889f0657cdac4a8dbb76f17360
+```
