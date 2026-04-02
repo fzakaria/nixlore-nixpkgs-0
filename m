@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubase: 0-unstable-2024-03-07 -> 0-unstable-2025-12-30
-Date: Thu, 02 Apr 2026 09:11:26 +0000
-Message-ID: <505865.c4175822169@nixpkgs.nixlore.dev>
-In-Reply-To: <505865@nixpkgs.nixlore.dev>
-References: <505865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
+Date: Thu, 02 Apr 2026 09:11:40 +0000
+Message-ID: <505658.rc3026852170@nixpkgs.nixlore.dev>
+In-Reply-To: <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
+References: <505658@nixpkgs.nixlore.dev> <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505865#issuecomment-4175822169
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#discussion_r3026852170
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zaczero wants to merge this PR.
+> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
+> @@ -20,27 +20,34 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      install -m0755 share/git-process-output.zsh $out/share/zinit
+> +    install -m0644 share/rpm2cpio.zsh $out/share/zinit
+>  
+>      # Autocompletion
+>      installShellCompletion --zsh _zinit
+>  
+>      # Manpage
+> -    mkdir -p ${placeholder "man"}/share/man/man{1..9}
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Zaczero is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Zaczero is a maintainer of all touched packages.
+Please do not remove this line. See [this](https://github.com/NixOS/nixpkgs/pull/358234#discussion_r1874772231).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/zdharma-continuum/zinit/blob/6c9ac1c4bc9bcaede64cb473759ac2c5b9187f98/zinit.zsh#L1331-L1334
