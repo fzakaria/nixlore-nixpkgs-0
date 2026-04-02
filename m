@@ -1,52 +1,93 @@
-From: "JackDanna" <JackDanna@users.noreply.github.com>
+From: "JackDanna" <jackdanna78@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi: 3.192.0 -> 3.229.0
-Date: Thu, 02 Apr 2026 18:07:12 +0000
-Message-ID: <506078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumi: 3.192.0 -> 3.229.0
+Date: Thu, 02 Apr 2026 18:07:13 +0000
+Message-ID: <506078.patch.467e1e1bc344@nixpkgs.nixlore.dev>
+In-Reply-To: <506078@nixpkgs.nixlore.dev>
+References: <506078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506078/commits/467e1e1bc3445f8124c3c94493f663be7a9847b5
 X-GitHub-Login: JackDanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-pulumi: 3.192.0 -> 3.229.0
-
-Changelog: https://github.com/pulumi/pulumi/blob/master/CHANGELOG.md
-
-Also skips several new tests that require network access or binary
-execution, which are unavailable in the Nix build sandbox.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Some tests were disabled as they require network access, which is not
+available in the Nix build sandbox.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506078
-base-commit: 6bd30d9db9e425010f4916ba94ac456602cd158b
+ pkgs/by-name/pu/pulumi/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index 4cafbee7d929..81ac26dce8d1 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -17,18 +17,18 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pulumi";
+-  version = "3.192.0";
++  version = "3.229.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pulumi";
+     repo = "pulumi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rcDXC+xlUa67afuXvmEv8UNsYWBvQQ0P4httdtdcrh4=";
++    hash = "sha256-KV6DqegNLgRKp+ytiomznv99zcHOF+x6WS+M55gt+aU=";
+     # Some tests rely on checkout directory name
+     name = "pulumi";
+   };
+ 
+-  vendorHash = "sha256-BaFw8EnPd2GPA/p9wm8XpVy/iE8gqbteRnMQC8Z4NHQ=";
++  vendorHash = "sha256-N8ly2IO+exihaqhljzNx8LbLXkI9lBmjVCzH8bLacCk=";
+ 
+   sourceRoot = "${finalAttrs.src.name}/pkg";
+ 
+@@ -60,6 +60,10 @@ buildGoModule (finalAttrs: {
+     # Skip tests that fail in Nix sandbox.
+     "-skip=^${
+       lib.concatStringsSep "$|^" [
++        # Fail in Nix sandbox due to missing terminal padding support.
++        "TestInfoXTerm"
++        "TestInfoVT102"
++
+         # Concurrent map modification in test case.
+         # TODO: remove after the fix is merged and released.
+         # https://github.com/pulumi/pulumi/pull/19200
+@@ -76,6 +80,7 @@ buildGoModule (finalAttrs: {
+         "TestValidateRelativeDirectory"
+         "TestRepoLookup"
+         "TestDSConfigureGit"
++        "TestResolvePackage"
+ 
+         # Tries to clone repo: github.com/pulumi/templates.git
+         "TestGenerateOnlyProjectCheck"
+@@ -92,6 +97,7 @@ buildGoModule (finalAttrs: {
+ 
+         # Connects to https://api.pulumi.com/…
+         "TestGetLatestPluginIncludedVersion"
++        "TestRunNewYesWithAILanguage"
+ 
+         # Connects to https://pulumi-testing.vault.azure.net/…
+         "TestAzureCloudManager"
+@@ -108,6 +114,9 @@ buildGoModule (finalAttrs: {
+         # Downloads pulumi-resource-random from Pulumi plugin registry.
+         "TestPluginInstallCancellation"
+ 
++        # Tries to execute a plugin binary.
++        "TestPluginRunCommand"
++
+         # Requires language-specific tooling and/or Internet access.
+         "TestGenerateProgram"
+         "TestGenerateProgramVersionSelection"
+@@ -117,6 +126,9 @@ buildGoModule (finalAttrs: {
+         "TestGeneratePackageTwo"
+         "TestParseAndRenderDocs"
+         "TestImportResourceRef"
++
++        # Fetches remote asset from raw.githubusercontent.com.
++        "TestL2ResourceAssetArchive"
+       ]
+     }$"
+   ];
