@@ -1,28 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 0.11.3 -> 0.11.4
-Date: Thu, 02 Apr 2026 16:10:55 +0000
-Message-ID: <506010.c4178932852@nixpkgs.nixlore.dev>
-In-Reply-To: <506010@nixpkgs.nixlore.dev>
-References: <506010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 16:11:09 +0000
+Message-ID: <506018.c4178934151@nixpkgs.nixlore.dev>
+In-Reply-To: <506018@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506010#issuecomment-4178932852
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#issuecomment-4178934151
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> One more nit before I approve: the commit name should be `init at 1.0.1` instead of `Init 1.0.1`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506010`
-Commit: `8a7090a8f3cbf986649410ceda4d4ce425401bf9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcp-grafana
-- nixpkgs-manual
+Done ^^
