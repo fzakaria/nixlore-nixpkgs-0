@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.6.1 -> 1.6.2
-Date: Thu, 02 Apr 2026 07:13:03 +0000
-Message-ID: <505901.c4175177781@nixpkgs.nixlore.dev>
-In-Reply-To: <505901@nixpkgs.nixlore.dev>
-References: <505901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zensical: 0.0.28 -> 0.0.31
+Date: Thu, 02 Apr 2026 07:13:05 +0000
+Message-ID: <505821.c4175177920@nixpkgs.nixlore.dev>
+In-Reply-To: <505821@nixpkgs.nixlore.dev>
+References: <505821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505901#issuecomment-4175177781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505821#issuecomment-4175177920
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+@aljazerzen wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+- :white_check_mark: aljazerzen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aljazerzen is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
