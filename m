@@ -1,8 +1,8 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] session-desktop: 1.17.15 -> 1.17.17
-Date: Thu, 02 Apr 2026 08:09:33 +0000
-Message-ID: <505939.closed.1775117373@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 08:10:00 +0000
+Message-ID: <505939.reopened.1775117400@nixpkgs.nixlore.dev>
 In-Reply-To: <505939@nixpkgs.nixlore.dev>
 References: <505939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
