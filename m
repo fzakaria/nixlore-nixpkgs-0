@@ -1,38 +1,18 @@
-From: "Michael Vorburger" <mike@vorburger.ch>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 01:28:02 +0000
-Message-ID: <505874.patch.45d3b4607618@nixpkgs.nixlore.dev>
-In-Reply-To: <505874@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev>
+Subject: Re: tdarr-node: Missing CCExtractor
+Date: Thu, 02 Apr 2026 01:30:47 +0000
+Message-ID: <505669.c4174035055@nixpkgs.nixlore.dev>
+In-Reply-To: <505669@nixpkgs.nixlore.dev>
+References: <505669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874/commits/45d3b4607618f3820cdb09319a3d20617dc11a5d
-X-GitHub-Login: vorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505669#issuecomment-4174035055
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/ssh-tpm-agent/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Also, as far as I see, apprise is also missing in the server (for notifications). Should I open another issue for that?
+> 
 
-diff --git a/pkgs/by-name/ss/ssh-tpm-agent/package.nix b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-index 652a0e54b744..34add5998702 100644
---- a/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-+++ b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-@@ -5,6 +5,7 @@
-   nix-update-script,
-   openssh,
-   openssl,
-+  keyutils,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -24,6 +25,7 @@ buildGoModule (finalAttrs: {
- 
-   buildInputs = [
-     openssl
-+    keyutils
-   ];
- 
-   nativeCheckInputs = [
+Don't bother with a new issue, you've told me, I can fix it in one pr
