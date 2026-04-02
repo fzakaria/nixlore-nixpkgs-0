@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "grandjeanlab" <grandjeanlab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_capi: fix pkg-config integration
-Date: Thu, 02 Apr 2026 13:33:04 +0000
-Message-ID: <506013.merged.1775136784@nixpkgs.nixlore.dev>
-In-Reply-To: <506013@nixpkgs.nixlore.dev>
-References: <506013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octobot v2.1.1
+Date: Thu, 02 Apr 2026 13:45:24 +0000
+Message-ID: <505971.rc3028150852@nixpkgs.nixlore.dev>
+In-Reply-To: <505971.rc3027395500@nixpkgs.nixlore.dev>
+References: <505971@nixpkgs.nixlore.dev> <505971.rc3027395500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506013
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505971#discussion_r3028150852
+X-GitHub-Login: grandjeanlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 455698d4b12d7bf1cde15326dfdd07b22739603a.
+> diff --git a/pkgs/by-name/oc/octobot/package.nix b/pkgs/by-name/oc/octobot/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "OctoBot";
+> +  version = "2.1.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Drakkar-Software/${finalAttrs.pname}/releases/download/${finalAttrs.version}/${finalAttrs.pname}_linux_${archConfig.arch}";
+> +    sha256 = archConfig.sha256;
+> +  };
+
+thank you so much for the feedback. I tried to go the `buildPythonApplication`, but struggled with package versions checks. I couldn't get a version that builds. it felt safer to use the developers' release version.
