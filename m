@@ -1,24 +1,15 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: cleanup build files
-Date: Thu, 02 Apr 2026 11:47:13 +0000
-Message-ID: <505975.rc3027569122@nixpkgs.nixlore.dev>
-In-Reply-To: <505975.patch.5ce65923e922@nixpkgs.nixlore.dev>
-References: <505975@nixpkgs.nixlore.dev> <505975.patch.5ce65923e922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.5.1-nightly.538c593-unstable-2026-04-01 -> 0.5.1
+Date: Thu, 02 Apr 2026 11:47:29 +0000
+Message-ID: <505981.merged.1775130449@nixpkgs.nixlore.dev>
+In-Reply-To: <505981@nixpkgs.nixlore.dev>
+References: <505981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505975#discussion_r3027569122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505981
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
-> @@ -36,6 +36,11 @@ vimUtils.buildVimPlugin rec {
->      ln -s ${stdenv.cc.cc.lib}/lib/libgomp.so.1 $out/libgomp.so.1
->    '';
->  
-> +  # Cleanup
-> +  preCheck = ''
-
-question: Why is this in the `preCheck` phase? 
-Wouldn't one of the `Install` hooks be better suited?
+Merged into master as 77ce3bdd5574d4a0e789db372ef14c47f00a6180.
