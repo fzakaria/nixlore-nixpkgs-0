@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 3.11.3 -> 3.11.4
-Date: Thu, 02 Apr 2026 19:39:57 +0000
-Message-ID: <506005.merged.1775158797@nixpkgs.nixlore.dev>
-In-Reply-To: <506005@nixpkgs.nixlore.dev>
-References: <506005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.39.0 -> 22.40.0
+Date: Thu, 02 Apr 2026 19:40:26 +0000
+Message-ID: <505853.r4052812490@nixpkgs.nixlore.dev>
+In-Reply-To: <505853@nixpkgs.nixlore.dev>
+References: <505853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506005
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505853#pullrequestreview-4052812490
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4da689b234cc68defaec57fb04406a46d35c8c00.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
