@@ -1,19 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-04-02
-Date: Thu, 02 Apr 2026 14:56:20 +0000
-Message-ID: <505974.r4051250379@nixpkgs.nixlore.dev>
-In-Reply-To: <505974@nixpkgs.nixlore.dev>
-References: <505974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 14:57:57 +0000
+Message-ID: <506018.rc3028583874@nixpkgs.nixlore.dev>
+In-Reply-To: <506018.rc3028427158@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev> <506018.rc3028427158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505974#pullrequestreview-4051250379
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#discussion_r3028583874
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib
+> +    mv imgborders.so $out/lib/libimgborders.so
+> +
+> +    runHook postInstall
+> +  '';
 
-seems fine
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+I opened [PR](https://codeberg.org/zacoons/imgborders/pulls/23) but we can merge this for now
