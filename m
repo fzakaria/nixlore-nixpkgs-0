@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyzotero: init at 1.11.0
-Date: Thu, 02 Apr 2026 16:39:49 +0000
-Message-ID: <506058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyzotero: init at 1.11.0
+Date: Thu, 02 Apr 2026 16:39:50 +0000
+Message-ID: <506058.patch.041596c64a57@nixpkgs.nixlore.dev>
+In-Reply-To: <506058@nixpkgs.nixlore.dev>
+References: <506058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506058/commits/041596c64a57ba6658ab2a3ec57ae2a0c7291a9c
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,98 @@ Content-Transfer-Encoding: 8bit
 GitHub: https://github.com/urschrei/pyzotero
 Homepage: https://pyzotero.readthedocs.io/en/latest/
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506058
-base-commit: c7d37c6d763e8a12d6c1d90281df138c1cbc1dbc
+ .../python-modules/pyzotero/default.nix       | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyzotero/default.nix
+
+diff --git a/pkgs/development/python-modules/pyzotero/default.nix b/pkgs/development/python-modules/pyzotero/default.nix
+new file mode 100644
+index 000000000000..939c59bc1c24
+--- /dev/null
++++ b/pkgs/development/python-modules/pyzotero/default.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  uv-build,
++
++  # dependencies
++  bibtexparser,
++  feedparser,
++  httpx,
++  whenever,
++  pytest-asyncio,
++
++  # tests
++  pytest-cov-stub,
++  pytestCheckHook,
++  python-dateutil,
++  pytz,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pyzotero";
++  version = "1.11.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "urschrei";
++    repo = "pyzotero";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8K9Lg9Ehl0QARU2tAidMyynorPIMGtxDXzshmbpb6So=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.8.14,<0.9.0" "uv-build"
++  '';
++
++  build-system = [
++    uv-build
++  ];
++
++  dependencies = [
++    bibtexparser
++    feedparser
++    httpx
++    whenever
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++    python-dateutil
++    pytz
++  ];
++
++  pythonImportsCheck = [ "pyzotero" ];
++
++  meta = {
++    description = "Python client for the Zotero API";
++    homepage = "https://pyzotero.readthedocs.io/en/latest/";
++    downloadPage = "https://pyzotero.readthedocs.io/en/latest/";
++    changelog = "https://github.com/urschrei/pyzotero/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.blueOak100;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fd93bc07c70d..8d3eec0850b8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16305,6 +16305,8 @@ self: super: with self; {
+ 
+   pyzmq = callPackage ../development/python-modules/pyzmq { };
+ 
++  pyzotero = callPackage ../development/python-modules/pyzotero { };
++
+   pyzstd = callPackage ../development/python-modules/pyzstd { zstd-c = pkgs.zstd; };
+ 
+   pyzx = callPackage ../development/python-modules/pyzx { };
