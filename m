@@ -1,27 +1,27 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] mcp-server-memory: init at 2026.1.26
-Date: Thu, 02 Apr 2026 19:35:23 +0000
-Message-ID: <506102.patch.76a41c0584dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mcp-server-sequential-thinking: init at 2026.1.26
+Date: Thu, 02 Apr 2026 19:35:24 +0000
+Message-ID: <506102.patch.d6fa308ff096@nixpkgs.nixlore.dev>
 In-Reply-To: <506102@nixpkgs.nixlore.dev>
 References: <506102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/76a41c0584ddc8b9bc409045cd90a7b909efbedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102/commits/d6fa308ff0961afe9ed5220f11f01f8a15a79ea6
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mc/mcp-server-memory/package.nix | 45 +++++++++++++++++++
+ .../package.nix                               | 45 +++++++++++++++++++
  1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcp-server-memory/package.nix
+ create mode 100644 pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
 
-diff --git a/pkgs/by-name/mc/mcp-server-memory/package.nix b/pkgs/by-name/mc/mcp-server-memory/package.nix
+diff --git a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
 new file mode 100644
-index 000000000000..8ce6a1dd34e9
+index 000000000000..3fd8b4ba0ec5
 --- /dev/null
-+++ b/pkgs/by-name/mc/mcp-server-memory/package.nix
++++ b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
 @@ -0,0 +1,45 @@
 +{
 +  lib,
@@ -31,7 +31,7 @@ index 000000000000..8ce6a1dd34e9
 +}:
 +
 +buildNpmPackage (finalAttrs: {
-+  pname = "mcp-server-memory";
++  pname = "mcp-server-sequential-thinking";
 +  version = "2026.1.26";
 +
 +  src = fetchFromGitHub {
@@ -46,7 +46,7 @@ index 000000000000..8ce6a1dd34e9
 +  ];
 +
 +  dontNpmPrune = true;
-+  npmWorkspace = "src/memory";
++  npmWorkspace = "src/sequentialthinking";
 +  npmDepsHash = "sha256-jmz4JdpeHH07vJQFntBwrENbJaIcOuZMb7+qf497VOE=";
 +
 +  # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
@@ -60,7 +60,7 @@ index 000000000000..8ce6a1dd34e9
 +
 +  meta = {
 +    changelog = "https://github.com/modelcontextprotocol/servers/releases/tag/${finalAttrs.version}";
-+    description = "MCP server for enabling memory for Claude through a knowledge graph";
++    description = "MCP server for sequential thinking and problem solving";
 +    homepage = "https://github.com/modelcontextprotocol/servers";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
