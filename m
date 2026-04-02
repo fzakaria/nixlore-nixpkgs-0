@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] home-assistant: 2026.3.4 -> 2026.4.0
-Date: Thu, 02 Apr 2026 03:39:54 +0000
-Message-ID: <504899.c4174420738@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 05:13:28 +0000
+Message-ID: <504899.c4174703156@nixpkgs.nixlore.dev>
 In-Reply-To: <504899@nixpkgs.nixlore.dev>
 References: <504899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899#issuecomment-4174420738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504899#issuecomment-4174703156
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 504899 --additional-package home-assistant.tests`
-Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
+Commit: `3c4fb290688e44fb2f150469d9ebd7b4a9169bcc`
 
 ---
 ### `x86_64-linux`
@@ -44,7 +44,7 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 26 packages failed to build:
+  :x: 24 packages failed to build:
 
 - home-assistant-custom-components.gtfs-realtime
 - home-assistant-custom-components.midea_ac
@@ -52,7 +52,6 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - home-assistant-custom-components.moonraker
 - home-assistant-custom-components.mypyllant
 - home-assistant-custom-components.yandex-station
-- home-assistant.tests.components.bang_olufsen (tests.home-assistant-component-tests.bang_olufsen)
 - home-assistant.tests.components.comelit (tests.home-assistant-component-tests.comelit)
 - home-assistant.tests.components.conversation (tests.home-assistant-component-tests.conversation)
 - home-assistant.tests.components.decora_wifi (tests.home-assistant-component-tests.decora_wifi)
@@ -65,7 +64,6 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - home-assistant.tests.components.sonos (tests.home-assistant-component-tests.sonos)
 - home-assistant.tests.components.switch (tests.home-assistant-component-tests.switch)
 - home-assistant.tests.components.switch_as_x (tests.home-assistant-component-tests.switch_as_x)
-- home-assistant.tests.components.switchbot_cloud (tests.home-assistant-component-tests.switchbot_cloud)
 - home-assistant.tests.components.synology_dsm (tests.home-assistant-component-tests.synology_dsm)
 - home-assistant.tests.components.systemmonitor (tests.home-assistant-component-tests.systemmonitor)
 - home-assistant.tests.components.template (tests.home-assistant-component-tests.template)
@@ -73,7 +71,7 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - home-assistant.tests.components.twinkly (tests.home-assistant-component-tests.twinkly)
 - home-assistant.tests.components.unifi (tests.home-assistant-component-tests.unifi)
 
-  :white_check_mark: 1553 packages built:
+  :white_check_mark: 1555 packages built:
 
 - beets (python313Packages.beets)
 - beets-minimal (python313Packages.beets-minimal)
@@ -198,6 +196,7 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - home-assistant.tests.components.backup (tests.home-assistant-component-tests.backup)
 - home-assistant.tests.components.baf (tests.home-assistant-component-tests.baf)
 - home-assistant.tests.components.balboa (tests.home-assistant-component-tests.balboa)
+- home-assistant.tests.components.bang_olufsen (tests.home-assistant-component-tests.bang_olufsen)
 - home-assistant.tests.components.battery (tests.home-assistant-component-tests.battery)
 - home-assistant.tests.components.bayesian (tests.home-assistant-component-tests.bayesian)
 - home-assistant.tests.components.binary_sensor (tests.home-assistant-component-tests.binary_sensor)
@@ -982,6 +981,7 @@ Commit: `5090d3eeba6c144c361497800eb292f9720d303f`
 - home-assistant.tests.components.swiss_public_transport (tests.home-assistant-component-tests.swiss_public_transport)
 - home-assistant.tests.components.switchbee (tests.home-assistant-component-tests.switchbee)
 - home-assistant.tests.components.switchbot (tests.home-assistant-component-tests.switchbot)
+- home-assistant.tests.components.switchbot_cloud (tests.home-assistant-component-tests.switchbot_cloud)
 - home-assistant.tests.components.switcher_kis (tests.home-assistant-component-tests.switcher_kis)
 - home-assistant.tests.components.syncthing (tests.home-assistant-component-tests.syncthing)
 - home-assistant.tests.components.syncthru (tests.home-assistant-component-tests.syncthru)
