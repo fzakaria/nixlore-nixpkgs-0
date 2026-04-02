@@ -1,15 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "MrProgrammerMan" <MrProgrammerMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: cleanup build files
-Date: Thu, 02 Apr 2026 19:54:01 +0000
-Message-ID: <505975.merged.1775159641@nixpkgs.nixlore.dev>
-In-Reply-To: <505975@nixpkgs.nixlore.dev>
-References: <505975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
+Date: Thu, 02 Apr 2026 19:54:23 +0000
+Message-ID: <505968.c4180145845@nixpkgs.nixlore.dev>
+In-Reply-To: <505968@nixpkgs.nixlore.dev>
+References: <505968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505975
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968#issuecomment-4180145845
+X-GitHub-Login: MrProgrammerMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf4d8abd715a64363dd2c1ef806c0dd5e612d3d.
+@MiniHarinn I believe it is now correctly formatted.
+
+Thanks for the info, I actually wasn't aware of the top-level aliases:)
