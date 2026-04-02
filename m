@@ -1,60 +1,40 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: replace custom upadateScript with nix-update-script
-Date: Thu, 02 Apr 2026 20:35:45 +0000
-Message-ID: <506120.patch.89622e903676@nixpkgs.nixlore.dev>
-In-Reply-To: <506120@nixpkgs.nixlore.dev>
-References: <506120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
+Date: Thu, 02 Apr 2026 20:53:02 +0000
+Message-ID: <506121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506120/commits/89622e903676f78a0b88e921808f4a1ba7d5eaf6
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victoriametrics/package.nix |  3 ++-
- pkgs/by-name/vi/victoriametrics/update.sh   | 13 -------------
- 2 files changed, 2 insertions(+), 14 deletions(-)
- delete mode 100755 pkgs/by-name/vi/victoriametrics/update.sh
+## Description
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 6568a50e06fd..84cb50e1833e 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGo126Module,
-   fetchFromGitHub,
-+  nix-update-script,
-   nixosTests,
-   withServer ? true, # the actual metrics server
-   withVmAgent ? true, # Agent to collect metrics
-@@ -78,7 +79,7 @@ buildGo126Module (finalAttrs: {
- 
-   passthru = {
-     tests = lib.recurseIntoAttrs nixosTests.victoriametrics;
--    updateScript = ./update.sh;
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/vi/victoriametrics/update.sh b/pkgs/by-name/vi/victoriametrics/update.sh
-deleted file mode 100755
-index 84f2f275740e..000000000000
---- a/pkgs/by-name/vi/victoriametrics/update.sh
-+++ /dev/null
-@@ -1,13 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -i bash -p curl jq nix-update
--
--set -ex
--
--curl_github() {
--    curl -L ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
--}
--
--latestRelease=$(curl_github https://api.github.com/repos/VictoriaMetrics/VictoriaMetrics/releases/latest | jq -r ".tag_name")
--latestVersion="$(expr "$latestRelease" : 'v\(.*\)')"
--
--nix-update --version "$latestVersion" victoriametrics
+Adds two new packages:
+
+- `vimPlugins.ipynb-nvim` — [ipynb.nvim](https://github.com/ajbucci/ipynb.nvim), a Neovim plugin for editing Jupyter Notebooks (`.ipynb`) natively, with cell execution, kernel management, LSP integration, and image rendering support. Added via `vim-plugin-names` + `generated.nix` (standard path for pure-Lua plugins with no custom build steps).
+- `tree-sitter-grammars.tree-sitter-ipynb` — the bundled tree-sitter grammar for the `.ipynb` JSON format, living at `tree-sitter-ipynb/` inside the plugin repo. Uses the `location` parameter (same pattern as `apex`, `markdown`, `typescript`, and 26 other grammars).
+
+Note: `vimPlugins.nvim-treesitter.passthru.grammarPlugins.ipynb` is **not** included here because `nvim-treesitter/generated.nix` is fully auto-generated from the [nurr](https://github.com/lumen-oss/nurr) registry and hand-written entries would be wiped on the next update. A separate PR to nurr is needed to add the `ipynb` grammar there.
+
+## Tested
+
+```
+nix-build -A vimPlugins.ipynb-nvim
+nix-build -A tree-sitter-grammars.tree-sitter-ipynb
+```
+
+Both build successfully. The `neovimRequireCheckHook` successfully loads all 30 Lua modules.
+
+## Checklist
+
+- [x] Package builds on `x86_64-linux`
+- [x] All Lua modules load cleanly (neovimRequireCheckHook)
+- [x] Plugin added via `vim-plugin-names` + updater script (standard path per vim.section.md)
+- [x] Grammar entry alphabetically ordered in `grammar-sources.nix`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506121
+base-commit: ff9a85ea3775ac88da0c52525222137ed71c05b1
