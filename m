@@ -1,19 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] various: use installFonts hook
-Date: Thu, 02 Apr 2026 14:30:00 +0000
-Message-ID: <505780.r4051067692@nixpkgs.nixlore.dev>
-In-Reply-To: <505780@nixpkgs.nixlore.dev>
-References: <505780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: init at 1.0.1
+Date: Thu, 02 Apr 2026 14:32:09 +0000
+Message-ID: <506018.rc3028427158@nixpkgs.nixlore.dev>
+In-Reply-To: <506018.patch.58e9cd46af3c@nixpkgs.nixlore.dev>
+References: <506018@nixpkgs.nixlore.dev> <506018.patch.58e9cd46af3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505780#pullrequestreview-4051067692
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506018#discussion_r3028427158
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/imgborders.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib
+> +    mv imgborders.so $out/lib/libimgborders.so
+> +
+> +    runHook postInstall
+> +  '';
 
-LGTM. It all builds, and diff of results are reasonable.
-
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+This should already be done automatically by CMake, no?
