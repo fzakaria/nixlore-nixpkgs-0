@@ -1,77 +1,36 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/77] nixos/doc: update networking chapter
-Date: Thu, 02 Apr 2026 13:19:03 +0000
-Message-ID: <506019.patch.8bc8c596ead9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/77] nixos/release-notes: explain network-interfaces changes
+Date: Thu, 02 Apr 2026 13:19:04 +0000
+Message-ID: <506019.patch.1623fe233169@nixpkgs.nixlore.dev>
 In-Reply-To: <506019@nixpkgs.nixlore.dev>
 References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/8bc8c596ead9703f76af1f65a62f3e31560b0f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/1623fe233169fc86917ee79b23710eaa6695d109
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ad-hoc-network-config.section.md          | 20 ++++++++++++++-----
- .../configuration/ipv4-config.section.md      | 13 +++++++++---
- 2 files changed, 25 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-2605.section.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/doc/manual/configuration/ad-hoc-network-config.section.md b/nixos/doc/manual/configuration/ad-hoc-network-config.section.md
-index 7ef24825526d..611f3e3956ee 100644
---- a/nixos/doc/manual/configuration/ad-hoc-network-config.section.md
-+++ b/nixos/doc/manual/configuration/ad-hoc-network-config.section.md
-@@ -1,14 +1,24 @@
- # Ad-Hoc Configuration {#ad-hoc-network-config}
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index b6df37e26327..a98528159278 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -178,6 +178,13 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
  
--You can use [](#opt-networking.localCommands) to
--specify shell commands to be run at the end of `network-setup.service`. This
--is useful for doing network configuration not covered by the existing NixOS
--modules. For instance, to statically configure an IPv6 address:
-+You can use [](#opt-networking.localCommands) to specify shell commands to be
-+run after the network interfaces have been created, but not necessarily fully
-+configured.
-+This is useful for doing network configuration not covered by the existing
-+NixOS modules. For example, you can create a network namespace and a pair
-+of virtual ethernet devices like this:
+   Note for NetworkManager users: before these changes NetworkManager used to spawn its own wpa_supplicant daemon, but now it relies on `networking.wireless`. So, if you had `networking.wireless.enable = false` in your configuration, you should remove that line.
  
- ```nix
- {
-   networking.localCommands = ''
--    ip -6 addr add 2001:610:685:1::1/64 dev eth0
-+    ip netns add mynet
-+    ip link add name veth-in type veth peer name veth-out
-+    ip link set dev veth-out netns mynet
-   '';
- }
- ```
++- Some implementation details of the NixOS network-interfaces module have been changed:
 +
-+::: {.note}
-+The commands should ideally be idempotent, so it's recommended to perform
-+cleanups of the state you create (e.g. virtual interfaces), or at least make
-+sure possible failures are handled.
-+:::
-diff --git a/nixos/doc/manual/configuration/ipv4-config.section.md b/nixos/doc/manual/configuration/ipv4-config.section.md
-index ed0db9da8c3e..ceb9a350b680 100644
---- a/nixos/doc/manual/configuration/ipv4-config.section.md
-+++ b/nixos/doc/manual/configuration/ipv4-config.section.md
-@@ -26,9 +26,16 @@ servers:
- ```
- 
- ::: {.note}
--Statically configured interfaces are set up by the systemd service
--`interface-name-cfg.service`. The default gateway and name server
--configuration is performed by `network-setup.service`.
-+Addresses and routes for statically configured interfaces and the default
-+gateway are set up by systemd services named
-+`network-addresses-<interface>.service`. The name servers configuration,
-+instead, is performed by `network-local-commands.service` using resolvconf.
-+:::
++  - In the "scripted" backend, `network-setup.service` has been removed and the network configuration services are now part of `network.target`, which is now directly pulled into `multi-user.target`.
++  - Interface addresses, routes and default gateways are now configured asynchronously as soon as the underlying network devices become available (fixes issue [#154737](https://github.com/NixOS/nixpkgs/issues/154737)).
++  - In both "networkd" and "scripted" backends, the configuration of name servers is now part of `network-local-commands.service` (fixes issue [#445496](https://github.com/NixOS/nixpkgs/issues/445496)).
++  - The issue that resulted in a completely unconfigured network if both `resolvconf` was disabled and no default gateway configured, has also been fixed.
 +
-+::: {.note}
-+If needed, for example if addresses/routes were added/removed,
-+you can reset the network configuration by running
-+`systemctl restart networking-scripted.target`
- :::
+ - `kratos` has been updated from 1.3.1 to [25.4.0](https://github.com/ory/kratos/releases/tag/v25.4.0). Upstream switched to a new versioning scheme (year.major.minor). Notable breaking changes:
  
- The host name is set using [](#opt-networking.hostName):
+   - The `migrate sql` CLI command is now `migrate sql up`
