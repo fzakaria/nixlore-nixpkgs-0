@@ -1,105 +1,78 @@
-From: "Oliver Schmidt" <os@flyingcircus.io>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/77] nixos/grub: re-install grub on package change
-Date: Thu, 02 Apr 2026 13:18:56 +0000
-Message-ID: <506019.patch.41997d49dae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/77] slurm: add pam support
+Date: Thu, 02 Apr 2026 13:18:57 +0000
+Message-ID: <506019.patch.3acd000d3477@nixpkgs.nixlore.dev>
 In-Reply-To: <506019@nixpkgs.nixlore.dev>
 References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/41997d49dae6aec5b29a14b6e9b850835f52d911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019/commits/3acd000d3477748ba18a1555eafeb65e2635d1ea
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trigger re-installation of grub files when the store path of the grub
-package changes.
-This is consistent with how side-effects are executed in other parts of
-NixOS, e.g. systemd service management, and ensures that the actually
-running grub stays in sync with the grub package in the Nix store that
-is part of the system closure.
-In particular, this causes security patches or dependency changes to be
-taken into effect without the need to bump the package version.
-
-Impact:
-This change causes a re-installation of grub for all systems,
-due to the lack of a persisted grub store path in existing state files.
-
-Background:
-So far we only re-installed grub outside of the store when its its
-version, the package name, or some flags changed.
-This leads to the various security patches only fixing new installations
-of grub and not existing ones. This has been like this for over a decade,
-but it remains unclear why the implementation decision had been to
-be overly cautious with modifying boot loader side effects.
-
-Fixes #486315
-
-PL-135147
 ---
- .../system/boot/loader/grub/install-grub.pl   | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/by-name/sl/slurm/package.nix | 27 ++++++++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index f5ae844da21f..f61c91f02db8 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -685,12 +685,14 @@ struct(GrubState => {
-     efi => '$',
-     devices => '$',
-     efiMountPoint => '$',
-+    grub => '$',
-+    grubEfi => '$',
-     extraGrubInstallArgs => '@',
- });
- # If you add something to the state file, only add it to the end
- # because it is read line-by-line.
- sub readGrubState {
--    my $defaultGrubState = GrubState->new(name => "", version => "", efi => "", devices => "", efiMountPoint => "", extraGrubInstallArgs => () );
-+    my $defaultGrubState = GrubState->new(name => "", version => "", efi => "", devices => "", efiMountPoint => "", grub => "", grubEfi => "", extraGrubInstallArgs => () );
-     open my $fh, "<", "$bootPath/grub/state" or return $defaultGrubState;
-     local $/ = "\n";
-     my $name = <$fh>;
-@@ -721,8 +723,10 @@ sub readGrubState {
-     }
-     my %jsonState = %{decode_json($jsonStateLine)};
-     my @extraGrubInstallArgs = exists($jsonState{'extraGrubInstallArgs'}) ? @{$jsonState{'extraGrubInstallArgs'}} : ();
-+    my $grubValue = exists($jsonState{'grub'}) ? $jsonState{'grub'} : "";
-+    my $grubEfiValue = exists($jsonState{'grubEfi'}) ? $jsonState{'grubEfi'} : "";
-     close $fh;
--    my $grubState = GrubState->new(name => $name, version => $version, efi => $efi, devices => $devices, efiMountPoint => $efiMountPoint, extraGrubInstallArgs => \@extraGrubInstallArgs );
-+    my $grubState = GrubState->new(name => $name, version => $version, efi => $efi, devices => $devices, efiMountPoint => $efiMountPoint, extraGrubInstallArgs => \@extraGrubInstallArgs, grub => $grubValue, grubEfi => $grubEfiValue );
-     return $grubState
- }
+diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
+index 974657f170e0..ea06a5f93d88 100644
+--- a/pkgs/by-name/sl/slurm/package.nix
++++ b/pkgs/by-name/sl/slurm/package.nix
+@@ -34,6 +34,7 @@
+   http-parser,
+   # enable internal X11 support via libssh2
+   enableX11 ? true,
++  enablePAM ? true,
+   enableNVML ? config.cudaSupport,
+   cudaPackages,
+   symlinkJoin,
+@@ -144,17 +145,36 @@ stdenv.mkDerivation (finalAttrs: {
+     "--without-rpath" # Required for configure to pick up the right dlopen path
+   ]
+   ++ (lib.optional (!enableX11) "--disable-x11")
+-  ++ (lib.optional enableNVML "--with-nvml");
++  ++ (lib.optional enableNVML "--with-nvml")
++  ++ (lib.optional enablePAM "--enable-pam --with-pam_dir=${placeholder "out"}/lib/security");
  
-@@ -734,15 +738,16 @@ my @prevExtraGrubInstallArgs = @{$prevGrubState->extraGrubInstallArgs};
+   preConfigure = ''
+     patchShebangs ./doc/html/shtml2html.py
+     patchShebangs ./doc/man/man2html.py
++  ''
++  + (lib.optionalString enablePAM ''
++    mkdir -p $out/lib/security
++  '');
++  postConfigure = lib.optionalString enablePAM ''
++    rm -rf $out
+   '';
  
- my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference());
- my $extraGrubInstallArgsDiffer = scalar (List::Compare->new( '-u', '-a', \@extraGrubInstallArgs, \@prevExtraGrubInstallArgs)->get_symmetric_difference());
--my $nameDiffer = get("fullName") ne $prevGrubState->name;
--my $versionDiffer = get("fullVersion") ne $prevGrubState->version;
- my $efiDiffer = $efiTarget ne $prevGrubState->efi;
- my $efiMountPointDiffer = $efiSysMountPoint ne $prevGrubState->efiMountPoint;
-+# re-installing grub once the package store path changes is necessary, because
-+# introducing patches or adjusting builds does not always bump the version number
-+my $grubStorePathsDiffer = ($grub ne $prevGrubState->grub) || ($grubEfi ne $prevGrubState->grubEfi);
- if (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1") {
-     warn "NIXOS_INSTALL_GRUB env var deprecated, use NIXOS_INSTALL_BOOTLOADER";
-     $ENV{'NIXOS_INSTALL_BOOTLOADER'} = "1";
- }
--my $requireNewInstall = $devicesDiffer || $extraGrubInstallArgsDiffer || $nameDiffer || $versionDiffer || $efiDiffer || $efiMountPointDiffer || (($ENV{'NIXOS_INSTALL_BOOTLOADER'} // "") eq "1");
-+my $requireNewInstall = $devicesDiffer || $extraGrubInstallArgsDiffer || $efiDiffer || $efiMountPointDiffer || $grubStorePathsDiffer || (($ENV{'NIXOS_INSTALL_BOOTLOADER'} // "") eq "1");
+-  postInstall = ''
+-    rm -f $out/lib/*.la $out/lib/slurm/*.la
++  postBuild = lib.optionalString enablePAM ''
++    make -C contribs/pam
++    make -C contribs/pam_slurm_adopt
+   '';
  
- # install a symlink so that grub can detect the boot drive
- my $tmpDir = File::Temp::tempdir(CLEANUP => 1) or die "Failed to create temporary space: $!";
-@@ -795,7 +800,9 @@ if ($requireNewInstall != 0) {
-     print $fh join( ",", @deviceTargets ), "\n" or die;
-     print $fh $efiSysMountPoint, "\n" or die;
-     my %jsonState = (
--        extraGrubInstallArgs => \@extraGrubInstallArgs
-+        extraGrubInstallArgs => \@extraGrubInstallArgs,
-+        grub => $grub,
-+        grubEfi => $grubEfi
-     );
-     my $jsonStateLine = encode_json(\%jsonState);
-     print $fh $jsonStateLine, "\n" or die;
++  postInstall =
++    (lib.optionalString enablePAM ''
++      export LIBRARY_PATH="$PWD/src/api/.libs:''${LIBRARY_PATH:+:$LIBRARY_PATH}"
++      mkdir -p $out/lib/security
++      make -C contribs/pam install
++      make -C contribs/pam_slurm_adopt install
++    '')
++    + ''
++      rm -f $out/lib/*.la $out/lib/slurm/*.la $out/lib/security/*.la
++    '';
++
+   enableParallelBuilding = true;
+ 
+   passthru.tests.slurm = nixosTests.slurm;
+@@ -166,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       markuskowa
++      edwtjo
+     ];
+   };
+ })
