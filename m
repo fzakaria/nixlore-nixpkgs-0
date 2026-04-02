@@ -1,22 +1,26 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
-Date: Thu, 02 Apr 2026 11:03:57 +0000
-Message-ID: <505968.r4049940335@nixpkgs.nixlore.dev>
-In-Reply-To: <505968@nixpkgs.nixlore.dev>
-References: <505968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psutil_7_1: init at 7.1.2, home-assistant: pin psutil to 7.1.2 for systemmonitor
+Date: Thu, 02 Apr 2026 11:04:33 +0000
+Message-ID: <505924.rc3027383761@nixpkgs.nixlore.dev>
+In-Reply-To: <505924.patch.8336b2731b0c@nixpkgs.nixlore.dev>
+References: <505924@nixpkgs.nixlore.dev> <505924.patch.8336b2731b0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968#pullrequestreview-4049940335
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505924#discussion_r3027383761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -223,6 +223,10 @@ let
+>          doCheck = false;
+>        });
+>  
+> +      # Pinned because systemmonitor in Home Assistant 2026.3.4 still requires
+> +      # psutil 7.1.2 and breaks with 7.2.x (missing sbattery in psutil._common).
+> +      psutil = self.psutil_7_1;
 
-Hii @MrProgrammerMan, Please make sure to follows our [commit convention](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions).
+I tried this exact thing yesterday and some other package broke ..... 
 
-In this case you actually create new package, so it should be: 
-`wasm-bindgen-cli_0_2_117: init at 0.2.117`
-
-Also please change the [top-level alias](https://github.com/NixOS/nixpkgs/blob/8d8c1fa5b412c223ffa47410867813290cdedfef/pkgs/top-level/aliases.nix#L2065) to point to this new version too.
+Can you build the systemmonitor home assistant test to verify?
