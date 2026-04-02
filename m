@@ -1,25 +1,48 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: minizip-ng: seperate into minizip-ng und minizip-ng-compat
-Date: Thu, 02 Apr 2026 17:49:46 +0000
-Message-ID: <506069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.datagrip: 2026.1 -> 2026.1.1
+Date: Thu, 02 Apr 2026 17:51:26 +0000
+Message-ID: <506070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506069
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506070
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently minizip-ng builds with `MZ_LIB_SUFFIX='-ng'` and `MZ_COMPAT='ON'`. This does not work very well since we are unable to do a plug-in replacement of `minizip` with `minizip-ng` but are still forced to enable compat. 
+Changelog: https://youtrack.jetbrains.com/articles/DBE-A-83165477
 
-We should do what fedora (and many other packagers) did and separate `minizip-ng` into `minizip-ng` and `minizip-ng-compat`.
+## Things done
 
-Fedora pkg: https://src.fedoraproject.org/rpms/minizip-ng/blob/rawhide/f/minizip-ng.spec
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Related issues:
-- https://github.com/NixOS/nixpkgs/issues/263750
-- https://github.com/NixOS/nixpkgs/issues/504723
-- https://github.com/NixOS/nixpkgs/issues/500611
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/506069
+GitHub: https://github.com/NixOS/nixpkgs/pull/506070
+base-commit: 288d06ef83d626c7b300eb6f487ab738c305ee54
