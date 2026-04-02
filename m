@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] glances: 4.3.3 -> 4.5.2
-Date: Thu, 02 Apr 2026 16:06:05 +0000
-Message-ID: <506048.closed.1775145965@nixpkgs.nixlore.dev>
-In-Reply-To: <506048@nixpkgs.nixlore.dev>
-References: <506048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-mcp: init at 0.4.0
+Date: Thu, 02 Apr 2026 16:06:23 +0000
+Message-ID: <506049.r4051678540@nixpkgs.nixlore.dev>
+In-Reply-To: <506049@nixpkgs.nixlore.dev>
+References: <506049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506048
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506049#pullrequestreview-4051678540
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
