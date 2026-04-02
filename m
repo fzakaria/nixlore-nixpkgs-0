@@ -1,15 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.13.0 -> 0.14.0
-Date: Thu, 02 Apr 2026 12:51:16 +0000
-Message-ID: <501917.closed.1775134276@nixpkgs.nixlore.dev>
-In-Reply-To: <501917@nixpkgs.nixlore.dev>
-References: <501917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: Disable IlmImf test on powerpc64
+Date: Thu, 02 Apr 2026 13:48:51 +0000
+Message-ID: <501918.c4178029091@nixpkgs.nixlore.dev>
+In-Reply-To: <501918@nixpkgs.nixlore.dev>
+References: <501918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501917
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501918#issuecomment-4178029091
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Those results look better. :)
