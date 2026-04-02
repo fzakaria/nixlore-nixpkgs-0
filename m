@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pivy: 0.6.10 -> 0.6.11
-Date: Thu, 02 Apr 2026 15:50:31 +0000
-Message-ID: <506047.patch.8d8e72c8a065@nixpkgs.nixlore.dev>
-In-Reply-To: <506047@nixpkgs.nixlore.dev>
-References: <506047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klipper,klipper-{flash,firmware,genconf}: migrate to by-name, update simulator configs
+Date: Thu, 02 Apr 2026 15:52:29 +0000
+Message-ID: <506045.c4178826417@nixpkgs.nixlore.dev>
+In-Reply-To: <506045@nixpkgs.nixlore.dev>
+References: <506045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506047/commits/8d8e72c8a065a19c09ebf6aaf19aa04f2adde8f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506045#issuecomment-4178826417
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pivy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
-index b9d19289f13a..530726004d6d 100644
---- a/pkgs/development/python-modules/pivy/default.nix
-+++ b/pkgs/development/python-modules/pivy/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pivy";
--  version = "0.6.10";
-+  version = "0.6.11";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "coin3d";
-     repo = "pivy";
-     tag = version;
--    hash = "sha256-DRA4NTAHg2iB/D1CU9pJEpsZwX9GW3X5gpxbIwP54Ko=";
-+    hash = "sha256-jBc7+hoG1x7KDYPbexPRwnll9qz4qA3Y1w7A7DuES2Y=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506045`
+Commit: [`0fe1ae5515d1663ee6aa38c9220dea93ae2eef62`](https://github.com/NixOS/nixpkgs/commit/0fe1ae5515d1663ee6aa38c9220dea93ae2eef62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fe1ae5515d1663ee6aa38c9220dea93ae2eef62..pull/506045/head))
+Merge: [`6fb8aa736df8f28e6bd8ad17258bc1f5c622074c`](https://github.com/NixOS/nixpkgs/commit/6fb8aa736df8f28e6bd8ad17258bc1f5c622074c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/23909078218
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- klipper-firmware
+- klipper-flash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- klipper-firmware
+- klipper-flash
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
