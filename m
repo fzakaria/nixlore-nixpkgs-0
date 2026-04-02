@@ -1,23 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.syncthing-folders: avoid IFD
-Date: Thu, 02 Apr 2026 13:53:30 +0000
-Message-ID: <505674.c4178060671@nixpkgs.nixlore.dev>
-In-Reply-To: <505674@nixpkgs.nixlore.dev>
-References: <505674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/77] staging-nixos merge for 2026-04-02
+Date: Thu, 02 Apr 2026 14:03:55 +0000
+Message-ID: <506019.merged.1775138635@nixpkgs.nixlore.dev>
+In-Reply-To: <506019@nixpkgs.nixlore.dev>
+References: <506019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505674#issuecomment-4178060671
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506019
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Checking the reproducibility of the config files is out of scope for the test so I would remove them, it also appears that they are not referenced (let me know if I got it wrong)
-
-Agreed, and done.
-
-> also nitpick: since `idA` `idB` and `idC` contain key, cert and id, I would rename them `nodeA` `nodeB` and `nodeC` instead
-
-I started on this, got lost shaving yaks, and ended up with a much bigger refactor to (a) make the node configurations less repetitive and (b) group the configuration for each folder together across all three test nodes, as I think that makes it easier to see what each folder is being used to test.
-
-*Edit*: but I'm not at all convinced the refactor is a good idea, so I'm re-requesting a review in the hope of an opinion on whether this is actually clearer, or if I should just make the minimal change but change the `id*` variable names.
+Merged into master as c0670770fc6ef3f43e386f7f4f2f10079fa20543.
