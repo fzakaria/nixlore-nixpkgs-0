@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.15.2 -> 0.16.0
-Date: Thu, 02 Apr 2026 17:56:37 +0000
-Message-ID: <506033.merged.1775152597@nixpkgs.nixlore.dev>
-In-Reply-To: <506033@nixpkgs.nixlore.dev>
-References: <506033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_neovide_0.15.2_=E2=86=92_0.16.0?=
+Date: Thu, 02 Apr 2026 17:56:39 +0000
+Message-ID: <505894.closed.1775152599@nixpkgs.nixlore.dev>
+In-Reply-To: <505894@nixpkgs.nixlore.dev>
+References: <505894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505894
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa6e86b58219167431eccd1706d4a8d2d117d5fd.
+Closed.
