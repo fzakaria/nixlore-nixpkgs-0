@@ -1,117 +1,85 @@
 From: "comonad" <comonad@a-stable.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tikv-pd: init at 8.5.5
-Date: Thu, 02 Apr 2026 16:07:23 +0000
-Message-ID: <506052.patch.c89ce329f1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tikv-client: init at 0.0.4
+Date: Thu, 02 Apr 2026 16:07:24 +0000
+Message-ID: <506052.patch.8f33b3b3399c@nixpkgs.nixlore.dev>
 In-Reply-To: <506052@nixpkgs.nixlore.dev>
 References: <506052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506052/commits/c89ce329f1d01d2a18499189d0ff7d915b157ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506052/commits/8f33b3b3399c51d51d49326cdde1456d681db65e
 X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tikv-pd/package.nix | 92 +++++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/ti/tikv-pd/package.nix
+ .../python-modules/tikv-client/default.nix    | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tikv-client/default.nix
 
-diff --git a/pkgs/by-name/ti/tikv-pd/package.nix b/pkgs/by-name/ti/tikv-pd/package.nix
+diff --git a/pkgs/development/python-modules/tikv-client/default.nix b/pkgs/development/python-modules/tikv-client/default.nix
 new file mode 100644
-index 000000000000..65dcda461ac6
+index 000000000000..ada798305b48
 --- /dev/null
-+++ b/pkgs/by-name/ti/tikv-pd/package.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/python-modules/tikv-client/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  buildGo125Module,
 +  fetchFromGitHub,
-+  fetchzip,
-+  gitMinimal,
-+  which,
++  buildPythonPackage,
++  rustPlatform,
++  pkg-config,
++  openssl,
 +}:
-+
-+let
-+  # TODO: build from source
-+  dashboardVersion = "8.5.3-1319283e";
-+  dashboardEmbeddedAssets = fetchzip {
-+    url = "https://github.com/pingcap/tidb-dashboard/releases/download/v${dashboardVersion}/embedded-assets-golang.zip";
-+    hash = "sha256-+F4/PVHPL9AyXlPW1xcQ9jH1Pfdi+r7jvmx+Ww5lKTI=";
-+    stripRoot = false;
-+  };
-+in
-+buildGo125Module (finalAttrs: {
-+  pname = "tikv-pd";
-+  version = "8.5.5";
++buildPythonPackage (finalAttrs: {
++  pname = "tikv-client";
++  version = "0.0.4";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "tikv";
-+    repo = "pd";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2o5qpsRlSJql30FkRsgX91axjFwUT6Uqs5orpeu549U=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd "$out"
-+
-+      releaseVersion="v${finalAttrs.version}"
-+      buildTs="$(date -u -d @"$SOURCE_DATE_EPOCH" '+%Y-%m-%d %I:%M:%S')"
-+      gitHash="$(git rev-parse HEAD)"
-+      gitBranch="$releaseVersion"
-+
-+      substituteInPlace Makefile \
-+        --replace-fail "\$(shell git describe --tags --dirty --always)" "$releaseVersion" \
-+        --replace-fail "\$(shell date -u '+%Y-%m-%d %I:%M:%S'" "$buildTs" \
-+        --replace-fail "\$(shell git rev-parse HEAD)" "$gitHash" \
-+        --replace-fail "\$(shell git rev-parse --abbrev-ref HEAD)" "$gitBranch" \
-+        --replace-fail "\$(shell git describe --tags --dirty --always)" "$releaseVersion"
-+
-+      find "$out" -name .git -print0 | xargs -0 rm -rf
-+    '';
++    repo = "client-py";
++    tag = finalAttrs.version;
++    hash = "sha256-/Q8fuGBaPpLpGRIHcIfAKtk0d03HW34LBgWvLRzlyIU=";
 +  };
 +
-+  postPatch = ''
-+    cp ${dashboardEmbeddedAssets}/embedded_assets_handler.go pkg/dashboard/uiserver/embedded_assets_handler.go
-+    patchShebangs scripts/*.sh
-+  '';
-+
-+  vendorHash = "sha256-oH5/L68DMysbTHLeVgNuX9jVG9y9mFxLrTC6NDHmxA4=";
-+  proxyVendor = true;
-+  modPostBuild = ''
-+    go -C tools mod download
-+  '';
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-HC1KUg3r6nX2PhetPUKFduERTNKgG5dxsxi1sDOmDsE=";
++  };
 +
 +  nativeBuildInputs = [
-+    gitMinimal
-+    which
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    pkg-config
 +  ];
 +
-+  buildPhase = ''
-+    runHook preBuild
++  buildInputs = [
++    openssl
++  ];
 +
-+    # TODO: Build tidb-dashboard from source, then set DASHBOARD=COMPILE
-+    GOFLAGS="-mod=mod -trimpath" make DASHBOARD=SKIP build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    install -m0755 bin/pd-ctl $out/bin/pd-ctl
-+    install -m0755 bin/pd-server $out/bin/pd-server
-+    install -m0755 bin/pd-recover $out/bin/pd-recover
-+
-+    runHook postInstall
-+  '';
++  env = {
++    RUSTC_BOOTSTRAP = true;
++    OPENSSL_NO_VENDOR = true;
++  };
 +
 +  meta = {
-+    description = "Placement driver for TiKV";
-+    homepage = "https://github.com/tikv/pd";
++    description = "TiKV client in Python, supporting both synchronous and asynchronous API";
++    maintainers = [ lib.maintainers.definfo ];
 +    license = lib.licenses.asl20;
-+    mainProgram = "pd-server";
-+    maintainers = with lib.maintainers; [ definfo ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62f1694ede0a..e88f147eee97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19295,6 +19295,8 @@ self: super: with self; {
+ 
+   tiktoken = callPackage ../development/python-modules/tiktoken { };
+ 
++  tikv-client = callPackage ../development/python-modules/tikv-client { };
++
+   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
+ 
+   tilequant = callPackage ../development/python-modules/tilequant { };
