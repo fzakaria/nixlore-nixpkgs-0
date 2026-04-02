@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 26.03 -> 26.04
-Date: Thu, 02 Apr 2026 19:50:44 +0000
-Message-ID: <505826.r4052854439@nixpkgs.nixlore.dev>
-In-Reply-To: <505826@nixpkgs.nixlore.dev>
-References: <505826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.39.0 -> 22.40.0
+Date: Thu, 02 Apr 2026 19:51:08 +0000
+Message-ID: <505853.merged.1775159468@nixpkgs.nixlore.dev>
+In-Reply-To: <505853@nixpkgs.nixlore.dev>
+References: <505853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505826#pullrequestreview-4052854439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505853
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e7c201a786e11f68c299661b3243e6587cbaaa40.
