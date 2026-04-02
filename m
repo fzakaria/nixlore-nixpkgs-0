@@ -1,43 +1,31 @@
 From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] verible: update bazel_7 deps fod
-Date: Thu, 02 Apr 2026 19:50:06 +0000
-Message-ID: <506108.patch.d7213361ac10@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] xla: update bazel_7 deps fod
+Date: Thu, 02 Apr 2026 19:50:07 +0000
+Message-ID: <506108.patch.3b9681093dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <506108@nixpkgs.nixlore.dev>
 References: <506108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506108/commits/d7213361ac1070cce8e51d3c8538777b80447b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506108/commits/3b9681093dcc9703faae5c603fad99b3dece44dc
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/verible/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/xl/xla/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ve/verible/package.nix b/pkgs/by-name/ve/verible/package.nix
-index 591a1bb09759..ad9d5105fe04 100644
---- a/pkgs/by-name/ve/verible/package.nix
-+++ b/pkgs/by-name/ve/verible/package.nix
-@@ -54,15 +54,17 @@ buildBazelPackage {
-     "file://${registry}"
-   ];
- 
-+  USE_BAZEL_VERSION = bazel_7.version;
-+
+diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
+index 597a12a23400..04b5c78dc39e 100644
+--- a/pkgs/by-name/xl/xla/package.nix
++++ b/pkgs/by-name/xl/xla/package.nix
+@@ -159,7 +159,7 @@ in
    fetchAttrs = {
-     preInstall = ''
-       rm -rf $bazelOut/external/rules_shell~~sh_configure~local_config_shell
-     '';
-     hash =
+     sha256 =
        {
--        aarch64-linux = "sha256-KsXrwRIiCft/WaT0uj28gOj5ahhTKxcaiosbY7Mo3JY=";
--        x86_64-linux = "sha256-X7/W2iOTXruRO2wx9J5tGYvy2IuZ6mXiRAmUI5Eq9Vc=";
--        aarch64-darwin = "sha256-Zn22un/KaHdTEA/ucaentR7t/krmnZQk3A+jfbPVYnA=";
-+        aarch64-linux = "sha256-gO1VBsgzDlGPPrEPM0ATJj6kpvCngwhANWbjTNMrRJQ=";
-+        x86_64-linux = "sha256-BW0oechYY3v+dZgST1i0U65D1vcpIcBEEH86tp/nljI=";
-+        aarch64-darwin = lib.fakeHash; # "sha256-Zn22un/KaHdTEA/ucaentR7t/krmnZQk3A+jfbPVYnA=";
+-        x86_64-linux = "sha256-9L+oVq/yHqUGLhzSpwqxfYSJ1bIVcnaZgFVB3sjokXs=";
++        x86_64-linux = "sha256-fUC2MD8vRBmi+w00wNPxaeMxL6D0cJ0trdubSzssa9g=";
        }
-       .${system} or (throw "No hash for system: ${system}");
-   };
+       .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+     preInstall =
