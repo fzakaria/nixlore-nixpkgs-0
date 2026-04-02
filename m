@@ -1,17 +1,32 @@
-From: "MrProgrammerMan" <MrProgrammerMan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
-Date: Thu, 02 Apr 2026 19:54:23 +0000
-Message-ID: <505968.c4180145845@nixpkgs.nixlore.dev>
-In-Reply-To: <505968@nixpkgs.nixlore.dev>
-References: <505968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubazip: 0.3.7 -> 0.3.8
+Date: Thu, 02 Apr 2026 19:54:56 +0000
+Message-ID: <505808.c4180148438@nixpkgs.nixlore.dev>
+In-Reply-To: <505808@nixpkgs.nixlore.dev>
+References: <505808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968#issuecomment-4180145845
-X-GitHub-Login: MrProgrammerMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505808#issuecomment-4180148438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn I believe it is now correctly formatted.
+@marcin-serwin wants to merge this PR.
 
-Thanks for the info, I actually wasn't aware of the top-level aliases:)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
