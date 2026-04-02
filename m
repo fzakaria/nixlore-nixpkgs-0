@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ufbt: init at 0.2.6
-Date: Thu, 02 Apr 2026 13:22:14 +0000
-Message-ID: <504844.rc3028021221@nixpkgs.nixlore.dev>
-In-Reply-To: <504844.patch.dae51edc78c6@nixpkgs.nixlore.dev>
-References: <504844@nixpkgs.nixlore.dev> <504844.patch.dae51edc78c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fflas-ffpack: detect OpenMP
+Date: Thu, 02 Apr 2026 13:39:30 +0000
+Message-ID: <504738.merged.1775137170@nixpkgs.nixlore.dev>
+In-Reply-To: <504738@nixpkgs.nixlore.dev>
+References: <504738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504844#discussion_r3028021221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504738
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  libz,
-> +
-> +  extraRuntimeDependencies ? [ ],
-> +}:
-> +# Wrap ufbt in an FHS wrapper as it dynamically downloads and executes toolchains
-> +let
-> +  version = "0.2.6";
-> +  ufbt-unwrapped = callPackage ./ufbt-unwrapped.nix { inherit version; };
-
-That's not going to be fun for automatic updates, tracking the version here and the hash over there. Might make sense to expose ufbt-unwrapped as a dedicated package and inherit its version here.
+Merged into master as c958de09db442b907639d0733f92e20c2bb1cbd8.
