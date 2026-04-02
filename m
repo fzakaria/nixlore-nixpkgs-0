@@ -1,21 +1,29 @@
-From: "gs-101" <gs-101@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cocogitto: 6.5.0 -> 7.0.0
-Date: Thu, 02 Apr 2026 09:51:06 +0000
-Message-ID: <496605.r4049590550@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 10:09:37 +0000
+Message-ID: <496605.c4176134401@nixpkgs.nixlore.dev>
 In-Reply-To: <496605@nixpkgs.nixlore.dev>
 References: <496605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496605#pullrequestreview-4049590550
-X-GitHub-Login: gs-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496605#issuecomment-4176134401
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@gs-101 wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: gs-101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: gs-101 is a maintainer of all touched packages.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: gs-101 <gs-101@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
