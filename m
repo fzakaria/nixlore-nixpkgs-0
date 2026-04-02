@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmate: 2.31.0 -> 2.32.0
-Date: Thu, 02 Apr 2026 18:30:28 +0000
-Message-ID: <505864.c4179689495@nixpkgs.nixlore.dev>
-In-Reply-To: <505864@nixpkgs.nixlore.dev>
-References: <505864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: 25.3.0 -> 25.3.1
+Date: Thu, 02 Apr 2026 18:30:29 +0000
+Message-ID: <505872.c4179689578@nixpkgs.nixlore.dev>
+In-Reply-To: <505872@nixpkgs.nixlore.dev>
+References: <505872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505864#issuecomment-4179689495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505872#issuecomment-4179689578
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
