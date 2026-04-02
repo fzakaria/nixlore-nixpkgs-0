@@ -1,15 +1,15 @@
-From: "viluon" <viluon@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2025.3.4 -> 2026.1
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.28 -> 3.5.29
 Date: Thu, 02 Apr 2026 13:07:26 +0000
-Message-ID: <505863.c4177752183@nixpkgs.nixlore.dev>
-In-Reply-To: <505863@nixpkgs.nixlore.dev>
-References: <505863@nixpkgs.nixlore.dev>
+Message-ID: <505930.c4177752184@nixpkgs.nixlore.dev>
+In-Reply-To: <505930@nixpkgs.nixlore.dev>
+References: <505930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505863#issuecomment-4177752183
-X-GitHub-Login: viluon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505930#issuecomment-4177752184
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you @leona-ya, do you think this could be auto-backported to 25.11?
+I suppose we need to manually do 3_4 and 3_6?
