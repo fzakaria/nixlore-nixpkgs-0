@@ -1,15 +1,27 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "laurentS" <laurentS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.53.1 -> 0.54.2
-Date: Thu, 02 Apr 2026 13:03:51 +0000
-Message-ID: <505986.c4177730490@nixpkgs.nixlore.dev>
-In-Reply-To: <505986@nixpkgs.nixlore.dev>
-References: <505986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasuite-meet{,-frontend}: 1.12.0 -> 1.13.0
+Date: Thu, 02 Apr 2026 13:05:01 +0000
+Message-ID: <506012.rc3027930018@nixpkgs.nixlore.dev>
+In-Reply-To: <506012.rc3027889649@nixpkgs.nixlore.dev>
+References: <506012@nixpkgs.nixlore.dev> <506012.rc3027889649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505986#issuecomment-4177730490
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506012#discussion_r3027930018
+X-GitHub-Login: laurentS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aacebedo Can you review the PR ?
+> diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+> @@ -13,14 +13,15 @@ in
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "suitenumerique";
+>      repo = "meet";
+>      tag = "v${version}";
+> -    hash = "sha256-xm9NhsoM4ggLdtULfiUqJkB41n8q6eS8g4Q/zBaKRbs=";
+> +    hash = "sha256-OCW/8JIysegeB0XKfOe6tbYi/TV0NHFvwybalg96maM=";
+> +    # hash = lib.fakeHash;
+
+nice! I wasn't aware of this. Rookie mistake :baby:
