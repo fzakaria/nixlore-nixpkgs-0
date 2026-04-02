@@ -1,13 +1,13 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Thu, 02 Apr 2026 01:57:19 +0000
-Message-ID: <505715.rc3025485385@nixpkgs.nixlore.dev>
-In-Reply-To: <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
-References: <505715@nixpkgs.nixlore.dev> <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 02:05:22 +0000
+Message-ID: <505715.rc3025501811@nixpkgs.nixlore.dev>
+In-Reply-To: <505715.rc3025485385@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev> <505715.rc3025485385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025485385
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025501811
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    clang -fobjc-arc -fmodules -O2 \
 > +      -c ${./stubs/AppCenterApplication.m} -o "$buildDir/AppCenterApplication.o"
 
-I don't quite understand why we carry those stubs with individual files. Could you comment on that please?
+The alt-tab source imports these modules across a lot of files, so we can't just delete the imports, unless I'm misunderstanding what you're asking?
