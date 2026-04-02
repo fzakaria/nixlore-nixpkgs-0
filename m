@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.43.0 -> 2.48.0
-Date: Thu, 02 Apr 2026 04:35:31 +0000
-Message-ID: <505480.c4174580616@nixpkgs.nixlore.dev>
-In-Reply-To: <505480@nixpkgs.nixlore.dev>
-References: <505480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibm-plex: 1.1.0 -> 0-unstable-2026-02-12, refactor, add maintainer magicquark
+Date: Thu, 02 Apr 2026 04:41:22 +0000
+Message-ID: <505549.c4174597365@nixpkgs.nixlore.dev>
+In-Reply-To: <505549@nixpkgs.nixlore.dev>
+References: <505549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505480#issuecomment-4174580616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#issuecomment-4174597365
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> You might want to rephrase the commit message though, since this contains changes that are beyond the scope of a simple version bump.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-505480-to-release-25.11 origin/release-25.11
-cd .worktree/backport-505480-to-release-25.11
-git switch --create backport-505480-to-release-25.11
-git cherry-pick -x 47505825fb7217889f0657cdac4a8dbb76f17360
-```
+Done. Thank you for the review.
