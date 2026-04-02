@@ -1,33 +1,28 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_6_6: 6.6.130 -> 6.6.132
-Date: Thu, 02 Apr 2026 11:53:55 +0000
-Message-ID: <505993.patch.838104fb57ae@nixpkgs.nixlore.dev>
-In-Reply-To: <505993@nixpkgs.nixlore.dev>
-References: <505993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kopf: 1.44.4 -> 1.44.5
+Date: Thu, 02 Apr 2026 11:54:38 +0000
+Message-ID: <505961.c4177142445@nixpkgs.nixlore.dev>
+In-Reply-To: <505961@nixpkgs.nixlore.dev>
+References: <505961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505993/commits/838104fb57ae49cdb78d8bc542822a6222f4352e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505961#issuecomment-4177142445
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@genga898 wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 431e2d87dcdc..adf23aea9dbc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.130",
--        "hash": "sha256:139480lyi3if8pd2j3yld5a01lk7113kbcn2kxpzyk29p5kslq14",
-+        "version": "6.6.132",
-+        "hash": "sha256:1d1fdd5wpphlm68yb16csaaijv0lf38ynl3gpvvdspsg22xjpdn5",
-         "lts": true
-     },
-     "6.12": {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
