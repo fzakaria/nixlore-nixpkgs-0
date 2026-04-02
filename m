@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lexy: 0.5.3 -> 0.6.0
-Date: Thu, 02 Apr 2026 15:26:46 +0000
-Message-ID: <506040.patch.5b02807af252@nixpkgs.nixlore.dev>
-In-Reply-To: <506040@nixpkgs.nixlore.dev>
-References: <506040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phan: 6.0.2 -> 6.0.5
+Date: Thu, 02 Apr 2026 15:28:06 +0000
+Message-ID: <505819.c4178688883@nixpkgs.nixlore.dev>
+In-Reply-To: <505819@nixpkgs.nixlore.dev>
+References: <505819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506040/commits/5b02807af2525fe3668440b0e53ca3ca0bb5bedb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505819#issuecomment-4178688883
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lexy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lexy/package.nix b/pkgs/by-name/le/lexy/package.nix
-index da9f80a5879d..192651fb22f8 100644
---- a/pkgs/by-name/le/lexy/package.nix
-+++ b/pkgs/by-name/le/lexy/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "lexy";
--  version = "0.5.3";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antoniorodr";
-     repo = "lexy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mw8ZldWmo0p/58dVpkTiKnmEKFcPco/axYD3jD2Wbto=";
-+    hash = "sha256-1Q7ntShhzE9OUrifIV9GjCp6BvUv1OmtH7SRLGYUhYU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505819`
+Commit: [`fb677191f5a10d07f6e06a55199bde8781788aff`](https://github.com/NixOS/nixpkgs/commit/fb677191f5a10d07f6e06a55199bde8781788aff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb677191f5a10d07f6e06a55199bde8781788aff..pull/505819/head))
+Merge: [`bad6a0814dc136749505605dec9146c9e4a6b17b`](https://github.com/NixOS/nixpkgs/commit/bad6a0814dc136749505605dec9146c9e4a6b17b)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/23907914441
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Packages.phan
+- php83Packages.phan
+- phpPackages.phan (php84Packages.phan)
+- php85Packages.phan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Packages.phan
+- php83Packages.phan
+- phpPackages.phan (php84Packages.phan)
+- php85Packages.phan
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- php82Packages.phan
+- php83Packages.phan
+- phpPackages.phan (php84Packages.phan)
+- php85Packages.phan
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- php82Packages.phan
+- php83Packages.phan
+- phpPackages.phan (php84Packages.phan)
+- php85Packages.phan
