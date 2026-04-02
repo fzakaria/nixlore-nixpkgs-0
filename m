@@ -1,15 +1,30 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: keyutils (fixes #505869)
-Date: Thu, 02 Apr 2026 20:51:14 +0000
-Message-ID: <505874.c4180409666@nixpkgs.nixlore.dev>
-In-Reply-To: <505874@nixpkgs.nixlore.dev>
-References: <505874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.transformers-rb: init at 0.1.7
+Date: Thu, 02 Apr 2026 20:51:30 +0000
+Message-ID: <505779.rc3030318525@nixpkgs.nixlore.dev>
+In-Reply-To: <505779.patch.a937915ccb45@nixpkgs.nixlore.dev>
+References: <505779@nixpkgs.nixlore.dev> <505779.patch.a937915ccb45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505874#issuecomment-4180409666
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505779#discussion_r3030318525
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yet, /run/current-system/sw/bin/request-key doesn't exist on my system and I'm assuming on his too, so the kernel will try to call into userspace and fail and the program interprets that as keyutils don't exist.
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -1036,6 +1041,36 @@ in
+> [...]
+> +        unpackPhase
+> +        nativeBuildInputs
+> +        ;
+> +      hash = "sha256-hrv2gnB35xRWRWRZ7gVIcO0hiiJW/oty+MpeuG18gRI=";
+> +    };
+> +    nativeBuildInputs = [
+> +      cargo
+> +      rustc
+
+Is this needed? without it the gem builds fine.
+
+```suggestion
+```
