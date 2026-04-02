@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.colcon-notification: 0.3.0 -> 0.3.1
-Date: Thu, 02 Apr 2026 13:21:33 +0000
-Message-ID: <506020.patch.02cdf59d00c9@nixpkgs.nixlore.dev>
-In-Reply-To: <506020@nixpkgs.nixlore.dev>
-References: <506020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.28 -> 3.5.29
+Date: Thu, 02 Apr 2026 13:22:26 +0000
+Message-ID: <505930.c4177835586@nixpkgs.nixlore.dev>
+In-Reply-To: <505930@nixpkgs.nixlore.dev>
+References: <505930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506020/commits/02cdf59d00c96f2960e1c102c2b029dbf1aa3bbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505930#issuecomment-4177835586
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/colcon-notification/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I suppose we need to manually do 3_4 and 3_6?
 
-diff --git a/pkgs/development/python-modules/colcon-notification/default.nix b/pkgs/development/python-modules/colcon-notification/default.nix
-index 688348b52857..782916c5d6cd 100644
---- a/pkgs/development/python-modules/colcon-notification/default.nix
-+++ b/pkgs/development/python-modules/colcon-notification/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "colcon-notification";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-notification";
-     tag = version;
--    hash = "sha256-78LruNk3KlHFgwujSbnbkjC24IN6jGnfRN+qdjvZh+k=";
-+    hash = "sha256-gKi5xl2ln+6CCwynUzh+WI87A4KHcrwbjkLJ6LmOoxk=";
-   };
-   build-system = [ setuptools ];
-   dependencies = [
+Eventually ryan bot will run there too. But it is up to you. I was just handling the notifications. lol
