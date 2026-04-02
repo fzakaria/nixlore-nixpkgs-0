@@ -1,46 +1,36 @@
-From: "glenernstrom" <glenernstrom@users.noreply.github.com>
+From: "Glen Ernstrom" <otterbrain@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-weather: 49.0 -> 50.0
-Date: Thu, 02 Apr 2026 21:50:22 +0000
-Message-ID: <506137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-weather: 49.0 -> 50.0
+Date: Thu, 02 Apr 2026 21:50:23 +0000
+Message-ID: <506137.patch.fac5ca029f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <506137@nixpkgs.nixlore.dev>
+References: <506137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506137/commits/fac5ca029f0d85a9e88a70ca189aeeeea9fc7658
 X-GitHub-Login: glenernstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<!--
-^ Please summarise the changes you have done and explain why they are necessary here ^
-
-gnome-weather: 49.0 -> 50.0
-
-Version bump to latest GNOME 50 release.
-
-## Things done
-
-Tested:
-- nix build .#gnome-weather
-- Application launches successfully
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506137
-base-commit: e0c4b2c8dbc3a99b63d44a395b6e3e39ed80e276
+ pkgs/by-name/gn/gnome-weather/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
+index ba30db8e9b91..9c50e95c9577 100644
+--- a/pkgs/by-name/gn/gnome-weather/package.nix
++++ b/pkgs/by-name/gn/gnome-weather/package.nix
+@@ -22,11 +22,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-weather";
+-  version = "49.0";
++  version = "50.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major finalAttrs.version}/gnome-weather-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-7h92uF66nbDI1cAgQanYXs3SKrtexrs/8yIlkpwPzl8=";
++    hash = "sha256-V951eGBfkfmrQAVRznc423UFvIj0KjPHDOenAWf9tRM=";
+   };
+ 
+   nativeBuildInputs = [
