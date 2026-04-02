@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minijinja: 2.18.0 -> 2.19.0
-Date: Thu, 02 Apr 2026 01:56:19 +0000
-Message-ID: <505879.patch.bf136d16beb9@nixpkgs.nixlore.dev>
-In-Reply-To: <505879@nixpkgs.nixlore.dev>
-References: <505879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
+Date: Thu, 02 Apr 2026 01:57:19 +0000
+Message-ID: <505715.rc3025485385@nixpkgs.nixlore.dev>
+In-Reply-To: <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev> <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505879/commits/bf136d16beb984c73f96e07bf54129383c4714e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3025485385
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minijinja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+> @@ -1,29 +1,312 @@
+> [...]
+> +        "$buildDir"
+> +        "-lAppCenter"
+> +      ];
+> +    }}
+> +
+> +    nixLog "=== Compiling AppCenterApplication ==="
+> +    clang -fobjc-arc -fmodules -O2 \
+> +      -c ${./stubs/AppCenterApplication.m} -o "$buildDir/AppCenterApplication.o"
 
-diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
-index cf117481be8b..363dfc8835c9 100644
---- a/pkgs/by-name/mi/minijinja/package.nix
-+++ b/pkgs/by-name/mi/minijinja/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "minijinja";
--  version = "2.18.0";
-+  version = "2.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "minijinja";
-     rev = finalAttrs.version;
--    hash = "sha256-l/79Q/5enkhQ3KggSWQKtjlF+bxSzOz73dwDhewM6mo=";
-+    hash = "sha256-aZBC2OypmrPNU/uuaCCjhcFTJn0jl3VPTJYHh0piTxo=";
-   };
- 
--  cargoHash = "sha256-WujWLLnz3xSR5H1IOsVYoB1o/R84a+BBdUTROMHz7xA=";
-+  cargoHash = "sha256-TGqfng5SB2tTplZaFWC6BM/L385av6tYTQvcHsSk3h0=";
- 
-   # The tests relies on the presence of network connection
-   doCheck = false;
+I don't quite understand why we carry those stubs with individual files. Could you comment on that please?
