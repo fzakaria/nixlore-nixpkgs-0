@@ -1,58 +1,48 @@
-From: "MrProgrammerMan" <69722297+MrProgrammerMan@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
-Date: Thu, 02 Apr 2026 09:55:04 +0000
-Message-ID: <505968.patch.5a078a3850dc@nixpkgs.nixlore.dev>
-In-Reply-To: <505968@nixpkgs.nixlore.dev>
-References: <505968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glab: 1.89.0 -> 1.91.0
+Date: Thu, 02 Apr 2026 10:00:36 +0000
+Message-ID: <505969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968/commits/5a078a3850dccb72ff395a6c670610f38f67a209
-X-GitHub-Login: MrProgrammerMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505969
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wa/wasm-bindgen-cli_0_2_117/package.nix   | 19 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  2 +-
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_117/package.nix
+Changelog: https://gitlab.com/gitlab-org/cli/-/releases/v1.91.0
 
-diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_117/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_117/package.nix
-new file mode 100644
-index 000000000000..8f047d6f7f35
---- /dev/null
-+++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_117/package.nix
-@@ -0,0 +1,19 @@
-+{
-+  buildWasmBindgenCli,
-+  fetchCrate,
-+  rustPlatform,
-+}:
-+
-+buildWasmBindgenCli rec {
-+  src = fetchCrate {
-+    pname = "wasm-bindgen-cli";
-+    version = "0.2.117";
-+    hash = "sha256-vtDQXL8FSgdutqXG7/rBUWgrYCtzdmeVQQkWkjasvZU=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    inherit (src) pname version;
-+    hash = "sha256-eKe7uwneUYxejSbG/1hKqg6bSmtL0KQ9ojlazeqTi88=";
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e802736b7cab..3f384e51271d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2055,7 +2055,7 @@ mapAliases {
-   warmux = throw "'warmux' has been removed as it is unmaintained and broken"; # Added 2025-11-03
-   warsow = throw "'warsow' has been removed as it is unmaintained and is broken"; # Added 2025-10-09
-   warsow-engine = throw "'warsow-engine' has been removed as it is unmaintained and is broken"; # Added 2025-10-09
--  wasm-bindgen-cli = wasm-bindgen-cli_0_2_114;
-+  wasm-bindgen-cli = wasm-bindgen-cli_0_2_117;
-   wasm-strip = throw "'wasm-strip' has been removed due to upstream deprecation. Use 'wabt' instead."; # Added 2025-11-06
-   wavebox = throw "'wavebox' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-24
-   wavm = throw "wavm has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/505969
+base-commit: ad65d9a2476d80112a84ef5ed89cf163d8a4353c
