@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] signal-desktop-bin: 7.90.0 -> 8.5.0
-Date: Thu, 02 Apr 2026 19:59:23 +0000
-Message-ID: <501338.merged.1775159963@nixpkgs.nixlore.dev>
-In-Reply-To: <501338@nixpkgs.nixlore.dev>
-References: <501338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
+Date: Thu, 02 Apr 2026 20:10:38 +0000
+Message-ID: <501334.c4180222744@nixpkgs.nixlore.dev>
+In-Reply-To: <501334@nixpkgs.nixlore.dev>
+References: <501334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501338
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#issuecomment-4180222744
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 95080d4a68638f1b56f82dd1ebda263d3faf3405.
+@ofborg build mpich
