@@ -1,20 +1,32 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildEnv: use structured attributes and support `<pkg>.overrideAttrs`
-Date: Thu, 02 Apr 2026 16:33:43 +0000
-Message-ID: <434815.c4179055101@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2026 18:14:15 +0000
+Message-ID: <434815.c4179598485@nixpkgs.nixlore.dev>
 In-Reply-To: <434815@nixpkgs.nixlore.dev>
 References: <434815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434815#issuecomment-4179055101
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434815#issuecomment-4179598485
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fix probably needs to figure out which output path to use from the JSON rather than hardcoding `"out"`. Maybe take the first key from the `outputs` map, or add a dedicated attribute for it.
+## `nixpkgs-review` result
 
-I could imagine some possible attribute changes, but I prefer to leave it to someone who actually has a use case.
-Here are some candidate designs:
-- `paths` and/or `pathsToMerge` as attribute sets, whose attribute names are the output names to write to.
-- `envOutputName` for non-attribute-set scenarios.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434815 --package texliveMedium --package texliveSmall`
+Commit: `ed96bfd3070479f5cd8609b077d372fe25f3a88a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- texliveMedium
+- texliveMedium.info (texliveMedium.info.info, texliveMedium.info.man)
+- texliveMedium.man (texliveMedium.man.info, texliveMedium.man.man)
+- texliveSmall
+- texliveSmall.info (texliveSmall.info.info, texliveSmall.info.man)
+- texliveSmall.man (texliveSmall.man.info, texliveSmall.man.man)
