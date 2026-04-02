@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-ansible: 26.2.0 -> 26.4.0
-Date: Thu, 02 Apr 2026 21:32:47 +0000
-Message-ID: <506134.patch.323a1fccaf8f@nixpkgs.nixlore.dev>
-In-Reply-To: <506134@nixpkgs.nixlore.dev>
-References: <506134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 8548 -> 8667
+Date: Thu, 02 Apr 2026 21:33:18 +0000
+Message-ID: <506117.rc3030480906@nixpkgs.nixlore.dev>
+In-Reply-To: <506117.patch.31b2fc17c92e@nixpkgs.nixlore.dev>
+References: <506117@nixpkgs.nixlore.dev> <506117.patch.31b2fc17c92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506134/commits/323a1fccaf8f630f3b6efb67256de283f0dc30ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506117#discussion_r3030480906
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -100,7 +100,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>    patches = [ ];
+>  
+>    postPatch = ''
+> -    rm tools/server/public/index.html.gz
+> +    find tools/server/public -type f -not -name loading.html -delete
 
-diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
-index 0429cc996048..8f8d42939631 100644
---- a/pkgs/development/python-modules/pytest-ansible/default.nix
-+++ b/pkgs/development/python-modules/pytest-ansible/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytest-ansible";
--  version = "26.2.0";
-+  version = "26.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "pytest-ansible";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3pppBAgAfkwJNPRsI6CH4UDMqyZ45+mFNejlQwX5bCg=";
-+    hash = "sha256-HC5kipVIHga1nBWK6QQ2wGv9wPz0cVmRyby46JT6+Hg=";
-   };
- 
-   postPatch = ''
+Please add a comment why this is necessary.
