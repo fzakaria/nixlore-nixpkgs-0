@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 3.11.3 -> 3.11.4
-Date: Thu, 02 Apr 2026 19:34:20 +0000
-Message-ID: <506005.r4052776829@nixpkgs.nixlore.dev>
-In-Reply-To: <506005@nixpkgs.nixlore.dev>
-References: <506005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lizard: 1.21.2 -> 1.21.3
+Date: Thu, 02 Apr 2026 19:35:45 +0000
+Message-ID: <505828.r4052785984@nixpkgs.nixlore.dev>
+In-Reply-To: <505828@nixpkgs.nixlore.dev>
+References: <505828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506005#pullrequestreview-4052776829
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505828#pullrequestreview-4052785984
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
