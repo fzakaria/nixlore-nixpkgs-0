@@ -1,15 +1,15 @@
-From: "carschandler" <carschandler@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.16.0; modernize
-Date: Thu, 02 Apr 2026 17:56:49 +0000
-Message-ID: <506053.c4179505471@nixpkgs.nixlore.dev>
-In-Reply-To: <506053@nixpkgs.nixlore.dev>
-References: <506053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.1 -> 4.0.1rc3
+Date: Thu, 02 Apr 2026 17:58:21 +0000
+Message-ID: <506023.c4179513170@nixpkgs.nixlore.dev>
+In-Reply-To: <506023@nixpkgs.nixlore.dev>
+References: <506023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506053#issuecomment-4179505471
-X-GitHub-Login: carschandler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506023#issuecomment-4179513170
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for series of force-pushes; after the first one the lint check was failing so I rebased onto master but accidentally brought in other commits. Clean now.
+Downgrade
