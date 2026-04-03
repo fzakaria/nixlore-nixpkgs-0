@@ -1,29 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.submoduleWith: prevent duplication from reimport
-Date: Fri, 03 Apr 2026 10:03:42 +0000
-Message-ID: <506165.rc3032272077@nixpkgs.nixlore.dev>
-In-Reply-To: <506165.rc3032036636@nixpkgs.nixlore.dev>
-References: <506165@nixpkgs.nixlore.dev> <506165.rc3032036636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix `nix repl` command usage in NixOS manual
+Date: Fri, 03 Apr 2026 10:04:26 +0000
+Message-ID: <506255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506165#discussion_r3032272077
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506255
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1299,7 +1301,14 @@ rec {
-> [...]
->            let
->              configuration = base.extendModules {
-> -              modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-> +              modules = [
-> +                rec {
-> +                  _file = ./types.nix;
-> +                  key = "${_file}:set-name";
-> +                  _module.args.name = last loc;
+I think there are various other places where this is wrong in the manual.
 
-Well, we do know that the most recent one will always be the first one in the list, due to how this merge function is defined.
+`nix repl` now needs the `-f` flag when used with `'<nixpkgs/nixos>'`
 
-In module de-duplication, would the order that is done in cause the first provided instance (the most recent submodule option it was imported in) to win consistently?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506255
+base-commit: 5daa6fcb28dd9e4a394bf609eccf138857cc0f8c
