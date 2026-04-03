@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvimpager: 0.13.0 -> 0.14.0
-Date: Fri, 03 Apr 2026 05:59:50 +0000
-Message-ID: <506003.c4182044131@nixpkgs.nixlore.dev>
-In-Reply-To: <506003@nixpkgs.nixlore.dev>
-References: <506003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
+Date: Fri, 03 Apr 2026 06:12:56 +0000
+Message-ID: <505658.r4054439020@nixpkgs.nixlore.dev>
+In-Reply-To: <505658@nixpkgs.nixlore.dev>
+References: <505658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506003#issuecomment-4182044131
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#pullrequestreview-4054439020
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucc wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: lucc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lucc is a maintainer of all touched packages.
+LGTM, thank you!
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
