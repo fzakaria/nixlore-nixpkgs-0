@@ -1,50 +1,84 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pycasperglow: init at 1.2.0
-Date: Fri, 03 Apr 2026 06:01:52 +0000
-Message-ID: <506216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pycasperglow: init at 1.2.0
+Date: Fri, 03 Apr 2026 06:01:53 +0000
+Message-ID: <506216.patch.6fca5036a8aa@nixpkgs.nixlore.dev>
+In-Reply-To: <506216@nixpkgs.nixlore.dev>
+References: <506216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506216/commits/6fca5036a8aaad09ba7435f1076df242bd685ee7
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://www.home-assistant.io/integrations/casper_glow/
-- https://pypi.org/project/pycasperglow/
-- https://github.com/mikeodr/pycasperglow
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506216
-base-commit: bdb61cf6b28824d143dbf24360dc7e231864b73f
+ .../python-modules/pycasperglow/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycasperglow/default.nix
+
+diff --git a/pkgs/development/python-modules/pycasperglow/default.nix b/pkgs/development/python-modules/pycasperglow/default.nix
+new file mode 100644
+index 000000000000..ddc0ca637937
+--- /dev/null
++++ b/pkgs/development/python-modules/pycasperglow/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  bleak,
++  bleak-retry-connector,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pycasperglow";
++  version = "1.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mikeodr";
++    repo = "pycasperglow";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sLjEo8GSGBtx0GDAHQZad5ePQAwzChdmBE5TU+ebuFI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    bleak
++    bleak-retry-connector
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pycasperglow" ];
++
++  meta = {
++    description = "Async Python library for controlling Casper Glow lights via BLE";
++    homepage = "https://github.com/mikeodr/pycasperglow";
++    changelog = "https://github.com/mikeodr/pycasperglow/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f09928ddacb6..de7f37dcf248 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13516,6 +13516,8 @@ self: super: with self; {
+ 
+   pycasbin = callPackage ../development/python-modules/pycasbin { };
+ 
++  pycasperglow = callPackage ../development/python-modules/pycasperglow { };
++
+   pycatch22 = callPackage ../development/python-modules/pycatch22 { };
+ 
+   pycayennelpp = callPackage ../development/python-modules/pycayennelpp { };
