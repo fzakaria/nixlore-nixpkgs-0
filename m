@@ -1,17 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "batonac" <batonac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitmagnet: Use up to date configuration values, add restart trigger
-Date: Thu, 02 Apr 2026 16:23:05 +0000
-Message-ID: <483029.r4051769225@nixpkgs.nixlore.dev>
-In-Reply-To: <483029@nixpkgs.nixlore.dev>
-References: <483029@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-collabora has no executables
+Date: Fri, 03 Apr 2026 02:25:07 +0000
+Message-ID: <482858.c4181455983@nixpkgs.nixlore.dev>
+In-Reply-To: <482858@nixpkgs.nixlore.dev>
+References: <482858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483029#pullrequestreview-4051769225
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482858#issuecomment-4181455983
+X-GitHub-Login: batonac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gileri <gileri@users.noreply.github.com>
+I think what you're looking for is being initialized in https://github.com/NixOS/nixpkgs/pull/485564
