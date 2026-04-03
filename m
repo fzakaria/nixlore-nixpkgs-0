@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viluon" <viluon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-tools: 100.15.0 -> 100.16.0
-Date: Fri, 03 Apr 2026 23:32:36 +0000
-Message-ID: <506440.patch.813068fe1376@nixpkgs.nixlore.dev>
-In-Reply-To: <506440@nixpkgs.nixlore.dev>
-References: <506440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2025.3 -> 2026.1.1
+Date: Fri, 03 Apr 2026 23:36:15 +0000
+Message-ID: <506422.c4185619491@nixpkgs.nixlore.dev>
+In-Reply-To: <506422@nixpkgs.nixlore.dev>
+References: <506422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506440/commits/813068fe13761bfa0d4103bf713d1714027a2884
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506422#issuecomment-4185619491
+X-GitHub-Login: viluon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+AFAICT, there's [precedent](https://github.com/NixOS/nixpkgs/pull/475552) for backporting JetBrains releases and it seems to be the Right Thing™️ to do.
 
-diff --git a/pkgs/by-name/mo/mongodb-tools/package.nix b/pkgs/by-name/mo/mongodb-tools/package.nix
-index e761483f9c97..8f46ce6e6f91 100644
---- a/pkgs/by-name/mo/mongodb-tools/package.nix
-+++ b/pkgs/by-name/mo/mongodb-tools/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mongo-tools";
--  version = "100.15.0";
-+  version = "100.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-tools";
-     tag = finalAttrs.version;
--    hash = "sha256-BiiqCVuwXLpLO2nksYBzJwDnJYk3vMVwVgldEdvxq78=";
-+    hash = "sha256-r5oqgHs5aFeuKTGPy/+DPdJbc70S53frBh0ffMBiEFs=";
-   };
- 
-   vendorHash = null;
+It seems the update script got stuck with an infinite timeout while updating the plugins. I'll try to fix that and update the PR. But so far I'm not convinced that the PR should not exist or that it is not worth completing and merging.
