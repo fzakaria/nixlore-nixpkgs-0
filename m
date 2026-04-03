@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioghost: init at 0.4.0
-Date: Fri, 03 Apr 2026 06:06:06 +0000
-Message-ID: <502286.c4182062196@nixpkgs.nixlore.dev>
-In-Reply-To: <502286@nixpkgs.nixlore.dev>
-References: <502286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: dont change permissions on MusicFolder
+Date: Fri, 03 Apr 2026 09:57:40 +0000
+Message-ID: <502478.c4182812167@nixpkgs.nixlore.dev>
+In-Reply-To: <502478@nixpkgs.nixlore.dev>
+References: <502478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502286#issuecomment-4182062196
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502478#issuecomment-4182812167
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message is wrong.
-
-Fixed with the correct version
+it doesn't change the permissions of the music library path configured via `cfg.settings.MusicFolder` anymore only music dir of navidrome itself which i dont juse
