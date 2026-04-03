@@ -1,31 +1,29 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Fri, 03 Apr 2026 11:11:23 +0000
-Message-ID: <506150.rc3032469788@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal: 1.30.2 -> 1.30.3
+Date: Fri, 03 Apr 2026 11:11:56 +0000
+Message-ID: <506265.c4183040598@nixpkgs.nixlore.dev>
+In-Reply-To: <506265@nixpkgs.nixlore.dev>
+References: <506265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3032469788
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506265#issuecomment-4183040598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +            lib.makeLibraryPath [
-> +              stdenv.cc.cc
-> +              pam
-> +              openssl
-> +              zlib
-> +            ]
-> +          }"
-> +      ''}
+@jpds wants to merge this PR.
 
-@yzhou216 I am not a deep OS specialist, but I've managed to set up a WSL environment with a NixOS (x86 CPU) on another machine and test my package there.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages.
 
-These lines are how an LLM suggested linking dynamic libraries to the binary that the MathWorks ships for Linux. 
-
-This derivation now works on my ARM Mac and x86 Linux
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
