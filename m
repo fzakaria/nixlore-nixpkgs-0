@@ -1,123 +1,185 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] lib/contracts: add `defaultProviderName`
-Date: Fri, 03 Apr 2026 16:53:56 +0000
-Message-ID: <506343.patch.93d16992e4c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] nixos/doc: describe contracts across nodes
+Date: Fri, 03 Apr 2026 16:53:57 +0000
+Message-ID: <506343.patch.5f50962ed16b@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/93d16992e4c0f5f900397d01e19a8e8fda242a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/5f50962ed16be37ddc9561354b34926af2a13a9c
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`contracts.<type>.defaultProvider` is a reference to the option of a provider, for example `config.contracts.fileSecrets.providers.hardcoded-secret`. The new option `contracts.<type>.defaultProviderName` selects the provider by its name in `providers`, for example `"hardcoded-secret"`, and sets the default of `defaultProvider`. Its type is an enum of the names in `providers`, thus an incorrect name gives an error.
+Each NixOS node has its own `contracts`. Tell how to connect a consumer on one node to a provider on a different node: the provider node gets the `requests` of the consumer node in `want`, and the consumer node uses the default provider of the provider node as its default provider. The consumer module and the provider module do not change.
+
+Add a test in `lib/tests/modules.sh` that connects two module evaluations in this way.
 
 Assisted-by: Claude:claude-opus-5-5
+Claude-Session: https://claude.ai/code/session_016rruTfmDuCSj848uMGiiYW
 ---
- lib/contracts/module.nix                          | 15 ++++++++++++++-
- lib/tests/modules.sh                              |  1 +
- .../contracts-mkprovidertype-unknown-name.nix     |  4 ++++
- lib/tests/modules/contracts-mkprovidertype.nix    |  3 ++-
- nixos/doc/manual/development/contracts.md         | 12 +++++++++++-
- 5 files changed, 32 insertions(+), 3 deletions(-)
- create mode 100644 lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
+ lib/tests/modules.sh                       |  5 ++
+ lib/tests/modules/contracts-cross-node.nix | 80 ++++++++++++++++++++++
+ nixos/doc/manual/development/contracts.md  | 30 ++++++++
+ nixos/doc/manual/redirects.json            |  3 +
+ 4 files changed, 118 insertions(+)
+ create mode 100644 lib/tests/modules/contracts-cross-node.nix
 
-diff --git a/lib/contracts/module.nix b/lib/contracts/module.nix
-index 7e74937cafb0..a0133c4c057d 100644
---- a/lib/contracts/module.nix
-+++ b/lib/contracts/module.nix
-@@ -242,12 +242,25 @@ in
-                     description = ''
-                       The provider that gets the requests, one of `providers`.
-                       To send an entry to a different provider, set `instances`.
-+                      To select the provider by its name, set `defaultProviderName`.
-                     '';
--                    default = null;
-+                    default =
-+                      if config.defaultProviderName == null then null else config.providers.${config.defaultProviderName};
-+                    defaultText = lib.literalMD "the provider in `providers` with the name `defaultProviderName`, or `null`";
-                     type = types.nullOr providerRefType;
-                     example = lib.literalExpression "config.contracts.fileSecrets.providers.hardcoded-secret";
-                   };
- 
-+                  defaultProviderName = mkOption {
-+                    description = ''
-+                      The name of the provider in `providers` that gets the requests.
-+                      This sets the default of `defaultProvider`.
-+                    '';
-+                    default = null;
-+                    type = types.nullOr (types.enum (lib.attrNames config.providers));
-+                    example = "hardcoded-secret";
-+                  };
-+
-                   instances = mkOption {
-                     description = ''
-                       For each entry in `want`, at the same path,
 diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index e257b5a865b0..6c80b1bb9770 100755
+index 6c80b1bb9770..86f44fa46c0e 100755
 --- a/lib/tests/modules.sh
 +++ b/lib/tests/modules.sh
-@@ -488,6 +488,7 @@ checkConfigOutput '^6$' config.increment.direct.response.value ./contracts-mkpro
- checkConfigOutput '^21$' config.locate.a.b.response.value ./contracts-mkprovidertype.nix
- checkConfigOutput '^"b locate.a.b"$' config.locate.a.b.response.text ./contracts-mkprovidertype.nix
- checkConfigOutput '^"postgresql://db.example.com:5432"$' config.contracts.connection.results.app.db.url ./contracts-mkprovidertype.nix
-+checkConfigError 'defaultProviderName. is not of type .null or value "urlbuilder"' config.contracts.connection.results.app.db.url ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-unknown-name.nix
+@@ -492,6 +492,11 @@ checkConfigError 'defaultProviderName. is not of type .null or value "urlbuilder
  checkConfigError 'is not of type .signed integer.' config.contracts.number.results.app.x.value ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-wrong-request.nix
  checkConfigError "set .fulfill. or .fulfill'., not the two" config.both.x.request.value ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-two-fulfill.nix
  
-diff --git a/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix b/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
++# contracts: connect a consumer and a provider in two different evaluations
++checkConfigOutput '^6$' config.consumerValue ./contracts-cross-node.nix
++checkConfigOutput '^"consumer-value"$' config.providerEntries ./contracts-cross-node.nix
++checkConfigError 'contracts.number.want.consumer-value: no provider' config.consumerOnlyValue ./contracts-cross-node.nix
++
+ # contracts: a consumer can set an alias from `requestAliases`, and the provider does not get the alias
+ checkConfigOutput '^6$' config.contracts.number.results.app.x.value ./contracts-request-alias.nix
+ checkConfigOutput '^7$' config.consumer.request.value ./contracts-request-alias.nix
+diff --git a/lib/tests/modules/contracts-cross-node.nix b/lib/tests/modules/contracts-cross-node.nix
 new file mode 100644
-index 000000000000..8153abc1d4de
+index 000000000000..38d76d439686
 --- /dev/null
-+++ b/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
-@@ -0,0 +1,4 @@
++++ b/lib/tests/modules/contracts-cross-node.nix
+@@ -0,0 +1,80 @@
++# Contracts across two module evaluations, for example two NixOS nodes.
++#
++# The two nodes have no shared `config.contracts`:
++# - The provider node gets the `requests` of the consumer node in `want`.
++# - The consumer node has the default provider of the provider node
++#   as its default provider.
++# The consumer module and the provider module do not change.
 +{ lib, ... }:
++let
++  inherit (lib) mkOption types;
++
++  numberContract = {
++    imports = [ lib.contract.module ];
++    contractTypes.number = {
++      meta = {
++        description = "A number that the provider changes.";
++        maintainers = [ lib.maintainers.kiara ];
++      };
++      interface = {
++        options.request = mkOption {
++          type = types.submodule { options.value = mkOption { type = types.int; }; };
++        };
++        options.response = mkOption {
++          type = types.submodule { options.value = mkOption { type = types.int; }; };
++        };
++      };
++    };
++  };
++
++  consumerModule =
++    { config, ... }:
++    {
++      options.consumer.value = mkOption {
++        type = types.int;
++        default = config.contracts.number.results.consumer-value.value;
++      };
++      config.contracts.number.want.consumer-value.request.value = 5;
++    };
++
++  providerModule =
++    { config, options, ... }:
++    {
++      options.increment = mkOption {
++        type = types.raw;
++        default = lib.mapAttrs (_: entry: {
++          response.value = entry.request.value + 1;
++        }) config.contracts.number.providerRequests.increment;
++      };
++      config.contracts.number = {
++        providers.increment = {
++          module = options.increment;
++          contract = [ ];
++        };
++        defaultProvider = config.contracts.number.providers.increment;
++      };
++    };
++
++  evalNode = modules: (lib.evalModules { modules = [ numberContract ] ++ modules; }).config;
++
++  providerNode = evalNode [
++    providerModule
++    { contracts.number.want = consumerNode.contracts.number.requests; }
++  ];
++
++  consumerNode = evalNode [
++    consumerModule
++    { contracts.number.defaultProvider = providerNode.contracts.number.defaultProvider; }
++  ];
++
++  consumerOnlyNode = evalNode [ consumerModule ];
++in
 +{
-+  contracts.connection.defaultProviderName = lib.mkForce "missing";
++  options = {
++    consumerValue = mkOption { default = consumerNode.consumer.value; };
++    providerEntries = mkOption {
++      default = lib.concatStringsSep "," (lib.attrNames providerNode.increment);
++    };
++    consumerOnlyValue = mkOption { default = consumerOnlyNode.consumer.value; };
++  };
 +}
-diff --git a/lib/tests/modules/contracts-mkprovidertype.nix b/lib/tests/modules/contracts-mkprovidertype.nix
-index 3de1e33200dc..80c73f1843a3 100644
---- a/lib/tests/modules/contracts-mkprovidertype.nix
-+++ b/lib/tests/modules/contracts-mkprovidertype.nix
-@@ -114,7 +114,8 @@ in
-         contract = [ ];
-       };
-       contracts.number.defaultProvider = config.contracts.number.providers.increment;
--      contracts.connection.defaultProvider = config.contracts.connection.providers.urlbuilder;
-+      # Select the provider by its name.
-+      contracts.connection.defaultProviderName = "urlbuilder";
- 
-       contracts.number.want.app.x.request.value = 10;
-       contracts.number.want.app.db.primary.request.value = 20;
 diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
-index d292ed2d450e..c65084ddf0ab 100644
+index c65084ddf0ab..eb9b14059938 100644
 --- a/nixos/doc/manual/development/contracts.md
 +++ b/nixos/doc/manual/development/contracts.md
-@@ -220,6 +220,8 @@ For each contract type, [](#opt-contracts) sends the requests of consumers to a
- - `contracts.<type>.providers.<provider>`: where to find the *provider option*, the option of the provider that has an entry for each request that the provider fulfills, at the same path as in `want`.
-   `module` is the options of the provider, and `contract` is the path of the provider option in `module`.
- - `contracts.<type>.defaultProvider`: the provider that gets the requests, one of `providers`.
-+- `contracts.<type>.defaultProviderName`: the name of the provider in `providers` that gets the requests.
-+  This sets the default of `defaultProvider`.
- - `contracts.<type>.instances.<consumer>.<option>`: the provider that gets the entry at the same path in `want`.
-   The default is `defaultProvider`.
- - `contracts.<type>.providerRequests.<provider>`: the requests that a provider must fulfill.
-@@ -302,7 +304,15 @@ Example, with the consumer from the example before and the provider `testing.har
- }
- ```
+@@ -356,6 +356,36 @@ in
+ The module system evaluates options lazily, thus the order of the modules has no effect.
+ If a response depends on itself, the evaluation fails with infinite recursion.
  
--To use a different provider, change `defaultProvider`, and set the options of that provider.
-+Instead of `defaultProvider`, the user can set the name of the provider:
++## Connect nodes {#contracts-cross-node}
++
++Each NixOS node has its own [](#opt-contracts).
++If the consumer and the provider are on different nodes, connect the two nodes:
++
++- On the provider node, set `want` to the `requests` of the consumer node.
++- On the consumer node, set `defaultProvider` to the `defaultProvider` of the provider node.
++
++The consumer module and the provider module do not change.
++The response must be correct on the consumer node.
++For example, a URL can be correct, but the path of a file on the provider node is not.
++
++In a NixOS test, the module argument `nodes` contains the configuration of each node:
 +
 +```nix
 +{
-+  contracts.fileSecrets.defaultProviderName = "hardcoded-secret";
++  nodes.provider =
++    { nodes, ... }:
++    {
++      contracts.myContract.want = nodes.consumer.contracts.myContract.requests;
++    };
++
++  nodes.consumer =
++    { nodes, ... }:
++    {
++      contracts.myContract.defaultProvider = nodes.provider.contracts.myContract.defaultProvider;
++    };
 +}
 +```
 +
-+To use a different provider, change `defaultProvider` or `defaultProviderName`, and set the options of that provider.
+ ## Rename a request option {#contracts-rename-request}
  
- To send one entry to a different provider, set `instances` at the path of the entry to that provider:
- 
+ To rename an option of `request`, add a module with an alias to `requestAliases` of the contract type.
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index b71e220fddd8..5bac3258bb75 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -379,6 +379,9 @@
+   "contracts-chaining": [
+     "index.html#contracts-chaining"
+   ],
++  "contracts-cross-node": [
++    "index.html#contracts-cross-node"
++  ],
+   "contracts-rename-request": [
+     "index.html#contracts-rename-request"
+   ],
