@@ -1,48 +1,43 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "jkachmar" <j@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyroscope: fix package tag (1.18.1 -> 1.19.1)
-Date: Fri, 03 Apr 2026 16:56:44 +0000
-Message-ID: <506345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyroscope: fix package tag (1.18.1 -> 1.19.1)
+Date: Fri, 03 Apr 2026 16:56:45 +0000
+Message-ID: <506345.patch.fb483a1efa7c@nixpkgs.nixlore.dev>
+In-Reply-To: <506345@nixpkgs.nixlore.dev>
+References: <506345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506345/commits/fb483a1efa7c2cfe3ad72378d185ede3fcdfa158
 X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-fixed an issue with the package definition introduced by the update bot, that i mistakenly merged and then left to bitrot for a few weeks.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506345
-base-commit: a75deffbb0c6e7398bf6aa2f440b622a3afe32d2
+ pkgs/by-name/py/pyroscope/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+index 181ff06ec0b9..7b7f766e2dd6 100644
+--- a/pkgs/by-name/py/pyroscope/package.nix
++++ b/pkgs/by-name/py/pyroscope/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pyroscope";
+-  version = "pyroscope-1.18.1";
++  version = "1.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "pyroscope";
+-    rev = "v1.18.0";
+-    hash = "sha256-f+C9kXAbJIAw/6rKdBtdZy9H0dmEQnHM3VEx70i5XnE=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-UPxGimkzXLFACqmAM1hNQIoNjN6OquVibwVmNvP00+s=";
+   };
+ 
+-  vendorHash = "sha256-gRuo2xKRC6iiX8wbI1B3rQtk4xJBq3eLM/H49DTtt3U=";
++  vendorHash = "sha256-O8ZKIl5d2gvmtCqJOJJ5SU+qhNRyWj2kH0xHZzfLN5Y=";
+   proxyVendor = true;
+ 
+   subPackages = [
