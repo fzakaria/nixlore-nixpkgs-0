@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaminpar: 3.7.2 -> 3.7.3
-Date: Fri, 03 Apr 2026 21:22:41 +0000
-Message-ID: <506409.patch.fc252263c2b4@nixpkgs.nixlore.dev>
-In-Reply-To: <506409@nixpkgs.nixlore.dev>
-References: <506409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: MinGW cross-compiler with useLLVM = true
+Date: Fri, 03 Apr 2026 21:23:13 +0000
+Message-ID: <506348.c4185255798@nixpkgs.nixlore.dev>
+In-Reply-To: <506348@nixpkgs.nixlore.dev>
+References: <506348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506409/commits/fc252263c2b414be82598b0bc78d2483542cb7d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506348#issuecomment-4185255798
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaminpar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> if this is the no-libc compiler rt, we don't want it to depend on pthreads. (It either would do spinlocks or drop support for those entire.) The second with libc compiler-rt however can and should depend on pthreads.
 
-diff --git a/pkgs/by-name/ka/kaminpar/package.nix b/pkgs/by-name/ka/kaminpar/package.nix
-index 1a7cfeef3a90..ffb82e4b7235 100644
---- a/pkgs/by-name/ka/kaminpar/package.nix
-+++ b/pkgs/by-name/ka/kaminpar/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kaminpar";
--  version = "3.7.2";
-+  version = "3.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "KaHIP";
-     repo = "KaMinPar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yuceZE3o5dvK7Q8y8nbq7DLMx51GLk2lRh2hMTLdbRc=";
-+    hash = "sha256-YjETyYnVcWzZqEv3z4xaBcdlWhSmsKC4PyFvUOZFBYA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This was the libc-compiler-rt. So what do you suggest should be the fix?? Because when I add windows.pthreads into build inputs when haveLibc is true and is mingw i get an infinite recursion.
