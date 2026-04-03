@@ -1,17 +1,15 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.5.0 -> 2.15.1
-Date: Thu, 02 Apr 2026 22:56:41 +0000
-Message-ID: <505520.r4053575135@nixpkgs.nixlore.dev>
-In-Reply-To: <505520@nixpkgs.nixlore.dev>
-References: <505520@nixpkgs.nixlore.dev>
+Subject: Re: LibJWT has NULL/bounds validation in JWK octet and RSA PSS parsing
+Date: Fri, 03 Apr 2026 00:20:39 +0000
+Message-ID: <505281.c4181130502@nixpkgs.nixlore.dev>
+In-Reply-To: <505281@nixpkgs.nixlore.dev>
+References: <505281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505520#pullrequestreview-4053575135
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505281#issuecomment-4181130502
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tymscar <tymscar@users.noreply.github.com>
+We don't ship libjwt >= 3.0.0.
