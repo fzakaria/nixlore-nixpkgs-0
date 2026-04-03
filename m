@@ -1,57 +1,37 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulken_beta: 595.44.03 -> 595.44.05
-Date: Fri, 03 Apr 2026 16:44:53 +0000
-Message-ID: <506341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulken_beta: 595.44.03 -> 595.44.05
+Date: Fri, 03 Apr 2026 16:44:54 +0000
+Message-ID: <506341.patch.80f2bb9041b4@nixpkgs.nixlore.dev>
+In-Reply-To: <506341@nixpkgs.nixlore.dev>
+References: <506341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506341/commits/80f2bb9041b4e7c899a1eaee53529e68cb0e3f3a
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-April 2nd, 2026 - Windows 596.10, Linux 595.44.05
-- New:
-  - [VK_KHR_device_fault](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_KHR_device_fault.html)
-  - [VK_KHR_shader_abort](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_KHR_shader_abort.html)
-  - [VK_KHR_shader_constant_data](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_KHR_shader_constant_data.html)
-  - [VK_EXT_device_memory_report](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_device_memory_report.html)
-  - [VK_EXT_primitive_restart_index](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_primitive_restart_index.html)
-- Fixes:
-  - Fix crash with VK_EXT_descriptor_heap with untyped pointers referencing matrix variable types
-  - Fix SPIR-V compiler crash with VK_EXT_descriptor_heap with untyped pointers and 64 bit indexing
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506341
-base-commit: 3c2717fdfa31c8ebc2ba16c74debec2992e15d52
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index ac5ed40f5f32..709f3d838af5 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -107,11 +107,11 @@ rec {
+   # Vulkan developer beta driver
+   # See here for more information: https://developer.nvidia.com/vulkan-driver
+   vulkan_beta = generic rec {
+-    version = "595.44.03";
++    version = "595.44.05";
+     persistencedVersion = "595.45.04";
+     settingsVersion = "595.45.04";
+-    sha256_64bit = "sha256-hKRUCKRnBlydG5Qe9pYjSCKWvSc8cb5K8L2tiup3Q+0=";
+-    openSha256 = "sha256-zSnUuqxsFGLzDLC5BLKr1zljfbDiOqc/K5MusBeoP54=";
++    sha256_64bit = "sha256-fOUoqTUFXYQyDxj67egK3o4O0Z6hbfNypnSehW24K8Y=";
++    openSha256 = "sha256-jSJqpWMdITf8jdxTSGQHC9jlNbhffAdY8N+Zd7sTHqQ=";
+     settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
+     persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
+     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
