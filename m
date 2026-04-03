@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.niquests: 3.18.3 -> 3.18.4
-Date: Fri, 03 Apr 2026 11:17:54 +0000
-Message-ID: <506274.patch.f102368cdf0a@nixpkgs.nixlore.dev>
-In-Reply-To: <506274@nixpkgs.nixlore.dev>
-References: <506274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Fri, 03 Apr 2026 11:17:55 +0000
+Message-ID: <506150.rc3032486377@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506274/commits/f102368cdf0a367f4ade2b5d9fa8c3095908dfa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3032486377
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/niquests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  testers,
+> +  zlib,
+> +}:
+> +stdenv.mkDerivation (
+> +  finalAttrs:
+> +  let
+> +    mpmPlatform = if stdenv.hostPlatform.isLinux then "glnxa64" else "maca64";
+> +  in
 
-diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
-index 597047a0fd47..31ebdac40a6d 100644
---- a/pkgs/development/python-modules/niquests/default.nix
-+++ b/pkgs/development/python-modules/niquests/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "niquests";
--  version = "3.18.3";
-+  version = "3.18.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "niquests";
-     tag = "v${version}";
--    hash = "sha256-8XR1TZ2VbUVbXb6dEBS3yr+FB4L6Gbhhx3hoYlHfcoA=";
-+    hash = "sha256-AcF0HpC7vPusEGp7i4ofY2FTJrFxLwXv33MnR6sdvJg=";
-   };
- 
-   build-system = [ hatchling ];
+`mpmPlatform` is chosen only by OS (`isLinux` vs "maca64"), but the upstream download paths are architecture-specific (e.g. Intel mac is typically `maci64`, Apple Silicon is `maca64`; Linux `glnxa64` is x86_64). With the current logic, builds on `x86_64-darwin` and `aarch64-linux` will fetch a binary for the wrong architecture and then likely fail at runtime. Please make `mpmPlatform` depend on both OS and CPU arch (and update hashes accordingly), or restrict `meta.platforms` to the actually supported systems.
