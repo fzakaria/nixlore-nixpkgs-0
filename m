@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.19.0 -> 5.20.0
-Date: Fri, 03 Apr 2026 11:52:26 +0000
-Message-ID: <506267.merged.1775217146@nixpkgs.nixlore.dev>
-In-Reply-To: <506267@nixpkgs.nixlore.dev>
-References: <506267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rundeck: 5.19.0 -> 5.20.0
+Date: Fri, 03 Apr 2026 11:53:05 +0000
+Message-ID: <506285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e3575a9c3a873ee882aff5e10357a5d7cfdca3b.
+Bot-based backport to `release-25.11`, triggered by a label in #506267.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506285
+base-commit: d268e29cbc714a3f1935b4520c5ea36d353d6609
