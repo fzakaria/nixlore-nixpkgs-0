@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: MinGW cross-compiler with useLLVM = true
-Date: Fri, 03 Apr 2026 21:05:37 +0000
-Message-ID: <506348.c4185197641@nixpkgs.nixlore.dev>
-In-Reply-To: <506348@nixpkgs.nixlore.dev>
-References: <506348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.neocd: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
+Date: Fri, 03 Apr 2026 21:05:49 +0000
+Message-ID: <506385.r4057295829@nixpkgs.nixlore.dev>
+In-Reply-To: <506385@nixpkgs.nixlore.dev>
+References: <506385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506348#issuecomment-4185197641
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506385#pullrequestreview-4057295829
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if this is the no-libc compiler rt, we don't want it to depend on pthreads. (It either would do spinlocks or drop support for those entire.) The second with libc compiler-rt however can and should depend on pthreads.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
