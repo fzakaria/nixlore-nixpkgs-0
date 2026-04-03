@@ -1,19 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings.concatLines: call concatStringsSep directly
-Date: Fri, 03 Apr 2026 14:01:10 +0000
-Message-ID: <506077.r4055842613@nixpkgs.nixlore.dev>
-In-Reply-To: <506077@nixpkgs.nixlore.dev>
-References: <506077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.relation-algebra: enable for Rocq 9.1
+Date: Fri, 03 Apr 2026 14:08:13 +0000
+Message-ID: <506296.merged.1775225293@nixpkgs.nixlore.dev>
+In-Reply-To: <506296@nixpkgs.nixlore.dev>
+References: <506296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506077#pullrequestreview-4055842613
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506296
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Merged into master as 2cce2415f39a7845cf97c823e7135f44f4eff809.
