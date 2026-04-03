@@ -1,57 +1,40 @@
 From: "Hritwik" <hritwiksinghal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] filebrowser: 2.61.2 -> 2.62.2
-Date: Fri, 03 Apr 2026 07:05:33 +0000
-Message-ID: <506228.patch.36b987aa5233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] filebrowser: fix updateScript for ryantm builds
+Date: Fri, 03 Apr 2026 07:05:34 +0000
+Message-ID: <506228.patch.f8fc81b7e648@nixpkgs.nixlore.dev>
 In-Reply-To: <506228@nixpkgs.nixlore.dev>
 References: <506228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506228/commits/36b987aa5233165502896b5882452651b47b293c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506228/commits/f8fc81b7e648150b76476c946bfb28a5d5f94ded
 X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The package's updateScript (or ryantm's invocation of it) does not pass --subpackage frontend to nix-update. Without that flag, nix-update tries to update hashes in a single pass and hits the circular-ish dependency: goModules needs the frontend, but the frontend's pnpmDeps hash hasn't been updated yet.
+With this fix, when ryantm (or anyone) triggers the update script, nix-update will know to update the frontend subpackage's hashes first, then proceed to update the main package's hashes — exactly what you do manually
+
 Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
 ---
- pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fi/filebrowser/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index 496adbf26209..9923fd9c2eaa 100644
+index 9923fd9c2eaa..c90a011ff6ac 100644
 --- a/pkgs/by-name/fi/filebrowser/package.nix
 +++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -12,13 +12,13 @@
- }:
+@@ -72,7 +72,12 @@ buildGoModule {
+   ];
  
- let
--  version = "2.61.2";
-+  version = "2.62.2";
- 
-   src = fetchFromGitHub {
-     owner = "filebrowser";
-     repo = "filebrowser";
-     rev = "v${version}";
--    hash = "sha256-/8bBYRzWJ00FpcLMB8M6hkyMUEM/0PM8jsvR+m7jfpc=";
-+    hash = "sha256-yjy3RMgC38oktxMpvw78w5VVCUE/1+Lv37G/RJaQte0=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -41,7 +41,7 @@ let
-         ;
-       fetcherVersion = 3;
-       pnpm = pnpm_10;
--      hash = "sha256-2e3Gr5/pdOsT3cSTdOz5mAjZaWB1C3qGDikpoa5BoII=";
-+      hash = "sha256-0n2HxluqIcCzo1QA5D/YRCk5+mbTntLA8PFxZAC3YA8=";
-     };
- 
-     installPhase = ''
-@@ -59,7 +59,7 @@ buildGoModule {
-   pname = "filebrowser";
-   inherit version src;
- 
--  vendorHash = "sha256-aY3OIr0Kbno38Y/PZ03JK5wCCD4HRdnznJ3OaaH/WVA=";
-+  vendorHash = "sha256-YM/aIx1gDhFAKNNZmXvG3AVd4xSNC8AHIya4Gyeq9/Y=";
- 
-   excludedPackages = [ "tools" ];
- 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "frontend"
++      ];
++    };
+     inherit frontend;
+     tests = {
+       inherit (nixosTests) filebrowser;
