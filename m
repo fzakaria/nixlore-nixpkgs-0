@@ -1,145 +1,139 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/30] nixos/stash: send secret requests to `contracts.fileSecrets.want`
-Date: Fri, 03 Apr 2026 16:53:42 +0000
-Message-ID: <506343.patch.b8c85b1969fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/30] lib/contracts: add `isInstance`
+Date: Fri, 03 Apr 2026 16:53:43 +0000
+Message-ID: <506343.patch.7fa7398f4ffe@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/b8c85b1969fc2c8e8a8af9b674a3ac8b6defabd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/7fa7398f4ffe0d1931a641997358c053476e584e
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each secret option of stash that uses the contract now sends its request to `contracts.fileSecrets.want."stash-<option>"`.
+Add `lib.contract.isInstance`. It tells if a value is a contract, that is an attribute set with a `response`.
+Use it when an option accepts a contract or a value without a contract, for example `types.oneOf [ types.path contractType ]`.
 
-Routing is opt-in. The secret options do not get a default `response` from `contracts.fileSecrets.results`, because a provider such as `testing.hardcoded-secret` is not safe for production. The user sets `contracts.fileSecrets.defaultProvider`, sets the `response` of each secret option from `results`, and sets the options of the provider. The test now uses this.
-
-The consumer module example in the contracts chapter is now a simplified version of stash.
+The stash module uses it in `secretPath` and for its `want` entries.
 
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_016rruTfmDuCSj848uMGiiYW
 ---
- nixos/doc/manual/development/contracts.md | 17 +++++++--------
- nixos/modules/services/web-apps/stash.nix | 10 +++++++++
- nixos/tests/stash.nix                     | 25 ++++++++---------------
- 3 files changed, 27 insertions(+), 25 deletions(-)
+ lib/contracts/default.nix                 | 32 ++++++++++++++++++++++-
+ lib/tests/misc.nix                        | 17 ++++++++++++
+ nixos/doc/manual/development/contracts.md |  1 +
+ nixos/modules/services/web-apps/stash.nix | 12 ++++++---
+ 4 files changed, 57 insertions(+), 5 deletions(-)
 
+diff --git a/lib/contracts/default.nix b/lib/contracts/default.nix
+index 33dbdfeb5f78..dd27dfc5669d 100644
+--- a/lib/contracts/default.nix
++++ b/lib/contracts/default.nix
+@@ -1,7 +1,37 @@
+ # Functions and modules to use contracts.
+ # The contract types are in `./definitions`.
+-{ ... }:
++{ lib, ... }:
+ {
+   # Module that routes requests from consumers to providers.
+   module = ./module.nix;
++
++  /**
++    Whether a value is a contract, that is an attribute set with a `response`.
++
++    Use it when an option accepts a contract or a value without a contract,
++    for example `types.oneOf [ types.path contractType ]`,
++    to find which of the two the user set.
++
++    # Type
++
++    ```
++    isInstance :: a -> bool
++    ```
++
++    # Inputs
++
++    `v`
++
++    : 1\. The value to test
++
++    # Example
++
++    ```nix
++    isInstance { response.path = "/run/secrets/a"; }
++    # => true
++    isInstance /run/secrets/a
++    # => false
++    ```
++  */
++  isInstance = v: lib.isAttrs v && v ? response;
+ }
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 643c3b0b8a25..b49bebcff7cc 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -5344,4 +5344,21 @@ runTests {
+       ))
+     ];
+   };
++
++  testContractIsInstance = {
++    expr = map lib.contract.isInstance [
++      { response.path = "/run/secrets/a"; }
++      { request.owner = "a"; }
++      /run/secrets/a
++      "/run/secrets/a"
++      null
++    ];
++    expected = [
++      true
++      false
++      false
++      false
++      false
++    ];
++  };
+ }
 diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
-index 7c40651108f6..1ab357ea3bd3 100644
+index 1ab357ea3bd3..7075efe945c6 100644
 --- a/nixos/doc/manual/development/contracts.md
 +++ b/nixos/doc/manual/development/contracts.md
-@@ -179,22 +179,22 @@ Example, a provider with the provider option at `services.bar.secrets.files`:
- ```
+@@ -46,6 +46,7 @@ In the example, the path of the secret file is `cfg.passwordFile.response.path`.
  
- A consumer module sends the `request` of its options to `want`.
--Example, a consumer option `services.foo.secret` of the contract type `fileSecrets`:
-+Example, a simplified version of the consumer option `services.stash.passwordFile`:
+ A consumer can also accept a value without a contract, with `types.oneOf`.
+ For example, `services.stash.passwordFile` also accepts a plain path, with `types.oneOf [ types.path contractType ]`.
++`lib.contract.isInstance` tells which of the two the user set: it is `true` for an attribute set with a `response`.
  
- ```nix
- { config, lib, ... }:
- let
--  cfg = config.services.foo;
-+  cfg = config.services.stash;
- in
- {
--  options.services.foo.secret = lib.mkOption {
-+  options.services.stash.passwordFile = lib.mkOption {
-     type = lib.types.submodule {
-       imports = [ lib.contracts.fileSecrets.interface ];
-     };
-   };
- 
--  config.contracts.fileSecrets.want.foo-secret = {
--    inherit (cfg.secret) request;
-+  config.contracts.fileSecrets.want.stash-passwordFile = {
-+    inherit (cfg.passwordFile) request;
-   };
- }
- ```
-@@ -208,8 +208,8 @@ Example, with the consumer from the example before and the provider `testing.har
- { config, ... }:
- {
-   contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
--  services.foo.secret.response = config.contracts.fileSecrets.results.foo-secret;
--  testing.hardcoded-secret.fileSecrets.foo-secret.providerOptions.content = "MyPassword";
-+  services.stash.passwordFile.response = config.contracts.fileSecrets.results.stash-passwordFile;
-+  testing.hardcoded-secret.fileSecrets.stash-passwordFile.providerOptions.content = "MyPassword";
- }
- ```
- 
-@@ -220,7 +220,8 @@ To send one entry to a different provider, set `instances.<name>` to that provid
- ```nix
- { config, ... }:
- {
--  contracts.fileSecrets.instances.foo-secret = config.contracts.fileSecrets.providers.other-provider;
-+  contracts.fileSecrets.instances.stash-passwordFile =
-+    config.contracts.fileSecrets.providers.other-provider;
- }
- ```
+ ## Providers {#contracts-providers}
  
 diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index 6200ae01ffcc..30087fbf87bf 100644
+index 30087fbf87bf..1e07732d68a0 100644
 --- a/nixos/modules/services/web-apps/stash.nix
 +++ b/nixos/modules/services/web-apps/stash.nix
-@@ -506,6 +506,16 @@ in
-   };
+@@ -397,7 +397,7 @@ let
+     ];
  
-   config = mkIf cfg.enable {
-+    # Send the request of each secret option that uses the contract to `want`.
-+    # The user sets the `response`, for example from `results`.
-+    contracts.fileSecrets.want = {
-+      stash-passwordFile = mkIf (lib.isAttrs cfg.passwordFile) { inherit (cfg.passwordFile) request; };
-+      stash-jwtSecretKey = mkIf (lib.isAttrs cfg.jwtSecretKey) { inherit (cfg.jwtSecretKey) request; };
-+      stash-sessionStoreKey = mkIf (lib.isAttrs cfg.sessionStoreKey) {
-+        inherit (cfg.sessionStoreKey) request;
+   # A secret option holds either a plain path or a file secrets contract.
+-  secretPath = secret: if builtins.isAttrs secret then secret.response.path else secret;
++  secretPath = secret: if lib.contract.isInstance secret then secret.response.path else secret;
+ in
+ {
+   meta = {
+@@ -509,9 +509,13 @@ in
+     # Send the request of each secret option that uses the contract to `want`.
+     # The user sets the `response`, for example from `results`.
+     contracts.fileSecrets.want = {
+-      stash-passwordFile = mkIf (lib.isAttrs cfg.passwordFile) { inherit (cfg.passwordFile) request; };
+-      stash-jwtSecretKey = mkIf (lib.isAttrs cfg.jwtSecretKey) { inherit (cfg.jwtSecretKey) request; };
+-      stash-sessionStoreKey = mkIf (lib.isAttrs cfg.sessionStoreKey) {
++      stash-passwordFile = mkIf (lib.contract.isInstance cfg.passwordFile) {
++        inherit (cfg.passwordFile) request;
 +      };
-+    };
-+
-     assertions = [
-       {
-         assertion =
-diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
-index 56ff6f9f047a..4c07185a994e 100644
---- a/nixos/tests/stash.nix
-+++ b/nixos/tests/stash.nix
-@@ -17,12 +17,9 @@ import ./make-test-python.nix (
-           enable = true;
- 
-           username = "test";
--          passwordFile.response = config.testing.hardcoded-secret.fileSecrets."stash-password".response;
--
--          jwtSecretKey.response.path =
--            config.testing.hardcoded-secret.fileSecrets."jwt_secret_key".response.path;
--          sessionStoreKey.response.path =
--            config.testing.hardcoded-secret.fileSecrets."session_store_key".response.path;
-+          passwordFile.response = config.contracts.fileSecrets.results.stash-passwordFile;
-+          jwtSecretKey.response = config.contracts.fileSecrets.results.stash-jwtSecretKey;
-+          sessionStoreKey.response = config.contracts.fileSecrets.results.stash-sessionStoreKey;
- 
-           plugins =
-             let
-@@ -67,17 +64,11 @@ import ./make-test-python.nix (
-             stash = [ { path = "/srv"; } ];
-           };
-         };
--        testing.hardcoded-secret.fileSecrets."stash-password" = {
--          request = config.services.stash.passwordFile.request;
--          providerOptions.content = "MyPassword";
--        };
--        testing.hardcoded-secret.fileSecrets."jwt_secret_key" = {
--          request = config.services.stash.jwtSecretKey.request;
--          providerOptions.content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
--        };
--        testing.hardcoded-secret.fileSecrets."session_store_key" = {
--          request = config.services.stash.sessionStoreKey.request;
--          providerOptions.content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-+        contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-+        testing.hardcoded-secret.fileSecrets = {
-+          stash-passwordFile.providerOptions.content = "MyPassword";
-+          stash-jwtSecretKey.providerOptions.content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-+          stash-sessionStoreKey.providerOptions.content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-         };
++      stash-jwtSecretKey = mkIf (lib.contract.isInstance cfg.jwtSecretKey) {
++        inherit (cfg.jwtSecretKey) request;
++      };
++      stash-sessionStoreKey = mkIf (lib.contract.isInstance cfg.sessionStoreKey) {
+         inherit (cfg.sessionStoreKey) request;
        };
- 
+     };
