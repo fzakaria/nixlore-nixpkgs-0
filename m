@@ -1,39 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] home-assistant-custom-components.polaris-mqtt: 1.1.2 -> 1.1.3
-Date: Fri, 03 Apr 2026 22:52:49 +0000
-Message-ID: <506428.patch.85049238ab3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python3Packages.homeassistant-stubs: 2026.4.0 -> 2026.4.1
+Date: Fri, 03 Apr 2026 22:52:50 +0000
+Message-ID: <506428.patch.04773f1977a3@nixpkgs.nixlore.dev>
 In-Reply-To: <506428@nixpkgs.nixlore.dev>
 References: <506428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/85049238ab3caa62c66a13376afd67a157565fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/04773f1977a34c6ab1008bca23a5cbf39faba2a9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/samoswall/polaris-mqtt/compare/v1.1.2...v1.1.3
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.4.0...2026.4.1
+
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.4.1
 ---
- .../home-assistant/custom-components/polaris-mqtt/package.nix | 4 ++--
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-index b47189dcf7ce..5dcb54c919eb 100644
---- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "samoswall";
-   domain = "polaris";
--  version = "1.1.2";
-+  version = "1.1.3";
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 1d55b1308db5..2e2fc3778eb2 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchFromGitHub {
-     owner = "samoswall";
-     repo = "polaris-mqtt";
-     tag = "v${version}";
--    hash = "sha256-N8/NTipJEltyHekQaZZjvqfw+noI7pu/YStoidV9ddw=";
-+    hash = "sha256-GKwc9EwPygA1ZJx7wcDOdV7FzhOdrNhQuKv3h35NgUU=";
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2026.4.0";
++  version = "2026.4.1";
+   pyproject = true;
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     tag = version;
+-    hash = "sha256-uD9+WkhRwwr5l4pKpg7GosTsLqgGCTQA6u3mN+XBhio=";
++    hash = "sha256-jU1257IfLevROsRXHmx6jmq3ud0WhpsuiXaUm0tLKgc=";
    };
  
-   meta = {
+   build-system = [
