@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] citations: 0.9.0 -> 0.10.0
-Date: Fri, 03 Apr 2026 13:47:04 +0000
-Message-ID: <506310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citations: 0.9.0 -> 0.10.0
+Date: Fri, 03 Apr 2026 13:47:05 +0000
+Message-ID: <506310.patch.6a43ed375914@nixpkgs.nixlore.dev>
+In-Reply-To: <506310@nixpkgs.nixlore.dev>
+References: <506310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506310/commits/6a43ed3759148319ebda6edfca763e879d0b96e3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502730.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1502a78157a8d1f3ca93eb23268fb09edbe69d6b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506310
-base-commit: 50405a846455f8f36d1a2727eac1b9f363147abf
+ pkgs/by-name/ci/citations/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
+index 9aa3d8e6f3d7..3605020c82de 100644
+--- a/pkgs/by-name/ci/citations/package.nix
++++ b/pkgs/by-name/ci/citations/package.nix
+@@ -23,19 +23,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "citations";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "citations";
+     rev = finalAttrs.version;
+-    hash = "sha256-oWRBJvf7EimxIwdsr11vsN5605nZ4p4LQ1tzx/ZiCrg=";
++    hash = "sha256-CnCXyKXB/wH6lt35370dh+lFhqdJLCJRGBs2WH+FCP0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     src = finalAttrs.src;
+-    hash = "sha256-FCrrZ9efzTsYleOzaBVjLpC+shgwLnvHfpJmWXF80DI=";
++    hash = "sha256-xEJe752Qr1s2d/9nfTpwDP+zxZKwx0UuEUwIf4wzJW4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Manage your bibliographies using the BibTeX format";
+     homepage = "https://apps.gnome.org/app/org.gnome.World.Citations";
++    changelog = "https://gitlab.gnome.org/World/citations/-/releases/${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ benediktbroich ];
+     teams = [ lib.teams.gnome-circle ];
