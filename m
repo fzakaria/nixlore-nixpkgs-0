@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.2.18 -> 2026.3.19
-Date: Thu, 02 Apr 2026 09:11:19 +0000
-Message-ID: <491644.c4175821556@nixpkgs.nixlore.dev>
-In-Reply-To: <491644@nixpkgs.nixlore.dev>
-References: <491644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
+Date: Fri, 03 Apr 2026 14:46:45 +0000
+Message-ID: <491672.c4183779342@nixpkgs.nixlore.dev>
+In-Reply-To: <491672@nixpkgs.nixlore.dev>
+References: <491672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491644#issuecomment-4175821556
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#issuecomment-4183779342
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aciceri wants to merge this PR.
+https://github.com/user-attachments/assets/4657e5f5-9a21-4749-8082-8bb54f7d774d
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+now able to login :partying_face:
