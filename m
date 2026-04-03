@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waytrogen: 0.9.1 -> 0.9.3
-Date: Fri, 03 Apr 2026 11:15:24 +0000
-Message-ID: <506273.patch.27b4267ce014@nixpkgs.nixlore.dev>
-In-Reply-To: <506273@nixpkgs.nixlore.dev>
-References: <506273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-ansible: 26.2.0 -> 26.4.0
+Date: Fri, 03 Apr 2026 11:16:59 +0000
+Message-ID: <506134.c4183054420@nixpkgs.nixlore.dev>
+In-Reply-To: <506134@nixpkgs.nixlore.dev>
+References: <506134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506273/commits/27b4267ce014f06e56dcfce9bd71ac9a1e337631
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506134#issuecomment-4183054420
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waytrogen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
-index 09087a41a91d..2a8cda3f91f4 100644
---- a/pkgs/by-name/wa/waytrogen/package.nix
-+++ b/pkgs/by-name/wa/waytrogen/package.nix
-@@ -18,18 +18,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waytrogen";
--  version = "0.9.1";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "nikolaizombie1";
-     repo = "waytrogen";
-     tag = finalAttrs.version;
--    hash = "sha256-airVCuwwh+FujJqBHXnRcwooUJWO/mrANbmzX9HciIM=";
-+    hash = "sha256-0WBV6s6THXSg8HabnFFi+Gco+sXy7zQO21IgXykMBHc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-FHLyVgBrTWOWyfILm7Gv9B6/WudvrwCNKoRJybKJBTM=";
-+    hash = "sha256-UKd/h/O9EE7gZ8B+QtFVGJEit0BIQ0OC0CG/GLYzMEo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506134`
+Commit: `323a1fccaf8f630f3b6efb67256de283f0dc30ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
+- python314Packages.pytest-ansible
+- python314Packages.pytest-ansible.dist
