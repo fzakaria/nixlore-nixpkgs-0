@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: 4.6.1-stable -> 4.6.2-stable
-Date: Fri, 03 Apr 2026 11:09:15 +0000
-Message-ID: <506062.merged.1775214555@nixpkgs.nixlore.dev>
-In-Reply-To: <506062@nixpkgs.nixlore.dev>
-References: <506062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
+Date: Fri, 03 Apr 2026 11:09:23 +0000
+Message-ID: <506121.r4055301982@nixpkgs.nixlore.dev>
+In-Reply-To: <506121@nixpkgs.nixlore.dev>
+References: <506121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506062
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121#pullrequestreview-4055301982
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 241bd53a2e9cf844832a31e243a29ac940db8fa8.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
