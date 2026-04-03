@@ -1,45 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.53.0 -> 0.53.2
-Date: Fri, 03 Apr 2026 03:50:33 +0000
-Message-ID: <506196.patch.af3a1b1ed6b2@nixpkgs.nixlore.dev>
-In-Reply-To: <506196@nixpkgs.nixlore.dev>
-References: <506196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogh: 364 -> 365
+Date: Fri, 03 Apr 2026 03:55:32 +0000
+Message-ID: <506166.c4181680437@nixpkgs.nixlore.dev>
+In-Reply-To: <506166@nixpkgs.nixlore.dev>
+References: <506166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506196/commits/af3a1b1ed6b287aa5bb4da7257bde32fd7ffd505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506166#issuecomment-4181680437
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 019819cc4085ec995bcfa767a90cb38212a90c42)
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 03d5a8bc0b03..86e4c20396b4 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.53.0";
-+  version = "0.53.2";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-4LtE/r/qUiZb4bOph/XEx+U0g11fvyX/nKZh8Ikt0SQ=";
-+    hash = "sha256-n2nb8+Iplm9AMlyxCfRjGmuES1FvYIVgcilSg7LcjiM=";
-   };
- 
--  cargoHash = "sha256-BV+hyiuIvn811E1y0IWOTkjtEpH/l6drWHXeMIXeOWk=";
-+  cargoHash = "sha256-FTD8rCdMC1W+1SE5ezAz3rLNc6UErGbN0/5uiPCABuk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506166`
+Commit: [`ce646dd5f92d15c36f5e21ddaaaf8eb938228570`](https://github.com/NixOS/nixpkgs/commit/ce646dd5f92d15c36f5e21ddaaaf8eb938228570) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce646dd5f92d15c36f5e21ddaaaf8eb938228570..pull/506166/head))
+Merge: [`51ed71b1c52ddba5441106bea910c49c14e397a4`](https://github.com/NixOS/nixpkgs/commit/51ed71b1c52ddba5441106bea910c49c14e397a4)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/23932874532
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-506166-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/n6svwc1s2fd6la2c2b1r9h350sfil74l-gogh-365
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-506166-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/sw2vwzj38grkj6j6xlnzcbilb6lcrbn1-gogh-365
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-506166-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/681p7r4349z8z5i6k3r98phpizv98nqq-gogh-365
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-506166-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6f8zlcnz2rnsf6c3qp5a49w9jdf8ggz5-gogh-365
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogh
