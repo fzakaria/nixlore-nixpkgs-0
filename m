@@ -1,15 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neothesia:0.3.1 -> 0.4.0, fix tests, modernize derivation
-Date: Fri, 03 Apr 2026 21:23:09 +0000
-Message-ID: <496921.c4185255590@nixpkgs.nixlore.dev>
-In-Reply-To: <496921@nixpkgs.nixlore.dev>
-References: <496921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.9
+Date: Fri, 03 Apr 2026 21:52:41 +0000
+Message-ID: <496916.r4057445216@nixpkgs.nixlore.dev>
+In-Reply-To: <496916@nixpkgs.nixlore.dev>
+References: <496916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496921#issuecomment-4185255590
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496916#pullrequestreview-4057445216
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is upstreamed on master branch.
+Approved.
+
+Using `let in` is definitely better for this use-case. The package builds and runs fine. I can't seem to find any breaking changes in the changelogs so backporting this should be fine.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
