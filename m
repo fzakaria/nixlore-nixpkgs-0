@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freifunk-meshviewer: 13.0.0 -> 13.1.0
-Date: Fri, 03 Apr 2026 02:48:19 +0000
-Message-ID: <506189.patch.4ffce2be27a4@nixpkgs.nixlore.dev>
-In-Reply-To: <506189@nixpkgs.nixlore.dev>
-References: <506189@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_qbit-manager_4.6.5_=E2=86=92_4.6.6?=
+Date: Fri, 03 Apr 2026 02:51:01 +0000
+Message-ID: <506190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506189/commits/4ffce2be27a4caa235c41e0f927fa67b35a2523b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506190
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59a492194239af3a2ef389ae0be8b5926f6de98c)
----
- pkgs/by-name/fr/freifunk-meshviewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-index f4658e61c76a..2113ba0fc0b5 100644
---- a/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-+++ b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-@@ -7,16 +7,16 @@
- buildNpmPackage (finalAttrs: {
-   pname = "freifunk-meshviewer";
- 
--  version = "13.0.0";
-+  version = "13.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "freifunk";
-     repo = "meshviewer";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-KMI2pKzGSsSOB1XzAd8Jv1YLJWK/RUiZJv/kOs+Mpbo=";
-+    sha256 = "sha256-u9lX7B402KFOHyaReyg3f5rDYDshbO/lyMYo7XxgJR8=";
-   };
- 
--  npmDepsHash = "sha256-EI0A4s86moYerWvZHPLnyy2O87ZskiP/tr8rAGO8MbE=";
-+  npmDepsHash = "sha256-BaFtFdOu+WArH75nPtasSpecdGjMxTchFcF+K7krNpM=";
- 
-   installPhase = ''
-     mkdir -p $out/share/freifunk-meshviewer/
+- Unstable (26.05)
+
+### Package name
+
+qbit-manage
+
+### Upstream version
+
+4.6.6
+
+### Nixpkgs version
+
+4.6.5
+
+### Changelog
+
+https://github.com/StuffAnThings/qbit_manage/releases/tag/v4.6.6
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@flyingpeakock 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/506190
