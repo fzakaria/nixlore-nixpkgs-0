@@ -1,29 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.9.6 -> 0.9.13
-Date: Fri, 03 Apr 2026 11:11:55 +0000
-Message-ID: <503100.c4183040554@nixpkgs.nixlore.dev>
-In-Reply-To: <503100@nixpkgs.nixlore.dev>
-References: <503100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayle: init at 0.2.1
+Date: Fri, 03 Apr 2026 11:12:12 +0000
+Message-ID: <503416.c4183041289@nixpkgs.nixlore.dev>
+In-Reply-To: <503416@nixpkgs.nixlore.dev>
+References: <503416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503100#issuecomment-4183040554
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#issuecomment-4183041289
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@psibi wants to merge this PR.
+Changelog:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: psibi is a maintainer of all touched packages.
+- https://github.com/wayle-rs/wayle-services/commit/b911fed8071528725e07ae507c51bcbe6bee60d0
+- https://github.com/wayle-rs/wayle-services/commit/86f8c654c75ec72ea30cde8eb98d85e8f42af229
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 503416`
+Commit: `dd79c2c6a4945b252b084c41a9caa2b5ffd6d17d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wayle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wayle
