@@ -1,17 +1,15 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Fri, 03 Apr 2026 15:03:57 +0000
-Message-ID: <503451.rc3033209811@nixpkgs.nixlore.dev>
-In-Reply-To: <503451.rc3031972102@nixpkgs.nixlore.dev>
-References: <503451@nixpkgs.nixlore.dev> <503451.rc3031972102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owntracks-frontend: init at 2.15.3
+Date: Fri, 03 Apr 2026 15:32:45 +0000
+Message-ID: <503243.merged.1775230365@nixpkgs.nixlore.dev>
+In-Reply-To: <503243@nixpkgs.nixlore.dev>
+References: <503243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3033209811
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503243
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-That's my bad. Do you mean a different commit on this PR or a different PR altogether?
+Merged into master as 651bef3981ef19a49a1e7c5f4ae15d63442f53dc.
