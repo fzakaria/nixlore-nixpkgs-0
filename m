@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] units: 2.26 -> 2.27
-Date: Fri, 03 Apr 2026 13:03:50 +0000
-Message-ID: <506006.merged.1775221430@nixpkgs.nixlore.dev>
-In-Reply-To: <506006@nixpkgs.nixlore.dev>
-References: <506006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: 4.1.0.12 -> 4.1.1.4
+Date: Fri, 03 Apr 2026 13:05:33 +0000
+Message-ID: <505623.r4055636852@nixpkgs.nixlore.dev>
+In-Reply-To: <505623@nixpkgs.nixlore.dev>
+References: <505623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506006
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505623#pullrequestreview-4055636852
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fa3e5f67046714c9aadcae037e5a7fcc7fee486.
+Approved.
+
+Thanks for your PR! Works on my machine :)
+
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>
