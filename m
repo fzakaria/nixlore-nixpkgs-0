@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typesetter: 0.12.1 -> 0.12.3
-Date: Fri, 03 Apr 2026 06:39:26 +0000
-Message-ID: <506222.patch.a2ed789f9299@nixpkgs.nixlore.dev>
-In-Reply-To: <506222@nixpkgs.nixlore.dev>
-References: <506222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.51.2 -> 0.55.0
+Date: Fri, 03 Apr 2026 06:40:04 +0000
+Message-ID: <506170.c4182160162@nixpkgs.nixlore.dev>
+In-Reply-To: <506170@nixpkgs.nixlore.dev>
+References: <506170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506222/commits/a2ed789f9299be32c6c8db2cddb4c127a5917d2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506170#issuecomment-4182160162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typesetter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@DaVinci42 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ty/typesetter/package.nix b/pkgs/by-name/ty/typesetter/package.nix
-index eab325822577..eff51f430621 100644
---- a/pkgs/by-name/ty/typesetter/package.nix
-+++ b/pkgs/by-name/ty/typesetter/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "typesetter";
--  version = "0.12.1";
-+  version = "0.12.3";
- 
-   src = fetchFromCodeberg {
-     owner = "haydn";
-     repo = "typesetter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WH1UIWUKh2JcLx6nJMo7b7zDHjClnl1sN2O9VZzy0vU=";
-+    hash = "sha256-p2MKLcMtguz/oRrNenD+jlIJ62DYyDm0eW7bZ/FhajA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-uslZfcO40kfwXGXqPYyTVvVukZutbnrsesfpLTytK+g=";
-+    hash = "sha256-vQQ9xMuzv+5DPXDw2GUXBwbkBf5YOFZwA05NwidRKzQ=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
