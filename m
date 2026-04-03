@@ -1,89 +1,51 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openshell: init at 0.0.22
-Date: Fri, 03 Apr 2026 18:35:59 +0000
-Message-ID: <506365.patch.b5f7266a31bf@nixpkgs.nixlore.dev>
-In-Reply-To: <506365@nixpkgs.nixlore.dev>
-References: <506365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greed: 4.3 -> 4.5
+Date: Fri, 03 Apr 2026 18:36:14 +0000
+Message-ID: <506363.c4184687097@nixpkgs.nixlore.dev>
+In-Reply-To: <506363@nixpkgs.nixlore.dev>
+References: <506363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506365/commits/b5f7266a31bf382a4af8b6defbbd5a5e7f5d4a04
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506363#issuecomment-4184687097
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openshell/package.nix | 64 +++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/op/openshell/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
-new file mode 100644
-index 000000000000..5d9c6d2aee2a
---- /dev/null
-+++ b/pkgs/by-name/op/openshell/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+  cacert,
-+  gitMinimal,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "openshell";
-+  version = "0.0.22";
-+
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "OpenShell";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-98wmBhj1Bqkod9DWh4qhkT3287c56ZKRDf/Z3QCYf4Q=";
-+  };
-+
-+  cargoHash = "sha256-lzS8V8e+wMX8KUfgrftNLdbyivoj0wtRWOThBRS1IdM=";
-+
-+  nativeCheckInputs = [
-+    cacert
-+    gitMinimal
-+  ];
-+
-+  postPatch = ''
-+    # fill in package version to Cargo
-+    substituteInPlace Cargo.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-+    # only build openshell-cli crate
-+    substituteInPlace Cargo.toml \
-+      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
-+  '';
-+
-+  env = {
-+    # docker image tag baked in at compile time, must match binary version
-+    OPENSHELL_IMAGE_TAG = finalAttrs.version;
-+  };
-+
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    changelog = "https://github.com/NVIDIA/OpenShell/releases/tag/v${finalAttrs.version}";
-+    description = "The safe, private runtime for autonomous AI agents.";
-+    homepage = "https://docs.nvidia.com/openshell/index.html";
-+    license = lib.licenses.asl20;
-+    longDescription = ''
-+      NVIDIA OpenShell is an open source runtime to build and deploy autonomous,
-+      self-evolving agents more safely. OpenShell sits between your agent and
-+      your infrastructure to govern how the agent executes, what the agent can
-+      see and do, and where inference goes. It enables claws to run in isolated
-+      sandboxes, with fine-grained control over privacy and security.
-+    '';
-+    maintainers = with lib.maintainers; [ wishstudio ];
-+    mainProgram = "openshell";
-+    platforms = lib.platforms.all;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506363`
+Commit: [`789f0eeefb28ec0af2b9e61046c07c8557640876`](https://github.com/NixOS/nixpkgs/commit/789f0eeefb28ec0af2b9e61046c07c8557640876) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/789f0eeefb28ec0af2b9e61046c07c8557640876..pull/506363/head))
+Merge: [`72775cfc445dd5348108a3903baaa23ceade8168`](https://github.com/NixOS/nixpkgs/commit/72775cfc445dd5348108a3903baaa23ceade8168)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/23957376851
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- greed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- greed
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- greed
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- greed
