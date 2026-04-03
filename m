@@ -1,27 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: use installFonts hook
-Date: Fri, 03 Apr 2026 22:56:27 +0000
-Message-ID: <500040.rc3034672541@nixpkgs.nixlore.dev>
-In-Reply-To: <500040.rc3008260082@nixpkgs.nixlore.dev>
-References: <500040@nixpkgs.nixlore.dev> <500040.rc3008260082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-networkd: align config with upstream
+Date: Fri, 03 Apr 2026 23:59:05 +0000
+Message-ID: <499872.c4185714917@nixpkgs.nixlore.dev>
+In-Reply-To: <499872@nixpkgs.nixlore.dev>
+References: <499872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500040#discussion_r3034672541
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499872#issuecomment-4185714917
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -85,16 +87,6 @@ stdenvNoCC.mkDerivation rec {
-> [...]
->    '';
->  
-> -  installPhase = ''
-> -    runHook preInstall
-> -
-> -    mkdir -p $out/share/fonts/truetype $out/share/fonts/woff2
-> -    cp build/fonts/*/*.ttf $out/share/fonts/truetype/
-> -    cp build/fonts/*/*.woff2 $out/share/fonts/woff2/
+The documentation is out of sync with the code:
 
-If you have thoughts on how the hook should work, feel free to open a question issue or a draft PR. There's not much use discussing that hidden in a comment chain
+On https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html, there is no `RouteMetric` directive under `[DHCPv6]` section, however on `v259` tag, `grep DHCPv6\\. src/network/networkd-network-gperf.gperf` shows `DHCPv6.RouteMetric` as an option.
