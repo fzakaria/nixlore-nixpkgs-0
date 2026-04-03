@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librehardwaremonitor-api: 1.10.1 -> 1.11.1
-Date: Fri, 03 Apr 2026 02:55:05 +0000
-Message-ID: <505569.closed.1775184905@nixpkgs.nixlore.dev>
-In-Reply-To: <505569@nixpkgs.nixlore.dev>
-References: <505569@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: (2.1.88) error 404 when trying to nixos-rebuild
+Date: Fri, 03 Apr 2026 03:09:25 +0000
+Message-ID: <505962.c4181558937@nixpkgs.nixlore.dev>
+In-Reply-To: <505962@nixpkgs.nixlore.dev>
+References: <505962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505569
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505962#issuecomment-4181558937
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please wait for #505911. It should come in the next nixos-unstable update. Closing as duplicate.
