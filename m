@@ -1,15 +1,27 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] citations: 0.9.0 -> 0.10.0
-Date: Fri, 03 Apr 2026 14:39:06 +0000
-Message-ID: <506310.closed.1775227146@nixpkgs.nixlore.dev>
-In-Reply-To: <506310@nixpkgs.nixlore.dev>
-References: <506310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: Init at 1.2.6
+Date: Fri, 03 Apr 2026 14:39:12 +0000
+Message-ID: <506315.rc3033119172@nixpkgs.nixlore.dev>
+In-Reply-To: <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
+References: <506315@nixpkgs.nixlore.dev> <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506310
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506315#discussion_r3033119172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
+> @@ -0,0 +1,300 @@
+> [...]
+> +  nativeCheckInputs = with python3.pkgs; [
+> +    django-test-migrations
+> +    pytest-django
+> +    pytest-env
+> +    pytestCheckHook
+> +    invoke
+> +    coverage
+> +    pytest-cov
+
+Please stop
