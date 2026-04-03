@@ -1,301 +1,232 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] lib/contracts: share the file secrets contract interface
-Date: Fri, 03 Apr 2026 16:53:34 +0000
-Message-ID: <506343.patch.12b940e406a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] nixos/testing/hardcoded-secret: move secrets under `fileSecrets`
+Date: Fri, 03 Apr 2026 16:53:35 +0000
+Message-ID: <506343.patch.35e43a9287a0@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/12b940e406a10ba8923190f7b45eeae37c16b577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/35e43a9287a0cea5ea4862f2c584a6d39d4f2b6a
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stash consumer and the hardcoded-secret provider each declared the
-same `request` and `response` options. Move these declarations into
-the `interface` module of `lib/contracts/definitions/file-secrets.nix`,
-available as `lib.contracts.fileSecrets`. Each side imports that
-module into its submodule type and adds only its `default`,
-`defaultText` and `readOnly` values through option declaration merging.
+Before, each attribute of `testing.hardcoded-secret` was a secret. Thus
+the provider could not have options that apply to all of its secrets.
 
-Thus a change to the contract occurs in one location, and the two sides
-cannot have different options.
+Now the secrets are in `testing.hardcoded-secret.fileSecrets.<name>`. The
+new option `testing.hardcoded-secret.directory` sets the directory of
+the secret files. Its default is `/run/hardcodedsecrets`, which is the
+same directory as before.
 
-The contract type is in `lib` and not in `nixos`, so that each module
-system can use it. Next to `interface`, the file has `meta` with a
-description and the maintainers of the contract type.
-
-The `interface` module sets `_file`. Without it, the module system
-gives the options the location of the module that imports the
-interface.
+Also correct the example: it set `request.user`, which is not an option
+of the request. The example now sets `owner` and `group`.
 
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_01C1cyFmsXJdW4oEaqPAdXBz
-Claude-Session: https://claude.ai/code/session_016rruTfmDuCSj848uMGiiYW
 ---
- lib/contracts/definitions/default.nix      |  7 ++
- lib/contracts/definitions/file-secrets.nix | 83 ++++++++++++++++++++++
- lib/default.nix                            |  3 +
- nixos/modules/services/web-apps/stash.nix  | 62 ++++------------
- nixos/modules/testing/hardcoded-secret.nix | 46 ++----------
- 5 files changed, 114 insertions(+), 87 deletions(-)
- create mode 100644 lib/contracts/definitions/default.nix
- create mode 100644 lib/contracts/definitions/file-secrets.nix
+ nixos/modules/testing/hardcoded-secret.nix    | 112 ++++++++++--------
+ .../filesecrets/hardcoded-secret.nix          |   3 +-
+ nixos/tests/stash.nix                         |  14 ++-
+ 3 files changed, 74 insertions(+), 55 deletions(-)
 
-diff --git a/lib/contracts/definitions/default.nix b/lib/contracts/definitions/default.nix
-new file mode 100644
-index 000000000000..271db6dc6db7
---- /dev/null
-+++ b/lib/contracts/definitions/default.nix
-@@ -0,0 +1,7 @@
-+# Contract types that nixpkgs defines.
-+# They are in `lib`, so that each module system can use them.
-+# Each file has the `meta` and the `interface` of one contract type.
-+{ lib, ... }:
-+lib.mapAttrs (_: file: import file { inherit lib; }) {
-+  fileSecrets = ./file-secrets.nix;
-+}
-diff --git a/lib/contracts/definitions/file-secrets.nix b/lib/contracts/definitions/file-secrets.nix
-new file mode 100644
-index 000000000000..b202ded17e08
---- /dev/null
-+++ b/lib/contracts/definitions/file-secrets.nix
-@@ -0,0 +1,83 @@
-+# The file secrets contract.
-+#
-+# A consumer needs a secret in a file with given permissions.
-+# A provider writes that file and tells the consumer its path.
-+{ lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+in
-+{
-+  meta = {
-+    description = "A secret in a file, with given permissions.";
-+    maintainers = with lib.maintainers; [
-+      ibizaman
-+      kiara
-+    ];
-+  };
-+
-+  # Both sides import this module into a submodule type, so that their options
-+  # stay the same. Each side can add `default`, `defaultText` or `readOnly` to
-+  # an option through option declaration merging:
-+  #
-+  # ```nix
-+  # types.submodule {
-+  #   imports = [ lib.contracts.fileSecrets.interface ];
-+  #   options.request = mkOption {
-+  #     default = { };
-+  #     type = types.submodule {
-+  #       options.owner = mkOption { default = cfg.user; };
-+  #     };
-+  #   };
-+  # }
-+  # ```
-+  interface = {
-+    _file = ./file-secrets.nix;
-+    options = {
-+      request = mkOption {
-+        description = "Request of the file secrets contract: the consumer states the file permissions it needs.";
-+        type = types.submodule {
-+          options = {
-+            mode = mkOption {
-+              description = ''
-+                Mode the secret file must have.
-+              '';
-+              type = types.str;
-+              default = "0400";
-+            };
-+
-+            owner = mkOption {
-+              description = ''
-+                Linux user that must own the secret file.
-+              '';
-+              type = types.str;
-+            };
-+
-+            group = mkOption {
-+              description = ''
-+                Linux group that must own the secret file.
-+              '';
-+              type = types.str;
-+            };
-+          };
-+        };
-+      };
-+
-+      response = mkOption {
-+        description = "Response of the file secrets contract: the provider states where the file is.";
-+        type = types.submodule {
-+          options = {
-+            path = mkOption {
-+              type = types.str;
-+              description = ''
-+                Path to the file containing the secret generated out of band.
-+
-+                This path will exist after deploying to a target host,
-+                it is not available through the nix store.
-+              '';
-+            };
-+          };
-+        };
-+      };
-+    };
-+  };
-+}
-diff --git a/lib/default.nix b/lib/default.nix
-index a22b05d483b7..82b5da4f1cb3 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -72,6 +72,9 @@ let
-       options = callLibs ./options.nix;
-       types = callLibs ./types.nix;
- 
-+      # contracts
-+      contracts = callLibs ./contracts/definitions;
-+
-       # constants
-       licenses = callLibs ./licenses;
-       sourceTypes = callLibs ./source-types.nix;
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index d9f648ab75fa..6200ae01ffcc 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -370,55 +370,21 @@ let
-   secretOptionType =
-     let
-       contractSecretsType = types.submodule {
--        options = {
--          request = mkOption {
--            description = "Request of the file secrets contract: the consumer states the file permissions it needs.";
--            default = { };
--            type = types.submodule {
--              options = {
--                mode = mkOption {
--                  description = ''
--                    Mode the secret file must have.
--                  '';
--                  type = types.str;
--                  default = "0400";
--                  readOnly = true;
--                };
--
--                owner = mkOption {
--                  description = ''
--                    Linux user that must own the secret file.
--                  '';
--                  type = types.str;
--                  default = cfg.user;
--                  readOnly = true;
--                };
--
--                group = mkOption {
--                  description = ''
--                    Linux group that must own the secret file.
--                  '';
--                  type = types.str;
--                  default = cfg.group;
--                  readOnly = true;
--                };
-+        imports = [ lib.contracts.fileSecrets.interface ];
-+        options.request = mkOption {
-+          default = { };
-+          type = types.submodule {
-+            options = {
-+              mode = mkOption { readOnly = true; };
-+              owner = mkOption {
-+                default = cfg.user;
-+                defaultText = literalExpression "config.services.stash.user";
-+                readOnly = true;
-               };
--            };
--          };
--
--          response = mkOption {
--            description = "Response of the file secrets contract: the provider states where the file is.";
--            type = types.submodule {
--              options = {
--                path = mkOption {
--                  type = types.str;
--                  description = ''
--                    Path to the file containing the secret generated out of band.
--
--                    This path will exist after deploying to a target host,
--                    it is not available through the nix store.
--                  '';
--                };
-+              group = mkOption {
-+                default = cfg.group;
-+                defaultText = literalExpression "config.services.stash.group";
-+                readOnly = true;
-               };
-             };
-           };
 diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
-index 433b0ed63436..d498c3e8a486 100644
+index d498c3e8a486..0318b4f86101 100644
 --- a/nixos/modules/testing/hardcoded-secret.nix
 +++ b/nixos/modules/testing/hardcoded-secret.nix
-@@ -42,54 +42,22 @@ in
-       submodule (
-         { name, ... }:
-         {
-+          imports = [ lib.contracts.fileSecrets.interface ];
+@@ -16,63 +16,79 @@ let
+   inherit (pkgs) writeText;
+ in
+ {
+-  options.testing.hardcoded-secret = mkOption {
+-    default = { };
+-    description = ''
+-      Hardcoded file secrets. These should only be used in tests.
++  options.testing.hardcoded-secret = {
++    directory = mkOption {
++      type = str;
++      default = "/run/hardcodedsecrets";
++      description = ''
++        Directory in which the provider writes the secret files.
++        Each secret file has the name of its entry in
++        [](#opt-testing.hardcoded-secret.fileSecrets).
++      '';
++    };
+ 
+-      They aim to replace the usage of pkgs.writeText in NixOS VM tests
+-      as those make the file world readable
+-      while this module set runtime permissions on the file.
+-      This makes the tests more accurate, ensuring the permissions
+-      set by the contract consumer are correct.
+-    '';
+-    example = lib.literalExpression ''
+-      {
+-        mySecret = {
+-          request = {
+-            user = "me";
+-            mode = "0400";
+-          };
+-          content = "My Secret";
+-        };
+-      }
+-    '';
+-    type = attrsOf (
+-      submodule (
+-        { name, ... }:
++    fileSecrets = mkOption {
++      default = { };
++      description = ''
++        Hardcoded file secrets. These should only be used in tests.
 +
-           options = {
-             request = mkOption {
--              description = "Request of the file secrets contract: the consumer states the file permissions it needs.";
--              type = lib.types.submodule {
-+              type = submodule {
-                 options = {
--                  mode = mkOption {
--                    description = ''
--                      Mode the secret file must have.
--                    '';
--                    type = str;
--                    default = "0400";
--                  };
--
--                  owner = mkOption {
--                    description = ''
--                      Linux user that must own the secret file.
--                    '';
--                    type = str;
--                    default = "root";
--                  };
--
--                  group = mkOption {
--                    description = ''
--                      Linux group that must own the secret file.
--                    '';
--                    type = str;
--                    default = "root";
--                  };
-+                  owner = mkOption { default = "root"; };
-+                  group = mkOption { default = "root"; };
++        They aim to replace the usage of pkgs.writeText in NixOS VM tests
++        as those make the file world readable
++        while this module set runtime permissions on the file.
++        This makes the tests more accurate, ensuring the permissions
++        set by the contract consumer are correct.
++      '';
++      example = lib.literalExpression ''
+         {
+-          imports = [ lib.contracts.fileSecrets.interface ];
++          mySecret = {
++            request = {
++              owner = "me";
++              group = "me";
++              mode = "0400";
++            };
++            content = "My Secret";
++          };
++        }
++      '';
++      type = attrsOf (
++        submodule (
++          { name, ... }:
++          {
++            imports = [ lib.contracts.fileSecrets.interface ];
+ 
+-          options = {
+-            request = mkOption {
+-              type = submodule {
+-                options = {
+-                  owner = mkOption { default = "root"; };
+-                  group = mkOption { default = "root"; };
++            options = {
++              request = mkOption {
++                type = submodule {
++                  options = {
++                    owner = mkOption { default = "root"; };
++                    group = mkOption { default = "root"; };
++                  };
                  };
                };
-             };
+-            };
  
-             response = mkOption {
--              description = "Response of the file secrets contract: the provider states where the file is.";
-               default = { };
--              type = lib.types.submodule {
--                options = {
--                  path = mkOption {
--                    type = str;
--                    description = ''
--                      Path to the file containing the secret generated out of band.
--
--                      This path will exist after deploying to a target host,
--                      it is not available through the nix store.
--                    '';
--                    default = "/run/hardcodedsecrets/${name}";
--                  };
--                };
-+              type = submodule {
-+                options.path = mkOption { default = "/run/hardcodedsecrets/${name}"; };
+-            response = mkOption {
+-              default = { };
+-              type = submodule {
+-                options.path = mkOption { default = "/run/hardcodedsecrets/${name}"; };
++              response = mkOption {
++                default = { };
++                type = submodule {
++                  options.path = mkOption {
++                    default = "${cfg.directory}/${name}";
++                    defaultText = lib.literalExpression ''"''${config.testing.hardcoded-secret.directory}/<name>"'';
++                  };
++                };
                };
-             };
+-            };
  
+-            content = mkOption {
+-              type = str;
+-              description = ''
+-                Content of the secret as a string.
++              content = mkOption {
++                type = str;
++                description = ''
++                  Content of the secret as a string.
+ 
+-                This will be stored in the nix store and should only be used for testing or maybe in dev.
+-              '';
++                  This will be stored in the nix store and should only be used for testing or maybe in dev.
++                '';
++              };
+             };
+-          };
+-        }
+-      )
+-    );
++          }
++        )
++      );
++    };
+   };
+ 
+   config = {
+@@ -112,6 +128,6 @@ in
+             ${source} "${response.path}"
+         '';
+       }
+-    ) cfg;
++    ) cfg.fileSecrets;
+   };
+ }
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+index 953147676608..8ea4778dbbc3 100644
+--- a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+@@ -12,6 +12,7 @@ test {
+   providerRoot = [
+     "testing"
+     "hardcoded-secret"
++    "fileSecrets"
+     "mysecret"
+   ];
+   extraModules = [
+@@ -23,7 +24,7 @@ test {
+         # fails when the provider sets the owner before the user exists.
+         test.owner = "secretowner";
+         test.group = "secretgroup";
+-        testing.hardcoded-secret.mysecret.content = config.test.content;
++        testing.hardcoded-secret.fileSecrets.mysecret.content = config.test.content;
+       }
+     )
+   ];
+diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
+index 7ebc517cabe7..6cebce46ae7c 100644
+--- a/nixos/tests/stash.nix
++++ b/nixos/tests/stash.nix
+@@ -17,10 +17,12 @@ import ./make-test-python.nix (
+           enable = true;
+ 
+           username = "test";
+-          passwordFile.response = config.testing.hardcoded-secret."stash-password".response;
++          passwordFile.response = config.testing.hardcoded-secret.fileSecrets."stash-password".response;
+ 
+-          jwtSecretKey.response.path = config.testing.hardcoded-secret."jwt_secret_key".response.path;
+-          sessionStoreKey.response.path = config.testing.hardcoded-secret."session_store_key".response.path;
++          jwtSecretKey.response.path =
++            config.testing.hardcoded-secret.fileSecrets."jwt_secret_key".response.path;
++          sessionStoreKey.response.path =
++            config.testing.hardcoded-secret.fileSecrets."session_store_key".response.path;
+ 
+           plugins =
+             let
+@@ -65,15 +67,15 @@ import ./make-test-python.nix (
+             stash = [ { path = "/srv"; } ];
+           };
+         };
+-        testing.hardcoded-secret."stash-password" = {
++        testing.hardcoded-secret.fileSecrets."stash-password" = {
+           request = config.services.stash.passwordFile.request;
+           content = "MyPassword";
+         };
+-        testing.hardcoded-secret."jwt_secret_key" = {
++        testing.hardcoded-secret.fileSecrets."jwt_secret_key" = {
+           request = config.services.stash.jwtSecretKey.request;
+           content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+         };
+-        testing.hardcoded-secret."session_store_key" = {
++        testing.hardcoded-secret.fileSecrets."session_store_key" = {
+           request = config.services.stash.sessionStoreKey.request;
+           content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+         };
