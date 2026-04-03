@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aviator: 1.8.1 -> 1.9.0
-Date: Fri, 03 Apr 2026 02:56:07 +0000
-Message-ID: <503942.c4181527240@nixpkgs.nixlore.dev>
-In-Reply-To: <503942@nixpkgs.nixlore.dev>
-References: <503942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maturin: 1.11.5 -> 1.12.6; maturin.passthru.tests.pyo3: 0.27.2 -> 0.28.2
+Date: Fri, 03 Apr 2026 04:42:09 +0000
+Message-ID: <503725.c4181849140@nixpkgs.nixlore.dev>
+In-Reply-To: <503725@nixpkgs.nixlore.dev>
+References: <503725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503942#issuecomment-4181527240
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503725#issuecomment-4181849140
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2910
+Thanks!
