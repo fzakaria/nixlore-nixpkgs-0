@@ -1,69 +1,103 @@
-From: "Emily" <vcs@emily.moe>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vde2: switch to Mbed TLS
-Date: Fri, 03 Apr 2026 23:50:57 +0000
-Message-ID: <506442.patch.16c17bea63a1@nixpkgs.nixlore.dev>
-In-Reply-To: <506442@nixpkgs.nixlore.dev>
-References: <506442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
+Date: Fri, 03 Apr 2026 23:51:12 +0000
+Message-ID: <506426.c4185693796@nixpkgs.nixlore.dev>
+In-Reply-To: <506426@nixpkgs.nixlore.dev>
+References: <506426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506442/commits/16c17bea63a1696bd9e1ca977f7ed8df570855a2
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4185693796
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since wolfSSL ≥ 5.8.2 is `GPL-3.0-or-later` and VDEv2 is
-`GPL-2.0-only`, it’s a licence violation to redistribute binaries
-combining them.
+## `nixpkgs-review` result
 
-Thankfully, upstream has added support for Mbed TLS, though not yet cut
-a stable release with it. Backport the patch and switch to it. This
-also avoids pulling wolfSSL unnecessarily into the QEMU closure,
-which already contains Mbed TLS. It also conveniently fixes the build
-on Darwin.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 3d669a98fb8b35ae8ac4bcdd8c66c4ab0e9cd257)
+Command: `nixpkgs-review pr 506426`
+Commit: `0b5dfaa05930af79a65fc899ec5de20d9a4e1949`
+
 ---
- pkgs/by-name/vd/vde2/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vd/vde2/package.nix b/pkgs/by-name/vd/vde2/package.nix
-index 663f4e9547ea..e085c22f4029 100644
---- a/pkgs/by-name/vd/vde2/package.nix
-+++ b/pkgs/by-name/vd/vde2/package.nix
-@@ -5,7 +5,7 @@
-   fetchpatch,
-   autoreconfHook,
-   libpcap,
--  wolfssl,
-+  mbedtls,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # See: <https://github.com/virtualsquare/vde-2/issues/69>
-+    (fetchpatch {
-+      name = "vde2-backport-mbedtls-support.patch";
-+      url = "https://github.com/virtualsquare/vde-2/commit/e3f701978a0a20e56cd9829353d110d4ddcedd90.patch";
-+      hash = "sha256-cq3yrA3w/K6J+RtwYX9AcG/nfctlAkc3aYJZpJxJXTQ=";
-+    })
-+
-     (fetchpatch {
-       url = "https://git.alpinelinux.org/aports/plain/main/vde2/musl-build-fix.patch?id=ddee2f86a48e087867d4a2c12849b2e3baccc238";
-       sha256 = "0b5382v541bkxhqylilcy34bh83ag96g71f39m070jzvi84kx8af";
-@@ -30,7 +37,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libpcap
--    wolfssl
-+    mbedtls
-+  ];
-+
-+  configureFlags = [
-+    "--with-crypt=mbedtls"
-   ];
- 
-   meta = {
+  :x: 18 packages failed to build:
+
+- docling (python313Packages.docling)
+- docling-serve (python313Packages.docling-serve)
+- docling-serve.dist (python313Packages.docling-serve.dist)
+- docling.dist (python313Packages.docling.dist)
+- python313Packages.docling-jobkit
+- python313Packages.docling-jobkit.dist
+- python313Packages.docling-mcp
+- python313Packages.docling-mcp.dist
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-docling.dist
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-jobkit.dist
+- python314Packages.docling-mcp
+- python314Packages.docling-mcp.dist
+- python314Packages.docling-serve
+- python314Packages.docling-serve.dist
+- python314Packages.docling.dist
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python314Packages.docling-ibm-models
+- python314Packages.docling-ibm-models.dist
+- python314Packages.docling-parse
+- python314Packages.docling-parse.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+docling
+<pre>FAILED tests/test_asr_pipeline.py::test_native_init_with_artifacts_path_and_device_logging - ImportError: whisper is not installed. Please install it via `pip install openai-whisper` or do `uv sync --extra asr`.
+FAILED tests/test_asr_pipeline.py::test_native_run_success_with_bytesio_builds_document - ImportError: whisper is not installed. Please install it via `pip install openai-whisper` or do `uv sync --extra asr`.
+FAILED tests/test_asr_pipeline.py::test_native_run_failure_sets_status - ImportError: whisper is not installed. Please install it via `pip install openai-whisper` or do `uv sync --extra asr`.
+FAILED tests/test_backend_msword.py::test_e2e_docx_conversions - AssertionError: export to markdown failed on tests/data/groundtruth/docling_v2/drawingml.docx
+assert False
+ +  where False = verify_export(&#x27;Text 2\n\nText 1&#x27;, (&#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27; + &#x27;.md&#x27;), generate=False)
+ +    where &#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27; = str(PosixPath(&#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27;))
+FAILED tests/test_backend_pdfium.py::test_get_text_from_rect_rotated - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_backend_xbrl.py::test_e2e_xbrl_conversions - ImportError: The &#x27;arelle-release&#x27; package is required to process XBRL documents. Please install it using `pip install &#x27;docling[xbrl]&#x27;`
+FAILED tests/test_conversion_result_json.py::test_conversion_result_json_roundtrip_string - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_normal_pages_all_present - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_added_to_document_1page - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_added_to_document_2pages - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_have_size_info - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_errors_recorded_for_failed_pages - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_options.py::test_document_timeout - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_options.py::test_pipeline_cache_after_initialize - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_pdf_password.py::test_get_text_from_rect[PyPdfium] - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_pdf_password.py::test_get_text_from_rect[DoclingParse] - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+= 19 failed, 313 passed, 8 skipped, 25 deselected, 1 xfailed, 1 xpassed, 17 warnings in 103.61s (0:01:43) =</pre>
+
+python314Packages.docling
+<pre>FAILED tests/test_asr_pipeline.py::test_native_init_with_artifacts_path_and_device_logging - ImportError: whisper is not installed. Unfortunately its dependencies are not yet available for Python 3.14.
+FAILED tests/test_asr_pipeline.py::test_native_run_success_with_bytesio_builds_document - ImportError: whisper is not installed. Unfortunately its dependencies are not yet available for Python 3.14.
+FAILED tests/test_asr_pipeline.py::test_native_run_failure_sets_status - ImportError: whisper is not installed. Unfortunately its dependencies are not yet available for Python 3.14.
+FAILED tests/test_backend_msword.py::test_e2e_docx_conversions - AssertionError: export to markdown failed on tests/data/groundtruth/docling_v2/drawingml.docx
+assert False
+ +  where False = verify_export(&#x27;Text 2\n\nText 1&#x27;, (&#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27; + &#x27;.md&#x27;), generate=False)
+ +    where &#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27; = str(PosixPath(&#x27;tests/data/groundtruth/docling_v2/drawingml.docx&#x27;))
+FAILED tests/test_backend_pdfium.py::test_get_text_from_rect_rotated - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_backend_xbrl.py::test_e2e_xbrl_conversions - ImportError: The &#x27;arelle-release&#x27; package is required to process XBRL documents. Please install it using `pip install &#x27;docling[xbrl]&#x27;`
+FAILED tests/test_conversion_result_json.py::test_conversion_result_json_roundtrip_string - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_normal_pages_all_present - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_added_to_document_1page - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_added_to_document_2pages - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_failed_pages_have_size_info - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_failed_pages.py::test_errors_recorded_for_failed_pages - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_options.py::test_document_timeout - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_options.py::test_pipeline_cache_after_initialize - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_pdf_password.py::test_get_text_from_rect[PyPdfium] - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+FAILED tests/test_pdf_password.py::test_get_text_from_rect[DoclingParse] - huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+= 19 failed, 313 passed, 8 skipped, 25 deselected, 1 xfailed, 1 xpassed, 17 warnings in 108.01s (0:01:48) =</pre>
