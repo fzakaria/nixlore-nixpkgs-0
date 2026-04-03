@@ -1,19 +1,24 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: 1.30.2 -> 1.30.3
-Date: Fri, 03 Apr 2026 11:04:44 +0000
-Message-ID: <506265.r4055289950@nixpkgs.nixlore.dev>
-In-Reply-To: <506265@nixpkgs.nixlore.dev>
-References: <506265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
+Date: Fri, 03 Apr 2026 11:06:20 +0000
+Message-ID: <506121.rc3032455711@nixpkgs.nixlore.dev>
+In-Reply-To: <506121.patch.98edaf40677b@nixpkgs.nixlore.dev>
+References: <506121@nixpkgs.nixlore.dev> <506121.patch.98edaf40677b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506265#pullrequestreview-4055289950
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121#discussion_r3032455711
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -7102,6 +7089,19 @@ final: prev: {
+>      meta.hydraPlatforms = [ ];
+>    };
+>  
+> +  ipynb-nvim = buildVimPlugin {
+> +    pname = "ipynb.nvim";
+> +    version = "0-unstable-2026-01-31";
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+todo: The commit message should probably be: `vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31`.
