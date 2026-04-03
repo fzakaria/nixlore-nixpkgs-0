@@ -1,265 +1,135 @@
-From: "ibizaman" <ibizaman@tiserbox.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/30] stash: use contract for secrets
-Date: Fri, 03 Apr 2026 16:53:29 +0000
-Message-ID: <506343.patch.8cd7a8653f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/30] nixos/testing/hardcoded-secret: write secrets in services
+Date: Fri, 03 Apr 2026 16:53:30 +0000
+Message-ID: <506343.patch.b40f8221b1ad@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/8cd7a8653f10fbd3ab63f61851a019f80fb18121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/b40f8221b1ad96afac2f9a165ea9777667162191
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/stash.nix |  85 +++++++++++++++--
- nixos/tests/stash.nix                     | 108 ++++++++++++----------
- 2 files changed, 138 insertions(+), 55 deletions(-)
+The provider wrote each secret in an activation script.
+An activation script can run before the owner of the secret exists.
+With `systemd-sysusers` or `userborn`, the users are created after activation,
+thus `chown` fails with `invalid user`.
+With the Perl user creation, the script ran after `users` only because
+activation scripts without dependencies run in alphabetical order.
 
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index e4e1c65d0932..7726c2e71d04 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -366,6 +366,69 @@ let
-             done
-           '';
-     };
-+
-+  secretOptionType =
-+    let
-+      contractSecretsType = types.submodule {
-+        options = {
-+          input = mkOption {
-+            description = "Input of the contract for file secrets.";
-+            default = { };
-+            type = types.submodule {
-+              options = {
-+                mode = mkOption {
-+                  description = ''
-+                    Mode the secret file must have.
-+                  '';
-+                  type = types.str;
-+                  default = "0400";
-+                  readOnly = true;
-+                };
-+
-+                owner = mkOption {
-+                  description = ''
-+                    Linux user that must own the secret file.
-+                  '';
-+                  type = types.str;
-+                  default = cfg.user;
-+                  readOnly = true;
-+                };
-+
-+                group = mkOption {
-+                  description = ''
-+                    Linux group that must own the secret file.
-+                  '';
-+                  type = types.str;
-+                  default = cfg.group;
-+                  readOnly = true;
-+                };
-+              };
-+            };
-+          };
-+
-+          output = mkOption {
-+            description = "Output of the contract for file secrets.";
-+            type = types.submodule {
-+              options = {
-+                path = mkOption {
-+                  type = types.str;
-+                  description = ''
-+                    Path to the file containing the secret generated out of band.
-+
-+                    This path will exist after deploying to a target host,
-+                    it is not available through the nix store.
-+                  '';
-+                };
-+              };
-+            };
-+          };
+Now a oneshot service writes each secret.
+The service runs after `systemd-sysusers.service` and `userborn.service`,
+and before `sysinit.target`.
+Thus each secret exists before all services that have default dependencies,
+such as the consumers of the secret.
+
+The test now uses an owner and group that are not `root`.
+A new test does the same check with `userborn`.
+Without this change, the new test fails.
+
+Assisted-by: Claude:claude-opus-5-5
+Claude-Session: https://claude.ai/code/session_016rruTfmDuCSj848uMGiiYW
+---
+ nixos/modules/testing/hardcoded-secret.nix    | 38 +++++++++++++++----
+ nixos/tests/contracts/default.nix             |  1 +
+ .../filesecrets/hardcoded-secret-userborn.nix |  8 ++++
+ .../filesecrets/hardcoded-secret.nix          |  4 ++
+ 4 files changed, 43 insertions(+), 8 deletions(-)
+ create mode 100644 nixos/tests/contracts/filesecrets/hardcoded-secret-userborn.nix
+
+diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+index f553576868aa..e62531afebe3 100644
+--- a/nixos/modules/testing/hardcoded-secret.nix
++++ b/nixos/modules/testing/hardcoded-secret.nix
+@@ -108,20 +108,42 @@ in
+   };
+ 
+   config = {
+-    system.activationScripts = mapAttrs' (
++    # Write each secret in a service and not in an activation script.
++    # An activation script can run before the owner of the secret exists:
++    # activation scripts without dependencies run in alphabetical order,
++    # and `systemd-sysusers` and `userborn` create users after activation.
++    # The services run before `sysinit.target`, thus before all services
++    # that have default dependencies, such as the consumers of the secrets.
++    systemd.services = mapAttrs' (
+       n: cfg':
+       let
+         source = writeText "hardcodedsecret_${n}_content" cfg'.content;
+ 
+         inherit (cfg') input output;
+       in
+-      nameValuePair "hardcodedsecret_${n}" ''
+-        mkdir -p "$(dirname "${output.path}")"
+-        touch "${output.path}"
+-        chmod ${input.mode} "${output.path}"
+-        chown ${input.owner}:${input.group} "${output.path}"
+-        cp ${source} "${output.path}"
+-      ''
++      nameValuePair "hardcodedsecret_${n}" {
++        description = "Hardcoded secret ${n}";
++        wantedBy = [ "sysinit.target" ];
++        after = [
++          "local-fs.target"
++          "systemd-sysusers.service"
++          "userborn.service"
++        ];
++        before = [
++          "sysinit.target"
++          "shutdown.target"
++        ];
++        conflicts = [ "shutdown.target" ];
++        unitConfig.DefaultDependencies = false;
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
 +        };
-+      };
-+    in
-+    types.oneOf [
-+      types.path
-+      contractSecretsType
-+    ];
- in
++        script = ''
++          install -D -m ${input.mode} -o ${input.owner} -g ${input.group} \
++            ${source} "${output.path}"
++        '';
++      }
+     ) cfg;
+   };
+ }
+diff --git a/nixos/tests/contracts/default.nix b/nixos/tests/contracts/default.nix
+index 548829012fc8..657ca314887b 100644
+--- a/nixos/tests/contracts/default.nix
++++ b/nixos/tests/contracts/default.nix
+@@ -1,4 +1,5 @@
+ { runTest }:
  {
-   meta = {
-@@ -418,7 +481,7 @@ in
-       };
- 
-       passwordFile = mkOption {
--        type = types.nullOr types.path;
-+        type = types.nullOr secretOptionType;
-         default = null;
-         example = "/path/to/password/file";
-         description = ''
-@@ -431,12 +494,12 @@ in
-         '';
-       };
- 
--      jwtSecretKeyFile = mkOption {
--        type = types.path;
-+      jwtSecretKey = mkOption {
-+        type = secretOptionType;
-         description = "Path to file containing a secret used to sign JWT tokens.";
-       };
--      sessionStoreKeyFile = mkOption {
--        type = types.path;
-+      sessionStoreKey = mkOption {
-+        type = secretOptionType;
-         description = "Path to file containing a secret for session store.";
-       };
- 
-@@ -514,9 +577,15 @@ in
-               install -d ${cfg.settings.generated}
-               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
-                 env \
--                  password=$(< ${cfg.passwordFile}) \
--                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
--                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
-+                  password=$(< ${
-+                    if lib.isPath cfg.passwordFile then cfg.passwordFile else cfg.passwordFile.output.path
-+                  }) \
-+                  jwtSecretKeyFile=$(< ${
-+                    if lib.isPath cfg.jwtSecretKey then cfg.jwtSecretKey else cfg.jwtSecretKey.output.path
-+                  }) \
-+                  sessionStoreKeyFile=$(< ${
-+                    if lib.isPath cfg.sessionStoreKey then cfg.sessionStoreKey else cfg.sessionStoreKey.output.path
-+                  }) \
-                   ${lib.getExe pkgs.yq-go} '
-                     .jwt_secret_key = strenv(jwtSecretKeyFile) |
-                     .session_store_key = strenv(sessionStoreKeyFile) |
-diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
-index 838a5e8a43c6..119072363ccc 100644
---- a/nixos/tests/stash.nix
-+++ b/nixos/tests/stash.nix
-@@ -9,61 +9,75 @@ import ./make-test-python.nix (
-     name = "stash";
-     meta.maintainers = pkgs.stash.meta.maintainers;
- 
--    nodes.machine = {
--      services.stash = {
--        inherit dataDir;
--        enable = true;
-+    nodes.machine =
-+      { config, ... }:
-+      {
-+        services.stash = {
-+          inherit dataDir;
-+          enable = true;
- 
--        username = "test";
--        passwordFile = pkgs.writeText "stash-password" "MyPassword";
-+          username = "test";
-+          passwordFile.output = config.testing.hardcoded-secret."stash-password".output;
- 
--        jwtSecretKeyFile = pkgs.writeText "jwt_secret_key" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
--        sessionStoreKeyFile = pkgs.writeText "session_store_key" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-+          jwtSecretKey.output.path = config.testing.hardcoded-secret."jwt_secret_key".output.path;
-+          sessionStoreKey.output.path = config.testing.hardcoded-secret."session_store_key".output.path;
- 
--        plugins =
--          let
--            src = pkgs.fetchFromGitHub {
--              owner = "stashapp";
--              repo = "CommunityScripts";
--              rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
--              hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
--            };
--          in
--          [
--            (pkgs.runCommand "stashNotes" { inherit src; } ''
--              mkdir -p $out/plugins
--              cp -r $src/plugins/stashNotes $out/plugins/stashNotes
--            '')
--            (pkgs.runCommand "Theme-Plex" { inherit src; } ''
--              mkdir -p $out/plugins
--              cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
--            '')
--          ];
-+          plugins =
-+            let
-+              src = pkgs.fetchFromGitHub {
-+                owner = "stashapp";
-+                repo = "CommunityScripts";
-+                rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
-+                hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
-+              };
-+            in
-+            [
-+              (pkgs.runCommand "stashNotes" { inherit src; } ''
-+                mkdir -p $out/plugins
-+                cp -r $src/plugins/stashNotes $out/plugins/stashNotes
-+              '')
-+              (pkgs.runCommand "Theme-Plex" { inherit src; } ''
-+                mkdir -p $out/plugins
-+                cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
-+              '')
-+            ];
- 
--        mutableScrapers = true;
--        scrapers =
--          let
--            src = pkgs.fetchFromGitHub {
--              owner = "stashapp";
--              repo = "CommunityScrapers";
--              rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
--              hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
--            };
--          in
--          [
--            (pkgs.runCommand "FTV" { inherit src; } ''
--              mkdir -p $out/scrapers/FTV
--              cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
--            '')
--          ];
-+          mutableScrapers = true;
-+          scrapers =
-+            let
-+              src = pkgs.fetchFromGitHub {
-+                owner = "stashapp";
-+                repo = "CommunityScrapers";
-+                rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
-+                hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
-+              };
-+            in
-+            [
-+              (pkgs.runCommand "FTV" { inherit src; } ''
-+                mkdir -p $out/scrapers/FTV
-+                cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
-+              '')
-+            ];
- 
--        settings = {
--          inherit host port;
-+          settings = {
-+            inherit host port;
- 
--          stash = [ { path = "/srv"; } ];
-+            stash = [ { path = "/srv"; } ];
-+          };
-+        };
-+        testing.hardcoded-secret."stash-password" = {
-+          input = config.services.stash.passwordFile.input;
-+          content = "MyPassword";
-+        };
-+        testing.hardcoded-secret."jwt_secret_key" = {
-+          input = config.services.stash.jwtSecretKey.input;
-+          content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-+        };
-+        testing.hardcoded-secret."session_store_key" = {
-+          input = config.services.stash.sessionStoreKey.input;
-+          content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-         };
-       };
--    };
- 
-     testScript = ''
-       machine.wait_for_unit("stash.service")
+   filesecrets-hardcoded-secret = runTest ./filesecrets/hardcoded-secret.nix;
++  filesecrets-hardcoded-secret-userborn = runTest ./filesecrets/hardcoded-secret-userborn.nix;
+ }
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret-userborn.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret-userborn.nix
+new file mode 100644
+index 000000000000..7671b185efb5
+--- /dev/null
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret-userborn.nix
+@@ -0,0 +1,8 @@
++# `userborn` creates the users after activation.
++# Thus the provider must set the owner of the secret after `userborn` runs.
++{ lib, ... }:
++{
++  imports = [ ./hardcoded-secret.nix ];
++  name = lib.mkForce "contracts_filesecrets_contracts-secrets-hardcoded-secret-userborn";
++  nodes.machine.services.userborn.enable = true;
++}
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+index 1cd2ca0744e2..953147676608 100644
+--- a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+@@ -19,6 +19,10 @@ test {
+     (
+       { config, ... }:
+       {
++        # A user and group that the configuration creates, so that the test
++        # fails when the provider sets the owner before the user exists.
++        test.owner = "secretowner";
++        test.group = "secretgroup";
+         testing.hardcoded-secret.mysecret.content = config.test.content;
+       }
+     )
