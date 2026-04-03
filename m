@@ -1,48 +1,60 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.sourceTypes: add obfuscatedCode
-Date: Fri, 03 Apr 2026 03:49:21 +0000
-Message-ID: <506195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.sourceTypes: add obfuscatedCode
+Date: Fri, 03 Apr 2026 03:49:22 +0000
+Message-ID: <506195.patch.ef398065f1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <506195@nixpkgs.nixlore.dev>
+References: <506195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506195/commits/ef398065f1f7e438f95eba28e04c5755869fdd6a
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find it necessary to include obfuscated code as a source type other than the existing ones (from source, binary bytecode, binary native code, binary firmware) because it simply does not fit in any one of them. It would be applicable to some of the unfree Electron apps that I packaged, such as `z-library-desktop`, `pvzge`. I am sure it may also apply to a bunch of other packages currently in nixpkgs. Often npm also pulls packages with minified code, so packages depending on minified code downloaded by npm also should include obfuscated code in their source provenance (although minification does not necessarily mean obfuscation, I think it should be okay to merge those two types of source provenance).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506195
-base-commit: 760014e730de12ad1affed9fa61dff32d987f4cf
+ doc/redirects.json         | 3 +++
+ doc/stdenv/meta.chapter.md | 4 ++++
+ lib/source-types.nix       | 2 ++
+ 3 files changed, 9 insertions(+)
+
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 8b66c806017b..18c7f3dda7fa 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1569,6 +1569,9 @@
+   "lib.sourceTypes.binaryBytecode": [
+     "index.html#lib.sourceTypes.binaryBytecode"
+   ],
++  "lib.sourceTypes.obfuscatedCode": [
++    "index.html#lib.sourceTypes.obfuscatedCode"
++  ],
+   "chap-passthru": [
+     "index.html#chap-passthru"
+   ],
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index fc53dbe37baf..1e1e190b3eda 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -258,6 +258,10 @@ Code to be executed on a peripheral device or embedded controller, built by a th
+ 
+ Code to run on a VM interpreter or JIT compiled into bytecode by a third party. This includes packages which download Java `.jar` files from another source.
+ 
++### `lib.sourceTypes.obfuscatedCode` {#lib.sourceTypes.obfuscatedCode}
++
++Code which is intentionally obfuscated by a third party, for example by using a code obfuscator or by being distributed in an obfuscated form.
++
+ ## Software identifiers {#sec-meta-identifiers}
+ 
+ Package's `meta.identifiers` attribute specifies information about software identifiers associated with this package. Software identifiers are used, for example:
+diff --git a/lib/source-types.nix b/lib/source-types.nix
+index b055e5d1b656..c9b89a813678 100644
+--- a/lib/source-types.nix
++++ b/lib/source-types.nix
+@@ -17,4 +17,6 @@ lib.mapAttrs (tname: tset: defaultSourceType tname // tset) {
+   binaryBytecode = { };
+ 
+   binaryFirmware = { };
++
++  obfuscatedCode = { };
+ }
