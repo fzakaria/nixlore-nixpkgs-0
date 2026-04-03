@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.mypy-boto3-appstream: 1.42.79 -> 1.42.82
-Date: Fri, 03 Apr 2026 11:25:10 +0000
-Message-ID: <506278.patch.976ed1ffaf62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.mypy-boto3-cloudwatch: 1.42.56 -> 1.42.82
+Date: Fri, 03 Apr 2026 11:25:11 +0000
+Message-ID: <506278.patch.f1bb227280fe@nixpkgs.nixlore.dev>
 In-Reply-To: <506278@nixpkgs.nixlore.dev>
 References: <506278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506278/commits/976ed1ffaf62348c8465f26c65a0b8ace8054720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506278/commits/f1bb227280feefc782a1f930f6aafe20dfc69cc0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 476fd7daadc0..24e27074c434 100644
+index 24e27074c434..e073a3e49ffe 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -127,8 +127,8 @@ in
-       "sha256-Mvf3bBhrRRR+hoAsBPq7p9COJqVxV9LL+GrnikrHX2g=";
+@@ -255,8 +255,8 @@ in
+       "sha256-S2NgrjralqxjjGo39TwaUSStqspnhI/E2/BLXUGP0Hc=";
  
-   mypy-boto3-appstream =
--    buildMypyBoto3Package "appstream" "1.42.79"
--      "sha256-EG6G33/7BTIjlEXxSa0ygnT80WytlAMCM/bAI9jz3Jg=";
-+    buildMypyBoto3Package "appstream" "1.42.82"
-+      "sha256-DNHMac7P5RG1JXnX2/RkTqtPXm0zVi4Zi8hjXGpsAaQ=";
+   mypy-boto3-cloudwatch =
+-    buildMypyBoto3Package "cloudwatch" "1.42.56"
+-      "sha256-Z5GriV29LChx+MDWhq5a2zlBjb1GUVmW4sgKWWZNDc8=";
++    buildMypyBoto3Package "cloudwatch" "1.42.82"
++      "sha256-tdiMpHrllPI131hNYD4kPI6TD/XhbKMElNovOF5BryA=";
  
-   mypy-boto3-appsync =
-     buildMypyBoto3Package "appsync" "1.42.6"
+   mypy-boto3-codeartifact =
+     buildMypyBoto3Package "codeartifact" "1.42.3"
