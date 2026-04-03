@@ -1,17 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] times-newer-roman: use installFonts
-Date: Fri, 03 Apr 2026 17:31:07 +0000
-Message-ID: <506333.r4056560877@nixpkgs.nixlore.dev>
-In-Reply-To: <506333@nixpkgs.nixlore.dev>
-References: <506333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] contracts: init
+Date: Fri, 03 Apr 2026 17:32:03 +0000
+Message-ID: <506343.c4184411242@nixpkgs.nixlore.dev>
+In-Reply-To: <506343@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506333#pullrequestreview-4056560877
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4184411242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+https://discourse.nixos.org/t/self-host-blocks-building-blocks-for-self-hosting-with-best-practices/26963/43
