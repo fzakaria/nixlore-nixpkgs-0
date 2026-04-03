@@ -1,49 +1,32 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cleanlab: skip flaky test
-Date: Fri, 03 Apr 2026 17:00:11 +0000
-Message-ID: <506346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cleanlab: skip flaky test due to deprecated numpy attribute
+Date: Fri, 03 Apr 2026 17:00:12 +0000
+Message-ID: <506346.patch.e306c4e16494@nixpkgs.nixlore.dev>
+In-Reply-To: <506346@nixpkgs.nixlore.dev>
+References: <506346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506346/commits/e306c4e16494275161df0cf09a14ed8ec54ba5a3
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Skip flaky test due to deprecated numpy attribute
-Ref: https://github.com/NixOS/nixpkgs/pull/506321#issuecomment-4184032152
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506346
-base-commit: a6c3b1bbaa0d39d37e8472438c81c7bd7989e453
+ pkgs/development/python-modules/cleanlab/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
+index 827db22fe93c..1aa78edfe2f8 100644
+--- a/pkgs/development/python-modules/cleanlab/default.nix
++++ b/pkgs/development/python-modules/cleanlab/default.nix
+@@ -90,6 +90,9 @@ buildPythonPackage (finalAttrs: {
+     "test_duplicate_points_have_similar_scores"
+     # AssertionError: assert 'Annotators [1] did not label any examples.'
+     "test_label_quality_scores_multiannotator"
++    # AttributeError: module 'numpy' has no attribute 'in1d' (deprecated since numpy 2.x)
++    "test_bad_input_find_label_issues_internal"
++    "test_return_issues_ranked_by_scores"
+   ]
+   ++ lib.optionals (pythonAtLeast "3.12") [
+     # AttributeError: 'called_once_with' is not a valid assertion.
