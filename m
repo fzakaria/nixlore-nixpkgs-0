@@ -1,21 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khard: fix build failure caused by sphinx
-Date: Fri, 03 Apr 2026 09:52:27 +0000
-Message-ID: <504616.c4182796328@nixpkgs.nixlore.dev>
-In-Reply-To: <504616@nixpkgs.nixlore.dev>
-References: <504616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.4 -> 2.7.9
+Date: Fri, 03 Apr 2026 11:19:31 +0000
+Message-ID: <504701.rc3032490234@nixpkgs.nixlore.dev>
+In-Reply-To: <504701.rc3031514055@nixpkgs.nixlore.dev>
+References: <504701@nixpkgs.nixlore.dev> <504701.rc3031514055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504616#issuecomment-4182796328
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504701#discussion_r3032490234
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That contradicts that you think I am an AI, because an AI would notice this, wouldn't it?
+> diff --git a/pkgs/by-name/de/deno/fetchers.nix b/pkgs/by-name/de/deno/fetchers.nix
+> @@ -11,7 +11,7 @@
+>      args:
+>      fetchurl {
+>        name = "librusty_v8-${args.version}";
+> -      url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_release_${stdenv.hostPlatform.rust.rustcTarget}.a.gz";
+> +      url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_simdutf_release_${stdenv.hostPlatform.rust.rustcTarget}.a.gz";
 
-I am looking at several thousand lines of diff every week (in open source and on my job, every single day). Still, things slip. _Human_ error so to speak.
-
-I maintain over 200 packages in nixpkgs, but I don't maintain anything system critical for this exact reason, because from time to time, things slip.
-
-I found it very offensive to imply that I am not human, especially since my commit history in nixpkgs goes back to late 2014 or early 2015, my GitHub account being even older, where AI wasn't even a thing yet.
+Thanks for spotting, fixed!
