@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] victoriametrics: 1.138.0 -> 1.139.0
-Date: Fri, 03 Apr 2026 06:43:19 +0000
-Message-ID: <506223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] victoriametrics: 1.138.0 -> 1.139.0
+Date: Fri, 03 Apr 2026 06:43:20 +0000
+Message-ID: <506223.patch.621b7807fa90@nixpkgs.nixlore.dev>
+In-Reply-To: <506223@nixpkgs.nixlore.dev>
+References: <506223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506223/commits/621b7807fa908acc39f883eefdd9c6d83c94762e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506088.
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.139.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.138.0...v1.139.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 466c2f27d4c27a184e06f9aafe0062506d318748)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506223
-base-commit: 070f3495c22b0939f762e4562fe2f9bdaf992532
+ pkgs/by-name/vi/victoriametrics/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index e1eca7de1863..9738e911cccd 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGo126Module,
++  buildGoModule,
+   fetchFromGitHub,
+   nixosTests,
+   withServer ? true, # the actual metrics server
+@@ -11,15 +11,15 @@
+   withVmctl ? true, # vmctl is used to migrate time series
+ }:
+ 
+-buildGo126Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.138.0";
++  version = "1.139.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7gEmaslhTmk72/GiL2xfWn4Pb/e/35wDXePGrvmuTUg=";
++    hash = "sha256-5+Hlt9cF/V3x+4TGrMd1NPaApQsIWWvDIYmN/BLhLMU=";
+   };
+ 
+   vendorHash = null;
