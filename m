@@ -1,30 +1,34 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sdl3-mixer: init at 3.2.0
-Date: Fri, 03 Apr 2026 07:27:57 +0000
-Message-ID: <506231.rc3031803486@nixpkgs.nixlore.dev>
-In-Reply-To: <506231.patch.431c40bb4bd0@nixpkgs.nixlore.dev>
-References: <506231@nixpkgs.nixlore.dev> <506231.patch.431c40bb4bd0@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 07:27:58 +0000
+Message-ID: <506231.r4054632522@nixpkgs.nixlore.dev>
+In-Reply-To: <506231@nixpkgs.nixlore.dev>
+References: <506231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#discussion_r3031803486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#pullrequestreview-4054632522
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +  meta = {
-> +    description = "SDL audio mixer library for SDL3";
-> +    homepage = "https://github.com/libsdl-org/SDL_mixer";
-> +    changelog = "https://github.com/libsdl-org/SDL_mixer/releases/tag/release-${finalAttrs.version}";
-> +    license = lib.licenses.zlib;
-> +    maintainers = with lib.maintainers; [ jujb233 ];
-> +    teams = [ lib.teams.sdl ];
-> +    inherit (sdl3.meta) platforms;
+## Pull request overview
 
-`meta.platforms` is inherited from `sdl3.meta`, which includes Windows, but this derivation unconditionally depends on packages that are Unix-only (e.g. `fluidsynth` and `timidity` both have `platforms = lib.platforms.unix`). This mismatch can cause build failures on non-Unix platforms. Consider setting `meta.platforms = lib.platforms.unix;` (like `SDL2_mixer`) or making the corresponding dependencies/CMake features conditional and keeping platforms broader only when supported.
-```suggestion
-    platforms = lib.platforms.unix;
-```
+Adds a new Nixpkgs package derivation for SDL3_mixer (SDL’s audio mixing add-on library for SDL3) and registers a new maintainer entry so the package can be maintained going forward.
+
+**Changes:**
+- Added `pkgs/by-name/sd/sdl3-mixer/package.nix` to build and install SDL3_mixer 3.2.0 with system codec dependencies and pkg-config validation.
+- Added `jujb233` to `maintainers/maintainer-list.nix` and set them as maintainer for the new package.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/sd/sdl3-mixer/package.nix | New SDL3_mixer derivation (CMake/Ninja), codec deps, timidity cfg path patching, update script + pkg-config test metadata. |
+| maintainers/maintainer-list.nix | Registers the new maintainer used by the package metadata. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
