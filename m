@@ -1,27 +1,24 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Fri, 03 Apr 2026 09:32:57 +0000
-Message-ID: <506150.rc3032179886@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.rc3032015264@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.rc3032015264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-04-02
+Date: Fri, 03 Apr 2026 09:33:19 +0000
+Message-ID: <506249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3032179886
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    maintainers = with lib.maintainers; [ djmaxus ];
-> +    platforms = [ "aarch64-darwin" ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    mainProgram = "mpm";
-> +  };
-> +
-> +  passthru.tests = {
-> +
+Bot-based backport to `release-25.11`, triggered by a label in #506230.
 
-Done
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506249
+base-commit: be4643d0aac1480fa936b728ce071d79ba5c2515
