@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freifunk-meshviewer: 13.0.0 -> 13.1.0
-Date: Fri, 03 Apr 2026 02:22:33 +0000
-Message-ID: <506034.c4181450050@nixpkgs.nixlore.dev>
-In-Reply-To: <506034@nixpkgs.nixlore.dev>
-References: <506034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 4.17 -> 4.18
+Date: Fri, 03 Apr 2026 02:23:10 +0000
+Message-ID: <505987.c4181451576@nixpkgs.nixlore.dev>
+In-Reply-To: <505987@nixpkgs.nixlore.dev>
+References: <505987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506034#issuecomment-4181450050
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505987#issuecomment-4181451576
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'm using binaries from this patch on my devel server without problems.
