@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dbip-{asn,city,country}-lite: 2026-03 -> 2026-04
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.14.0 -> 2.15.0
 Date: Fri, 03 Apr 2026 18:48:09 +0000
-Message-ID: <506125.merged.1775242089@nixpkgs.nixlore.dev>
-In-Reply-To: <506125@nixpkgs.nixlore.dev>
-References: <506125@nixpkgs.nixlore.dev>
+Message-ID: <506126.merged.1775242089@nixpkgs.nixlore.dev>
+In-Reply-To: <506126@nixpkgs.nixlore.dev>
+References: <506126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506126
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 874331c8f7e471f8cac952ad61e8da233bd63640.
+Merged into master as 1360f6eb78c4183924c5644b284ba7e98d3f9b79.
