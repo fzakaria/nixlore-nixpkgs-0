@@ -1,15 +1,15 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvimpager: 0.13.0 -> 0.14.0
-Date: Fri, 03 Apr 2026 05:48:25 +0000
-Message-ID: <506003.c4182015814@nixpkgs.nixlore.dev>
-In-Reply-To: <506003@nixpkgs.nixlore.dev>
-References: <506003@nixpkgs.nixlore.dev>
+Subject: Re: PdfDing: Password-protected share bypass via direct serve endpoint
+Date: Fri, 03 Apr 2026 05:58:26 +0000
+Message-ID: <505919.c4182040403@nixpkgs.nixlore.dev>
+In-Reply-To: <505919@nixpkgs.nixlore.dev>
+References: <505919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506003#issuecomment-4182015814
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505919#issuecomment-4182040403
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Resolved in #496164
