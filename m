@@ -1,28 +1,27 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
-Date: Fri, 03 Apr 2026 19:09:40 +0000
-Message-ID: <503933.rc3034037694@nixpkgs.nixlore.dev>
-In-Reply-To: <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
-References: <503933@nixpkgs.nixlore.dev> <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 19:15:09 +0000
+Message-ID: <503933.rc3034054254@nixpkgs.nixlore.dev>
+In-Reply-To: <503933.patch.33d78b9e276a@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev> <503933.patch.33d78b9e276a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3034037694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3034054254
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -185,19 +179,29 @@ python.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
+> @@ -44,19 +54,27 @@ buildPythonPackage rec {
 > [...]
->      # no multicast support in build sandbox:
->      # "OSError: [Errno 19] No such device"
-> -    "tests/providers/jellyfin/test_init.py::test_initial_sync"
-> -    "tests/core/test_server_base.py::test_start_and_stop_server"
-> +    "tests/core/test_genres.py"
->      "tests/core/test_server_base.py::test_events"
-> +    "tests/core/test_server_base.py::test_start_and_stop_server"
-> +    "tests/providers/jellyfin/test_init.py::test_initial_sync"
+> +  ];
+>  
+>    pythonImportsCheck = [
+>      "aiosendspin"
+>    ];
+>  
+> -  # needs manual compat testing with music-assistant (sendspin provider)
+> -  passthru.skipBulkUpdate = true; # nixpkgs-update: no auto update
 
-```suggestion
-```
+Even if `sendspin` has some tests now, I don't believe we want the auto updates back just now.
