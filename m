@@ -1,17 +1,21 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fmd-server
-Date: Fri, 03 Apr 2026 07:51:55 +0000
-Message-ID: <505992.c4182387394@nixpkgs.nixlore.dev>
-In-Reply-To: <505992@nixpkgs.nixlore.dev>
-References: <505992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptomator:_fix_GTK_file_chooser_drawing_failu?= =?utf-8?q?re_due_to_freetype_con=E2=80=A6?=
+Date: Fri, 03 Apr 2026 08:49:15 +0000
+Message-ID: <505932.r4054891108@nixpkgs.nixlore.dev>
+In-Reply-To: <505932@nixpkgs.nixlore.dev>
+References: <505932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505992#issuecomment-4182387394
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505932#pullrequestreview-4054891108
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interestingly, switching to commit https://github.com/NixOS/nixpkgs/commit/1a5741a079d9214ded7e3b4cac5ecc9a13edf4a4 after building successfully once like you did and building it worked initially, but after performing a system garbage collection it failed again. Not sure what causes this.
+Approved.
 
-Ah, I should have thought of that, it's a common pitfall: if you change the build recipe of something, but without changing its declared hash, it won't be built again if it's been built successfully once, because a derivation with the same hash is already in the store.
+I tried reproducing in a GNOME VM which failed, but I got the error in a KDE Plasma VM, thanks for the fix!
+
+https://github.com/user-attachments/assets/48ccb420-dfba-4198-b585-20afad3f7ac9
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
