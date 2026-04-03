@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.9.6 -> 0.9.13
-Date: Fri, 03 Apr 2026 11:17:31 +0000
-Message-ID: <503100.merged.1775215051@nixpkgs.nixlore.dev>
-In-Reply-To: <503100@nixpkgs.nixlore.dev>
-References: <503100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owntracks-frontend: init at 2.15.3
+Date: Fri, 03 Apr 2026 14:32:52 +0000
+Message-ID: <503243.r4055965144@nixpkgs.nixlore.dev>
+In-Reply-To: <503243@nixpkgs.nixlore.dev>
+References: <503243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503243#pullrequestreview-4055965144
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c9afab5ce03868db086679f6022008ac2be7d85.
+Approved.
+
+Sorry if too nitpicky, just noticed this: but could you split the maintainer change and changelog thing? Technically, each logical change should be a separate commit
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>
