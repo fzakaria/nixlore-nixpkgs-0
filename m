@@ -1,41 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.20.0 -> 2.24.2
-Date: Fri, 03 Apr 2026 20:37:29 +0000
-Message-ID: <505829.c4185109495@nixpkgs.nixlore.dev>
-In-Reply-To: <505829@nixpkgs.nixlore.dev>
-References: <505829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-04-02
+Date: Fri, 03 Apr 2026 20:40:40 +0000
+Message-ID: <505974.merged.1775248840@nixpkgs.nixlore.dev>
+In-Reply-To: <505974@nixpkgs.nixlore.dev>
+References: <505974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505829#issuecomment-4185109495
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505974
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505829`
-Commit: `fd73b216599a2c9646b6b65dddfced33f7d5ba2c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sesh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sesh
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sesh
+Merged into master as 818a8757968cc5f2f56de6e082b5680f857f08ac.
