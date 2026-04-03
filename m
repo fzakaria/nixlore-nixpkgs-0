@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawriter: 5.2.9 -> 5.3.0
-Date: Fri, 03 Apr 2026 11:37:46 +0000
-Message-ID: <505805.merged.1775216266@nixpkgs.nixlore.dev>
-In-Reply-To: <505805@nixpkgs.nixlore.dev>
-References: <505805@nixpkgs.nixlore.dev>
+Subject: Re: tdarr-node: Missing CCExtractor
+Date: Fri, 03 Apr 2026 11:42:23 +0000
+Message-ID: <505669.c4183129117@nixpkgs.nixlore.dev>
+In-Reply-To: <505669@nixpkgs.nixlore.dev>
+References: <505669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505805
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505669#issuecomment-4183129117
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b30bfbe9a7f3d9d776b34663ed3a83fceb419c9.
+Well, in my main setup I'm using flakes, but this node is temp, so need to do so (this node is not in my CI pipeline and learning old things can't hurt either). Yeah I don't work much in the nix development, as of now I used one PR (with flakes) that works quite well, another one doesn't.
+
+But anyway, thanks for this fast fix. Before I build again using your branch, I changed the values in the json file hard. Now I see: _serverIP_ works well (I don't need to change the port, but should work as well). But the _pathTranslators_ doesn't get touched. Before using your branch I also set a _priority_ (learned later this is a pro feature and removed it) but this was set correctly, even within the master.
