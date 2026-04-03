@@ -1,62 +1,24 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift-format: add shell completions support
-Date: Fri, 03 Apr 2026 02:47:40 +0000
-Message-ID: <506188.patch.a8e4970af600@nixpkgs.nixlore.dev>
-In-Reply-To: <506188@nixpkgs.nixlore.dev>
-References: <506188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freifunk-meshviewer: 13.0.0 -> 13.1.0
+Date: Fri, 03 Apr 2026 02:48:18 +0000
+Message-ID: <506189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506188/commits/a8e4970af6005a4339a14f2e46fa30ee270ae933
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506189
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add shell completions for bash, zsh, and fish using
-swift-format's built-in --generate-completion-script flag.
----
- .../compilers/swift/swift-format/default.nix        | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #506034.
 
-diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
-index f1d435a6cca5..adb76e7a359a 100644
---- a/pkgs/development/compilers/swift/swift-format/default.nix
-+++ b/pkgs/development/compilers/swift/swift-format/default.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
--  fetchpatch,
-   callPackage,
-   swift,
-   swiftpm,
-   swiftpm2nix,
-+  installShellFiles,
-   Dispatch,
-   Foundation,
- }:
-@@ -22,6 +22,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     swift
-     swiftpm
-+    installShellFiles
-   ];
-   buildInputs = [ Foundation ];
- 
-@@ -38,6 +39,16 @@ stdenv.mkDerivation {
-     binPath="$(swiftpmBinPath)"
-     mkdir -p $out/bin
-     cp $binPath/swift-format $out/bin/
-+
-+    # Generate shell completions
-+    for shell in bash zsh fish; do
-+      $out/bin/swift-format --generate-completion-script $shell > swift-format.$shell
-+    done
-+
-+    installShellCompletion --cmd swift-format \
-+      --bash swift-format.bash \
-+      --zsh swift-format.zsh \
-+      --fish swift-format.fish
-   '';
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506189
+base-commit: 05b208d4812e331e56e89b0f277323c1f5f57cd9
