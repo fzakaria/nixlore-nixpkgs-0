@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python3Packages.pysmartthings: 3.7.2 -> 3.7.3
-Date: Fri, 03 Apr 2026 22:52:39 +0000
-Message-ID: <506428.patch.d73b7bda43ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python3Packages.pysmhi: 1.1.0 -> 2.0.0
+Date: Fri, 03 Apr 2026 22:52:40 +0000
+Message-ID: <506428.patch.5ee698b3add2@nixpkgs.nixlore.dev>
 In-Reply-To: <506428@nixpkgs.nixlore.dev>
 References: <506428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/d73b7bda43edb0e03e141ec4db20d3fc3488133f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/5ee698b3add20ef6e076fc037449d404b5fdc906
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/andrewsayre/pysmartthings/compare/v3.7.2...v3.7.3
+Diff: https://github.com/gjohansson-ST/pysmhi/compare/v1.1.0...v2.0.0
 
-Changelog: https://github.com/andrewsayre/pysmartthings/releases/tag/v3.7.3
+Changelog: https://github.com/gjohansson-ST/pysmhi/releases/tag/v2.0.0
 ---
- pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
+ pkgs/development/python-modules/pysmhi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index 3a9218e042c7..de4d913d8891 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
+index 9427b8ca00a8..2a7cc8700758 100644
+--- a/pkgs/development/python-modules/pysmhi/default.nix
++++ b/pkgs/development/python-modules/pysmhi/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "pysmartthings";
--  version = "3.7.2";
-+  version = "3.7.3";
+   pname = "pysmhi";
+-  version = "1.1.0";
++  version = "2.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "andrewsayre";
-     repo = "pysmartthings";
+   src = fetchFromGitHub {
+     owner = "gjohansson-ST";
+     repo = "pysmhi";
      tag = "v${version}";
--    hash = "sha256-zz5UUvegBUXqqJeV7S3OF0eoGISC5hd8hfevY9UQ0nM=";
-+    hash = "sha256-Z3E+7z/4P08OI/pgMe0g5vnzfNLLTd712jFdUqgBFXc=";
+-    hash = "sha256-n2eDQ9fbELGvO/SYqdrwT+lZNIZs5GgihmrimvI3a1w=";
++    hash = "sha256-9t/mhmQfNwuX2QVS1OOeKZOARXK9otjGtwJEfVeizPU=";
    };
  
    build-system = [ poetry-core ];
