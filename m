@@ -1,17 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpich: add dev and bin outputs
-Date: Fri, 03 Apr 2026 14:54:55 +0000
-Message-ID: <501334.r4056041293@nixpkgs.nixlore.dev>
-In-Reply-To: <501334@nixpkgs.nixlore.dev>
-References: <501334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.4.3 -> 1.4.4
+Date: Fri, 03 Apr 2026 15:41:12 +0000
+Message-ID: <501256.c4183992495@nixpkgs.nixlore.dev>
+In-Reply-To: <501256@nixpkgs.nixlore.dev>
+References: <501256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501334#pullrequestreview-4056041293
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501256#issuecomment-4183992495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-501256-to-release-25.11 origin/release-25.11
+cd .worktree/backport-501256-to-release-25.11
+git switch --create backport-501256-to-release-25.11
+git cherry-pick -x 86673c5112a5ad2658897bf84f0a166687e457a3
+```
