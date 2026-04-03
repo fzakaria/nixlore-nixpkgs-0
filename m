@@ -1,17 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: enable python 3.13
-Date: Fri, 03 Apr 2026 17:02:01 +0000
-Message-ID: <506321.c4184278566@nixpkgs.nixlore.dev>
-In-Reply-To: <506321@nixpkgs.nixlore.dev>
-References: <506321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jetbrains.*-oss: 2025.3 -> 2026.1
+Date: Fri, 03 Apr 2026 17:02:14 +0000
+Message-ID: <506152.c4184279324@nixpkgs.nixlore.dev>
+In-Reply-To: <506152@nixpkgs.nixlore.dev>
+References: <506152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506321#issuecomment-4184278566
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506152#issuecomment-4184279324
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skips breaking test cleanlab : https://github.com/NixOS/nixpkgs/pull/506346#issue-4201378799
+JetBrains "switched"* to Bazel for building. I haven't looked into the details, but we probably need to do some major reworks to have it build with jps-bootstrap, as that is probably just not tested anymore by JetBrains.
 
-cc @GaetanLepage
+\*: They used Bazel before, but the OSS builds were still using their jps-bootstrap based tooling.
