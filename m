@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.16.0 -> 0.17.0
-Date: Fri, 03 Apr 2026 04:47:30 +0000
-Message-ID: <506044.merged.1775191650@nixpkgs.nixlore.dev>
-In-Reply-To: <506044@nixpkgs.nixlore.dev>
-References: <506044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvimpager: 0.13.0 -> 0.14.0
+Date: Fri, 03 Apr 2026 05:46:23 +0000
+Message-ID: <506003.r4054378841@nixpkgs.nixlore.dev>
+In-Reply-To: <506003@nixpkgs.nixlore.dev>
+References: <506003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506044
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506003#pullrequestreview-4054378841
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57a3a564880861d1b49c91f9f136e5acfe90ca0.
+Approved.
+
+Reviewed-by: lucc <lucc@users.noreply.github.com>
