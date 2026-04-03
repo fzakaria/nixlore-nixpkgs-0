@@ -1,15 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Fri, 03 Apr 2026 10:19:13 +0000
-Message-ID: <458881.c4182886587@nixpkgs.nixlore.dev>
-In-Reply-To: <458881@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 4.0.4 -> 4.1.0
+Date: Fri, 03 Apr 2026 11:55:30 +0000
+Message-ID: <458586.r4055424384@nixpkgs.nixlore.dev>
+In-Reply-To: <458586@nixpkgs.nixlore.dev>
+References: <458586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#issuecomment-4182886587
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458586#pullrequestreview-4055424384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this idea so much, I am trying to convince my self to do it for go builder as well.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
