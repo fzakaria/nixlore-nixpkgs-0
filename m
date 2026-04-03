@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fast-array-utils: 1.3.1 -> 1.4.1
-Date: Fri, 03 Apr 2026 18:39:20 +0000
-Message-ID: <506098.r4056815807@nixpkgs.nixlore.dev>
-In-Reply-To: <506098@nixpkgs.nixlore.dev>
-References: <506098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gws: 0.22.1 -> 0.22.5
+Date: Fri, 03 Apr 2026 18:40:32 +0000
+Message-ID: <506110.r4056819237@nixpkgs.nixlore.dev>
+In-Reply-To: <506110@nixpkgs.nixlore.dev>
+References: <506110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506098#pullrequestreview-4056815807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506110#pullrequestreview-4056819237
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-No longer depends on hatch-min-requirements
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
