@@ -1,21 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mrshmllow" <mrshmllow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptomator:_fix_GTK_file_chooser_drawing_failu?= =?utf-8?q?re_due_to_freetype_con=E2=80=A6?=
-Date: Fri, 03 Apr 2026 08:49:15 +0000
-Message-ID: <505932.r4054891108@nixpkgs.nixlore.dev>
-In-Reply-To: <505932@nixpkgs.nixlore.dev>
-References: <505932@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/services/networking/netbird.nix: Unable to use NetBird SSH to NixOS clients
+Date: Fri, 03 Apr 2026 09:14:28 +0000
+Message-ID: <505846.c4182672099@nixpkgs.nixlore.dev>
+In-Reply-To: <505846@nixpkgs.nixlore.dev>
+References: <505846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505932#pullrequestreview-4054891108
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505846#issuecomment-4182672099
+X-GitHub-Login: mrshmllow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After doing some testing, the following will fix the issue:
 
-I tried reproducing in a GNOME VM which failed, but I got the error in a KDE Plasma VM, thanks for the fix!
+```nix
+systemd.services.${config.services.netbird.clients.default.service.name}.path = [ pkgs.shadow ];
+```
 
-https://github.com/user-attachments/assets/48ccb420-dfba-4198-b585-20afad3f7ac9
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+As evidenced by https://github.com/netbirdio/netbird/blob/28fbf96b2ad00f7bf523c5cda2ca0b9480858e00/client/ssh/server/userswitching_unix.go#L78, the netbird client module needs login in its path, and this is a bug in the current module.
