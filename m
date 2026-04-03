@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "MrProgrammerMan" <MrProgrammerMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open WebUI has Broken Access Control in Tool Valves
-Date: Fri, 03 Apr 2026 16:46:59 +0000
-Message-ID: <505914.closed.1775234819@nixpkgs.nixlore.dev>
-In-Reply-To: <505914@nixpkgs.nixlore.dev>
-References: <505914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
+Date: Fri, 03 Apr 2026 16:58:56 +0000
+Message-ID: <505968.c4184268176@nixpkgs.nixlore.dev>
+In-Reply-To: <505968@nixpkgs.nixlore.dev>
+References: <505968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505914
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968#issuecomment-4184268176
+X-GitHub-Login: MrProgrammerMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Second time's the charm
