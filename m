@@ -1,19 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 32.1.0 -> 32.1.1
-Date: Fri, 03 Apr 2026 12:11:55 +0000
-Message-ID: <506141.r4055465209@nixpkgs.nixlore.dev>
-In-Reply-To: <506141@nixpkgs.nixlore.dev>
-References: <506141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_fix_typo_of_NPM_=E2=86=92_npm?=
+Date: Fri, 03 Apr 2026 12:14:20 +0000
+Message-ID: <506286.r4055471094@nixpkgs.nixlore.dev>
+In-Reply-To: <506286@nixpkgs.nixlore.dev>
+References: <506286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506141#pullrequestreview-4055465209
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506286#pullrequestreview-4055471094
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-OBS and its plugins run and build fine. The failure of `obs-studio-plugins.obs-color-monitor` will hopefully be fixed in #460615.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 15523 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
