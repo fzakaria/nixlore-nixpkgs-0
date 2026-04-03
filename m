@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kurve: 3.5.0 -> 3.5.1
-Date: Fri, 03 Apr 2026 17:24:07 +0000
-Message-ID: <506350.patch.d58be2983b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <506350@nixpkgs.nixlore.dev>
-References: <506350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: 0.9.100 -> 0.10.1
+Date: Fri, 03 Apr 2026 17:25:30 +0000
+Message-ID: <506326.c4184384794@nixpkgs.nixlore.dev>
+In-Reply-To: <506326@nixpkgs.nixlore.dev>
+References: <506326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506350/commits/d58be2983b1d776f6f188a248603dba4684ebd40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506326#issuecomment-4184384794
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kurve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Although I understand and appreciate what you're trying to do, I think in this case it's a bit unnecessary since both PRs don't have any merge conflicts (I've checked) and therefore can be separately merged.
 
-diff --git a/pkgs/by-name/ku/kurve/package.nix b/pkgs/by-name/ku/kurve/package.nix
-index b5476ae59c9a..36af7658bd19 100644
---- a/pkgs/by-name/ku/kurve/package.nix
-+++ b/pkgs/by-name/ku/kurve/package.nix
-@@ -13,14 +13,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kurve";
--  version = "3.5.0";
-+  version = "3.5.1";
-   dontWrapQtApps = true;
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "kurve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gzL99vDDEbs37uNW4Z1fUTwmq7UqwZsxYk6wljNt8G0=";
-+    hash = "sha256-EEOKf/0Ti/PyhxUs4n56jRvDFBLVwsZx2icO5PzBIrQ=";
-   };
- 
-   installPhase = ''
+At this point, we're only waiting on someone to merge said PRs, which usually takes a while, and opening another one isn't likely to solve that. Instead, pinging reviewers (ideally with merge access) would probably be better for getting those merged faster.
+
+This said, since they have been opened first and are still in a working/merge-able state, I'm re-opening those PRs and closing this one.
