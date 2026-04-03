@@ -1,19 +1,24 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-vpn-cli: 0.1.6 -> 0.1.9, python3Packages.proton-vpn-api-core: 4.16.0 -> 4.18.0
-Date: Fri, 03 Apr 2026 18:48:39 +0000
-Message-ID: <503122.r4056842254@nixpkgs.nixlore.dev>
-In-Reply-To: <503122@nixpkgs.nixlore.dev>
-References: <503122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrizer: 0.4 -> 0.5
+Date: Fri, 03 Apr 2026 19:48:26 +0000
+Message-ID: <503497.c4184952450@nixpkgs.nixlore.dev>
+In-Reply-To: <503497@nixpkgs.nixlore.dev>
+References: <503497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503122#pullrequestreview-4056842254
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503497#issuecomment-4184952450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Tested working.
-
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-503497-to-release-25.11 origin/release-25.11
+cd .worktree/backport-503497-to-release-25.11
+git switch --create backport-503497-to-release-25.11
+git cherry-pick -x 2938c54e21f89a824f8626bd3f9489ebd0d6960c
+```
