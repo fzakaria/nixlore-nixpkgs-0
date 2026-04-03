@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.neocd: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
-Date: Fri, 03 Apr 2026 20:00:24 +0000
-Message-ID: <506385.patch.3d3dd2dc8f5f@nixpkgs.nixlore.dev>
-In-Reply-To: <506385@nixpkgs.nixlore.dev>
-References: <506385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mapnik:_4.2.1_=E2=86=92_4.2.2?=
+Date: Fri, 03 Apr 2026 20:03:08 +0000
+Message-ID: <506386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506385/commits/3d3dd2dc8f5fbc21df791b6314f5f749fd4bff4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506386
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/neocd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/mapnik/mapnik/releases/tag/v4.2.2
 
-diff --git a/pkgs/applications/emulators/libretro/cores/neocd.nix b/pkgs/applications/emulators/libretro/cores/neocd.nix
-index 55fce9c5e269..fef03cb990f8 100644
---- a/pkgs/applications/emulators/libretro/cores/neocd.nix
-+++ b/pkgs/applications/emulators/libretro/cores/neocd.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "neocd";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "neocd_libretro";
--    rev = "5eca2c8fd567b5261251c65ecafa8cf5b179d1d2";
--    hash = "sha256-72tmPCb7AXsamaQsMAPiYpgDR8DER2GTz4hcbN8wy7g=";
-+    rev = "9216ca226f24e01e77fc2670035e97da154f3de4";
-+    hash = "sha256-Mq9UOuPwmG2Di68jWUgCbBvG3jUCEMON8Kfly/aCdH4=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506386
+base-commit: 4921e849bfa4e61b54b8275dd31e6b8a03505408
