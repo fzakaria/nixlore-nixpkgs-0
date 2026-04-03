@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.relation-algebra: enable for Rocq 9.1
-Date: Fri, 03 Apr 2026 14:08:13 +0000
-Message-ID: <506296.merged.1775225293@nixpkgs.nixlore.dev>
-In-Reply-To: <506296@nixpkgs.nixlore.dev>
-References: <506296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbutler: 0.18.8 -> 0.19.7
+Date: Fri, 03 Apr 2026 14:10:37 +0000
+Message-ID: <506283.c4183639993@nixpkgs.nixlore.dev>
+In-Reply-To: <506283@nixpkgs.nixlore.dev>
+References: <506283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506296
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506283#issuecomment-4183639993
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cce2415f39a7845cf97c823e7135f44f4eff809.
+There is one of mine here (#499189) that I will probably update to 0.19.7 later today :D
