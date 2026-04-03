@@ -1,17 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
-Date: Fri, 03 Apr 2026 09:37:27 +0000
-Message-ID: <504293.c4182748789@nixpkgs.nixlore.dev>
-In-Reply-To: <504293@nixpkgs.nixlore.dev>
-References: <504293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: support old CPUs for 2.4.0+
+Date: Fri, 03 Apr 2026 11:45:32 +0000
+Message-ID: <504426.merged.1775216732@nixpkgs.nixlore.dev>
+In-Reply-To: <504426@nixpkgs.nixlore.dev>
+References: <504426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#issuecomment-4182748789
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504426
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chuangzhu @adamcstephens I patched with [their open merge request](https://github.com/processone/ejabberd/pull/4558) to make Bootstrap optional (+ removing jQuery <3). This means users can opt out of the heft of the npm ecosystem if desired.
-
-What I mostly need help with: what is the default? `withBootstrap ? true` or `withBootstarp ? false`?
+Merged into staging as dfbb9277c7d47c495e5c9ced1b75206ee43a244f.
