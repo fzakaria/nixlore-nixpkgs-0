@@ -1,61 +1,35 @@
-From: "Philip Johansson" <philip@phlipphlop.me>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbit-manage: 4.6.5 -> 4.7.0
-Date: Fri, 03 Apr 2026 18:05:42 +0000
-Message-ID: <506357.patch.49e1c9c9a4d9@nixpkgs.nixlore.dev>
-In-Reply-To: <506357@nixpkgs.nixlore.dev>
-References: <506357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] contracts: init
+Date: Fri, 03 Apr 2026 18:06:47 +0000
+Message-ID: <506343.c4184577885@nixpkgs.nixlore.dev>
+In-Reply-To: <506343@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506357/commits/49e1c9c9a4d9f686068ba50f73765e030de42c93
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4184577885
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qbit-manage/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qb/qbit-manage/package.nix b/pkgs/by-name/qb/qbit-manage/package.nix
-index e3dc8f09d75f..13cf1324639e 100644
---- a/pkgs/by-name/qb/qbit-manage/package.nix
-+++ b/pkgs/by-name/qb/qbit-manage/package.nix
-@@ -8,22 +8,20 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "qbit-manage";
--  version = "4.6.5";
-+  version = "4.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "StuffAnThings";
-     repo = "qbit_manage";
-     tag = "v${version}";
--    hash = "sha256-JCsbf2mPRhs7Mbekl946G/y/CSNSSvQBLvlwVy/Avcg=";
-+    hash = "sha256-cPN4GhB7TuhiGau8Nb9hVNubF6fppyS2tuFGJ+spPaI=";
-   };
- 
-   pyproject = true;
-   build-system = [ python3Packages.setuptools ];
- 
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "==" ">=" \
--      --replace "bencodepy" "bencode.py"
-+    substituteInPlace pyproject.toml --replace "==" ">="
-   '';
- 
-   dependencies = with python3Packages; [
-@@ -43,10 +41,9 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "croniter"
-     "fastapi"
--    "gitpython"
--    "humanize"
--    "ruamel.yaml"
-+    "requests"
-     "uvicorn"
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506343`
+Commit: `1c0ed60bc297e2b47d301aa64a401dcf55ea4c37`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- extra-container
+- nixos-container
+- nixpkgs-manual
+- tests.lib-tests
