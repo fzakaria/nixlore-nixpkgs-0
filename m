@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-stack-client: 0.5.2 -> 0.7.1
-Date: Fri, 03 Apr 2026 11:30:49 +0000
-Message-ID: <506279.patch.6b8fc58aa89e@nixpkgs.nixlore.dev>
-In-Reply-To: <506279@nixpkgs.nixlore.dev>
-References: <506279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.freebox-api: 1.3.0 -> 1.3.1
+Date: Fri, 03 Apr 2026 11:32:15 +0000
+Message-ID: <506232.merged.1775215935@nixpkgs.nixlore.dev>
+In-Reply-To: <506232@nixpkgs.nixlore.dev>
+References: <506232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506279/commits/6b8fc58aa89ec86f5a858f7e7b31d2702e323263
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/llama-stack-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-stack-client/default.nix b/pkgs/development/python-modules/llama-stack-client/default.nix
-index fd48c66185cc..b1afb70f3bec 100644
---- a/pkgs/development/python-modules/llama-stack-client/default.nix
-+++ b/pkgs/development/python-modules/llama-stack-client/default.nix
-@@ -32,13 +32,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-stack-client";
--  version = "0.5.2";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_stack_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-F8G7rZD3aZ2k6zyuJW6II8qk0r6UVRKkXIxviauJnyg=";
-+    hash = "sha256-kNipBRnLPvZEvORWbGp1IYT9ablgxXm0GIbXD+R8tE8=";
-   };
- 
-   postPatch = ''
+Merged into master as 3d2dbab7381ad7f0dbf5920e124be3ecc8b2b659.
