@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencloud: 5.2.0 -> 6.0.0
-Date: Fri, 03 Apr 2026 19:11:03 +0000
-Message-ID: <506372.patch.81435ef0d7b2@nixpkgs.nixlore.dev>
-In-Reply-To: <506372@nixpkgs.nixlore.dev>
-References: <506372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604021 -> 0.1.202604031
+Date: Fri, 03 Apr 2026 19:11:58 +0000
+Message-ID: <506276.c4184823384@nixpkgs.nixlore.dev>
+In-Reply-To: <506276@nixpkgs.nixlore.dev>
+References: <506276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506372/commits/81435ef0d7b2f0dc807662b950a6ceb2c4b8fbcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506276#issuecomment-4184823384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index 63bd38b4a70c..2c2a275f56ac 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "opencloud";
--  version = "5.2.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lycqekiYAkNABl8144W8ZdUjAruc5OKp6c3FUSrLvOw=";
-+    hash = "sha256-PWXO4lrNWHr9Yqexv4lTzAvLwnabRv4oP/CAjpdTezg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506276`
+Commit: `acd5222efc861b21a1a9d039f3895b68b0745582`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
