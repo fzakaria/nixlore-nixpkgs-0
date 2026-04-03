@@ -1,46 +1,15 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] stash: keep `jwtSecretKeyFile` and `sessionStoreKeyFile` as aliases
-Date: Fri, 03 Apr 2026 16:53:31 +0000
-Message-ID: <506343.patch.a7e48c513dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <506343@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 2.0.48 -> 2.0.49
+Date: Fri, 03 Apr 2026 16:53:32 +0000
+Message-ID: <506339.merged.1775235212@nixpkgs.nixlore.dev>
+In-Reply-To: <506339@nixpkgs.nixlore.dev>
+References: <506339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/a7e48c513dd268a8c334a5ac13cd57048a3e08e0
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506339
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The contract change renamed these options to `jwtSecretKey` and
-`sessionStoreKey`. Without an alias, configurations that set the old
-names fail to evaluate. Add `mkRenamedOptionModule` for both.
-
-Assisted-by: Claude:claude-opus-5-5
-Claude-Session: https://claude.ai/code/session_01C1cyFmsXJdW4oEaqPAdXBz
----
- nixos/modules/services/web-apps/stash.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index 7726c2e71d04..01fb29916f33 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -436,6 +436,17 @@ in
-     maintainers = with lib.maintainers; [ DrakeTDL ];
-   };
- 
-+  imports = [
-+    (lib.mkRenamedOptionModule
-+      [ "services" "stash" "jwtSecretKeyFile" ]
-+      [ "services" "stash" "jwtSecretKey" ]
-+    )
-+    (lib.mkRenamedOptionModule
-+      [ "services" "stash" "sessionStoreKeyFile" ]
-+      [ "services" "stash" "sessionStoreKey" ]
-+    )
-+  ];
-+
-   options = {
-     services.stash = {
-       enable = mkEnableOption "stash";
+Merged into staging as 7bb20b1a1f28316cdc774be8d261ee0912f5b184.
