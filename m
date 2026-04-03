@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: dont change permissions on MusicFolder
-Date: Fri, 03 Apr 2026 09:57:40 +0000
-Message-ID: <502478.c4182812167@nixpkgs.nixlore.dev>
-In-Reply-To: <502478@nixpkgs.nixlore.dev>
-References: <502478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.8 -> 3.94.1
+Date: Fri, 03 Apr 2026 11:52:25 +0000
+Message-ID: <502470.r4055416010@nixpkgs.nixlore.dev>
+In-Reply-To: <502470@nixpkgs.nixlore.dev>
+References: <502470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502478#issuecomment-4182812167
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502470#pullrequestreview-4055416010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it doesn't change the permissions of the music library path configured via `cfg.settings.MusicFolder` anymore only music dir of navidrome itself which i dont juse
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
