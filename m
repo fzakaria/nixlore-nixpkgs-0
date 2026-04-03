@@ -1,56 +1,49 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.22.4 -> 0.22.5
-Date: Fri, 03 Apr 2026 15:10:08 +0000
-Message-ID: <506313.c4183880405@nixpkgs.nixlore.dev>
-In-Reply-To: <506313@nixpkgs.nixlore.dev>
-References: <506313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skorch: enable python 3.13
+Date: Fri, 03 Apr 2026 15:10:24 +0000
+Message-ID: <506321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506313#issuecomment-4183880405
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506321
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Remove restrictions for python 3.13, the patch already exists in skorch version : 1.3.1 and 1.3.0
+Ref: https://github.com/skorch-dev/skorch/pull/1121
 
-Command: `nixpkgs-review pr 506313`
-Commit: `516a9dd3dd0244f70657294cf67f4490ae08a7a1`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- postgresql15Packages.pg_search
-- postgresql16Packages.pg_search
-- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
-- postgresql18Packages.pg_search
-
----
-
-Error logs: `x86_64-linux`
-
-postgresql15Packages.pg_search
-<pre>    16: std::thread::local::LocalKey&lt;T&gt;::with
-    17: tokio::runtime::context::set_scheduler
-    18: tokio::runtime::scheduler::current_thread::CoreGuard::enter
-    19: tokio::runtime::scheduler::current_thread::CoreGuard::block_on
-    20: tokio::runtime::scheduler::current_thread::CurrentThread::block_on::{{closure}}
-    21: tokio::runtime::context::runtime::enter_runtime
-    22: tokio::runtime::scheduler::current_thread::CurrentThread::block_on
-    23: tokio::runtime::runtime::Runtime::block_on_inner
-    24: tokio::runtime::runtime::Runtime::block_on
-    25: build_script_build::main
-    26: core::ops::function::FnOnce::call_once
-    27: std::sys::backtrace::__rust_begin_short_backtrace
-    28: std::rt::lang_start::{{closure}}
-    29: std::rt::lang_start_internal
-    30: std::rt::lang_start
-    31: main
-    32: __libc_start_call_main
-    33: __libc_start_main_alias_2
-    34: _start }
-warning: build failed, waiting for other jobs to finish...</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/506321
+base-commit: d246c5c7d7f9e7577fbcaef3b60d02f295f0610b
