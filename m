@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Fri, 03 Apr 2026 05:04:45 +0000
-Message-ID: <504934.rc3031455316@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 05:05:01 +0000
+Message-ID: <504934.rc3031455822@nixpkgs.nixlore.dev>
 In-Reply-To: <504934.patch.10b7e08b1530@nixpkgs.nixlore.dev>
 References: <504934@nixpkgs.nixlore.dev> <504934.patch.10b7e08b1530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3031455316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3031455822
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/eu/euro-office-documentserver/package.nix b/pkgs/by-name/eu/euro-office-documentserver/package.nix
 > @@ -0,0 +1,237 @@
 > [...]
-> +      --images=$out/images \
-> +      --selection=$out/converter/font_selection.bin \
-> +      --output-web=$out/fonts \
-> +      --use-system=true
+> +        <dictionaries>${x2t.components.dictionaries}</dictionaries>
+> +      </Settings>
+> +    EOF
 > +
-> +    mkdir -p $out/bin
-> +    cp ${x2t}/bin/x2t $out/bin
-> +    cat >$out/bin/DoctRenderer.config <<EOF
+> +    echo Generating presentation themes
+> +    # creates temporary files next to sources...
+> +    mkdir working
+> +    cp ${x2t.components.sdkjs}/slide/themes/src/* working
 
-Why is a config file in `$out/bin`?
+```suggestion
+    ln -s ${x2t.components.sdkjs}/slide/themes/src/* working
+```
