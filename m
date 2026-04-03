@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Thu, 02 Apr 2026 13:00:29 +0000
-Message-ID: <477665.merged.1775134829@nixpkgs.nixlore.dev>
-In-Reply-To: <477665@nixpkgs.nixlore.dev>
-References: <477665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citations: 0.8.0 -> 0.9.0
+Date: Fri, 03 Apr 2026 13:07:26 +0000
+Message-ID: <477755.c4183405287@nixpkgs.nixlore.dev>
+In-Reply-To: <477755@nixpkgs.nixlore.dev>
+References: <477755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477755#issuecomment-4183405287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0b5b285719f5be1a83d6f0c07e414360114feed.
+Successfully created backport PR for `release-25.11`:
+- #506301
