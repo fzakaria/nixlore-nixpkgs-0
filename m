@@ -1,15 +1,23 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Nix fetcher fetchFromHuggingFace
-Date: Fri, 03 Apr 2026 17:39:33 +0000
-Message-ID: <506302.c4184437804@nixpkgs.nixlore.dev>
-In-Reply-To: <506302@nixpkgs.nixlore.dev>
-References: <506302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 11.1.0 -> 11.2.1
+Date: Fri, 03 Apr 2026 17:40:41 +0000
+Message-ID: <506238.c4184442037@nixpkgs.nixlore.dev>
+In-Reply-To: <506238@nixpkgs.nixlore.dev>
+References: <506238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506302#issuecomment-4184437804
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506238#issuecomment-4184442037
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In another test for `python3Packages.unsloth`, I did not use the wrapper and injected the path to the model instead: https://github.com/hoh/nixpkgs/commit/2d9e82799ae9e08feb58a58acac113c49f0126cc#diff-6d66035f7efd6110efe7829a298ea61811346dfdd1cc62b68295b36fb0b651afR38-R57
+The passthru tests don't run cleanly for me, on x86_64-linux
+
+```
+# nix-build -A limine.passthru.tests
+building '/nix/store/l8fxs445if8fns6b80q0qymqx0jv4zc4-Python-3.13.12.tar.xz.drv'...
+error: hash mismatch in fixed-output derivation '/nix/store/l8fxs445if8fns6b80q0qymqx0jv4zc4-Python-3.13.12.tar.xz.drv':
+         specified: sha256-rygs1TSjNE/fGJrHxuSHo9y9fKI+3eSj0BLFrpnFTBg=
+            got:    sha256-KoTNMd2Njqiq/3XeZvwbSwEn3VeZqlCmSumjE4hbRZM=
+```
