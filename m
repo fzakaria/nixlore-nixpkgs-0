@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meteor-git: 0.30.0 -> 0.31.0
-Date: Fri, 03 Apr 2026 13:43:53 +0000
-Message-ID: <506307.patch.891d9038454d@nixpkgs.nixlore.dev>
-In-Reply-To: <506307@nixpkgs.nixlore.dev>
-References: <506307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coolreader: migrate to by-name, modernize derivation
+Date: Fri, 03 Apr 2026 13:44:20 +0000
+Message-ID: <506308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506307/commits/891d9038454d61566f0cd0ee24f1097206262b5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506308
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meteor-git/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request reorganizes and updates the packaging for the `coolreader` application to use the standardized `by-name` directory structure and modernizes its dependencies on Qt5 libraries. The changes also remove the old package reference from the top-level package list.
 
-diff --git a/pkgs/by-name/me/meteor-git/package.nix b/pkgs/by-name/me/meteor-git/package.nix
-index 72a4c53fe4a7..ef37176b6892 100644
---- a/pkgs/by-name/me/meteor-git/package.nix
-+++ b/pkgs/by-name/me/meteor-git/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "meteor-git";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "stefanlogue";
-     repo = "meteor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oqfJDIT+4n9ySwmN5DoTvAcEY9wmI/bhVSYFHudMwl0=";
-+    hash = "sha256-jX0peeI7vMk5CWcQCaR5pd3Klcragds0p7S4hsadyEM=";
-   };
- 
-   vendorHash = "sha256-jKd/eJwp5SZvTrP3RN7xT7ibAB0PQondGR3RT+HQXIo=";
+**Migration and Dependency Updates:**
+
+* Renamed and moved the `coolreader` package definition from `pkgs/applications/misc/coolreader/default.nix` to `pkgs/by-name/co/coolreader/package.nix`, aligning with the new `by-name` directory structure.
+* Updated dependencies to use `libsForQt5` for `wrapQtAppsHook` and `qttools`, ensuring compatibility with the Nixpkgs Qt5 packaging conventions.
+
+* Changed the GitHub source fetching to use `tag` and `hash` instead of `rev` and `sha256` for clarity and consistency with modern Nixpkgs practices.
+
+**Top-level Package List:**
+
+* Removed the old `coolreader` package reference from `pkgs/top-level/all-packages.nix`, as it is now handled via the new location and conventions.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506308
+base-commit: 5c6966bdd57fe30e8d7c9db0290543700969bcff
