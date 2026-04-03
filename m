@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300065.0 -> 1.300066.0
-Date: Fri, 03 Apr 2026 19:02:17 +0000
-Message-ID: <505989.r4056906039@nixpkgs.nixlore.dev>
-In-Reply-To: <505989@nixpkgs.nixlore.dev>
-References: <505989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: 1.0.6 -> 1.0.7
+Date: Fri, 03 Apr 2026 19:04:02 +0000
+Message-ID: <505999.r4056913922@nixpkgs.nixlore.dev>
+In-Reply-To: <505999@nixpkgs.nixlore.dev>
+References: <505999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505989#pullrequestreview-4056906039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505999#pullrequestreview-4056913922
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
