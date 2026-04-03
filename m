@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scmrepo: 3.6.1 -> 3.6.2
-Date: Fri, 03 Apr 2026 19:39:36 +0000
-Message-ID: <506246.merged.1775245176@nixpkgs.nixlore.dev>
-In-Reply-To: <506246@nixpkgs.nixlore.dev>
-References: <506246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.1.43 -> 2.1.46
+Date: Fri, 03 Apr 2026 19:39:38 +0000
+Message-ID: <506377.c4184921435@nixpkgs.nixlore.dev>
+In-Reply-To: <506377@nixpkgs.nixlore.dev>
+References: <506377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506246
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506377#issuecomment-4184921435
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 093ef0ca4e543e9ebf7994dadbf024f7421c399a.
+@NixOS/nixpkgs-merge-bot merge
