@@ -1,59 +1,59 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "Picnoir" <picnoir@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: make ldac decoding opt-in
-Date: Fri, 03 Apr 2026 06:28:42 +0000
-Message-ID: <506221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: make ldac decoding opt-in
+Date: Fri, 03 Apr 2026 06:28:43 +0000
+Message-ID: <506221.patch.2353f2a8a524@nixpkgs.nixlore.dev>
+In-Reply-To: <506221@nixpkgs.nixlore.dev>
+References: <506221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506221/commits/2353f2a8a524d93eb4746d817382e50521018a09
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 2353f2a8a524d93eb4746d817382e50521018a09
+ldac decoding is a pretty niche use case. The decoding libraries are
+not as good as the encoding ones at best. Dodgy at worst.
 
-    pipewire: make ldac decoding opt-in
+Let's hide that behind a feature flag that is disabled by default.
+Overriding it costs the user a mass rebuild, but I think the use case
+is niche enough to make the tradeoff sensible.
 
-    ldac decoding is a pretty niche use case. The decoding libraries are
-    not as good as the encoding ones at best. Dodgy at worst.
-
-    Let's hide that behind a feature flag that is disabled by default.
-    Overriding it costs the user a mass rebuild, but I think the use case
-    is niche enough to make the tradeoff sensible.
-
-    See https://github.com/NixOS/nixpkgs/pull/502690 for more context.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://github.com/NixOS/nixpkgs/pull/502690 for more context.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506221
-base-commit: 3242e50e7e3df38cabbf2d6b1d4f7d092981eec8
+ pkgs/by-name/pi/pipewire/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+index d1a749dd607f..e6e0d575e300 100644
+--- a/pkgs/by-name/pi/pipewire/package.nix
++++ b/pkgs/by-name/pi/pipewire/package.nix
+@@ -73,6 +73,7 @@
+     x11Support
+     && lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform
+     && lib.meta.availableOn stdenv.hostPlatform ffado,
++  ldacBtDecodeSupport ? false,
+   ffado,
+   libselinux,
+   libebur128,
+@@ -166,10 +167,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional webrtcAudioProcessingSupport webrtc-audio-processing
+   ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
+-  ++ lib.optionals ldacbtSupport [
+-    ldacbt
+-    libldac-dec
+-  ]
++  ++ lib.optional ldacbtSupport ldacbt
++  ++ lib.optional (ldacBtDecodeSupport && ldacbtSupport) libldac-dec
+   ++ lib.optional libcameraSupport libcamera
+   ++ lib.optional zeroconfSupport avahi
+   ++ lib.optional raopSupport openssl
+@@ -238,6 +237,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "bluez5-codec-lc3plus" false)
+     (lib.mesonEnable "bluez5-codec-lc3" bluezSupport)
+     (lib.mesonEnable "bluez5-codec-ldac" (bluezSupport && ldacbtSupport))
++    (lib.mesonEnable "bluez5-codec-ldac-dec" (bluezSupport && ldacbtSupport && ldacBtDecodeSupport))
+     (lib.mesonEnable "opus" true)
+     (lib.mesonOption "sysconfdir" "/etc")
+     (lib.mesonEnable "raop" raopSupport)
