@@ -1,33 +1,42 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coolreader: modernize derivation
-Date: Fri, 03 Apr 2026 13:44:22 +0000
-Message-ID: <506308.patch.a054da4484c2@nixpkgs.nixlore.dev>
-In-Reply-To: <506308@nixpkgs.nixlore.dev>
-References: <506308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.unsloth: 2026.3.8 -> 2026.4.1
+Date: Fri, 03 Apr 2026 13:46:22 +0000
+Message-ID: <506250.c4183547706@nixpkgs.nixlore.dev>
+In-Reply-To: <506250@nixpkgs.nixlore.dev>
+References: <506250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506308/commits/a054da4484c2dfad71636bfa948a4330ff70dbcb
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250#issuecomment-4183547706
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coolreader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/coolreader/package.nix b/pkgs/by-name/co/coolreader/package.nix
-index fdf9bce196c8..8b15cb75533c 100644
---- a/pkgs/by-name/co/coolreader/package.nix
-+++ b/pkgs/by-name/co/coolreader/package.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "buggins";
-     repo = "coolreader";
--    rev = "cr${finalAttrs.version}";
--    sha256 = "sha256-RgVEOaNBaEuPBC75B8PdCkbqMvEzNmnEYmiI1ny/WFQ=";
-+    tag = "cr${finalAttrs.version}";
-+    hash = "sha256-RgVEOaNBaEuPBC75B8PdCkbqMvEzNmnEYmiI1ny/WFQ=";
-   };
- 
-   patches = [ ./cmake_policy_version_3_5.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506250`
+Commit: `4abcd3f0e7e9da212a5b6bb245a4a68a02adf55a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python313Packages.torchtitan
+- python313Packages.torchtitan.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+- python313Packages.tyro
+- python313Packages.tyro.dist
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth-zoo.dist
+- python313Packages.unsloth.dist
+- python314Packages.torchtitan
+- python314Packages.torchtitan.dist
+- python314Packages.trl
+- python314Packages.trl.dist
+- python314Packages.tyro
+- python314Packages.tyro.dist
