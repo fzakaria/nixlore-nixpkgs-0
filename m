@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types: add types.option
-Date: Fri, 03 Apr 2026 13:55:41 +0000
-Message-ID: <499945.c4183580506@nixpkgs.nixlore.dev>
-In-Reply-To: <499945@nixpkgs.nixlore.dev>
-References: <499945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] collision: 3.11.0 -> 3.14.0
+Date: Fri, 03 Apr 2026 14:41:37 +0000
+Message-ID: <499774.merged.1775227297@nixpkgs.nixlore.dev>
+In-Reply-To: <499774@nixpkgs.nixlore.dev>
+References: <499774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499945#issuecomment-4183580506
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499774
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why a `deferredModule` is not sufficient? Encapsulating one or more options into a deferredModule, importing it along, where you need it?
+Merged into release-25.11 as 851b7c2e1d2616026ab596f58428679391095d7d.
