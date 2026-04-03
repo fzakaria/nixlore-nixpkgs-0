@@ -1,17 +1,60 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "ZzenlD" <ZzenlD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.145.0 -> 4.0.0
-Date: Fri, 03 Apr 2026 09:55:25 +0000
-Message-ID: <506176.r4055085900@nixpkgs.nixlore.dev>
-In-Reply-To: <506176@nixpkgs.nixlore.dev>
-References: <506176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_devpod-desktop_0.6.15_=E2=86=92_0.18.0?=
+Date: Fri, 03 Apr 2026 09:57:47 +0000
+Message-ID: <506253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506176#pullrequestreview-4055085900
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506253
+X-GitHub-Login: ZzenlD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+- Stable (25.11)
+
+### Package name
+
+devpod-desktop
+
+### Upstream version
+
+0.18.0
+
+### Nixpkgs version
+
+0.6.15
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+As explained in this [issue](https://github.com/loft-sh/devpod/issues/1946), the DevPod repository is no longer being maintained, therefore, [this](https://github.com/skevetter/devpod) fork has been created to continue maintaining it and providing updates. 
+
+### Notify maintainers
+
+@TomaSajt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/506253
