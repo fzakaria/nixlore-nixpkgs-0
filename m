@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-scala: 0.24.0 -> 0.25.0
-Date: Thu, 02 Apr 2026 15:13:35 +0000
-Message-ID: <499229.merged.1775142815@nixpkgs.nixlore.dev>
-In-Reply-To: <499229@nixpkgs.nixlore.dev>
-References: <499229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rwpspread: 0.5.0 -> 0.5.1
+Date: Fri, 03 Apr 2026 04:05:52 +0000
+Message-ID: <499197.r4054168122@nixpkgs.nixlore.dev>
+In-Reply-To: <499197@nixpkgs.nixlore.dev>
+References: <499197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499229
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499197#pullrequestreview-4054168122
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 884074d72eb94e3431c1f41b9bf6624a9508c46d.
+Approved.
+
+Reviewed-by: fsnkty <fsnkty@users.noreply.github.com>
