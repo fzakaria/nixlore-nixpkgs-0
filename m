@@ -1,23 +1,17 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "luna-the-tuna" <luna-the-tuna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.7.4 -> 2.7.9
-Date: Fri, 03 Apr 2026 11:19:31 +0000
-Message-ID: <504701.rc3032490234@nixpkgs.nixlore.dev>
-In-Reply-To: <504701.rc3031514055@nixpkgs.nixlore.dev>
-References: <504701@nixpkgs.nixlore.dev> <504701.rc3031514055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.7.0 -> 4.8.0
+Date: Fri, 03 Apr 2026 11:24:29 +0000
+Message-ID: <504749.c4183074818@nixpkgs.nixlore.dev>
+In-Reply-To: <504749@nixpkgs.nixlore.dev>
+References: <504749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504701#discussion_r3032490234
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504749#issuecomment-4183074818
+X-GitHub-Login: luna-the-tuna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/fetchers.nix b/pkgs/by-name/de/deno/fetchers.nix
-> @@ -11,7 +11,7 @@
->      args:
->      fetchurl {
->        name = "librusty_v8-${args.version}";
-> -      url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_release_${stdenv.hostPlatform.rust.rustcTarget}.a.gz";
-> +      url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_simdutf_release_${stdenv.hostPlatform.rust.rustcTarget}.a.gz";
+> It probably closes #486887
 
-Thanks for spotting, fixed!
+It does indeed close that issue, yes. It was actually already resolved by #496977 but I didn't realize that issue existed at the time.
