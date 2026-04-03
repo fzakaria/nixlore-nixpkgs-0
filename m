@@ -1,179 +1,135 @@
 From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.unsloth-zoo: 2026.3.4 -> 2026.4.2
-Date: Fri, 03 Apr 2026 09:44:00 +0000
-Message-ID: <506250.patch.4261ff373704@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.unsloth: 2026.3.8 -> 2026.4.1
+Date: Fri, 03 Apr 2026 09:44:01 +0000
+Message-ID: <506250.patch.df5ff49c7152@nixpkgs.nixlore.dev>
 In-Reply-To: <506250@nixpkgs.nixlore.dev>
 References: <506250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250/commits/4261ff373704e61d6730b9c5509141c8cbf007b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250/commits/df5ff49c7152782bc395f117583ef9f1a5904756
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pypi.org/project/unsloth-zoo/2026.4.2/
+https://github.com/unslothai/unsloth/releases/tag/2026.4.1
 
-Update the declared runtime dependencies to match the new upstream
-metadata, narrow the relaxed dependency bounds to the ones still needed
-in nixpkgs, keep only the patch hunk that removes the hard runtime
-requirement on unsloth, correct the package license metadata to
-LGPL-3.0-or-later, disable the import check because importing
-unsloth_zoo now touches torch.cuda and queries device memory at import
-time, and add a GPU-only passthru smoke test for that import path.
+Propagate the hoh packaging cleanup that strips the AGPL-only CLI and
+Studio sources from the Apache-licensed Python package, remove the
+corresponding runtime-only dependencies, and add the cuda passthru alias
+expected by the top-level test.
 ---
- .../python-modules/unsloth-zoo/default.nix    | 59 +++++++++++++++----
- .../unsloth-zoo/dont-require-unsloth.patch    | 14 -----
- 2 files changed, 49 insertions(+), 24 deletions(-)
+ .../python-modules/unsloth/default.nix        | 50 ++++++++++++++++---
+ 1 file changed, 44 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-index ef2be47691bf..810628911f66 100644
---- a/pkgs/development/python-modules/unsloth-zoo/default.nix
-+++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
-@@ -11,30 +11,42 @@
-   accelerate,
-   cut-cross-entropy,
-   datasets,
-+  filelock,
-   hf-transfer,
-   huggingface-hub,
-   msgspec,
-+  numpy,
+diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+index 657f2bbf1a20..07447392d21f 100644
+--- a/pkgs/development/python-modules/unsloth/default.nix
++++ b/pkgs/development/python-modules/unsloth/default.nix
+@@ -11,6 +11,7 @@
+   bitsandbytes,
+   numpy,
    packaging,
-   peft,
-+  pillow,
-+  protobuf,
-   psutil,
-+  regex,
-   sentencepiece,
++  psutil,
    torch,
-+  torchao,
-+  triton,
-   tqdm,
-   transformers,
-   trl,
-   tyro,
-+  typing-extensions,
-+
-+  # tests
-+  cudaPackages,
-+  python,
- }:
+   unsloth-zoo,
+   xformers,
+@@ -53,16 +54,40 @@ in
  
  buildPythonPackage (finalAttrs: {
-   pname = "unsloth-zoo";
--  version = "2026.3.4";
-+  version = "2026.4.2";
+   pname = "unsloth";
+-  version = "2026.3.8";
++  version = "2026.4.1";
    pyproject = true;
  
-   # no tags on GitHub
+   # Tags on the GitHub repo don't match
    src = fetchPypi {
-     pname = "unsloth_zoo";
+     pname = "unsloth";
      inherit (finalAttrs) version;
--    hash = "sha256-24w8UV5cLG5XWrU73xfmg+Jk32zl+QSPdqXLzMtmP1E=";
-+    hash = "sha256-l0OTaZjPrNnrxVYIfZcf6pYr1tJS9EGj+iguU6S+D28=";
+-    hash = "sha256-2HXsaYhsMxNEm6ctKDZDrA9MY/fUKhAo0EPYC5RwBNc=";
++    hash = "sha256-RGpVxrcFzKbHxV7o0/OYaADo/Pqxx/c+FaxcV05gHGU=";
    };
  
-   postPatch = ''
-@@ -47,14 +59,11 @@ buildPythonPackage (finalAttrs: {
-         "setuptools-scm"
-   '';
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'requires = ["setuptools==80.9.0", "setuptools-scm==9.2.0"]' \
++                     'requires = ["setuptools", "setuptools-scm"]'
++
++    # Upstream's datasets guard says only 4.4.0 and 4.4.1 recurse, but the
++    # current check blocks the whole 4.4.0 .. 4.5.0 range. Narrow it to the
++    # versions the upstream comment actually calls out.
++    substituteInPlace unsloth/import_fixes.py \
++      --replace-fail 'if (datasets_version <= Version("4.5.0")) and (' \
++                     'if (datasets_version <= Version("4.4.1")) and ('
++
++    # Strip AGPL-licensed CLI, Studio, and grouped-GEMM sources from the
++    # Apache-licensed Python package.
++    rm -rf \
++      unsloth_cli \
++      studio \
++      unsloth/kernels/moe \
++      COPYING
++
++    # Drop the entry point after removing the CLI package above.
++    sed -i '/^\[project\.scripts\]/,/^$/d' pyproject.toml
++  '';
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -72,6 +97,7 @@ buildPythonPackage (finalAttrs: {
+     bitsandbytes
+     numpy
+     packaging
++    psutil
+     torch
+     unsloth-zoo
+     xformers
+@@ -90,8 +116,7 @@ buildPythonPackage (finalAttrs: {
+     torchvision
+   ];
  
 -  # pyproject.toml requires an obsolete version of protobuf,
 -  # but it is not used.
--  # Upstream issue: https://github.com/unslothai/unsloth-zoo/pull/68
-+  # Upstream constrains datasets/torch more tightly than the versions
-+  # currently shipped in nixpkgs, but the package still builds and works with
-+  # the newer dependency set here.
++  # pyproject.toml pins obsolete versions for several runtime deps.
+   # Upstream issue: https://github.com/unslothai/unsloth-zoo/pull/68
    pythonRelaxDeps = [
      "datasets"
--    "protobuf"
--    "transformers"
--    "trl"
+@@ -100,6 +125,17 @@ buildPythonPackage (finalAttrs: {
      "torch"
    ];
  
-@@ -72,29 +81,59 @@ buildPythonPackage (finalAttrs: {
-     accelerate
-     cut-cross-entropy
-     datasets
-+    filelock
-     hf-transfer
-     huggingface-hub
-     msgspec
-+    numpy
-     packaging
-     peft
-+    pillow
-+    protobuf
-     psutil
-+    regex
-     sentencepiece
-     torch
-+    torchao
-+    triton
-     tqdm
-     transformers
-     trl
-     tyro
-+    typing-extensions
-   ];
- 
-   # No tests
++  # Upstream currently lists CLI/studio dependencies as runtime requirements,
++  # but they are not part of the packaged library here.
++  pythonRemoveDeps = [
++    "tyro"
++    "wheel"
++    "typer"
++    "pydantic"
++    "pyyaml"
++    "nest-asyncio"
++  ];
++
+   # The source repository contains no test
    doCheck = false;
  
--  pythonImportsCheck = [ "unsloth_zoo" ];
-+  # Importing touches torch.cuda at module import time and queries GPU memory.
-+  dontUsePythonImportsCheck = true;
+@@ -107,8 +143,8 @@ buildPythonPackage (finalAttrs: {
+   # NotImplementedError: Unsloth: No NVIDIA GPU found? Unsloth currently only supports GPUs!
+   dontUsePythonImportsCheck = true;
+ 
+-  passthru.tests = {
+-    qlora-train-and-merge =
++  passthru.tests = rec {
++    cuda =
+       # FIXME: Replace python3.pkgs with python3Packages once possible, as to unbeak splicing.
+       # Cf. https://github.com/NixOS/nixpkgs/pull/394838#issuecomment-3319287038
+       cudaPackages.writeGpuTestPython.override { python3Packages = python.pkgs; }
+@@ -135,6 +171,8 @@ buildPythonPackage (finalAttrs: {
+               run_name="__main__"
+           )
+         '';
 +
-+  # Cover the import path on GPU-enabled runners instead of pure builders.
-+  passthru.gpuCheck =
-+    (cudaPackages.writeGpuTestPython.override { python3Packages = python.pkgs; }
-+      {
-+        libraries = ps: [ ps.unsloth-zoo ];
-+      }
-+      ''
-+        import torch
-+
-+        assert torch.cuda.is_available(), "CUDA is not available"
-+        assert torch.ones(1, device="cuda").is_cuda
-+
-+        import unsloth_zoo  # noqa: F401
-+        from unsloth_zoo.device_type import DEVICE_COUNT, DEVICE_TYPE
-+
-+        assert DEVICE_TYPE == "cuda", DEVICE_TYPE
-+        assert DEVICE_COUNT > 0, DEVICE_COUNT
-+        print(f"Unsloth Zoo detected {DEVICE_COUNT} CUDA device(s)")
-+      ''
-+    ).gpuCheck;
++    qlora-train-and-merge = cuda;
+   };
  
    meta = {
-     description = "Utils for Unsloth";
-     homepage = "https://github.com/unslothai/unsloth_zoo";
--    license = lib.licenses.mit;
-+    license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ hoh ];
-   };
- })
-diff --git a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-index b5f7c9d8ddd7..7716354de65f 100644
---- a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-+++ b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-@@ -21,17 +21,3 @@ index 8c4404c..dc1666f 100644
-  try:
-      print("🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.")
-  except:
--diff --git a/unsloth_zoo/device_type.py b/unsloth_zoo/device_type.py
--index 11136fb..8f8dafc 100644
----- a/unsloth_zoo/device_type.py
--+++ b/unsloth_zoo/device_type.py
--@@ -209,6 +209,9 @@ def get_device_type():
--         return "cuda"
--     elif hasattr(torch, "xpu") and torch.xpu.is_available():
--         return "xpu"
--+    else:
--+        # Allow import during tests
--+        return None
--     # Check torch.accelerator
--     if hasattr(torch, "accelerator"):
--         if not torch.accelerator.is_available():
