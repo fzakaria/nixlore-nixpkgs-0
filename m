@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mudmaster556" <mudmaster556@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenwallet: 4.1.0 -> 4.2.4
-Date: Fri, 03 Apr 2026 21:02:57 +0000
-Message-ID: <506403.patch.f64e43e4ad1c@nixpkgs.nixlore.dev>
-In-Reply-To: <506403@nixpkgs.nixlore.dev>
-References: <506403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asphalt: init at 2.0.2
+Date: Fri, 03 Apr 2026 21:04:14 +0000
+Message-ID: <506404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506403/commits/f64e43e4ad1c54b9d6a696c97bf39d33c7c1fa88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404
+X-GitHub-Login: mudmaster556
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenwallet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds `asphalt`, a CLI tool for uploading and referencing Roblox assets in code.
 
-diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
-index cdc445321b4d..e5ae525aeb0c 100644
---- a/pkgs/by-name/ei/eigenwallet/package.nix
-+++ b/pkgs/by-name/ei/eigenwallet/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eigenwallet";
--  version = "4.1.0";
-+  version = "4.2.4";
- 
-   src = fetchurl {
-     url = "https://github.com/eigenwallet/core/releases/download/${finalAttrs.version}/eigenwallet_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-zUVsw4tEzM1xIKzwn/moaRKpwqFAvcl1jHb8EpfNLuQ=";
-+    hash = "sha256-2AZJ8YSRxnlWtEkG8X9Zxt+xC/2YkTGg3kDorDjQYxY=";
-   };
- 
-   nativeBuildInputs = [
+Homepage: https://github.com/jackTabsCode/asphalt
+
+I packaged upstream version `2.0.0-rc.5` and verified that it builds and runs correctly on:
+- aarch64-darwin
+- x86_64-linux
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Note:
+- upstream `2.0.0-rc.5` is the latest available release
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506404
+base-commit: a4caed96e39d0a66d9358029e6951829fe088d33
