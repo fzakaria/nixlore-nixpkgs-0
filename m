@@ -1,16 +1,17 @@
-From: "0xgsvs" <0xgsvs@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anchor: 0.31.1 -> 1.0.0
-Date: Fri, 03 Apr 2026 19:47:37 +0000
-Message-ID: <506378.c4184949533@nixpkgs.nixlore.dev>
-In-Reply-To: <506378@nixpkgs.nixlore.dev>
-References: <506378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosage-tracker: 2.1.4 -> 2.1.5
+Date: Fri, 03 Apr 2026 19:47:49 +0000
+Message-ID: <506167.r4057060459@nixpkgs.nixlore.dev>
+In-Reply-To: <506167@nixpkgs.nixlore.dev>
+References: <506167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506378#issuecomment-4184949533
-X-GitHub-Login: 0xgsvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506167#pullrequestreview-4057060459
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada could you please review this change. 
-there is a similar pr #464324 but outdated , I talked to the author of that pr you can drop/close that pr in favor of this one. Do let me know if there is anything need to be changed. Thanks.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
