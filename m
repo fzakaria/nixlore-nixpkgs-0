@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdarr-node: Missing CCExtractor
-Date: Fri, 03 Apr 2026 11:19:00 +0000
-Message-ID: <505669.c4183060095@nixpkgs.nixlore.dev>
-In-Reply-To: <505669@nixpkgs.nixlore.dev>
-References: <505669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: 1.36.5 dependencies hash update
+Date: Fri, 03 Apr 2026 11:21:12 +0000
+Message-ID: <505745.merged.1775215272@nixpkgs.nixlore.dev>
+In-Reply-To: <505745@nixpkgs.nixlore.dev>
+References: <505745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505669#issuecomment-4183060095
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505745
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should seriously look into flakes if you use unstable and look at in development PRs
+Merged into master as de47fe50690ce748824a01500975eee92680cd5c.
