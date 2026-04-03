@@ -1,222 +1,123 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] nixos/tests/contracts: add chaining test
-Date: Fri, 03 Apr 2026 16:53:55 +0000
-Message-ID: <506343.patch.46b17da5bcd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] lib/contracts: add `defaultProviderName`
+Date: Fri, 03 Apr 2026 16:53:56 +0000
+Message-ID: <506343.patch.93d16992e4c0@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/46b17da5bcd6c131e086aa407353b4ef0f475372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/93d16992e4c0f5f900397d01e19a8e8fda242a22
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A provider of one contract type can also be a consumer of a different contract type.
-The test defines a `databaseConnection` contract type.
-`pgProvider` fulfills its requests, and requests a credential file with the `fileSecrets` contract.
-The connection string contains the path of the credential file.
-The test reads the file at that path, thus it checks the full chain at run time.
-
-The manual now describes chaining, and tells that a configuration can define a contract type in `contractTypes`.
+`contracts.<type>.defaultProvider` is a reference to the option of a provider, for example `config.contracts.fileSecrets.providers.hardcoded-secret`. The new option `contracts.<type>.defaultProviderName` selects the provider by its name in `providers`, for example `"hardcoded-secret"`, and sets the default of `defaultProvider`. Its type is an enum of the names in `providers`, thus an incorrect name gives an error.
 
 Assisted-by: Claude:claude-opus-5-5
-Claude-Session: https://claude.ai/code/session_016rruTfmDuCSj848uMGiiYW
 ---
- nixos/doc/manual/development/contracts.md |  30 ++++++
- nixos/doc/manual/redirects.json           |   3 +
- nixos/tests/contracts/chaining.nix        | 111 ++++++++++++++++++++++
- nixos/tests/contracts/default.nix         |   1 +
- 4 files changed, 145 insertions(+)
- create mode 100644 nixos/tests/contracts/chaining.nix
+ lib/contracts/module.nix                          | 15 ++++++++++++++-
+ lib/tests/modules.sh                              |  1 +
+ .../contracts-mkprovidertype-unknown-name.nix     |  4 ++++
+ lib/tests/modules/contracts-mkprovidertype.nix    |  3 ++-
+ nixos/doc/manual/development/contracts.md         | 12 +++++++++++-
+ 5 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
 
+diff --git a/lib/contracts/module.nix b/lib/contracts/module.nix
+index 7e74937cafb0..a0133c4c057d 100644
+--- a/lib/contracts/module.nix
++++ b/lib/contracts/module.nix
+@@ -242,12 +242,25 @@ in
+                     description = ''
+                       The provider that gets the requests, one of `providers`.
+                       To send an entry to a different provider, set `instances`.
++                      To select the provider by its name, set `defaultProviderName`.
+                     '';
+-                    default = null;
++                    default =
++                      if config.defaultProviderName == null then null else config.providers.${config.defaultProviderName};
++                    defaultText = lib.literalMD "the provider in `providers` with the name `defaultProviderName`, or `null`";
+                     type = types.nullOr providerRefType;
+                     example = lib.literalExpression "config.contracts.fileSecrets.providers.hardcoded-secret";
+                   };
+ 
++                  defaultProviderName = mkOption {
++                    description = ''
++                      The name of the provider in `providers` that gets the requests.
++                      This sets the default of `defaultProvider`.
++                    '';
++                    default = null;
++                    type = types.nullOr (types.enum (lib.attrNames config.providers));
++                    example = "hardcoded-secret";
++                  };
++
+                   instances = mkOption {
+                     description = ''
+                       For each entry in `want`, at the same path,
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index e257b5a865b0..6c80b1bb9770 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -488,6 +488,7 @@ checkConfigOutput '^6$' config.increment.direct.response.value ./contracts-mkpro
+ checkConfigOutput '^21$' config.locate.a.b.response.value ./contracts-mkprovidertype.nix
+ checkConfigOutput '^"b locate.a.b"$' config.locate.a.b.response.text ./contracts-mkprovidertype.nix
+ checkConfigOutput '^"postgresql://db.example.com:5432"$' config.contracts.connection.results.app.db.url ./contracts-mkprovidertype.nix
++checkConfigError 'defaultProviderName. is not of type .null or value "urlbuilder"' config.contracts.connection.results.app.db.url ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-unknown-name.nix
+ checkConfigError 'is not of type .signed integer.' config.contracts.number.results.app.x.value ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-wrong-request.nix
+ checkConfigError "set .fulfill. or .fulfill'., not the two" config.both.x.request.value ./contracts-mkprovidertype.nix ./contracts-mkprovidertype-two-fulfill.nix
+ 
+diff --git a/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix b/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
+new file mode 100644
+index 000000000000..8153abc1d4de
+--- /dev/null
++++ b/lib/tests/modules/contracts-mkprovidertype-unknown-name.nix
+@@ -0,0 +1,4 @@
++{ lib, ... }:
++{
++  contracts.connection.defaultProviderName = lib.mkForce "missing";
++}
+diff --git a/lib/tests/modules/contracts-mkprovidertype.nix b/lib/tests/modules/contracts-mkprovidertype.nix
+index 3de1e33200dc..80c73f1843a3 100644
+--- a/lib/tests/modules/contracts-mkprovidertype.nix
++++ b/lib/tests/modules/contracts-mkprovidertype.nix
+@@ -114,7 +114,8 @@ in
+         contract = [ ];
+       };
+       contracts.number.defaultProvider = config.contracts.number.providers.increment;
+-      contracts.connection.defaultProvider = config.contracts.connection.providers.urlbuilder;
++      # Select the provider by its name.
++      contracts.connection.defaultProviderName = "urlbuilder";
+ 
+       contracts.number.want.app.x.request.value = 10;
+       contracts.number.want.app.db.primary.request.value = 20;
 diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
-index 4c6ad6857087..d292ed2d450e 100644
+index d292ed2d450e..c65084ddf0ab 100644
 --- a/nixos/doc/manual/development/contracts.md
 +++ b/nixos/doc/manual/development/contracts.md
-@@ -203,6 +203,7 @@ For each contract type, [](#opt-contracts) has an option with its `meta.descript
- The type of a contract type is `lib.contract.definitionType`.
+@@ -220,6 +220,8 @@ For each contract type, [](#opt-contracts) sends the requests of consumers to a
+ - `contracts.<type>.providers.<provider>`: where to find the *provider option*, the option of the provider that has an entry for each request that the provider fulfills, at the same path as in `want`.
+   `module` is the options of the provider, and `contract` is the path of the provider option in `module`.
+ - `contracts.<type>.defaultProvider`: the provider that gets the requests, one of `providers`.
++- `contracts.<type>.defaultProviderName`: the name of the provider in `providers` that gets the requests.
++  This sets the default of `defaultProvider`.
+ - `contracts.<type>.instances.<consumer>.<option>`: the provider that gets the entry at the same path in `want`.
+   The default is `defaultProvider`.
+ - `contracts.<type>.providerRequests.<provider>`: the requests that a provider must fulfill.
+@@ -302,7 +304,15 @@ Example, with the consumer from the example before and the provider `testing.har
+ }
+ ```
  
- To add a contract type, write its `meta` and `interface` in a new file in `lib/contracts/definitions`, and add that file to `lib/contracts/definitions/default.nix`.
-+A configuration can also define a contract type in `contractTypes`, for example to use it in a test.
- 
- The routing module is `lib.contract.module`.
- It does not depend on NixOS, so other module systems can also import it.
-@@ -316,6 +317,35 @@ To send one entry to a different provider, set `instances` at the path of the en
- To connect one entry manually, as in [](#contracts-connect), set `instances` at the path of the entry to `null`.
- Then no provider gets the request of that entry from `providerRequests`, and `results` at that path is not available.
- 
-+## Chain contracts {#contracts-chaining}
-+
-+A provider of one contract type can also be a consumer of a different contract type.
-+For example, a provider of database connections can request a file secret for its password, and put the path of the file in each connection string:
+-To use a different provider, change `defaultProvider`, and set the options of that provider.
++Instead of `defaultProvider`, the user can set the name of the provider:
 +
 +```nix
-+{ config, lib, ... }:
-+let
-+  credential = config.contracts.fileSecrets.results.pgProvider.credential;
-+in
 +{
-+  options.services.pgProvider.databaseConnection = lib.mkOption {
-+    type = config.contractTypes.databaseConnection.mkProviderType {
-+      fulfill = request: {
-+        connectionString = "postgresql:///${request.dbName}?password_file=${credential.path}";
-+      };
-+    };
-+  };
-+
-+  config.contracts.fileSecrets.want.pgProvider.credential.request = {
-+    owner = "postgres";
-+    group = "postgres";
-+  };
++  contracts.fileSecrets.defaultProviderName = "hardcoded-secret";
 +}
 +```
 +
-+The module system evaluates options lazily, thus the order of the modules has no effect.
-+If a response depends on itself, the evaluation fails with infinite recursion.
-+
- ## Rename a request option {#contracts-rename-request}
++To use a different provider, change `defaultProvider` or `defaultProviderName`, and set the options of that provider.
  
- To rename an option of `request`, add a module with an alias to `requestAliases` of the contract type.
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index af9314f8b314..b71e220fddd8 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -376,6 +376,9 @@
-   "contracts-routing": [
-     "index.html#contracts-routing"
-   ],
-+  "contracts-chaining": [
-+    "index.html#contracts-chaining"
-+  ],
-   "contracts-rename-request": [
-     "index.html#contracts-rename-request"
-   ],
-diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
-new file mode 100644
-index 000000000000..cc279ca5c871
---- /dev/null
-+++ b/nixos/tests/contracts/chaining.nix
-@@ -0,0 +1,111 @@
-+# A provider of one contract type can be a consumer of another contract type.
-+#
-+# - `webapp` requests a database connection with the `databaseConnection` contract.
-+# - `pgProvider` fulfills `databaseConnection` requests,
-+#   and requests a credential file with the `fileSecrets` contract.
-+#   The connection string contains the path of the credential file.
-+# - `hardcoded-secret` fulfills `fileSecrets` requests.
-+#
-+# The module system evaluates the chain lazily, thus the order of the modules has no effect.
-+{ lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+in
-+{
-+  name = "contracts-chaining";
-+
-+  nodes.machine =
-+    { config, options, ... }:
-+    let
-+      inherit (config.contractTypes) databaseConnection;
-+      credential = config.contracts.fileSecrets.results.pgProvider.credential;
-+    in
-+    {
-+      # The consumer `webapp`.
-+      options.services.webapp.db = mkOption {
-+        description = "Database connection of `webapp`.";
-+        default = { };
-+        type = databaseConnection.mkContract {
-+          request.dbName.default = "webappdb";
-+        };
-+      };
-+
-+      # The provider `pgProvider`.
-+      options.services.pgProvider.databaseConnection = mkOption {
-+        description = "Database connections that `pgProvider` fulfills.";
-+        type = databaseConnection.mkProviderType {
-+          fulfill = request: {
-+            connectionString = "postgresql:///${request.dbName}?password_file=${credential.path}";
-+          };
-+        };
-+      };
-+
-+      config = {
-+        # The database connection contract type, for this test only.
-+        contractTypes.databaseConnection = {
-+          meta = {
-+            description = "A consumer requests a database, and a provider gives a connection string.";
-+            maintainers = [ lib.maintainers.kiara ];
-+          };
-+          interface = {
-+            options = {
-+              request = mkOption {
-+                description = "Request of the database connection contract.";
-+                type = types.submodule {
-+                  options.dbName = mkOption {
-+                    description = "Name of the database.";
-+                    type = types.str;
-+                  };
-+                };
-+              };
-+              response = mkOption {
-+                description = "Response of the database connection contract.";
-+                type = types.submodule {
-+                  options.connectionString = mkOption {
-+                    description = "Connection string of the database.";
-+                    type = types.str;
-+                  };
-+                };
-+              };
-+            };
-+          };
-+        };
-+
-+        contracts.databaseConnection.want.webapp.db = {
-+          inherit (config.services.webapp.db) request;
-+        };
-+        services.webapp.db.response = config.contracts.databaseConnection.results.webapp.db;
-+        environment.etc."webapp/connection".text = config.services.webapp.db.response.connectionString;
-+
-+        services.pgProvider.databaseConnection =
-+          config.contracts.databaseConnection.providerRequests.pgProvider;
-+        contracts.databaseConnection.providers.pgProvider.module = options.services.pgProvider;
-+        contracts.databaseConnection.defaultProvider =
-+          config.contracts.databaseConnection.providers.pgProvider;
-+
-+        # `pgProvider` is also a consumer of a file secret.
-+        contracts.fileSecrets.want.pgProvider.credential.request = {
-+          owner = "root";
-+          group = "root";
-+        };
-+
-+        contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-+        testing.hardcoded-secret.fileSecrets.pgProvider.credential.providerOptions.content =
-+          "s3cret-db-password";
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+
-+    connection = machine.succeed("cat /etc/webapp/connection").strip()
-+    expected = "postgresql:///webappdb?password_file=/run/hardcodedsecrets/pgProvider/credential"
-+    assert connection == expected, f"Connection string should be '{expected}' but got '{connection}'"
-+
-+    password_file = connection.split("password_file=", 1)[1]
-+    content = machine.succeed(f"cat {password_file}").strip()
-+    assert content == "s3cret-db-password", f"Credential should be 's3cret-db-password' but got '{content}'"
-+  '';
-+
-+  meta.maintainers = with lib.maintainers; [ kiara ];
-+}
-diff --git a/nixos/tests/contracts/default.nix b/nixos/tests/contracts/default.nix
-index 657ca314887b..02b6d6619f31 100644
---- a/nixos/tests/contracts/default.nix
-+++ b/nixos/tests/contracts/default.nix
-@@ -1,5 +1,6 @@
- { runTest }:
- {
-+  chaining = runTest ./chaining.nix;
-   filesecrets-hardcoded-secret = runTest ./filesecrets/hardcoded-secret.nix;
-   filesecrets-hardcoded-secret-userborn = runTest ./filesecrets/hardcoded-secret-userborn.nix;
- }
+ To send one entry to a different provider, set `instances` at the path of the entry to that provider:
+ 
