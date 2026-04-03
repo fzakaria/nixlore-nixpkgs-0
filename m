@@ -1,17 +1,30 @@
 From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-systemd: 1.1.0 -> 1.1.2
-Date: Fri, 03 Apr 2026 15:08:12 +0000
-Message-ID: <505502.r4056091544@nixpkgs.nixlore.dev>
-In-Reply-To: <505502@nixpkgs.nixlore.dev>
-References: <505502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcon: init at 1.3.0
+Date: Fri, 03 Apr 2026 15:22:32 +0000
+Message-ID: <505354.rc3033275096@nixpkgs.nixlore.dev>
+In-Reply-To: <505354.patch.a38e744798d6@nixpkgs.nixlore.dev>
+References: <505354@nixpkgs.nixlore.dev> <505354.patch.a38e744798d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505502#pullrequestreview-4056091544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505354#discussion_r3033275096
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bc/bcon/package.nix b/pkgs/by-name/bc/bcon/package.nix
+> @@ -0,0 +1,66 @@
+> +{
+> +  lib,
+> +  testers,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  makeWrapper,
+> +  bcon,
 
-Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
+```suggestion
+  fetchFromGitHub,
+  rustPlatform,
+  makeWrapper,
+  versionCheckHook,
+```
