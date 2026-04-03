@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pulumi-aws: 7.23.0 -> 7.24.0
-Date: Fri, 03 Apr 2026 02:36:00 +0000
-Message-ID: <506187.patch.6a81f2d49357@nixpkgs.nixlore.dev>
-In-Reply-To: <506187@nixpkgs.nixlore.dev>
-References: <506187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] scrcpy: remove patch
+Date: Fri, 03 Apr 2026 02:42:06 +0000
+Message-ID: <506174.c4181495007@nixpkgs.nixlore.dev>
+In-Reply-To: <506174@nixpkgs.nixlore.dev>
+References: <506174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506187/commits/6a81f2d493570dd0af16b8097772b1b74a2cdc4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506174#issuecomment-4181495007
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulumi-aws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
-index 10ef7ee2f108..77af4f6fe5be 100644
---- a/pkgs/development/python-modules/pulumi-aws/default.nix
-+++ b/pkgs/development/python-modules/pulumi-aws/default.nix
-@@ -11,14 +11,14 @@
- buildPythonPackage rec {
-   pname = "pulumi-aws";
-   # Version is independent of pulumi's.
--  version = "7.23.0";
-+  version = "7.24.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi-aws";
-     tag = "v${version}";
--    hash = "sha256-yD6VJ51AWJk4jlHJUtoHXGPtQvAyS0EuItbS1Obq6lc=";
-+    hash = "sha256-PADClQ8ct9w0igKxQNoW4Act0n0vx1HiD7ysH4PwgFU=";
-   };
- 
-   sourceRoot = "${src.name}/sdk/python";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
