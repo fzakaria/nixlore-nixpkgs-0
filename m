@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 0.1.3 -> 1.0.0
-Date: Fri, 03 Apr 2026 07:49:57 +0000
-Message-ID: <506194.merged.1775202597@nixpkgs.nixlore.dev>
-In-Reply-To: <506194@nixpkgs.nixlore.dev>
-References: <506194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: make ldac decoding opt-in
+Date: Fri, 03 Apr 2026 07:51:18 +0000
+Message-ID: <506221.merged.1775202678@nixpkgs.nixlore.dev>
+In-Reply-To: <506221@nixpkgs.nixlore.dev>
+References: <506221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506221
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c273f8b4a2f28ef95aa1c01a2e8448e6f7f0d448.
+Merged into staging as 4b20afc6c968cd14c83ae5263025adbba429b206.
