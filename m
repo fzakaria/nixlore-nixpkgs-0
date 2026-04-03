@@ -1,48 +1,56 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <martynovegorOF@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.actions-nvim: init at 0-unstable-2026-04-02
-Date: Fri, 03 Apr 2026 05:34:25 +0000
-Message-ID: <506212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.actions-nvim: init at 0-unstable-2026-04-02
+Date: Fri, 03 Apr 2026 05:34:26 +0000
+Message-ID: <506212.patch.aa3f260fdb5a@nixpkgs.nixlore.dev>
+In-Reply-To: <506212@nixpkgs.nixlore.dev>
+References: <506212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506212/commits/aa3f260fdb5ac5572e1710d3a5d8c2bba0c10b6a
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mrtnvgr/actions.nvim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506212
-base-commit: 6e48b2865e9f5cc0c95abae887968df7881359a9
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index e56854ec3aa8..fa398e66c868 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -645,6 +645,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  actions-nvim = buildVimPlugin {
++    pname = "actions.nvim";
++    version = "0-unstable-2026-04-02";
++    src = fetchFromGitHub {
++      owner = "mrtnvgr";
++      repo = "actions.nvim";
++      rev = "b78239fb1097d220feba105c26af60f88d3d9ac8";
++      hash = "sha256-AvCU8p68JeDvVliC1dRbNrHEaFRLVyS0js5ifc8iotc=";
++    };
++    meta.homepage = "https://github.com/mrtnvgr/actions.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   actions-preview-nvim = buildVimPlugin {
+     pname = "actions-preview.nvim";
+     version = "0-unstable-2025-10-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 263991c981a8..fbda9639da1c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -49,6 +49,7 @@ https://github.com/Alligator/accent.vim/,HEAD,
+ https://github.com/mileszs/ack.vim/,,
+ https://github.com/eikenb/acp/,,
+ https://github.com/aznhe21/actions-preview.nvim/,,
++https://github.com/mrtnvgr/actions.nvim/,HEAD,
+ https://github.com/aaronhallaert/advanced-git-search.nvim/,HEAD,
+ https://github.com/Mofiqul/adwaita.nvim/,HEAD,
+ https://github.com/stevearc/aerial.nvim/,,
