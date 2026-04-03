@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rime-ice: 2025.04.06 -> 2025.12.08
-Date: Fri, 03 Apr 2026 06:29:33 +0000
-Message-ID: <506220.merged.1775197773@nixpkgs.nixlore.dev>
-In-Reply-To: <506220@nixpkgs.nixlore.dev>
-References: <506220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] khard: bring back man page generations with proper upstream fix
+Date: Fri, 03 Apr 2026 06:30:01 +0000
+Message-ID: <506111.c4182130647@nixpkgs.nixlore.dev>
+In-Reply-To: <506111@nixpkgs.nixlore.dev>
+References: <506111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506111#issuecomment-4182130647
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 070f3495c22b0939f762e4562fe2f9bdaf992532.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506111`
+Commit: `249c15157472da9c382d964d48f87b9c07931eca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- khard
+- khard.dist
+- lbdb
