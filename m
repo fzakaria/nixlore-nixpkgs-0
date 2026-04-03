@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] citations: 0.8.0 -> 0.9.0
-Date: Fri, 03 Apr 2026 13:37:41 +0000
-Message-ID: <506301.c4183519086@nixpkgs.nixlore.dev>
-In-Reply-To: <506301@nixpkgs.nixlore.dev>
-References: <506301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: 1.7.37 -> 1.7.61
+Date: Fri, 03 Apr 2026 13:40:11 +0000
+Message-ID: <506281.c4183527214@nixpkgs.nixlore.dev>
+In-Reply-To: <506281@nixpkgs.nixlore.dev>
+References: <506281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506301#issuecomment-4183519086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506281#issuecomment-4183527214
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michaelgrahamevans wants to merge this PR.
+> Hi @Mrmaxmeier -- Happy to see you still active in the community. I wanted to ask would you be interested in becoming a maintainer for this package?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: michaelgrahamevans is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: michaelgrahamevans is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Sure, I've added myself to the maintainer list and the package's list :slightly_smiling_face: 
+I've been using NixOS for a while and will probably stick around for a bit :)
+Thanks!
