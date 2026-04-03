@@ -1,219 +1,172 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tdarr: Update test to properly test tdarr's API and new settings application script
-Date: Fri, 03 Apr 2026 04:18:52 +0000
-Message-ID: <506201.patch.533a3f0e8221@nixpkgs.nixlore.dev>
-In-Reply-To: <506201@nixpkgs.nixlore.dev>
-References: <506201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.192.0 -> 3.229.0
+Date: Fri, 03 Apr 2026 04:19:50 +0000
+Message-ID: <506078.c4181792865@nixpkgs.nixlore.dev>
+In-Reply-To: <506078@nixpkgs.nixlore.dev>
+References: <506078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201/commits/533a3f0e822101b4a42c9779b457e59a9f2e4aab
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506078#issuecomment-4181792865
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/tdarr.nix | 150 +++++++++++++++++++++++++++++-------------
- 1 file changed, 103 insertions(+), 47 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/tdarr.nix b/nixos/tests/tdarr.nix
-index 9dad9f81e757..2b32f5b358d3 100644
---- a/nixos/tests/tdarr.nix
-+++ b/nixos/tests/tdarr.nix
-@@ -16,14 +16,34 @@
-         };
-         nodes = {
-           main = {
-+            name = "tdarr-main-custom";
-+            serverURL = "http://127.0.0.1:9266";
-+            serverIP = "127.0.0.1";
-+            serverPort = 9266;
-+            environmentFile = pkgs.writeText "tdarr-node-env" ''
-+              apiKey=tapi_test_node_key
-+            '';
-             type = "mapped";
--            priority = -1;
--            pollInterval = 2000;
-+            priority = 7;
-+            pollInterval = 4321;
-             startPaused = false;
--            maxLogSizeMB = 10;
-+            maxLogSizeMB = 42;
-+            cronPluginUpdate = "*/15 * * * *";
-+            pathTranslators = [
-+              {
-+                server = "/mnt/server/cache";
-+                node = "/mnt/node/cache";
-+              }
-+              {
-+                server = "/mnt/server/media";
-+                node = "/mnt/node/media";
-+              }
-+            ];
-             workers = {
--              transcodeCPU = 1;
--              healthcheckCPU = 1;
-+              transcodeGPU = 1;
-+              transcodeCPU = 3;
-+              healthcheckGPU = 1;
-+              healthcheckCPU = 2;
-             };
-           };
-           secondary = {
-@@ -35,6 +55,29 @@
- 
-   testScript = ''
-     import json
-+    import time
-+
-+    def assert_any(value, accepted, message):
-+        assert value in accepted, f"{message}: expected one of {accepted}, got {value}"
-+
-+    def get_node_db_rows():
-+        return json.loads(machine.succeed(
-+            "curl -sf --max-time 5 -X POST http://localhost:9266/api/v2/cruddb "
-+            "-H 'Content-Type: application/json' "
-+            "--data '{\"data\":{\"collection\":\"NodeJSONDB\",\"mode\":\"getAll\"}}'"
-+        ))
-+
-+    def wait_for_node_row(node_id, attempts=90, delay=1):
-+        rows = []
-+        node = None
-+        for _ in range(attempts):
-+            rows = get_node_db_rows()
-+            if isinstance(rows, list):
-+                node = next((v for v in rows if v.get("_id") == node_id), None)
-+            if node is not None:
-+                return node
-+            time.sleep(delay)
-+        raise AssertionError(f"node row not found for _id={node_id}; rows={rows}")
- 
-     machine.wait_for_unit("tdarr-server.service")
-     machine.wait_for_unit("tdarr-node-main.service")
-@@ -50,9 +93,7 @@
-         machine.fail("test -d /var/lib/tdarr/nodes/secondary")
- 
-     with subtest("server environment variables are set correctly"):
--        env = machine.succeed(
--            "systemctl show tdarr-server.service --property=Environment"
--        )
-+        env = machine.succeed("systemctl show tdarr-server.service --property=Environment")
-         assert "serverPort=9266" in env, f"serverPort not found in: {env}"
-         assert "webUIPort=9265" in env, f"webUIPort not found in: {env}"
-         assert "serverIP=0.0.0.0" in env, f"serverIP not found in: {env}"
-@@ -64,26 +105,27 @@
-         assert "cronPluginUpdate=" in env, f"cronPluginUpdate not found in: {env}"
- 
-     with subtest("node environment variables are set correctly"):
--        env = machine.succeed(
--            "systemctl show tdarr-node-main.service --property=Environment"
--        )
-+        env = machine.succeed("systemctl show tdarr-node-main.service --property=Environment")
-         assert "serverURL=http://127.0.0.1:9266" in env, f"serverURL not found in: {env}"
-+        assert "serverIP=127.0.0.1" in env, f"serverIP not found in: {env}"
-+        assert "serverPort=9266" in env, f"serverPort not found in: {env}"
-         assert "nodeType=mapped" in env, f"nodeType not found in: {env}"
--        assert "priority=-1" in env, f"priority not found in: {env}"
--        assert "pollInterval=2000" in env, f"pollInterval not found in: {env}"
-+        assert "priority=7" in env, f"priority not found in: {env}"
-+        assert "pollInterval=4321" in env, f"pollInterval not found in: {env}"
-         assert "startPaused=false" in env, f"startPaused not found in: {env}"
--        assert "maxLogSizeMB=10" in env, f"maxLogSizeMB not found in: {env}"
--        assert "transcodecpuWorkers=1" in env, f"transcodecpuWorkers not found in: {env}"
--        assert "healthcheckcpuWorkers=1" in env, f"healthcheckcpuWorkers not found in: {env}"
--        assert "transcodegpuWorkers=0" in env, f"transcodegpuWorkers not found in: {env}"
--        assert "healthcheckgpuWorkers=0" in env, f"healthcheckgpuWorkers not found in: {env}"
-+        assert "maxLogSizeMB=42" in env, f"maxLogSizeMB not found in: {env}"
-+        assert "cronPluginUpdate=*/15 * * * *" in env, f"cronPluginUpdate not found in: {env}"
-+        assert "transcodecpuWorkers=3" in env, f"transcodecpuWorkers not found in: {env}"
-+        assert "healthcheckcpuWorkers=2" in env, f"healthcheckcpuWorkers not found in: {env}"
-+        assert "transcodegpuWorkers=1" in env, f"transcodegpuWorkers not found in: {env}"
-+        assert "healthcheckgpuWorkers=1" in env, f"healthcheckgpuWorkers not found in: {env}"
- 
-     with subtest("custom ports are listening"):
-         machine.wait_for_open_port(9265)
-         machine.wait_for_open_port(9266)
- 
-     with subtest("server reports healthy status"):
--        status = json.loads(machine.succeed("curl -sf http://localhost:9266/api/v2/status"))
-+        status = json.loads(machine.succeed("curl -sf --max-time 5 http://localhost:9266/api/v2/status"))
-         assert "version" in status, f"version missing from status: {status}"
-         assert status.get("uptime", -1) >= 0, f"unexpected uptime in status: {status}"
- 
-@@ -91,34 +133,48 @@
-         html = machine.succeed("curl --fail http://localhost:9265/")
-         assert "<!DOCTYPE html>" in html or "<html" in html, f"web UI did not return HTML: {html[:200]}"
- 
--    with subtest("node registers with server and reports correct config"):
--        machine.wait_until_succeeds(
--            "curl -sf http://localhost:9266/api/v2/get-nodes | grep -q 'main'"
--        )
--        response = machine.succeed("curl -sf http://localhost:9266/api/v2/get-nodes")
--        nodes = json.loads(response)
--        node = next((v for v in nodes.values() if "main" in v.get("nodeName", "")), None)
--        assert node is not None, f"node 'main' not found in: {nodes}"
--        node_config = node["config"]
--        node_worker_limits = node["workerLimits"]
--
--        # Worker limits
--        assert node_worker_limits.get("transcodecpu") == 1, f"unexpected transcodecpu worker count: {node}"
--        assert node_worker_limits.get("healthcheckcpu") == 1, f"unexpected healthcheckcpu worker count: {node}"
--        assert node_worker_limits.get("transcodegpu") == 0, f"unexpected transcodegpu worker count: {node}"
--        assert node_worker_limits.get("healthcheckgpu") == 0, f"unexpected healthcheckgpu worker count: {node}"
--
--        # Node config as registered with the server
--        assert "pathTranslators" in node_config, f"pathTranslators missing from node config: {node_config}"
--        assert node_config.get("nodeType") == "mapped", f"unexpected nodeType: {node_config}"
--        assert node_config.get("priority") == -1, f"unexpected priority: {node_config}"
--        assert node_config.get("pollInterval") == 2000, f"unexpected pollInterval: {node_config}"
--        assert node_config.get("startPaused") == False, f"unexpected startPaused: {node_config}"
--        assert node_config.get("maxLogSizeMB") == "10", f"unexpected maxLogSizeMB: {node_config}"
--        assert node_config.get("cronPluginUpdate") == "", f"unexpected cronPluginUpdate: {node_config}"
--
--        # Top-level node state
--        assert node.get("nodePaused") == False, f"unexpected nodePaused: {node}"
-+    with subtest("node reconnect and config-sync service succeed"):
-+        machine.succeed("systemctl restart tdarr-node-main.service")
-+        machine.succeed("systemctl start tdarr-node-config-main.service")
-+        machine.succeed("systemctl show tdarr-node-config-main.service -p Result --value | grep -q '^success$'")
-+        machine.succeed("systemctl show tdarr-node-config-main.service -p ExecMainStatus --value | grep -q '^0$'")
-+        journal = machine.succeed("journalctl -u tdarr-node-config-main.service --no-pager -o cat")
-+        assert "Tdarr node config sync: waiting for server at http://127.0.0.1:9266" in journal, f"missing wait log: {journal}"
-+        assert "Tdarr node config sync: updating NodeJSONDB for tdarr-main-custom" in journal, f"missing update log: {journal}"
-+        assert "Tdarr node config sync: merged desired values into /var/lib/tdarr/nodes/main/configs/Tdarr_Node_Config.json" in journal, f"missing merge log: {journal}"
-+        assert "pathTranslators" in journal, f"missing pathTranslators log key: {journal}"
-+        assert "/mnt/server/cache" in journal and "/mnt/node/cache" in journal, f"missing cache path translation log: {journal}"
-+        assert "/mnt/server/media" in journal and "/mnt/node/media" in journal, f"missing media path translation log: {journal}"
-+
-+    with subtest("node JSON config file contains configured values"):
-+      cfg = json.loads(machine.succeed("cat /var/lib/tdarr/nodes/main/configs/Tdarr_Node_Config.json"))
-+      assert cfg.get("nodeName") == "tdarr-main-custom", f"unexpected nodeName in config JSON: {cfg}"
-+      assert cfg.get("nodeType") == "mapped", f"unexpected nodeType in config JSON: {cfg}"
-+      assert cfg.get("serverURL") == "http://127.0.0.1:9266", f"unexpected serverURL in config JSON: {cfg}"
-+      assert cfg.get("serverIP") == "127.0.0.1", f"unexpected serverIP in config JSON: {cfg}"
-+      assert_any(cfg.get("serverPort"), [9266, "9266"], f"unexpected serverPort in config JSON: {cfg}")
-+      assert cfg.get("priority") == 7, f"unexpected priority in config JSON: {cfg}"
-+      assert cfg.get("pollInterval") == 4321, f"unexpected pollInterval in config JSON: {cfg}"
-+      assert cfg.get("startPaused") == False, f"unexpected startPaused in config JSON: {cfg}"
-+      assert_any(cfg.get("maxLogSizeMB"), [42, "42"], f"unexpected maxLogSizeMB in config JSON: {cfg}")
-+      assert cfg.get("cronPluginUpdate") == "*/15 * * * *", f"unexpected cronPluginUpdate in config JSON: {cfg}"
-+      assert cfg.get("pathTranslators") == [
-+        {"server": "/mnt/server/cache", "node": "/mnt/node/cache"},
-+        {"server": "/mnt/server/media", "node": "/mnt/node/media"},
-+      ], f"unexpected pathTranslators in config JSON: {cfg}"
-+
-+    with subtest("node config is persisted via API in NodeJSONDB"):
-+        node = wait_for_node_row("tdarr-main-custom")
-+
-+        node_worker_limits = node.get("workerLimits", {})
-+        assert node_worker_limits.get("transcodecpu") == 3, f"unexpected transcodecpu worker count: {node}"
-+        assert node_worker_limits.get("healthcheckcpu") == 2, f"unexpected healthcheckcpu worker count: {node}"
-+        assert node_worker_limits.get("transcodegpu") == 1, f"unexpected transcodegpu worker count: {node}"
-+        assert node_worker_limits.get("healthcheckgpu") == 1, f"unexpected healthcheckgpu worker count: {node}"
-+
-+        assert node.get("_id") == "tdarr-main-custom", f"unexpected node _id: {node}"
-         assert node.get("nodeTags") == "mapped", f"unexpected nodeTags: {node}"
-+        assert node.get("priority") == 7, f"unexpected priority: {node}"
-+        assert node.get("nodePaused") == False, f"unexpected nodePaused: {node}"
-   '';
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506078`
+Commit: [`467e1e1bc3445f8124c3c94493f663be7a9847b5`](https://github.com/NixOS/nixpkgs/commit/467e1e1bc3445f8124c3c94493f663be7a9847b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/467e1e1bc3445f8124c3c94493f663be7a9847b5..pull/506078/head))
+Merge: [`12a54918c1df6d8e59144972ac6f3954e8a430b0`](https://github.com/NixOS/nixpkgs/commit/12a54918c1df6d8e59144972ac6f3954e8a430b0)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/23933235424
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-506078-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/p9jb57qx8vw82mzhm7jq6i91bl2ycvjb-pulumi-3.229.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-506078-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/brdnwa1abnyphjzm683gqqkp8cd776zq-pulumi-3.229.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-506078-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/gi0i88mhqpdc09p914l5krvpkf7qqgh1-pulumi-3.229.0
+```
+---
+### `x86_64-linux`
+
+  :x: 29 packages failed to build:
+
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-python
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-aws-native
+- python313Packages.pulumi-aws-native.dist
+- python313Packages.pulumi-aws.dist
+- python313Packages.pulumi-azure-native
+- python313Packages.pulumi-azure-native.dist
+- python313Packages.pulumi-command
+- python313Packages.pulumi-command.dist
+- python313Packages.pulumi-hcloud
+- python313Packages.pulumi-hcloud.dist
+- python313Packages.pulumi-kubernetes
+- python313Packages.pulumi-kubernetes.dist
+- python313Packages.pulumi-linode
+- python313Packages.pulumi-linode.dist
+- python313Packages.pulumi-random
+- python313Packages.pulumi-random.dist
+- python313Packages.pulumi.dev
+- python313Packages.pulumi.dist
+- python313Packages.pulumiverse-talos
+- python313Packages.pulumiverse-talos.dist
+- python314Packages.pulumi
+- python314Packages.pulumi-aws
+- python314Packages.pulumi-aws.dist
+- python314Packages.pulumi.dev
+- python314Packages.pulumi.dist
+
+  :white_check_mark: 1 package built:
+
+- pulumi
+
+---
+### `aarch64-linux`
+
+  :x: 29 packages failed to build:
+
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-python
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-aws-native
+- python313Packages.pulumi-aws-native.dist
+- python313Packages.pulumi-aws.dist
+- python313Packages.pulumi-azure-native
+- python313Packages.pulumi-azure-native.dist
+- python313Packages.pulumi-command
+- python313Packages.pulumi-command.dist
+- python313Packages.pulumi-hcloud
+- python313Packages.pulumi-hcloud.dist
+- python313Packages.pulumi-kubernetes
+- python313Packages.pulumi-kubernetes.dist
+- python313Packages.pulumi-linode
+- python313Packages.pulumi-linode.dist
+- python313Packages.pulumi-random
+- python313Packages.pulumi-random.dist
+- python313Packages.pulumi.dev
+- python313Packages.pulumi.dist
+- python313Packages.pulumiverse-talos
+- python313Packages.pulumiverse-talos.dist
+- python314Packages.pulumi
+- python314Packages.pulumi-aws
+- python314Packages.pulumi-aws.dist
+- python314Packages.pulumi.dev
+- python314Packages.pulumi.dist
+
+  :white_check_mark: 1 package built:
+
+- pulumi
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 29 packages failed to build:
+
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-python
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-aws-native
+- python313Packages.pulumi-aws-native.dist
+- python313Packages.pulumi-aws.dist
+- python313Packages.pulumi-azure-native
+- python313Packages.pulumi-azure-native.dist
+- python313Packages.pulumi-command
+- python313Packages.pulumi-command.dist
+- python313Packages.pulumi-hcloud
+- python313Packages.pulumi-hcloud.dist
+- python313Packages.pulumi-kubernetes
+- python313Packages.pulumi-kubernetes.dist
+- python313Packages.pulumi-linode
+- python313Packages.pulumi-linode.dist
+- python313Packages.pulumi-random
+- python313Packages.pulumi-random.dist
+- python313Packages.pulumi.dev
+- python313Packages.pulumi.dist
+- python313Packages.pulumiverse-talos
+- python313Packages.pulumiverse-talos.dist
+- python314Packages.pulumi
+- python314Packages.pulumi-aws
+- python314Packages.pulumi-aws.dist
+- python314Packages.pulumi.dev
+- python314Packages.pulumi.dist
+
+  :white_check_mark: 1 package built:
+
+- pulumi
