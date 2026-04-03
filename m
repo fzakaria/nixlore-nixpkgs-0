@@ -1,29 +1,17 @@
-From: "jiannmeng" <jiannmeng@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beeper: wrong timezone
-Date: Fri, 03 Apr 2026 07:39:54 +0000
-Message-ID: <505374.c4182348779@nixpkgs.nixlore.dev>
-In-Reply-To: <505374@nixpkgs.nixlore.dev>
-References: <505374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qgis: 3.44.7 -> 4.0.0
+Date: Fri, 03 Apr 2026 07:43:59 +0000
+Message-ID: <505253.r4054658121@nixpkgs.nixlore.dev>
+In-Reply-To: <505253@nixpkgs.nixlore.dev>
+References: <505253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505374#issuecomment-4182348779
-X-GitHub-Login: jiannmeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505253#pullrequestreview-4054658121
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this workaround: 
+Hi @imincik, thanks for that!
 
-```
-{
-  systemd.services."systemd-timedated".environment.SYSTEMD_ETC_LOCALTIME = "/etc/localtime";
-}
-```
-
-as per https://github.com/NixOS/nixpkgs/issues/499098#issuecomment-4173715348
-
-It didn't fix the timezone issue in Beeper.
-
-I installed Google Chrome, and checking the timezone via `Intl.DateTimeFormat().resolvedOptions().timeZone` in Dev console, it showed `Asia/Kuala Lumpur` which is correct.
-
-It seems the workaround works for Chrome, and presumable the other chromium apps in the issue, but had no effect on Beeper :(
+Just one concern about an env variable, rest looks fine :-)
