@@ -1,17 +1,24 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: 5.13.0 -> 7.10.0
-Date: Fri, 03 Apr 2026 17:53:15 +0000
-Message-ID: <503891.c4184501289@nixpkgs.nixlore.dev>
-In-Reply-To: <503891@nixpkgs.nixlore.dev>
-References: <503891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
+Date: Fri, 03 Apr 2026 19:01:00 +0000
+Message-ID: <503933.rc3034001837@nixpkgs.nixlore.dev>
+In-Reply-To: <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev> <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503891#issuecomment-4184501289
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3034001837
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The other PR also offers much better support for CUDA than this one, which is not CUDA-focused at all. Might be worth merging as an intermediate state for now though.
+> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+> @@ -40,16 +32,20 @@ let
+>  
+>    pythonPath = python.pkgs.makePythonPath providerDependencies;
+>  in
+> +
+> +assert
+> +  (lib.elem "ariacast" providers) -> throw "music-assistant: ariacast has not been packaged, yet.";
 
-i'm not seeing which part of hesiod's PR makes it have better CUDA support.
+Why bother carrying `./ariacast.patch` if it is not packaged yet? This just adds churn for something that is currently broken for no reason.
