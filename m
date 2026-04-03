@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.podcats: fix build failure; adopt
-Date: Thu, 02 Apr 2026 17:47:45 +0000
-Message-ID: <501694.merged.1775152065@nixpkgs.nixlore.dev>
-In-Reply-To: <501694@nixpkgs.nixlore.dev>
-References: <501694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security-ca: make ca bundle overrideable via internal option
+Date: Fri, 03 Apr 2026 07:47:10 +0000
+Message-ID: <501605.r4054691723@nixpkgs.nixlore.dev>
+In-Reply-To: <501605@nixpkgs.nixlore.dev>
+References: <501605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501694
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501605#pullrequestreview-4054691723
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 288d06ef83d626c7b300eb6f487ab738c305ee54.
+Changes requested.
+
+Why don't we put the existing `cacertPackage` binding into a dedicated option instead? That should accommodate most, if not all, use-cases for advanced customization.
