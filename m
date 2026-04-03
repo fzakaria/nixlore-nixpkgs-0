@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freifunk-meshviewer: 13.0.0 -> 13.1.0
-Date: Fri, 03 Apr 2026 02:42:05 +0000
-Message-ID: <506034.c4181494961@nixpkgs.nixlore.dev>
-In-Reply-To: <506034@nixpkgs.nixlore.dev>
-References: <506034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.transformers-rb: init at 0.1.7
+Date: Fri, 03 Apr 2026 02:43:40 +0000
+Message-ID: <505779.c4181498553@nixpkgs.nixlore.dev>
+In-Reply-To: <505779@nixpkgs.nixlore.dev>
+References: <505779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506034#issuecomment-4181494961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505779#issuecomment-4181498553
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+greetings @laurentS 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
+`rubyPackages` are generally used for temporary and adhoc envoronments, and thats why it usually has only very common gems
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+usually projects use own `Gemfile`, `Gemfile.lock` and `bundix` to generate gems.nix with specific versions for their project
+
+`gemConfig` contains code that generally applies to many versions of same gem, and therefore can not contain things like cargo vendor hash that is for a specific version of a gem. This PR introduces a few of those.
+
+I would recommend to descope this PR just to changes that are common to other versions of gems, and in your own project  ( or other package that will use those ) you can override `gemConfig` with cargo vendors for specific versions.
+
+This also means that you don't need to update all other packages, or add them to `Gemfile`, which is used to generate `rubyPackages`
+
+you can read more https://nixos.org/manual/nixpkgs/unstable/#sec-language-ruby
