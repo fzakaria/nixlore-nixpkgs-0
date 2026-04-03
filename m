@@ -1,15 +1,21 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsshub: 0-unstable-2026-03-24 -> 0-unstable-2026-04-03
-Date: Fri, 03 Apr 2026 12:59:14 +0000
-Message-ID: <506288.c4183379719@nixpkgs.nixlore.dev>
-In-Reply-To: <506288@nixpkgs.nixlore.dev>
-References: <506288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Fri, 03 Apr 2026 13:01:04 +0000
+Message-ID: <506150.r4055623935@nixpkgs.nixlore.dev>
+In-Reply-To: <506150@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506288#issuecomment-4183379719
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4055623935
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## Pull request overview
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
