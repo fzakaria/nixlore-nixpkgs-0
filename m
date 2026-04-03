@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add grandjeanlab
-Date: Fri, 03 Apr 2026 15:33:09 +0000
-Message-ID: <506282.closed.1775230389@nixpkgs.nixlore.dev>
-In-Reply-To: <506282@nixpkgs.nixlore.dev>
-References: <506282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 9.13 -> 9.14
+Date: Fri, 03 Apr 2026 15:33:27 +0000
+Message-ID: <506277.r4056177456@nixpkgs.nixlore.dev>
+In-Reply-To: <506277@nixpkgs.nixlore.dev>
+References: <506277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506277#pullrequestreview-4056177456
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
