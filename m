@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xash: 0-unstable-2026-02-25 -> 0-unstable-2026-04-03
-Date: Fri, 03 Apr 2026 20:55:21 +0000
-Message-ID: <506397.c4185163992@nixpkgs.nixlore.dev>
-In-Reply-To: <506397@nixpkgs.nixlore.dev>
-References: <506397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.23.6 -> 0.24.1
+Date: Fri, 03 Apr 2026 20:55:26 +0000
+Message-ID: <506389.c4185164270@nixpkgs.nixlore.dev>
+In-Reply-To: <506389@nixpkgs.nixlore.dev>
+References: <506389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506397#issuecomment-4185163992
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506389#issuecomment-4185164270
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r4v3n6101 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: r4v3n6101 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 506389`
+Commit: [`0366000c0e3db854ec93b5d4a31df7b69d212e94`](https://github.com/NixOS/nixpkgs/commit/0366000c0e3db854ec93b5d4a31df7b69d212e94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0366000c0e3db854ec93b5d4a31df7b69d212e94..pull/506389/head))
+Merge: [`9251a376ccb773d0b2bcaed8e5c4ac8c429f74fe`](https://github.com/NixOS/nixpkgs/commit/9251a376ccb773d0b2bcaed8e5c4ac8c429f74fe)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/23961542870
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
