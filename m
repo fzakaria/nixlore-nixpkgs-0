@@ -1,17 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qgis: 3.44.7 -> 4.0.0
-Date: Fri, 03 Apr 2026 07:43:59 +0000
-Message-ID: <505253.r4054658121@nixpkgs.nixlore.dev>
-In-Reply-To: <505253@nixpkgs.nixlore.dev>
-References: <505253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: 3.11.0 -> 3.11.1
+Date: Fri, 03 Apr 2026 08:07:41 +0000
+Message-ID: <505517.c4182438420@nixpkgs.nixlore.dev>
+In-Reply-To: <505517@nixpkgs.nixlore.dev>
+References: <505517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505253#pullrequestreview-4054658121
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505517#issuecomment-4182438420
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @imincik, thanks for that!
-
-Just one concern about an env variable, rest looks fine :-)
+@pbek Can you look into the qownnotes build issue?
