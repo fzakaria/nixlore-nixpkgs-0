@@ -1,45 +1,31 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] maybe??
-Date: Fri, 03 Apr 2026 22:42:03 +0000
-Message-ID: <506425.patch.62ff2f068d71@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] hardcode
+Date: Fri, 03 Apr 2026 22:42:04 +0000
+Message-ID: <506425.patch.457c4853d4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <506425@nixpkgs.nixlore.dev>
 References: <506425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506425/commits/62ff2f068d71b535c75a944d4080ba41134319f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506425/commits/457c4853d4fe65e54be6267ff3e99a97ab61d038
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/actions/checkout/action.yml | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .github/workflows/build.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-index 627bd55b0ccd..993594c3996c 100644
---- a/.github/actions/checkout/action.yml
-+++ b/.github/actions/checkout/action.yml
-@@ -100,14 +100,12 @@ runs:
-           switch (process.env.RUNNER_OS) {
-             case 'macOS':
-               await run('echo', 'pre-mount_tmpfs')
--              await run('sudo', 'diskutil', 'list')
-               await run('sudo', 'mount')
-               await run('sudo', 'df', '-h')
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 9f1713ae8767..319a4cb48e0f 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -56,7 +56,7 @@ jobs:
+         with:
+           persist-credentials: false
+           sparse-checkout: .github/actions
+-          ref: 2a12492940b0fac2e4fcabaad8c014c4b5456a73
++          ref: 62ff2f068d71b535c75a944d4080ba41134319f6
  
-               await run('sudo', 'mount_tmpfs', 'nixpkgs')
--              
-+
-               await run('echo', 'post-mount_tmpfs')
--              await run('sudo', 'diskutil', 'list')
-               await run('sudo', 'mount')
-               await run('sudo', 'df', '-h')
-               break
-@@ -144,3 +142,6 @@ runs:
-               await rm('pin-bump.patch')
-             }
-           }
-+
-+          await run('echo', 'final disk usage')
-+          await run('sudo', 'df', '-h')
+       - name: Checkout the merge commit
+         uses: ./.github/actions/checkout
