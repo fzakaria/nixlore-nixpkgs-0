@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2395 -> 2.0.2405
-Date: Fri, 03 Apr 2026 16:49:06 +0000
-Message-ID: <506218.r4056422074@nixpkgs.nixlore.dev>
-In-Reply-To: <506218@nixpkgs.nixlore.dev>
-References: <506218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.8.1 -> 0.4.9.1
+Date: Fri, 03 Apr 2026 16:49:33 +0000
+Message-ID: <506204.c4184237141@nixpkgs.nixlore.dev>
+In-Reply-To: <506204@nixpkgs.nixlore.dev>
+References: <506204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506218#pullrequestreview-4056422074
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506204#issuecomment-4184237141
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6681
