@@ -1,48 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swift-format: add shell completions support
-Date: Fri, 03 Apr 2026 02:47:39 +0000
-Message-ID: <506188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swift-format: add shell completions support
+Date: Fri, 03 Apr 2026 02:47:40 +0000
+Message-ID: <506188.patch.a8e4970af600@nixpkgs.nixlore.dev>
+In-Reply-To: <506188@nixpkgs.nixlore.dev>
+References: <506188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506188/commits/a8e4970af6005a4339a14f2e46fa30ee270ae933
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add shell completions for bash, zsh, and fish using swift-format's built-in --generate-completion-script flag.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add shell completions for bash, zsh, and fish using
+swift-format's built-in --generate-completion-script flag.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506188
-base-commit: 0fa49a125a3cb8662ceb98fe40c17fd583877ba4
+ .../compilers/swift/swift-format/default.nix        | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
+index f1d435a6cca5..adb76e7a359a 100644
+--- a/pkgs/development/compilers/swift/swift-format/default.nix
++++ b/pkgs/development/compilers/swift/swift-format/default.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   stdenv,
+-  fetchpatch,
+   callPackage,
+   swift,
+   swiftpm,
+   swiftpm2nix,
++  installShellFiles,
+   Dispatch,
+   Foundation,
+ }:
+@@ -22,6 +22,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     swift
+     swiftpm
++    installShellFiles
+   ];
+   buildInputs = [ Foundation ];
+ 
+@@ -38,6 +39,16 @@ stdenv.mkDerivation {
+     binPath="$(swiftpmBinPath)"
+     mkdir -p $out/bin
+     cp $binPath/swift-format $out/bin/
++
++    # Generate shell completions
++    for shell in bash zsh fish; do
++      $out/bin/swift-format --generate-completion-script $shell > swift-format.$shell
++    done
++
++    installShellCompletion --cmd swift-format \
++      --bash swift-format.bash \
++      --zsh swift-format.zsh \
++      --fish swift-format.fish
+   '';
+ 
+   meta = {
