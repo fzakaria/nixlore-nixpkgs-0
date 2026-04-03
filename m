@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] python3Packages.aiohomematic: 2026.3.23 -> 2026.4.0
-Date: Fri, 03 Apr 2026 22:52:46 +0000
-Message-ID: <506428.patch.013dc975b8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] home-assistant-custom-components.homematicip_local: 2.5.0 -> 2.5.2
+Date: Fri, 03 Apr 2026 22:52:47 +0000
+Message-ID: <506428.patch.10385b8fb551@nixpkgs.nixlore.dev>
 In-Reply-To: <506428@nixpkgs.nixlore.dev>
 References: <506428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/013dc975b8ed53597646c1fd0c2d021f63e0e0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428/commits/10385b8fb5513d26c09022cacd53e65573ee8da3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/aiohomematic/compare/2026.3.23...2026.4.0
+Diff: https://github.com/SukramJ/custom_homematic/compare/2.5.0...2.5.2
 
-Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.4.0/changelog.md
+Changelog: https://github.com/SukramJ/custom_homematic/blob/2.5.2/changelog.md
 ---
- pkgs/development/python-modules/aiohomematic/default.nix | 4 ++--
+ .../custom-components/homematicip_local/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
-index 8c9ab2ae39bf..28382e92fb67 100644
---- a/pkgs/development/python-modules/aiohomematic/default.nix
-+++ b/pkgs/development/python-modules/aiohomematic/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index b306bb3c0c1f..e6461a7305f8 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -14,13 +14,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "SukramJ";
+   domain = "homematicip_local";
+-  version = "2.5.0";
++  version = "2.5.2";
  
- buildPythonPackage rec {
-   pname = "aiohomematic";
--  version = "2026.3.23";
-+  version = "2026.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SukramJ";
-     repo = "aiohomematic";
+     repo = "custom_homematic";
      tag = version;
--    hash = "sha256-zbXz/pg5CB8YLs6oF3Nv8gVimc/jQu3pHRpD/y3Wp5Q=";
-+    hash = "sha256-rujAMHFYzTccrXZF2//5k2iGL90fEdigL3Ni40Ogmxo=";
+-    hash = "sha256-ncD72aL5+SI2CDnAHvHqbJffnEApomjC2k88VIQH9O8=";
++    hash = "sha256-aGxz46s1LMFZkAS101gfpAerkWPQz4eNjxvc4EMgj5M=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
