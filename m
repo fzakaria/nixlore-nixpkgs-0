@@ -1,51 +1,62 @@
-From: "henryDNth" <henryDNth@users.noreply.github.com>
+From: "Henry Senanian" <henry@sinabi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] segger-ozone: add udev to lib path
-Date: Fri, 03 Apr 2026 20:38:09 +0000
-Message-ID: <506394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] segger-ozone: add udev to lib path
+Date: Fri, 03 Apr 2026 20:38:10 +0000
+Message-ID: <506394.patch.17d0dd8a78aa@nixpkgs.nixlore.dev>
+In-Reply-To: <506394@nixpkgs.nixlore.dev>
+References: <506394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506394/commits/17d0dd8a78aa956bdd7eb58067c247697dbfc8c5
 X-GitHub-Login: henryDNth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added wrapper to include udev in library path to enable ozone in non-nixos environments.
-- Resolves the libudev.so error from Ozone:
-`USBBULK: Failed to load libudev.so. Needed for identification of J-Links connected via USB`
-- Tested on Ubuntu 24.04.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506394
-base-commit: 942d1c86a6642bff0c4a440d30a7669a7a18a903
+ pkgs/by-name/se/segger-ozone/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/se/segger-ozone/package.nix b/pkgs/by-name/se/segger-ozone/package.nix
+index 915985444cbe..42b39d5225ba 100644
+--- a/pkgs/by-name/se/segger-ozone/package.nix
++++ b/pkgs/by-name/se/segger-ozone/package.nix
+@@ -14,6 +14,8 @@
+   libxrandr,
+   libxrender,
+   makeDesktopItem,
++  makeWrapper,
++  udev,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     copyDesktopItems
++    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxrandr
+     libxrender
+     (lib.getLib stdenv.cc.cc)
++    udev
+   ];
+ 
+   desktopItems = [
+@@ -72,7 +76,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/libexec $out/bin
+     cp --recursive . $out/libexec/segger-ozone
+-    ln -s $out/libexec/segger-ozone/Ozone $out/bin/Ozone
++    # Enables package in non-nixos platforms
++    makeWrapper $out/libexec/segger-ozone/Ozone $out/bin/Ozone \
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          udev
++        ]
++      }"
+     install -D --mode=0644 Ozone.png $out/share/icons/hicolor/256x256/apps/Ozone.png
+ 
+     runHook postInstall
