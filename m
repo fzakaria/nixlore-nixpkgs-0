@@ -1,77 +1,125 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.unsloth: 2026.3.8 -> 2026.4.1
-Date: Fri, 03 Apr 2026 09:43:57 +0000
-Message-ID: <506250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.tyro: 1.0.10 -> 1.0.12
+Date: Fri, 03 Apr 2026 09:43:58 +0000
+Message-ID: <506250.patch.d3f7baaad04e@nixpkgs.nixlore.dev>
+In-Reply-To: <506250@nixpkgs.nixlore.dev>
+References: <506250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250/commits/d3f7baaad04e91b24ebe8d8195ae31d5da955377
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the Unsloth stack and fixes the failing CUDA passthru test for python313Packages.unsloth.
+https://github.com/brentyi/tyro/releases/tag/v1.0.12
 
-  Changes:
-
-  - python3Packages.unsloth: 2026.3.8 -> 2026.4.1
-      - Strip the AGPL-only CLI/Studio/grouped-GEMM parts from the packaged Apache 2.0 licensed library output
-      - fix upstream's stale datasets version guard so the current nixpkgs datasets package works again
-      - keep the CUDA qlora passthru test and verify it at runtime
-  - python3Packages.unsloth-zoo: 2026.3.4 -> 2026.4.2
-      - keep the circular-dependency patch so unsloth-zoo does not require unsloth at import time
-      - add/keep a GPU smoke test because upstream import now touches torch.cuda
-      - narrow dependency relaxations to the entries that are still needed
-      - drop stale patch hunks and fix meta.license to lgpl3Plus
-  - python3Packages.trl: 0.27.0 -> 0.24.0
-      - align trl with the version range required by upstream unsloth and unsloth-zoo (trl>=0.18.2,!=0.19.0,<=0.24.0)
-      - this removes the need to carry local unsloth/unsloth-zoo trl compatibility relaxations
-      - keep the missing packaging and rich runtime dependencies
-  - python3Packages.tyro: 1.0.10 -> 1.0.12
-      - remove stale disabled tests and obsolete check-time deps
-
-  Why this is needed:
-
-  - the original unsloth CUDA passthru test was failing at runtime
-  - trl 1.0.0 was outside the version range supported by upstream unsloth/unsloth-zoo and broke the qlora training test
-  - upstream unsloth also carried an overbroad datasets guard that rejected the current nixpkgs package set even though the real runtime test succeeds
-
-  Tested commands:
-
-  - `nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' -A python313Packages.tyro --max-jobs 1 --no-
-    out-link`
-  - `nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' -A` python313Packages.trl`
-  - `nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' -A python313Packages.unsloth-zoo`
-  - `nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' -A python313Packages.unsloth-
-    zoo.passthru.gpuCheck`
-
-Unloth tests:
-  - `nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' --option allow-import-from-derivation false -A
-    python313Packages.unsloth.tests.qlora-train-and-merge`
-  - `./result/bin/tester-cuda`
-
-  ## Things done
-
-  - Built on platform:
-      - [x] x86_64-linux
-      - [ ] aarch64-linux
-      - [ ] x86_64-darwin
-      - [ ] aarch64-darwin
-  - Tested, as applicable:
-      - [ ] [NixOS tests] in [nixos/tests].
-      - [x] [Package tests] at passthru.tests.
-      - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
-  - [ ] Tested basic functionality of all binary files, usually in ./result/bin/.
-  - Nixpkgs Release Notes
-      - [ ] Package update: when the change is major or breaking.
-  - NixOS Release Notes
-      - [ ] Module addition: when adding a new NixOS module.
-      - [ ] Module update: when the change is significant.
-  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-    (https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-    intainers/README.md (https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-
+Drop obsolete runtime dependencies that upstream moved to optional extras,
+keep the lightweight dev-only check inputs that are still exercised in
+nixpkgs, document the wider terminal dimensions needed to keep the
+argparse output tests stable, and keep only the one Python 3.13 test
+skip that still reproduces in the Nix build environment.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506250
-base-commit: 3b932f5c92a18fc60457c44fe8adaf0e2b2c3dd9
+ .../python-modules/tyro/default.nix           | 47 ++++++++++---------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
+index 1a50bfdaf78c..2bc2053f8e7a 100644
+--- a/pkgs/development/python-modules/tyro/default.nix
++++ b/pkgs/development/python-modules/tyro/default.nix
+@@ -9,71 +9,72 @@
+ 
+   # dependencies
+   docstring-parser,
+-  rich,
+-  shtab,
+   typeguard,
+   typing-extensions,
+ 
+   # tests
+   attrs,
+-  flax,
+-  jax,
+   ml-collections,
+   msgspec,
+   omegaconf,
+   pydantic,
+   pytestCheckHook,
+-  torch,
++  shtab,
+   universal-pathlib,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tyro";
+-  version = "1.0.10";
++  version = "1.0.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "brentyi";
+     repo = "tyro";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-k8f0eSeBBCROSsf7WooapDIFoy1G4Guxpbb7eNbj6ps=";
++    hash = "sha256-e4LIJzZ7lIkvhqbOz/EGHgPo9ri1HNiMp0j+I1S0/J4=";
+   };
+ 
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+     docstring-parser
+-    rich
+-    shtab
+     typeguard
+     typing-extensions
+   ];
+ 
++  # Upstream's neural-network integration tests are optional and skipped when
++  # flax/torch are unavailable, so keep the lightweight dev extras only.
+   nativeCheckInputs = [
+     attrs
+-    flax
+-    jax
+     ml-collections
+     msgspec
+     omegaconf
+     pydantic
+     pytestCheckHook
+-    torch
++    shtab
+     universal-pathlib
+   ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.13") [
+-    # Bash path completion relies on the programmable-completion builtin `compgen`,
+-    # which is unavailable in the stdenv build shell.
+-    "test_bash_path_completion_marker"
+-
+-    # In Nix builds, the long `python -m pytest` argv[0] path gets line-wrapped in
+-    # argparse error output, splitting `class-b` and `)` so this literal-match fails.
+-    "test_similar_arguments_subcommands_multiple_contains_match"
++  disabledTests =
++    lib.optionals (pythonAtLeast "3.13") [
++      # The bash path-completion functional test still returns no file
++      # completions in the Nix build environment.
++      "test_bash_path_completion_marker"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.14") [
++      # Upstream checks that the literal substring `bc` never appears in the
++      # help text, but under Nix the `python -m pytest` runner path can include
++      # that substring in the store hash used for `sys.argv[0]`.
++      "test_suppress_subcommand"
++    ];
+ 
+-    # Same wrapped-output literal-match issue as above for the cascading-args variant.
+-    "test_similar_arguments_subcommands_multiple_contains_match_cascading"
+-  ];
++  # Keep argparse help output on a single line where possible so the
++  # literal-output tests do not fail due to terminal line wrapping.
++  preCheck = ''
++    export COLUMNS=200
++    export LINES=200
++  '';
+ 
+   pythonImportsCheck = [ "tyro" ];
+ 
