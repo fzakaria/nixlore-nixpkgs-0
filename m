@@ -1,48 +1,42 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] vulnix: 1.12.2 -> 1.12.3
-Date: Fri, 03 Apr 2026 18:14:24 +0000
-Message-ID: <506359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulnix: 1.12.2 -> 1.12.3
+Date: Fri, 03 Apr 2026 18:14:25 +0000
+Message-ID: <506359.patch.4a1370d274c6@nixpkgs.nixlore.dev>
+In-Reply-To: <506359@nixpkgs.nixlore.dev>
+References: <506359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506359/commits/4a1370d274c64513a8f1b002429b991ebf3a3818
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #491334 to 25.11.
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7e3e51a239ece1af30cab6cf5de6925045919199)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506359
-base-commit: 851b7c2e1d2616026ab596f58428679391095d7d
+ pkgs/by-name/vu/vulnix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
+index 43428e7ca08c..ca87e622d995 100644
+--- a/pkgs/by-name/vu/vulnix/package.nix
++++ b/pkgs/by-name/vu/vulnix/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vulnix";
+-  version = "1.12.1";
++  version = "1.12.3";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "vulnix";
+     tag = version;
+-    hash = "sha256-Nxhv3K/wF7AYi5kTJxL2pjiDWgWN+27wKsMXf0yaXrk=";
++    hash = "sha256-q6Mktt9tuX4uDk3hNvDT1928tf+Kb6gBIgwy7w2N8nk=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
