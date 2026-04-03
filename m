@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.mypy-boto3-logs: 1.42.79 -> 1.42.82
-Date: Fri, 03 Apr 2026 11:25:14 +0000
-Message-ID: <506278.patch.306d3ab092ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.mypy-boto3-pricing: 1.42.3 -> 1.42.82
+Date: Fri, 03 Apr 2026 11:25:15 +0000
+Message-ID: <506278.patch.4345c1029087@nixpkgs.nixlore.dev>
 In-Reply-To: <506278@nixpkgs.nixlore.dev>
 References: <506278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506278/commits/306d3ab092aec9ea3fa3f4ea7f5ff264d63feef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506278/commits/4345c102908791aa11c333b5e54d9c8325f4220b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e1e519a1a21a..daea31720373 100644
+index daea31720373..64e3be3047f5 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -806,8 +806,8 @@ in
-       "sha256-VGQzgnrUynTDjfYpEk+FR+PrljbULl0UpbeqbaPKqSc=";
+@@ -1050,8 +1050,8 @@ in
+       "sha256-55tgrwAp2iMnve5aq+EStZ4BROxWZNA3VTZi5UdZu3o=";
  
-   mypy-boto3-logs =
--    buildMypyBoto3Package "logs" "1.42.79"
--      "sha256-CPFaU1Cz1OfBiOSh5jfPWIU64cV4k8Mf5cCM1S7ZlXw=";
-+    buildMypyBoto3Package "logs" "1.42.82"
-+      "sha256-xZxyCo7+tTU69IfNy2p6ECx+fXI9CsnAx8V9neRB818=";
+   mypy-boto3-pricing =
+-    buildMypyBoto3Package "pricing" "1.42.3"
+-      "sha256-EY1rb0i7iYzr+JmXvDVfPcxCyNWs0DW0YQdlDsVcb04=";
++    buildMypyBoto3Package "pricing" "1.42.82"
++      "sha256-oo2K5E+2+mbJgcq8FjBJdbuuWF3x8IRPrCEZU+Ml0hE=";
  
-   mypy-boto3-lookoutequipment =
-     buildMypyBoto3Package "lookoutequipment" "1.42.3"
+   mypy-boto3-privatenetworks =
+     buildMypyBoto3Package "privatenetworks" "1.38.0"
