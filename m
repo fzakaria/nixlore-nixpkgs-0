@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioslimproto: 3.1.7 -> 3.1.8
-Date: Fri, 03 Apr 2026 19:19:59 +0000
-Message-ID: <506292.merged.1775243999@nixpkgs.nixlore.dev>
-In-Reply-To: <506292@nixpkgs.nixlore.dev>
-References: <506292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k8sgpt: 0.4.30 -> 0.4.31
+Date: Fri, 03 Apr 2026 19:20:04 +0000
+Message-ID: <506209.r4056973258@nixpkgs.nixlore.dev>
+In-Reply-To: <506209@nixpkgs.nixlore.dev>
+References: <506209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506209#pullrequestreview-4056973258
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21d155ce8b1cccd34e189478dfb41b88db015c2d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
