@@ -1,27 +1,23 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.unsloth: 2026.3.8 -> 2026.4.1
-Date: Fri, 03 Apr 2026 13:58:52 +0000
-Message-ID: <506250.rc3032978606@nixpkgs.nixlore.dev>
-In-Reply-To: <506250.rc3032959075@nixpkgs.nixlore.dev>
-References: <506250@nixpkgs.nixlore.dev> <506250.rc3032959075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings.concatLines: call concatStringsSep directly
+Date: Fri, 03 Apr 2026 14:01:02 +0000
+Message-ID: <506077.rc3032985800@nixpkgs.nixlore.dev>
+In-Reply-To: <506077.patch.d7e6988c9b7b@nixpkgs.nixlore.dev>
+References: <506077@nixpkgs.nixlore.dev> <506077.patch.d7e6988c9b7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506250#discussion_r3032978606
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506077#discussion_r3032985800
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trl/default.nix b/pkgs/development/python-modules/trl/default.nix
-> @@ -5,35 +5,33 @@
-> [...]
->    transformers,
->  }:
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -337,7 +337,7 @@ rec {
 >  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "trl";
-> -  version = "0.27.0";
-> +  version = "0.24.0";
+>    /**
+>      Concatenate a list of strings, adding a newline at the end of each one.
+> -    Defined as `concatMapStrings (s: s + "\n")`.
+> +    Defined as `str: concatStringsSep "\n" str + "\n"`.
 
-Yes, and I had an issue that required a patch on Python code :thinking:
+I would rather prefer to remove this line entirely. But not a blocker per-se
