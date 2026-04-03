@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
-Date: Fri, 03 Apr 2026 19:32:44 +0000
-Message-ID: <503933.r4056900970@nixpkgs.nixlore.dev>
-In-Reply-To: <503933@nixpkgs.nixlore.dev>
-References: <503933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: fix wrapping lua package binaries
+Date: Fri, 03 Apr 2026 20:26:31 +0000
+Message-ID: <503777.merged.1775247991@nixpkgs.nixlore.dev>
+In-Reply-To: <503777@nixpkgs.nixlore.dev>
+References: <503777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#pullrequestreview-4056900970
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503777
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I would appreciate it if you could try to keep these PRs smaller and easier to review.
+Merged into staging as 638b99328381da1bbe7ecf8ef09afc26ab450d54.
