@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.picodrive: 0-unstable-2025-12-03 -> 0-unstable-2026-04-02
-Date: Fri, 03 Apr 2026 19:04:46 +0000
-Message-ID: <506370.patch.e2cf64f27ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <506370@nixpkgs.nixlore.dev>
-References: <506370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopegelonline: 0.1.1 -> 0.1.2
+Date: Fri, 03 Apr 2026 19:05:55 +0000
+Message-ID: <506291.c4184802757@nixpkgs.nixlore.dev>
+In-Reply-To: <506291@nixpkgs.nixlore.dev>
+References: <506291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506370/commits/e2cf64f27ef8028d082fd69541c0fb807907509f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506291#issuecomment-4184802757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/picodrive.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/picodrive.nix b/pkgs/applications/emulators/libretro/cores/picodrive.nix
-index b7d63f301b81..b962c61e834d 100644
---- a/pkgs/applications/emulators/libretro/cores/picodrive.nix
-+++ b/pkgs/applications/emulators/libretro/cores/picodrive.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "picodrive";
--  version = "0-unstable-2025-12-03";
-+  version = "0-unstable-2026-04-02";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "picodrive";
--    rev = "3365b1774bc8680be9899968fe45b224ad2f11c1";
--    hash = "sha256-hn80Dkdf6dMmCFoh9QeySVbF7tu8Vc1NfAl3SV8AZLg=";
-+    rev = "f0d4a0118a9733a1f10bce5a4ac772c474f9300d";
-+    hash = "sha256-q584bnqIbKoXSCRHUAcqSJAIhholnXfbphvLVcbm57o=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506291`
+Commit: `503776d222a7844069aab3bbcaf3281d0909f172`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aiopegelonline
+- python313Packages.aiopegelonline.dist
+- python314Packages.aiopegelonline
+- python314Packages.aiopegelonline.dist
+- tests.home-assistant-component-tests.pegel_online
