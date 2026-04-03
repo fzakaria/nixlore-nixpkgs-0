@@ -1,48 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rs-tftpd: 0.5.2 -> 0.5.3
-Date: Fri, 03 Apr 2026 20:50:23 +0000
-Message-ID: <506398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rs-tftpd: 0.5.2 -> 0.5.3
+Date: Fri, 03 Apr 2026 20:50:24 +0000
+Message-ID: <506398.patch.b719d987c5e4@nixpkgs.nixlore.dev>
+In-Reply-To: <506398@nixpkgs.nixlore.dev>
+References: <506398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506398/commits/b719d987c5e475f2702c354f9c81c5da7a489ef5
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/altugbakan/rs-tftpd/releases/tag/0.5.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506398
-base-commit: 942d1c86a6642bff0c4a440d30a7669a7a18a903
+ pkgs/by-name/rs/rs-tftpd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
+index 81f0fc142a38..bbd967855152 100644
+--- a/pkgs/by-name/rs/rs-tftpd/package.nix
++++ b/pkgs/by-name/rs/rs-tftpd/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rs-tftpd";
+-  version = "0.5.2";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "altugbakan";
+     repo = "rs-tftpd";
+     tag = finalAttrs.version;
+-    hash = "sha256-ozp/PAc5rFexr81Sx0MPaBLIyggttjImdt+Vs7BDnfc=";
++    hash = "sha256-Q4WeRX0rGlsyp5riy16X5WXMWmWRZABEhCPz+HAiPuo=";
+   };
+ 
+-  cargoHash = "sha256-mu7o0vqI12bR0z9YaBa36JNgVbLVGZfpQpnsCqhckeU=";
++  cargoHash = "sha256-VloKNrje6nmiHZmyO5IGRGIHRc/VfldgYsG5kpmrvyw=";
+ 
+   buildFeatures = [ "client" ];
+ 
