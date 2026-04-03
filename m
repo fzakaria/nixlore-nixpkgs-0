@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
-Date: Thu, 02 Apr 2026 12:41:03 +0000
-Message-ID: <469813.c4177593370@nixpkgs.nixlore.dev>
-In-Reply-To: <469813@nixpkgs.nixlore.dev>
-References: <469813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anchor: 0.31.1 -> 0.32.1
+Date: Fri, 03 Apr 2026 04:47:21 +0000
+Message-ID: <470048.c4181861153@nixpkgs.nixlore.dev>
+In-Reply-To: <470048@nixpkgs.nixlore.dev>
+References: <470048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#issuecomment-4177593370
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470048#issuecomment-4181861153
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6673
+I will be closing this PR as there is an stable version 1.0.0 update , I will see if i can work on that
