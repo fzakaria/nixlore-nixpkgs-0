@@ -1,12 +1,12 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
-Date: Fri, 03 Apr 2026 23:36:57 +0000
-Message-ID: <506426.c4185621429@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 23:45:33 +0000
+Message-ID: <506426.c4185657737@nixpkgs.nixlore.dev>
 In-Reply-To: <506426@nixpkgs.nixlore.dev>
 References: <506426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4185621429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4185657737
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 506426`
-Commit: `bbf09a9648fb2b6ca5a60e120ca23b7b73a61809`
+Commit: `0b5dfaa05930af79a65fc899ec5de20d9a4e1949`
 
 ---
 ### `x86_64-linux`
