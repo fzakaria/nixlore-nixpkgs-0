@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
-Date: Fri, 03 Apr 2026 13:54:07 +0000
-Message-ID: <506121.merged.1775224447@nixpkgs.nixlore.dev>
-In-Reply-To: <506121@nixpkgs.nixlore.dev>
-References: <506121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.relation-algebra: enable for Rocq 9.1
+Date: Fri, 03 Apr 2026 13:55:14 +0000
+Message-ID: <506296.c4183578783@nixpkgs.nixlore.dev>
+In-Reply-To: <506296@nixpkgs.nixlore.dev>
+References: <506296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506296#issuecomment-4183578783
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30a1f42802a67c86401a8d9fea5f197a4ac354a8.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/450
