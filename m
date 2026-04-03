@@ -1,155 +1,219 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tdarr: Add mising serverIP options and documentation
-Date: Fri, 03 Apr 2026 04:18:51 +0000
-Message-ID: <506201.patch.8c66bf04962d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tdarr: Update test to properly test tdarr's API and new settings application script
+Date: Fri, 03 Apr 2026 04:18:52 +0000
+Message-ID: <506201.patch.533a3f0e8221@nixpkgs.nixlore.dev>
 In-Reply-To: <506201@nixpkgs.nixlore.dev>
 References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201/commits/8c66bf04962d2c5fdfa0f63acbc6521cd54ae514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201/commits/533a3f0e822101b4a42c9779b457e59a9f2e4aab
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/tdarr/node.nix | 36 ++++++++++++++++++++
- nixos/modules/services/misc/tdarr/tdarr.md | 38 ++++++++++++++++++----
- 2 files changed, 68 insertions(+), 6 deletions(-)
+ nixos/tests/tdarr.nix | 150 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 103 insertions(+), 47 deletions(-)
 
-diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
-index 0980f14184e9..63f7e0c326b2 100644
---- a/nixos/modules/services/misc/tdarr/node.nix
-+++ b/nixos/modules/services/misc/tdarr/node.nix
-@@ -87,6 +87,42 @@ in
- 
-                 This is the recommended way to specify the server location.
-                 When running a local server, the default value is correct.
-+                For a remote server set this to e.g. `"http://192.168.1.100:8266"`.
-+              '';
-+            };
-+
-+            serverIP = lib.mkOption {
-+              type = lib.types.str;
-+              default = "127.0.0.1";
-+              defaultText = lib.literalExpression ''"127.0.0.1"'';
-+              description = ''
-+                IP address of the Tdarr server.
-+
-+                Although deprecated in favour of
-+                {option}`services.tdarr.nodes.<name>.serverURL`, the node
-+                binary still reads this field for internal API calls such as
-+                `/api/v2/update-node`.  Without it the node falls back to the
-+                compiled-in default of `0.0.0.0` and cannot reach the server.
-+
-+                Set this to the same host as {option}`serverURL`.  For a remote
-+                server this should be the server's IP address, e.g.
-+                `"192.168.1.100"`.
-+              '';
-+              example = "192.168.1.100";
-+            };
-+
-+            serverPort = lib.mkOption {
-+              type = lib.types.port;
-+              default = cfg.server.serverPort;
-+              defaultText = lib.literalExpression "config.services.tdarr.server.serverPort";
-+              description = ''
-+                Port of the Tdarr server API.
-+
-+                Although deprecated in favour of
-+                {option}`services.tdarr.nodes.<name>.serverURL`, the node
-+                binary still reads this field for internal API calls.  Must
-+                match the port in {option}`serverURL` and the server's
-+                {option}`services.tdarr.server.serverPort`.
-               '';
+diff --git a/nixos/tests/tdarr.nix b/nixos/tests/tdarr.nix
+index 9dad9f81e757..2b32f5b358d3 100644
+--- a/nixos/tests/tdarr.nix
++++ b/nixos/tests/tdarr.nix
+@@ -16,14 +16,34 @@
+         };
+         nodes = {
+           main = {
++            name = "tdarr-main-custom";
++            serverURL = "http://127.0.0.1:9266";
++            serverIP = "127.0.0.1";
++            serverPort = 9266;
++            environmentFile = pkgs.writeText "tdarr-node-env" ''
++              apiKey=tapi_test_node_key
++            '';
+             type = "mapped";
+-            priority = -1;
+-            pollInterval = 2000;
++            priority = 7;
++            pollInterval = 4321;
+             startPaused = false;
+-            maxLogSizeMB = 10;
++            maxLogSizeMB = 42;
++            cronPluginUpdate = "*/15 * * * *";
++            pathTranslators = [
++              {
++                server = "/mnt/server/cache";
++                node = "/mnt/node/cache";
++              }
++              {
++                server = "/mnt/server/media";
++                node = "/mnt/node/media";
++              }
++            ];
+             workers = {
+-              transcodeCPU = 1;
+-              healthcheckCPU = 1;
++              transcodeGPU = 1;
++              transcodeCPU = 3;
++              healthcheckGPU = 1;
++              healthcheckCPU = 2;
              };
+           };
+           secondary = {
+@@ -35,6 +55,29 @@
  
-diff --git a/nixos/modules/services/misc/tdarr/tdarr.md b/nixos/modules/services/misc/tdarr/tdarr.md
-index eb878eaddc85..a3081a966d38 100644
---- a/nixos/modules/services/misc/tdarr/tdarr.md
-+++ b/nixos/modules/services/misc/tdarr/tdarr.md
-@@ -2,7 +2,7 @@
+   testScript = ''
+     import json
++    import time
++
++    def assert_any(value, accepted, message):
++        assert value in accepted, f"{message}: expected one of {accepted}, got {value}"
++
++    def get_node_db_rows():
++        return json.loads(machine.succeed(
++            "curl -sf --max-time 5 -X POST http://localhost:9266/api/v2/cruddb "
++            "-H 'Content-Type: application/json' "
++            "--data '{\"data\":{\"collection\":\"NodeJSONDB\",\"mode\":\"getAll\"}}'"
++        ))
++
++    def wait_for_node_row(node_id, attempts=90, delay=1):
++        rows = []
++        node = None
++        for _ in range(attempts):
++            rows = get_node_db_rows()
++            if isinstance(rows, list):
++                node = next((v for v in rows if v.get("_id") == node_id), None)
++            if node is not None:
++                return node
++            time.sleep(delay)
++        raise AssertionError(f"node row not found for _id={node_id}; rows={rows}")
  
- *Source:* {file}`modules/services/misc/tdarr`
+     machine.wait_for_unit("tdarr-server.service")
+     machine.wait_for_unit("tdarr-node-main.service")
+@@ -50,9 +93,7 @@
+         machine.fail("test -d /var/lib/tdarr/nodes/secondary")
  
--*Upstream documentation:* <https://docs.tdarr.io/\>
-+*Upstream documentation:* <https://docs.tdarr.io/>
+     with subtest("server environment variables are set correctly"):
+-        env = machine.succeed(
+-            "systemctl show tdarr-server.service --property=Environment"
+-        )
++        env = machine.succeed("systemctl show tdarr-server.service --property=Environment")
+         assert "serverPort=9266" in env, f"serverPort not found in: {env}"
+         assert "webUIPort=9265" in env, f"webUIPort not found in: {env}"
+         assert "serverIP=0.0.0.0" in env, f"serverIP not found in: {env}"
+@@ -64,26 +105,27 @@
+         assert "cronPluginUpdate=" in env, f"cronPluginUpdate not found in: {env}"
  
- [Tdarr](https://tdarr.io) is a distributed transcoding system for automating media library transcoding operations using FFmpeg and HandBrake. It provides a web interface for managing transcoding nodes and configuring media processing pipelines.
+     with subtest("node environment variables are set correctly"):
+-        env = machine.succeed(
+-            "systemctl show tdarr-node-main.service --property=Environment"
+-        )
++        env = machine.succeed("systemctl show tdarr-node-main.service --property=Environment")
+         assert "serverURL=http://127.0.0.1:9266" in env, f"serverURL not found in: {env}"
++        assert "serverIP=127.0.0.1" in env, f"serverIP not found in: {env}"
++        assert "serverPort=9266" in env, f"serverPort not found in: {env}"
+         assert "nodeType=mapped" in env, f"nodeType not found in: {env}"
+-        assert "priority=-1" in env, f"priority not found in: {env}"
+-        assert "pollInterval=2000" in env, f"pollInterval not found in: {env}"
++        assert "priority=7" in env, f"priority not found in: {env}"
++        assert "pollInterval=4321" in env, f"pollInterval not found in: {env}"
+         assert "startPaused=false" in env, f"startPaused not found in: {env}"
+-        assert "maxLogSizeMB=10" in env, f"maxLogSizeMB not found in: {env}"
+-        assert "transcodecpuWorkers=1" in env, f"transcodecpuWorkers not found in: {env}"
+-        assert "healthcheckcpuWorkers=1" in env, f"healthcheckcpuWorkers not found in: {env}"
+-        assert "transcodegpuWorkers=0" in env, f"transcodegpuWorkers not found in: {env}"
+-        assert "healthcheckgpuWorkers=0" in env, f"healthcheckgpuWorkers not found in: {env}"
++        assert "maxLogSizeMB=42" in env, f"maxLogSizeMB not found in: {env}"
++        assert "cronPluginUpdate=*/15 * * * *" in env, f"cronPluginUpdate not found in: {env}"
++        assert "transcodecpuWorkers=3" in env, f"transcodecpuWorkers not found in: {env}"
++        assert "healthcheckcpuWorkers=2" in env, f"healthcheckcpuWorkers not found in: {env}"
++        assert "transcodegpuWorkers=1" in env, f"transcodegpuWorkers not found in: {env}"
++        assert "healthcheckgpuWorkers=1" in env, f"healthcheckgpuWorkers not found in: {env}"
  
-@@ -43,6 +43,8 @@ To run node(s) connecting to a remote server:
- {
-   services.tdarr.nodes.worker1 = {
-     serverURL = "http://192.168.1.100:8266";
-+    serverIP = "192.168.1.100";
-+    serverPort = 8266;
-     environmentFile = "/run/secrets/tdarr-node-env";
-     # /run/secrets/tdarr-node-env contains:
-     # apiKey=tapi_your_api_key_here
-@@ -50,6 +52,12 @@ To run node(s) connecting to a remote server:
+     with subtest("custom ports are listening"):
+         machine.wait_for_open_port(9265)
+         machine.wait_for_open_port(9266)
+ 
+     with subtest("server reports healthy status"):
+-        status = json.loads(machine.succeed("curl -sf http://localhost:9266/api/v2/status"))
++        status = json.loads(machine.succeed("curl -sf --max-time 5 http://localhost:9266/api/v2/status"))
+         assert "version" in status, f"version missing from status: {status}"
+         assert status.get("uptime", -1) >= 0, f"unexpected uptime in status: {status}"
+ 
+@@ -91,34 +133,48 @@
+         html = machine.succeed("curl --fail http://localhost:9265/")
+         assert "<!DOCTYPE html>" in html or "<html" in html, f"web UI did not return HTML: {html[:200]}"
+ 
+-    with subtest("node registers with server and reports correct config"):
+-        machine.wait_until_succeeds(
+-            "curl -sf http://localhost:9266/api/v2/get-nodes | grep -q 'main'"
+-        )
+-        response = machine.succeed("curl -sf http://localhost:9266/api/v2/get-nodes")
+-        nodes = json.loads(response)
+-        node = next((v for v in nodes.values() if "main" in v.get("nodeName", "")), None)
+-        assert node is not None, f"node 'main' not found in: {nodes}"
+-        node_config = node["config"]
+-        node_worker_limits = node["workerLimits"]
+-
+-        # Worker limits
+-        assert node_worker_limits.get("transcodecpu") == 1, f"unexpected transcodecpu worker count: {node}"
+-        assert node_worker_limits.get("healthcheckcpu") == 1, f"unexpected healthcheckcpu worker count: {node}"
+-        assert node_worker_limits.get("transcodegpu") == 0, f"unexpected transcodegpu worker count: {node}"
+-        assert node_worker_limits.get("healthcheckgpu") == 0, f"unexpected healthcheckgpu worker count: {node}"
+-
+-        # Node config as registered with the server
+-        assert "pathTranslators" in node_config, f"pathTranslators missing from node config: {node_config}"
+-        assert node_config.get("nodeType") == "mapped", f"unexpected nodeType: {node_config}"
+-        assert node_config.get("priority") == -1, f"unexpected priority: {node_config}"
+-        assert node_config.get("pollInterval") == 2000, f"unexpected pollInterval: {node_config}"
+-        assert node_config.get("startPaused") == False, f"unexpected startPaused: {node_config}"
+-        assert node_config.get("maxLogSizeMB") == "10", f"unexpected maxLogSizeMB: {node_config}"
+-        assert node_config.get("cronPluginUpdate") == "", f"unexpected cronPluginUpdate: {node_config}"
+-
+-        # Top-level node state
+-        assert node.get("nodePaused") == False, f"unexpected nodePaused: {node}"
++    with subtest("node reconnect and config-sync service succeed"):
++        machine.succeed("systemctl restart tdarr-node-main.service")
++        machine.succeed("systemctl start tdarr-node-config-main.service")
++        machine.succeed("systemctl show tdarr-node-config-main.service -p Result --value | grep -q '^success$'")
++        machine.succeed("systemctl show tdarr-node-config-main.service -p ExecMainStatus --value | grep -q '^0$'")
++        journal = machine.succeed("journalctl -u tdarr-node-config-main.service --no-pager -o cat")
++        assert "Tdarr node config sync: waiting for server at http://127.0.0.1:9266" in journal, f"missing wait log: {journal}"
++        assert "Tdarr node config sync: updating NodeJSONDB for tdarr-main-custom" in journal, f"missing update log: {journal}"
++        assert "Tdarr node config sync: merged desired values into /var/lib/tdarr/nodes/main/configs/Tdarr_Node_Config.json" in journal, f"missing merge log: {journal}"
++        assert "pathTranslators" in journal, f"missing pathTranslators log key: {journal}"
++        assert "/mnt/server/cache" in journal and "/mnt/node/cache" in journal, f"missing cache path translation log: {journal}"
++        assert "/mnt/server/media" in journal and "/mnt/node/media" in journal, f"missing media path translation log: {journal}"
++
++    with subtest("node JSON config file contains configured values"):
++      cfg = json.loads(machine.succeed("cat /var/lib/tdarr/nodes/main/configs/Tdarr_Node_Config.json"))
++      assert cfg.get("nodeName") == "tdarr-main-custom", f"unexpected nodeName in config JSON: {cfg}"
++      assert cfg.get("nodeType") == "mapped", f"unexpected nodeType in config JSON: {cfg}"
++      assert cfg.get("serverURL") == "http://127.0.0.1:9266", f"unexpected serverURL in config JSON: {cfg}"
++      assert cfg.get("serverIP") == "127.0.0.1", f"unexpected serverIP in config JSON: {cfg}"
++      assert_any(cfg.get("serverPort"), [9266, "9266"], f"unexpected serverPort in config JSON: {cfg}")
++      assert cfg.get("priority") == 7, f"unexpected priority in config JSON: {cfg}"
++      assert cfg.get("pollInterval") == 4321, f"unexpected pollInterval in config JSON: {cfg}"
++      assert cfg.get("startPaused") == False, f"unexpected startPaused in config JSON: {cfg}"
++      assert_any(cfg.get("maxLogSizeMB"), [42, "42"], f"unexpected maxLogSizeMB in config JSON: {cfg}")
++      assert cfg.get("cronPluginUpdate") == "*/15 * * * *", f"unexpected cronPluginUpdate in config JSON: {cfg}"
++      assert cfg.get("pathTranslators") == [
++        {"server": "/mnt/server/cache", "node": "/mnt/node/cache"},
++        {"server": "/mnt/server/media", "node": "/mnt/node/media"},
++      ], f"unexpected pathTranslators in config JSON: {cfg}"
++
++    with subtest("node config is persisted via API in NodeJSONDB"):
++        node = wait_for_node_row("tdarr-main-custom")
++
++        node_worker_limits = node.get("workerLimits", {})
++        assert node_worker_limits.get("transcodecpu") == 3, f"unexpected transcodecpu worker count: {node}"
++        assert node_worker_limits.get("healthcheckcpu") == 2, f"unexpected healthcheckcpu worker count: {node}"
++        assert node_worker_limits.get("transcodegpu") == 1, f"unexpected transcodegpu worker count: {node}"
++        assert node_worker_limits.get("healthcheckgpu") == 1, f"unexpected healthcheckgpu worker count: {node}"
++
++        assert node.get("_id") == "tdarr-main-custom", f"unexpected node _id: {node}"
+         assert node.get("nodeTags") == "mapped", f"unexpected nodeTags: {node}"
++        assert node.get("priority") == 7, f"unexpected priority: {node}"
++        assert node.get("nodePaused") == False, f"unexpected nodePaused: {node}"
+   '';
  }
- ```
- 
-+::: {.note}
-+`serverIP` and `serverPort` must match the host and port in `serverURL`.
-+Although these fields are deprecated upstream in favour of `serverURL`, the node binary still uses them for internal API calls.
-+Without them the node falls back to `0.0.0.0` and cannot reach the server.
-+:::
-+
- ## Authentication {#module-services-tdarr-authentication}
- 
- Authentication should be enabled for any installation accessible beyond localhost. Secrets are passed via environment files to avoid leaking them into the Nix store:
-@@ -168,10 +176,8 @@ Path translators enable cross-mount-point file access by mapping server paths to
- ```
- 
- ::: {.note}
--`pathTranslators` cannot be set via environment variables (a tdarr upstream
--limitation), so they are written to the node's JSON config file.  The module
--writes all node settings to this file to prevent tdarr from resetting
--`pathTranslators` to its empty default on startup.
-+`pathTranslators` cannot be set via environment variables (a tdarr upstream limitation), so they are written to the node's JSON config file.
-+The module writes all node settings to this file to prevent tdarr from resetting `pathTranslators` to its empty default on startup.
- :::
- 
- ## Networking {#module-services-tdarr-networking}
-@@ -199,6 +205,18 @@ writes all node settings to this file to prevent tdarr from resetting
- }
- ```
- 
-+When using a custom server port, update nodes accordingly:
-+
-+```nix
-+{
-+  services.tdarr.nodes.main = {
-+    serverURL = "http://192.168.1.100:9266";
-+    serverIP = "192.168.1.100";
-+    serverPort = 9266;
-+  };
-+}
-+```
-+
- ### IPv6 Support {#module-services-tdarr-networking-ipv6}
- 
- Enable dual-stack networking for IPv4 and IPv6 support:
-@@ -273,6 +291,8 @@ Tdarr's distributed architecture allows running nodes on separate machines from
- {
-   services.tdarr.nodes.remote-worker = {
-     serverURL = "http://192.168.1.100:8266";
-+    serverIP = "192.168.1.100";
-+    serverPort = 8266;
-     environmentFile = "/run/secrets/tdarr-node-env";
-     workers = {
-       transcodeCPU = 4;
-@@ -283,5 +303,11 @@ Tdarr's distributed architecture allows running nodes on separate machines from
- ```
- 
- ::: {.note}
--Ensure the server's firewall allows incoming connections on the configured ports. Both server and nodes must have access to the same media and transcode cache paths (for mapped nodes).
-+`serverIP` and `serverPort` must be set alongside `serverURL` for remote nodes.
-+Even though these fields are deprecated upstream, the node binary uses them for
-+internal API calls and will attempt `0.0.0.0` if they are absent.
-+
-+Ensure the server's firewall allows incoming connections on the configured
-+ports. Both server and nodes must have access to the same media and transcode
-+cache paths (for mapped nodes).
- :::
