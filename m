@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.93.8 -> 3.94.1
-Date: Fri, 03 Apr 2026 12:11:27 +0000
-Message-ID: <502470.merged.1775218287@nixpkgs.nixlore.dev>
-In-Reply-To: <502470@nixpkgs.nixlore.dev>
-References: <502470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart.fetchGitHashesScript: fetch submodules to match behavior of fetchgit
+Date: Fri, 03 Apr 2026 16:52:43 +0000
+Message-ID: <502322.c4184248033@nixpkgs.nixlore.dev>
+In-Reply-To: <502322@nixpkgs.nixlore.dev>
+References: <502322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502322#issuecomment-4184248033
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e227d1680146e9810be3f4e91aba638b18f6c99.
+Wow I can't believe this wasn't thought about before, behavior parity is important. but thanks for catching this!
