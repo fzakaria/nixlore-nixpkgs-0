@@ -1,17 +1,43 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
-Date: Fri, 03 Apr 2026 23:02:35 +0000
-Message-ID: <506426.c4185531718@nixpkgs.nixlore.dev>
-In-Reply-To: <506426@nixpkgs.nixlore.dev>
-References: <506426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-04-03
+Date: Fri, 03 Apr 2026 23:03:53 +0000
+Message-ID: <506392.c4185534460@nixpkgs.nixlore.dev>
+In-Reply-To: <506392@nixpkgs.nixlore.dev>
+References: <506392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4185531718
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506392#issuecomment-4185534460
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some 40 dependencies, still building/testing them.
+## `nixpkgs-review` result
 
-`scalar-fastapi` is failing as apparently the build includes a pytest phase that does not find any tests, however it does not seem to be relevant to this change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506392`
+Commit: `b9d6ccac06e5395aff368ea36610900051ded6d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yaziPlugins.gvfs
+- yaziPlugins.mediainfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yaziPlugins.gvfs
+- yaziPlugins.mediainfo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.mediainfo
