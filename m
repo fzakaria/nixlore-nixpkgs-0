@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.5.0 -> 2.15.1
-Date: Fri, 03 Apr 2026 20:10:04 +0000
-Message-ID: <505520.merged.1775247004@nixpkgs.nixlore.dev>
-In-Reply-To: <505520@nixpkgs.nixlore.dev>
-References: <505520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: 0.6.0 -> 0.7.0
+Date: Fri, 03 Apr 2026 20:31:10 +0000
+Message-ID: <505069.merged.1775248270@nixpkgs.nixlore.dev>
+In-Reply-To: <505069@nixpkgs.nixlore.dev>
+References: <505069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505520
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505069
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fdf9e6a32804f2ae9b76a9ad00fa5d5f6e6fc31.
+Merged into master as 197a0d470920e960c17cf29e4e62f42c2abc83a1.
