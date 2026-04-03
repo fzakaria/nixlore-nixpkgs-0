@@ -1,15 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium: `vscodium.vscodeVersion` should be set to 1.112.0, not 1.112.01907
-Date: Fri, 03 Apr 2026 05:32:48 +0000
-Message-ID: <505096.c4181970851@nixpkgs.nixlore.dev>
-In-Reply-To: <505096@nixpkgs.nixlore.dev>
-References: <505096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qgis: 3.44.7 -> 4.0.0
+Date: Fri, 03 Apr 2026 07:36:39 +0000
+Message-ID: <505253.rc3031828894@nixpkgs.nixlore.dev>
+In-Reply-To: <505253.patch.23d425708220@nixpkgs.nixlore.dev>
+References: <505253@nixpkgs.nixlore.dev> <505253.patch.23d425708220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505096#issuecomment-4181970851
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505253#discussion_r3031828894
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it easy to make `update-vscodium.sh` read the appropriate version from [`vscodium/upstream/stable.json`](https://raw.githubusercontent.com/VSCodium/vscodium/refs/tags/1.112.01907/upstream/stable.json)?
+> diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+> @@ -178,10 +186,10 @@ mkDerivation rec {
+> [...]
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    "-DQGIS_MACAPP_BUNDLE=0" # Don't copy Qt into bundle; we fix paths in postFixup
+> -    "-DSQLITE3_INCLUDE_DIR=${sqlite.dev}/include" # FindSqlite3.cmake incorrectly assumes framework
+> +    "-DQGIS_MACAPP_BUNDLE=0"
+> +    "-DSQLITE3_INCLUDE_DIR=${sqlite.dev}/include"
+> +    "-DUSE_OPENCL=OFF"
+>    ]
+> -  ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+
+I suppose we don't have a `WITH_QT_WEBENGINE` in the new version?
