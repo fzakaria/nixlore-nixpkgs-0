@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimOutlook" <GrimOutlook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] scrcpy: remove patch
-Date: Fri, 03 Apr 2026 02:42:06 +0000
-Message-ID: <506174.c4181495007@nixpkgs.nixlore.dev>
-In-Reply-To: <506174@nixpkgs.nixlore.dev>
-References: <506174@nixpkgs.nixlore.dev>
+Subject: Re: ddclient: `secretsFile` prepend `passwords=` to contents
+Date: Fri, 03 Apr 2026 02:43:17 +0000
+Message-ID: <506186.c4181497713@nixpkgs.nixlore.dev>
+In-Reply-To: <506186@nixpkgs.nixlore.dev>
+References: <506186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506174#issuecomment-4181495007
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506186#issuecomment-4181497713
+X-GitHub-Login: GrimOutlook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Oops, this was already fixed here: caa27c14e427c2ff8fe6d1e19efe6f258895ed88
