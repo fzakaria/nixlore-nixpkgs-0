@@ -1,17 +1,24 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: fix build
-Date: Fri, 03 Apr 2026 06:43:05 +0000
-Message-ID: <506140.r4054510437@nixpkgs.nixlore.dev>
-In-Reply-To: <506140@nixpkgs.nixlore.dev>
-References: <506140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] victoriametrics: 1.138.0 -> 1.139.0
+Date: Fri, 03 Apr 2026 06:43:19 +0000
+Message-ID: <506223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506140#pullrequestreview-4054510437
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #506088.
 
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506223
+base-commit: 070f3495c22b0939f762e4562fe2f9bdaf992532
