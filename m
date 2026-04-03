@@ -1,15 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-appraise: adopt modern best practices
-Date: Wed, 01 Apr 2026 10:02:00 +0000
-Message-ID: <480956.closed.1775037720@nixpkgs.nixlore.dev>
-In-Reply-To: <480956@nixpkgs.nixlore.dev>
-References: <480956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.8.26 -> 1.9.37
+Date: Fri, 03 Apr 2026 06:31:48 +0000
+Message-ID: <480694.r4054483486@nixpkgs.nixlore.dev>
+In-Reply-To: <480694@nixpkgs.nixlore.dev>
+References: <480694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480956
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480694#pullrequestreview-4054483486
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
