@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zzzealed" <zzzealed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.19.0 -> 5.20.0
-Date: Fri, 03 Apr 2026 11:46:55 +0000
-Message-ID: <506267.r4055403143@nixpkgs.nixlore.dev>
-In-Reply-To: <506267@nixpkgs.nixlore.dev>
-References: <506267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.playlist-dir-conf: init at 0-unstable-2026-04-02
+Date: Fri, 03 Apr 2026 11:48:30 +0000
+Message-ID: <506144.closed.1775216910@nixpkgs.nixlore.dev>
+In-Reply-To: <506144@nixpkgs.nixlore.dev>
+References: <506144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506267#pullrequestreview-4055403143
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506144
+X-GitHub-Login: zzzealed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed without merging.
