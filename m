@@ -1,19 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ipynb-nvim: init at 0-unstable-2026-01-31
-Date: Fri, 03 Apr 2026 11:09:23 +0000
-Message-ID: <506121.r4055301982@nixpkgs.nixlore.dev>
-In-Reply-To: <506121@nixpkgs.nixlore.dev>
-References: <506121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 4.6.1-stable -> 4.6.2-stable
+Date: Fri, 03 Apr 2026 11:09:56 +0000
+Message-ID: <506062.c4183034404@nixpkgs.nixlore.dev>
+In-Reply-To: <506062@nixpkgs.nixlore.dev>
+References: <506062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506121#pullrequestreview-4055301982
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506062#issuecomment-4183034404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-506062-to-release-25.11 origin/release-25.11
+cd .worktree/backport-506062-to-release-25.11
+git switch --create backport-506062-to-release-25.11
+git cherry-pick -x dbb6716c93732364ae58bd26f5cdd4c4d73eadd9
+```
