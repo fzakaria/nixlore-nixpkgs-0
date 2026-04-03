@@ -1,30 +1,25 @@
-From: "robcohen" <robcohen@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xrt: init at 2.21.75; fastflowlm: init at 0.9.34
-Date: Fri, 03 Apr 2026 01:45:04 +0000
-Message-ID: <494907.c4181345467@nixpkgs.nixlore.dev>
-In-Reply-To: <494907@nixpkgs.nixlore.dev>
-References: <494907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.15 -> 2.16
+Date: Fri, 03 Apr 2026 07:09:04 +0000
+Message-ID: <495033.rc3031750804@nixpkgs.nixlore.dev>
+In-Reply-To: <495033.patch.52f1e7f6ac74@nixpkgs.nixlore.dev>
+References: <495033@nixpkgs.nixlore.dev> <495033.patch.52f1e7f6ac74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494907#issuecomment-4181345467
-X-GitHub-Login: robcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495033#discussion_r3031750804
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I've been working on similar XRT/XDNA packaging for Ryzen AI NPUs. Happy to contribute if useful:
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -253,8 +253,8 @@ let
+>                with lib.versions;
+>                lib.switch self.coq.version [
+>                  {
+> -                  case = range "8.19" "8.20";
+> -                  out = "3.15";
+> +                  case = range "9.0" "9.1";
+> +                  out = "3.16";
 
-## License Fix
-`xdna-driver` has `license = lib.licenses.unfree`, but it's Apache 2.0:
-https://github.com/amd/xdna-driver/blob/main/LICENSE
-
-Should be `lib.licenses.asl20`.
-
-## NixOS Module
-I have a working `hardware.amd-npu` module with udev rules and optional firmware handling:
-https://github.com/robcohen/nixpkgs/commit/686a70ea7a4b
-
-## Full Branch
-https://github.com/robcohen/nixpkgs/tree/master
-
-Tested on Strix Point with mainline `amdxdna` kernel driver. Let me know if you'd like me to adapt anything to fit your approach!
+Compcert 3.16 cannot be built with Coq ≥ 9
