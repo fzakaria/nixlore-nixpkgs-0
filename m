@@ -1,19 +1,28 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium: 0.30.5 -> 0.32.4
-Date: Fri, 03 Apr 2026 11:16:54 +0000
-Message-ID: <505750.r4055320633@nixpkgs.nixlore.dev>
-In-Reply-To: <505750@nixpkgs.nixlore.dev>
-References: <505750@nixpkgs.nixlore.dev>
+Subject: Re: tdarr-node: Missing CCExtractor
+Date: Fri, 03 Apr 2026 11:17:18 +0000
+Message-ID: <505669.c4183055265@nixpkgs.nixlore.dev>
+In-Reply-To: <505669@nixpkgs.nixlore.dev>
+References: <505669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505750#pullrequestreview-4055320633
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505669#issuecomment-4183055265
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```nix
+disabledModules = [ "services/misc/tdarr/node.nix" ];
 
-#505002 switches to buildNpmPackage change but also has commit messages that don't meet our guidelines so I'm holding off on merging that; this looks good, though.
+imports = [
+  (builtins.fetchurl {
+    url = "https://raw.githubusercontent.com/Mistyttm/nixpkgs/fix-tdarr-module-bugs/nixos/modules/services/misc/tdarr/node.nix";
+    sha256 = lib.fakeHash;
+  })
+];
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+services.tdarr = {
+	# ... your config
+}
+```
