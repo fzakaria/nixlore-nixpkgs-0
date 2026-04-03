@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcl: 25.4.2.044.1837 -> 26.2.1.222.1617
-Date: Fri, 03 Apr 2026 00:40:30 +0000
-Message-ID: <506173.patch.00ec5219c5ae@nixpkgs.nixlore.dev>
-In-Reply-To: <506173@nixpkgs.nixlore.dev>
-References: <506173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] scrcpy: remove patch
+Date: Fri, 03 Apr 2026 00:40:35 +0000
+Message-ID: <506174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506173/commits/00ec5219c5aed413df6abd8c95c00388478f3c23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlcl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #496722.
 
-diff --git a/pkgs/by-name/sq/sqlcl/package.nix b/pkgs/by-name/sq/sqlcl/package.nix
-index 5d4019cfd3b6..b4edf602a48f 100644
---- a/pkgs/by-name/sq/sqlcl/package.nix
-+++ b/pkgs/by-name/sq/sqlcl/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlcl";
--  version = "25.4.2.044.1837";
-+  version = "26.2.1.222.1617";
- 
-   src = fetchurl {
-     url = "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-${finalAttrs.version}.zip";
--    hash = "sha256-VHLCJZWSGEJVih1hyCLmv94YoWgEPNdKoVvHDCgDpQw=";
-+    hash = "sha256-/4EJVJk5J4NrMEnrfGQE09py61ObKj9yVQT3KXNnL6M=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506174
+base-commit: e6505dfb286ba3c2fd9226397c029f589e3ea713
