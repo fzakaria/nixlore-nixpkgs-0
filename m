@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buffybox: 3.4.2-unstable-2025-10-25 -> 3.5.1
-Date: Fri, 03 Apr 2026 19:11:15 +0000
-Message-ID: <505646.merged.1775243475@nixpkgs.nixlore.dev>
-In-Reply-To: <505646@nixpkgs.nixlore.dev>
-References: <505646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-03-23 -> 2026-03-30
+Date: Fri, 03 Apr 2026 19:12:35 +0000
+Message-ID: <505907.merged.1775243555@nixpkgs.nixlore.dev>
+In-Reply-To: <505907@nixpkgs.nixlore.dev>
+References: <505907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505646
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505907
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e86fe5efe4c29ed641c53e0b53b7ccdb106a7c43.
+Merged into master as ba544d65d9bcc94e92aba208012b94866bc19213.
