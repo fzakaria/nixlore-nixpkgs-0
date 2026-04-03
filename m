@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plux: disable test incompatible with pytest 9
-Date: Fri, 03 Apr 2026 19:00:59 +0000
-Message-ID: <505983.merged.1775242859@nixpkgs.nixlore.dev>
-In-Reply-To: <505983@nixpkgs.nixlore.dev>
-References: <505983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300065.0 -> 1.300066.0
+Date: Fri, 03 Apr 2026 19:02:17 +0000
+Message-ID: <505989.r4056906039@nixpkgs.nixlore.dev>
+In-Reply-To: <505989@nixpkgs.nixlore.dev>
+References: <505989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505989#pullrequestreview-4056906039
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b59c012c8e480c30e20ae26f4230c484c2e61b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
