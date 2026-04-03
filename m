@@ -1,348 +1,155 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tdarr: Add worker and script to update tdarr options via API
-Date: Fri, 03 Apr 2026 04:18:50 +0000
-Message-ID: <506201.patch.9dad68592490@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tdarr: Add mising serverIP options and documentation
+Date: Fri, 03 Apr 2026 04:18:51 +0000
+Message-ID: <506201.patch.8c66bf04962d@nixpkgs.nixlore.dev>
 In-Reply-To: <506201@nixpkgs.nixlore.dev>
 References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201/commits/9dad68592490cca61d231c697b624e784cfd9479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201/commits/8c66bf04962d2c5fdfa0f63acbc6521cd54ae514
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/tdarr/apply-node-db-config.sh        |  81 ++++++++
- nixos/modules/services/misc/tdarr/node.nix    | 193 +++++++++++++-----
- nixos/modules/services/misc/tdarr/tdarr.md    |   7 +
- 3 files changed, 230 insertions(+), 51 deletions(-)
- create mode 100644 nixos/modules/services/misc/tdarr/apply-node-db-config.sh
+ nixos/modules/services/misc/tdarr/node.nix | 36 ++++++++++++++++++++
+ nixos/modules/services/misc/tdarr/tdarr.md | 38 ++++++++++++++++++----
+ 2 files changed, 68 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/misc/tdarr/apply-node-db-config.sh b/nixos/modules/services/misc/tdarr/apply-node-db-config.sh
-new file mode 100644
-index 000000000000..e365a76a7dda
---- /dev/null
-+++ b/nixos/modules/services/misc/tdarr/apply-node-db-config.sh
-@@ -0,0 +1,81 @@
-+#!/usr/bin/env bash
-+# Apply Tdarr node settings to NodeJSONDB via /api/v2/cruddb.
-+# Usage: tdarr-apply-node-db-config <server-url> <node-id> <node-updates-file> [node-config-path]
-+
-+set -euo pipefail
-+
-+if [ "$#" -lt 3 ]; then
-+  echo "usage: tdarr-apply-node-db-config <server-url> <node-id> <node-updates-file> [node-config-path]" >&2
-+  exit 1
-+fi
-+
-+server_url="$1"
-+node_id="$2"
-+node_updates_file="$3"
-+node_config_path="${4:-}"
-+
-+if [ ! -f "$node_updates_file" ]; then
-+  echo "node updates file not found: $node_updates_file" >&2
-+  exit 1
-+fi
-+
-+log() {
-+  printf '%s\n' "$*"
-+}
-+
-+log "Tdarr node config sync: waiting for server at ${server_url}"
-+
-+# Wait for Tdarr server API.
-+for _ in $(seq 1 60); do
-+  if curl -sf --max-time 5 "$server_url/api/v2/status" >/dev/null; then
-+    break
-+  fi
-+  sleep 1
-+done
-+curl -sf --max-time 5 "$server_url/api/v2/status" >/dev/null || { echo "Tdarr server API did not become ready in time" >&2; exit 1; }
-+
-+# Wait for node row to appear in NodeJSONDB.
-+row='{}'
-+for _ in $(seq 1 90); do
-+  payload_get="$(jq -cn --arg docID "$node_id" \
-+    '{data:{collection:"NodeJSONDB",mode:"getById",docID:$docID}}')"
-+
-+  row="$(curl -sf --max-time 5 \
-+    -X POST "$server_url/api/v2/cruddb" \
-+    -H 'Content-Type: application/json' \
-+    --data "$payload_get" || echo '{}')"
-+
-+  if [ "$row" != "{}" ] && [ "$row" != "null" ]; then
-+    break
-+  fi
-+  sleep 1
-+done
-+[ "$row" != "{}" ] && [ "$row" != "null" ] || { echo "Tdarr node did not appear in NodeJSONDB in time" >&2; exit 1; }
-+
-+log "Tdarr node config sync: updating NodeJSONDB for ${node_id}"
-+
-+# Build update payload safely using file
-+payload_update="$(jq -cn \
-+  --arg docID "$node_id" \
-+  --slurpfile obj "$node_updates_file" \
-+  '{data:{collection:"NodeJSONDB",mode:"update",docID:$docID,obj:$obj[0]}}')"
-+
-+log "Tdarr node config sync: update payload ${payload_update}"
-+
-+curl -sf --max-time 10 \
-+  -X POST "$server_url/api/v2/cruddb" \
-+  -H 'Content-Type: application/json' \
-+  --data "$payload_update" >/dev/null
-+
-+# Merge back into on-disk config if present
-+if [ -n "$node_config_path" ] && [ -f "$node_config_path" ]; then
-+  tmp_file="$(mktemp)"
-+
-+  jq --slurpfile obj "$node_updates_file" \
-+    '. * $obj[0]' \
-+    "$node_config_path" > "$tmp_file"
-+
-+  mv "$tmp_file" "$node_config_path"
-+
-+  log "Tdarr node config sync: merged desired values into ${node_config_path}"
-+fi
 diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
-index a54203edf786..0980f14184e9 100644
+index 0980f14184e9..63f7e0c326b2 100644
 --- a/nixos/modules/services/misc/tdarr/node.nix
 +++ b/nixos/modules/services/misc/tdarr/node.nix
-@@ -10,10 +10,37 @@ let
-   enabledNodes = lib.filterAttrs (_: nodeCfg: nodeCfg.enable) cfg.nodes;
-   nodesEnabled = cfg.enable || (enabledNodes != { });
-   serverEnabled = cfg.enable || cfg.server.enable;
-+  nodeConfigSyncScript = pkgs.writeShellApplication {
-+    name = "tdarr-apply-node-db-config";
-+    runtimeInputs = with pkgs; [
-+      curl
-+      jq
-+      coreutils
-+    ];
-+    text = builtins.readFile ./apply-node-db-config.sh;
-+  };
-+  nodeCommonConfig = nodeCfg: {
-+    serverURL = nodeCfg.serverURL;
-+    serverIP = nodeCfg.serverIP;
-+    serverPort = toString nodeCfg.serverPort;
-+    nodeType = nodeCfg.type;
-+    priority = nodeCfg.priority;
-+    pollInterval = nodeCfg.pollInterval;
-+    startPaused = nodeCfg.startPaused;
-+    maxLogSizeMB = nodeCfg.maxLogSizeMB;
-+    cronPluginUpdate = nodeCfg.cronPluginUpdate;
-+    pathTranslators = nodeCfg.pathTranslators;
-+  };
-   nodeConfigFiles = lib.mapAttrs (
-     nodeId: nodeCfg:
-     pkgs.writeText "Tdarr_Node_Config_${nodeId}.json" (
--      builtins.toJSON { pathTranslators = nodeCfg.pathTranslators; }
-+      builtins.toJSON (
-+        nodeCommonConfig nodeCfg
-+        // {
-+          nodeName = nodeCfg.name;
-+          ffprobePath = "";
-+        }
-+      )
-     )
-   ) enabledNodes;
- in
-@@ -130,6 +157,9 @@ in
-               description = ''
-                 Path translations between server and node for cross-platform or
-                 cross-mount-point file access.
-+
-+                These are written to the node config JSON file because tdarr does
-+                not support setting `pathTranslators` via environment variables.
-               '';
-               example = lib.literalExpression ''
-                 [
-@@ -188,57 +218,118 @@ in
-       "L+ ${cfg.dataDir}/nodes/${nodeId}/configs/Tdarr_Node_Config.json - - - - ${nodeConfigFiles.${nodeId}}"
-     ]) (builtins.attrNames enabledNodes);
+@@ -87,6 +87,42 @@ in
  
--    systemd.services = lib.mapAttrs' (
--      nodeId: nodeCfg:
--      lib.nameValuePair "tdarr-node-${nodeId}" {
--        description = "Tdarr Node - ${nodeCfg.name}";
--        after = [ "network.target" ] ++ lib.optionals serverEnabled [ "tdarr-server.service" ];
--        wants = lib.optionals serverEnabled [ "tdarr-server.service" ];
--        wantedBy = [ "multi-user.target" ];
--        environment = {
--          nodeName = nodeCfg.name;
--          serverURL = nodeCfg.serverURL;
--          nodeType = nodeCfg.type;
--          priority = toString nodeCfg.priority;
--          cronPluginUpdate = nodeCfg.cronPluginUpdate;
--          maxLogSizeMB = toString nodeCfg.maxLogSizeMB;
--          pollInterval = toString nodeCfg.pollInterval;
--          startPaused = lib.boolToString nodeCfg.startPaused;
--          transcodegpuWorkers = toString nodeCfg.workers.transcodeGPU;
--          transcodecpuWorkers = toString nodeCfg.workers.transcodeCPU;
--          healthcheckgpuWorkers = toString nodeCfg.workers.healthcheckGPU;
--          healthcheckcpuWorkers = toString nodeCfg.workers.healthcheckCPU;
--          rootDataPath = toString nodeCfg.dataDir;
--        };
--        serviceConfig = {
--          Type = "simple";
--          User = cfg.user;
--          Group = cfg.group;
--          ExecStart = lib.getExe nodeCfg.package;
--          Restart = "on-failure";
--          RestartSec = 5;
--          WorkingDirectory = toString nodeCfg.dataDir;
--
--          # Hardening
--          NoNewPrivileges = true;
--          PrivateTmp = true;
--          ProtectSystem = "strict";
--          ProtectHome = true;
--          StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) (
--            let
--              rel = lib.removePrefix "/var/lib/" (toString nodeCfg.dataDir);
--            in
--            "${rel} ${rel}/configs ${rel}/logs"
--          );
--          StateDirectoryMode = lib.mkIf (lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) "0750";
--          ReadWritePaths = lib.optionals (!lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) [
--            (toString nodeCfg.dataDir)
-+    systemd.services =
-+      lib.mapAttrs' (
-+        nodeId: nodeCfg:
-+        lib.nameValuePair "tdarr-node-${nodeId}" {
-+          description = "Tdarr Node - ${nodeCfg.name}";
-+          after = [ "network.target" ] ++ lib.optionals serverEnabled [ "tdarr-server.service" ];
-+          wants = lib.optionals serverEnabled [ "tdarr-server.service" ];
-+          wantedBy = [ "multi-user.target" ];
-+          environment = {
-+            nodeName = nodeCfg.name;
-+            serverURL = nodeCfg.serverURL;
-+            # Keep these in sync with the JSON config for the same reason they
-+            # exist there: the node binary uses them for internal API calls.
-+            serverIP = nodeCfg.serverIP;
-+            serverPort = toString nodeCfg.serverPort;
-+            nodeType = nodeCfg.type;
-+            priority = toString nodeCfg.priority;
-+            cronPluginUpdate = nodeCfg.cronPluginUpdate;
-+            maxLogSizeMB = toString nodeCfg.maxLogSizeMB;
-+            pollInterval = toString nodeCfg.pollInterval;
-+            startPaused = lib.boolToString nodeCfg.startPaused;
-+            transcodegpuWorkers = toString nodeCfg.workers.transcodeGPU;
-+            transcodecpuWorkers = toString nodeCfg.workers.transcodeCPU;
-+            healthcheckgpuWorkers = toString nodeCfg.workers.healthcheckGPU;
-+            healthcheckcpuWorkers = toString nodeCfg.workers.healthcheckCPU;
-+            rootDataPath = toString nodeCfg.dataDir;
-+          };
-+          serviceConfig = {
-+            Type = "simple";
-+            User = cfg.user;
-+            Group = cfg.group;
-+            ExecStart = lib.getExe nodeCfg.package;
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+            WorkingDirectory = toString nodeCfg.dataDir;
+                 This is the recommended way to specify the server location.
+                 When running a local server, the default value is correct.
++                For a remote server set this to e.g. `"http://192.168.1.100:8266"`.
++              '';
++            };
 +
-+            # Hardening
-+            NoNewPrivileges = true;
-+            PrivateTmp = true;
-+            ProtectSystem = "strict";
-+            ProtectHome = true;
-+            StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) (
-+              let
-+                rel = lib.removePrefix "/var/lib/" (toString nodeCfg.dataDir);
-+              in
-+              "${rel} ${rel}/configs ${rel}/logs"
-+            );
-+            StateDirectoryMode = lib.mkIf (lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) "0750";
-+            ReadWritePaths =
-+              lib.optionals (!lib.hasPrefix "/var/lib/" (toString nodeCfg.dataDir)) [
-+                (toString nodeCfg.dataDir)
-+              ]
-+              ++ cfg.libraryDir;
-+          }
-+          // lib.optionalAttrs (nodeCfg.environmentFile != null) {
-+            EnvironmentFile = nodeCfg.environmentFile;
-+          };
-+        }
-+      ) enabledNodes
-+      // lib.mapAttrs' (
-+        nodeId: nodeCfg:
-+        lib.nameValuePair "tdarr-node-config-${nodeId}" {
-+          description = "Apply Tdarr node config via API - ${nodeCfg.name}";
++            serverIP = lib.mkOption {
++              type = lib.types.str;
++              default = "127.0.0.1";
++              defaultText = lib.literalExpression ''"127.0.0.1"'';
++              description = ''
++                IP address of the Tdarr server.
 +
-+          after = [
-+            "network-online.target"
-+            "tdarr-node-${nodeId}.service"
-+          ]
-+          ++ lib.optionals serverEnabled [
-+            "tdarr-server.service"
-           ];
++                Although deprecated in favour of
++                {option}`services.tdarr.nodes.<name>.serverURL`, the node
++                binary still reads this field for internal API calls such as
++                `/api/v2/update-node`.  Without it the node falls back to the
++                compiled-in default of `0.0.0.0` and cannot reach the server.
 +
-+          wants = [
-+            "network-online.target"
-+            "tdarr-node-${nodeId}.service"
-+          ]
-+          ++ lib.optionals serverEnabled [
-+            "tdarr-server.service"
-+          ];
++                Set this to the same host as {option}`serverURL`.  For a remote
++                server this should be the server's IP address, e.g.
++                `"192.168.1.100"`.
++              '';
++              example = "192.168.1.100";
++            };
 +
-+          partOf = [ "tdarr-node-${nodeId}.service" ];
++            serverPort = lib.mkOption {
++              type = lib.types.port;
++              default = cfg.server.serverPort;
++              defaultText = lib.literalExpression "config.services.tdarr.server.serverPort";
++              description = ''
++                Port of the Tdarr server API.
 +
-+          serviceConfig = {
-+            Type = "oneshot";
-+            User = cfg.user;
-+            Group = cfg.group;
-+
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+            TimeoutStartSec = 180;
-+
-+            ExecStart =
-+              let
-+                nodeUpdatesFile = pkgs.writeText "tdarr-node-updates-${nodeId}.json" (
-+                  builtins.toJSON (
-+                    nodeCommonConfig nodeCfg
-+                    // {
-+                      nodeTags = nodeCfg.type;
-+                      nodePaused = nodeCfg.startPaused;
-+                    }
-+                  )
-+                );
-+              in
-+              lib.escapeShellArgs [
-+                (lib.getExe nodeConfigSyncScript)
-+                nodeCfg.serverURL
-+                nodeCfg.name
-+                nodeUpdatesFile
-+                "${toString nodeCfg.dataDir}/configs/Tdarr_Node_Config.json"
-+              ];
-+          };
-         }
--        // lib.optionalAttrs (nodeCfg.environmentFile != null) {
--          EnvironmentFile = nodeCfg.environmentFile;
--        };
--      }
--    ) enabledNodes;
-+      ) enabledNodes;
-   };
- }
++                Although deprecated in favour of
++                {option}`services.tdarr.nodes.<name>.serverURL`, the node
++                binary still reads this field for internal API calls.  Must
++                match the port in {option}`serverURL` and the server's
++                {option}`services.tdarr.server.serverPort`.
+               '';
+             };
+ 
 diff --git a/nixos/modules/services/misc/tdarr/tdarr.md b/nixos/modules/services/misc/tdarr/tdarr.md
-index 0ba94e800003..eb878eaddc85 100644
+index eb878eaddc85..a3081a966d38 100644
 --- a/nixos/modules/services/misc/tdarr/tdarr.md
 +++ b/nixos/modules/services/misc/tdarr/tdarr.md
-@@ -167,6 +167,13 @@ Path translators enable cross-mount-point file access by mapping server paths to
+@@ -2,7 +2,7 @@
+ 
+ *Source:* {file}`modules/services/misc/tdarr`
+ 
+-*Upstream documentation:* <https://docs.tdarr.io/\>
++*Upstream documentation:* <https://docs.tdarr.io/>
+ 
+ [Tdarr](https://tdarr.io) is a distributed transcoding system for automating media library transcoding operations using FFmpeg and HandBrake. It provides a web interface for managing transcoding nodes and configuring media processing pipelines.
+ 
+@@ -43,6 +43,8 @@ To run node(s) connecting to a remote server:
+ {
+   services.tdarr.nodes.worker1 = {
+     serverURL = "http://192.168.1.100:8266";
++    serverIP = "192.168.1.100";
++    serverPort = 8266;
+     environmentFile = "/run/secrets/tdarr-node-env";
+     # /run/secrets/tdarr-node-env contains:
+     # apiKey=tapi_your_api_key_here
+@@ -50,6 +52,12 @@ To run node(s) connecting to a remote server:
  }
  ```
  
 +::: {.note}
-+`pathTranslators` cannot be set via environment variables (a tdarr upstream
-+limitation), so they are written to the node's JSON config file.  The module
-+writes all node settings to this file to prevent tdarr from resetting
-+`pathTranslators` to its empty default on startup.
++`serverIP` and `serverPort` must match the host and port in `serverURL`.
++Although these fields are deprecated upstream in favour of `serverURL`, the node binary still uses them for internal API calls.
++Without them the node falls back to `0.0.0.0` and cannot reach the server.
 +:::
 +
- ## Networking {#module-services-tdarr-networking}
+ ## Authentication {#module-services-tdarr-authentication}
  
- ### Firewall Configuration {#module-services-tdarr-networking-firewall}
+ Authentication should be enabled for any installation accessible beyond localhost. Secrets are passed via environment files to avoid leaking them into the Nix store:
+@@ -168,10 +176,8 @@ Path translators enable cross-mount-point file access by mapping server paths to
+ ```
+ 
+ ::: {.note}
+-`pathTranslators` cannot be set via environment variables (a tdarr upstream
+-limitation), so they are written to the node's JSON config file.  The module
+-writes all node settings to this file to prevent tdarr from resetting
+-`pathTranslators` to its empty default on startup.
++`pathTranslators` cannot be set via environment variables (a tdarr upstream limitation), so they are written to the node's JSON config file.
++The module writes all node settings to this file to prevent tdarr from resetting `pathTranslators` to its empty default on startup.
+ :::
+ 
+ ## Networking {#module-services-tdarr-networking}
+@@ -199,6 +205,18 @@ writes all node settings to this file to prevent tdarr from resetting
+ }
+ ```
+ 
++When using a custom server port, update nodes accordingly:
++
++```nix
++{
++  services.tdarr.nodes.main = {
++    serverURL = "http://192.168.1.100:9266";
++    serverIP = "192.168.1.100";
++    serverPort = 9266;
++  };
++}
++```
++
+ ### IPv6 Support {#module-services-tdarr-networking-ipv6}
+ 
+ Enable dual-stack networking for IPv4 and IPv6 support:
+@@ -273,6 +291,8 @@ Tdarr's distributed architecture allows running nodes on separate machines from
+ {
+   services.tdarr.nodes.remote-worker = {
+     serverURL = "http://192.168.1.100:8266";
++    serverIP = "192.168.1.100";
++    serverPort = 8266;
+     environmentFile = "/run/secrets/tdarr-node-env";
+     workers = {
+       transcodeCPU = 4;
+@@ -283,5 +303,11 @@ Tdarr's distributed architecture allows running nodes on separate machines from
+ ```
+ 
+ ::: {.note}
+-Ensure the server's firewall allows incoming connections on the configured ports. Both server and nodes must have access to the same media and transcode cache paths (for mapped nodes).
++`serverIP` and `serverPort` must be set alongside `serverURL` for remote nodes.
++Even though these fields are deprecated upstream, the node binary uses them for
++internal API calls and will attempt `0.0.0.0` if they are absent.
++
++Ensure the server's firewall allows incoming connections on the configured
++ports. Both server and nodes must have access to the same media and transcode
++cache paths (for mapped nodes).
+ :::
