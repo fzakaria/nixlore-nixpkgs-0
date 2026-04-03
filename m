@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 3.0.0 -> 3.2.0
-Date: Fri, 03 Apr 2026 20:56:40 +0000
-Message-ID: <504792.merged.1775249800@nixpkgs.nixlore.dev>
-In-Reply-To: <504792@nixpkgs.nixlore.dev>
-References: <504792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove aes_generic usage
+Date: Fri, 03 Apr 2026 21:24:20 +0000
+Message-ID: <504812.r4057347007@nixpkgs.nixlore.dev>
+In-Reply-To: <504812@nixpkgs.nixlore.dev>
+References: <504812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504792
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504812#pullrequestreview-4057347007
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc8a2b7a7d0cbb2eea0f071393697627ff34197.
+Approved.
+
+No need for that, just wanted to make sure I wasn’t missing anything wrt. the other PR (and was busy the past few days) :)
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
