@@ -1,43 +1,24 @@
-From: "Luytan" <luytan@khora.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] material-symbols: preserve upstream filenames
-Date: Fri, 03 Apr 2026 19:57:48 +0000
-Message-ID: <506383.patch.b808848f77ec@nixpkgs.nixlore.dev>
-In-Reply-To: <506383@nixpkgs.nixlore.dev>
-References: <506383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rgx: 0.8.1 -> 0.9.0
+Date: Fri, 03 Apr 2026 19:58:44 +0000
+Message-ID: <506384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506383/commits/b808848f77ec6d406f1daf21c7607bc8a5fea804
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/material-symbols/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #506258.
 
-diff --git a/pkgs/by-name/ma/material-symbols/package.nix b/pkgs/by-name/ma/material-symbols/package.nix
-index bb736cfbf9a0..f1116b634bcc 100644
---- a/pkgs/by-name/ma/material-symbols/package.nix
-+++ b/pkgs/by-name/ma/material-symbols/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
--  rename,
-   unstableGitUpdater,
- }:
- stdenvNoCC.mkDerivation {
-@@ -17,12 +16,9 @@ stdenvNoCC.mkDerivation {
-     sparseCheckout = [ "variablefont" ];
-   };
- 
--  nativeBuildInputs = [ rename ];
--
-   installPhase = ''
-     runHook preInstall
- 
--    rename 's/\[FILL,GRAD,opsz,wght\]//g' variablefont/*
-     install -Dm755 variablefont/*.ttf -t $out/share/fonts/TTF
-     install -Dm755 variablefont/*.woff2 -t $out/share/fonts/woff2
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506384
+base-commit: 25a2b461c8cd283fd876c9be1f8e61053c726126
