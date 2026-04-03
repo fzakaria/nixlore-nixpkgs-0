@@ -1,31 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] hardcode
-Date: Fri, 03 Apr 2026 22:42:04 +0000
-Message-ID: <506425.patch.457c4853d4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <506425@nixpkgs.nixlore.dev>
-References: <506425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2025.3 -> 2026.1.1
+Date: Fri, 03 Apr 2026 22:43:16 +0000
+Message-ID: <506422.c4185489338@nixpkgs.nixlore.dev>
+In-Reply-To: <506422@nixpkgs.nixlore.dev>
+References: <506422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506425/commits/457c4853d4fe65e54be6267ff3e99a97ab61d038
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506422#issuecomment-4185489338
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/build.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 9f1713ae8767..319a4cb48e0f 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -56,7 +56,7 @@ jobs:
-         with:
-           persist-credentials: false
-           sparse-checkout: .github/actions
--          ref: 2a12492940b0fac2e4fcabaad8c014c4b5456a73
-+          ref: 62ff2f068d71b535c75a944d4080ba41134319f6
- 
-       - name: Checkout the merge commit
-         uses: ./.github/actions/checkout
+This isn't hitting the requirements for a backport, since this is a major new release.
