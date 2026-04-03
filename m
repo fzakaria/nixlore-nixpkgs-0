@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/telemt: init module
-Date: Fri, 03 Apr 2026 07:52:53 +0000
-Message-ID: <504272.c4182390371@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 08:02:35 +0000
+Message-ID: <504272.c4182421438@nixpkgs.nixlore.dev>
 In-Reply-To: <504272@nixpkgs.nixlore.dev>
 References: <504272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272#issuecomment-4182390371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272#issuecomment-4182421438
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6679
+Hm, can I?..
