@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] citations: 0.8.0 -> 0.9.0
-Date: Fri, 03 Apr 2026 13:07:25 +0000
-Message-ID: <506301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citations: 0.8.0 -> 0.9.0
+Date: Fri, 03 Apr 2026 13:07:26 +0000
+Message-ID: <506301.patch.79e2f8c2ed1b@nixpkgs.nixlore.dev>
+In-Reply-To: <506301@nixpkgs.nixlore.dev>
+References: <506301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506301/commits/79e2f8c2ed1b22c5caed9571a545c16a78521cda
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477755.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6139ef19bf0ea4cb3e3be989294213eedf7777c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506301
-base-commit: f8dab75a889ba3201e42037588bf1451ee038ccc
+ pkgs/by-name/ci/citations/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/citations/package.nix b/pkgs/by-name/ci/citations/package.nix
+index 7956828512eb..9aa3d8e6f3d7 100644
+--- a/pkgs/by-name/ci/citations/package.nix
++++ b/pkgs/by-name/ci/citations/package.nix
+@@ -23,19 +23,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "citations";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "citations";
+     rev = finalAttrs.version;
+-    hash = "sha256-aJp9UrfRXAsnHFGgMTHGRgCvlPEa62r9/0hEp5YKRzE=";
++    hash = "sha256-oWRBJvf7EimxIwdsr11vsN5605nZ4p4LQ1tzx/ZiCrg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     src = finalAttrs.src;
+-    hash = "sha256-ZoflXdou6S7CYFF5x1pB71Ur08X1W6wPaJIm1sYsI2w=";
++    hash = "sha256-FCrrZ9efzTsYleOzaBVjLpC+shgwLnvHfpJmWXF80DI=";
+   };
+ 
+   nativeBuildInputs = [
