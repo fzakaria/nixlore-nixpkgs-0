@@ -1,47 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mapnik:_4.2.1_=E2=86=92_4.2.2?=
-Date: Fri, 03 Apr 2026 20:03:08 +0000
-Message-ID: <506386@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mapnik:_4.2.1_=E2=86=92_4.2.2?=
+Date: Fri, 03 Apr 2026 20:03:09 +0000
+Message-ID: <506386.patch.a0e20a3cdde3@nixpkgs.nixlore.dev>
+In-Reply-To: <506386@nixpkgs.nixlore.dev>
+References: <506386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506386/commits/a0e20a3cdde3d7f746062b00ebb7a6541abdf7d9
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mapnik/mapnik/releases/tag/v4.2.2
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506386
-base-commit: 4921e849bfa4e61b54b8275dd31e6b8a03505408
+ pkgs/by-name/ma/mapnik/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mapnik/package.nix b/pkgs/by-name/ma/mapnik/package.nix
+index 92701d101898..7f1afcb4fdd7 100644
+--- a/pkgs/by-name/ma/mapnik/package.nix
++++ b/pkgs/by-name/ma/mapnik/package.nix
+@@ -31,13 +31,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mapnik";
+-  version = "4.2.1";
++  version = "4.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mapnik";
+     repo = "mapnik";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-olAM49kcYlhtQUwPk+YjQrLc+ChU+rl3f/A2DDbDLf4=";
++    hash = "sha256-Cx6RO22A4JKLlSeKBgXwSCpwh4P4B6i+jKaDa21PJXI=";
+     fetchSubmodules = true;
+   };
+ 
