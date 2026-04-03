@@ -1,28 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c64-debugger: fix the build against `gcc-15`
-Date: Fri, 03 Apr 2026 10:34:34 +0000
-Message-ID: <506263.c4182931317@nixpkgs.nixlore.dev>
-In-Reply-To: <506263@nixpkgs.nixlore.dev>
-References: <506263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-lynx: 0-unstable-2025-05-10 -> 0-unstable-2026-03-31
+Date: Fri, 03 Apr 2026 10:35:58 +0000
+Message-ID: <506261.r4055217111@nixpkgs.nixlore.dev>
+In-Reply-To: <506261@nixpkgs.nixlore.dev>
+References: <506261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506263#issuecomment-4182931317
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506261#pullrequestreview-4055217111
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506263`
-Commit: `565a04569ff7dfe60af7f68ae7411826c25c13e2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- c64-debugger
-- nixpkgs-manual
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
