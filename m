@@ -1,19 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: 4.7.1 -> 4.7.5
-Date: Fri, 03 Apr 2026 14:50:02 +0000
-Message-ID: <505468.r4056022313@nixpkgs.nixlore.dev>
-In-Reply-To: <505468@nixpkgs.nixlore.dev>
-References: <505468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-systemd: 1.1.0 -> 1.1.2
+Date: Fri, 03 Apr 2026 15:07:19 +0000
+Message-ID: <505502.r4056088239@nixpkgs.nixlore.dev>
+In-Reply-To: <505502@nixpkgs.nixlore.dev>
+References: <505502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505468#pullrequestreview-4056022313
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505502#pullrequestreview-4056088239
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+Clean, LGTM.
