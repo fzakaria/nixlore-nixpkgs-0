@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inventree: Init at 1.2.6
-Date: Fri, 03 Apr 2026 14:34:49 +0000
-Message-ID: <506315.rc3033105604@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 14:35:47 +0000
+Message-ID: <506315.rc3033108730@nixpkgs.nixlore.dev>
 In-Reply-To: <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
 References: <506315@nixpkgs.nixlore.dev> <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506315#discussion_r3033105604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506315#discussion_r3033108730
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
 > @@ -0,0 +1,300 @@
-> +{
-> +  fetchFromGitHub,
-> +  fetchYarnDeps,
-> +  lib,
-> +  nodejs,
-> +  python313,
+> [...]
+> +        nodejs
+> +        yarnConfigHook
+> +        yarnBuildHook
+> +        yarnInstallHook
+> +      ];
+> +
+> +      buildPhase = ''
+> +        mkdir -p $out
 
-```suggestion
-  python3Packages,
-```
+Shouldn't happen before the installPhase
