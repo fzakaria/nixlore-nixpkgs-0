@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: 1.2.0 -> 1.3.1
-Date: Sat, 04 Apr 2026 22:42:59 +0000
-Message-ID: <506776.patch.a89360eae541@nixpkgs.nixlore.dev>
-In-Reply-To: <506776@nixpkgs.nixlore.dev>
-References: <506776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
+Date: Sat, 04 Apr 2026 22:43:59 +0000
+Message-ID: <506736.merged.1775342639@nixpkgs.nixlore.dev>
+In-Reply-To: <506736@nixpkgs.nixlore.dev>
+References: <506736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506776/commits/a89360eae5416e44005a036a807a2efb67b4e9f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506736
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index cbc2b6fc5b4f..def198f92320 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -8,16 +8,16 @@
- # note: upstream has a flake
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ghgrab";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "abhixdd";
-     repo = "ghgrab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
-+    hash = "sha256-Ea5JdOKu4LBD77Nlj9gmISb6GPDhOZc3XCrRj2X/cB0=";
-   };
- 
--  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
-+  cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
- 
-   # fails on darwin
-   # https://github.com/abhixdd/ghgrab/issues/31
+Merged into staging-25.11 as a8814b71508b126efc75a3a17a83fd03a0aa2258.
