@@ -1,42 +1,17 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "m45t3r" <m45t3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
-Date: Sat, 04 Apr 2026 19:54:11 +0000
-Message-ID: <506731.patch.16ae06f236d5@nixpkgs.nixlore.dev>
-In-Reply-To: <506731@nixpkgs.nixlore.dev>
-References: <506731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2026-03-13 -> 0-unstable-2026-04-03
+Date: Sat, 04 Apr 2026 19:55:19 +0000
+Message-ID: <506728.r4058801119@nixpkgs.nixlore.dev>
+In-Reply-To: <506728@nixpkgs.nixlore.dev>
+References: <506728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506731/commits/16ae06f236d598d8e1b8369fdc3611b7e2c918a6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506728#pullrequestreview-4058801119
+X-GitHub-Login: m45t3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v46-0-6
-(cherry picked from commit 8dbeb30f305eddd96da8a42a7615fb136b3b4a1b)
----
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index eef08b32b546..e990f1e6a1b8 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "46.0.5";
-+  version = "46.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-jzdkAVMnKr0z1MBUgs6xjLnTZrqNOBwq3w56JDwgFgk=";
-+    hash = "sha256-b6wQnPEf18ViqQVch+Jg1w0Cn372QKxLknD9rL4JjxY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+Reviewed-by: m45t3r <m45t3r@users.noreply.github.com>
