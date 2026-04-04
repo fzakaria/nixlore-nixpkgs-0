@@ -1,31 +1,29 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] signal-desktop: drop NIXOS_OZONE_WL related flags
-Date: Sat, 04 Apr 2026 18:18:57 +0000
-Message-ID: <506698.patch.ec2029754341@nixpkgs.nixlore.dev>
-In-Reply-To: <506698@nixpkgs.nixlore.dev>
-References: <506698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 338.260318.0 -> 340.260326.1
+Date: Sat, 04 Apr 2026 18:21:50 +0000
+Message-ID: <506592.c4187535438@nixpkgs.nixlore.dev>
+In-Reply-To: <506592@nixpkgs.nixlore.dev>
+References: <506592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506698/commits/ec202975434198c3c90ecb21220fbf3ace19a9be
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506592#issuecomment-4187535438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/si/signal-desktop/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+@s0ssh wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 40d38851fc29..c452a132f4f7 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -288,7 +288,6 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper '${lib.getExe electron}' "$out/bin/signal-desktop" \
-       --add-flags "$out/share/signal-desktop/app.asar" \
-       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
-   ''
-   + ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: s0ssh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: s0ssh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
