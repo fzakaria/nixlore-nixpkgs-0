@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycasperglow: init at 1.2.0
-Date: Sat, 04 Apr 2026 23:21:09 +0000
-Message-ID: <506216.c4187909369@nixpkgs.nixlore.dev>
-In-Reply-To: <506216@nixpkgs.nixlore.dev>
-References: <506216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.submoduleWith: prevent duplication from reimport
+Date: Sat, 04 Apr 2026 23:37:17 +0000
+Message-ID: <506165.c4187926154@nixpkgs.nixlore.dev>
+In-Reply-To: <506165@nixpkgs.nixlore.dev>
+References: <506165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506216#issuecomment-4187909369
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506165#issuecomment-4187926154
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests appear to be flaky.
+If anyone has any other suggestions that allow me to achieve a similar effect, let me know.
 
-EDIT: opened an issue upstream https://github.com/home-assistant/core/issues/167417
+I may think of another way that still needs a fix here. Hopefully I think of one that does not though.
