@@ -1,31 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] vde2: make Musl patch unconditional
-Date: Sat, 04 Apr 2026 06:39:37 +0000
-Message-ID: <506518.patch.217a550db5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] vde2: remove obsolete Darwin workaround
+Date: Sat, 04 Apr 2026 06:39:38 +0000
+Message-ID: <506518.patch.42c772cf00d3@nixpkgs.nixlore.dev>
 In-Reply-To: <506518@nixpkgs.nixlore.dev>
 References: <506518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506518/commits/217a550db5db52f46ca3ca4d664785430eb43b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506518/commits/42c772cf00d3b5064336427973a61f4cb68acde6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vd/vde2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/vd/vde2/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/vd/vde2/package.nix b/pkgs/by-name/vd/vde2/package.nix
-index 68121833bed8..89b52452767e 100644
+index 89b52452767e..707389c8b11f 100644
 --- a/pkgs/by-name/vd/vde2/package.nix
 +++ b/pkgs/by-name/vd/vde2/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-Yf6QB7j5lYld2XtqhYspK4037lTtimoFc7nCavCP+mU=";
-   };
+@@ -30,10 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/virtualsquare/vde-2/commit/fedcb99c5f44c397f459ed0951a8fba4f4effb73
+   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
  
--  patches = lib.optionals stdenv.hostPlatform.isMusl [
-+  patches = [
-     (fetchpatch {
-       url = "https://git.alpinelinux.org/aports/plain/main/vde2/musl-build-fix.patch?id=ddee2f86a48e087867d4a2c12849b2e3baccc238";
-       sha256 = "0b5382v541bkxhqylilcy34bh83ag96g71f39m070jzvi84kx8af";
+-  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
+-    MACOSX_DEPLOYMENT_TARGET=10.16
+-  '';
+-
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   buildInputs = [
