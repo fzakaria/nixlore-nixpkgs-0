@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tincotema" <tincotema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirtd: allow passt-based networking
-Date: Sat, 21 Mar 2026 16:16:42 +0000
-Message-ID: <473249.merged.1774109802@nixpkgs.nixlore.dev>
-In-Reply-To: <473249@nixpkgs.nixlore.dev>
-References: <473249@nixpkgs.nixlore.dev>
+Subject: Re: intel-ocl: fails to build due to src download being unavailable
+Date: Sat, 04 Apr 2026 22:07:47 +0000
+Message-ID: <473244.c4187824389@nixpkgs.nixlore.dev>
+In-Reply-To: <473244@nixpkgs.nixlore.dev>
+References: <473244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473249
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473244#issuecomment-4187824389
+X-GitHub-Login: tincotema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c305706987553370fa691dc26fa9c7ae1c2b6fa.
+any update on this? i ran into the same problem after a flake update
