@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalonia: 11.3.12 -> 11.3.13
-Date: Sat, 04 Apr 2026 12:50:31 +0000
-Message-ID: <506493.r4058489479@nixpkgs.nixlore.dev>
-In-Reply-To: <506493@nixpkgs.nixlore.dev>
-References: <506493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.24.62 -> 1.25.5
+Date: Sat, 04 Apr 2026 12:51:52 +0000
+Message-ID: <506455.r4058490287@nixpkgs.nixlore.dev>
+In-Reply-To: <506455@nixpkgs.nixlore.dev>
+References: <506455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506493#pullrequestreview-4058489479
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506455#pullrequestreview-4058490287
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+Reviewed-by: theobori <theobori@users.noreply.github.com>
