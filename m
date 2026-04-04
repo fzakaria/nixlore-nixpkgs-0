@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] tandoor-recipes: 2.6.0 -> 2.6.4
-Date: Sat, 04 Apr 2026 07:17:05 +0000
-Message-ID: <506525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tandoor-recipes: 2.6.0 -> 2.6.4
+Date: Sat, 04 Apr 2026 07:17:06 +0000
+Message-ID: <506525.patch.607f8bdee987@nixpkgs.nixlore.dev>
+In-Reply-To: <506525@nixpkgs.nixlore.dev>
+References: <506525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506525/commits/607f8bdee987f94e31236924ab5818fe2ae735d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #505070.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/TandoorRecipes/recipes/releases/tag/2.6.4
+Diff: https://github.com/TandoorRecipes/recipes/compare/2.6.0...2.6.4
+(cherry picked from commit 246ebf9f15c8d957184862e97c6e5023a71fbee3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506525
-base-commit: acb8e6fdc9c94ebb0ed30b47c3e94461c67cd65b
+ pkgs/by-name/ta/tandoor-recipes/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
+index 3cebdce0f778..79e2f158d8e5 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/common.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "2.6.0";
++  version = "2.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     tag = version;
+-    hash = "sha256-tjVqHcDy+Ms1L3IuGo3aKDKcrHU22YvDE8QBEQ8Hybg=";
++    hash = "sha256-PPx7rdJREh8qVHTk3a5j1lw3OwHXejravMGBak4u8b8=";
+   };
+ 
+-  yarnHash = "sha256-yC8v/lYTL12YTJLX+/BrBLolzQ0O4kSZpcsduLHm65o=";
++  yarnHash = "sha256-9Oxp4C0iRaqsQG1e0DEdfUUAfSuZo/fiuQO0ofSJEXY=";
+ 
+   meta = {
+     homepage = "https://tandoor.dev/";
