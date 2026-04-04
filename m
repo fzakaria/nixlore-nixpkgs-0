@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.40.0 -> 2.41.0
-Date: Sat, 04 Apr 2026 19:01:30 +0000
-Message-ID: <506599.merged.1775329290@nixpkgs.nixlore.dev>
-In-Reply-To: <506599@nixpkgs.nixlore.dev>
-References: <506599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.303.2 -> 0.304.0
+Date: Sat, 04 Apr 2026 19:02:06 +0000
+Message-ID: <506685.merged.1775329326@nixpkgs.nixlore.dev>
+In-Reply-To: <506685@nixpkgs.nixlore.dev>
+References: <506685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506685
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29824c087cd1acced5ab7266c8ee27296421de5b.
+Merged into master as 86c3b9e40c0944001fdf3cf800cc26f2d074d99d.
