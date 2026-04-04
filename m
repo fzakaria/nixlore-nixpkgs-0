@@ -1,27 +1,24 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qobuz-player: 0.8.0 -> 0.9.0
-Date: Sat, 04 Apr 2026 19:54:03 +0000
-Message-ID: <506710.c4187654316@nixpkgs.nixlore.dev>
-In-Reply-To: <506710@nixpkgs.nixlore.dev>
-References: <506710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
+Date: Sat, 04 Apr 2026 19:54:10 +0000
+Message-ID: <506731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506710#issuecomment-4187654316
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506731
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #504281.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 506710`
-Commit: `1da7f49e8014ce636468c729a09b3ca385e9f2ff`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qobuz-player
+GitHub: https://github.com/NixOS/nixpkgs/pull/506731
+base-commit: b128e89d9fb61cc316a54763311f3b68581e9153
