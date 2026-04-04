@@ -1,48 +1,32 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wiredtiger: fix eval
-Date: Sat, 04 Apr 2026 10:44:50 +0000
-Message-ID: <506566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wiredtiger: fix eval
+Date: Sat, 04 Apr 2026 10:44:51 +0000
+Message-ID: <506566.patch.a78017f53bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <506566@nixpkgs.nixlore.dev>
+References: <506566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506566/commits/a78017f53bf0e575f4de197443221b13439c8ea7
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Environment variables must be strings, booleans or integers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506566
-base-commit: c8203cfceeafb4f6eb36634229a4b44dbd2cb510
+ pkgs/by-name/wi/wiredtiger/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wi/wiredtiger/package.nix b/pkgs/by-name/wi/wiredtiger/package.nix
+index af3623f00816..def3c54cbb56 100644
+--- a/pkgs/by-name/wi/wiredtiger/package.nix
++++ b/pkgs/by-name/wi/wiredtiger/package.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = [ "-Wno-array-bounds" ];
++  env.NIX_CFLAGS_COMPILE = "-Wno-array-bounds";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
