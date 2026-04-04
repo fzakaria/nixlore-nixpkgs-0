@@ -2,14 +2,14 @@ From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ppsspp-sdl: 1.19.3 -> 1.20.3
 Date: Sat, 04 Apr 2026 18:35:05 +0000
-Message-ID: <496239.c4187553718@nixpkgs.nixlore.dev>
+Message-ID: <496239.closed.1775327705@nixpkgs.nixlore.dev>
 In-Reply-To: <496239@nixpkgs.nixlore.dev>
 References: <496239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496239#issuecomment-4187553718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496239
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/496237
+Closed without merging.
