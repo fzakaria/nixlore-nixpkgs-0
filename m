@@ -1,15 +1,17 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyperv-guest: add GPU-PV (dxgkrnl) support
-Date: Fri, 03 Apr 2026 23:41:34 +0000
-Message-ID: <502687.c4185638109@nixpkgs.nixlore.dev>
-In-Reply-To: <502687@nixpkgs.nixlore.dev>
-References: <502687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-dns: drop
+Date: Sat, 04 Apr 2026 03:03:44 +0000
+Message-ID: <502668.r4057967613@nixpkgs.nixlore.dev>
+In-Reply-To: <502668@nixpkgs.nixlore.dev>
+References: <502668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502687#issuecomment-4185638109
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502668#pullrequestreview-4057967613
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 also check https://github.com/staralt/dxgkrnl-dkms?tab=readme-ov-file#1-enable-gpu-p
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
