@@ -1,43 +1,27 @@
-From: "bobberb" <bobberb@half-done.org>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imapgoose: 0.4.2 -> 0.5.0
-Date: Sat, 04 Apr 2026 01:29:24 +0000
-Message-ID: <506459.patch.2d0acc7ccc1c@nixpkgs.nixlore.dev>
-In-Reply-To: <506459@nixpkgs.nixlore.dev>
-References: <506459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multivnc: fix build failure; fix semver
+Date: Sat, 04 Apr 2026 01:31:55 +0000
+Message-ID: <506445.rc3034915756@nixpkgs.nixlore.dev>
+In-Reply-To: <506445.rc3034837994@nixpkgs.nixlore.dev>
+References: <506445@nixpkgs.nixlore.dev> <506445.rc3034837994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506459/commits/2d0acc7ccc1c0a0e528783fd672388667b815c78
-X-GitHub-Login: bobberb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506445#discussion_r3034915756
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
----
- pkgs/by-name/im/imapgoose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mu/multivnc/package.nix b/pkgs/by-name/mu/multivnc/package.nix
+> @@ -34,13 +34,12 @@ let
+> [...]
+> -    patches = [ ];
+>    };
+>  
+>  in
+>  stdenv.mkDerivation {
+>    pname = "MultiVNC";
+> -  version = "2.8.1";
+> +  version = "0.6.0";
 
-diff --git a/pkgs/by-name/im/imapgoose/package.nix b/pkgs/by-name/im/imapgoose/package.nix
-index e07464412292..5598ebd4f351 100644
---- a/pkgs/by-name/im/imapgoose/package.nix
-+++ b/pkgs/by-name/im/imapgoose/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "imapgoose";
--  version = "0.4.2";
-+  version = "0.5.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~whynothugo";
-     repo = "ImapGoose";
-     tag = "v${version}";
--    hash = "sha256-Zu2cHCTl6RyZzndFrLM7xTeD/T3isVerIB8D6vD3jIU=";
-+    hash = "sha256-H+6S+jAZT4jj1R8sJeLzFjyNkZqo0WlTLVfu1BH+RM4=";
-   };
- 
--  vendorHash = "sha256-6mh6KsJlijXn+bLzmtJSC4lcYFChQdyBKEjFzbQMIM0=";
-+  vendorHash = "sha256-75dP0iB3Tu1GQfi9w+H1dgWHZh7X9FJOlsLbC3Baqjg=";
- 
-   subPackages = [
-     "cmd/imapgoose"
+My preference as package maintainer would be to do `0.6.0-2024-10-20`. I don't think there's a point in taking this issue upstream unless this sort of thing keeps happening.
