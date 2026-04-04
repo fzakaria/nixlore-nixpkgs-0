@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.4.27 -> 0.4.29
-Date: Sat, 04 Apr 2026 22:02:10 +0000
-Message-ID: <506765.patch.cb8abb6728e1@nixpkgs.nixlore.dev>
-In-Reply-To: <506765@nixpkgs.nixlore.dev>
-References: <506765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.arcam-fmj: 2.1.0 -> 2.1.1
+Date: Sat, 04 Apr 2026 22:03:15 +0000
+Message-ID: <506705.merged.1775340195@nixpkgs.nixlore.dev>
+In-Reply-To: <506705@nixpkgs.nixlore.dev>
+References: <506705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506765/commits/cb8abb6728e1052403c724ca115e3d217fab2e43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506705
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 1735bd3751d4..325ada0394b8 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.4.27";
-+  version = "0.4.29";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-@@ -22,7 +22,7 @@ buildGoModule rec {
-       cd "$out"
-       git rev-parse HEAD > COMMIT
-     '';
--    hash = "sha256-C0MlKxkd3fftaBoVsmpnBP+tLw1dTCckKS0BrZGt8/c=";
-+    hash = "sha256-mpyxl8Bjk6d0nCmnl+yzp0GtKiugjLykCFlfnf53+K4=";
-   };
- 
-   proxyVendor = true;
+Merged into master as a0fc07fd4526d3b47c54fcb9c70a3489a71d68ff.
