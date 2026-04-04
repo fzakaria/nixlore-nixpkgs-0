@@ -1,8 +1,8 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pvzge: 0.7.1 -> 0.8.1
-Date: Sat, 04 Apr 2026 23:22:32 +0000
-Message-ID: <506782.closed.1775344952@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 23:22:36 +0000
+Message-ID: <506782.reopened.1775344956@nixpkgs.nixlore.dev>
 In-Reply-To: <506782@nixpkgs.nixlore.dev>
 References: <506782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
