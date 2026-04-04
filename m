@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_15.11_=E2=86=92_16.0?=
-Date: Sat, 04 Apr 2026 11:13:52 +0000
-Message-ID: <499885.merged.1775301232@nixpkgs.nixlore.dev>
-In-Reply-To: <499885@nixpkgs.nixlore.dev>
-References: <499885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lowdown: 2.0.4 -> 3.0.1
+Date: Sat, 04 Apr 2026 12:15:21 +0000
+Message-ID: <499793.c4187029655@nixpkgs.nixlore.dev>
+In-Reply-To: <499793@nixpkgs.nixlore.dev>
+References: <499793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499885
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499793#issuecomment-4187029655
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 987edcbd9bfdedeafb2c733118571fcdb69d3b6b.
+This broke `devenv` which is now blocking `*-unstable`.  /cc .meta.maintainers: @domenkozar @sandydoo
+https://hydra.nixos.org/build/325315343/nixlog/12/tail
