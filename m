@@ -1,50 +1,53 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "lukts30" <llukas21307@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libguestfs: 1.56.2 -> 1.58.1; guestfs-tools: 1.52.3 -> 1.54.0
-Date: Sat, 04 Apr 2026 07:29:29 +0000
-Message-ID: <506530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libguestfs: 1.56.2 -> 1.58.1
+Date: Sat, 04 Apr 2026 07:29:30 +0000
+Message-ID: <506530.patch.bc26bbc820a0@nixpkgs.nixlore.dev>
+In-Reply-To: <506530@nixpkgs.nixlore.dev>
+References: <506530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506530/commits/bc26bbc820a0fcc4a83facd818398f2034728cfa
 X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://libguestfs.org/guestfs-release-notes-1.58.1.html
-
-https://github.com/libguestfs/libguestfs/issues/344
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add libselinux to buildInputs so SELinux support is enabled and guestfsd avoids duplicate do_setfiles/do_selinux_relabel linker symbols.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506530
-base-commit: 28e1bd7752d13bcffc90ebc841847a7e0c12ae35
+ pkgs/by-name/li/libguestfs/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
+index 3639c982d35f..159f701a8bf6 100644
+--- a/pkgs/by-name/li/libguestfs/package.nix
++++ b/pkgs/by-name/li/libguestfs/package.nix
+@@ -18,6 +18,7 @@
+   acl,
+   libcap,
+   libcap_ng,
++  libselinux,
+   libconfig,
+   systemdLibs,
+   fuse,
+@@ -45,11 +46,11 @@ assert appliance == null || lib.isDerivation appliance;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libguestfs";
+-  version = "1.56.2";
++  version = "1.58.1";
+ 
+   src = fetchurl {
+     url = "https://libguestfs.org/download/${lib.versions.majorMinor finalAttrs.version}-stable/libguestfs-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-u0SJGnleC3khPO4sSRSVpt1ksh9ydEVZFzDX94kBaJo=";
++    hash = "sha256-G45bTvQ+hjAsPO3Lb7wBS+W8pehcoode8Xw89nxnEYA=";
+   };
+ 
+   strictDeps = true;
+@@ -87,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+     acl
+     libcap
+     libcap_ng
++    libselinux
+     libconfig
+     systemdLibs
+     fuse
