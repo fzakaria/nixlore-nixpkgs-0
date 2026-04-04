@@ -1,13 +1,13 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-discovery: 2.0.12 -> 2.0.15
-Date: Wed, 01 Apr 2026 08:26:30 +0000
-Message-ID: <458463.closed.1775031990@nixpkgs.nixlore.dev>
-In-Reply-To: <458463@nixpkgs.nixlore.dev>
-References: <458463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.libimath: fix build
+Date: Sat, 04 Apr 2026 19:33:48 +0000
+Message-ID: <458250.closed.1775331228@nixpkgs.nixlore.dev>
+In-Reply-To: <458250@nixpkgs.nixlore.dev>
+References: <458250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458463
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458250
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
