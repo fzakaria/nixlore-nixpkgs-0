@@ -1,29 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-daemon: 1.15.0 -> 1.15.2
+Subject: [PATCH 1/1] docker: 29.3.0 -> 29.3.1
 Date: Sat, 04 Apr 2026 05:41:51 +0000
-Message-ID: <506371.c4186449720@nixpkgs.nixlore.dev>
-In-Reply-To: <506371@nixpkgs.nixlore.dev>
-References: <506371@nixpkgs.nixlore.dev>
+Message-ID: <506508.patch.a9916c76de39@nixpkgs.nixlore.dev>
+In-Reply-To: <506508@nixpkgs.nixlore.dev>
+References: <506508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506371#issuecomment-4186449720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506508/commits/a9916c76de39daa8a091559602819d69abf6cde7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shyim wants to merge this PR.
+(cherry picked from commit 6adfbc23956b170414735202b485051074c698a3)
+---
+ pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shyim is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index d20a98e1c60c..52527fcafc99 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -434,18 +434,18 @@ in
+ 
+   docker_29 =
+     let
+-      version = "29.3.0";
++      version = "29.3.1";
+     in
+     callPackage dockerGen {
+       inherit version;
+       cliRev = "v${version}";
+-      cliHash = "sha256-h4GyKwAbeF5y971iH4zRmfnvx/PxbttPBWc12u5IYvQ=";
++      cliHash = "sha256-K6aUHPprl5U99610UVHpLH8poWfTNF+FvQZbcPg6/E0=";
+       mobyRev = "docker-v${version}";
+-      mobyHash = "sha256-CYkZ9geZPQdWMqFc3MOT9aA0GVBtsoRVzxZU801DKlA=";
++      mobyHash = "sha256-DPWb8kg5GUv2qDyEBfvBH4LBOVCUl0//oEYzLwv2l1I=";
+       runcRev = "v1.3.4";
+       runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
+-      containerdRev = "v2.2.1";
+-      containerdHash = "sha256-fDOfN0XESrBTDW7Nxj9niqU93BQ5/JaGLwAR3u6Xaik=";
++      containerdRev = "v2.2.2";
++      containerdHash = "sha256-1jYiyNHR1sXBwXdS33KWE+IB1tOZbiJyUxhsVeXwSrc=";
+       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
+       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
+     };
