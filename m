@@ -1,35 +1,34 @@
 From: "Joseph LaFreniere" <git@lafreniere.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tea: use installShellFiles for PowerShell completion
-Date: Sat, 04 Apr 2026 05:05:12 +0000
-Message-ID: <506501.patch.52402af42214@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nix-auth: use installShellFiles for PowerShell completion
+Date: Sat, 04 Apr 2026 05:05:13 +0000
+Message-ID: <506501.patch.1b05e40be131@nixpkgs.nixlore.dev>
 In-Reply-To: <506501@nixpkgs.nixlore.dev>
 References: <506501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506501/commits/52402af4221466cffaa68138cd41693d1cf5de5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506501/commits/1b05e40be1316af1b1b3485add8a36bc32c170c4
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tea/package.nix | 4 +---
+ pkgs/by-name/ni/nix-auth/package.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/tea/package.nix b/pkgs/by-name/te/tea/package.nix
-index a8fe85f314ec..23f2273b2c18 100644
---- a/pkgs/by-name/te/tea/package.nix
-+++ b/pkgs/by-name/te/tea/package.nix
-@@ -43,11 +43,9 @@ buildGoModule (finalAttrs: {
-     installShellCompletion --cmd tea \
-       --bash <($out/bin/tea completion bash) \
-       --fish <($out/bin/tea completion fish) \
-+      --powershell <($out/bin/tea completion pwsh) \
-       --zsh <($out/bin/tea completion zsh)
- 
--    mkdir $out/share/powershell/ -p
--    $out/bin/tea completion pwsh > $out/share/powershell/tea.Completion.ps1
+diff --git a/pkgs/by-name/ni/nix-auth/package.nix b/pkgs/by-name/ni/nix-auth/package.nix
+index 662cf1af7649..6d929743e404 100644
+--- a/pkgs/by-name/ni/nix-auth/package.nix
++++ b/pkgs/by-name/ni/nix-auth/package.nix
+@@ -36,10 +36,8 @@ buildGoModule (finalAttrs: {
+     installShellCompletion --cmd nix-auth \
+       --bash <($out/bin/nix-auth completion bash) \
+       --fish <($out/bin/nix-auth completion fish) \
++      --powershell <($out/bin/nix-auth completion powershell) \
+       --zsh <($out/bin/nix-auth completion zsh)
 -
-     $out/bin/tea man --out $out/share/man/man1/tea.1
+-    mkdir -p $out/share/powershell
+-    $out/bin/nix-auth completion powershell > $out/share/powershell/nix-auth.Completion.ps1
    '';
  
+   doInstallCheck = true;
