@@ -1,50 +1,61 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] claude-code: 2.1.91 -> 2.1.92
-Date: Sat, 04 Apr 2026 08:13:56 +0000
-Message-ID: <506537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] claude-code: 2.1.91 -> 2.1.92
+Date: Sat, 04 Apr 2026 08:13:57 +0000
+Message-ID: <506537.patch.20e346320f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <506537@nixpkgs.nixlore.dev>
+References: <506537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506537/commits/20e346320f6e089ab8621328d0399579d1dd3bff
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update claude-code, claude-code-bin, and vscode-extensions.anthropic.claude-code to 2.1.92.
-
 https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506537
-base-commit: bf7e4c8d518e799b6d0a9e63d4daa755f5e09480
+ pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 20b825f41315..0e9dc25c3830 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@anthropic-ai/claude-code",
+-  "version": "2.1.91",
++  "version": "2.1.92",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@anthropic-ai/claude-code",
+-      "version": "2.1.91",
++      "version": "2.1.92",
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 258243479998..29fdae0555e3 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+-  version = "2.1.91";
++  version = "2.1.92";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+-    hash = "sha256-u7jdM6hTYN05ZLPz630Yj7gI0PeCSArg4O6ItQRAMy4=";
++    hash = "sha256-CLLCtVK3TeXFZ8wBnRRHNc2MoUt7lTdMJwz8sZHpkFM=";
+   };
+ 
+-  npmDepsHash = "sha256-0ppKP+XMgTzVVZtL7GDsOjgvSPUDrUa7SoG048RLaNg=";
++  npmDepsHash = "sha256-5LvH7fG5pti2SiXHQqgRxfFpxaXxzrmGxIoPR4dGE+8=";
+ 
+   strictDeps = true;
+ 
