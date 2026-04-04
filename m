@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: a72 -> a73
-Date: Fri, 03 Apr 2026 23:32:03 +0000
-Message-ID: <497856.c4185607375@nixpkgs.nixlore.dev>
-In-Reply-To: <497856@nixpkgs.nixlore.dev>
-References: <497856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.withPackages: add withDocs, withSources and expose texliveFullWithDocs at top level
+Date: Sat, 04 Apr 2026 09:28:10 +0000
+Message-ID: <497867.c4186834543@nixpkgs.nixlore.dev>
+In-Reply-To: <497867@nixpkgs.nixlore.dev>
+References: <497867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497856#issuecomment-4185607375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497867#issuecomment-4186834543
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6684
+The new `buildEnv` has just been merged into staging, which means `.overrideAttrs { withDocs = true; }` is now feasible, and clearly the correct way to go. It just requires a bit of restructuring inside `build-tex-env.nix`. The only practical problem is that staging and master are quite out of sync, so I'll need to wait before I can make a safe PR.
