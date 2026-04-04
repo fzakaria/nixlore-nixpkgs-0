@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix-db: 2.3.3 -> 2.3.4
-Date: Sat, 04 Apr 2026 18:00:04 +0000
-Message-ID: <506691.patch.af34792bab04@nixpkgs.nixlore.dev>
-In-Reply-To: <506691@nixpkgs.nixlore.dev>
-References: <506691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinta: stable on darwin
+Date: Sat, 04 Apr 2026 18:03:47 +0000
+Message-ID: <506692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506691/commits/af34792bab046c5194f1275d75278eb382386be0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506692
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helix-db/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Handled the weird darwin linking issues that were causing issues
+- Added a passthru script
+- Fixed icon generation and setup a .app bundle
+- Updated nuget deps (Which got out of date somehow)
 
-diff --git a/pkgs/by-name/he/helix-db/package.nix b/pkgs/by-name/he/helix-db/package.nix
-index cf9d09237d13..f6337675fa88 100644
---- a/pkgs/by-name/he/helix-db/package.nix
-+++ b/pkgs/by-name/he/helix-db/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "helix-db";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchFromGitHub {
-     repo = "helix-db";
-     owner = "HelixDB";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qr6rrZx9wXQm4l7HqmGz3PXRJHuV3lUZMcGMH+sOPDY=";
-+    hash = "sha256-2dhCTMCgB7vbGa3URbPGJTPJQXcAUQjlTshemZqWH8E=";
-   };
- 
--  cargoHash = "sha256-nx4jq+2EChhtUEwCgZeqPIDidfRFZ0i0DZhkLVKapDo=";
-+  cargoHash = "sha256-Nx30s7530W7JDizLKAHxf1aoe78QApNBJL97vO0FDZA=";
- 
-   patches = [
-     #There are no feature yet
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506692
+base-commit: f7922f0cbc29b02e98b950efb9af26f93704d165
