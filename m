@@ -1,34 +1,60 @@
-From: "Phileas Lebada" <47661139+clushie@users.noreply.github.com>
+From: "j-a-sunny" <j-a-sunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atuin: add missing upstream default Cargo.toml build features
-Date: Sat, 04 Apr 2026 10:20:01 +0000
-Message-ID: <506560.patch.44a2dd497a56@nixpkgs.nixlore.dev>
-In-Reply-To: <506560@nixpkgs.nixlore.dev>
-References: <506560@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3.14-kde-material-you-colors_2.0.2_?= =?utf-8?q?=E2=86=92_2.2.0?=
+Date: Sat, 04 Apr 2026 10:20:37 +0000
+Message-ID: <506561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506560/commits/44a2dd497a562f2048f374ab9fe2d3ceb53250b5
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506561
+X-GitHub-Login: j-a-sunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atuin/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-index 2dc6b855210e..1e9db1613a82 100644
---- a/pkgs/by-name/at/atuin/package.nix
-+++ b/pkgs/by-name/at/atuin/package.nix
-@@ -25,9 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # for distribution builds. List all other default features.
-   buildNoDefaultFeatures = true;
-   buildFeatures = [
-+    "ai"
-     "client"
-     "clipboard"
-     "daemon"
-+    "hex"
-     "sync"
-   ];
- 
+- Unstable (26.05)
+
+### Package name
+
+python3.14-kde-material-you-colors
+
+### Upstream version
+
+2.2.0
+
+### Nixpkgs version
+
+2.0.2
+
+### Changelog
+
+https://github.com/luisbocanegra/kde-material-you-colors/releases/tag/v2.2.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/506561
