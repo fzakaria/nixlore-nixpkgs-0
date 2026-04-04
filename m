@@ -1,15 +1,15 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `codexia`, `codexia-web`: init at 0.26.0
-Date: Sat, 04 Apr 2026 19:41:46 +0000
-Message-ID: <502999.c4187638715@nixpkgs.nixlore.dev>
-In-Reply-To: <502999@nixpkgs.nixlore.dev>
-References: <502999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: avoid crashing when fds are closed by using `log::`
+Date: Sat, 04 Apr 2026 20:41:24 +0000
+Message-ID: <503032.c4187716965@nixpkgs.nixlore.dev>
+In-Reply-To: <503032@nixpkgs.nixlore.dev>
+References: <503032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502999#issuecomment-4187638715
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503032#issuecomment-4187716965
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `codex` to PATH was due to a specific issue with Codexia that would refuse to start if `codex` is missing.
+Fleshed out that approach to the point that the tests succeeds (but ignored error/shutdown handling for now) in https://github.com/NixOS/nixpkgs/pull/506745/changes
