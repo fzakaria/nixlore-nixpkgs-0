@@ -1,52 +1,36 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.11] electron{,-bin,-chromedriver}: 38 -> 41
-Date: Sat, 04 Apr 2026 11:54:48 +0000
-Message-ID: <506585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] electron{,-bin,-chromedriver}: 38 -> 41
+Date: Sat, 04 Apr 2026 11:54:49 +0000
+Message-ID: <506585.patch.f86aede3ea7e@nixpkgs.nixlore.dev>
+In-Reply-To: <506585@nixpkgs.nixlore.dev>
+References: <506585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506585/commits/f86aede3ea7ef3ce358db0d6596f03df1fda5262
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of: #501642
-
-Conflict resolved, because `pnpm_10_29_2` is not available in 25.11.
-
-Related to: #501999, both should be merged together.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8dd5707f79f54149d48e74c3224bedf2e72639a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506585
-base-commit: 16f504f75cf71fc3232d276f417fe6463026fc44
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4af6dfadfa20..a3b8f86ac35d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6137,9 +6137,9 @@ with pkgs;
+     electron_40
+     electron_41
+     ;
+-  electron = electron_38;
+-  electron-bin = electron_38-bin;
+-  electron-chromedriver = electron-chromedriver_38;
++  electron = electron_41;
++  electron-bin = electron_41-bin;
++  electron-chromedriver = electron-chromedriver_41;
+ 
+   autoconf = callPackage ../development/tools/misc/autoconf { };
+   autoconf269 = callPackage ../development/tools/misc/autoconf/2.69.nix { };
