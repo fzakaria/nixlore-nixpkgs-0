@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioslimproto: fix src tag
-Date: Sat, 04 Apr 2026 20:15:40 +0000
-Message-ID: <506485.r4058814834@nixpkgs.nixlore.dev>
-In-Reply-To: <506485@nixpkgs.nixlore.dev>
-References: <506485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.91 -> 2.1.92
+Date: Sat, 04 Apr 2026 20:17:28 +0000
+Message-ID: <506537.c4187686801@nixpkgs.nixlore.dev>
+In-Reply-To: <506537@nixpkgs.nixlore.dev>
+References: <506537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506485#pullrequestreview-4058814834
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506537#issuecomment-4187686801
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 506537`
+Commit: `351c4f0cc8ac5f50438337ff5cea0b864ebbee80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
