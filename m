@@ -1,45 +1,21 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
-Date: Sat, 04 Apr 2026 18:44:17 +0000
-Message-ID: <506489.c4187565834@nixpkgs.nixlore.dev>
-In-Reply-To: <506489@nixpkgs.nixlore.dev>
-References: <506489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.ICU: avoid conflicts with the system libicucore
+Date: Sat, 04 Apr 2026 18:48:17 +0000
+Message-ID: <506470.c4187571475@nixpkgs.nixlore.dev>
+In-Reply-To: <506470@nixpkgs.nixlore.dev>
+References: <506470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4187565834
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506470#issuecomment-4187571475
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg failure is due to failed download: 
+AIUI, you said this was because Foundation now pulls in libxml2 which then pulls in ICU, right?
 
-```
-error: Cannot build '/nix/store/s852a1irsbj2rkfdq5snx6m2fz8w614k-beam-duckdb-0.2.0.0-r2.cabal.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/n4f9ad7p3wv75yq99j0zi5xm1dbr3aj6-beam-duckdb-0.2.0.0-r2.cabal
-       Last 18 log lines:
-       > structuredAttrs is enabled
-       >
-       > trying https://hackage.haskell.org/package/beam-duckdb-0.2.0.0/revision/2.cabal
-       >   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-       >                                  Dload  Upload  Total   Spent   Left   Speed
-       >   0      0   0      0   0      0      0      0                              0
-       > curl: (56) chunk hex-length char not a hex digit: 0xd
-       > Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
-       >   0      0   0      0   0      0      0      0                              0
-       > curl: (33) HTTP server does not seem to support byte ranges. Cannot resume.
-       > Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
-       > Warning: left.
-       >   0      0   0      0   0      0      0      0                              0
-       > curl: (33) HTTP server does not seem to support byte ranges. Cannot resume.
-       > Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retry left.
-       >   0      0   0      0   0      0      0      0                              0
-       > curl: (33) HTTP server does not seem to support byte ranges. Cannot resume.
-       > error: cannot download beam-duckdb-0.2.0.0-r2.cabal from any mirror
-       For full logs, run:
-         nix log /nix/store/s852a1irsbj2rkfdq5snx6m2fz8w614k-beam-duckdb-0.2.0.0-r2.cabal.drv
-```
+Doesn’t that mean that even when the C ABI is being used, we might be mixing two separate versions, and that this also applies to libxml2? Does Foundation always call into the system version, always call into our version, or not reliably call into either? (e.g. if a symbol is present in one but not the other it seems like mixing versions would happen, right?)
 
-I don't believe that's my fault.
+It feels like two‐level namespaces should help prevent this, but I’m not sure – is the problem that .NET is not using an absolute path to refer to ICU (and therefore `/usr/lib/libicucore.A.dylib` can be confused with `/nix/store/…/lib/libicucore.A.dylib`), or that two‐level namespaces only use the basename of the library? (Is it related to the thing where dynamic libraries know what their own name is?)
+
+I’m worried that this is either a more general problem that seems tricky to solve – we’d have to ensure that library names are always disjoint from system ones, perhaps? – or else just a symptom of a problem elsewhere (our `darwin.ICU` having a bad library name field, or .NET linking to it weirdly, or …).
