@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsteam_api: init at 1.65
-Date: Sat, 04 Apr 2026 02:03:03 +0000
-Message-ID: <502080.c4185998322@nixpkgs.nixlore.dev>
-In-Reply-To: <502080@nixpkgs.nixlore.dev>
-References: <502080@nixpkgs.nixlore.dev>
+Subject: Re: aarch64-darwin: dotnet-sdk 8.0.419 aborts in ICU during `dotnet --info` (breaks wrapped installCheck)
+Date: Sat, 04 Apr 2026 02:14:15 +0000
+Message-ID: <502224.c4186016346@nixpkgs.nixlore.dev>
+In-Reply-To: <502224@nixpkgs.nixlore.dev>
+References: <502224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502080#issuecomment-4185998322
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502224#issuecomment-4186016346
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry no. I've posted this PR on the review quest channel on Matrix multiple times now.
+The fixed work. PR is https://github.com/NixOS/nixpkgs/pull/506470.
