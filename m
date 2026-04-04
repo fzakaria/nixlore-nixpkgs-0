@@ -1,36 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] vde2: correct `meta.license`
-Date: Sat, 04 Apr 2026 06:39:36 +0000
-Message-ID: <506518.patch.12a57e93e221@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] vde2: make Musl patch unconditional
+Date: Sat, 04 Apr 2026 06:39:37 +0000
+Message-ID: <506518.patch.217a550db5db@nixpkgs.nixlore.dev>
 In-Reply-To: <506518@nixpkgs.nixlore.dev>
 References: <506518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506518/commits/12a57e93e221311b572a4c54dc19db5a2166f411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506518/commits/217a550db5db52f46ca3ca4d664785430eb43b9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vd/vde2/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/vd/vde2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/vd/vde2/package.nix b/pkgs/by-name/vd/vde2/package.nix
-index 6bb1a895fccd..68121833bed8 100644
+index 68121833bed8..89b52452767e 100644
 --- a/pkgs/by-name/vd/vde2/package.nix
 +++ b/pkgs/by-name/vd/vde2/package.nix
-@@ -45,6 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/virtualsquare/vde-2";
-     description = "Virtual Distributed Ethernet, an Ethernet compliant virtual network";
-     platforms = lib.platforms.unix;
--    license = lib.licenses.gpl2Plus;
-+    license = [
-+      # Effectively `lib.licenses.gpl2Only`, but file headers differ.
-+      lib.licenses.gpl2Plus
-+      lib.licenses.gpl2Only
-+      # libvdeplug and code copied from glibc.
-+      lib.licenses.lgpl21Plus
-+    ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-Yf6QB7j5lYld2XtqhYspK4037lTtimoFc7nCavCP+mU=";
    };
- })
+ 
+-  patches = lib.optionals stdenv.hostPlatform.isMusl [
++  patches = [
+     (fetchpatch {
+       url = "https://git.alpinelinux.org/aports/plain/main/vde2/musl-build-fix.patch?id=ddee2f86a48e087867d4a2c12849b2e3baccc238";
+       sha256 = "0b5382v541bkxhqylilcy34bh83ag96g71f39m070jzvi84kx8af";
