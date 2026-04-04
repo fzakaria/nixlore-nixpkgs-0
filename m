@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mcp-server-{*}: init at 2026.1.26
-Date: Sat, 04 Apr 2026 20:20:46 +0000
-Message-ID: <506102.merged.1775334046@nixpkgs.nixlore.dev>
-In-Reply-To: <506102@nixpkgs.nixlore.dev>
-References: <506102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioslimproto: fix src tag
+Date: Sat, 04 Apr 2026 20:21:01 +0000
+Message-ID: <506485.merged.1775334061@nixpkgs.nixlore.dev>
+In-Reply-To: <506485@nixpkgs.nixlore.dev>
+References: <506485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506102
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f151da54d05d93187c8dc10e63e44bc18847721.
+Merged into master as 5522005adebde4248be8e048d9a8891bd0223e51.
