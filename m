@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
-Date: Sat, 04 Apr 2026 19:59:41 +0000
-Message-ID: <506426.rc3035984661@nixpkgs.nixlore.dev>
-In-Reply-To: <506426@nixpkgs.nixlore.dev>
-References: <506426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "ci: update pinned"
+Date: Sat, 04 Apr 2026 20:00:54 +0000
+Message-ID: <506437.c4187663412@nixpkgs.nixlore.dev>
+In-Reply-To: <506437@nixpkgs.nixlore.dev>
+References: <506437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#discussion_r3035984661
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506437#issuecomment-4187663412
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scalar-fastapi/default.nix b/pkgs/development/python-modules/scalar-fastapi/default.nix
-> @@ -23,27 +18,24 @@
-> [...]
-> +  version = "1.8.1";
->    pyproject = true;
->  
-> -  src = fetchPypi {
-> -    pname = "scalar_fastapi";
-> -    inherit version;
-> -    hash = "sha256-XTzJbw84TTiLWKuldqkDuQfjyY2sqxM5ByIQ6UbE8DM=";
-> +  src = fetchFromGitHub {
+```
+> warning: \. is an ill-defined escape. You can drop the \ and simply write . instead. Use --extra-deprecated-features broken-string-escape to silence this warning.
+>          at /nix/store/57v21rg7rmibz0xk3w4wwjj14la0kmay-source/pkgs/by-name/mi/mimir/package.nix:42:19:
+>              41|         "--version-regex"
+>              42|         "mimir-(3\.[0-9.]+)"
+>                |                   ^
+>              43|       ];
+```
 
-GitHub tags don't match the releases. I think that we should stick to PyPI as source.
-
-Perhaps is upstream cooperative when it comes to changing the tag if you open an issue.
+Shameless plug for NixOS/nixpkgs-vet#211, which needs a review :)
