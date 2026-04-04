@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winbox4: no desktop icon
-Date: Sat, 04 Apr 2026 18:52:13 +0000
-Message-ID: <506556.c4187576617@nixpkgs.nixlore.dev>
-In-Reply-To: <506556@nixpkgs.nixlore.dev>
-References: <506556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
+Date: Sat, 04 Apr 2026 18:52:27 +0000
+Message-ID: <506700.c4187576935@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506556#issuecomment-4187576617
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4187576935
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to #497432 and #428824. This is kind of in limbo until things get patched. Because of how the spec works, even before the move to hicolor/apps this would be broken for some people since $out/share/pixmaps isn't supported officially.
+> Does this depend on anything in staging, or do you expect it to work fine if I cherry-pick it into a personal copy of nixos-unstable?
+
+Unfortunately it needs the new `buildEnv`, which is only on staging due to the mass rebuild that comes with it. I wasn't able to build this myself – I have been relying on `nix-diff` to compare the new derivations with the old ones!
