@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 2.62.1641 -> 2.64.1646
-Date: Sat, 04 Apr 2026 14:22:55 +0000
-Message-ID: <506641.patch.9b11cc90ea24@nixpkgs.nixlore.dev>
-In-Reply-To: <506641@nixpkgs.nixlore.dev>
-References: <506641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiredtiger: fix eval
+Date: Sat, 04 Apr 2026 14:22:56 +0000
+Message-ID: <506566.c4187189140@nixpkgs.nixlore.dev>
+In-Reply-To: <506566@nixpkgs.nixlore.dev>
+References: <506566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506641/commits/9b11cc90ea247391e3bc4ae18b1cea8a208a87e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506566#issuecomment-4187189140
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roon-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
-index dbc8b2dd81b9..9ae93a6ad5f4 100644
---- a/pkgs/by-name/ro/roon-server/package.nix
-+++ b/pkgs/by-name/ro/roon-server/package.nix
-@@ -16,7 +16,7 @@
-   stdenv,
- }:
- let
--  version = "2.62.1641";
-+  version = "2.64.1646";
-   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-DX05i4bgTar2d2xHyEqFXNlQ86FladX/xoEC4YLIxnI=";
-+    hash = "sha256-tvNjz31xIo7UAB0t0seOfjiS7Qx6DPVu8VTBLK5ZjEo=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506566`
+Commit: [`a78017f53bf0e575f4de197443221b13439c8ea7`](https://github.com/NixOS/nixpkgs/commit/a78017f53bf0e575f4de197443221b13439c8ea7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a78017f53bf0e575f4de197443221b13439c8ea7..pull/506566/head))
+Merge: [`778adc6e1175ebdd2845b30697922d93a52be0e8`](https://github.com/NixOS/nixpkgs/commit/778adc6e1175ebdd2845b30697922d93a52be0e8)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/23980569547
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wiredtiger
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wiredtiger
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
