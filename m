@@ -1,27 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
-Date: Sat, 04 Apr 2026 05:24:11 +0000
-Message-ID: <506404.rc3035160823@nixpkgs.nixlore.dev>
-In-Reply-To: <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
-References: <506404@nixpkgs.nixlore.dev> <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 05:24:26 +0000
+Message-ID: <506404.r4058134476@nixpkgs.nixlore.dev>
+In-Reply-To: <506404@nixpkgs.nixlore.dev>
+References: <506404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#discussion_r3035160823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#pullrequestreview-4058134476
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asphalt/package.nix b/pkgs/by-name/as/asphalt/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  versionCheckHook,
-> +}:
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "asphalt";
-> +  version = "2.0.0-rc.5";
+Changes requested.
 
-Can we use the stable release instead?
+Tests are failing, please ask the upstream to fix it.
