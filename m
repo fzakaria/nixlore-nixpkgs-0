@@ -1,31 +1,17 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimir: fix escape
-Date: Sat, 04 Apr 2026 19:57:44 +0000
-Message-ID: <506733.patch.1940674cb414@nixpkgs.nixlore.dev>
-In-Reply-To: <506733@nixpkgs.nixlore.dev>
-References: <506733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
+Date: Sat, 04 Apr 2026 19:58:33 +0000
+Message-ID: <506731.r4058803178@nixpkgs.nixlore.dev>
+In-Reply-To: <506731@nixpkgs.nixlore.dev>
+References: <506731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506733/commits/1940674cb414fbda5b742906b40c0cd17f9d99b6
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506731#pullrequestreview-4058803178
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mimir/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
-index 34ac67835220..2b1fe31974d0 100644
---- a/pkgs/by-name/mi/mimir/package.nix
-+++ b/pkgs/by-name/mi/mimir/package.nix
-@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "mimir-(3\.[0-9.]+)"
-+        "mimir-(3\\.[0-9.]+)"
-       ];
-     };
-     tests = {
+The PR's base branch is set to `release-25.11`, but this PR causes 10073 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
