@@ -1,71 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mistral-rs: 0.7.0 -> 0.8.0
-Date: Sat, 04 Apr 2026 23:39:30 +0000
-Message-ID: <506789.patch.5301f34c5012@nixpkgs.nixlore.dev>
-In-Reply-To: <506789@nixpkgs.nixlore.dev>
-References: <506789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.12 -> 0.1.13
+Date: Sat, 04 Apr 2026 23:40:43 +0000
+Message-ID: <506786.c4187930645@nixpkgs.nixlore.dev>
+In-Reply-To: <506786@nixpkgs.nixlore.dev>
+References: <506786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506789/commits/5301f34c5012e7083faef3c55692e6a3d2d82479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506786#issuecomment-4187930645
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/EricLBuehler/mistral.rs/compare/v0.7.0...v0.8.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.8.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506786`
+Commit: `88fe12887ef410acf611181213dc51be005c894f`
+
 ---
- pkgs/by-name/mi/mistral-rs/no-native-cpu.patch | 4 ++--
- pkgs/by-name/mi/mistral-rs/package.nix         | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch b/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
-index bb2e37542d12..ed65366cce2d 100644
---- a/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
-+++ b/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
-@@ -1,5 +1,5 @@
- diff --git a/.cargo/config.toml b/.cargo/config.toml
--index dde3bc53f..693808c6e 100644
-+index 0ab50ad46..3f5fe0788 100644
- --- a/.cargo/config.toml
- +++ b/.cargo/config.toml
- @@ -1,15 +1,10 @@
-@@ -9,7 +9,7 @@ index dde3bc53f..693808c6e 100644
-  [target.aarch64-apple-darwin]
-  rustflags = [
- -  "-C", "target-cpu=native",
--   "-C", "target-feature=+aes,+sha2,+fp16",
-+   "-C", "target-feature=+aes,+sha2,+fp16,+i8mm",
-  ]
-  
-  [target.x86_64-apple-darwin]
-diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-index fb562cfe9ac5..79b3ae825d7c 100644
---- a/pkgs/by-name/mi/mistral-rs/package.nix
-+++ b/pkgs/by-name/mi/mistral-rs/package.nix
-@@ -74,13 +74,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mistral-rs";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "EricLBuehler";
-     repo = "mistral.rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2gE3LRm2oy6H+y6dRNnwYIjlaG67it16bfhfTk4CUTc=";
-+    hash = "sha256-WuDvD2ifk0AtB4fpgLqQSiXVfb/50M9oIuz738pdsis=";
-   };
- 
-   patches = [
-@@ -96,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           "lto = false"
-     '';
- 
--  cargoHash = "sha256-nktoMh07PfGJ156XrKa1N/icB634cr9ybsHq/y9zHKo=";
-+  cargoHash = "sha256-MzGU62v6ZvVzTN7Ra+zz1uNlk4ul09YG5Hbj2A7hZbY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
