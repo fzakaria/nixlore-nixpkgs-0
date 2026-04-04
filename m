@@ -1,15 +1,15 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] readest: 0.9.100 -> 0.10.6
-Date: Sat, 04 Apr 2026 11:55:07 +0000
-Message-ID: <505855.c4187003682@nixpkgs.nixlore.dev>
-In-Reply-To: <505855@nixpkgs.nixlore.dev>
-References: <505855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.pandoc: build with -f+embed_data_files
+Date: Sat, 04 Apr 2026 12:07:15 +0000
+Message-ID: <505790.merged.1775304435@nixpkgs.nixlore.dev>
+In-Reply-To: <505790@nixpkgs.nixlore.dev>
+References: <505790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505855#issuecomment-4187003682
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505790
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have asked you first instead of just closing the other PRs. I thought bundling both PRs would speed up the process, but it just got messy.
+Merged into staging as 8b41ee911c8d710fd6c8a1762a6e3cae7b2b0614.
