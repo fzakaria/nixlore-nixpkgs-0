@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pantheon.switchboard-plug-pantheon-shell: 8.2.1 -> 8.3.0
-Date: Sat, 04 Apr 2026 02:54:12 +0000
-Message-ID: <506477.patch.699a275c625e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pantheon.elementary-onboarding: 8.0.4 -> 8.1.0
+Date: Sat, 04 Apr 2026 02:54:13 +0000
+Message-ID: <506477.patch.c541953b218f@nixpkgs.nixlore.dev>
 In-Reply-To: <506477@nixpkgs.nixlore.dev>
 References: <506477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506477/commits/699a275c625e1f7dffcd74363a4dc1ab7e2986fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506477/commits/c541953b218f410af3d6087a2e4efeefe96acbbe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/settings-desktop/compare/8.2.1...8.3.0
+https://github.com/elementary/onboarding/compare/8.0.4...8.1.0
 ---
- .../apps/switchboard-plugs/pantheon-shell/default.nix         | 4 ++--
+ .../pantheon/desktop/elementary-onboarding/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-index 04bc0a1173fe..f961f4497c91 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-@@ -25,13 +25,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+index a33d0bde0bed..a4a180fd41d2 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-pantheon-shell";
--  version = "8.2.1";
-+  version = "8.3.0";
+   pname = "elementary-onboarding";
+-  version = "8.0.4";
++  version = "8.1.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "settings-desktop";
-     tag = version;
--    hash = "sha256-8NPMZfOQIZtMiGrsFXYPOwNbPU+d9CgPBsT36VJsvHw=";
-+    hash = "sha256-qczv+G0v47SiMsLlWjDPK0ZY4J+V/CXe/l7b6pWG+WY=";
+     repo = "onboarding";
+     rev = version;
+-    sha256 = "sha256-d/8kVAvEUKNlpXRsKQrA0LCJetut2MlQlLq7MgIKlhk=";
++    sha256 = "sha256-y5qMZoVqFpE3d6PRKDO1ldMULCaH3S4phJgAMhY2dSg=";
    };
  
    nativeBuildInputs = [
