@@ -1,17 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Sat, 04 Apr 2026 18:52:27 +0000
-Message-ID: <506700.c4187576935@nixpkgs.nixlore.dev>
-In-Reply-To: <506700@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.11] mupdf: 1.26.10 -> 1.27.0
+Date: Sat, 04 Apr 2026 18:53:46 +0000
+Message-ID: <506701.merged.1775328826@nixpkgs.nixlore.dev>
+In-Reply-To: <506701@nixpkgs.nixlore.dev>
+References: <506701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4187576935
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506701
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this depend on anything in staging, or do you expect it to work fine if I cherry-pick it into a personal copy of nixos-unstable?
-
-Unfortunately it needs the new `buildEnv`, which is only on staging due to the mass rebuild that comes with it. I wasn't able to build this myself – I have been relying on `nix-diff` to compare the new derivations with the old ones!
+Merged into staging-25.11 as bd180cbdcbccaae9f459c28232a85d77032329b8.
