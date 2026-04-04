@@ -1,42 +1,37 @@
-From: "redianthus" <l@ndrs.fr>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gammu: add glib and libgudev to build gammu-detect
-Date: Sat, 04 Apr 2026 20:31:19 +0000
-Message-ID: <506743.patch.a98c6270147b@nixpkgs.nixlore.dev>
-In-Reply-To: <506743@nixpkgs.nixlore.dev>
-References: <506743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyfa: 2.66.1 -> 2.66.2
+Date: Sat, 04 Apr 2026 20:31:59 +0000
+Message-ID: <506737.c4187705479@nixpkgs.nixlore.dev>
+In-Reply-To: <506737@nixpkgs.nixlore.dev>
+References: <506737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506743/commits/a98c6270147bd0a6ac384574d21b3325bab44128
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506737#issuecomment-4187705479
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gammu/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/gammu/package.nix b/pkgs/by-name/ga/gammu/package.nix
-index cbfa4693de95..143a2a85de37 100644
---- a/pkgs/by-name/ga/gammu/package.nix
-+++ b/pkgs/by-name/ga/gammu/package.nix
-@@ -18,6 +18,8 @@
-   libdbi-drivers ? null,
-   postgresSupport ? false,
-   libpq ? null,
-+  libgudev,
-+  glib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -58,8 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libusb1
-     curl
-     gettext
-+    glib
-     sqlite
-     libiconv
-+    libgudev
-   ]
-   ++ lib.optionals dbiSupport [
-     libdbi
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506737`
+Commit: [`8a2555ace7c2cc2af43111f943b5f0cc227ad7a3`](https://github.com/NixOS/nixpkgs/commit/8a2555ace7c2cc2af43111f943b5f0cc227ad7a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a2555ace7c2cc2af43111f943b5f0cc227ad7a3..pull/506737/head))
+Merge: [`451147b3a887e3c0cdf964ec1a424da8fc332f64`](https://github.com/NixOS/nixpkgs/commit/451147b3a887e3c0cdf964ec1a424da8fc332f64)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/23986897883
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
