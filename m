@@ -1,25 +1,35 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maas@lalani.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sheets: init at 0.1.0
-Date: Sat, 04 Apr 2026 22:34:45 +0000
-Message-ID: <506773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maaslalani
+Date: Sat, 04 Apr 2026 22:34:46 +0000
+Message-ID: <506773.patch.50f5496aa64b@nixpkgs.nixlore.dev>
+In-Reply-To: <506773@nixpkgs.nixlore.dev>
+References: <506773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506773/commits/50f5496aa64bde9c1e8f8882730bfdcf27a01a08
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [sheets](https://github.com/maaslalani/sheets), a terminal based spreadsheet tool with vim-like keybindings for navigating, editing CSV files.
-
-### Things done
-
-- [x] Built on `x86_64-linux`
-- [x] `nix-build -A sheets`
-- [x] Tested via `nix-shell -p sheets --run 'sheets --help'`
-- [x] Checked formatting with `nixfmt`
-- [x] Added to `pkgs/by-name/sh/sheets/package.nix`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506773
-base-commit: acf7ae578589bb8bdd6f9273141d7053fed84bed
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cdcb7f59fffc..351ae29b5025 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16292,6 +16292,12 @@
+     githubId = 85435692;
+     name = "Maxwell Berg";
+   };
++  maaslalani = {
++    email = "maas@lalani.dev";
++    github = "maaslalani";
++    githubId = 42545625;
++    name = "Maas Lalani";
++  };
+   mahe = {
+     email = "matthias.mh.herrmann@gmail.com";
+     github = "2chilled";
