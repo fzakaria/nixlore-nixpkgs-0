@@ -1,52 +1,50 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prrte,pmix: 3.0.13 -> 4.1.0, 5.0.10 -> 6.1.0
-Date: Sat, 04 Apr 2026 22:55:07 +0000
-Message-ID: <506779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pmix: 5.0.10 -> 6.1.0
+Date: Sat, 04 Apr 2026 22:55:08 +0000
+Message-ID: <506779.patch.936f21e44c16@nixpkgs.nixlore.dev>
+In-Reply-To: <506779@nixpkgs.nixlore.dev>
+References: <506779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506779/commits/936f21e44c168a77ac8d691bf3b124c9f423e294
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
- https://github.com/openpmix/openpmix/releases/tag/v6.1.0
- https://github.com/openpmix/prrte/releases/tag/v4.1.0
-
-Replaces https://github.com/NixOS/nixpkgs/pull/411370
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506779
-base-commit: ca38c447c5521ba5b441b3d090580d34e8f900c7
+ pkgs/by-name/pm/pmix/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pm/pmix/package.nix b/pkgs/by-name/pm/pmix/package.nix
+index 8807343ee0e8..476ff708edc0 100644
+--- a/pkgs/by-name/pm/pmix/package.nix
++++ b/pkgs/by-name/pm/pmix/package.nix
+@@ -20,21 +20,23 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pmix";
+-  version = "5.0.10";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     repo = "openpmix";
+     owner = "openpmix";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-i7DZCJeNwjcRYCp3t0GlKM1V1rU/ws22u5Ct/JZ5P1Q=";
++    hash = "sha256-wMVppqSXpQeBgkwna+jaU5kY03WHbGwMQQrouCyGROo=";
+     fetchSubmodules = true;
+   };
+ 
+   outputs = [ "out" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "dev" ];
+ 
+   postPatch = ''
+-    patchShebangs ./autogen.pl
+-    patchShebangs ./config
++    patchShebangs --build ./autogen.pl
++    patchShebangs --build ./config
++    patchShebangs --build ./contrib
++    patchShebangs --build ./src/util/convert-help.py
+   '';
+ 
+   nativeBuildInputs = [
