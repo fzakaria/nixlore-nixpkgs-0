@@ -1,15 +1,16 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beeper: wrong timezone
-Date: Sat, 04 Apr 2026 01:12:35 +0000
-Message-ID: <505374.c4185912946@nixpkgs.nixlore.dev>
-In-Reply-To: <505374@nixpkgs.nixlore.dev>
-References: <505374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.3.0 -> 29.3.1
+Date: Sat, 04 Apr 2026 05:41:51 +0000
+Message-ID: <505160.c4186449706@nixpkgs.nixlore.dev>
+In-Reply-To: <505160@nixpkgs.nixlore.dev>
+References: <505160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505374#issuecomment-4185912946
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505160#issuecomment-4186449706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@slice Hey there, could I bug you to look at & opine on this? @jiannmeng you can confirm this happens with the plain app image as well, right? (not just nixpkgs)
+Successfully created backport PR for `release-25.11`:
+- #506508
