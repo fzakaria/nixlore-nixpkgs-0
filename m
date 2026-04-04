@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.12.4 -> 0.12.6
-Date: Sat, 04 Apr 2026 22:03:15 +0000
-Message-ID: <506502.merged.1775340195@nixpkgs.nixlore.dev>
-In-Reply-To: <506502@nixpkgs.nixlore.dev>
-References: <506502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsign: fix build
+Date: Sat, 04 Apr 2026 22:05:15 +0000
+Message-ID: <506447.merged.1775340315@nixpkgs.nixlore.dev>
+In-Reply-To: <506447@nixpkgs.nixlore.dev>
+References: <506447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506447
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a719a9ef4016cae373d25cbc6fa9df551e5e04.
+Merged into master as 68ae46b3718a64b269cfbb2d853713fce03accc6.
