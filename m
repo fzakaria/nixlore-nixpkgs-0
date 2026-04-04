@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
-Date: Sat, 04 Apr 2026 01:01:50 +0000
-Message-ID: <504002.c4185891864@nixpkgs.nixlore.dev>
-In-Reply-To: <504002@nixpkgs.nixlore.dev>
-References: <504002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-clash: 1.18.0 -> 1.21.1
+Date: Sat, 04 Apr 2026 02:53:01 +0000
+Message-ID: <503718.merged.1775271181@nixpkgs.nixlore.dev>
+In-Reply-To: <503718@nixpkgs.nixlore.dev>
+References: <503718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#issuecomment-4185891864
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503718
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a new package `renpyMinimal`. It has a lot of things removed but still capable of launching games. The package size is about half (73M vs 142M) not considering dependencies.
+Merged into master as ea8685b63cd9e15b4f0041ba462b263cd1ac46d8.
