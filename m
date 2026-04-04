@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwright-stealth: 2.0.2 -> 2.0.3
-Date: Sat, 04 Apr 2026 20:16:23 +0000
-Message-ID: <506714.merged.1775333783@nixpkgs.nixlore.dev>
-In-Reply-To: <506714@nixpkgs.nixlore.dev>
-References: <506714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salmon: 1.10.3 -> 1.11.4
+Date: Sat, 04 Apr 2026 20:16:28 +0000
+Message-ID: <506613.c4187685439@nixpkgs.nixlore.dev>
+In-Reply-To: <506613@nixpkgs.nixlore.dev>
+References: <506613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506613#issuecomment-4187685439
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bc66e2a11f76b72462014a8522fc0295ddb20b6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506613`
+Commit: `0a4874ad9defee588b3e790777427f5d7a41ae54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libgff
+- salmon
