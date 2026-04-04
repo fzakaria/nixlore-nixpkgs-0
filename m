@@ -1,29 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mage: 1.17.0 -> 1.17.1
-Date: Sat, 04 Apr 2026 13:05:04 +0000
-Message-ID: <506514.c4187090091@nixpkgs.nixlore.dev>
-In-Reply-To: <506514@nixpkgs.nixlore.dev>
-References: <506514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.24.62 -> 1.25.5
+Date: Sat, 04 Apr 2026 13:10:03 +0000
+Message-ID: <506455.merged.1775308203@nixpkgs.nixlore.dev>
+In-Reply-To: <506455@nixpkgs.nixlore.dev>
+References: <506455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506514#issuecomment-4187090091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506455
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@swdunlop wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: swdunlop is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: swdunlop is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as fb8dba5f3b2810b6903724f7fa7e39439cd5e6aa.
