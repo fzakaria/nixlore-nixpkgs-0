@@ -1,51 +1,26 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoclaw: 0.2.1 -> 0.2.9
-Date: Sat, 04 Apr 2026 08:49:08 +0000
-Message-ID: <506542.c4186787170@nixpkgs.nixlore.dev>
-In-Reply-To: <506542@nixpkgs.nixlore.dev>
-References: <506542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premid: drop
+Date: Sat, 04 Apr 2026 08:50:29 +0000
+Message-ID: <506529.rc3035357300@nixpkgs.nixlore.dev>
+In-Reply-To: <506529.patch.35b08426b162@nixpkgs.nixlore.dev>
+References: <506529@nixpkgs.nixlore.dev> <506529.patch.35b08426b162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506542#issuecomment-4186787170
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506529#discussion_r3035357300
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1643,6 +1643,7 @@ mapAliases {
+>    powwow = throw "'powwow' has been removed, since it's unmaintained since 2021 and doesn't build with glibc 2.42"; # Added 2025-09-28
+>    prboom-plus = throw "'prboom-plus' has been removed since it is unmaintained upstream."; # Added 2025-09-14
+>    preload = throw "'preload' has been removed due to lack of usage and being broken since its introduction into nixpkgs"; # Added 2025-11-29
+> +  premid = throw "'premid' has been removed, as it has been unmaintained upstream since July 2024. Consider using the browser extension instead."; # Added 2026-04-04
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+  premid = throw "'premid' has been removed, as it has been archived upstream since July 2024. Consider using the browser extension instead."; # Added 2026-04-04
+```
 
-Command: `nixpkgs-review pr 506542`
-Commit: [`2545bb57a4d6fa96f1ddc931359b04cecfdb17b7`](https://github.com/NixOS/nixpkgs/commit/2545bb57a4d6fa96f1ddc931359b04cecfdb17b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2545bb57a4d6fa96f1ddc931359b04cecfdb17b7..pull/506542/head))
-Merge: [`fb1054ddf3829c41f800c76dd0a2acc0ed4bb61d`](https://github.com/NixOS/nixpkgs/commit/fb1054ddf3829c41f800c76dd0a2acc0ed4bb61d)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23975442741
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- picoclaw
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- picoclaw
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- picoclaw
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- picoclaw
+Archived is a better wording, since software not having activity for a year is not the end of the world, and always a valid reason to drop something.
