@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-03-24 -> 0.0.1-unstable-2026-03-28
-Date: Sat, 04 Apr 2026 03:30:34 +0000
-Message-ID: <504331.merged.1775273434@nixpkgs.nixlore.dev>
-In-Reply-To: <504331@nixpkgs.nixlore.dev>
-References: <504331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-so-fancy: 1.4.6 -> 1.4.8
+Date: Sat, 04 Apr 2026 06:33:15 +0000
+Message-ID: <504267.r4058197648@nixpkgs.nixlore.dev>
+In-Reply-To: <504267@nixpkgs.nixlore.dev>
+References: <504267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504331
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504267#pullrequestreview-4058197648
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aa9fd6fe811807b4eb3675f41cec457e7cef78d.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
