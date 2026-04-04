@@ -1,38 +1,31 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fteqw: fix build
-Date: Sat, 04 Apr 2026 00:40:16 +0000
-Message-ID: <506449.patch.6a3412b49a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <506449@nixpkgs.nixlore.dev>
-References: <506449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multivnc: fix build failure; fix semver
+Date: Sat, 04 Apr 2026 00:41:07 +0000
+Message-ID: <506445.rc3034846586@nixpkgs.nixlore.dev>
+In-Reply-To: <506445.rc3034837994@nixpkgs.nixlore.dev>
+References: <506445@nixpkgs.nixlore.dev> <506445.rc3034837994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506449/commits/6a3412b49a0a482453d55dbcdac2866a20cbe2c9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506445#discussion_r3034846586
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/fteqw/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/mu/multivnc/package.nix b/pkgs/by-name/mu/multivnc/package.nix
+> @@ -34,13 +34,12 @@ let
+> [...]
+> -    patches = [ ];
+>    };
+>  
+>  in
+>  stdenv.mkDerivation {
+>    pname = "MultiVNC";
+> -  version = "2.8.1";
+> +  version = "0.6.0";
 
-diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
-index 93ad0c86a695..6f010ee3f1e4 100644
---- a/pkgs/games/fteqw/default.nix
-+++ b/pkgs/games/fteqw/default.nix
-@@ -17,6 +17,7 @@
-   speex,
-   libopus,
-   libxscrnsaver,
-+  libxcb,
-   libxrandr,
-   libxcursor,
-   libGL,
-@@ -46,6 +47,7 @@
-         vulkan-loader
-         speex
-         libopus
-+        libxcb
-         libxrandr
-         libxcursor
-         libxscrnsaver
+Yep, that's true. 
+
+Although I am not sure what our next step should be. Should we change the rev to use the commit `db927bb` instead of `8922524` (In that case we will just change to `tag = "MultiVNC-${finalAttrs.version}";`), or should we change the version to `0.6.0-2024-10-20`?
+
+I am thinking using the oldest commit would be the best option, but I am afraid that we are going to remove features that were used (in that case we could also update the package since it is outdated too...)
