@@ -1,56 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gitlike-commands: modernize
-Date: Sat, 04 Apr 2026 11:17:04 +0000
-Message-ID: <506576.patch.078d318015e7@nixpkgs.nixlore.dev>
-In-Reply-To: <506576@nixpkgs.nixlore.dev>
-References: <506576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: document `pkgs<theirHost><theirTarget>` better
+Date: Sat, 04 Apr 2026 11:17:22 +0000
+Message-ID: <506577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506576/commits/078d318015e741c35113686a241e7bb4bbd825ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506577
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gitlike-commands/default.nix        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Inspiration taken from code comments in `pkgs/top-level/stage.nix`.
 
-diff --git a/pkgs/development/python-modules/gitlike-commands/default.nix b/pkgs/development/python-modules/gitlike-commands/default.nix
-index cdb77ac46541..6452f756120f 100644
---- a/pkgs/development/python-modules/gitlike-commands/default.nix
-+++ b/pkgs/development/python-modules/gitlike-commands/default.nix
-@@ -5,7 +5,7 @@
-   poetry-core,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "gitlike-commands";
-   version = "0.3.1";
-   pyproject = true;
-@@ -13,11 +13,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "unixorn";
-     repo = "gitlike-commands";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7z6JJgTbELWor8GodtWRg51/oeakLcb9rAdT6K0/JQs=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
-   # Module has no real tests
-   doCheck = false;
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Easy python module for creating git-style subcommand handling";
-     homepage = "https://github.com/unixorn/gitlike-commands";
--    changelog = "https://github.com/unixorn/gitlike-commands/releases/tag/v${version}";
-+    changelog = "https://github.com/unixorn/gitlike-commands/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506577
+base-commit: c0934f2d4a971452d2f6d1eb33f054896599d640
