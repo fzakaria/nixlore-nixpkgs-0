@@ -1,62 +1,160 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boomerang: migrate to by-name, modernize derivation
-Date: Sat, 04 Apr 2026 14:08:08 +0000
-Message-ID: <506637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boomerang: migrate to by-name
+Date: Sat, 04 Apr 2026 14:08:09 +0000
+Message-ID: <506637.patch.f957c8396800@nixpkgs.nixlore.dev>
+In-Reply-To: <506637@nixpkgs.nixlore.dev>
+References: <506637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506637/commits/f957c8396800f40b26c14c450340deb45472979f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging and location of the `boomerang` decompiler in the Nixpkgs repository, modernizing its expression and updating dependencies to use the `libsForQt5` set. The changes also improve the package's maintainability by relocating it to the `by-name` directory structure.
-
-Key changes:
-
-**Package relocation and modernization:**
-* Moved the `boomerang` package from `pkgs/development/tools/boomerang/default.nix` to `pkgs/by-name/bo/boomerang/package.nix`, aligning with the by-name directory convention.
-* Updated the package expression to use the `finalAttrs` argument style instead of `rec`, improving consistency with modern Nixpkgs practices.
-
-**Dependency and build improvements:**
-* Switched dependencies from `qtbase` and `wrapQtAppsHook` to `libsForQt5.qtbase` and `libsForQt5.wrapQtAppsHook`, ensuring compatibility with the Qt5 ecosystem and simplifying dependency management.
-
-* Updated the source fetcher to use the `tag` and `hash` attributes, and explicitly set the repository name, improving clarity and reproducibility.
-
-**Repository maintenance:**
-* Removed the old reference to `boomerang` from `pkgs/top-level/all-packages.nix`, as the package is now managed via the by-name directory.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506637
-base-commit: 5c6966bdd57fe30e8d7c9db0290543700969bcff
+ pkgs/by-name/bo/boomerang/package.nix        | 56 +++++++++++++++++++
+ pkgs/development/tools/boomerang/default.nix | 57 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 56 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/bo/boomerang/package.nix
+ delete mode 100644 pkgs/development/tools/boomerang/default.nix
+
+diff --git a/pkgs/by-name/bo/boomerang/package.nix b/pkgs/by-name/bo/boomerang/package.nix
+new file mode 100644
+index 000000000000..d4ae2f74346e
+--- /dev/null
++++ b/pkgs/by-name/bo/boomerang/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  qt5,
++  capstone,
++  bison,
++  flex,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "boomerang";
++  version = "0.5.2";
++  # NOTE: When bumping version beyond 0.5.2, you likely need to remove
++  #       the cstdint.patch below. The patch does a fix that has already
++  #       been done upstream but is not yet part of a release
++
++  src = fetchFromGitHub {
++    owner = "BoomerangDecompiler";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0xncdp0z8ry4lkzmvbj5d7hlzikivghpwicgywlv47spgh8ny0ix";
++  };
++
++  # Boomerang usually compiles with -Werror but has not been updated for newer
++  # compilers. Disable -Werror for now. Consider trying to remove this when
++  # updating this derivation.
++  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
++
++  nativeBuildInputs = [
++    cmake
++    bison
++    flex
++    qt5.wrapQtAppsHook
++  ];
++  buildInputs = [
++    qt5.qtbase
++    capstone
++  ];
++  patches = [
++    (fetchpatch {
++      name = "include-missing-cstdint.patch";
++      url = "https://github.com/BoomerangDecompiler/boomerang/commit/3342b0eac6b7617d9913226c06c1470820593e74.patch";
++      sha256 = "sha256-941IydcV3mqj7AWvXTM6GePW5VgawEcL0wrBCXqeWvc=";
++    })
++  ];
++
++  meta = {
++    homepage = "https://github.com/BoomerangDecompiler/boomerang";
++    license = lib.licenses.bsd3;
++    description = "General, open source, retargetable decompiler";
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/development/tools/boomerang/default.nix b/pkgs/development/tools/boomerang/default.nix
+deleted file mode 100644
+index 8b1fd0e3b229..000000000000
+--- a/pkgs/development/tools/boomerang/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  qtbase,
+-  capstone,
+-  bison,
+-  flex,
+-  wrapQtAppsHook,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "boomerang";
+-  version = "0.5.2";
+-  # NOTE: When bumping version beyond 0.5.2, you likely need to remove
+-  #       the cstdint.patch below. The patch does a fix that has already
+-  #       been done upstream but is not yet part of a release
+-
+-  src = fetchFromGitHub {
+-    owner = "BoomerangDecompiler";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0xncdp0z8ry4lkzmvbj5d7hlzikivghpwicgywlv47spgh8ny0ix";
+-  };
+-
+-  # Boomerang usually compiles with -Werror but has not been updated for newer
+-  # compilers. Disable -Werror for now. Consider trying to remove this when
+-  # updating this derivation.
+-  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    bison
+-    flex
+-    wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    qtbase
+-    capstone
+-  ];
+-  patches = [
+-    (fetchpatch {
+-      name = "include-missing-cstdint.patch";
+-      url = "https://github.com/BoomerangDecompiler/boomerang/commit/3342b0eac6b7617d9913226c06c1470820593e74.patch";
+-      sha256 = "sha256-941IydcV3mqj7AWvXTM6GePW5VgawEcL0wrBCXqeWvc=";
+-    })
+-  ];
+-
+-  meta = {
+-    homepage = "https://github.com/BoomerangDecompiler/boomerang";
+-    license = lib.licenses.bsd3;
+-    description = "General, open source, retargetable decompiler";
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30cc67350b58..df02d9cf0d0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1622,8 +1622,6 @@ with pkgs;
+   bogofilter-sqlite = bogofilter.override { database = sqlite; };
+   bogofilter-db = bogofilter.override { database = db; };
+ 
+-  boomerang = libsForQt5.callPackage ../development/tools/boomerang { };
+-
+   bozohttpd-minimal = bozohttpd.override { minimal = true; };
+ 
+   cabal2nix-unwrapped = haskell.lib.compose.justStaticExecutables (
