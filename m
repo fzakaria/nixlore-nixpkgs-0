@@ -1,15 +1,15 @@
-From: "mudmaster556" <mudmaster556@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
-Date: Sat, 04 Apr 2026 13:46:31 +0000
-Message-ID: <506404.c4187141184@nixpkgs.nixlore.dev>
-In-Reply-To: <506404@nixpkgs.nixlore.dev>
-References: <506404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llamaindex-py-client: drop
+Date: Sat, 04 Apr 2026 13:47:03 +0000
+Message-ID: <506325.merged.1775310423@nixpkgs.nixlore.dev>
+In-Reply-To: <506325@nixpkgs.nixlore.dev>
+References: <506325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#issuecomment-4187141184
-X-GitHub-Login: mudmaster556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks - I switched the package to the latest stable release and applied the suggested changes. I also rebuilt it locally and verified the binary works.
+Merged into master as 359cc883de993d617ee36df06dbf065e39806a39.
