@@ -1,15 +1,24 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Sat, 04 Apr 2026 18:39:27 +0000
-Message-ID: <506700.c4187559567@nixpkgs.nixlore.dev>
-In-Reply-To: <506700@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.11] mupdf: 1.26.10 -> 1.27.0
+Date: Sat, 04 Apr 2026 18:41:37 +0000
+Message-ID: <506701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4187559567
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506701
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MithicSpirit if you are happen to be able to test this, that would be helpful, since you were using `__overrideTeXConfig`.
+Bot-based backport to `staging-25.11`, triggered by a label in #461939.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506701
+base-commit: 0eb084cf6609fd56775aa2d8a71adba8addf272e
