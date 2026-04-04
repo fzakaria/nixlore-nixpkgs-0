@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.12 -> 2.7.13
-Date: Sat, 04 Apr 2026 02:28:04 +0000
-Message-ID: <506456.merged.1775269684@nixpkgs.nixlore.dev>
-In-Reply-To: <506456@nixpkgs.nixlore.dev>
-References: <506456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-tools: 100.15.0 -> 100.16.0
+Date: Sat, 04 Apr 2026 02:32:52 +0000
+Message-ID: <506440.merged.1775269972@nixpkgs.nixlore.dev>
+In-Reply-To: <506440@nixpkgs.nixlore.dev>
+References: <506440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506456
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddae7c912ae09d1d739e03e4b7a7e643bf230556.
+Merged into master as 48dc58c10c1761308f78e23e526a99b20bf93e12.
