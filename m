@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color-transformation-language: 1.5.3 -> 1.5.5
-Date: Sat, 04 Apr 2026 18:49:01 +0000
-Message-ID: <506662.merged.1775328541@nixpkgs.nixlore.dev>
-In-Reply-To: <506662@nixpkgs.nixlore.dev>
-References: <506662@nixpkgs.nixlore.dev>
+Subject: Re: winbox4: no desktop icon
+Date: Sat, 04 Apr 2026 18:52:13 +0000
+Message-ID: <506556.c4187576617@nixpkgs.nixlore.dev>
+In-Reply-To: <506556@nixpkgs.nixlore.dev>
+References: <506556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506556#issuecomment-4187576617
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74f837c6fe6e3cdd27bb60b6b808e83c0a4bc4bc.
+related to #497432 and #428824. This is kind of in limbo until things get patched. Because of how the spec works, even before the move to hicolor/apps this would be broken for some people since $out/share/pixmaps isn't supported officially.
