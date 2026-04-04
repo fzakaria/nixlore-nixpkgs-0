@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL: 1.2.74 -> 1.2.76
-Date: Sat, 04 Apr 2026 07:14:19 +0000
-Message-ID: <506524.patch.aac9b607559d@nixpkgs.nixlore.dev>
-In-Reply-To: <506524@nixpkgs.nixlore.dev>
-References: <506524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] tandoor-recipes: 2.6.0 -> 2.6.4
+Date: Sat, 04 Apr 2026 07:17:05 +0000
+Message-ID: <506525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506524/commits/aac9b607559d0a8a84141a11df46cc50a6bc0746
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL_compat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #505070.
 
-diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
-index 08ac93585ab0..5252282ea6b5 100644
---- a/pkgs/by-name/sd/SDL_compat/package.nix
-+++ b/pkgs/by-name/sd/SDL_compat/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_compat";
--  version = "1.2.74";
-+  version = "1.2.76";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "sdl12-compat";
-     rev = "release-" + finalAttrs.version;
--    hash = "sha256-nKEUCI6qPM2x8qPzPyZX9gDSjoWszsADSEQG65hSuA8=";
-+    hash = "sha256-hSHtYFn4gr8Y9cNyLBT6frDgidNCRENPtTrtGfgH3po=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506525
+base-commit: acb8e6fdc9c94ebb0ed30b47c3e94461c67cd65b
