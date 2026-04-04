@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.prisma.prisma: 31.6.0 -> 31.8.0
-Date: Sat, 04 Apr 2026 04:20:45 +0000
-Message-ID: <506492.patch.443d06dce6a2@nixpkgs.nixlore.dev>
-In-Reply-To: <506492@nixpkgs.nixlore.dev>
-References: <506492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: Init at 1.2.6
+Date: Sat, 04 Apr 2026 04:21:20 +0000
+Message-ID: <506315.rc3035098311@nixpkgs.nixlore.dev>
+In-Reply-To: <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
+References: <506315@nixpkgs.nixlore.dev> <506315.patch.f41372db10f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506492/commits/443d06dce6a2f0bf7bb6ecdf223f90e91d442d44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506315#discussion_r3035098311
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
+> @@ -0,0 +1,308 @@
+> [...]
+> +
+> +    pushd src/backend/InvenTree &>/dev/null
+> +    ${python3.interpreter} ./manage.py check
+> +    ${python3.interpreter} ./manage.py migrate
+> +    ${python3.interpreter} ./manage.py compilemessages
+> +
+> +    ${python3.interpreter} ./manage.py test --parallel --failfast
+> +    popd
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f09e11478cce..b8d6237cf4d4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3766,8 +3766,8 @@ let
-         mktplcRef = {
-           name = "prisma";
-           publisher = "Prisma";
--          version = "31.6.0";
--          hash = "sha256-jbcAB3IeUrdWTVV+8ssMumHd5aeXJH6tivWGezJ7amU=";
-+          version = "31.8.0";
-+          hash = "sha256-xSkT6VlRrC36jnuB16V+eDozDutrv2ksqxatU/KIgS0=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/Prisma.prisma/changelog";
+```suggestion
+    popd &>/dev/null
+```
