@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs: 0.15.0 -> 0.15.2
-Date: Sat, 04 Apr 2026 18:43:44 +0000
-Message-ID: <506582.c4187565189@nixpkgs.nixlore.dev>
-In-Reply-To: <506582@nixpkgs.nixlore.dev>
-References: <506582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] color-transformation-language: 1.5.3 -> 1.5.5
+Date: Sat, 04 Apr 2026 18:43:46 +0000
+Message-ID: <506662.c4187565235@nixpkgs.nixlore.dev>
+In-Reply-To: <506662@nixpkgs.nixlore.dev>
+References: <506662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506582#issuecomment-4187565189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506662#issuecomment-4187565235
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bnjmnt4n wants to merge this PR.
+@paperdigits wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: bnjmnt4n is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bnjmnt4n is a maintainer of all touched packages.
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
