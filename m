@@ -1,12 +1,12 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-alertmanager: 0.5.0 -> 1.0.0
-Date: Sat, 04 Apr 2026 06:15:10 +0000
-Message-ID: <505443.r4058178927@nixpkgs.nixlore.dev>
-In-Reply-To: <505443@nixpkgs.nixlore.dev>
-References: <505443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.17.0 -> 1.17.1
+Date: Sat, 04 Apr 2026 06:15:32 +0000
+Message-ID: <505524.r4058179169@nixpkgs.nixlore.dev>
+In-Reply-To: <505524@nixpkgs.nixlore.dev>
+References: <505524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505443#pullrequestreview-4058178927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505524#pullrequestreview-4058179169
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
