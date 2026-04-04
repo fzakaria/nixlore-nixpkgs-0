@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.vscode-pylance: 2026.1.1 -> 2026.2.1
-Date: Sat, 04 Apr 2026 18:05:36 +0000
-Message-ID: <506694.patch.14a0e66421f2@nixpkgs.nixlore.dev>
-In-Reply-To: <506694@nixpkgs.nixlore.dev>
-References: <506694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 338.260318.0 -> 340.260326.1
+Date: Sat, 04 Apr 2026 18:09:25 +0000
+Message-ID: <506592.r4058726294@nixpkgs.nixlore.dev>
+In-Reply-To: <506592@nixpkgs.nixlore.dev>
+References: <506592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506694/commits/14a0e66421f21f71291c9b57099e4a65001db2af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506592#pullrequestreview-4058726294
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.vscode-pylance/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-index db6a18a75076..83072b077e25 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "vscode-pylance";
-     publisher = "MS-python";
--    version = "2026.1.1";
--    hash = "sha256-82zIUJBgjbBW0R6ExBLXGYYtYxm1vC7bz/3BvP3IIXA=";
-+    version = "2026.2.1";
-+    hash = "sha256-u1n4OqjBCAaRZe8Mu2vzYfZE6tpJQSQ3gSInJsNSSnQ=";
-   };
- 
-   buildInputs = [ pyright ];
+LGTM, checks out
+
+Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
