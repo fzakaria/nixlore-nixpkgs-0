@@ -1,125 +1,69 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nexuiz: use darkplaces from nixpkgs
-Date: Sat, 04 Apr 2026 11:58:37 +0000
-Message-ID: <506587.patch.a55d7554a773@nixpkgs.nixlore.dev>
-In-Reply-To: <506587@nixpkgs.nixlore.dev>
-References: <506587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] splice: replace listToAttrs+map with mapAttrs
+Date: Sat, 04 Apr 2026 11:59:49 +0000
+Message-ID: <506588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506587/commits/a55d7554a7738c4c92a6737364329db072c67ccd
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506588
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/ne/nexuiz/package.nix | 69 +++++-------------------------
- 1 file changed, 10 insertions(+), 59 deletions(-)
+**Disclaimer: I used an LLM agent to drive this discovery**
 
-diff --git a/pkgs/by-name/ne/nexuiz/package.nix b/pkgs/by-name/ne/nexuiz/package.nix
-index 6fce3a3358f5..be8f6b1135f9 100644
---- a/pkgs/by-name/ne/nexuiz/package.nix
-+++ b/pkgs/by-name/ne/nexuiz/package.nix
-@@ -2,28 +2,9 @@
-   lib,
-   stdenv,
-   fetchurl,
--  # required for both
-   unzip,
--  zlib,
--  curl,
--  libjpeg,
--  libpng,
--  libvorbis,
--  libtheora,
--  libogg,
--  libmodplug,
--  # glx
--  libx11,
--  libGLU,
--  libGL,
--  libxpm,
--  libxext,
--  libxxf86vm,
--  libxxf86dga,
--  alsa-lib,
--  # sdl
--  SDL,
--  # icon
-+  makeBinaryWrapper,
-+  darkplaces,
-   copyDesktopItems,
-   makeDesktopItem,
- }:
-@@ -45,19 +26,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     unzip
-     copyDesktopItems
--  ];
--  buildInputs = [
--    # glx
--    libx11
--    libGLU
--    libGL
--    libxpm
--    libxext
--    libxxf86vm
--    libxxf86dga
--    alsa-lib
--    # sdl
--    SDL
-+    makeBinaryWrapper
-   ];
- 
-   postUnpack = ''
-@@ -66,42 +35,24 @@ stdenv.mkDerivation {
-     cd ../../
-   '';
- 
--  env.NIX_LDFLAGS = toString [
--    "-rpath ${zlib.out}/lib"
--    "-rpath ${curl.out}/lib"
--    "-rpath ${libjpeg.out}/lib"
--    "-rpath ${libpng.out}/lib"
--    "-rpath ${libvorbis.out}/lib"
--    "-rpath ${libtheora.out}/lib"
--    "-rpath ${libogg.out}/lib"
--    "-rpath ${libmodplug.out}/lib"
--  ];
--
--  buildPhase = ''
--    cd sources/darkplaces/
--    DP_FS_BASEDIR="$out/share/nexuiz"
--    make DP_FS_BASEDIR=$DP_FS_BASEDIR cl-release
--    make DP_FS_BASEDIR=$DP_FS_BASEDIR sdl-release
--    make DP_FS_BASEDIR=$DP_FS_BASEDIR sv-release
--    cd ../../
--  '';
-+  dontBuild = true;
- 
-   installPhase = ''
-     runHook preInstall
-     mkdir -pv "$out/bin/"
--    cp -v sources/darkplaces/darkplaces-glx "$out/bin/nexuiz-glx"
--    cp -v sources/darkplaces/darkplaces-sdl "$out/bin/nexuiz-sdl"
--    cp -v sources/darkplaces/darkplaces-dedicated "$out/bin/nexuiz-dedicated"
-+    makeWrapper ${lib.getBin darkplaces}/bin/darkplaces $out/bin/nexuiz \
-+      --inherit-argv0 \
-+      --add-flags "-basedir $out/share/nexuiz"
-+    makeWrapper ${lib.getBin darkplaces}/bin/darkplaces-dedicated $out/bin/nexuiz-dedicated \
-+      --inherit-argv0 \
-+      --add-flags "-basedir $out/share/nexuiz"
-     mkdir -pv "$out/share/nexuiz/"
-     cp -rv data/ "$out/share/nexuiz/"
--    ln -s "$out/bin/nexuiz-sdl" "$out/bin/nexuiz"
-     mkdir -pv $out/share/icon/
-     cp sources/darkplaces/nexuiz.ico $out/share/icon/nexuiz.ico
-     runHook postInstall
-   '';
- 
--  dontPatchELF = true;
--
-   desktopItems = [
-     (makeDesktopItem {
-       name = "Nexuiz";
+Replace `listToAttrs (map merge (attrNames mash))` with `builtins.mapAttrs merge mash` in splice.
+
+`listToAttrs` forces every list element to extract `.name`, calling `merge` eagerly for the entire union of attribute names (~60k). `mapAttrs` already knows the keys; the lambda is only invoked when a key is selected, letting the 99.7% unforced ones stay as untouched thunks.
+
+**NIX_SHOW_STATS delta on `pkgsCross.aarch64-multiplatform.hello.drvPath`:**
+
+| Stat | Before | After | Delta |
+|---|---|---|---|
+| nrFunctionCalls | 567,512 | 507,404 | -60,108 (-10.6%) |
+| nrThunks | 613,138 | 552,356 | -60,782 (-9.9%) |
+| sets.number | 158,787 | 98,339 | -60,448 (-38.1%) |
+| list.elements | 295,085 | 174,189 | -120,896 (-41.0%) |
+| gc.totalBytes | 117.5M | 111.7M | -5.8M (-4.9%) |
+
+Repro
+```bash
+NIX_SHOW_STATS=1 nix-instantiate --eval \
+  -E '(import ./. {}).pkgsCross.aarch64-multiplatform.hello.drvPath' \
+  2>stats.json >/dev/null
+jq . stats.json
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506588
+base-commit: c931e22f0e0f26ac7331a70e0bd02b7d78e05be5
