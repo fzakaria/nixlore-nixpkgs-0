@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-rust-analyzer: 0-unstable-2026-03-01 -> 0-unstable-2026-04-01
-Date: Sat, 04 Apr 2026 17:53:36 +0000
-Message-ID: <506688.patch.946ee210733d@nixpkgs.nixlore.dev>
-In-Reply-To: <506688@nixpkgs.nixlore.dev>
-References: <506688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: generate and passthru schema for `config.json` and `tui.json`
+Date: Sat, 04 Apr 2026 17:53:52 +0000
+Message-ID: <506689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506688/commits/946ee210733d95815f74af8a2d4cea36c915c7da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506689
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coc-rust-analyzer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Since https://github.com/anomalyco/opencode/releases/tag/v1.2.15 TUI configuration is in a separate file (`tui.json`) with a separate schema.
 
-diff --git a/pkgs/by-name/co/coc-rust-analyzer/package.nix b/pkgs/by-name/co/coc-rust-analyzer/package.nix
-index 9d7d5bcb0860..d704fcd754d8 100644
---- a/pkgs/by-name/co/coc-rust-analyzer/package.nix
-+++ b/pkgs/by-name/co/coc-rust-analyzer/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage {
-   pname = "coc-rust-analyzer";
--  version = "0-unstable-2026-03-01";
-+  version = "0-unstable-2026-04-01";
- 
-   src = fetchFromGitHub {
-     owner = "fannheyward";
-     repo = "coc-rust-analyzer";
--    rev = "6086cb2075cf0c95fe41f225231b0d6e10bdeab7";
--    hash = "sha256-o3skzvjnAjdd7uS1UboLbZBXY7qgrwr7XYnVlf+PUpc=";
-+    rev = "569c6c56e815ae29ad7873b472ebb750c19d0d38";
-+    hash = "sha256-4IZhCQl+iKChGaT0ghn5MnB+h6U5DJSa7YgPDoObiBg=";
-   };
- 
--  npmDepsHash = "sha256-39pOjwZuos4yfOrTZjGyKgB6pTJXO/Oi5jTJzXs0xKg=";
-+  npmDepsHash = "sha256-B/EBAhwEEqLgGshK3Fw7nG7Mv9kk0v4ClLglLhooYBM=";
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506689
+base-commit: ee328b53ba5eeebb3cb2dddb964e679d21aea7a7
