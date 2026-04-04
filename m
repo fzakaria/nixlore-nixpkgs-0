@@ -1,56 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tuxperger" <tuxperger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.3.0_=E2=86=92_1.4.1?=
-Date: Sat, 04 Apr 2026 04:51:11 +0000
-Message-ID: <505668.c4186380940@nixpkgs.nixlore.dev>
-In-Reply-To: <505668@nixpkgs.nixlore.dev>
-References: <505668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] telegram-desktop: 6.6.2 -> 6.7.5, _64gram: 1.1.94 -> 1.1.99
+Date: Sat, 04 Apr 2026 05:25:53 +0000
+Message-ID: <505783.c4186426943@nixpkgs.nixlore.dev>
+In-Reply-To: <505783@nixpkgs.nixlore.dev>
+References: <505783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505668#issuecomment-4186380940
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505783#issuecomment-4186426943
+X-GitHub-Login: tuxperger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505668`
-Commit: `5eeaa7899f55383bf0f7884cf724938e6e2779e1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nixtamal
-- nixtamal.bin
-- nixtamal.data
-- nixtamal.doc
-- nixtamal.lib
-- nixtamal.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nixtamal
-- nixtamal.bin
-- nixtamal.data
-- nixtamal.doc
-- nixtamal.lib
-- nixtamal.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- nixtamal
-- nixtamal.bin
-- nixtamal.data
-- nixtamal.doc
-- nixtamal.lib
-- nixtamal.man
+Hi, could you please update to version 6.7.2? It includes some fixes for MTProto that I really need.
