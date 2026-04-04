@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gguf: 8292 -> 8545
-Date: Sat, 04 Apr 2026 03:23:18 +0000
-Message-ID: <503904.merged.1775272998@nixpkgs.nixlore.dev>
-In-Reply-To: <503904@nixpkgs.nixlore.dev>
-References: <503904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Add missing RapidCommit option to DHCPServer
+Date: Sat, 04 Apr 2026 05:20:16 +0000
+Message-ID: <503885.c4186420237@nixpkgs.nixlore.dev>
+In-Reply-To: <503885@nixpkgs.nixlore.dev>
+References: <503885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503904
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503885#issuecomment-4186420237
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c69bb03096aaecda1f2b1e79ce57882528c84379.
+Thank you! Unfortunately, we'll rather merge #506245 instead because we would also need to rebase this PR again to account for changes on master.
