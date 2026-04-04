@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "landreussi" <landreussi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
-Date: Sat, 04 Apr 2026 17:25:40 +0000
-Message-ID: <504002.rc3035826729@nixpkgs.nixlore.dev>
-In-Reply-To: <504002.rc3035822847@nixpkgs.nixlore.dev>
-References: <504002@nixpkgs.nixlore.dev> <504002.rc3035822847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
+Date: Sat, 04 Apr 2026 17:30:35 +0000
+Message-ID: <503907.c4187454436@nixpkgs.nixlore.dev>
+In-Reply-To: <503907@nixpkgs.nixlore.dev>
+References: <503907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#discussion_r3035826729
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907#issuecomment-4187454436
+X-GitHub-Login: landreussi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-
-It does. I missed it.
+Do we need something else to get this merged? @sikmir @bddvlpr
