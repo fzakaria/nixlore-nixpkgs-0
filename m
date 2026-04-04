@@ -1,25 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "SapphoSys" <SapphoSys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lock-kernel-modules: filter built-in pseudo-filesystems from boot.kernelModules
-Date: Sat, 04 Apr 2026 17:09:47 +0000
-Message-ID: <506678.r4058678287@nixpkgs.nixlore.dev>
-In-Reply-To: <506678@nixpkgs.nixlore.dev>
-References: <506678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chiri: init at 0.8.0
+Date: Sat, 04 Apr 2026 17:13:34 +0000
+Message-ID: <506574.rc3035814927@nixpkgs.nixlore.dev>
+In-Reply-To: <506574.rc3035782408@nixpkgs.nixlore.dev>
+References: <506574@nixpkgs.nixlore.dev> <506574.rc3035782408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506678#pullrequestreview-4058678287
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506574#discussion_r3035814927
+X-GitHub-Login: SapphoSys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/ch/chiri/package.nix b/pkgs/by-name/ch/chiri/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    makeWrapper "$out/Applications/Chiri.app/Contents/MacOS/chiri" "$out/bin/chiri"
+> +  '';
+> +
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "A cross-platform CalDAV task management app. Currently in very early alpha!";
 
-This PR prevents `security.lockKernelModules` from adding kernel built-in pseudo-filesystem types (e.g., `tmpfs`, `proc`, `sysfs`) to `boot.kernelModules`, avoiding `systemd-modules-load` warnings like “Failed to find module 'tmpfs'” at boot.
-
-**Changes:**
-- Introduces a `builtinFS` list of pseudo-filesystem types.
-- Filters those types out when constructing `boot.kernelModules` from configured `fileSystems.*.fsType`.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Done
