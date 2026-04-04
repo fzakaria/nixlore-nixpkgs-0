@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint-plugins.tflint-ruleset-aws: 0.46.0 -> 0.47.0
-Date: Sat, 04 Apr 2026 18:57:51 +0000
-Message-ID: <506703.patch.9aa3f533abe8@nixpkgs.nixlore.dev>
-In-Reply-To: <506703@nixpkgs.nixlore.dev>
-References: <506703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llama-cpp: 8548 -> 8664
+Date: Sat, 04 Apr 2026 18:58:26 +0000
+Message-ID: <506704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506703/commits/9aa3f533abe8c4f6236ee5fd369468c76c054d61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506704
+X-GitHub-Login: Zirconium419122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/tflint-plugins/tflint-ruleset-aws.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update from b8548 to b8664
 
-diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-index 16eef58076a2..039114f5df18 100644
---- a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-+++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "tflint-ruleset-aws";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-PRJ0rQIBIREIbJ8DHe+llxknQEopMVNO7yPYQbOFKjs=";
-+    hash = "sha256-QHAa8kbTZRSS5qLpX5zk4Fcal2Ah6yXv6satwfNFVLo=";
-   };
- 
--  vendorHash = "sha256-PScCXLqBlM2+pzSubuDoZ1QWdWLCuN/l5V7DIrlwL+w=";
-+  vendorHash = "sha256-+FxNOrC5iYVb+PPIPTClXmnPTrm7hqT+VLrgcBHWWD4=";
- 
-   postPatch = ''
-     # some automation for creating new releases on GitHub, which we don't need
+Small accident when force pushing, ended up resetting the master branch somehow...
+
+Previous [PR](https://github.com/NixOS/nixpkgs/pull/506681).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506704
+base-commit: e9d569882d3ca1fbfff8c80e1bb2d97b4d3a8d46
