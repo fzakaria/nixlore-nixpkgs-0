@@ -1,56 +1,51 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
-Date: Sat, 04 Apr 2026 09:19:04 +0000
-Message-ID: <506426.c4186823369@nixpkgs.nixlore.dev>
-In-Reply-To: <506426@nixpkgs.nixlore.dev>
-References: <506426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisette: init at 0.1.2
+Date: Sat, 04 Apr 2026 09:20:04 +0000
+Message-ID: <506358.c4186824664@nixpkgs.nixlore.dev>
+In-Reply-To: <506358@nixpkgs.nixlore.dev>
+References: <506358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4186823369
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506358#issuecomment-4186824664
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 506426`
-Commit: `ba6620cf1df0361c9737822330edba8bd5816377`
+Command: `nixpkgs-review pr 506358`
+Commit: [`e308dc72ca7879d099b615a734f3cc8001e0ac55`](https://github.com/NixOS/nixpkgs/commit/e308dc72ca7879d099b615a734f3cc8001e0ac55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e308dc72ca7879d099b615a734f3cc8001e0ac55..pull/506358/head))
+Merge: [`fadd4324a3a0ccca5c4e4b439cf27b0aecf92140`](https://github.com/NixOS/nixpkgs/commit/fadd4324a3a0ccca5c4e4b439cf27b0aecf92140)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23975726736
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 30 packages built:
+  :white_check_mark: 1 package built:
 
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
-- python313Packages.scalar-fastapi
-- python313Packages.scalar-fastapi.dist
-- python314Packages.docling
-- python314Packages.docling-ibm-models
-- python314Packages.docling-ibm-models.dist
-- python314Packages.docling-jobkit
-- python314Packages.docling-jobkit.dist
-- python314Packages.docling-mcp
-- python314Packages.docling-mcp.dist
-- python314Packages.docling-parse
-- python314Packages.docling-parse.dist
-- python314Packages.docling-serve
-- python314Packages.docling-serve.dist
-- python314Packages.docling.dist
-- python314Packages.scalar-fastapi
-- python314Packages.scalar-fastapi.dist
+- lisette
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lisette
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lisette
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lisette
