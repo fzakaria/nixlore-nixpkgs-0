@@ -1,17 +1,17 @@
-From: "carl0xs" <carl0xs@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gitlineage: init at 0-unstable-2026-02-14
-Date: Sat, 04 Apr 2026 14:13:05 +0000
-Message-ID: <506369.c4187175631@nixpkgs.nixlore.dev>
-In-Reply-To: <506369@nixpkgs.nixlore.dev>
-References: <506369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisette: init at 0.1.2
+Date: Sat, 04 Apr 2026 14:21:54 +0000
+Message-ID: <506358.r4058549377@nixpkgs.nixlore.dev>
+In-Reply-To: <506358@nixpkgs.nixlore.dev>
+References: <506358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506369#issuecomment-4187175631
-X-GitHub-Login: carl0xs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506358#pullrequestreview-4058549377
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you use the `vimPluginsUpdater` script to add this package?
+Approved.
 
-No, I did it manually, but I did it correctly this time. Thanks :)
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
