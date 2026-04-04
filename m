@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "carl0xs" <carl0xs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: 1.2.74 -> 1.2.76
-Date: Sat, 04 Apr 2026 14:04:48 +0000
-Message-ID: <506524.merged.1775311488@nixpkgs.nixlore.dev>
-In-Reply-To: <506524@nixpkgs.nixlore.dev>
-References: <506524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gitlineage: init at 0-unstable-2026-02-14
+Date: Sat, 04 Apr 2026 14:13:05 +0000
+Message-ID: <506369.c4187175631@nixpkgs.nixlore.dev>
+In-Reply-To: <506369@nixpkgs.nixlore.dev>
+References: <506369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506369#issuecomment-4187175631
+X-GitHub-Login: carl0xs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51dc37dc0be5dd36d7054f497b9e6e9fb17468ba.
+> Did you use the `vimPluginsUpdater` script to add this package?
+
+No, I did it manually, but I did it correctly this time. Thanks :)
