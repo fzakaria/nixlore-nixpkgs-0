@@ -2,33 +2,29 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] elmPackages.elm-watch: init at 1.2.6
 Date: Sat, 04 Apr 2026 05:58:08 +0000
-Message-ID: <500939.r4058161243@nixpkgs.nixlore.dev>
-In-Reply-To: <500939@nixpkgs.nixlore.dev>
-References: <500939@nixpkgs.nixlore.dev>
+Message-ID: <500939.rc3035189498@nixpkgs.nixlore.dev>
+In-Reply-To: <500939.patch.c9d8b936175c@nixpkgs.nixlore.dev>
+References: <500939@nixpkgs.nixlore.dev> <500939.patch.c9d8b936175c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500939#pullrequestreview-4058161243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500939#discussion_r3035189498
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/development/compilers/elm/packages/elm-watch/default.nix b/pkgs/development/compilers/elm/packages/elm-watch/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "`elm make` in watch mode. Fast and reliable";
+> +    homepage = "https://github.com/lydell/elm-watch";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ ];
+> +    mainProgram = "elm-watch";
+> +    platforms = lib.platforms.all;
 
-Adds `elm-watch` to `elmPackages`, providing a file-watching development tool for Elm that recompiles on changes and triggers browser reloads.
+`platforms = lib.platforms.all` is likely too broad for a Node-based package and can cause evaluation/build attempts on unsupported platforms. `buildNpmPackage` already defaults `meta.platforms` to `nodejs.meta.platforms` when not set; consider dropping this override (or constraining it to the NodeJS-supported platforms) to avoid overstating support.
+```suggestion
 
-**Changes:**
-- Introduces a new `buildNpmPackage` derivation for `elm-watch` (v1.2.6).
-- Exposes the package in `pkgs/development/compilers/elm/default.nix` as `elmPackages.elm-watch`.
-
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 2 comments.
-
-| File | Description |
-| ---- | ----------- |
-| `pkgs/development/compilers/elm/packages/elm-watch/default.nix` | New Nix derivation for building and installing `elm-watch` from GitHub via `buildNpmPackage`. |
-| `pkgs/development/compilers/elm/default.nix` | Adds `elm-watch` to the Elm package scope so it’s available as `elmPackages.elm-watch`. |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+```
