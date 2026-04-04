@@ -1,53 +1,46 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoclaw: 0.2.1 -> 0.2.9
-Date: Sat, 04 Apr 2026 09:41:19 +0000
-Message-ID: <506542.c4186849238@nixpkgs.nixlore.dev>
-In-Reply-To: <506542@nixpkgs.nixlore.dev>
-References: <506542@nixpkgs.nixlore.dev>
+Subject: Missing Documentation: runTest / pkgs.testers.runNixOSTest
+Date: Sat, 04 Apr 2026 09:42:07 +0000
+Message-ID: <506552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506542#issuecomment-4186849238
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506552
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, `olm` does have known vulnerabilities:
-```
-error: Refusing to evaluate package 'olm-3.2.16' ... because it is marked as insecure
-```
-But since `picoclaw` refuses to build without `olm` as of the latest version. How should we handle this?
-```
-error: Cannot build '/nix/store/l6h7hq7rw4arnq255bihddzb7fn21qsq-picoclaw-0.2.5.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/1ic8xvrznfkixc212pk9m7fb5k9m86gk-picoclaw-0.2.5
-       Last 25 log lines:
-       > go: downloading github.com/tidwall/match v1.2.0
-       > go: downloading github.com/valyala/fastjson v1.6.10
-       > go: downloading github.com/vmihailenco/tagparser/v2 v2.0.0
-       > go: downloading github.com/mattn/go-sqlite3 v1.14.34
-       > go: downloading filippo.io/edwards25519 v1.2.0
-       > go: downloading github.com/andybalholm/brotli v1.2.0
-       > go: downloading github.com/valyala/bytebufferpool v1.0.0
-       > go: downloading github.com/segmentio/asm v1.1.3
-       > go: downloading go.opentelemetry.io/otel/trace v1.35.0
-       > go: downloading github.com/go-logr/logr v1.4.3
-       > go: downloading go.opentelemetry.io/otel/metric v1.35.0
-       > go: downloading github.com/go-logr/stdr v1.2.2
-       > go: downloading go.opentelemetry.io/auto/sdk v1.1.0
-       > go: downloading github.com/gogo/protobuf v1.3.2
-       > go: downloading modernc.org/libc v1.70.0
-       > go: downloading modernc.org/memory v1.11.0
-       > go: downloading github.com/dustin/go-humanize v1.0.1
-       > go: downloading modernc.org/mathutil v1.7.1
-       > go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
-       > Building subPackage ./cmd/picoclaw
-       > # maunium.net/go/mautrix/crypto/libolm
-       > ../go/pkg/mod/maunium.net/go/mautrix@v0.26.4/crypto/libolm/session.go:10:11: fatal error: olm/olm.h: No such file or directory
-       >    10 | // #include <olm/olm.h>
-       >       |           ^~~~~~~~~~~
-       > compilation terminated.
-       For full logs, run:
-         nix log /nix/store/l6h7hq7rw4arnq255bihddzb7fn21qsq-picoclaw-0.2.5.drv
-```
+### Describe the problem
+
+`runTest` and `pkgs.testers.runNixOSTest` (which are there to replace `nixosTest`) use the module framework for parsing their options, which is nice. However, that makes it hard to find a definitive list & "documentation" of all the options which they can parse because those are now spread among many files.
+
+### Proposed solution
+
+The module system allows options to be self-documenting. And there is already an mechanism which creates a reference documentation of all options available (namely "Appendix A" of the NixOS manual). Why not reuse it here and add (another) appendix to either the NixOS or nixpkgs manual?
+
+(Maybe its possible to exclude the `nodes.*` block from this documentation, as this should be exactly the same as the current "Appendix A", just with a prefix.)
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
+- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+documentation%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/506552
