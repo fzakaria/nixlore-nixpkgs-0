@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-pkgs: 0.15.0 -> 0.15.2
-Date: Sat, 04 Apr 2026 11:47:16 +0000
-Message-ID: <506582.patch.3557c5bb4726@nixpkgs.nixlore.dev>
-In-Reply-To: <506582@nixpkgs.nixlore.dev>
-References: <506582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2_1_32: drop
+Date: Sat, 04 Apr 2026 11:49:09 +0000
+Message-ID: <506583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506582/commits/3557c5bb4726bafce3cb4b598b6f3ec823889de4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506583
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-pkgs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+EOL as of 2026-02-28, https://kubernetes.io/releases/1.32/
 
-diff --git a/pkgs/by-name/gi/git-pkgs/package.nix b/pkgs/by-name/gi/git-pkgs/package.nix
-index f9129e58a864..2aa82bebe181 100644
---- a/pkgs/by-name/gi/git-pkgs/package.nix
-+++ b/pkgs/by-name/gi/git-pkgs/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule rec {
-   pname = "git-pkgs";
--  version = "0.15.0";
-+  version = "0.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "git-pkgs";
-     repo = "git-pkgs";
-     tag = "v${version}";
--    hash = "sha256-ePkLzUlHgFTJjzcZ5SP1LNcSCnaUhTO2nxDpt/jjvBc=";
-+    hash = "sha256-2vtzWzl9x6wd6XE0Z3a9Z/Ph9kschBwcTsNGC7JEFrA=";
-   };
- 
--  vendorHash = "sha256-3753+h7NBpawkk0+UL+chIvS7vfklDU+T8uKjHsD6Yc=";
-+  vendorHash = "sha256-USEs7eL0gwrddZDiKUUejYEBEAzWxt62qBo9o5/7AKc=";
- 
-   subPackages = [ "." ];
- 
+cc @rorosen @zimbatm @stefan-bordei
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506583
+base-commit: c11a94ff825918b8577e243e03fb263b6df6bd81
