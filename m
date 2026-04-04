@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SapphoSys" <SapphoSys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emptty: 0.16.0 -> 0.16.1
-Date: Sat, 04 Apr 2026 17:19:57 +0000
-Message-ID: <506682.patch.5a12694131b1@nixpkgs.nixlore.dev>
-In-Reply-To: <506682@nixpkgs.nixlore.dev>
-References: <506682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chiri: init at 0.8.0
+Date: Sat, 04 Apr 2026 17:22:38 +0000
+Message-ID: <506574.c4187443852@nixpkgs.nixlore.dev>
+In-Reply-To: <506574@nixpkgs.nixlore.dev>
+References: <506574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506682/commits/5a12694131b16a4852fd12fc802a7307cbaf2c2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506574#issuecomment-4187443852
+X-GitHub-Login: SapphoSys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emptty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/em/emptty/package.nix b/pkgs/by-name/em/emptty/package.nix
-index 79057d2b82b9..5f63898830a3 100644
---- a/pkgs/by-name/em/emptty/package.nix
-+++ b/pkgs/by-name/em/emptty/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "emptty";
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "tvrzna";
-     repo = "emptty";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JP9PElmwSHk8rcP7NF1PsZETul978UZR+MUulT3BtYs=";
-+    hash = "sha256-EwXGaTwdL2jOLk+DR35mffhkPa1UVvfZ1Gx1KefbeGc=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506574`
+Commit: `363a1963b09454eec71f102912aeca1688f72fca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiri
