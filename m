@@ -1,40 +1,32 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libcerf: 3.2 -> 3.3
-Date: Sat, 04 Apr 2026 09:44:23 +0000
-Message-ID: <506553.patch.b28fed98769c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libcerf: add hythera as maintainer
+Date: Sat, 04 Apr 2026 09:44:24 +0000
+Message-ID: <506553.patch.d4a6b7c5a061@nixpkgs.nixlore.dev>
 In-Reply-To: <506553@nixpkgs.nixlore.dev>
 References: <506553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506553/commits/b28fed98769c69ead1be3dd7dce1672e88acdf6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506553/commits/d4a6b7c5a0616adfa12a5348177cc68eb0e49e74
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 670b93aa9d15442fff6d49981f6eff6beb5f33e1)
+(cherry picked from commit 752d5ff25d495f9aed681cc9098367cf4572c4bf)
 ---
- pkgs/by-name/li/libcerf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libcerf/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libcerf/package.nix b/pkgs/by-name/li/libcerf/package.nix
-index f7abcacf24ef..285ad5fddb3e 100644
+index 285ad5fddb3e..c5fac63733d6 100644
 --- a/pkgs/by-name/li/libcerf/package.nix
 +++ b/pkgs/by-name/li/libcerf/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcerf";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitLab {
-     domain = "jugit.fz-juelich.de";
-     owner = "mlz";
-     repo = "libcerf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q79E9YsmYFRZI21vi62d8tWA/+AU3YJMaY1CgdTLQGc=";
-+    hash = "sha256-EPloejabyLzLP+GIPSIsh6dZDk2WodSEU6CPoICRxnM=";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Complex error (erf), Dawson, Faddeeva, and Voigt function library";
+     homepage = "https://jugit.fz-juelich.de/mlz/libcerf";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ hythera ];
+     platforms = lib.platforms.all;
    };
- 
-   nativeBuildInputs = [
+ })
