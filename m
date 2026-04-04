@@ -1,17 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zinvolt: 0.3.0 -> 0.4.1
-Date: Sat, 04 Apr 2026 18:16:19 +0000
-Message-ID: <506666.r4058731358@nixpkgs.nixlore.dev>
-In-Reply-To: <506666@nixpkgs.nixlore.dev>
-References: <506666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 1.17.0 -> 1.30.0; darwin support
+Date: Sat, 04 Apr 2026 18:16:33 +0000
+Message-ID: <506695.c4187525313@nixpkgs.nixlore.dev>
+In-Reply-To: <506695@nixpkgs.nixlore.dev>
+References: <506695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506666#pullrequestreview-4058731358
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506695#issuecomment-4187525313
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506695`
+Commit: `f8afe166e5568af6bb24ca7c6d7aa4538e5e9b8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- plezy
+- plezy.debug
+- plezy.pubcache
