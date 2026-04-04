@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.llama-index-*: updates
-Date: Sat, 04 Apr 2026 12:47:36 +0000
-Message-ID: <499550.closed.1775306856@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 12:47:40 +0000
+Message-ID: <499550.reopened.1775306860@nixpkgs.nixlore.dev>
 In-Reply-To: <499550@nixpkgs.nixlore.dev>
 References: <499550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
