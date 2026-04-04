@@ -1,15 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdarr-node: Missing CCExtractor
-Date: Sat, 04 Apr 2026 08:35:57 +0000
-Message-ID: <505669.c4186771084@nixpkgs.nixlore.dev>
-In-Reply-To: <505669@nixpkgs.nixlore.dev>
-References: <505669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 2509-1 -> 2603
+Date: Sat, 04 Apr 2026 09:10:27 +0000
+Message-ID: <505639.merged.1775293827@nixpkgs.nixlore.dev>
+In-Reply-To: <505639@nixpkgs.nixlore.dev>
+References: <505639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505669#issuecomment-4186771084
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505639
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried it, this did not change anything, the configured values are not present in the tdarr json config.
+Merged into master as 2c867e3479df9a35c37681fd3da51b939dcb0be4.
