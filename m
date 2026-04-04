@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "ci: update pinned"
-Date: Sat, 04 Apr 2026 19:52:40 +0000
-Message-ID: <506437.c4187652651@nixpkgs.nixlore.dev>
-In-Reply-To: <506437@nixpkgs.nixlore.dev>
-References: <506437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-mixer: init at 3.2.0
+Date: Sat, 04 Apr 2026 19:52:45 +0000
+Message-ID: <506231.rc3035978004@nixpkgs.nixlore.dev>
+In-Reply-To: <506231.rc3035958334@nixpkgs.nixlore.dev>
+References: <506231@nixpkgs.nixlore.dev> <506231.rc3035958334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506437#issuecomment-4187652651
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#discussion_r3035978004
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's 4 checkouts, which are about 300MB each. So I guess that only explains half of the disk usage. I'll experiment debugging that further, and with using a ram disk instead of tmpfs, at a later date; I'd like to get this merged while I have time to monitor today.
+> diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +
+> +  outputs = [
+> +    "lib"
+> +    "dev"
+> +    "out"
+> +  ];
+> +
+> +  src = fetchurl {
+
+if not, please document why
