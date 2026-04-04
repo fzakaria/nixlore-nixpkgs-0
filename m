@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.buildkite_buildkite: 1.31.4 -> 1.32.0
-Date: Sat, 04 Apr 2026 17:08:58 +0000
-Message-ID: <506680.patch.8d4031b85990@nixpkgs.nixlore.dev>
-In-Reply-To: <506680@nixpkgs.nixlore.dev>
-References: <506680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lock-kernel-modules: filter built-in pseudo-filesystems from boot.kernelModules
+Date: Sat, 04 Apr 2026 17:09:47 +0000
+Message-ID: <506678.r4058678287@nixpkgs.nixlore.dev>
+In-Reply-To: <506678@nixpkgs.nixlore.dev>
+References: <506678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506680/commits/8d4031b8599095313ce21560bd7264b3406b5533
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506678#pullrequestreview-4058678287
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 89de589dda40..2677b29593d4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -128,11 +128,11 @@
-     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
-   },
-   "buildkite_buildkite": {
--    "hash": "sha256-RNWcVLpgBmwcHuopPRy0NkXXjmFUcWLn+GJy504J0ZA=",
-+    "hash": "sha256-/Bg9Dym8mdcsjnTzlBs8iw6z4JpGBRvDo2kJeFJQ2MY=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v1.31.4",
-+    "rev": "v1.32.0",
-     "spdx": "MIT",
-     "vendorHash": "sha256-CdaYWCQQ0L1LprQ5G/aXoA5GCQWCxOkkiDbMd20r7rs="
-   },
+This PR prevents `security.lockKernelModules` from adding kernel built-in pseudo-filesystem types (e.g., `tmpfs`, `proc`, `sysfs`) to `boot.kernelModules`, avoiding `systemd-modules-load` warnings like “Failed to find module 'tmpfs'” at boot.
+
+**Changes:**
+- Introduces a `builtinFS` list of pseudo-filesystem types.
+- Filters those types out when constructing `boot.kernelModules` from configured `fileSystems.*.fsType`.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
