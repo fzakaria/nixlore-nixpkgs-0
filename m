@@ -1,17 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Add missing network options to type checker
-Date: Sat, 04 Apr 2026 05:21:42 +0000
-Message-ID: <506245.c4186422015@nixpkgs.nixlore.dev>
-In-Reply-To: <506245@nixpkgs.nixlore.dev>
-References: <506245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
+Date: Sat, 04 Apr 2026 05:23:02 +0000
+Message-ID: <506404.rc3035160047@nixpkgs.nixlore.dev>
+In-Reply-To: <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
+References: <506404@nixpkgs.nixlore.dev> <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506245#issuecomment-4186422015
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#discussion_r3035160047
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like there is one open pr which adds one of the options I've also added in this pr, please let me know if you'd like me to remove that option from my pr to prevent conflicts: #503885
+> diff --git a/pkgs/by-name/as/asphalt/package.nix b/pkgs/by-name/as/asphalt/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  versionCheckHook,
+> +}:
 
-Thank you for checking the other open PRs. We'll merge this PR instead because the mentioned one would also need a rebase.
+```suggestion
+  nix-update-script,
+}:
+
+```
