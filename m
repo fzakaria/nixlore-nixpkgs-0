@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splice: replace listToAttrs+map with mapAttrs
-Date: Sat, 04 Apr 2026 18:25:57 +0000
-Message-ID: <506588.r4058740316@nixpkgs.nixlore.dev>
-In-Reply-To: <506588@nixpkgs.nixlore.dev>
-References: <506588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 338.260318.0 -> 340.260326.1
+Date: Sat, 04 Apr 2026 18:26:58 +0000
+Message-ID: <506592.merged.1775327218@nixpkgs.nixlore.dev>
+In-Reply-To: <506592@nixpkgs.nixlore.dev>
+References: <506592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506588#pullrequestreview-4058740316
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice reduction.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as fc9fe845e05f56db838e9eaf0df13a06d1763ebe.
