@@ -1,15 +1,19 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
-Date: Sat, 04 Apr 2026 20:34:19 +0000
-Message-ID: <506172.c4187708384@nixpkgs.nixlore.dev>
-In-Reply-To: <506172@nixpkgs.nixlore.dev>
-References: <506172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "ci: update pinned"
+Date: Sat, 04 Apr 2026 20:36:17 +0000
+Message-ID: <506437.r4058828452@nixpkgs.nixlore.dev>
+In-Reply-To: <506437@nixpkgs.nixlore.dev>
+References: <506437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4187708384
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506437#pullrequestreview-4058828452
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy uzdoom packages suffers from the trouble too
+Approved.
+
+I'm doing my taxes then I'll review your NPV change 👍🏻
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
