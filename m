@@ -1,29 +1,50 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 1.17.0 -> 1.30.0; darwin support
-Date: Sat, 04 Apr 2026 18:16:33 +0000
-Message-ID: <506695.c4187525313@nixpkgs.nixlore.dev>
-In-Reply-To: <506695@nixpkgs.nixlore.dev>
-References: <506695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] signal-desktop: minor improvements
+Date: Sat, 04 Apr 2026 18:18:52 +0000
+Message-ID: <506698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506695#issuecomment-4187525313
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506698
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bunch of minor changes that didn't deserve their own PRs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+cc  @dvishal485 @kachick since it deprecates the flag that you added. My reasoning for deprecation is basically the same as for blocking https://github.com/NixOS/nixpkgs/pull/479753. I intend to make it a hard throw before 26.05 branch-off.
 
-Command: `nixpkgs-review pr 506695`
-Commit: `f8afe166e5568af6bb24ca7c6d7aa4538e5e9b8d`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- plezy
-- plezy.debug
-- plezy.pubcache
+GitHub: https://github.com/NixOS/nixpkgs/pull/506698
+base-commit: ee328b53ba5eeebb3cb2dddb964e679d21aea7a7
