@@ -1,17 +1,15 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.91 -> 2.1.92
-Date: Sat, 04 Apr 2026 12:28:03 +0000
-Message-ID: <506537.r4058474153@nixpkgs.nixlore.dev>
-In-Reply-To: <506537@nixpkgs.nixlore.dev>
-References: <506537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirigera: 1.2.6 -> 1.2.7
+Date: Sat, 04 Apr 2026 12:28:20 +0000
+Message-ID: <506382.merged.1775305700@nixpkgs.nixlore.dev>
+In-Reply-To: <506382@nixpkgs.nixlore.dev>
+References: <506382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506537#pullrequestreview-4058474153
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506382
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+Merged into master as 1a72a5d5715137574021ab6a2d6c2c7bdc7582fa.
