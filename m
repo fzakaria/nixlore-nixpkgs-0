@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.0 -> 2.20.1; heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
-Date: Sat, 04 Apr 2026 14:33:40 +0000
-Message-ID: <495568.r4058556637@nixpkgs.nixlore.dev>
-In-Reply-To: <495568@nixpkgs.nixlore.dev>
-References: <495568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: 1.27.0 -> 1.27.2
+Date: Sat, 04 Apr 2026 18:29:54 +0000
+Message-ID: <495998.c4187546200@nixpkgs.nixlore.dev>
+In-Reply-To: <495998@nixpkgs.nixlore.dev>
+References: <495998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568#pullrequestreview-4058556637
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495998#issuecomment-4187546200
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Superseeded by #506516.
