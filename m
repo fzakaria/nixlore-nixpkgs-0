@@ -1,17 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI rebuild guard should use a blocking review
-Date: Sat, 04 Apr 2026 15:25:23 +0000
-Message-ID: <506642.c4187272607@nixpkgs.nixlore.dev>
-In-Reply-To: <506642@nixpkgs.nixlore.dev>
-References: <506642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-tauri: fix NVIDIA issue by disabling explicit sync
+Date: Sat, 04 Apr 2026 15:25:55 +0000
+Message-ID: <506657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506642#issuecomment-4187272607
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506657
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with Emily, and actually implemented it this way to start! The problem is the case in which multiple blocking reviews are present from the automation, see https://github.com/NixOS/nixpkgs/pull/483828#issuecomment-3802075896.
+https://github.com/tauri-apps/tauri/issues/9394#issuecomment-3795449374
+This approach fixes the issue without disabling the DMABUF renderer and should have better performance.
+## Things done
 
-I do think it's a good idea though. Maybe I'll try inventing additional bot users - one for each workflow - as Philip suggested in https://github.com/NixOS/nixpkgs/pull/483828#issuecomment-3802122225.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506657
+base-commit: 4f56956cf65cc7e52d244c57a316e76b9c37ec35
