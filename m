@@ -1,31 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Sat, 04 Apr 2026 12:11:59 +0000
-Message-ID: <500971.rc3035516418@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc3007292185@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc3007292185@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 12:13:22 +0000
+Message-ID: <500971.rc3035517320@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc3007187649@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc3007187649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3035516418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3035517320
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/test_nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/test_nix_required_mounts.py
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/test_nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/test_nix_required_mounts.py
 > @@ -0,0 +1,226 @@
 > [...]
-> +    a = {
-> +        "onFeatures": ["feature_a", "feature_a1"],
-> +        "paths": [str(root / "c")],
-> +        "storePaths": [],
-> +        "unsafeFollowSymlinks": True,
-> +    }
+> +            path.parent.mkdir(parents=True, exist_ok=True)
 > +
-> +    assert path_closure(a) == pairs([root / "a", root / "b", root / "c"])
+> +            if target == "file":
+> +                path.touch()
+> +            elif target == "dir":
+> +                path.mkdir(parents=True, exist_ok=True)
+> +            elif target.startswith("->"):
+> +                link_to = target.replace("->", "").strip()
 
-> However, i renamed it to mount_closure now, because the current implementation of htis function is inherently connected with host-guest translation functionality, which is only useful with concepts of mounts.
-
-👍🏿 
-
-And to reiterate, it still is a "closure" in a very narrow and domain-specific sense. In particular, it's a strict subset of Nix's concept of closure, which, in turn, is also narrow and domain-specific
+I'm a lot more comfortable with lists and with `@dataclass`es... but honestly, too much ado about nothing, if you like it this way, keep it
