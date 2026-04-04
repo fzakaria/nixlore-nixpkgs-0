@@ -1,19 +1,55 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protontricks: Returned empty string
-Date: Sat, 04 Apr 2026 09:01:39 +0000
-Message-ID: <503592.c4186801462@nixpkgs.nixlore.dev>
-In-Reply-To: <503592@nixpkgs.nixlore.dev>
-References: <503592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyxel: 2.3.18 -> 2.8.10
+Date: Sat, 04 Apr 2026 12:48:21 +0000
+Message-ID: <503713.c4187070437@nixpkgs.nixlore.dev>
+In-Reply-To: <503713@nixpkgs.nixlore.dev>
+References: <503713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503592#issuecomment-4186801462
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503713#issuecomment-4187070437
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue with proton-ge and proton experimental from steam:
+## `nixpkgs-review` result
 
-`warning: /home/niva/.cache/protontricks/proton/GE-Proton/bin/wine cmd.exe /c echo '%AppData%' returned empty string, error message "fsync: up and running."`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Setting it to proton 10 in steam allowed protontricks to work again.
+Command: `nixpkgs-review pr 503713`
+Commit: [`c2b82e2346f193f0af996c39270c762e4925e8d4`](https://github.com/NixOS/nixpkgs/commit/c2b82e2346f193f0af996c39270c762e4925e8d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2b82e2346f193f0af996c39270c762e4925e8d4..pull/503713/head))
+Merge: [`f02c54e1314e053d7579c7dfbda13b48952ae44e`](https://github.com/NixOS/nixpkgs/commit/f02c54e1314e053d7579c7dfbda13b48952ae44e)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23979043928
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyxel
+- pyxel.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyxel
+- pyxel.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyxel
+- pyxel.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyxel
+- pyxel.dist
