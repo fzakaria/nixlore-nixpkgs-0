@@ -1,50 +1,108 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "ToasterUwU" <Aki@ToasterUwU.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
-Date: Sat, 04 Apr 2026 22:14:18 +0000
-Message-ID: <506770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
+Date: Sat, 04 Apr 2026 22:14:19 +0000
+Message-ID: <506770.patch.cf68ca43b933@nixpkgs.nixlore.dev>
+In-Reply-To: <506770@nixpkgs.nixlore.dev>
+References: <506770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770/commits/cf68ca43b933b9c5706c92d0f029d9439615145a
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dependencies needed for some Plugins in the official Plugin Browser to work, also added a unused list that users can override if they want to to add extra dependencies for other more obscure plugins.
-
-Supersedes #497541
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506770
-base-commit: 3e16699b2ef4f0c21b67f8e4adef70f2a42e3ee6
+ pkgs/by-name/ed/edmarketconnector/package.nix | 64 +++++++++++++------
+ 1 file changed, 46 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
+index 3ae084e7e72c..05c65020c914 100644
+--- a/pkgs/by-name/ed/edmarketconnector/package.nix
++++ b/pkgs/by-name/ed/edmarketconnector/package.nix
+@@ -4,24 +4,17 @@
+   stdenv,
+   python3,
+   makeWrapper,
++  rsync,
++  curl,
++  wmctrl,
++  libxcb-cursor,
++  libxkbcommon,
++  xwininfo,
++  xprop,
++  xclip,
++  wl-clipboard,
++  extraPluginDependencies ? [ ],
+ }:
+-let
+-  pythonEnv = python3.buildEnv.override {
+-    extraLibs = with python3.pkgs; [
+-      tkinter
+-      requests
+-      pillow
+-      (watchdog.overrideAttrs {
+-        disabledTests = [
+-          "test_select_fd" # Avoid `Too many open files` error. See https://github.com/gorakhargosh/watchdog/issues/1095
+-        ];
+-      })
+-      semantic-version
+-      psutil
+-      tomli-w
+-    ];
+-  };
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edmarketconnector";
+   version = "6.1.2";
+@@ -35,6 +28,41 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  pythonEnv = python3.buildEnv.override {
++    extraLibs = [
++      python3.pkgs.tkinter
++      python3.pkgs.requests
++      python3.pkgs.pillow
++      python3.pkgs.watchdog
++      python3.pkgs.semantic-version
++      python3.pkgs.psutil
++      python3.pkgs.tomli-w
++
++      # Plugin (from Plugin Browser) dependencies
++      # EDMC-BioScan
++      python3.pkgs.sqlalchemy
++
++      # EDMCHotkeys
++      python3.pkgs.python-xlib
++      python3.pkgs.six
++      # KeyD cant run via just the package, to use this plugin set "services.keyd.enable" to true in your NixOS config
++
++      # EDMCModernOverlay
++      rsync
++      curl
++      wmctrl
++      libxcb-cursor
++      libxkbcommon
++      xwininfo
++      xprop
++
++      # EDMC_GalaxyGPS
++      xclip
++      wl-clipboard # If you are using wayland, you might need to set an env var as well, follow https://github.com/Fenris159/EDMC_GalaxyGPS#linux-users---clipboard-setup in that case.
++    ]
++    ++ extraPluginDependencies;
++  };
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -44,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p "$out/share/applications/"
+     ln -s "${finalAttrs.src}/io.edcd.EDMarketConnector.desktop" "$out/share/applications/"
+ 
+-    makeWrapper ${pythonEnv}/bin/python $out/bin/edmarketconnector \
++    makeWrapper ${finalAttrs.pythonEnv}/bin/python $out/bin/edmarketconnector \
+       --add-flags "${finalAttrs.src}/EDMarketConnector.py"
+ 
+     runHook postInstall
