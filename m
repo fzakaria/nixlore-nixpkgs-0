@@ -1,26 +1,51 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] premid: drop
-Date: Sat, 04 Apr 2026 08:50:29 +0000
-Message-ID: <506529.rc3035357300@nixpkgs.nixlore.dev>
-In-Reply-To: <506529.patch.35b08426b162@nixpkgs.nixlore.dev>
-References: <506529@nixpkgs.nixlore.dev> <506529.patch.35b08426b162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdrant: 1.16.3 -> 1.17.1
+Date: Sat, 04 Apr 2026 08:50:34 +0000
+Message-ID: <506521.c4186788828@nixpkgs.nixlore.dev>
+In-Reply-To: <506521@nixpkgs.nixlore.dev>
+References: <506521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506529#discussion_r3035357300
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506521#issuecomment-4186788828
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1643,6 +1643,7 @@ mapAliases {
->    powwow = throw "'powwow' has been removed, since it's unmaintained since 2021 and doesn't build with glibc 2.42"; # Added 2025-09-28
->    prboom-plus = throw "'prboom-plus' has been removed since it is unmaintained upstream."; # Added 2025-09-14
->    preload = throw "'preload' has been removed due to lack of usage and being broken since its introduction into nixpkgs"; # Added 2025-11-29
-> +  premid = throw "'premid' has been removed, as it has been unmaintained upstream since July 2024. Consider using the browser extension instead."; # Added 2026-04-04
+## `nixpkgs-review` result
 
-```suggestion
-  premid = throw "'premid' has been removed, as it has been archived upstream since July 2024. Consider using the browser extension instead."; # Added 2026-04-04
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Archived is a better wording, since software not having activity for a year is not the end of the world, and always a valid reason to drop something.
+Command: `nixpkgs-review pr 506521`
+Commit: [`7554fbabb7e540b2ee6c60b398e5ab8bed455d5e`](https://github.com/NixOS/nixpkgs/commit/7554fbabb7e540b2ee6c60b398e5ab8bed455d5e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7554fbabb7e540b2ee6c60b398e5ab8bed455d5e..pull/506521/head))
+Merge: [`5deaf0bdbbdf10d9a585c631ace86ff80679aa51`](https://github.com/NixOS/nixpkgs/commit/5deaf0bdbbdf10d9a585c631ace86ff80679aa51)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/23973811206
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qdrant
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qdrant
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qdrant
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qdrant
