@@ -1,15 +1,34 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doge: 3.9.0 -> 3.9.2
-Date: Sat, 04 Apr 2026 15:21:06 +0000
-Message-ID: <497357.merged.1775316066@nixpkgs.nixlore.dev>
-In-Reply-To: <497357@nixpkgs.nixlore.dev>
-References: <497357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.camel-converter: 5.0.0 -> 5.1.0
+Date: Sat, 04 Apr 2026 16:31:56 +0000
+Message-ID: <497301.c4187363892@nixpkgs.nixlore.dev>
+In-Reply-To: <497301@nixpkgs.nixlore.dev>
+References: <497301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497357
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497301#issuecomment-4187363892
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e33cb6730fb8c0d16d3a80325e4863ff2f5c7db.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497301`
+Commit: `87004266dff8f6f9ccd8f682a9e02b7cf0f64f00`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.camel-converter
+- python313Packages.camel-converter.dist
+- python313Packages.meilisearch
+- python313Packages.meilisearch.dist
+- python314Packages.camel-converter
+- python314Packages.camel-converter.dist
+- python314Packages.meilisearch
+- python314Packages.meilisearch.dist
