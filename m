@@ -1,50 +1,36 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.11] fflogs: 8.17.101 -> 9.0.33
-Date: Sat, 04 Apr 2026 13:21:52 +0000
-Message-ID: <506620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] fflogs: 8.17.101 -> 8.17.115
+Date: Sat, 04 Apr 2026 13:21:53 +0000
+Message-ID: <506620.patch.236d98e2f91e@nixpkgs.nixlore.dev>
+In-Reply-To: <506620@nixpkgs.nixlore.dev>
+References: <506620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506620/commits/236d98e2f91e4fa0a4eaeb1e73b112bf3adab554
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports a bunch of accumulated changes to stable, because I have been forgetting to apply the autobackport label. Oops!
-
-Fixes #506617.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5ebd152e0321ede4c01968dd02753159c2891704)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506620
-base-commit: 4e92bbcdb030f3b4782be4751dc08e6b6cb6ccf2
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index b8b7413a7b07..028dee55152b 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
+ 
+ let
+   pname = "fflogs";
+-  version = "8.17.101";
++  version = "8.17.115";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-yCnFN46/vHrQA8KkaoWQUBCOZ1+6Oa4UkdUhCghGByo=";
++    hash = "sha256-i16jMTbthl+XvL/I6tOqBKBdKyb6wOLYIQeWveR4Oyg=";
+   };
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in
