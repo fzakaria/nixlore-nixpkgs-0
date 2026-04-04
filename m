@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-domain-exporter: 1.24.1 -> 1.25.0
-Date: Sat, 04 Apr 2026 09:29:53 +0000
-Message-ID: <502441.merged.1775294993@nixpkgs.nixlore.dev>
-In-Reply-To: <502441@nixpkgs.nixlore.dev>
-References: <502441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 5 - 2026-03-23
+Date: Sat, 04 Apr 2026 11:28:02 +0000
+Message-ID: <502472.merged.1775302082@nixpkgs.nixlore.dev>
+In-Reply-To: <502472@nixpkgs.nixlore.dev>
+References: <502472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502441
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502472
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e70bfe4cb619c425537d58a64bde7c1c9a8f4fc9.
+Merged into release-25.11 as 8b0b82d9f1c81e8f175fd4215d61ec847ddd055c.
