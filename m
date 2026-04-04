@@ -1,15 +1,17 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.441 -> 1.4.442
-Date: Sat, 04 Apr 2026 22:05:44 +0000
-Message-ID: <506478.c4187821804@nixpkgs.nixlore.dev>
-In-Reply-To: <506478@nixpkgs.nixlore.dev>
-References: <506478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blackjax: 1.4 -> 1.5
+Date: Sat, 04 Apr 2026 22:11:57 +0000
+Message-ID: <506551.r4058888971@nixpkgs.nixlore.dev>
+In-Reply-To: <506551@nixpkgs.nixlore.dev>
+References: <506551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506478#issuecomment-4187821804
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506551#pullrequestreview-4058888971
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
