@@ -1,17 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
-Date: Sat, 04 Apr 2026 05:24:26 +0000
-Message-ID: <506404.r4058134476@nixpkgs.nixlore.dev>
-In-Reply-To: <506404@nixpkgs.nixlore.dev>
-References: <506404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-daemon: 1.15.0 -> 1.15.2
+Date: Sat, 04 Apr 2026 05:26:00 +0000
+Message-ID: <506371.r4058136776@nixpkgs.nixlore.dev>
+In-Reply-To: <506371@nixpkgs.nixlore.dev>
+References: <506371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#pullrequestreview-4058134476
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506371#pullrequestreview-4058136776
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Tests are failing, please ask the upstream to fix it.
+Reviewed-by: shyim <shyim@users.noreply.github.com>
