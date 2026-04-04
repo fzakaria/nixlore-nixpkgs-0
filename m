@@ -1,33 +1,24 @@
-From: "pascalj" <pascalj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsign: fix build
-Date: Sat, 04 Apr 2026 08:05:19 +0000
-Message-ID: <506447.r4058316297@nixpkgs.nixlore.dev>
-In-Reply-To: <506447@nixpkgs.nixlore.dev>
-References: <506447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openvpn: 2.6.14 -> 2.6.19
+Date: Sat, 04 Apr 2026 08:06:00 +0000
+Message-ID: <506535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506447#pullrequestreview-4058316297
-X-GitHub-Login: pascalj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #489016.
 
-Thanks! Upstream handles this for Windows and Darwin, so maybe it should just be unified there as well.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506447`
-Commit: `f3a543eb9affc94af08e20a709766c5e6c76d5d2`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zsign
-
-Reviewed-by: pascalj <pascalj@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/506535
+base-commit: 9b8e6819224551756919099c1fce6e347f5a3803
