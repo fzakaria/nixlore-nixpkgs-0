@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove savtrip from the beam team
-Date: Fri, 03 Apr 2026 22:29:52 +0000
-Message-ID: <501972.c4185458228@nixpkgs.nixlore.dev>
-In-Reply-To: <501972@nixpkgs.nixlore.dev>
-References: <501972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swig: 4.3.1 -> 4.4.1, adopt
+Date: Sat, 04 Apr 2026 03:10:47 +0000
+Message-ID: <502055.merged.1775272247@nixpkgs.nixlore.dev>
+In-Reply-To: <502055@nixpkgs.nixlore.dev>
+References: <502055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501972#issuecomment-4185458228
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502055
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dont worry about it, I think people stepping down is a chance for other to come in.
-Thank you for your help !
+Merged into staging as 930b6a69eedfa557903f976579493e3ea6c5e9a1.
