@@ -1,15 +1,15 @@
-From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.4.9 -> 2.4.10
-Date: Sat, 04 Apr 2026 12:11:44 +0000
-Message-ID: <506584.c4187025100@nixpkgs.nixlore.dev>
-In-Reply-To: <506584@nixpkgs.nixlore.dev>
-References: <506584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-03-21 -> 0-unstable-2026-04-02
+Date: Sat, 04 Apr 2026 12:13:03 +0000
+Message-ID: <506571.merged.1775304783@nixpkgs.nixlore.dev>
+In-Reply-To: <506571@nixpkgs.nixlore.dev>
+References: <506571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506584#issuecomment-4187025100
-X-GitHub-Login: SchahinRohani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506571
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6e07d481ad11ce2cdfb3e616a833fb9bc4505118.
