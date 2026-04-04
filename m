@@ -1,19 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "sjagoe" <sjagoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFontsHook: install some more font formats
-Date: Fri, 03 Apr 2026 23:34:06 +0000
-Message-ID: <505659.r4057644249@nixpkgs.nixlore.dev>
-In-Reply-To: <505659@nixpkgs.nixlore.dev>
-References: <505659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: fix stop behavior
+Date: Sat, 04 Apr 2026 00:51:17 +0000
+Message-ID: <505784.r4057807954@nixpkgs.nixlore.dev>
+In-Reply-To: <505784@nixpkgs.nixlore.dev>
+References: <505784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505659#pullrequestreview-4057644249
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505784#pullrequestreview-4057807954
+X-GitHub-Login: sjagoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for adding these!
-
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+I can confirm these changes make unifi stop work as expected and no longer leave a `mongod` process to be `kill`ed by systemd after the 5m timeout.
