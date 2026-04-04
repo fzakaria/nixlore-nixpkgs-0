@@ -1,31 +1,48 @@
-From: "Daru" <mica.tui@proton.me>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vigil: set __structuredAttrs
-Date: Sat, 04 Apr 2026 15:13:22 +0000
-Message-ID: <506654.patch.48a017c9d588@nixpkgs.nixlore.dev>
-In-Reply-To: <506654@nixpkgs.nixlore.dev>
-References: <506654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lixPackageSets: add nixos-rebuild-ng
+Date: Sat, 04 Apr 2026 15:13:44 +0000
+Message-ID: <506655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506654/commits/48a017c9d5887a35399bf559948b6c184e5e5f06
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506655
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vigil/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/vi/vigil/package.nix b/pkgs/by-name/vi/vigil/package.nix
-index c6b10a259ed7..e7f67041db2f 100644
---- a/pkgs/by-name/vi/vigil/package.nix
-+++ b/pkgs/by-name/vi/vigil/package.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  __structuredAttrs = true;
-+
-   zigBuildFlags = finalAttrs.zigCheckFlags ++ [
-     "-Doptimize=ReleaseSafe"
-   ];
+Pretty much every tool that uses nix internally needs changing.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506655
+base-commit: ace2c79f850ac545f1eaa14b021a8ed305bbf4cf
