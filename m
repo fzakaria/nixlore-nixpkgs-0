@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] color-transformation-language: 1.5.3 -> 1.5.5
-Date: Sat, 04 Apr 2026 15:55:31 +0000
-Message-ID: <506662.patch.196968faa194@nixpkgs.nixlore.dev>
-In-Reply-To: <506662@nixpkgs.nixlore.dev>
-References: <506662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowebly: update to 3.1.0 & fix runtime dependencies
+Date: Sat, 04 Apr 2026 15:55:59 +0000
+Message-ID: <506660.c4187313661@nixpkgs.nixlore.dev>
+In-Reply-To: <506660@nixpkgs.nixlore.dev>
+References: <506660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506662/commits/196968faa1945e416d96daa9007c7fa9435a5f0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506660#issuecomment-4187313661
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/color-transformation-language/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/color-transformation-language/package.nix b/pkgs/by-name/co/color-transformation-language/package.nix
-index 24e1651244b9..238c9ee18b7f 100644
---- a/pkgs/by-name/co/color-transformation-language/package.nix
-+++ b/pkgs/by-name/co/color-transformation-language/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctl";
--  version = "1.5.3";
-+  version = "1.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "ampas";
-     repo = "CTL";
-     rev = "ctl-${finalAttrs.version}";
--    hash = "sha256-jG+38jsPw+4CEAbOG+hudfPBPbZLG+Om7PszkFa6DuI=";
-+    hash = "sha256-X6W6IXZUMBTZJTzpAk7FmoEhSPELTmhYv68dZmqUJ2g=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506660`
+Commit: [`780d7cdd4e9d81f864b62aa6d07be42bd229458e`](https://github.com/NixOS/nixpkgs/commit/780d7cdd4e9d81f864b62aa6d07be42bd229458e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/780d7cdd4e9d81f864b62aa6d07be42bd229458e..pull/506660/head))
+Merge: [`1922d7f162764563cfe7c438526bd79724185109`](https://github.com/NixOS/nixpkgs/commit/1922d7f162764563cfe7c438526bd79724185109)
+
+Logs: https://github.com/cterence/nixpkgs-review-gha/actions/runs/23982238894
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gowebly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gowebly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gowebly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gowebly
