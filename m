@@ -1,60 +1,42 @@
-From: "kakapt" <kakapt@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_sherpa-onnx_1.12.25_=E2=86=92_1.12.35?=
-Date: Sat, 04 Apr 2026 01:49:19 +0000
-Message-ID: <506466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hass-client: 1.2.0 -> 1.2.3
+Date: Sat, 04 Apr 2026 01:49:20 +0000
+Message-ID: <506465.patch.d3629bea1fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <506465@nixpkgs.nixlore.dev>
+References: <506465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506466
-X-GitHub-Login: kakapt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506465/commits/d3629bea1fa5c1755df5cc698cc2135c6cd56c94
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/music-assistant/python-hass-client/compare/1.2.0...1.2.3
 
-- Unstable (26.05)
-
-### Package name
-
-sherpa-onnx
-
-### Upstream version
-
-1.12.35
-
-### Nixpkgs version
-
-1.12.25
-
-### Changelog
-
-https://github.com/k2-fsa/sherpa-onnx/compare/v1.12.25...v1.12.35
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-@jaredmontoya 
+Changelog: https://github.com/music-assistant/python-hass-client/releases/tag/1.2.3
 ---
+ pkgs/development/python-modules/hass-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/506466
+diff --git a/pkgs/development/python-modules/hass-client/default.nix b/pkgs/development/python-modules/hass-client/default.nix
+index d5e0f34fdef0..ba0fdc3aec80 100644
+--- a/pkgs/development/python-modules/hass-client/default.nix
++++ b/pkgs/development/python-modules/hass-client/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hass-client";
+-  version = "1.2.0";
++  version = "1.2.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "python-hass-client";
+     tag = version;
+-    hash = "sha256-FA3acaXLWcBMDsabLPxVk6EArSxcTAnmFeO1ixTXB1Q=";
++    hash = "sha256-uCVwxa/KTiOmaexmdeynL2LSqBhDu8Zfre+Nh9Oauiw=";
+   };
+ 
+   postPatch = ''
