@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: 9.5.0 -> 9.6.0
-Date: Sat, 04 Apr 2026 07:18:54 +0000
-Message-ID: <505019.c4186657476@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 07:22:41 +0000
+Message-ID: <505019.c4186662015@nixpkgs.nixlore.dev>
 In-Reply-To: <505019@nixpkgs.nixlore.dev>
 References: <505019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505019#issuecomment-4186657476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505019#issuecomment-4186662015
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> I assume you'd better consider what to do with `release-25.11`, too?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-505019-to-release-25.11 origin/release-25.11
-cd .worktree/backport-505019-to-release-25.11
-git switch --create backport-505019-to-release-25.11
-git cherry-pick -x 4c860b11fd4ebef9567f22f4afd56ebdebb316b1
-```
+#505938 manually applies the commits to fix the CVE issues. We aren't backporting the version bump because 9.0+ requires python 3.14 and I'm not confident in the stability of 3.14 in 25.11.
