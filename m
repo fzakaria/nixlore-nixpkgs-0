@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobberb" <bobberb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-gerbil: 1.3.0 -> 1.3.1
-Date: Sat, 04 Apr 2026 01:28:47 +0000
-Message-ID: <506458.patch.d32983186291@nixpkgs.nixlore.dev>
-In-Reply-To: <506458@nixpkgs.nixlore.dev>
-References: <506458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imapgoose: 0.4.2 -> 0.5.0
+Date: Sat, 04 Apr 2026 01:29:23 +0000
+Message-ID: <506459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506458/commits/d329831862919bacbd83a3ca9ee301320aa20809
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506459
+X-GitHub-Login: bobberb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-gerbil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+- Bump imapgoose from 0.4.2 to 0.5.0
+- Update src and vendor hashes
 
-diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-index cfd84ed85571..ef889f08cf18 100644
---- a/pkgs/by-name/fo/fosrl-gerbil/package.nix
-+++ b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gerbil";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "gerbil";
-     tag = finalAttrs.version;
--    hash = "sha256-A3ehUYR5dM2No0AXxOCXZi83Lh/NXo6vMSFtYpvSAJo=";
-+    hash = "sha256-liz1v0vMYH9AbGmKHZV7IBYBAT8fkjUsGzNqRXYDmpU=";
-   };
- 
--  vendorHash = "sha256-FZuIDHAQtqEuxE1W4yYRnr4Kj8YedNi0Z1NeuWrgnRc=";
-+  vendorHash = "sha256-NtyU/zKysl9h0wqOtwizrOAJK5ODIc8ZvVtbkogBhm8=";
- 
-   # patch out the /usr/sbin/iptables
-   postPatch = ''
+## Things done
+- [x] Built on x86_64-linux
+- [x] Verified binaries (`imapgoose`, `capcheck`) and man pages install correctly
+
+## Metadata
+- Maintainer update
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506459
+base-commit: 4bf21e13f601e26c3c8a1ed410a01e1bf855bc82
