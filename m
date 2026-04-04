@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llamaindex-py-client: drop
-Date: Sat, 04 Apr 2026 13:40:51 +0000
-Message-ID: <506325.r4058521783@nixpkgs.nixlore.dev>
-In-Reply-To: <506325@nixpkgs.nixlore.dev>
-References: <506325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-layer-shell: 0.10.0 -> 0.10.1
+Date: Sat, 04 Apr 2026 13:45:37 +0000
+Message-ID: <506534.merged.1775310337@nixpkgs.nixlore.dev>
+In-Reply-To: <506534@nixpkgs.nixlore.dev>
+References: <506534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506325#pullrequestreview-4058521783
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506534
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks good to me.
+Merged into master as 59ef049e1d777817aea06f76e40159cc9046509e.
