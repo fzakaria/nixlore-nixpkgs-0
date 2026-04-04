@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 3.3.5 -> 3.3.6
-Date: Sat, 04 Apr 2026 12:16:00 +0000
-Message-ID: <506593.patch.cd0acd1a3b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <506593@nixpkgs.nixlore.dev>
-References: <506593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.4.9 -> 2.4.10
+Date: Sat, 04 Apr 2026 12:16:11 +0000
+Message-ID: <506584.c4187030821@nixpkgs.nixlore.dev>
+In-Reply-To: <506584@nixpkgs.nixlore.dev>
+References: <506584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506593/commits/cd0acd1a3b8ef132dcbb26023619c6a195df3be8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506584#issuecomment-4187030821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argocd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SchahinRohani wants to merge this PR.
 
-diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
-index 40f5a628643b..116042a4ae9e 100644
---- a/pkgs/by-name/ar/argocd/package.nix
-+++ b/pkgs/by-name/ar/argocd/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argocd";
--  version = "3.3.5";
-+  version = "3.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sih7HrF9qwSI7j8A76iZl54CcO5aI09dt65YdupZ08c=";
-+    hash = "sha256-84GlX9m1+Af9EPPdvLJcZIqhw7a1DBj1xKmUpNnngbk=";
-   };
- 
-   ui = stdenv.mkDerivation {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: SchahinRohani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchahinRohani is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
