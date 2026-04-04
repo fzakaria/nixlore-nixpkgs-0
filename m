@@ -1,31 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tandoor-recipes: set ALLOWED_HOSTS to defined address
-Date: Sat, 04 Apr 2026 07:17:07 +0000
-Message-ID: <506525.patch.6b30b96d187a@nixpkgs.nixlore.dev>
-In-Reply-To: <506525@nixpkgs.nixlore.dev>
-References: <506525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cleanlab: skip flaky test
+Date: Sat, 04 Apr 2026 07:17:19 +0000
+Message-ID: <506346.merged.1775287039@nixpkgs.nixlore.dev>
+In-Reply-To: <506346@nixpkgs.nixlore.dev>
+References: <506346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506525/commits/6b30b96d187a48da1e498273daa5cce5369254ca
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506346
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e7a0ca8087bdadee04da018b7849787bf468c24)
----
- nixos/modules/services/misc/tandoor-recipes.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
-index a444bce8a384..a9463a7de454 100644
---- a/nixos/modules/services/misc/tandoor-recipes.nix
-+++ b/nixos/modules/services/misc/tandoor-recipes.nix
-@@ -16,6 +16,7 @@ let
-     DEBUG = "0";
-     DEBUG_TOOLBAR = "0";
-     MEDIA_ROOT = "${stateDir}${lib.optionalString useNewMediaRoot "/media"}";
-+    ALLOWED_HOSTS = cfg.address;
-   }
-   // lib.optionalAttrs (config.time.timeZone != null) {
-     TZ = config.time.timeZone;
+Merged into master as 6d75d72ecd4a911eee9383cfea4855d7a59a3693.
