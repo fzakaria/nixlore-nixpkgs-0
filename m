@@ -1,17 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.4.7 -> 1.4.8
-Date: Sat, 04 Apr 2026 09:29:08 +0000
-Message-ID: <506441.r4058372079@nixpkgs.nixlore.dev>
-In-Reply-To: <506441@nixpkgs.nixlore.dev>
-References: <506441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: move portable service infrastructure out of nixos/
+Date: Sat, 04 Apr 2026 09:29:41 +0000
+Message-ID: <506519.c4186836360@nixpkgs.nixlore.dev>
+In-Reply-To: <506519@nixpkgs.nixlore.dev>
+References: <506519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506441#pullrequestreview-4058372079
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506519#issuecomment-4186836360
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure if this should go into `lib/`, as it's not even really connected to `lib` proper.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Maybe we should actually carry out the division into multiple "libs" that better reflects the purposes and maintenance models for these things.
+- Something like https://github.com/NixOS/nixpkgs/pull/413205
+  where it would be naturally separate from the core `lib`
+
+Still inclined to merge as that could be figured out and agreed upon later.
