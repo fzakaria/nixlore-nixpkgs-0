@@ -1,58 +1,106 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "Merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
-Date: Sat, 04 Apr 2026 13:44:24 +0000
-Message-ID: <506626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-lpmd: init at 0.1.0-unstable-2026-09-23
+Date: Sat, 04 Apr 2026 13:44:25 +0000
+Message-ID: <506626.patch.b4db3ae05f08@nixpkgs.nixlore.dev>
+In-Reply-To: <506626@nixpkgs.nixlore.dev>
+References: <506626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626/commits/b4db3ae05f0804e7a33414e97274fd7a59dbe354
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contiuation of work in #349198.
-
-## TODO
-
-- [x] confirmation from actual users
-- ~[] tests, at least version check hook~ Seems version check hook doesn't really support unstable-date style version number.
-- [x] release notes
-
-## LLM disclosure
-
-OpenAI Codex (GPT-6) and Claude Code (Claude Opus 5.5) assisted with reviewing upstream changes, updating the package and NixOS module configuration handling, resolving merge conflicts, and discussing review feedbacks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Ali Rizvi <perm-iterate-0b@icloud.com>
+Assisted-by: OpenAI Codex (GPT-6)
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506626
-base-commit: cc26f23c2457f778a37f35768a67115b956c7112
+ pkgs/by-name/in/intel-lpmd/package.nix | 78 ++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/in/intel-lpmd/package.nix
+
+diff --git a/pkgs/by-name/in/intel-lpmd/package.nix b/pkgs/by-name/in/intel-lpmd/package.nix
+new file mode 100644
+index 000000000000..026df11167b7
+--- /dev/null
++++ b/pkgs/by-name/in/intel-lpmd/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  glib,
++  gtk-doc,
++  libnl,
++  libxml2,
++  systemdLibs,
++  upower,
++  coreutils,
++  configDirPrefix ? "/etc",
++}:
++let
++  defaultConfigDir = "/share/intel-lpmd";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "intel-lpmd";
++  version = "0.1.0-unstable-2026-09-23";
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "intel-lpmd";
++    rev = "9bf8b8de3ed11c301817814fef79b3161e6294b6";
++    hash = "sha256-mCR7ZGk79Hnl2zp8ywHSbi5Fk1ofNfsDt2joF61aHko=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    glib
++    autoreconfHook
++    pkg-config
++    gtk-doc
++  ];
++
++  buildInputs = [
++    glib
++    libnl
++    libxml2
++    systemdLibs
++    upower
++  ];
++
++  postPatch = ''
++    substituteInPlace "data/Makefile.am" \
++      --replace-fail 'lpmd_configdir = $(lpmd_confdir)' 'lpmd_configdir = ${placeholder "out"}${defaultConfigDir}'
++
++    substituteInPlace "data/org.freedesktop.intel_lpmd.service.in" \
++      --replace-fail "/bin/false" "${lib.getExe' coreutils "false"}"
++  '';
++
++  configureFlags = [
++    "--sysconfdir=${configDirPrefix}"
++    "--localstatedir=/var"
++    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
++    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
++  ];
++
++  meta = {
++    homepage = "https://github.com/intel/intel-lpmd";
++    description = "Daemon that optimizes active idle power on Intel CPUs";
++    longDescription = ''
++      Intel Low Power Mode Daemon selects the most power-efficient CPUs based
++      on a configuration file or CPU topology. Depending on system utilization
++      and other hints, it puts the system into Low Power Mode by activating the
++      power-efficient CPUs and disabling the rest, and restores the system from
++      Low Power Mode by activating all CPUs.
++    '';
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.merrkry ];
++    mainProgram = "intel_lpmd";
++  };
++})
