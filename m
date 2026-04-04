@@ -1,54 +1,57 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.88.136 -> 1.88.138
-Date: Sat, 04 Apr 2026 21:14:26 +0000
-Message-ID: <506758.patch.0fb93ff10bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <506758@nixpkgs.nixlore.dev>
-References: <506758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-03-26 -> 0-unstable-2026-04-04
+Date: Sat, 04 Apr 2026 21:16:19 +0000
+Message-ID: <506711.c4187760889@nixpkgs.nixlore.dev>
+In-Reply-To: <506711@nixpkgs.nixlore.dev>
+References: <506711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506758/commits/0fb93ff10bf29c374467e9369fb43981ae579c32
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506711#issuecomment-4187760889
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-88-138/651279
-(cherry picked from commit 011b4839899705f64d809350d458a374488dd2c1)
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index b136e39a00d4..f211c2d245d1 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.88.136";
-+  version = "1.88.138";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-niseHDxEz2fhGeLUCMtMK2GYhe4U5Zk/btf8jariaiA=";
-+      hash = "sha256-8qsWJeHsSPukHbsYIssELvr5Sq6TIxnDzXak/eQrwYk=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-2OLaXWJ7J58z7y9bUrzWNwRL1T6ZOCDHeUmcb/qnHY0=";
-+      hash = "sha256-Z1cXDihjzrVTj9XsG9ral8NMZSdPqL4q8VIZ2Ee05Qc=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-Jf/dQy8o87iytsWcTUpPlYTOcdvnzJjlkH1M6y+x9Dw=";
-+      hash = "sha256-yDBGo/J2b5iu9e4NvXN3EgYEDYaMq1V9MVb9xeGHpHo=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-NvDEExLdgeukyT7MTe1MR3Emp0o1Q2bdO5mpSWeBGcA=";
-+      hash = "sha256-RzLlDoyqPdL51aDD4/3r+f8sO4Tz8Osso50fsFR3iBc=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506711`
+Commit: [`c2fd19f8aab79ee8e71d5a452e5854097428bcf0`](https://github.com/NixOS/nixpkgs/commit/c2fd19f8aab79ee8e71d5a452e5854097428bcf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2fd19f8aab79ee8e71d5a452e5854097428bcf0..pull/506711/head))
+Merge: [`82052599ab981511a9aacccf06c1ca17529fa088`](https://github.com/NixOS/nixpkgs/commit/82052599ab981511a9aacccf06c1ca17529fa088)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/23987469176
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
