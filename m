@@ -1,15 +1,27 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] luaPackages.teal-language-server: 0.0.5-1-main -> 0.1.1-1
-Date: Sat, 04 Apr 2026 17:26:13 +0000
-Message-ID: <494596.c4187448746@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 15:00:30 +0000
+Message-ID: <494596.c4189019077@nixpkgs.nixlore.dev>
 In-Reply-To: <494596@nixpkgs.nixlore.dev>
 References: <494596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596#issuecomment-4187448746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494596#issuecomment-4189019077
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, trying an override to use the pre-release. I can run the generated binary locally, but I'm not using it so don't know if it works in a real context.
+```
+- teal_ls (id: 3)
+  - Version: 0.0.1
+  - Root directory: ~/github/luarocks
+  - Command: { "teal-language-server" }
+  - Settings: {}
+  - Attached buffers: 14
+```
+https://github.com/user-attachments/assets/1d7ae6e5-a4c3-4d9d-b77c-0d0d98af3341
+
+Seems to start?
+
+but it seems like the settings didn't associate from my config in my brief smoke test to get it actually attached. lol
