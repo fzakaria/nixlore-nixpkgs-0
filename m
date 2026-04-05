@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ezno: 0.0.23 -> parser-0.1.7
-Date: Sun, 05 Apr 2026 18:11:32 +0000
-Message-ID: <507015.patch.d3fc718a1d94@nixpkgs.nixlore.dev>
-In-Reply-To: <507015@nixpkgs.nixlore.dev>
-References: <507015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlctl: init at 0.1.5
+Date: Sun, 05 Apr 2026 18:12:24 +0000
+Message-ID: <506913.rc3037177380@nixpkgs.nixlore.dev>
+In-Reply-To: <506913.patch.44fa3d50ab37@nixpkgs.nixlore.dev>
+References: <506913@nixpkgs.nixlore.dev> <506913.patch.44fa3d50ab37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507015/commits/d3fc718a1d945566e2561ef6db5bfca39f4adf64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506913#discussion_r3037177380
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ez/ezno/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/wl/wlctl/package.nix b/pkgs/by-name/wl/wlctl/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-omeRIERhax7lmBYcjKm2Vp32yTKvnkOEAgMhRL4/uUY=";
+> +  };
+> +
+> +  cargoHash = "sha256-8LTC5fRdwyXZD8EUz2gR0GTaZuldUTYF/WgAfpMsguM=";
+> +
+> +  postPatch = ''
+> +    rm .cargo/config.toml
+> +  '';
 
-diff --git a/pkgs/by-name/ez/ezno/package.nix b/pkgs/by-name/ez/ezno/package.nix
-index 49dd5a54317a..f49b5c8b05d1 100644
---- a/pkgs/by-name/ez/ezno/package.nix
-+++ b/pkgs/by-name/ez/ezno/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ezno";
--  version = "0.0.23";
-+  version = "parser-0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "kaleidawave";
+what's the point btw? i'm able to successfully build `pkgsCross.aarch64-multiplatform-musl.wlctl` without this step
