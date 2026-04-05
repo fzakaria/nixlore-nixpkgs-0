@@ -1,37 +1,32 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unixodbc: 2.3.12 -> 2.3.14, adopt
-Date: Sun, 05 Apr 2026 19:27:45 +0000
-Message-ID: <507014.c4189398875@nixpkgs.nixlore.dev>
-In-Reply-To: <507014@nixpkgs.nixlore.dev>
-References: <507014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
+Date: Sun, 05 Apr 2026 19:28:54 +0000
+Message-ID: <507021.rc3037257968@nixpkgs.nixlore.dev>
+In-Reply-To: <507021.patch.1efb07b27cd4@nixpkgs.nixlore.dev>
+References: <507021@nixpkgs.nixlore.dev> <507021.patch.1efb07b27cd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507014#issuecomment-4189398875
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#discussion_r3037257968
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bu/buttplug-lite/package.nix b/pkgs/by-name/bu/buttplug-lite/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  buildInputs = [
+> +    libX11
+> +    libGL
+> +    libxcb
+> +    libxkbcommon
+> +    dbus.dev
+> +    udev.dev
+> +    openssl.dev
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 507014 -p unixodbc`
-Commit: [`2020c2f5f460be1621f8f0efb9854ae936e8640a`](https://github.com/NixOS/nixpkgs/commit/2020c2f5f460be1621f8f0efb9854ae936e8640a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2020c2f5f460be1621f8f0efb9854ae936e8640a..pull/507014/head))
-Merge: [`7e7a6ba46909a070c175d2460cdd2692d18ab29a`](https://github.com/NixOS/nixpkgs/commit/7e7a6ba46909a070c175d2460cdd2692d18ab29a)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24007226164
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unixodbc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unixodbc
+`dev` and `lib` outputs are already chosen automatically, if present
+```suggestion
+    dbus
+    udev
+    openssl
+```
