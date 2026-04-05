@@ -1,31 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-fetch: 2026.1.26-unstable-2026-05-17 -> 2026.1.26
-Date: Sun, 05 Apr 2026 02:00:41 +0000
-Message-ID: <506829.patch.3c9b91e962c6@nixpkgs.nixlore.dev>
-In-Reply-To: <506829@nixpkgs.nixlore.dev>
-References: <506829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolldown: 1.0.0-rc.5 -> 1.0.0-rc.12
+Date: Sun, 05 Apr 2026 02:02:42 +0000
+Message-ID: <506828.c4188094885@nixpkgs.nixlore.dev>
+In-Reply-To: <506828@nixpkgs.nixlore.dev>
+References: <506828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506829/commits/3c9b91e962c65e008f35de1306a52e031cdc4f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506828#issuecomment-4188094885
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-fetch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mc/mcp-server-fetch/package.nix b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-index 4030c46e1118..c1fc91b47e5c 100644
---- a/pkgs/by-name/mc/mcp-server-fetch/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-fetch";
--  version = "2026.1.26-unstable-2026-05-17";
-+  version = "2026.1.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506828`
+Commit: `f8258b91c5e6c4d93efde9502f556566bf5cf467`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
