@@ -1,94 +1,48 @@
-From: "Bonus" <root@bonusplay.pl>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qiling: 1.4.6 -> 1.4.7
-Date: Sun, 05 Apr 2026 09:29:27 +0000
-Message-ID: <506904.patch.a8299ca0ec84@nixpkgs.nixlore.dev>
-In-Reply-To: <506904@nixpkgs.nixlore.dev>
-References: <506904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinymist: 0.14.14 -> 0.14.16
+Date: Sun, 05 Apr 2026 09:30:53 +0000
+Message-ID: <506905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506904/commits/a8299ca0ec84b6f457035a0e1176bf00ee5075e5
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506905
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-step up as a maintainer and unmark as broken
----
- .../python-modules/qiling/default.nix         | 40 +++++++++++--------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+Changelog: https://github.com/Myriad-Dreamin/tinymist/releases/tag/v0.14.16
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/v0.14.14...v0.14.16
 
-diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
-index f1d09aeb614d..c5c8a493f33d 100644
---- a/pkgs/development/python-modules/qiling/default.nix
-+++ b/pkgs/development/python-modules/qiling/default.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-   buildPythonPackage,
-+  unittestCheckHook,
-+  poetry-core,
-   capstone,
--  fetchPypi,
-+  fetchFromGitHub,
-   gevent,
-   keystone-engine,
-   multiprocess,
-@@ -15,18 +17,21 @@
-   termcolor,
-   unicorn,
- }:
--
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "qiling";
--  version = "1.4.6";
--  format = "setuptools";
-+  version = "1.4.7";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-l3WQBlJic4lXCe5Z1FmoxaqOblE7uAaW2gG/nTn84Kc=";
-+  src = fetchFromGitHub {
-+    owner = "qilingframework";
-+    repo = "qiling";
-+    tag = finalAttrs.version;
-+    hash = "sha256-B3p3Ve/mZvKZLbVlEjItS+O4tSYwJV7wSsj0gV/CZq8=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-     capstone
-     gevent
-     keystone-engine
-@@ -41,18 +46,21 @@ buildPythonPackage rec {
-     unicorn
-   ];
- 
--  # Tests are broken (attempt to import a file that tells you not to import it,
--  # amongst other things)
--  doCheck = false;
-+  pythonRelaxDeps = [
-+    "capstone"
-+    "unicorn"
-+  ];
- 
-   pythonImportsCheck = [ "qiling" ];
-+  # to be enabled in the future, when we figure out how to exclude tests from unittestCheckHook
-+  # nativeCheckInputs = [ unittestCheckHook ];
-+  # doCheck = false;
- 
-   meta = {
-     description = "Qiling Advanced Binary Emulation Framework";
-     homepage = "https://qiling.io/";
--    changelog = "https://github.com/qilingframework/qiling/releases/tag/${version}";
-+    changelog = "https://github.com/qilingframework/qiling/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
--    broken = true;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ BonusPlay ];
-   };
--}
-+})
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506905
+base-commit: 54c9d0390187e0c2a02314b527df48e12afd62a4
