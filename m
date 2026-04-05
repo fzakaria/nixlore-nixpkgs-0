@@ -1,31 +1,33 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
-Date: Sun, 05 Apr 2026 21:15:30 +0000
-Message-ID: <482818.rc3037364894@nixpkgs.nixlore.dev>
-In-Reply-To: <482818.patch.7a9f57176d2c@nixpkgs.nixlore.dev>
-References: <482818@nixpkgs.nixlore.dev> <482818.patch.7a9f57176d2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/geoclue2: add D-Bus policy to access wpa_supplicant
+Date: Sun, 05 Apr 2026 23:06:38 +0000
+Message-ID: <482749.rc3037471125@nixpkgs.nixlore.dev>
+In-Reply-To: <482749.rc2899638152@nixpkgs.nixlore.dev>
+References: <482749@nixpkgs.nixlore.dev> <482749.rc2899638152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#discussion_r3037364894
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482749#discussion_r3037471125
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -254,7 +254,27 @@ in
 > [...]
-> +    # (lib.cmakeBool "HDF5_USE_GNU_DIRS" true)
-> +    (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "dev"}/lib/cmake")
-> +    (lib.cmakeFeature "HDF5_INSTALL_INCLUDE_DIR" "${placeholder "dev"}/include")
-> +    (lib.cmakeBool "BUILD_STATIC_LIBS" enableStatic)
-> +    (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
-> +    (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" true)
-> +    (lib.cmakeBool "HDF5_ENABLE_ZLIB_SUPPORT" true)
-> +    (lib.cmakeBool "HDF5_ENABLE_SZIP_ENCODING" true)
+> +            "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+> +            "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+> +          <busconfig>
+> +            <policy user="geoclue">
+> +              <allow send_destination="fi.w1.wpa_supplicant1"/>
+> +              <allow receive_sender="fi.w1.wpa_supplicant1"/>
+> +            </policy>
+> +          </busconfig>
 
-duplicated of -DHDF5_ENABLE_SZIP_SUPPORT=ON as
-```
-cmake_dependent_option (HDF5_ENABLE_SZIP_ENCODING "Use SZip Encoding" ON HDF5_ENABLE_SZIP_SUPPORT OFF)
-```
-set the default to true when we enable szip support
+We /are/ using that already, that's what `services.dbus.package = [cfg.package]` does.
+
+Or is supposed to be doing.
+
+@domenkozar which requests are being blocked, and what does this rule allow?
+
+The rules shipped and enabled [haven't changed since 2018](https://gitlab.freedesktop.org/geoclue/geoclue/-/blob/master/data/org.freedesktop.GeoClue2.conf.in?ref_type=heads), and I doubt if these were incomplete there wouldn't have been other distros reporting it...
