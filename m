@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.10.2 -> 1.11.0
-Date: Sun, 05 Apr 2026 04:37:11 +0000
-Message-ID: <506709.r4059095326@nixpkgs.nixlore.dev>
-In-Reply-To: <506709@nixpkgs.nixlore.dev>
-References: <506709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnfinder: init at 1.1.6
+Date: Sun, 05 Apr 2026 04:38:00 +0000
+Message-ID: <506865.c4188262545@nixpkgs.nixlore.dev>
+In-Reply-To: <506865@nixpkgs.nixlore.dev>
+References: <506865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506709#pullrequestreview-4059095326
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506865#issuecomment-4188262545
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506865`
+Commit: `c1c6bb1070fcfa1411a165d60a12c646c0616047`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnfinder
