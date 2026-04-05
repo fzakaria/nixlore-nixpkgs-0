@@ -1,88 +1,71 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] libdynd: drop
-Date: Sun, 05 Apr 2026 16:59:07 +0000
-Message-ID: <506999.patch.5e877cb93d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] mistral-rs: 0.7.0 -> 0.8.0
+Date: Sun, 05 Apr 2026 16:59:08 +0000
+Message-ID: <506999.patch.5301f34c5012@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/5e877cb93d35c249f8fee2d55b0bedb77d68104f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/5301f34c5012e7083faef3c55692e6a3d2d82479
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdynd/package.nix | 50 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/by-name/li/libdynd/package.nix
+Diff: https://github.com/EricLBuehler/mistral.rs/compare/v0.7.0...v0.8.0
 
-diff --git a/pkgs/by-name/li/libdynd/package.nix b/pkgs/by-name/li/libdynd/package.nix
-deleted file mode 100644
-index 204b1fc3f956..000000000000
---- a/pkgs/by-name/li/libdynd/package.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "libdynd";
--  version = "0.7.2";
--
--  src = fetchFromGitHub {
--    owner = "libdynd";
--    repo = "libdynd";
--    rev = "v${finalAttrs.version}";
--    sha256 = "0fkd5rawqni1cq51fmr76iw7ll4fmbahfwv4rglnsabbkylf73pr";
--  };
--
--  cmakeFlags = [
--    "-DDYND_BUILD_BENCHMARKS=OFF"
--  ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # added to fix build with gcc7+
--    "-Wno-error=implicit-fallthrough"
--    "-Wno-error=nonnull"
--    "-Wno-error=tautological-compare"
--    "-Wno-error=class-memaccess"
--    "-Wno-error=parentheses"
--    "-Wno-error=deprecated-copy"
--    # Needed with GCC 12
--    "-Wno-error=deprecated-declarations"
--    "-Wno-error=maybe-uninitialized"
--  ];
--
--  nativeBuildInputs = [ cmake ];
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--  outputDoc = "dev";
--
--  meta = {
--    description = "C++ dynamic ndarray library, with Python exposure";
--    homepage = "http://libdynd.org";
--    license = lib.licenses.bsd2;
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2754e3bae31e..c4a2c5e9bdc5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1041,6 +1041,7 @@ mapAliases {
-   libdevil = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
-   libdevil-nox = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
-   libdwarf-lite = throw "`libdwarf-lite` has been replaced by `libdwarf` as it's mostly a mirror"; # Added 2025-06-16
-+  libdynd = throw "'libdynd' has been removed due to lack of maintenance"; # Added 2026-03-24
-   libertine-g = warnAlias "'libertine-g' has been renamed to 'linux-libertine-g'" linux-libertine-g; # Added 2026-02-20
-   libevdevplus = throw "'libevdevplus' has been removed, as it was unmaintained upstream since 2021, no longer builds, and is no longer used by anything"; # Added 2025-11-02
-   libfakeXinerama = warnAlias "'libfakeXinerama' has been renamed to 'libfakexinerama'" libfakexinerama; # Added 2026-02-08
+Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.8.0
+---
+ pkgs/by-name/mi/mistral-rs/no-native-cpu.patch | 4 ++--
+ pkgs/by-name/mi/mistral-rs/package.nix         | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch b/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
+index bb2e37542d12..ed65366cce2d 100644
+--- a/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
++++ b/pkgs/by-name/mi/mistral-rs/no-native-cpu.patch
+@@ -1,5 +1,5 @@
+ diff --git a/.cargo/config.toml b/.cargo/config.toml
+-index dde3bc53f..693808c6e 100644
++index 0ab50ad46..3f5fe0788 100644
+ --- a/.cargo/config.toml
+ +++ b/.cargo/config.toml
+ @@ -1,15 +1,10 @@
+@@ -9,7 +9,7 @@ index dde3bc53f..693808c6e 100644
+  [target.aarch64-apple-darwin]
+  rustflags = [
+ -  "-C", "target-cpu=native",
+-   "-C", "target-feature=+aes,+sha2,+fp16",
++   "-C", "target-feature=+aes,+sha2,+fp16,+i8mm",
+  ]
+  
+  [target.x86_64-apple-darwin]
+diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
+index fb562cfe9ac5..79b3ae825d7c 100644
+--- a/pkgs/by-name/mi/mistral-rs/package.nix
++++ b/pkgs/by-name/mi/mistral-rs/package.nix
+@@ -74,13 +74,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mistral-rs";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "EricLBuehler";
+     repo = "mistral.rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2gE3LRm2oy6H+y6dRNnwYIjlaG67it16bfhfTk4CUTc=";
++    hash = "sha256-WuDvD2ifk0AtB4fpgLqQSiXVfb/50M9oIuz738pdsis=";
+   };
+ 
+   patches = [
+@@ -96,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+           "lto = false"
+     '';
+ 
+-  cargoHash = "sha256-nktoMh07PfGJ156XrKa1N/icB634cr9ybsHq/y9zHKo=";
++  cargoHash = "sha256-MzGU62v6ZvVzTN7Ra+zz1uNlk4ul09YG5Hbj2A7hZbY=";
+ 
+   nativeBuildInputs = [
+     pkg-config
