@@ -1,15 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.21.2 -> 3.23.1
-Date: Sun, 05 Apr 2026 16:09:32 +0000
-Message-ID: <506668.c4189121405@nixpkgs.nixlore.dev>
-In-Reply-To: <506668@nixpkgs.nixlore.dev>
-References: <506668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
+Date: Sun, 05 Apr 2026 16:10:18 +0000
+Message-ID: <506976.c4189122502@nixpkgs.nixlore.dev>
+In-Reply-To: <506976@nixpkgs.nixlore.dev>
+References: <506976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506668#issuecomment-4189121405
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#issuecomment-4189122502
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing that out. I overlooked the `pre-release` label and wasn’t aware of the convention of including changelogs in commit messages.
+Did you read the comment at the top of the ids file?
+
+Can this service run as a dynamic user instead of allocating a static id?
