@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyworxcloud: 6.1.1 -> 6.3.0
-Date: Sun, 05 Apr 2026 06:00:11 +0000
-Message-ID: <506875.patch.d15b7bbf9bad@nixpkgs.nixlore.dev>
-In-Reply-To: <506875@nixpkgs.nixlore.dev>
-References: <506875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beans: add shell completions
+Date: Sun, 05 Apr 2026 06:11:47 +0000
+Message-ID: <506621.rc3036468787@nixpkgs.nixlore.dev>
+In-Reply-To: <506621.rc3035904744@nixpkgs.nixlore.dev>
+References: <506621@nixpkgs.nixlore.dev> <506621.rc3035904744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506875/commits/d15b7bbf9bad2040a914e93bfda18f1a4ee354d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506621#discussion_r3036468787
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyworxcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/be/beans/package.nix b/pkgs/by-name/be/beans/package.nix
+> @@ -18,13 +19,22 @@ buildGoModule (finalAttrs: {
+> [...]
+>    ldflags = [
+>      "-s"
+>      "-X github.com/hmans/beans/cmd.version=${finalAttrs.version}"
+>      "-X github.com/hmans/beans/cmd.commit=${finalAttrs.src.rev}"
+>      "-X github.com/hmans/beans/cmd.date=unknown"
+>    ];
+>  
+> +  postInstall = ''
 
-diff --git a/pkgs/development/python-modules/pyworxcloud/default.nix b/pkgs/development/python-modules/pyworxcloud/default.nix
-index bf9d52ae2791..349ceca3fe23 100644
---- a/pkgs/development/python-modules/pyworxcloud/default.nix
-+++ b/pkgs/development/python-modules/pyworxcloud/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyworxcloud";
--  version = "6.1.1";
-+  version = "6.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MTrab";
-     repo = "pyworxcloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z2X0Sj+D9OcrL6tkqNo7pS6wqcmskf4IZENins9c+g4=";
-+    hash = "sha256-+97WpQlAxDe9VTCpG7ByhL+qG6u2zZwPNxRFBZDlh48=";
-   };
- 
-   pythonRelaxDeps = [ "awsiotsdk" ];
+when cross-building to an ABI-incompatible platform (say, from x64 to aarch64), `$out/bin/beans` will not execute
