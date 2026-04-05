@@ -1,22 +1,27 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lessc: 4.2.2 -> 4.6.3
-Date: Sun, 05 Apr 2026 04:53:52 +0000
-Message-ID: <490440.rc3036407075@nixpkgs.nixlore.dev>
-In-Reply-To: <490440.patch.fd419db8f863@nixpkgs.nixlore.dev>
-References: <490440@nixpkgs.nixlore.dev> <490440.patch.fd419db8f863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-cli: init at 0.1.1
+Date: Sun, 05 Apr 2026 23:37:24 +0000
+Message-ID: <490230.rc3037498304@nixpkgs.nixlore.dev>
+In-Reply-To: <490230.patch.391fc2d71a73@nixpkgs.nixlore.dev>
+References: <490230@nixpkgs.nixlore.dev> <490230.patch.391fc2d71a73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490440#discussion_r3036407075
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490230#discussion_r3037498304
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lessc/package.nix b/pkgs/by-name/le/lessc/package.nix
+> diff --git a/pkgs/by-name/pl/playwright-cli/package.nix b/pkgs/by-name/pl/playwright-cli/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = writeShellScript "version-check" ''
+> +    "$1" --version >/dev/null
+> +    echo "${finalAttrs.version}"
+> +  '';
+> +  versionCheckProgramArg = "${placeholder "out"}/bin/playwright-cli";
 
-would be nice to add the changelog to meta
-
-```suggestion
-    homepage = "https://github.com/less/less.js";
-    changelog = "https://github.com/less/less.js/blob/$[finalAttrs.src.tag}/CHANGELOG.md";
-```
+This is just deceiving oneself. You can even replace `"$1" --version` with `false`, and the check will still succeed.
