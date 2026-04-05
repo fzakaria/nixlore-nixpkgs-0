@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "baileylu121" <baileylu121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: make ldac decoding opt-in
-Date: Sun, 05 Apr 2026 17:30:47 +0000
-Message-ID: <506221.c4189237312@nixpkgs.nixlore.dev>
-In-Reply-To: <506221@nixpkgs.nixlore.dev>
-References: <506221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: move portable service infrastructure out of nixos/
+Date: Sun, 05 Apr 2026 17:38:04 +0000
+Message-ID: <506519.c4189247629@nixpkgs.nixlore.dev>
+In-Reply-To: <506519@nixpkgs.nixlore.dev>
+References: <506519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506221#issuecomment-4189237312
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506519#issuecomment-4189247629
+X-GitHub-Login: baileylu121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a known bug, should be fixed with the next staging iteration. For now `services.pipewire.package = pkgs.pipewire.override { libldac-dec = null; }` should fix it.
+It would also be nice if we have a proper attribute to reference for `portable-lib` instead of a file path we have to manually import, something like `lib.portable` or the `lib` division @roberth was talking about, since this change won't be backwards compatible (mind you this only effects a grand total of ~2 non nixpkgs repositories based on a quick github search, so it's not a huge concern)
