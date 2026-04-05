@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 2.3.1 -> 2.3.2
-Date: Sun, 05 Apr 2026 06:42:48 +0000
-Message-ID: <506603.merged.1775371368@nixpkgs.nixlore.dev>
-In-Reply-To: <506603@nixpkgs.nixlore.dev>
-References: <506603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnfinder: init at 1.1.6
+Date: Sun, 05 Apr 2026 06:43:05 +0000
+Message-ID: <506865.c4188407099@nixpkgs.nixlore.dev>
+In-Reply-To: <506865@nixpkgs.nixlore.dev>
+References: <506865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506603
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506865#issuecomment-4188407099
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3557aee4e87479f0b3a87147aa8d13faacfdd56a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506865`
+Commit: `7e880961615ad950ee24ed1f4572566977311075`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnfinder
