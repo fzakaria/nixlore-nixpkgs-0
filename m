@@ -1,30 +1,37 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unixodbc: add hythera as maintainer
-Date: Sun, 05 Apr 2026 17:58:51 +0000
-Message-ID: <507014.patch.2020c2f5f460@nixpkgs.nixlore.dev>
-In-Reply-To: <507014@nixpkgs.nixlore.dev>
-References: <507014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_miniflux:_2.2.18_=E2=86=92_2.2.19?=
+Date: Sun, 05 Apr 2026 18:01:01 +0000
+Message-ID: <507004.c4189278846@nixpkgs.nixlore.dev>
+In-Reply-To: <507004@nixpkgs.nixlore.dev>
+References: <507004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507014/commits/2020c2f5f460be1621f8f0efb9854ae936e8640a
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507004#issuecomment-4189278846
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unixodbc/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unixodbc/package.nix b/pkgs/by-name/un/unixodbc/package.nix
-index 8cd6072ae3bc..0bd77295c661 100644
---- a/pkgs/by-name/un/unixodbc/package.nix
-+++ b/pkgs/by-name/un/unixodbc/package.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "ODBC driver manager for Unix";
-     homepage = "https://www.unixodbc.org/";
-     license = lib.licenses.lgpl2;
-+    maintainers = with lib.maintainers; [ hythera ];
-     platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507004`
+Commit: [`36830c0a995f1326071531bb8fdfe8350db14216`](https://github.com/NixOS/nixpkgs/commit/36830c0a995f1326071531bb8fdfe8350db14216) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36830c0a995f1326071531bb8fdfe8350db14216..pull/507004/head))
+Merge: [`ed810f2fe02bb5a4cbb6299b9dd90774512ffb80`](https://github.com/NixOS/nixpkgs/commit/ed810f2fe02bb5a4cbb6299b9dd90774512ffb80)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24007074048
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- miniflux
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- miniflux
