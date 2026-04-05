@@ -1,32 +1,37 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] signal-desktop: drop unused buildInputs
-Date: Sun, 05 Apr 2026 20:17:23 +0000
-Message-ID: <507051.patch.a2998281f547@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] signal-desktop: disable the auto-updater via config file
+Date: Sun, 05 Apr 2026 20:17:24 +0000
+Message-ID: <507051.patch.320e1b7acbc3@nixpkgs.nixlore.dev>
 In-Reply-To: <507051@nixpkgs.nixlore.dev>
 References: <507051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507051/commits/a2998281f5476cc80f3f9c309f86b2ab734bea72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507051/commits/320e1b7acbc3825d65686f9d5093b03968e2cedd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
-(cherry picked from commit 91fa6175f48d15bb4d21e715b152264e50b5564d)
+(cherry picked from commit 61038496cd309579927567c294bb3c0cc9152017)
 ---
- pkgs/by-name/si/signal-desktop/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/si/signal-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index aafba0b0410c..db229ffe254c 100644
+index db229ffe254c..b9fb20c6b9aa 100644
 --- a/pkgs/by-name/si/signal-desktop/package.nix
 +++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -118,7 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     copyDesktopItems
-   ];
--  buildInputs = (lib.optional (!withAppleEmojis) noto-fonts-color-emoji-png);
+@@ -151,9 +151,9 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace app/updateDefaultSession.main.ts \
+       --replace-fail "\''${process.versions.electron}" "`jq -r '.devDependencies.electron' < package.json`"
  
-   patches = [
-     ./force-90-days-expiration.patch
+-    # https://github.com/signalapp/Signal-Desktop/issues/7667
+-    substituteInPlace ts/util/version.std.ts \
+-      --replace-fail 'isAdhoc(version)' 'true'
++    # Disable auto-updater https://github.com/signalapp/Signal-Desktop/issues/7667
++    substituteInPlace config/production.json \
++      --replace-fail '"updatesEnabled": true' '"updatesEnabled": false'
+ 
+     # Nix builds do not need upstream release hooks (notarization and
+     # language-pack postprocessing), and they expect a different macOS
