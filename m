@@ -1,41 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: 2.14.0 -> 2.15.0
-Date: Sun, 05 Apr 2026 17:17:05 +0000
-Message-ID: <507003.patch.d67946355186@nixpkgs.nixlore.dev>
-In-Reply-To: <507003@nixpkgs.nixlore.dev>
-References: <507003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
+Date: Sun, 05 Apr 2026 17:18:10 +0000
+Message-ID: <506777.rc3037116807@nixpkgs.nixlore.dev>
+In-Reply-To: <506777.patch.86290eecbd0a@nixpkgs.nixlore.dev>
+References: <506777@nixpkgs.nixlore.dev> <506777.patch.86290eecbd0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507003/commits/d67946355186d5ab663c7b3b6d9ef6c2074cfa6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#discussion_r3037116807
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/2.14.0...2.15.0
+> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+> @@ -14,23 +14,41 @@
+> [...]
+> -    rm -r bitwarden_license
+> +        # remove code under unfree license
+> +        rm -r bitwarden_license
+> +
+> +        # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
+> +        # but the root lockfile still points that entry at 3.2.0.
+> +        substituteInPlace package-lock.json \
+> +          --replace-fail "$(cat <<'EOF'
 
-Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/2.15.0
----
- .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+      # remove code under unfree license
+      rm -r bitwarden_license
 
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index 10af5e277c27..bc4e71f62c3e 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -20,13 +20,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.14.0";
-+  version = "2.15.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     tag = version;
--    hash = "sha256-L7SHqBCBFmcegCUl88L8DrNXPGbY9CDKqlvLSOWCQ+g=";
-+    hash = "sha256-2uOeKB3ivvfsxiwUoGMlT2BFqIdTRKtr84G4QAX0uD0=";
-   };
- 
-   dependencies = [
+      # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
+      # but the root lockfile still points that entry at 3.2.0.
+      substituteInPlace package-lock.json \
+        --replace-fail "$(cat <<'EOF'
+```
