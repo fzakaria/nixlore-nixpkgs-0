@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bbox: init at 0.6.2; t-rex: drop
-Date: Fri, 03 Apr 2026 07:47:43 +0000
-Message-ID: <445739.c4182373756@nixpkgs.nixlore.dev>
-In-Reply-To: <445739@nixpkgs.nixlore.dev>
-References: <445739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapysdr-sdrplay: add darwin support
+Date: Sun, 05 Apr 2026 00:06:19 +0000
+Message-ID: <446040.closed.1775347579@nixpkgs.nixlore.dev>
+In-Reply-To: <446040@nixpkgs.nixlore.dev>
+References: <446040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445739#issuecomment-4182373756
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446040
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @06kellyjac, do you plan on resuming work on this?
+Closed without merging.
