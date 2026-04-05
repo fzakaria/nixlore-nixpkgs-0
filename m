@@ -1,34 +1,15 @@
-From: "Peter Schlangsen" <PeterSchlangsen@fastmail.fm>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stash: allow not setting a passwordFile with mutableSettings set to true
-Date: Sun, 05 Apr 2026 16:05:59 +0000
-Message-ID: <506984.patch.4b7e756e45ec@nixpkgs.nixlore.dev>
-In-Reply-To: <506984@nixpkgs.nixlore.dev>
-References: <506984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.21.2 -> 3.23.1
+Date: Sun, 05 Apr 2026 16:09:32 +0000
+Message-ID: <506668.c4189121405@nixpkgs.nixlore.dev>
+In-Reply-To: <506668@nixpkgs.nixlore.dev>
+References: <506668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506984/commits/4b7e756e45ec94a8bd4b016556f3c6f721408164
-X-GitHub-Login: PeterSchlangsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506668#issuecomment-4189121405
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When passwordFile is null (the default), the ExecStartPre bash script
-can't be built. Since it's possible to set a username and password later
-through the UI, one should be able to leave this blank for an initial setup.
----
- nixos/modules/services/web-apps/stash.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index e4e1c65d0932..8c4535a99986 100644
---- a/nixos/modules/services/web-apps/stash.nix
-+++ b/nixos/modules/services/web-apps/stash.nix
-@@ -514,7 +514,7 @@ in
-               install -d ${cfg.settings.generated}
-               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
-                 env \
--                  password=$(< ${cfg.passwordFile}) \
-+                  password=${optionalString (cfg.passwordFile != null) "$(< ${cfg.passwordFile})"} \
-                   jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
-                   sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
-                   ${lib.getExe pkgs.yq-go} '
+Thanks for pointing that out. I overlooked the `pre-release` label and wasn’t aware of the convention of including changelogs in commit messages.
