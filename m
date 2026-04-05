@@ -1,99 +1,92 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] hdf5_2: remove option zlibSupport/szipSupport
-Date: Sun, 05 Apr 2026 00:29:26 +0000
-Message-ID: <506802.patch.1c0855f4d5ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] hdf5_2: check for cmake config
+Date: Sun, 05 Apr 2026 00:29:27 +0000
+Message-ID: <506802.patch.8728a1193ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <506802@nixpkgs.nixlore.dev>
 References: <506802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/1c0855f4d5ae63194924b57f380757a777339ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/8728a1193ff9dab6f5a5d003045ea2872fc2dab2
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5_2/package.nix | 40 +++++++++++++-----------------
- 1 file changed, 17 insertions(+), 23 deletions(-)
+ pkgs/by-name/hd/hdf5_2/package.nix | 30 ++++++++++++------------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 6343e55d896d..f84f69381c89 100644
+index f84f69381c89..029abc59f41e 100644
 --- a/pkgs/by-name/hd/hdf5_2/package.nix
 +++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -7,9 +7,7 @@
-   cppSupport ? true,
-   fortranSupport ? false,
-   gfortran,
--  zlibSupport ? true,
-   zlib,
--  szipSupport ? true,
-   libaec,
-   mpiSupport ? false,
-   mpi,
-@@ -52,19 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -17,6 +17,7 @@
+   jdk,
+   threadsafe ? false,
+   apiVersion ? "v200",
++  testers,
+ }:
+ 
+ # cpp and mpi options are mutually exclusive
+@@ -50,24 +51,19 @@ stdenv.mkDerivation (finalAttrs: {
      hash = "sha256-vhsBjOQgzvz6+RbPrR6rRFBXFGkWJNCFjdzWFbu1/ik=";
    };
  
--  passthru = {
--    inherit
--      cppSupport
--      fortranSupport
--      gfortran
--      zlibSupport
--      zlib
--      szipSupport
--      mpiSupport
--      mpi
--      ;
--  };
+-  outputs = [
+-    "out"
+-    "dev"
+-    "bin"
+-  ];
 -
-   outputs = [
-     "out"
-     "dev"
-@@ -77,13 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     removeReferencesTo
+     cmake
    ]
    ++ lib.optional fortranSupport gfortran;
  
--  buildInputs =
--    lib.optionals szipSupport [
--      libaec
--    ]
--    ++ lib.optional javaSupport jdk;
-+  buildInputs = [
-+    libaec
-+  ]
-+  ++ lib.optional javaSupport jdk;
- 
--  propagatedBuildInputs = lib.optional zlibSupport zlib ++ lib.optional mpiSupport mpi;
-+  propagatedBuildInputs = [ zlib ] ++ lib.optional mpiSupport mpi;
+-  buildInputs = [
++  buildInputs = lib.optional javaSupport jdk;
++
++  propagatedBuildInputs = [
++    zlib
+     libaec
+   ]
+-  ++ lib.optional javaSupport jdk;
+-
+-  propagatedBuildInputs = [ zlib ] ++ lib.optional mpiSupport mpi;
++  ++ lib.optional mpiSupport mpi;
  
    cmakeFlags = [
      (lib.cmakeBool "BUILD_STATIC_LIBS" enableStatic)
-@@ -92,8 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "HDF5_BUILD_CPP_LIB" cppSupport)
-     (lib.cmakeBool "HDF5_BUILD_JAVA" javaSupport)
-     (lib.cmakeBool "HDF5_ENABLE_FORTRAN" fortranSupport)
--    (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" szipSupport)
--    (lib.cmakeBool "HDF5_ENABLE_ZLIB_SUPPORT" zlibSupport)
-+    (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" true)
-+    (lib.cmakeBool "HDF5_ENABLE_ZLIB_SUPPORT" true)
+@@ -81,18 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
      (lib.cmakeBool "HDF5_ENABLE_PARALLEL" mpiSupport)
      (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
      (lib.cmakeFeature "DEFAULT_API_VERSION" apiVersion)
-@@ -122,6 +106,16 @@ stdenv.mkDerivation (finalAttrs: {
-         popd
-       '';
+-    (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "dev"}/lib/cmake")
++    (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "dev"}/lib/cmake/hdf5")
+   ];
  
-+  passthru = {
-+    inherit
-+      cppSupport
-+      fortranSupport
-+      gfortran
-+      mpiSupport
-+      mpi
-+      ;
-+  };
+   postInstall = ''
+     find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
+-    moveToOutput 'bin/' "''${!outputBin}"
+-    moveToOutput 'bin/h5cc' "''${!outputDev}"
+-    moveToOutput 'bin/h5c++' "''${!outputDev}"
+-    moveToOutput 'bin/h5fc' "''${!outputDev}"
+-    moveToOutput 'bin/h5pcc' "''${!outputDev}"
+-    moveToOutput 'bin/h5hlcc' "''${!outputDev}"
+-    moveToOutput 'bin/h5hlc++' "''${!outputDev}"
+   ''
+   +
+     lib.optionalString enableShared
+@@ -114,6 +103,11 @@ stdenv.mkDerivation (finalAttrs: {
+       mpiSupport
+       mpi
+       ;
 +
++    tests.cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "hdf5" ];
++      package = finalAttrs.finalPackage;
++    };
+   };
+ 
    meta = {
-     description = "Data model, library, and file format for storing and managing data";
-     longDescription = ''
