@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.vice-x128: 0-unstable-2026-03-09 -> 0-unstable-2026-04-02
-Date: Sun, 05 Apr 2026 19:53:39 +0000
-Message-ID: <507024.merged.1775418819@nixpkgs.nixlore.dev>
-In-Reply-To: <507024@nixpkgs.nixlore.dev>
-References: <507024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone: 2.28.0 -> 2.28.1
+Date: Sun, 05 Apr 2026 19:54:35 +0000
+Message-ID: <507000.merged.1775418875@nixpkgs.nixlore.dev>
+In-Reply-To: <507000@nixpkgs.nixlore.dev>
+References: <507000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507024
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507000
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e537424aa9e5fab42dbdfd49caa8a7ccfa32e3a.
+Merged into master as e94d4ee10e0d43a30f514e4c28171b41b677a2ea.
