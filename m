@@ -1,49 +1,66 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] boulder: 0.20251118.0 -> 0.20260331.0; modernize; adopt
-Date: Sun, 05 Apr 2026 13:29:59 +0000
-Message-ID: <506950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] boulder: 0.20251118.0 -> 0.20260331.0
+Date: Sun, 05 Apr 2026 13:30:00 +0000
+Message-ID: <506950.patch.5a7e17678cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <506950@nixpkgs.nixlore.dev>
+References: <506950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506950/commits/5a7e17678cb4f7bf9cd7b27f6057390d60c601eb
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/letsencrypt/boulder/releases/tag/v0.20260331.0
-Diff: https://github.com/letsencrypt/boulder/compare/v0.20251118.0...v0.20260331.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506950
-base-commit: 587464cfd4f7e3616c1cc5cd19a9f36b84af9ade
+ pkgs/by-name/bo/boulder/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/boulder/package.nix b/pkgs/by-name/bo/boulder/package.nix
+index 71a066a55262..90fa843293e5 100644
+--- a/pkgs/by-name/bo/boulder/package.nix
++++ b/pkgs/by-name/bo/boulder/package.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule rec {
+   pname = "boulder";
+-  version = "0.20251118.0";
++  version = "0.20260331.0";
+ 
+   src = fetchFromGitHub {
+     owner = "letsencrypt";
+@@ -23,7 +23,7 @@ buildGoModule rec {
+       find $out -name .git -print0 | xargs -0 rm -rf
+       popd
+     '';
+-    hash = "sha256-JVkIu8Fh5F8WQXa45I0hnSedAaIQIOFidtWVpVHbAWA=";
++    hash = "sha256-2kYZp/cU9OuXmy8EDoX7htqlM7NpAl45Nf2S5MTVn6Y=";
+   };
+ 
+   vendorHash = null;
+@@ -35,6 +35,8 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/boulder" ];
+ 
++  excludedPackages = [ "test/integration" ];
++
+   ldflags = [
+     "-s"
+     "-w"
+@@ -46,6 +48,8 @@ buildGoModule rec {
+     ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\""
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [ minica ];
+ 
+   preCheck = ''
+@@ -109,6 +113,7 @@ buildGoModule rec {
+     "TestCountPendingAuthorizations2"
+     "TestCountRegistrationsByIP"
+     "TestCountRegistrationsByIPRange"
++    "TestCreateAndFetchRegistrations"
+     "TestDbSettings"
+     "TestDeactivateAccount"
+     "TestDeactivateAuthorization"
