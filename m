@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umap: 3.6.3 -> 3.7.1
-Date: Sun, 05 Apr 2026 21:57:00 +0000
-Message-ID: <507065.c4189593190@nixpkgs.nixlore.dev>
-In-Reply-To: <507065@nixpkgs.nixlore.dev>
-References: <507065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.21.0 -> 0.21.1
+Date: Sun, 05 Apr 2026 21:57:01 +0000
+Message-ID: <507076.c4189593214@nixpkgs.nixlore.dev>
+In-Reply-To: <507076@nixpkgs.nixlore.dev>
+References: <507076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507065#issuecomment-4189593190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507076#issuecomment-4189593214
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcollie wants to merge this PR.
+@ToasterUwU wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: jcollie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jcollie is a maintainer of all touched packages.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
