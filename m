@@ -1,21 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "bloominstrong" <bloominstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortran-fpm: 0.11.0 -> 0.13.0
-Date: Sun, 05 Apr 2026 05:08:05 +0000
-Message-ID: <506818.r4059114710@nixpkgs.nixlore.dev>
-In-Reply-To: <506818@nixpkgs.nixlore.dev>
-References: <506818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mullvad: Remove openvpn to reflect dropped upstream support
+Date: Sun, 05 Apr 2026 05:08:53 +0000
+Message-ID: <506778.c4188299193@nixpkgs.nixlore.dev>
+In-Reply-To: <506778@nixpkgs.nixlore.dev>
+References: <506778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506818#pullrequestreview-4059114710
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506778#issuecomment-4188299193
+X-GitHub-Login: bloominstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still got a hash mismatch when trying to build the checkout:
+## `nixpkgs-review` result
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/c4p61210fi7pm7i8i0j8qfrnk1c00cwx-fpm-0.13.0.F90.drv':
-         specified: sha256-kF2J/D1e0u/QwGSINOOQpDnxBSvbbfvTx1GHFZ0HuCQ=
-            got:    sha256-ABz/bPEUXyFbqgiIuieswGzqMKibedGovpfbP/+8jNI=
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506778`
+Commit: `b91f741440dd860aea7d983ee4358ee712946275`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad
