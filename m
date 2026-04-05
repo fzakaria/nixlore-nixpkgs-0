@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olsrd: fix build failure
-Date: Sun, 05 Apr 2026 15:19:06 +0000
-Message-ID: <506454.merged.1775402346@nixpkgs.nixlore.dev>
-In-Reply-To: <506454@nixpkgs.nixlore.dev>
-References: <506454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: move portable service infrastructure out of nixos/
+Date: Sun, 05 Apr 2026 15:43:35 +0000
+Message-ID: <506519.r4059584173@nixpkgs.nixlore.dev>
+In-Reply-To: <506519@nixpkgs.nixlore.dev>
+References: <506519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506454
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506519#pullrequestreview-4059584173
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f317d954992f609d21ed0c696ad934ca3390d3.
+Approved.
+
+I agree with @roberth, However this can be argued later. Apart from that, the rest LGTM/SGTM.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
