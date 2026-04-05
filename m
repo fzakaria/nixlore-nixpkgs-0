@@ -1,40 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sun, 05 Apr 2026 00:40:36 +0000
-Message-ID: <506811.patch.70f4e8705938@nixpkgs.nixlore.dev>
-In-Reply-To: <506811@nixpkgs.nixlore.dev>
-References: <506811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysnooper: disable failing test on x86_64-darwin
+Date: Sun, 05 Apr 2026 00:42:53 +0000
+Message-ID: <506798.merged.1775349773@nixpkgs.nixlore.dev>
+In-Reply-To: <506798@nixpkgs.nixlore.dev>
+References: <506798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506811/commits/70f4e87059384e9e27dd6a9dec8ca629a4e25ea5
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506798
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index cd3a3632099c..92db5022aafa 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3476,7 +3476,8 @@
-       ];
-     "lichess" =
-       ps: with ps; [
--      ]; # missing inputs: aiolichess
-+        aiolichess
-+      ];
-     "lidarr" =
-       ps: with ps; [
-         aiopyarr
-@@ -7849,6 +7850,7 @@
-     "lg_soundbar"
-     "lg_thinq"
-     "libre_hardware_monitor"
-+    "lichess"
-     "lidarr"
-     "liebherr"
-     "life360"
+Merged into master as cb0992e1560bf897f4beae619b24edf3223b76a0.
