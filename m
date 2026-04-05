@@ -1,48 +1,39 @@
 From: "Robin Voetter" <robin@voetter.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] rocmPackages.clr: enable rocprofiler-register integration
-Date: Sun, 05 Apr 2026 01:07:03 +0000
-Message-ID: <506820.patch.d8342e2dc8e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] rocmPackages.rocm-runtime: enable rocprofiler-register integration
+Date: Sun, 05 Apr 2026 01:07:04 +0000
+Message-ID: <506820.patch.1a78444b1fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <506820@nixpkgs.nixlore.dev>
 References: <506820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506820/commits/d8342e2dc8e4899ed5ecc01e956cad824aaefc8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506820/commits/1a78444b1fa5301e598dac2671286200781e3562
 X-GitHub-Login: Snektron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the circular dependency has been broken, rocprofiler-register
-support can be enabled.
+This should enable rocprofv3's --hsa-trace option.
 ---
- pkgs/development/rocm-modules/clr/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/rocm-modules/rocm-runtime/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/clr/default.nix b/pkgs/development/rocm-modules/clr/default.nix
-index 17bb9b3d30a6..7afe8f621f1f 100644
---- a/pkgs/development/rocm-modules/clr/default.nix
-+++ b/pkgs/development/rocm-modules/clr/default.nix
-@@ -17,6 +17,7 @@
-   roctracer,
-   rocminfo,
-   rocm-smi,
+diff --git a/pkgs/development/rocm-modules/rocm-runtime/default.nix b/pkgs/development/rocm-modules/rocm-runtime/default.nix
+index 8faf6085b49f..c6638ca6c13e 100644
+--- a/pkgs/development/rocm-modules/rocm-runtime/default.nix
++++ b/pkgs/development/rocm-modules/rocm-runtime/default.nix
+@@ -8,6 +8,7 @@
+   cmake,
+   xxd,
+   rocm-device-libs,
 +  rocprofiler-register,
-   symlinkJoin,
+   elfutils,
+   libdrm,
    numactl,
-   libffi,
-@@ -112,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libffi
-     zstd
-     zlib
+@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     elfutils
+     libdrm
+     numactl
 +    rocprofiler-register
    ];
  
-   propagatedBuildInputs = [
-@@ -136,7 +138,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DPROF_API_HEADER_PATH=${roctracer.src}/inc/ext"
-     "-DROCM_PATH=${rocminfo}"
-     "-DBUILD_ICD=ON"
--    "-DHIP_ENABLE_ROCPROFILER_REGISTER=OFF" # circular dep - may need -minimal and -full builds?
-     "-DAMD_ICD_LIBRARY_DIR=${khronos-ocl-icd-loader}"
- 
-     # Temporarily set variables to work around upstream CMakeLists issue
+   cmakeFlags = [
