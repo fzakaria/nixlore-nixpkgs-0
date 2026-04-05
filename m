@@ -1,19 +1,15 @@
-From: "CristianCapsuna" <CristianCapsuna@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: switch to binary distribution from GCS
-Date: Sun, 05 Apr 2026 15:01:22 +0000
-Message-ID: <506671.c4189020339@nixpkgs.nixlore.dev>
-In-Reply-To: <506671@nixpkgs.nixlore.dev>
-References: <506671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.web3: 7.14.1 -> 7.15.0
+Date: Sun, 05 Apr 2026 15:02:07 +0000
+Message-ID: <506567.c4189021533@nixpkgs.nixlore.dev>
+In-Reply-To: <506567@nixpkgs.nixlore.dev>
+References: <506567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506671#issuecomment-4189020339
-X-GitHub-Login: CristianCapsuna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506567#issuecomment-4189021533
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I usually search for packages [here](https://search.nixos.org/packages?channel=25.11&query=claude-code) and claude-code-bin does not show up there so I was unaware of it.
-> 
-> It shows up if you search `nixos-unstable`, which is probably a better heuristic if you're submitting something upstream :)
-
-Thank you for pointing that out. My mistake, will keep that in mind.
+@NixOS/nixpkgs-merge-bot merge
