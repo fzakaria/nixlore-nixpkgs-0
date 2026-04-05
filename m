@@ -1,154 +1,63 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] stdenv/generic: replace // optionalAttrs with nullable attr names
-Date: Sun, 05 Apr 2026 00:02:47 +0000
-Message-ID: <506793.patch.a42becdd920c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] cc-wrapper: replace // optionalAttrs with nullable attr names
+Date: Sun, 05 Apr 2026 00:02:48 +0000
+Message-ID: <506793.patch.77d67d4b7646@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/a42becdd920c50b0d0d4169f3510c9c49f6d8998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/77d67d4b7646a82ddb27b76056a930b1425e9928
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert 3 optionalAttrs in the stdenv derivation call to nullable
-attribute names: allowedRequisites, contentAddressedByDefault, and
-isDarwin sandbox/impureHostDeps.
+Inline optionalAttrs for Go passthru attrs and fallback_sdk.
+Replace mapAttrs+optionalString for Darwin env vars with direct
+optionalString calls, eliminating intermediate attrset and // merge.
 ---
- pkgs/stdenv/generic/default.nix | 121 +++++++++++++++-----------------
- 1 file changed, 57 insertions(+), 64 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 8d7f00032bfd..4bc40de7dbd4 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -94,71 +94,64 @@ let
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 103e5e9f5994..fd857d0c152d 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -453,13 +453,12 @@ stdenvNoCC.mkDerivation {
+     inherit nixSupport;
  
-     in
-     # The stdenv that we are producing.
--    derivation (
--      lib.optionalAttrs (allowedRequisites != null) {
--        allowedRequisites = allowedRequisites ++ defaultNativeBuildInputs ++ defaultBuildInputs;
--      }
--      // lib.optionalAttrs config.contentAddressedByDefault {
--        __contentAddressed = true;
--        outputHashAlgo = "sha256";
--        outputHashMode = "recursive";
--      }
--      // {
--        inherit name pname version;
--        inherit disallowedRequisites;
+     inherit defaultHardeningFlags;
+-  }
+-  // optionalAttrs cc.langGo or false {
+-    # So gccgo looks more like go for buildGoModule
 -
--        # Nix itself uses the `system` field of a derivation to decide where to
--        # build it. This is a bit confusing for cross compilation.
--        inherit (buildPlatform) system;
--
--        builder = shell;
--
--        args = [
--          "-e"
--          ./builder.sh
--        ];
--
--        setup = setupScript;
--
--        # We pretty much never need rpaths on Darwin, since all library path references
--        # are absolute unless we go out of our way to make them relative (like with CF)
--        # TODO: This really wants to be in stdenv/darwin but we don't have hostPlatform
--        # there (yet?) so it goes here until then.
--        preHook =
--          preHook
--          + lib.optionalString buildPlatform.isDarwin ''
--            export NIX_DONT_SET_RPATH_FOR_BUILD=1
--          ''
--          + lib.optionalString (hostPlatform.isDarwin || (!hostPlatform.isElf && !hostPlatform.isMacho)) ''
--            export NIX_DONT_SET_RPATH=1
--            export NIX_NO_SELF_RPATH=1
--          ''
--          + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
--            export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
--          ''
--        # TODO this should be uncommented, but it causes stupid mass rebuilds due to
--        # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
--        # for a target rebuilding all of `nativeBuildInputs` for that target.
--        #
--        # I think the best solution would just be to fixup linux RPATHs so we don't
--        # need to set `-rpath` anywhere.
--        # + lib.optionalString targetPlatform.isDarwin ''
--        #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
--        # ''
--        ;
-+    derivation {
-+      ${if allowedRequisites != null then "allowedRequisites" else null} =
-+        allowedRequisites ++ defaultNativeBuildInputs ++ defaultBuildInputs;
-+      ${if config.contentAddressedByDefault then "__contentAddressed" else null} = true;
-+      ${if config.contentAddressedByDefault then "outputHashAlgo" else null} = "sha256";
-+      ${if config.contentAddressedByDefault then "outputHashMode" else null} = "recursive";
-+      inherit name pname version;
-+      inherit disallowedRequisites;
-+
-+      # Nix itself uses the `system` field of a derivation to decide where to
-+      # build it. This is a bit confusing for cross compilation.
-+      inherit (buildPlatform) system;
-+
-+      builder = shell;
-+
-+      args = [
-+        "-e"
-+        ./builder.sh
-+      ];
-+
-+      setup = setupScript;
-+
-+      # We pretty much never need rpaths on Darwin, since all library path references
-+      # are absolute unless we go out of our way to make them relative (like with CF)
-+      # TODO: This really wants to be in stdenv/darwin but we don't have hostPlatform
-+      # there (yet?) so it goes here until then.
-+      preHook =
-+        preHook
-+        + lib.optionalString buildPlatform.isDarwin ''
-+          export NIX_DONT_SET_RPATH_FOR_BUILD=1
-+        ''
-+        + lib.optionalString (hostPlatform.isDarwin || (!hostPlatform.isElf && !hostPlatform.isMacho)) ''
-+          export NIX_DONT_SET_RPATH=1
-+          export NIX_NO_SELF_RPATH=1
-+        ''
-+        + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
-+          export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
-+        ''
-+      # TODO this should be uncommented, but it causes stupid mass rebuilds due to
-+      # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
-+      # for a target rebuilding all of `nativeBuildInputs` for that target.
-+      #
-+      # I think the best solution would just be to fixup linux RPATHs so we don't
-+      # need to set `-rpath` anywhere.
-+      # + lib.optionalString targetPlatform.isDarwin ''
-+      #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
-+      # ''
-+      ;
+-    inherit (targetPlatform.go) GOOS GOARCH GOARM;
  
--        inherit
--          initialPath
--          shell
--          defaultNativeBuildInputs
--          defaultBuildInputs
--          ;
--      }
--      // lib.optionalAttrs buildPlatform.isDarwin {
--        __sandboxProfile = stdenvSandboxProfile;
--        __impureHostDeps = __stdenvImpureHostDeps;
--      }
--    )
-+      inherit
-+        initialPath
-+        shell
-+        defaultNativeBuildInputs
-+        defaultBuildInputs
-+        ;
-+      ${if buildPlatform.isDarwin then "__sandboxProfile" else null} = stdenvSandboxProfile;
-+      ${if buildPlatform.isDarwin then "__impureHostDeps" else null} = __stdenvImpureHostDeps;
-+    }
+-    CGO_ENABLED = 1;
++    # So gccgo looks more like go for buildGoModule
++    ${if cc.langGo or false then "GOOS" else null} = targetPlatform.go.GOOS;
++    ${if cc.langGo or false then "GOARCH" else null} = targetPlatform.go.GOARCH;
++    ${if cc.langGo or false then "GOARM" else null} = targetPlatform.go.GOARM;
++    ${if cc.langGo or false then "CGO_ENABLED" else null} = 1;
+   };
  
-     // {
+   dontBuild = true;
+@@ -995,14 +994,12 @@ stdenvNoCC.mkDerivation {
+     inherit darwinPlatformForCC;
+     default_hardening_flags_str = toString defaultHardeningFlags;
+     inherit useMacroPrefixMap;
+-  }
+-  // lib.mapAttrs (_: lib.optionalString targetPlatform.isDarwin) {
+     # These will become empty strings when not targeting Darwin.
+-    inherit (targetPlatform) darwinMinVersion darwinMinVersionVariable;
+-  }
+-  // lib.optionalAttrs (stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null) {
++    darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
++    darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
+     # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
+-    fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
++    ${if stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null then "fallback_sdk" else null} =
++      apple-sdk.__spliced.buildTarget or apple-sdk;
+   };
  
+   meta =
