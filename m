@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.8.4 -> 2.8.6
-Date: Sun, 05 Apr 2026 09:57:18 +0000
-Message-ID: <506177.c4188633412@nixpkgs.nixlore.dev>
-In-Reply-To: <506177@nixpkgs.nixlore.dev>
-References: <506177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: show config.system.nixos.distroName value in menu
+Date: Sun, 05 Apr 2026 10:41:27 +0000
+Message-ID: <506539.rc3036704690@nixpkgs.nixlore.dev>
+In-Reply-To: <506539.patch.450c46303fa3@nixpkgs.nixlore.dev>
+References: <506539@nixpkgs.nixlore.dev> <506539.patch.450c46303fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506177#issuecomment-4188633412
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506539#discussion_r3036704690
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -432,6 +432,7 @@ in
+>            replacements = {
+>              python3 = pkgs.python3.withPackages (python-packages: [ python-packages.psutil ]);
+>              configPath = limineInstallConfig;
+> +            inherit (config.system.nixos) distroName;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2916
+This is indeed a good change, however I want to know, is the substitution approach is better and more type safe than the current json based approach for passing config values?
+
+I would like it to be consistent.
