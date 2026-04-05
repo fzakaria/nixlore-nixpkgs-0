@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcpkg: 2026.01.16 -> 2026.03.18
-Date: Sun, 05 Apr 2026 20:40:18 +0000
-Message-ID: <507064.patch.305ad34e1012@nixpkgs.nixlore.dev>
-In-Reply-To: <507064@nixpkgs.nixlore.dev>
-References: <507064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] filebrowser: 2.61.2 -> 2.62.2 [CVE]
+Date: Sun, 05 Apr 2026 20:40:54 +0000
+Message-ID: <507061.c4189495948@nixpkgs.nixlore.dev>
+In-Reply-To: <507061@nixpkgs.nixlore.dev>
+References: <507061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507064/commits/305ad34e1012b3dbbc3b1a859558f3ea422b3042
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507061#issuecomment-4189495948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcpkg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@HritwikSinghal wants to merge this PR.
 
-diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-index 51e63bc7955a..437b939549c1 100644
---- a/pkgs/by-name/vc/vcpkg/package.nix
-+++ b/pkgs/by-name/vc/vcpkg/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "vcpkg";
--  version = "2026.01.16";
-+  version = "2026.03.18";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vcpkg";
-     tag = finalAttrs.version;
--    hash = "sha256-fT1EADy3wXm1JIpAbOmS2LWCJCK/kbsiaN9ILgQuZek=";
-+    hash = "sha256-vcs7F8darR/PNJEihebA7AqLWglefGxIacr1fqL36eM=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: HritwikSinghal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HritwikSinghal is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
