@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.twenty-fortyeight: 0-unstable-2025-12-13 -> 0-unstable-2026-03-31
-Date: Sun, 05 Apr 2026 16:18:37 +0000
-Message-ID: <506964.r4059618365@nixpkgs.nixlore.dev>
-In-Reply-To: <506964@nixpkgs.nixlore.dev>
-References: <506964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.21.2 -> 3.23.1
+Date: Sun, 05 Apr 2026 16:20:35 +0000
+Message-ID: <506668.r4059619888@nixpkgs.nixlore.dev>
+In-Reply-To: <506668@nixpkgs.nixlore.dev>
+References: <506668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506964#pullrequestreview-4059618365
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506668#pullrequestreview-4059619888
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>
