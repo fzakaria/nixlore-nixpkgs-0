@@ -1,19 +1,15 @@
 From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eigenwallet: 4.1.0 -> 4.2.4
-Date: Sun, 05 Apr 2026 18:54:27 +0000
-Message-ID: <506403.r4059742733@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 18:54:40 +0000
+Message-ID: <506403.c4189353907@nixpkgs.nixlore.dev>
 In-Reply-To: <506403@nixpkgs.nixlore.dev>
 References: <506403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506403#pullrequestreview-4059742733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506403#issuecomment-4189353907
 X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and working
-
-Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
