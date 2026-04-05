@@ -1,15 +1,24 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
-Date: Sun, 05 Apr 2026 08:09:55 +0000
-Message-ID: <506172.c4188505382@nixpkgs.nixlore.dev>
-In-Reply-To: <506172@nixpkgs.nixlore.dev>
-References: <506172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] home-assistant: 2026.4.0 -> 2026.4.1
+Date: Sun, 05 Apr 2026 09:02:04 +0000
+Message-ID: <506428.c4188567453@nixpkgs.nixlore.dev>
+In-Reply-To: <506428@nixpkgs.nixlore.dev>
+References: <506428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4188505382
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506428#issuecomment-4188567453
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the upstream uzdoom's sound doesn't work. It seems like a global trouble, probably caused by loading (or playing) ogg files
+`home-assistant-custom-components.polaris-mqtt` hash mismatch:
+
+```
+┃             specified: sha256-GKwc9EwPygA1ZJx7wcDOdV7FzhOdrNhQuKv3h35NgUU=
+┃                   got: sha256-H/SYO3suxtLnvAvk2gdgMT+gBlvymmgmvRCVk1zMtHo=
+┃         expected path: /nix/store/b7468mkmgnjn8ln9vpahlyil5gq7b9pj-source
+┃              got path: /nix/store/v2ijpgm7zh2ddh7l7qxlzf9l0ijvfgk5-source
+```
+
+I can PR an update, but it would be nice to have a diff of the sources.
