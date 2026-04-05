@@ -1,52 +1,40 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monero-gui: 0.18.4.5 -> 0.18.4.7; monero-cli: 0.18.4.5 -> 0.18.4.6
-Date: Sun, 05 Apr 2026 21:55:29 +0000
-Message-ID: <507083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monero-gui: 0.18.4.5 -> 0.18.4.7
+Date: Sun, 05 Apr 2026 21:55:30 +0000
+Message-ID: <507083.patch.321ba7833a3c@nixpkgs.nixlore.dev>
+In-Reply-To: <507083@nixpkgs.nixlore.dev>
+References: <507083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507083/commits/321ba7833a3c07a36d62dd22e16588bf26455db5
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/monero-project/monero-gui/releases/tag/v0.18.4.7
 Diff: https://github.com/monero-project/monero-gui/compare/v0.18.4.5...v0.18.4.7
-
-Changelog: https://github.com/monero-project/monero/releases/tag/v0.18.4.6
-Diff: https://github.com/monero-project/monero/compare/v0.18.4.5...v0.18.4.6
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/monero-project/monero-gui/releases/tag/v0.18.4.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507083
-base-commit: 4e080e07a6b01c6ab5b67bdab7e790188093dc2d
+ pkgs/by-name/mo/monero-gui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/monero-gui/package.nix b/pkgs/by-name/mo/monero-gui/package.nix
+index efc61cd2ab54..824c0505a49e 100644
+--- a/pkgs/by-name/mo/monero-gui/package.nix
++++ b/pkgs/by-name/mo/monero-gui/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero-gui";
+-  version = "0.18.4.5";
++  version = "0.18.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero-gui";
+     rev = "v${version}";
+-    hash = "sha256-K275qry6PWeEh3g0EofkD8E4pO5uWGFoAGzdkj9kuvA=";
++    hash = "sha256-22v4KwtmjIkeQXfMdxCQr6TUdAEih6xwtNPbuzpQDZk=";
+   };
+ 
+   nativeBuildInputs = [
