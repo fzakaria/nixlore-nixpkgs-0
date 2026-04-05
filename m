@@ -1,15 +1,17 @@
-From: "robertjakub" <robertjakub@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
-Date: Sun, 05 Apr 2026 17:53:03 +0000
-Message-ID: <499866.closed.1775411583@nixpkgs.nixlore.dev>
-In-Reply-To: <499866@nixpkgs.nixlore.dev>
-References: <499866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newflasher: init at 59
+Date: Sun, 05 Apr 2026 22:13:39 +0000
+Message-ID: <499564.r4059888305@nixpkgs.nixlore.dev>
+In-Reply-To: <499564@nixpkgs.nixlore.dev>
+References: <499564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866
-X-GitHub-Login: robertjakub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499564#pullrequestreview-4059888305
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
