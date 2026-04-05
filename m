@@ -1,20 +1,31 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Sun, 05 Apr 2026 20:39:53 +0000
-Message-ID: <506150.r4059819777@nixpkgs.nixlore.dev>
-In-Reply-To: <506150@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 20:40:33 +0000
+Message-ID: <506150.rc3037329739@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4059819777
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3037329739
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @yzhou216, I've done a lot of research and experiments lately and have uploaded what I've come up with.
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      hash = platformInfo.hash;
+> +    };
+> +
+> +    dontUnpack = true;
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +      install -D $src "$out/bin/mpm"
 
-I would be happy if you could still review my PR.
+```suggestion
+      install -D $src "$out"/bin/mpm
+```
 
-Please refer to the updated description and the individual commits.
-I split the work into two commits, so it is easier to see the standard macOS way and what is different on Linux (NixOS)
+Only quote the variables you want to expand.  Quoting the whole thing like that in Bash defeats the purpose of quoting.
