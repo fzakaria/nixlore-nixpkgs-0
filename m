@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.16.3 -> 1.16.4
-Date: Sun, 05 Apr 2026 17:47:53 +0000
-Message-ID: <507005.merged.1775411273@nixpkgs.nixlore.dev>
-In-Reply-To: <507005@nixpkgs.nixlore.dev>
-References: <507005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Sun, 05 Apr 2026 17:51:08 +0000
+Message-ID: <506992.c4189265813@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4189265813
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7922f0cbc29b02e98b950efb9af26f93704d165.
+a bit too early for that thread, it's for stale(-ish) PRs, not fresh ones
