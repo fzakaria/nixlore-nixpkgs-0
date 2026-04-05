@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI rebuild guard should use a blocking review
-Date: Sun, 05 Apr 2026 15:46:13 +0000
-Message-ID: <506642.c4189084030@nixpkgs.nixlore.dev>
-In-Reply-To: <506642@nixpkgs.nixlore.dev>
-References: <506642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.241 -> 2.15.257
+Date: Sun, 05 Apr 2026 15:47:49 +0000
+Message-ID: <506973.merged.1775404069@nixpkgs.nixlore.dev>
+In-Reply-To: <506973@nixpkgs.nixlore.dev>
+References: <506973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506642#issuecomment-4189084030
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm pretty against combining it altogether. Our current system seems better than that. The job of managing more than one low-permission credential seems pretty doable.
+Merged into master as 5e11f7acce6c3469bef9df154d78534fa7ae8b6c.
