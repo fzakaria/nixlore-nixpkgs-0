@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-mixer: init at 3.2.0
-Date: Sun, 05 Apr 2026 07:57:57 +0000
-Message-ID: <506231.r4059240128@nixpkgs.nixlore.dev>
-In-Reply-To: <506231@nixpkgs.nixlore.dev>
-References: <506231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
+Date: Sun, 05 Apr 2026 08:09:55 +0000
+Message-ID: <506172.c4188505382@nixpkgs.nixlore.dev>
+In-Reply-To: <506172@nixpkgs.nixlore.dev>
+References: <506172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#pullrequestreview-4059240128
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4188505382
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No, the upstream uzdoom's sound doesn't work. It seems like a global trouble, probably caused by loading (or playing) ogg files
