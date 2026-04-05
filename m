@@ -1,48 +1,202 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] freshrss: fix CVE-2025-62166
-Date: Sun, 05 Apr 2026 10:39:41 +0000
-Message-ID: <506917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freshrss: fix CVE-2025-62166
+Date: Sun, 05 Apr 2026 10:39:42 +0000
+Message-ID: <506917.patch.bda8662f3205@nixpkgs.nixlore.dev>
+In-Reply-To: <506917@nixpkgs.nixlore.dev>
+References: <506917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506917/commits/bda8662f32052c5bea841055de2f888bf1fb2f9a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://github.com/NixOS/nixpkgs/issues/498839
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506917
-base-commit: 3bd2cdf85f4d26c5eff685d2715e73b621b018d9
+ .../web-apps/freshrss/CVE-2025-62166.patch    | 163 ++++++++++++++++++
+ pkgs/servers/web-apps/freshrss/default.nix    |   2 +
+ 2 files changed, 165 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/freshrss/CVE-2025-62166.patch
+
+diff --git a/pkgs/servers/web-apps/freshrss/CVE-2025-62166.patch b/pkgs/servers/web-apps/freshrss/CVE-2025-62166.patch
+new file mode 100644
+index 000000000000..96b733138a37
+--- /dev/null
++++ b/pkgs/servers/web-apps/freshrss/CVE-2025-62166.patch
+@@ -0,0 +1,163 @@
++From 60cf5ea297a17db861e73cd65d7b7862bd6bcc24 Mon Sep 17 00:00:00 2001
++From: Inverle <inverle@proton.me>
++Date: Thu, 4 Dec 2025 08:46:11 +0100
++Subject: [PATCH] Improve anonymous authentication logic (#8165)
++
++* Improve anonymous authentication logic
++
++* forgot to git add
++
++* Fix incorrect token check
++
++Because an empty parameter could be just passed if token for the user wasn't set: `&token=`
++---
++ app/Controllers/feedController.php  |  9 +--------
++ app/Controllers/indexController.php | 12 ++----------
++ app/Models/Auth.php                 | 14 ++------------
++ app/layout/layout.phtml             | 12 ++++++++----
++ lib/Minz/Request.php                | 16 ++++++++++++++++
++ 5 files changed, 29 insertions(+), 34 deletions(-)
++
++diff --git a/app/Controllers/feedController.php b/app/Controllers/feedController.php
++index b6ecbeec23b..1829417c1c6 100644
++--- a/app/Controllers/feedController.php
+++++ b/app/Controllers/feedController.php
++@@ -13,12 +13,6 @@ class FreshRSS_feed_Controller extends FreshRSS_ActionController {
++ 	#[\Override]
++ 	public function firstAction(): void {
++ 		if (!FreshRSS_Auth::hasAccess()) {
++-			// Token is useful in the case that anonymous refresh is forbidden
++-			// and CRON task cannot be used with php command so the user can
++-			// set a CRON task to refresh his feeds by using token inside url
++-			$token = FreshRSS_Context::userConf()->token;
++-			$token_param = Minz_Request::paramString('token');
++-			$token_is_ok = ($token != '' && $token == $token_param);
++ 			$action = Minz_Request::actionName();
++ 			$allow_anonymous_refresh = FreshRSS_Context::systemConf()->allow_anonymous_refresh;
++ 
++@@ -28,8 +22,7 @@ public function firstAction(): void {
++ 				return;
++ 			}
++ 
++-			if ($action !== 'actualize' ||
++-					!($allow_anonymous_refresh || $token_is_ok)) {
+++			if ($action !== 'actualize' || !$allow_anonymous_refresh) {
++ 				Minz_Error::error(403);
++ 			}
++ 		}
++diff --git a/app/Controllers/indexController.php b/app/Controllers/indexController.php
++index bfa1eb521f4..fa46c3f3a46 100644
++--- a/app/Controllers/indexController.php
+++++ b/app/Controllers/indexController.php
++@@ -200,14 +200,9 @@ public function globalAction(): void {
++ 	 */
++ 	public function rssAction(): void {
++ 		$allow_anonymous = FreshRSS_Context::systemConf()->allow_anonymous;
++-		$token = FreshRSS_Context::userConf()->token;
++-		$token_param = Minz_Request::paramString('token');
++-		$token_is_ok = ($token != '' && $token === $token_param);
++ 
++ 		// Check if user has access.
++-		if (!FreshRSS_Auth::hasAccess() &&
++-				!$allow_anonymous &&
++-				!$token_is_ok) {
+++		if (!FreshRSS_Auth::hasAccess() && !$allow_anonymous) {
++ 			Minz_Error::error(403);
++ 		}
++ 
++@@ -241,12 +236,9 @@ public function rssAction(): void {
++ 	 */
++ 	public function opmlAction(): void {
++ 		$allow_anonymous = FreshRSS_Context::systemConf()->allow_anonymous;
++-		$token = FreshRSS_Context::userConf()->token;
++-		$token_param = Minz_Request::paramString('token');
++-		$token_is_ok = ($token != '' && $token === $token_param);
++ 
++ 		// Check if user has access.
++-		if (!FreshRSS_Auth::hasAccess() && !$allow_anonymous && !$token_is_ok) {
+++		if (!FreshRSS_Auth::hasAccess() && !$allow_anonymous) {
++ 			Minz_Error::error(403);
++ 		}
++ 
++diff --git a/app/Models/Auth.php b/app/Models/Auth.php
++index 6bf4a2b3f50..ee806d78bbe 100644
++--- a/app/Models/Auth.php
+++++ b/app/Models/Auth.php
++@@ -170,18 +170,8 @@ public static function removeAccess(): void {
++ 			'REMOTE_USER' => false,
++ 		]);
++ 
++-		$username = '';
++-		$token_param = Minz_Request::paramString('token');
++-		if ($token_param != '') {
++-			$username = Minz_Request::paramString('user');
++-			if ($username != '') {
++-				$conf = get_user_configuration($username);
++-				if ($conf == null) {
++-					$username = '';
++-				}
++-			}
++-		}
++-		if ($username == '') {
+++		$username = Minz_Request::paramString('user');
+++		if (!Minz_Request::tokenIsOk()) {
++ 			$username = FreshRSS_Context::systemConf()->default_user;
++ 		}
++ 		Minz_User::change($username);
++diff --git a/app/layout/layout.phtml b/app/layout/layout.phtml
++index fc6675a4085..aa89cac96b3 100644
++--- a/app/layout/layout.phtml
+++++ b/app/layout/layout.phtml
++@@ -53,8 +53,10 @@
++ 	if ($this->rss_title != '') {
++ 		$url_rss = $url_base;
++ 		$url_rss['a'] = 'rss';
++-		$url_rss['params']['user'] = Minz_User::name() ?? '';
++-		$url_rss['params']['token'] = FreshRSS_Context::userConf()->token;
+++		if (FreshRSS_Auth::hasAccess()) {
+++			$url_rss['params']['user'] = Minz_User::name() ?? '';
+++			$url_rss['params']['token'] = FreshRSS_Context::userConf()->token;
+++		}
++ 		unset($url_rss['params']['rid']);
++ 		if (FreshRSS_Context::userConf()->since_hours_posts_per_rss) {
++ 			$url_rss['params']['hours'] = FreshRSS_Context::userConf()->since_hours_posts_per_rss;
++@@ -64,8 +66,10 @@
++ <?php } if (FreshRSS_Context::isAll() || FreshRSS_Context::isAllAndCategories() || FreshRSS_Context::isAllAndArchived() || FreshRSS_Context::isCategory() || FreshRSS_Context::isFeed()) {
++ 		$opml_rss = $url_base;
++ 		$opml_rss['a'] = 'opml';
++-		$opml_rss['params']['user'] = Minz_User::name() ?? '';
++-		$opml_rss['params']['token'] = FreshRSS_Context::userConf()->token;
+++		if (FreshRSS_Auth::hasAccess()) {
+++			$opml_rss['params']['user'] = Minz_User::name() ?? '';
+++			$opml_rss['params']['token'] = FreshRSS_Context::userConf()->token;
+++		}
++ 		unset($opml_rss['params']['rid']);
++ ?>
++ 		<link rel="outline" type="text/x-opml" title="OPML" href="<?= Minz_Url::display($opml_rss) ?>" />
++diff --git a/lib/Minz/Request.php b/lib/Minz/Request.php
++index 3355058f159..0e8dc28d0ca 100644
++--- a/lib/Minz/Request.php
+++++ b/lib/Minz/Request.php
++@@ -560,6 +560,22 @@ public static function isPost(): bool {
++ 		return 'POST' === ($_SERVER['REQUEST_METHOD'] ?? '');
++ 	}
++ 
+++	public static function tokenIsOk(): bool {
+++		$token_param = self::paramString('token');
+++		if ($token_param == '') {
+++			return false;
+++		}
+++		$username = self::paramString('user');
+++		if ($username == '') {
+++			return false;
+++		}
+++		$conf = FreshRSS_UserConfiguration::getForUser($username);
+++		if ($conf === null || !hash_equals($conf->token, $token_param)) {
+++			return false;
+++		}
+++		return true;
+++	}
+++
++ 	/**
++ 	 * @return list<string>
++ 	 */
+diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+index 82a01ed0d9be..e57239c8821c 100644
+--- a/pkgs/servers/web-apps/freshrss/default.nix
++++ b/pkgs/servers/web-apps/freshrss/default.nix
+@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-EpszwgYzobRA7LohtJJtgTefFAEmCXvcP3ilfsu+obo=";
+   };
+ 
++  patches = [ ./CVE-2025-62166.patch ];
++
+   postPatch = ''
+     patchShebangs cli/*.php app/actualize_script.php
+   '';
