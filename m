@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.75.0 -> 2.84.2
-Date: Sun, 05 Apr 2026 15:08:56 +0000
-Message-ID: <500367.merged.1775401736@nixpkgs.nixlore.dev>
-In-Reply-To: <500367@nixpkgs.nixlore.dev>
-References: <500367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mapillary_tools, mapillary-desktop-uploader: init
+Date: Sun, 05 Apr 2026 16:25:22 +0000
+Message-ID: <500152.rc3037059651@nixpkgs.nixlore.dev>
+In-Reply-To: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
+References: <500152@nixpkgs.nixlore.dev> <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500367
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#discussion_r3037059651
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f052129fe31d5509dca293d5e5fcd18848e9409d.
+> diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      --replace-warn 'Exec=AppRun --no-sandbox %U' 'Exec=${pname} %U' \
+> +      --replace-warn 'Exec=AppRun' 'Exec=${pname}'
+> +
+> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/${pname}.png \
+> +      $out/share/icons/hicolor/512x512/apps/${pname}.png
+> +  '';
+> +
+> +  passthru.updateScript = writeScript "update-mapillary-desktop-uploader" ''
+
+It's better to move it to update.sh file
