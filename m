@@ -1,34 +1,22 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
-Date: Sun, 05 Apr 2026 23:03:14 +0000
-Message-ID: <507097.c4189677762@nixpkgs.nixlore.dev>
-In-Reply-To: <507097@nixpkgs.nixlore.dev>
-References: <507097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hyperpyyaml: fix compatibility with ruamel-yaml 0.19
+Date: Sun, 05 Apr 2026 23:05:56 +0000
+Message-ID: <507090.rc3037470501@nixpkgs.nixlore.dev>
+In-Reply-To: <507090.patch.f884062400ed@nixpkgs.nixlore.dev>
+References: <507090@nixpkgs.nixlore.dev> <507090.patch.f884062400ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-4189677762
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507090#discussion_r3037470501
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pyannote-audio/default.nix b/pkgs/development/python-modules/pyannote-audio/default.nix
+> @@ -127,6 +130,13 @@ buildPythonPackage rec {
+>      # - On x86_64-darwin: Fatal Python error: Illegal instruction
+>      "tests/inference_test.py"
+>      "tests/test_train.py"
+> +  ] ++ lib.optionals (lib.versionAtLeast python.version "3.14") [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507097 --package prometheus-podman-exporter`
-Commit: `5bac876c4ea351e93ca0de5b8ba0153649fbf34e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-podman-exporter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-podman-exporter
+`pythonAtLeast`?
