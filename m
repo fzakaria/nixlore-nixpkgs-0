@@ -1,28 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-oss: 2.28.0 -> 2.28.1
-Date: Sun, 05 Apr 2026 19:25:16 +0000
-Message-ID: <506998.c4189395711@nixpkgs.nixlore.dev>
-In-Reply-To: <506998@nixpkgs.nixlore.dev>
-References: <506998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.3.5 -> 3.3.6
+Date: Sun, 05 Apr 2026 19:25:20 +0000
+Message-ID: <506593.c4189395781@nixpkgs.nixlore.dev>
+In-Reply-To: <506593@nixpkgs.nixlore.dev>
+References: <506593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506998#issuecomment-4189395711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506593#issuecomment-4189395781
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick wants to merge this PR.
+@FKouhai wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FKouhai is a maintainer of all touched packages.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
