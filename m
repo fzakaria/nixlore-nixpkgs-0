@@ -1,61 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jh2: migrate to finalAttrs
-Date: Sun, 05 Apr 2026 21:52:33 +0000
-Message-ID: <507082.patch.fbf3213dcf6b@nixpkgs.nixlore.dev>
-In-Reply-To: <507082@nixpkgs.nixlore.dev>
-References: <507082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monero-gui: 0.18.4.5 -> 0.18.4.7; monero-cli: 0.18.4.5 -> 0.18.4.6
+Date: Sun, 05 Apr 2026 21:55:29 +0000
+Message-ID: <507083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507082/commits/fbf3213dcf6b347d39fe821c8fab809655570601
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507083
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jh2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: https://github.com/monero-project/monero-gui/releases/tag/v0.18.4.7
+Diff: https://github.com/monero-project/monero-gui/compare/v0.18.4.5...v0.18.4.7
 
-diff --git a/pkgs/development/python-modules/jh2/default.nix b/pkgs/development/python-modules/jh2/default.nix
-index 1016aa8de6aa..95a1eceb2ed9 100644
---- a/pkgs/development/python-modules/jh2/default.nix
-+++ b/pkgs/development/python-modules/jh2/default.nix
-@@ -9,7 +9,7 @@
-   rustPlatform,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jh2";
-   version = "5.0.11";
-   pyproject = true;
-@@ -17,13 +17,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "h2";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-k69U8O0c7z1TJASOWcndZA/LYTsX7nVfelhaS6FlN5g=";
-     fetchSubmodules = true;
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-ELZD3CIAv70DGoCgdK8T2yVLtib9ylSvoZPFOge6nIQ=";
-   };
- 
-@@ -44,11 +44,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "HTTP/2 State-Machine based protocol implementation";
-     homepage = "https://github.com/jawah/h2";
--    changelog = "https://github.com/jawah/h2/blob/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/jawah/h2/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       fab
-       techknowlogick
-     ];
-   };
--}
-+})
+Changelog: https://github.com/monero-project/monero/releases/tag/v0.18.4.6
+Diff: https://github.com/monero-project/monero/compare/v0.18.4.5...v0.18.4.6
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507083
+base-commit: 4e080e07a6b01c6ab5b67bdab7e790188093dc2d
