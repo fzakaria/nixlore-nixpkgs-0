@@ -1,48 +1,51 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "parth" <parth@mehrotra.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lockbook-desktop: 26.1.31 -> 26.3.22
-Date: Sun, 05 Apr 2026 17:40:55 +0000
-Message-ID: <507012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook-desktop: 26.1.31 -> 26.3.22
+Date: Sun, 05 Apr 2026 17:40:56 +0000
+Message-ID: <507012.patch.240dcfe4e226@nixpkgs.nixlore.dev>
+In-Reply-To: <507012@nixpkgs.nixlore.dev>
+References: <507012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507012/commits/240dcfe4e2269299c6565bb1cc8babdce5ccdd43
 X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`R. RyanTM` updates were failing because, upstream we changed the location of our `logo.svg`. This PR updates to the latest version and corrects the path of the logo.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507012
-base-commit: 9b58f20b19331b9d9da31895ccf3ea90df869b2f
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 458c9c25f3f9..44ea5a056650 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook-desktop";
+-  version = "26.1.31";
++  version = "26.3.22";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = finalAttrs.version;
+-    hash = "sha256-Bx84e5/foF4XxRZJve0YhiikZJa3mqxOHuk9bsPxjag=";
++    hash = "sha256-Mroh2xSLe5dlKNXxTPyP9RzLtwcEf2JXZnE1tN4t1fE=";
+   };
+ 
+-  cargoHash = "sha256-D4U58OssBiLnw8KIIaWzYLCS+VoeNk0CCFRFAIO6Ays=";
++  cargoHash = "sha256-hPQlDG2eFmiPXkCyjk10fpVDAbq3R8mQs7bOHbCBhwg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   postInstall = ''
+     mv $out/bin/lockbook-linux $out/bin/lockbook-desktop
+-    install -D public_site/favicon.svg $out/share/icons/hicolor/scalable/apps/lockbook.svg
++    install -D docs/graphics/logo.svg $out/share/icons/hicolor/scalable/apps/lockbook.svg
+   '';
+ 
+   meta = {
