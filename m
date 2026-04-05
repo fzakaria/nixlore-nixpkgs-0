@@ -1,29 +1,35 @@
 From: "Yus314" <Yus314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
-Date: Sun, 05 Apr 2026 21:37:09 +0000
-Message-ID: <504588.rc3037386041@nixpkgs.nixlore.dev>
-In-Reply-To: <504588.rc3006744561@nixpkgs.nixlore.dev>
-References: <504588@nixpkgs.nixlore.dev> <504588.rc3006744561@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 21:37:12 +0000
+Message-ID: <504588.rc3037386089@nixpkgs.nixlore.dev>
+In-Reply-To: <504588.rc3037316684@nixpkgs.nixlore.dev>
+References: <504588@nixpkgs.nixlore.dev> <504588.rc3037316684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3037386041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3037386089
 X-GitHub-Login: Yus314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
-> @@ -0,0 +1,106 @@
-> +{
-> +  lib,
-> +  stdenv,
+> @@ -0,0 +1,104 @@
+> [...]
+> +    wrapProgram $out/bin/kasane \
+> +      --prefix PATH : ${lib.makeBinPath [ kakoune ]}
+> +  '';
+> +
+> +  # Vulkan, Wayland, and libxkbcommon are loaded via dlopen at runtime.
+> +  # Add their paths after shrink-rpath so they are preserved.
+> +  postFixup = lib.optionalString (withGui && stdenv.hostPlatform.isLinux) ''
+> +    patchelf --add-rpath ${
 
-You're right that it would work — the only references to `stdenv` in this expression are `hostPlatform.isLinux` checks, which are identical on `stdenvNoCC`.
+autoPatchelfHook does have the advantage of build-time dependency validation. However, I'd prefer to keep the manual approach:
 
-That said, I'd prefer to keep `stdenv` for two reasons:
+1. The [autoPatchelfHook documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/autopatchelf.section.md) describes it as a hook for packaging "proprietary software" (i.e. pre-built binaries). For source-built packages, manual `patchelf --add-rpath` is the dominant pattern.
 
-1. `buildRustPackage` uses `constructDrv = stdenv.mkDerivation` internally ([source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/build-rust-package/default.nix)), so the actual build always goes through the regular stdenv regardless of what the package expression imports. Switching to `stdenvNoCC` would only affect the binding name, not the build.
+2. Among comparable Rust GUI packages, alacritty, zed-editor, lapce, and sniffnet all use manual `patchelf --add-rpath`. Only rio uses autoPatchelfHook (and requires a `gcc-unwrapped` workaround as a result).
 
-2. I searched nixpkgs and couldn't find any `buildRustPackage` package that uses `stdenvNoCC` as its primary stdenv. All comparable Rust GUI packages (alacritty, zed-editor, lapce, rio, sniffnet, wezterm) use `stdenv`.
+3. The manual approach targets `.kasane-wrapped` precisely, avoiding unnecessary scanning of the makeBinaryWrapper stub.
 
-I'd rather follow the established convention here.
+The current implementation follows the same pattern as zed-editor (`postFixup` + `--add-rpath`).
