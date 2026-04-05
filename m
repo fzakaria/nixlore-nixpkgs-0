@@ -1,62 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.7.2 -> 5.7.3
-Date: Sun, 05 Apr 2026 20:59:13 +0000
-Message-ID: <507058.c4189519674@nixpkgs.nixlore.dev>
-In-Reply-To: <507058@nixpkgs.nixlore.dev>
-References: <507058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus-exporters/rspamd: drop
+Date: Sun, 05 Apr 2026 21:00:28 +0000
+Message-ID: <507069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507058#issuecomment-4189519674
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507069
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I just discovered that Rspamd has an integrated /metrics endpoint:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://docs.rspamd.com/developers/protocol/#controller-http-endpoints
 
-Command: `nixpkgs-review pr 507058`
-Commit: `fb9ab76d96bae44a844e4ab3959bbb48f605dfcd`
+Our implementation of the `services.prometheus.exporters.rspamd` module uses the `/stat` endpoint and then exposes this via the json-exporter. This results in not properly named metrics and is overall more complicated then just scrapping the metrics from Rspamd. They both seem to expose the same data. Just formatted a little bit differently.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.mplhep
-- python313Packages.mplhep.dist
-- python313Packages.uproot
-- python313Packages.uproot.dist
-- python314Packages.mplhep
-- python314Packages.mplhep.dist
-- python314Packages.uproot
-- python314Packages.uproot.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.mplhep
-- python313Packages.mplhep.dist
-- python313Packages.uproot
-- python313Packages.uproot.dist
-- python314Packages.mplhep
-- python314Packages.mplhep.dist
-- python314Packages.uproot
-- python314Packages.uproot.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.mplhep
-- python313Packages.mplhep.dist
-- python313Packages.uproot
-- python313Packages.uproot.dist
-- python314Packages.mplhep
-- python314Packages.mplhep.dist
-- python314Packages.uproot
-- python314Packages.uproot.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/507069
+base-commit: 7ef1591245079bb2ac814f5729af129036dffb04
