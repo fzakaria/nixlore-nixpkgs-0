@@ -1,48 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-cmp: 1.10.1 -> 1.10.2
-Date: Sun, 05 Apr 2026 04:27:20 +0000
-Message-ID: <506866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-cmp: 1.10.1 -> 1.10.2
+Date: Sun, 05 Apr 2026 04:27:21 +0000
+Message-ID: <506866.patch.7ebbbe6c2e60@nixpkgs.nixlore.dev>
+In-Reply-To: <506866@nixpkgs.nixlore.dev>
+References: <506866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506866/commits/7ebbbe6c2e602bc30161158942650f12690b5fa3
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Saghen/blink.cmp/blob/v1.10.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506866
-base-commit: d91cf31addd98fc2088e4d1c66dd1b71f3a7cab4
+ .../editors/vim/plugins/non-generated/blink-cmp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+index 071e37831d9f..cfd5c4f3bb1c 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+@@ -8,18 +8,18 @@
+   gitMinimal,
+ }:
+ let
+-  version = "1.10.1";
++  version = "1.10.2";
+   src = fetchFromGitHub {
+     owner = "Saghen";
+     repo = "blink.cmp";
+     tag = "v${version}";
+-    hash = "sha256-y8f+bmPkb3M6DzcUkJMxd2woDLoBYslne7aB8A0ejCk=";
++    hash = "sha256-C1FpyGw0f35NdHvDUGPXxmKdOgw3SpIteK1gAjVy6Ns=";
+   };
+   blink-fuzzy-lib = rustPlatform.buildRustPackage {
+     inherit version src;
+     pname = "blink-fuzzy-lib";
+ 
+-    cargoHash = "sha256-3o2n4xwNF9Fc3VlPKf3lnvmN7FVus5jQB8gcXXwz50c=";
++    cargoHash = "sha256-z8koRYVM9mkgKB6rdZAKIfjZfinVUUpYAW0IvPgmjZ4=";
+ 
+     nativeBuildInputs = [ gitMinimal ];
+ 
