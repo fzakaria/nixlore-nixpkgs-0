@@ -1,48 +1,35 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-cross: remove redox
-Date: Sun, 05 Apr 2026 20:42:43 +0000
-Message-ID: <507066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-cross: remove redox
+Date: Sun, 05 Apr 2026 20:42:44 +0000
+Message-ID: <507066.patch.eb9b20d313be@nixpkgs.nixlore.dev>
+In-Reply-To: <507066@nixpkgs.nixlore.dev>
+References: <507066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507066/commits/eb9b20d313be7e12c561127a7bc605bcf3781fc2
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This relied on something that was removed in 4949737a386f5d88d3525807384f87a5e3a26772.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This relied on something that was removed in
+4949737a386f5d88d3525807384f87a5e3a26772.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507066
-base-commit: 02239ec8144e895c2d4c172a06c7a093aa01a269
+ pkgs/top-level/release-cross.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 29ad442a54b7..cd8e473c414b 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -291,10 +291,6 @@ in
+   x86_64-netbsd = mapTestOnCross systems.examples.x86_64-netbsd common;
+   x86_64-openbsd = mapTestOnCross systems.examples.x86_64-openbsd common;
+ 
+-  # we test `embedded` instead of `linuxCommon` because very few packages
+-  # successfully cross-compile to Redox so far
+-  x86_64-redox = mapTestOnCross systems.examples.x86_64-unknown-redox embedded;
+-
+   # Cross-built bootstrap tools for every supported platform
+   bootstrapTools =
+     let
