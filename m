@@ -1,31 +1,65 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/34] typo fix comment
-Date: Sun, 05 Apr 2026 00:29:49 +0000
-Message-ID: <506802.patch.195b7a3c4742@nixpkgs.nixlore.dev>
-In-Reply-To: <506802@nixpkgs.nixlore.dev>
-References: <506802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfreshr: init at 1.2.0
+Date: Sun, 05 Apr 2026 00:30:02 +0000
+Message-ID: <506801.c4187991275@nixpkgs.nixlore.dev>
+In-Reply-To: <506801@nixpkgs.nixlore.dev>
+References: <506801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/195b7a3c4742978934ebff3ac5b0d06ff6d9c4ac
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506801#issuecomment-4187991275
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5_2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 2ac7c9faab71..18a37dd239a7 100644
---- a/pkgs/by-name/hd/hdf5_2/package.nix
-+++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-vhsBjOQgzvz6+RbPrR6rRFBXFGkWJNCFjdzWFbu1/ik=";
-   };
- 
--  # make build reproducible, note CMAKE_HOST_SYSTEM a read-only internal variable
-+  # make build reproducible, note CMAKE_HOST_SYSTEM is a read-only internal variable
-   # and we cannot override it via CMAKE variables
-   postPatch = ''
-     substituteInPlace src/H5build_settings.cmake.c.in src/libhdf5.settings.in \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506801`
+Commit: [`475179baadf4c9847612cfb76a79d181ba4def46`](https://github.com/NixOS/nixpkgs/commit/475179baadf4c9847612cfb76a79d181ba4def46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/475179baadf4c9847612cfb76a79d181ba4def46..pull/506801/head))
+Merge: [`90de2e2bc55b24d8aed9d63f991d226bc575be59`](https://github.com/NixOS/nixpkgs/commit/90de2e2bc55b24d8aed9d63f991d226bc575be59)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23990669137
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyfreshr
+- python313Packages.pyfreshr.dist
+- python314Packages.pyfreshr
+- python314Packages.pyfreshr.dist
+- tests.home-assistant-component-tests.freshr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyfreshr
+- python313Packages.pyfreshr.dist
+- python314Packages.pyfreshr
+- python314Packages.pyfreshr.dist
+- tests.home-assistant-component-tests.freshr
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyfreshr
+- python313Packages.pyfreshr.dist
+- python314Packages.pyfreshr
+- python314Packages.pyfreshr.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyfreshr
+- python313Packages.pyfreshr.dist
+- python314Packages.pyfreshr
+- python314Packages.pyfreshr.dist
