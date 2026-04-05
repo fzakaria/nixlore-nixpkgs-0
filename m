@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-meltdown-checker: 0.46-unstable-2024-08-04 -> 26.21.0401891
-Date: Sun, 05 Apr 2026 01:14:42 +0000
-Message-ID: <506169.merged.1775351682@nixpkgs.nixlore.dev>
-In-Reply-To: <506169@nixpkgs.nixlore.dev>
-References: <506169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premid: drop
+Date: Sun, 05 Apr 2026 01:21:30 +0000
+Message-ID: <506529.merged.1775352090@nixpkgs.nixlore.dev>
+In-Reply-To: <506529@nixpkgs.nixlore.dev>
+References: <506529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506529
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0e90e9a5595831c2c512d38e18dd1fabd320895.
+Merged into master as 49df829f9b1a8089a3c44e097ef5ba6f3c0f18e6.
