@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-oss: 2.28.0 -> 2.28.1
-Date: Sun, 05 Apr 2026 19:11:21 +0000
-Message-ID: <506998.c4189376539@nixpkgs.nixlore.dev>
-In-Reply-To: <506998@nixpkgs.nixlore.dev>
-References: <506998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfdeck: init at 0.3.0
+Date: Sun, 05 Apr 2026 19:12:03 +0000
+Message-ID: <507022.rc3037240546@nixpkgs.nixlore.dev>
+In-Reply-To: <507022.rc3037235350@nixpkgs.nixlore.dev>
+References: <507022@nixpkgs.nixlore.dev> <507022.rc3037235350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506998#issuecomment-4189376539
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507022#discussion_r3037240546
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/pe/perfmon/package.nix b/pkgs/by-name/pe/perfmon/package.nix
+
+yep my bad I forgot about it, thanks :)
