@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] prometheus-node-exporter: 1.10.2 -> 1.11.0 (#506709)
-Date: Sun, 05 Apr 2026 17:00:14 +0000
-Message-ID: <506999.patch.7974b77a3aa1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_nixos/limine:_show_config.system.nixos.distroNa?= =?utf-8?q?me_value_in_menu_(#506=E2=80=A6?=
+Date: Sun, 05 Apr 2026 17:00:15 +0000
+Message-ID: <506999.patch.7da10cc7436e@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/7974b77a3aa1428f5ebdad96b71db9659adff3b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/7da10cc7436e7d5fad366f73d979997f4b8153d4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7974b77a3aa1428f5ebdad96b71db9659adff3b2 is a merge and has no patch of its own.]
+[nixlore: commit 7da10cc7436e7d5fad366f73d979997f4b8153d4 is a merge and has no patch of its own.]
