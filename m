@@ -1,51 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mediafile: migrate to finalAttrs
-Date: Sun, 05 Apr 2026 20:15:38 +0000
-Message-ID: <507049.patch.c7af90de5882@nixpkgs.nixlore.dev>
-In-Reply-To: <507049@nixpkgs.nixlore.dev>
-References: <507049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vscode-extensions.ms-dotnettools.{csharp,csdevkit}: update and drop GGG as maintainer
+Date: Sun, 05 Apr 2026 20:15:40 +0000
+Message-ID: <507050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507049/commits/c7af90de58826b78ce090095ae48577a2e4e5a94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507050
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mediafile/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Updates both C# and C# DevKit extensions.
 
-diff --git a/pkgs/development/python-modules/mediafile/default.nix b/pkgs/development/python-modules/mediafile/default.nix
-index 8713f8eaf778..480141933fc0 100644
---- a/pkgs/development/python-modules/mediafile/default.nix
-+++ b/pkgs/development/python-modules/mediafile/default.nix
-@@ -8,7 +8,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mediafile";
-   version = "0.16.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "beetbox";
-     repo = "mediafile";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-GKEm2LKR3F9uy3FdhvpLPE9Auca8+40Zp53yaLk45XE=";
-   };
- 
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python interface to the metadata tags for many audio file formats";
-     homepage = "https://github.com/beetbox/mediafile";
--    changelog = "https://github.com/beetbox/mediafile/releases/tag/${src.tag}";
-+    changelog = "https://github.com/beetbox/mediafile/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ lovesegfault ];
-   };
--}
-+})
+Also drop myself as maintainer because I do not have the capability to remain as a maintainer of these packages anymore.
+
+Closes #462967 and closes #470604.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507050
+base-commit: 66655121d418a5d891ca3fa47b95f4c58af4240c
