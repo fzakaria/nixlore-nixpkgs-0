@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shader-slang: 2026.5.1 -> 2026.5.2
-Date: Sun, 05 Apr 2026 06:25:22 +0000
-Message-ID: <506878.patch.4ae72ba2fefd@nixpkgs.nixlore.dev>
-In-Reply-To: <506878@nixpkgs.nixlore.dev>
-References: <506878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
+Date: Sun, 05 Apr 2026 06:25:49 +0000
+Message-ID: <506869.rc3036481825@nixpkgs.nixlore.dev>
+In-Reply-To: <506869.rc3036450162@nixpkgs.nixlore.dev>
+References: <506869@nixpkgs.nixlore.dev> <506869.rc3036450162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506878/commits/4ae72ba2fefdc4546432b053a595a4f5d1b24ffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#discussion_r3036481825
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shader-slang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gn/gnparser/package.nix b/pkgs/by-name/gn/gnparser/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/gnames/gnparser/ent/version.Version=${version}"
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index a3a1b85b18b7..88aaebb9c168 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shader-slang";
--  version = "2026.5.1";
-+  version = "2026.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "shader-slang";
-     repo = "slang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PJVeuFxgwV72Obb9/JCwdLpdQYUu8oQZKzzn+4GcowE=";
-+    hash = "sha256-kx1g7GrUX8ZPg/HGS6SpRYat/YLTJejxCM2UgcUkDgo=";
-     fetchSubmodules = true;
-   };
- 
+Let me double-check. In the case of `gnfinder` (#506865) it is because the tests rely on some test data that wasn't in the repo, but at least it deserves a comment then.
