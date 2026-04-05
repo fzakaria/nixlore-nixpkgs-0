@@ -1,15 +1,40 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] hayagriva: add trespaul as maintainer (#502492)
-Date: Sun, 05 Apr 2026 16:59:16 +0000
-Message-ID: <506999.patch.b04d30a47bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] simplex-chat-desktop: 6.4.10 -> 6.4.11
+Date: Sun, 05 Apr 2026 16:59:17 +0000
+Message-ID: <506999.patch.e939ee8d5086@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/b04d30a47bd14e8dc8ef90c3934ae88c24081109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/e939ee8d508639a65b0839c25a592a23040bc645
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b04d30a47bd14e8dc8ef90c3934ae88c24081109 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+index 884314d38dcf..6ef16071d7a8 100644
+--- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -8,7 +8,7 @@
+ 
+ let
+   pname = "simplex-chat-desktop";
+-  version = "6.4.10";
++  version = "6.4.11";
+ 
+   sources = {
+     "aarch64-linux" = fetchurl {
+@@ -17,7 +17,7 @@ let
+     };
+     "x86_64-linux" = fetchurl {
+       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+-      hash = "sha256-HueMU1cCOspIsDg4hC9ebMbIvkOtZGiSktB1VSMGgT8=";
++      hash = "sha256-0b88H6eMYO+EgRnWzd9x/MUCr7CE/AHDZnKILQJS1DQ=";
+     };
+   };
+ 
