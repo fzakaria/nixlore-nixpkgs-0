@@ -1,27 +1,24 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
-Date: Sun, 05 Apr 2026 19:40:26 +0000
-Message-ID: <507021.rc3037269179@nixpkgs.nixlore.dev>
-In-Reply-To: <507021.rc3037257968@nixpkgs.nixlore.dev>
-References: <507021@nixpkgs.nixlore.dev> <507021.rc3037257968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] dash: 0.5.13.1 -> 0.5.13.2
+Date: Sun, 05 Apr 2026 19:41:47 +0000
+Message-ID: <507042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#discussion_r3037269179
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buttplug-lite/package.nix b/pkgs/by-name/bu/buttplug-lite/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  buildInputs = [
-> +    libX11
-> +    libGL
-> +    libxcb
-> +    libxkbcommon
-> +    dbus.dev
-> +    udev.dev
-> +    openssl.dev
+Bot-based backport to `staging-25.11`, triggered by a label in #501929.
 
-Yup, works without. Earlier i tried that as well but it failed, but that might have been because of something else
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507042
+base-commit: cb537d36e697f57e64ed67ea7850eee087634b1d
