@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rsshub: init module
-Date: Sun, 05 Apr 2026 03:47:10 +0000
-Message-ID: <495256.c4188208610@nixpkgs.nixlore.dev>
-In-Reply-To: <495256@nixpkgs.nixlore.dev>
-References: <495256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.20 -> 0.5.22
+Date: Sun, 05 Apr 2026 08:59:33 +0000
+Message-ID: <495418.c4188564323@nixpkgs.nixlore.dev>
+In-Reply-To: <495418@nixpkgs.nixlore.dev>
+References: <495418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#issuecomment-4188208610
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495418#issuecomment-4188564323
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase on master, and try to pass ci.
+any updates?
