@@ -1,33 +1,71 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] make-derivation: remove no longer valid comment
-Date: Sun, 05 Apr 2026 00:02:45 +0000
-Message-ID: <506793.patch.d6d58a85e1bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] lib/customisation: reduce // merges in extendDerivation
+Date: Sun, 05 Apr 2026 00:02:46 +0000
+Message-ID: <506793.patch.20b7f2410bd1@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/d6d58a85e1bf786da503abab9c7a0e5f5c50f982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/20b7f2410bd1ee9bc1f654262da601985f623567
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment claimed configureFlags is "sometimes a string, sometimes
-null, and sometimes a list" — the normalization it referenced was
-removed long ago; configureFlags is always a list now.
----
- pkgs/stdenv/generic/make-derivation.nix | 1 -
- 1 file changed, 1 deletion(-)
+Fold the 'all' attribute into the listToAttrs call alongside the outputs, so commonAttrs builds from drv // listToAttrs(...) // passthru // { drvPath; outPath; } instead of four separate merges with a standalone 'all' attrset.
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index e1680f07cfa4..0f3bc38352ab 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -702,7 +702,6 @@ let
-           propagatedBuildInputs = propagatedHostTargetOutputs;
-           depsTargetTargetPropagated = propagatedTargetTargetOutputs;
+Also convert remaining optionalAttrs to nullable attr names in extendDerivation, overrideDerivation, and makeOverridable.
+
+Per-derivation // merges drop from 4 to 3.
+---
+ lib/customisation.nix | 30 ++++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index e9e88aff7cb5..5db9275aadc7 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -401,7 +401,25 @@ rec {
+     condition: passthru: drv:
+     let
+       commonAttrs =
+-        drv // (listToAttrs outputsList) // { all = map (x: x.value) outputsList; } // passthru;
++        drv
++        // listToAttrs (
++          outputsList
++          ++ [
++            {
++              name = "all";
++              value = map (x: x.value) outputsList;
++            }
++          ]
++        )
++        // passthru
++        // {
++          drvPath =
++            assert condition;
++            drv.drvPath;
++          outPath =
++            assert condition;
++            drv.outPath;
++        };
  
--          # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
-           configureFlags =
-             configureFlags
-             ++ (
+       outputsList = map (outputName: {
+         name = outputName;
+@@ -423,15 +441,7 @@ rec {
+         };
+       }) (drv.outputs or [ "out" ]);
+     in
+-    commonAttrs
+-    // {
+-      drvPath =
+-        assert condition;
+-        drv.drvPath;
+-      outPath =
+-        assert condition;
+-        drv.outPath;
+-    };
++    commonAttrs;
+ 
+   /**
+     Strip a derivation of all non-essential attributes, returning
