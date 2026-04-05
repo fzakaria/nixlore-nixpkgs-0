@@ -1,13 +1,13 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.5
-Date: Sun, 05 Apr 2026 15:22:15 +0000
-Message-ID: <501635.rc3036985807@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 15:24:36 +0000
+Message-ID: <501635.rc3036988304@nixpkgs.nixlore.dev>
 In-Reply-To: <501635.rc3036893829@nixpkgs.nixlore.dev>
 References: <501635@nixpkgs.nixlore.dev> <501635.rc3036893829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501635#discussion_r3036985807
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501635#discussion_r3036988304
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cat > $out/bin/pince << 'EOF'
 
-I do use git but it is more work than a string replace that will always work.
+I re-checked the replacement you have, and for the APPDIR replacement it does look like just replacing all occurrence is a better approach (as we're basically doing a semantics replacement, not some logic change).
 
-I've guarded them with a check for the replacement count so if it changes too much the build will fail.
-
-Is there another way we can allow for automatic updates without manual intervention?
+Perhaps just remove the guards and just replace all occurrence instead?
