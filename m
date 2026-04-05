@@ -1,56 +1,56 @@
 From: "Nikita Rudenko" <rudenkornk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.fluoromachine-nvim: init at 0-unstable-2025-10-21
-Date: Sun, 05 Apr 2026 13:55:46 +0000
-Message-ID: <506953.patch.8b4b15baf6db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.nvim-ansible: init at 0-unstable-2026-02-09
+Date: Sun, 05 Apr 2026 13:55:47 +0000
+Message-ID: <506953.patch.d8045bafe8a9@nixpkgs.nixlore.dev>
 In-Reply-To: <506953@nixpkgs.nixlore.dev>
 References: <506953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506953/commits/8b4b15baf6db349cd7433c18a27d0cb32c21b23a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506953/commits/d8045bafe8a9f6577a4ddec958197ced83b803d0
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxmx03/fluoromachine.nvim
+https://github.com/mfussenegger/nvim-ansible
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
  .../editors/vim/plugins/vim-plugin-names            |  1 +
  2 files changed, 14 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 87adc951a5ca..7753f9132a75 100644
+index 7753f9132a75..f6551842a2eb 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5500,6 +5500,19 @@ final: prev: {
+@@ -11006,6 +11006,19 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  fluoromachine-nvim = buildVimPlugin {
-+    pname = "fluoromachine.nvim";
-+    version = "0-unstable-2025-10-21";
++  nvim-ansible = buildVimPlugin {
++    pname = "nvim-ansible";
++    version = "0-unstable-2026-02-09";
 +    src = fetchFromGitHub {
-+      owner = "maxmx03";
-+      repo = "fluoromachine.nvim";
-+      rev = "a279f667168e742df059caf1f1f4daf1de24f4f8";
-+      hash = "sha256-alZBQYmo9jrsKYTL7dnObaP2op4SMQQRiEZBdhxUZiI=";
++      owner = "mfussenegger";
++      repo = "nvim-ansible";
++      rev = "c7f595d568b588942d4d0c37b5cd6cae3764a148";
++      hash = "sha256-Ykp610LPF0tWidHM16UqeaU8sJxcr5OXJdHkjWCYUTU=";
 +    };
-+    meta.homepage = "https://github.com/maxmx03/fluoromachine.nvim/";
++    meta.homepage = "https://github.com/mfussenegger/nvim-ansible/";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   flutter-tools-nvim = buildVimPlugin {
-     pname = "flutter-tools.nvim";
-     version = "2.2.0-unstable-2026-01-14";
+   nvim-autopairs = buildVimPlugin {
+     pname = "nvim-autopairs";
+     version = "0.10.0-unstable-2026-01-30";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index d7ef9e330bda..554d9261256e 100644
+index 554d9261256e..7f4357682ce8 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -421,6 +421,7 @@ https://github.com/liangxianzhe/floating-input.nvim/,HEAD,
- https://github.com/floobits/floobits-neovim/,,
- https://github.com/0xstepit/flow.nvim/,HEAD,
- https://github.com/projectfluent/fluent.vim/,HEAD,
-+https://github.com/maxmx03/fluoromachine.nvim/,HEAD,
- https://github.com/nvim-flutter/flutter-tools.nvim/,HEAD,
- https://github.com/nvim-focus/focus.nvim/,HEAD,
- https://github.com/anuvyklack/fold-preview.nvim/,HEAD,
+@@ -843,6 +843,7 @@ https://github.com/nacro90/numb.nvim/,,
+ https://github.com/nvchad/nvchad/,HEAD,
+ https://github.com/nvchad/ui/,HEAD,nvchad-ui
+ https://github.com/ChristianChiarulli/nvcode-color-schemes.vim/,,
++https://github.com/mfussenegger/nvim-ansible/,HEAD,
+ https://github.com/AckslD/nvim-FeMaco.lua/,HEAD,
+ https://github.com/nathanmsmith/nvim-ale-diagnostic/,,
+ https://github.com/windwp/nvim-autopairs/,,
