@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: "systemmonitor" broken, psutil version mismatch
-Date: Sat, 04 Apr 2026 19:06:40 +0000
-Message-ID: <496133.closed.1775329600@nixpkgs.nixlore.dev>
-In-Reply-To: <496133@nixpkgs.nixlore.dev>
-References: <496133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premid: move icon to spec-compliant location
+Date: Sun, 05 Apr 2026 01:21:32 +0000
+Message-ID: <496408.closed.1775352092@nixpkgs.nixlore.dev>
+In-Reply-To: <496408@nixpkgs.nixlore.dev>
+References: <496408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496408
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
