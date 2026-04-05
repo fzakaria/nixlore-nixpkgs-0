@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nominatim-api: 5.2.0 -> 5.3.0
-Date: Sun, 05 Apr 2026 16:46:20 +0000
-Message-ID: <506951.r4059640068@nixpkgs.nixlore.dev>
-In-Reply-To: <506951@nixpkgs.nixlore.dev>
-References: <506951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Sun, 05 Apr 2026 16:47:16 +0000
+Message-ID: <506992.c4189175254@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506951#pullrequestreview-4059640068
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4189175254
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6690
