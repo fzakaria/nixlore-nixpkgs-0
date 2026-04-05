@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-03-23 -> latest-unstable-2026-03-27
-Date: Sun, 05 Apr 2026 10:16:48 +0000
-Message-ID: <506575.merged.1775384208@nixpkgs.nixlore.dev>
-In-Reply-To: <506575@nixpkgs.nixlore.dev>
-References: <506575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: 1.4.5.5 -> 1.4.5.6
+Date: Sun, 05 Apr 2026 10:19:33 +0000
+Message-ID: <506608.merged.1775384373@nixpkgs.nixlore.dev>
+In-Reply-To: <506608@nixpkgs.nixlore.dev>
+References: <506608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506575
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506608
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cee243e36d25822bd5371267abb276d3b702a201.
+Merged into master as eae07e1ee2611bdaf1d30644436b7f470cc6591b.
