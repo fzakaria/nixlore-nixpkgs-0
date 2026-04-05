@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.kdeconnect: bluetooth configuration incomplete
-Date: Sun, 05 Apr 2026 15:05:01 +0000
-Message-ID: <479507.c4189025823@nixpkgs.nixlore.dev>
-In-Reply-To: <479507@nixpkgs.nixlore.dev>
-References: <479507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: 1.1.14 -> 1.1.16
+Date: Sun, 05 Apr 2026 20:07:16 +0000
+Message-ID: <479340.c4189452307@nixpkgs.nixlore.dev>
+In-Reply-To: <479340@nixpkgs.nixlore.dev>
+References: <479340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479507#issuecomment-4189025823
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479340#issuecomment-4189452307
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also recommend using unstable for this, as KDE Connect's Bluetooth implementation has been substantially reworked.
+Fishy
+```
+error: builder for '/nix/store/j5bviz93swz5q1cm6v02lh4fwky71y69-rustdesk-server-1.1.15-test-version.drv' failed with exit code 1;
+       last 3 log lines:
+       > Version string '1.1.15' not found!
+       > The output was:
+       > hbbr 1.1.14
+       For full logs, run 'nix log /nix/store/j5bviz93swz5q1cm6v02lh4fwky71y69-rustdesk-server-1.1.15-test-version.drv'.
+```
