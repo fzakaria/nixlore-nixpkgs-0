@@ -1,49 +1,31 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] fix threadsafe build
-Date: Sun, 05 Apr 2026 00:29:33 +0000
-Message-ID: <506802.patch.9225ce698551@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] DEFAULT_API_VERSION -> HDF5_DEFAULT_API_VERSION
+Date: Sun, 05 Apr 2026 00:29:34 +0000
+Message-ID: <506802.patch.936051a7608c@nixpkgs.nixlore.dev>
 In-Reply-To: <506802@nixpkgs.nixlore.dev>
 References: <506802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/9225ce698551c44eb96d4a8b67f79e0a1c18c7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/936051a7608c18dc28b9c978edc4a126ef67a39f
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5_2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/hd/hdf5_2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 0dca5ef41490..51b58874ca7a 100644
+index 51b58874ca7a..985e732de818 100644
 --- a/pkgs/by-name/hd/hdf5_2/package.nix
 +++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -11,7 +11,7 @@
-   jdk,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   enableStatic ? stdenv.hostPlatform.isStatic,
--  cppSupport ? true,
-+  cppSupport ? !(mpiSupport || threadsafe),
-   fortranSupport ? false,
-   mpiSupport ? false,
-   javaSupport ? false,
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "HDF5_BUILD_WITH_INSTALL_NAME" stdenv.hostPlatform.isDarwin)
-     (lib.cmakeBool "HDF5_BUILD_CPP_LIB" cppSupport)
-     (lib.cmakeBool "HDF5_BUILD_FORTRAN" fortranSupport)
--    (lib.cmakeBool "HDF5_BUILD_HL_LIB" !threadsafe)
-+    (lib.cmakeBool "HDF5_BUILD_HL_LIB" (!threadsafe))
-     (lib.cmakeBool "HDF5_BUILD_JAVA" javaSupport)
-     (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" true)
-     (lib.cmakeBool "HDF5_ENABLE_ZLIB_SUPPORT" true)
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "HDF5_ENABLE_PARALLEL" mpiSupport)
      (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
      (lib.cmakeBool "HDF5_ALLOW_UNSUPPORTED" allowUnsupported)
-     (lib.cmakeFeature "DEFAULT_API_VERSION" apiVersion)
--    (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "dev"}/lib/cmake/hdf5")
-+    (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "out"}/lib/cmake/hdf5")
+-    (lib.cmakeFeature "DEFAULT_API_VERSION" apiVersion)
++    (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion)
+     (lib.cmakeFeature "HDF5_INSTALL_CMAKE_DIR" "${placeholder "out"}/lib/cmake/hdf5")
    ];
  
-   postInstall = ''
