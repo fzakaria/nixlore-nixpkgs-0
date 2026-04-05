@@ -1,15 +1,32 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/test/check-by-name: remove
-Date: Sun, 05 Apr 2026 01:00:22 +0000
-Message-ID: <506799.merged.1775350822@nixpkgs.nixlore.dev>
-In-Reply-To: <506799@nixpkgs.nixlore.dev>
-References: <506799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.4.27 -> 0.4.29
+Date: Sun, 05 Apr 2026 01:01:08 +0000
+Message-ID: <506765.c4188029910@nixpkgs.nixlore.dev>
+In-Reply-To: <506765@nixpkgs.nixlore.dev>
+References: <506765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506799
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506765#issuecomment-4188029910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9341c707a0f78d80c73e1b403d98d728eda607ac.
+@SchahinRohani wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: SchahinRohani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchahinRohani is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
