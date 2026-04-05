@@ -1,27 +1,23 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnfinder: init at 1.1.6
-Date: Sun, 05 Apr 2026 04:29:09 +0000
-Message-ID: <506865.c4188252524@nixpkgs.nixlore.dev>
-In-Reply-To: <506865@nixpkgs.nixlore.dev>
-References: <506865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: enable fortify when using clang
+Date: Sun, 05 Apr 2026 04:29:30 +0000
+Message-ID: <506853.rc3036390275@nixpkgs.nixlore.dev>
+In-Reply-To: <506853.rc3036366314@nixpkgs.nixlore.dev>
+References: <506853@nixpkgs.nixlore.dev> <506853.rc3036366314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506865#issuecomment-4188252524
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506853#discussion_r3036390275
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+> @@ -17,7 +17,7 @@
+>  }:
+>  
+>  let
+> -  common = callPackage ./common.nix { };
+> +  common = callPackage ./common.nix { inherit stdenv; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506865`
-Commit: `9e8453d339fa54ac6337fac1c02617f8b9db5da7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnfinder
+What else would you propose passing? `stdenv.cc` is the compiler we're building with so I figured that this was the simplest way to test which compiler it is.
