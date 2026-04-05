@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shark: fix after boost upgrade
-Date: Sun, 05 Apr 2026 13:10:03 +0000
-Message-ID: <502060.merged.1775394603@nixpkgs.nixlore.dev>
-In-Reply-To: <502060@nixpkgs.nixlore.dev>
-References: <502060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bupc: 2020.12.0 -> 2022.10.0
+Date: Sun, 05 Apr 2026 15:14:11 +0000
+Message-ID: <502354.merged.1775402051@nixpkgs.nixlore.dev>
+In-Reply-To: <502354@nixpkgs.nixlore.dev>
+References: <502354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502060
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502354
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce6243d17db003b1b151d74ae68fc1b08f158469.
+Merged into master as 7d8e67a2ff18e382ede5a0f7d3a6ec1c769bba67.
