@@ -1,27 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Sun, 05 Apr 2026 20:39:12 +0000
-Message-ID: <506150.rc3037328205@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 20:39:53 +0000
+Message-ID: <506150.r4059819777@nixpkgs.nixlore.dev>
+In-Reply-To: <506150@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3037328205
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4059819777
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    };
-> +    x86_64-linux = {
-> +      platform = "glnxa64";
-> +      hash = "sha256-lsCa2xT0mXUGunNcs2PsE04ItOOybxlQhmNuKa/qs6M=";
-> +    };
-> +  };
-> +
-> +  platformInfo = sources.${stdenv.hostPlatform.system};
+Hi @yzhou216, I've done a lot of research and experiments lately and have uploaded what I've come up with.
 
-This seems to be over complicating things, why not just index sources directly as how I previously suggested?
+I would be happy if you could still review my PR.
+
+Please refer to the updated description and the individual commits.
+I split the work into two commits, so it is easier to see the standard macOS way and what is different on Linux (NixOS)
