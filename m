@@ -1,66 +1,63 @@
-From: "Myzel394" <myzel394.xyllian@pm.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-usage-tracker: init at 3.0.3
-Date: Sun, 05 Apr 2026 18:25:25 +0000
-Message-ID: <507019.patch.d02b02af527e@nixpkgs.nixlore.dev>
-In-Reply-To: <507019@nixpkgs.nixlore.dev>
-References: <507019@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=EF=BB=BFhome-assistant.tests.components.conver?= =?utf-8?q?sation:_re-enable_test=5Ferror=5Fno=5Fdevice=5Fon=5Ffloor?=
+Date: Sun, 05 Apr 2026 18:29:42 +0000
+Message-ID: <507016.c4189319114@nixpkgs.nixlore.dev>
+In-Reply-To: <507016@nixpkgs.nixlore.dev>
+References: <507016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507019/commits/d02b02af527ec8877340e8a20e3dd387d3617d87
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507016#issuecomment-4189319114
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cl/claude-usage-tracker/package.nix       | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/cl/claude-usage-tracker/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/claude-usage-tracker/package.nix b/pkgs/by-name/cl/claude-usage-tracker/package.nix
-new file mode 100644
-index 000000000000..2b93aa10a29d
---- /dev/null
-+++ b/pkgs/by-name/cl/claude-usage-tracker/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "claude-usage-tracker";
-+  version = "3.0.3";
-+
-+  src = fetchzip {
-+    url = "https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/download/v${finalAttrs.version}/Claude-Usage.zip";
-+    hash = "sha256-Yc4SukriyiLI/8U+rdhc3Jh/mD2V/0EF57rsVV0J3s4=";
-+    stripRoot = false;
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r "Claude Usage.app" $out/Applications/
-+
-+    runHook postInstall
-+  '';
-+
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Native macOS menu bar app for tracking Claude AI usage limits in real-time. Built with Swift/SwiftUI.";
-+    homepage = "https://github.com/hamed-elfayome/Claude-Usage-Tracker";
-+    changelog = "https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/tag/v${finalAttrs.version}";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [ "aarch64-darwin" ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ myzel394 ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507016`
+Commit: [`96256d4b9d569b22cae21c3eb329568d5eda3d40`](https://github.com/NixOS/nixpkgs/commit/96256d4b9d569b22cae21c3eb329568d5eda3d40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96256d4b9d569b22cae21c3eb329568d5eda3d40..pull/507016/head))
+Merge: [`285b33557e62126cb83566d932fe61fe0109fc44`](https://github.com/NixOS/nixpkgs/commit/285b33557e62126cb83566d932fe61fe0109fc44)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/24007635836
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.home-assistant-component-tests.conversation
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-component-tests.conversation
+
+---
+
+Error logs: `aarch64-linux`
+
+tests.home-assistant-component-tests.conversation
+<pre>2026-04-05 18:28:12.195 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded http from homeassistant.components.http
+2026-04-05 18:28:12.196 INFO     MainThread homeassistant.setup:setup.py:393 Setting up http
+2026-04-05 18:28:12.196 WARNING  MainThread aiohttp_fast_zlib:__init__.py:55 zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
+2026-04-05 18:28:12.206 INFO     MainThread homeassistant.setup:setup.py:393 Setting up intent
+2026-04-05 18:28:12.207 INFO     MainThread homeassistant.setup:setup.py:393 Setting up conversation
+=============================== warnings summary ===============================
+homeassistant/runner.py:176
+  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
+    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
+
+tests/conftest.py:154
+  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------- snapshot report summary ----------------------------
+69 snapshots passed.
+=========================== short test summary info ============================
+FAILED tests/components/conversation/test_default_agent.py::test_error_no_device_on_floor - AssertionError: assert &#x27;Sorry, I am ... ground floor&#x27; == &#x27;Sorry, I am ... g...
+================== 1 failed, 213 passed, 2 warnings in 51.67s ==================</pre>
