@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexbor: 2.7.0 -> 3.0.0
-Date: Sun, 05 Apr 2026 11:34:15 +0000
-Message-ID: <506922.merged.1775388855@nixpkgs.nixlore.dev>
-In-Reply-To: <506922@nixpkgs.nixlore.dev>
-References: <506922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: switch to binary distribution from GCS
+Date: Sun, 05 Apr 2026 11:37:07 +0000
+Message-ID: <506671.r4059395256@nixpkgs.nixlore.dev>
+In-Reply-To: <506671@nixpkgs.nixlore.dev>
+References: <506671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506922
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506671#pullrequestreview-4059395256
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bff3b7708df7a9bae8fb0e7dc032cbece5cf6fcd.
+I cherry-picked this change onto nixos-unstable and confirmed it works for me there. I also verified that the GCS URL is the one I see in e.g. `curl -fsSL https://claude.ai/install.sh | grep ^GCS_BUCKET=`
