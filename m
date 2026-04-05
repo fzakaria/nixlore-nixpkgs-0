@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soapysdr-sdrplay: add darwin support
-Date: Sun, 05 Apr 2026 03:50:20 +0000
-Message-ID: <446040.merged.1775361020@nixpkgs.nixlore.dev>
-In-Reply-To: <446040@nixpkgs.nixlore.dev>
-References: <446040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libetonyek: 0.1.12 -> 0.1.13
+Date: Sun, 05 Apr 2026 06:49:28 +0000
+Message-ID: <445822.closed.1775371768@nixpkgs.nixlore.dev>
+In-Reply-To: <445822@nixpkgs.nixlore.dev>
+References: <445822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446040
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445822
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cee7736df2aacf579a7702f90557718132272db6.
+Closed without merging.
