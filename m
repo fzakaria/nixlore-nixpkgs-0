@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] easyeffects: 8.0.9 -> 8.1.2
-Date: Sun, 05 Apr 2026 16:56:17 +0000
-Message-ID: <500413.merged.1775408177@nixpkgs.nixlore.dev>
-In-Reply-To: <500413@nixpkgs.nixlore.dev>
-References: <500413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raysession: 0.14.4 -> 0.18.0
+Date: Sun, 05 Apr 2026 19:03:00 +0000
+Message-ID: <500079.rc3037231342@nixpkgs.nixlore.dev>
+In-Reply-To: <500079.patch.ab0a9d6619be@nixpkgs.nixlore.dev>
+References: <500079@nixpkgs.nixlore.dev> <500079.patch.ab0a9d6619be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500079#discussion_r3037231342
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as bdb47b127f865fcf2bd5aa8a853033983ad07181.
+> diff --git a/pkgs/by-name/ra/raysession/package.nix b/pkgs/by-name/ra/raysession/package.nix
+> @@ -1,58 +1,78 @@
+> [...]
+>    postPatch = ''
+>      # Fix installation path of xdg schemas.
+> -    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
+> -    # Do not wrap an importable module with a shell script.
+> +    substituteInPlace Makefile --replace-fail '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
+> +    # Fix a shebang typo
+> +    substituteInPlace src/bin/conf_testou.py \
+> +      --replace-fail '#!/usr/bin env' '#!/usr/bin/env'
+
+You should upstream this as well
