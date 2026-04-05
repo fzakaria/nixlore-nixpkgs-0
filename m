@@ -1,50 +1,87 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] bintools-wrapper: replace // optionalAttrs with nullable attr names
-Date: Sun, 05 Apr 2026 00:02:49 +0000
-Message-ID: <506793.patch.ce3c5727ee52@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] top-level/stage: replace // optionalAttrs with nullable attr names
+Date: Sun, 05 Apr 2026 00:02:50 +0000
+Message-ID: <506793.patch.702420055d73@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/ce3c5727ee5268e3aa0e574d2fbc2a579a358f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/702420055d73abe212e13be26b3b191997613426
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same pattern as cc-wrapper: inline mapAttrs+optionalString for Darwin
-env vars and replace optionalAttrs for fallback_sdk.
+Convert 2 optionalAttrs: Darwin extraBuildInputs in stdenvNoCC
+override, and !isSupported stdenv override in pkgsi686Linux.
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ pkgs/top-level/stage.nix | 47 +++++++++++++++++-----------------------
+ 1 file changed, 20 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index b97eb905bd31..1a9ce996c0dd 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -468,19 +468,14 @@ stdenvNoCC.mkDerivation {
-       libc_lib
-       ;
-     default_hardening_flags_str = toString defaultHardeningFlags;
--  }
--  // lib.mapAttrs (_: lib.optionalString targetPlatform.isDarwin) {
-     # These will become empty strings when not targeting Darwin.
--    inherit (targetPlatform)
--      darwinPlatform
--      darwinSdkVersion
--      darwinMinVersion
--      darwinMinVersionVariable
--      ;
--  }
--  // lib.optionalAttrs (stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null) {
-+    darwinPlatform = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinPlatform;
-+    darwinSdkVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinSdkVersion;
-+    darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
-+    darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
-     # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
--    fallback_sdk = apple-sdk.__spliced.buildTarget or apple-sdk;
-+    ${if stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null then "fallback_sdk" else null} =
-+      apple-sdk.__spliced.buildTarget or apple-sdk;
-   };
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 048ab88854ed..ac56e93e344e 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -54,15 +54,13 @@ in
  
-   meta =
+   # `stdenv` without a C compiler. Passing in this helps avoid infinite
+   # recursions, and may eventually replace passing in the full stdenv.
+-  stdenvNoCC ? stdenv.override (
+-    {
+-      cc = null;
+-      hasCC = false;
+-    }
++  stdenvNoCC ? stdenv.override {
++    cc = null;
++    hasCC = false;
+     # Darwin doesn’t need an SDK in `stdenvNoCC`.  Dropping it shrinks the closure
+     # size down from ~1 GiB to ~83 MiB, which is a considerable reduction.
+-    // lib.optionalAttrs stdenv.hostPlatform.isDarwin { extraBuildInputs = [ ]; }
+-  ),
++    ${if stdenv.hostPlatform.isDarwin then "extraBuildInputs" else null} = [ ];
++  },
+ 
+   # This is used because stdenv replacement and the stdenvCross do benefit from
+   # the overridden configuration provided by the user, as opposed to the normal
+@@ -218,26 +216,21 @@ let
+       if !config.allowAliases || isSupported then
+         nixpkgsFun {
+           overlays = [
+-            (
+-              self': super':
+-              {
+-                pkgsi686Linux = super';
+-              }
+-              // lib.optionalAttrs (!isSupported) {
+-                # Overrides pkgsi686Linux.stdenv.mkDerivation to produce only broken derivations,
+-                # when used on a non x86_64-linux platform in CI.
+-                # TODO: Remove this, once pkgsi686Linux can become a variant.
+-                stdenv = super'.stdenv // {
+-                  mkDerivation =
+-                    args:
+-                    (super'.stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
+-                      meta = prevAttrs.meta or { } // {
+-                        broken = true;
+-                      };
+-                    });
+-                };
+-              }
+-            )
++            (self': super': {
++              pkgsi686Linux = super';
++              # Overrides pkgsi686Linux.stdenv.mkDerivation to produce only broken derivations,
++              # when used on a non x86_64-linux platform in CI.
++              # TODO: Remove this, once pkgsi686Linux can become a variant.
++              ${if !isSupported then "stdenv" else null} = super'.stdenv // {
++                mkDerivation =
++                  args:
++                  (super'.stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
++                    meta = prevAttrs.meta or { } // {
++                      broken = true;
++                    };
++                  });
++              };
++            })
+           ]
+           ++ overlays;
+           ${if stdenv.hostPlatform == stdenv.buildPlatform then "localSystem" else "crossSystem"} = {
