@@ -1,13 +1,13 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird3: 3.2.0 -> 3.2.1
-Date: Sun, 05 Apr 2026 21:38:27 +0000
-Message-ID: <506448.c4189570611@nixpkgs.nixlore.dev>
-In-Reply-To: <506448@nixpkgs.nixlore.dev>
-References: <506448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.194.0 -> 3.198.0
+Date: Sun, 05 Apr 2026 21:39:59 +0000
+Message-ID: <506148.c4189572461@nixpkgs.nixlore.dev>
+In-Reply-To: <506148@nixpkgs.nixlore.dev>
+References: <506148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506448#issuecomment-4189570611
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506148#issuecomment-4189572461
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
