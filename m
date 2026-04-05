@@ -1,19 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-meltdown-checker: 0.46-unstable-2024-08-04 -> 26.21.0401891
-Date: Sun, 05 Apr 2026 14:17:25 +0000
-Message-ID: <506169.c4188957837@nixpkgs.nixlore.dev>
-In-Reply-To: <506169@nixpkgs.nixlore.dev>
-References: <506169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 1.0.18 -> 1.0.19
+Date: Sun, 05 Apr 2026 14:57:02 +0000
+Message-ID: <506484.c4189014342@nixpkgs.nixlore.dev>
+In-Reply-To: <506484@nixpkgs.nixlore.dev>
+References: <506484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506169#issuecomment-4188957837
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506484#issuecomment-4189014342
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't hardware.cpu.amd.updateMicrocode suffice?
-
-I already have it enabled, apparently linux-firmware usually contains outdated AMD microcode, and ucodenix uses a repository which provides latest versions extracted from various bioses.
-https://github.com/e-tho/ucodenix#why-would-i-need-this-if-amd-already-provides-microcodes-for-linux
-Or maybe this version of spectre-meltdown-checker has just broken detection for those few vulns that got detected on my pc, lol. I will try to verify later today if ucodenix fixes that.
+@NixOS/nixpkgs-merge-bot merge
