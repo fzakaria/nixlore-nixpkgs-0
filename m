@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
-Date: Sun, 05 Apr 2026 19:18:25 +0000
-Message-ID: <506869.rc3037246967@nixpkgs.nixlore.dev>
-In-Reply-To: <506869.patch.5e9b494b809c@nixpkgs.nixlore.dev>
-References: <506869@nixpkgs.nixlore.dev> <506869.patch.5e9b494b809c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.3.5 -> 3.3.6
+Date: Sun, 05 Apr 2026 19:18:35 +0000
+Message-ID: <506593.r4059761882@nixpkgs.nixlore.dev>
+In-Reply-To: <506593@nixpkgs.nixlore.dev>
+References: <506593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#discussion_r3037246967
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506593#pullrequestreview-4059761882
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnparser/package.nix b/pkgs/by-name/gn/gnparser/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
+Approved.
 
-obviously missing 
-```suggestion
-  fetchFromGitHub,
-  installShellFiles,
-```
-make sure to test things locally before pushing
+diff lgtm
+
+Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
