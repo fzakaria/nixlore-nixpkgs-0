@@ -1,84 +1,78 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.datafusion: 50.1.0 -> 52.3.0
-Date: Sun, 05 Apr 2026 10:34:02 +0000
-Message-ID: <506916.patch.2165757d2ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rerun: 0.30.2 -> 0.31.1
+Date: Sun, 05 Apr 2026 10:34:03 +0000
+Message-ID: <506916.patch.6633292a81a8@nixpkgs.nixlore.dev>
 In-Reply-To: <506916@nixpkgs.nixlore.dev>
 References: <506916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506916/commits/2165757d2ec786f91249e786cb06710c4f44e89f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506916/commits/6633292a81a8a6c83d8b54183e29a135d16d1ba1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apache/arrow-datafusion-python/compare/50.1.0...52.3.0
+Diff: https://github.com/rerun-io/rerun/compare/0.30.2...0.31.1
 
-Changelog: https://github.com/apache/arrow-datafusion-python/blob/52.3.0/CHANGELOG.md
+Changelog: https://github.com/rerun-io/rerun/blob/0.31.1/CHANGELOG.md
 ---
- .../python-modules/datafusion/default.nix     | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/re/rerun/package.nix                     | 6 +++---
+ pkgs/development/python-modules/rerun-sdk/default.nix | 3 +++
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index a9ca4e859d89..6118e3d8589f 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -16,29 +16,31 @@
-   typing-extensions,
- 
-   # tests
-+  arro3-core,
-+  nanoarrow,
-   numpy,
-   pytest-asyncio,
-   pytestCheckHook,
+diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+index ea99724ea891..7f65d118d985 100644
+--- a/pkgs/by-name/re/rerun/package.nix
++++ b/pkgs/by-name/re/rerun/package.nix
+@@ -35,7 +35,7 @@
  }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rerun";
+-  version = "0.30.2";
++  version = "0.31.1";
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "datafusion";
--  version = "50.1.0";
-+  version = "52.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     name = "datafusion-source";
-     owner = "apache";
--    repo = "arrow-datafusion-python";
--    tag = version;
-+    repo = "datafusion-python";
-+    tag = finalAttrs.version;
-     # Fetch arrow-testing and parquet-testing (tests assets)
-     fetchSubmodules = true;
--    hash = "sha256-+r3msFc9yu3aJBDRI66A/AIctCbLxfZB3Ur/raDV3x8=";
-+    hash = "sha256-kyJoG65XKSF+RElZlsdfVTZp/ufWiUw0YdCpQ8Qcg78=";
+   outputs = [
+     "out"
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "rerun-io";
+     repo = "rerun";
+     tag = finalAttrs.version;
+-    hash = "sha256-KDtDX7qt+wOJDUVkqjJQPFp2umH7vYja8WyYven5emM=";
++    hash = "sha256-NnjX7vtVPz1rquTFL7qgAcoZ96RnOy5r+nI/bA6p1Es=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname src version;
--    hash = "sha256-XJ2x/EtMZu/fdS6XB/IydMfHmlaxEWJ3XJPY73WoGqs=";
-+    inherit (finalAttrs) pname src version;
-+    hash = "sha256-7/YWJORUjhhZSLyyBT6NFD0RzARJ3SKd11gn4kJ7aYw=";
-   };
+   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
+   '';
  
-   nativeBuildInputs = with rustPlatform; [
-@@ -57,6 +59,8 @@ buildPythonPackage rec {
+-  cargoHash = "sha256-/VAPPz1KYy8kbNRyPq198x3uyX2/vbEqWJxY18+b7BI=";
++  cargoHash = "sha256-LoR/pTL1ZsBgVT4DBApiUtvbHIhsWhVg62T0hkSbCNo=";
+ 
+   cargoBuildFlags = [
+     "--package"
+diff --git a/pkgs/development/python-modules/rerun-sdk/default.nix b/pkgs/development/python-modules/rerun-sdk/default.nix
+index f5875901b576..0bae3f20b92c 100644
+--- a/pkgs/development/python-modules/rerun-sdk/default.nix
++++ b/pkgs/development/python-modules/rerun-sdk/default.nix
+@@ -102,17 +102,20 @@ buildPythonPackage {
+     "test_isolated_streams"
+     "test_send_dataframe_roundtrip"
+     "test_server_failed_table_creation_does_not_leak_entry"
++    "test_server_version_info"
+     "test_server_with_dataset_files"
+     "test_server_with_dataset_prefix"
+     "test_server_with_multiple_datasets"
+ 
+     # TypeError: 'Snapshot' object is not callable
++    "test_chunk_record_batch"
+     "test_schema_recording"
    ];
  
-   nativeCheckInputs = [
-+    arro3-core
-+    nanoarrow
-     numpy
-     pytest-asyncio
-     pytestCheckHook
-@@ -87,8 +91,8 @@ buildPythonPackage rec {
-       that uses Apache Arrow as its in-memory format.
-     '';
-     homepage = "https://arrow.apache.org/datafusion/";
--    changelog = "https://github.com/apache/arrow-datafusion-python/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/apache/datafusion-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = with lib.licenses; [ asl20 ];
-     maintainers = with lib.maintainers; [ cpcloud ];
-   };
--}
-+})
+   disabledTestPaths = [
+     # "fixture 'benchmark' not found"
+     "tests/python/log_benchmark/test_log_benchmark.py"
++    "tests/python/log_benchmark/test_micro_benchmark.py"
+ 
+     # ValueError: Failed to start Rerun server: Error loading RRD: couldn't decode "/build/source/tests/assets/rrd/dataset/file4.rrd"
+     "rerun_py/tests/e2e_redap_tests"
