@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: 1.2.0 -> 1.3.1
-Date: Sun, 05 Apr 2026 13:20:08 +0000
-Message-ID: <506938.r4059472115@nixpkgs.nixlore.dev>
-In-Reply-To: <506938@nixpkgs.nixlore.dev>
-References: <506938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: go: mention edge case that needs proxyVendor
+Date: Sun, 05 Apr 2026 13:20:13 +0000
+Message-ID: <506947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506938#pullrequestreview-4059472115
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506947
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closes #506926.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506947
+base-commit: dcf16cfea980406d674f193a0d0bdcff3d8cd464
