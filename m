@@ -1,15 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] serverpod_cli: 3.4.4 -> 3.4.5 (#506712)
-Date: Sun, 05 Apr 2026 16:58:50 +0000
-Message-ID: <506999.patch.16ddeae80c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pvz-portable-unwrapped: 0.1.19 -> 0.1.20
+Date: Sun, 05 Apr 2026 16:58:51 +0000
+Message-ID: <506999.patch.4cde62e1657a@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/16ddeae80c0419af162e1a676b12964183183ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/4cde62e1657a84f72c67eca4d987cfa510bfd594
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 16ddeae80c0419af162e1a676b12964183183ac2 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/pv/pvz-portable-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
+index 1b860fb96813..fb0d219f7bea 100644
+--- a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
++++ b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pvz-portable-unwrapped";
+-  version = "0.1.19";
++  version = "0.1.20";
+ 
+   src = fetchFromGitHub {
+     owner = "wszqkzqk";
+     repo = "PvZ-Portable";
+     tag = finalAttrs.version;
+-    hash = "sha256-G+otMVg/RYpRSEGSvMYocMyN27ixJW9w+bNXCU9Otl0=";
++    hash = "sha256-8E23G3x97E/J0MNomi5vvrua9+S2zzoTOtyVp4YsqO8=";
+   };
+ 
+   nativeBuildInputs = [
