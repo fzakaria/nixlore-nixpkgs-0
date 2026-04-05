@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.28.0 -> 2.28.1
-Date: Sun, 05 Apr 2026 19:54:35 +0000
-Message-ID: <507000.merged.1775418875@nixpkgs.nixlore.dev>
-In-Reply-To: <507000@nixpkgs.nixlore.dev>
-References: <507000@nixpkgs.nixlore.dev>
+Subject: Re: CI rebuild guard should use a blocking review
+Date: Sun, 05 Apr 2026 19:54:58 +0000
+Message-ID: <506642.c4189434995@nixpkgs.nixlore.dev>
+In-Reply-To: <506642@nixpkgs.nixlore.dev>
+References: <506642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507000
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506642#issuecomment-4189434995
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e94d4ee10e0d43a30f514e4c28171b41b677a2ea.
+To be honest the review dismissal flow is fiddly enough / enough clicks that I’m not sure it’s worse UX to only have to do it once rather than two or three times – at least if I regularly had to do the latter I think I’d get quite annoyed :) Though of course some degree of friction is intentional, and it’s probably not common to end up with multiple blocking reviews from CI anyway, so I’m ambivalent about how to do it ultimately.
