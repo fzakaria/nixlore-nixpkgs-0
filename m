@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2026.1.150.0 -> 2026.3.846.0
-Date: Sun, 05 Apr 2026 14:41:39 +0000
-Message-ID: <506958.merged.1775400099@nixpkgs.nixlore.dev>
-In-Reply-To: <506958@nixpkgs.nixlore.dev>
-References: <506958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: add darwin support
+Date: Sun, 05 Apr 2026 14:44:13 +0000
+Message-ID: <506962.c4188995789@nixpkgs.nixlore.dev>
+In-Reply-To: <506962@nixpkgs.nixlore.dev>
+References: <506962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506958
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506962#issuecomment-4188995789
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b5859ce4a2fe92d38387d92a9fb99c080433e1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506962`
+Commit: `4125a5cb58d77e9f5a4fa5bfe6593e86952e0b81`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dorion
