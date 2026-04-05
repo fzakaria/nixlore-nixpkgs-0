@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
-Date: Sun, 05 Apr 2026 18:38:04 +0000
-Message-ID: <504002.rc3037204843@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 18:44:38 +0000
+Message-ID: <504002.rc3037211727@nixpkgs.nixlore.dev>
 In-Reply-To: <504002.rc3036712681@nixpkgs.nixlore.dev>
 References: <504002@nixpkgs.nixlore.dev> <504002.rc3036712681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#discussion_r3037204843
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#discussion_r3037211727
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # use nix out path instead of python var `renpy_base` to avoid problems with distributed renpy
 > +    substituteInPlace renpy/script.py --replace-fail "@systemRenpy@" "$out/share/renpy"
 
-It will be the out path of replaceVars.
+Oh, I didn't think about that, my bad.
