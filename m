@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] ghgrab: 1.2.0 -> 1.3.1
+Subject: [PATCH 1/1] drone: 2.28.0 -> 2.28.1
 Date: Sun, 05 Apr 2026 16:58:48 +0000
-Message-ID: <506999.patch.a89360eae541@nixpkgs.nixlore.dev>
-In-Reply-To: <506999@nixpkgs.nixlore.dev>
-References: <506999@nixpkgs.nixlore.dev>
+Message-ID: <507000.patch.e61a97a761e5@nixpkgs.nixlore.dev>
+In-Reply-To: <507000@nixpkgs.nixlore.dev>
+References: <507000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/a89360eae5416e44005a036a807a2efb67b4e9f9
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507000/commits/e61a97a761e57f3065d3f504ed5fec899b162a27
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/drone/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index cbc2b6fc5b4f..def198f92320 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -8,16 +8,16 @@
- # note: upstream has a flake
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ghgrab";
--  version = "1.2.0";
-+  version = "1.3.1";
+diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
+index 6b6886c71367..777859cedb1f 100644
+--- a/pkgs/development/tools/continuous-integration/drone/default.nix
++++ b/pkgs/development/tools/continuous-integration/drone/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
+-  version = "2.28.0";
++  version = "2.28.1";
  
    src = fetchFromGitHub {
-     owner = "abhixdd";
-     repo = "ghgrab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
-+    hash = "sha256-Ea5JdOKu4LBD77Nlj9gmISb6GPDhOZc3XCrRj2X/cB0=";
+     owner = "harness";
+     repo = "drone";
+     rev = "v${version}";
+-    sha256 = "sha256-b52UjilVc5BNATlzhxBmFohd9kK3OJQOKJWy+VSAlEE=";
++    sha256 = "sha256-p4fsQu46HX8Gc2W/RCvvjI1KZGcN2S/3ZOLty0MHmfg=";
    };
  
--  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
-+  cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
- 
-   # fails on darwin
-   # https://github.com/abhixdd/ghgrab/issues/31
+   vendorHash = "sha256-6a4Xdp8lcPq+GPewQmEPzr9hXjSrqHR7kqw7pqHzjXE=";
