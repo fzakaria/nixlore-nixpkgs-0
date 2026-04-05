@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] protonmail-export: 1.0.5 -> 1.0.6
-Date: Sun, 05 Apr 2026 12:54:35 +0000
-Message-ID: <506937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-export: 1.0.5 -> 1.0.6
+Date: Sun, 05 Apr 2026 12:54:36 +0000
+Message-ID: <506937.patch.7578cccca715@nixpkgs.nixlore.dev>
+In-Reply-To: <506937@nixpkgs.nixlore.dev>
+References: <506937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506937/commits/7578cccca715c98bd4765ea7a8f6012d8e673864
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #497162.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/ProtonMail/proton-mail-export/releases/tag/v1.0.6
+Diff: https://github.com/ProtonMail/proton-mail-export/compare/v1.0.5...v1.0.6
+(cherry picked from commit 54d9df09e54b6850f0763bcdd22d669076af078d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506937
-base-commit: caba14b95351d020d141812c0cd4415758fb84e6
+ pkgs/by-name/pr/protonmail-export/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
+index 5197b511a2dd..a54d34cc5a4a 100644
+--- a/pkgs/by-name/pr/protonmail-export/package.nix
++++ b/pkgs/by-name/pr/protonmail-export/package.nix
+@@ -18,22 +18,21 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "protonmail-export";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonMail";
+     repo = "proton-mail-export";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-rpfTI3vcZlEK1TrxRMMHFKutwC/YqAZrZCFiUsfMafc=";
++    hash = "sha256-ZYUqbxT9Aq3iaXdaCag4xstbrm9z9X435zm/Qz8OOyM=";
+   };
+ 
+   goModules =
+     (buildGoModule {
+-      pname = "protonmail-export-go-modules";
+-      inherit (finalAttrs) src version;
++      inherit (finalAttrs) pname src version;
+       sourceRoot = "${finalAttrs.src.name}/go-lib";
+-      vendorHash = "sha256-rKi3PNsYsZA+MLcLTVrVI3T2SUBZCiq9Zxtf+1SGArk=";
++      vendorHash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
+ 
+       nativeBuildInputs = [ unzip ];
+ 
