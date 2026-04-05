@@ -1,53 +1,35 @@
-From: "username-generic" <username-generic@users.noreply.github.com>
+From: "username-generic" <username-generic@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flightcore: init at 3.2.2
-Date: Sun, 05 Apr 2026 16:39:12 +0000
-Message-ID: <506992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add username-generic
+Date: Sun, 05 Apr 2026 16:39:13 +0000
+Message-ID: <506992.patch.ee8c55de73c6@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992/commits/ee8c55de73c69ef7d7f80ce3187d3ff49355d544
 X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[FlightCore](https://github.com/R2NorthstarTools/FlightCore) is a GUI game launcher, and mod manager, for [Northstar](https://northstar.tf).
-
-The package is built from source since:
-* the software is tricky to install on NixOS manually
-* for Linux systems, upstream only provides AppImages, which are currently borked
-* the software is stable, and updates aren't overly frequent
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506992
-base-commit: 3b5ec87c520b3f3f890c439da30b9fc3f7e173d3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cdcb7f59fffc..5462c1bf7179 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28213,6 +28213,12 @@
+     githubId = 17836748;
+     name = "Mason Mackaman";
+   };
++  username-generic = {
++    name = "username-generic";
++    email = "username-generic@tuta.io";
++    github = "username-generic";
++    githubId = 202454830;
++  };
+   usertam = {
+     name = "Samuel Tam";
+     email = "code@usertam.dev";
