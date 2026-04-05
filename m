@@ -1,61 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.watchfiles: modernize
-Date: Sun, 05 Apr 2026 16:59:04 +0000
-Message-ID: <506999.patch.88778e92065a@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.watchfiles: migrate to finalAttrs
+Date: Sun, 05 Apr 2026 16:59:05 +0000
+Message-ID: <506999.patch.1ffaf86c793f@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/88778e92065a54fabdb0d735154f2562ffc44538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/1ffaf86c793f5638ecbe2d25496987489d10cb2c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/watchfiles/default.nix          | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/watchfiles/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
-index 0a85d55898a0..8f9e0e42cdd3 100644
+index 8f9e0e42cdd3..d784a0c0ea86 100644
 --- a/pkgs/development/python-modules/watchfiles/default.nix
 +++ b/pkgs/development/python-modules/watchfiles/default.nix
-@@ -1,15 +1,13 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  rustPlatform,
-   anyio,
--
--  # tests
-+  buildPythonPackage,
-   dirty-equals,
-+  fetchFromGitHub,
-   pytest-mock,
-   pytest-timeout,
-   pytestCheckHook,
-+  rustPlatform,
+@@ -11,7 +11,7 @@
    versionCheckHook,
  }:
  
-@@ -35,9 +33,7 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-   ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "watchfiles";
+   version = "1.1.1";
+   pyproject = true;
+@@ -19,12 +19,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "samuelcolvin";
+     repo = "watchfiles";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-UlQnCYSNU9H4x31KenSfYExGun94ekrOCwajORemSco=";
+   };
  
--  dependencies = [
--    anyio
--  ];
-+  dependencies = [ anyio ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname src version;
++    inherit (finalAttrs) pname src version;
+     hash = "sha256-6sxtH7KrwAWukPjLSMAebguPmeAHbC7YHOn1QiRPigs=";
+   };
  
-   # Tests need these permissions in order to use the FSEvents API on macOS.
-   sandboxProfile = ''
-@@ -66,7 +62,7 @@ buildPythonPackage rec {
+@@ -62,9 +62,9 @@ buildPythonPackage rec {
    meta = {
      description = "File watching and code reload";
      homepage = "https://watchfiles.helpmanual.io/";
--    changelog = "https://github.com/samuelcolvin/watchfiles/releases/tag/v${version}";
-+    changelog = "https://github.com/samuelcolvin/watchfiles/releases/tag/${src.tag}";
+-    changelog = "https://github.com/samuelcolvin/watchfiles/releases/tag/${src.tag}";
++    changelog = "https://github.com/samuelcolvin/watchfiles/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ fab ];
      mainProgram = "watchfiles";
+   };
+-}
++})
