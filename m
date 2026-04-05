@@ -1,49 +1,46 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_=EF=BB=BFhome-assistant-custom-components:_disa?= =?utf-8?q?ble_socket-dependent_tests?=
-Date: Sun, 05 Apr 2026 04:47:04 +0000
-Message-ID: <506867.c4188277455@nixpkgs.nixlore.dev>
-In-Reply-To: <506867@nixpkgs.nixlore.dev>
-References: <506867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnparser: init at 1.14.2
+Date: Sun, 05 Apr 2026 04:47:48 +0000
+Message-ID: <506869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506867#issuecomment-4188277455
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 506867`
-Commit: [`3a566592e7f806812b42e3330c18a75c80fb0400`](https://github.com/NixOS/nixpkgs/commit/3a566592e7f806812b42e3330c18a75c80fb0400) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a566592e7f806812b42e3330c18a75c80fb0400..pull/506867/head))
-Merge: [`183e6c48a2aa7911995055a792f0cef620a526a6`](https://github.com/NixOS/nixpkgs/commit/183e6c48a2aa7911995055a792f0cef620a526a6)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23994346646
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.midea_ac
-- home-assistant-custom-components.mitsubishi
-- home-assistant-custom-components.moonraker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.midea_ac
-- home-assistant-custom-components.mitsubishi
-- home-assistant-custom-components.moonraker
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/506869
+base-commit: fcd6bf3c06aea96c42dcdcd6cef3c2331ad1d889
