@@ -1,46 +1,42 @@
-From: "dbeley" <dbeley@users.noreply.github.com>
+From: "dbeley" <6568955+dbeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llmfit: 0.8.5 -> 0.9.1
-Date: Sun, 05 Apr 2026 22:09:05 +0000
-Message-ID: <507087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llmfit: 0.8.5 -> 0.9.1
+Date: Sun, 05 Apr 2026 22:09:06 +0000
+Message-ID: <507087.patch.29b4862c27ba@nixpkgs.nixlore.dev>
+In-Reply-To: <507087@nixpkgs.nixlore.dev>
+References: <507087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507087/commits/29b4862c27ba022d72ed856c4601b93a26f776af
 X-GitHub-Login: dbeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507087
-base-commit: 5369f30e87b72b74efc9db98a40ac053bc9c4cd7
+ pkgs/by-name/ll/llmfit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
+index 0651eca1a118..635ea0453022 100644
+--- a/pkgs/by-name/ll/llmfit/package.nix
++++ b/pkgs/by-name/ll/llmfit/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "llmfit";
+-  version = "0.8.5";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AlexsJones";
+     repo = "llmfit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PKPG/7aRfzg3JyCA+09S6jZGtcyXoOdbBCpKPrtDQE0=";
++    hash = "sha256-IOAY1aTt2wvwp7lNxaD4Svm1xwDGR03aZ7WvpXStrHc=";
+   };
+ 
+-  cargoHash = "sha256-1FC2bhHuS3yHFOOVIychrTj8sHGqcY2twsElrqV6ooE=";
++  cargoHash = "sha256-74uFCzSkX9TxMJjz/37ASQoWfuzNK/iAAc5pPfJl5NI=";
+ 
+   meta = {
+     description = "Find what runs on your hardware";
