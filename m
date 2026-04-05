@@ -1,22 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Wed, 01 Apr 2026 19:06:52 +0000
-Message-ID: <480196.rc3024079167@nixpkgs.nixlore.dev>
-In-Reply-To: <480196.rc3022946269@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev> <480196.rc3022946269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: 2.4.1 -> 2.7.1
+Date: Sun, 05 Apr 2026 04:34:50 +0000
+Message-ID: <480088.rc3036393814@nixpkgs.nixlore.dev>
+In-Reply-To: <480088.patch.ce48df31dfc2@nixpkgs.nixlore.dev>
+References: <480088@nixpkgs.nixlore.dev> <480088.patch.ce48df31dfc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3024079167
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480088#discussion_r3036393814
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2077,6 +2077,7 @@ mapAliases {
->    welkin = throw "welkin was removed as it is unmaintained upstream"; # Added 2026-01-01
->    whalebird = throw "'whalebird' has been removed because it was using an EOL electron version"; # Added 2026-03-20
->    whatsapp-for-linux = throw "'whatsapp-for-linux' has been renamed to/replaced by 'wasistlos'"; # Converted to throw 2025-10-27
-> +  whatsie = throw "'whatsie' has been removed as it was built around vulnerable qt5 webengine. The qt6 update is not yet complete."; # Added 2026-02-10
+> diff --git a/pkgs/by-name/ce/certificate-ripper/package.nix b/pkgs/by-name/ce/certificate-ripper/package.nix
+> @@ -7,7 +7,7 @@
+>  
+>  buildGraalvmNativeImage (finalAttrs: {
+>    pname = "certificate-ripper";
+> -  version = "2.4.1";
+> +  version = "2.7.0";
 
-`whatsie` bump merged, the drop commit here can be dropped (heh).
+[2.7.1](https://github.com/Hakky54/certificate-ripper/releases/tag/)
