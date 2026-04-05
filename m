@@ -1,39 +1,33 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] minder: 2.0.5 -> 2.0.8
-Date: Sun, 05 Apr 2026 17:00:01 +0000
-Message-ID: <506999.patch.5a08cfd1ae0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] hifile: 0.9.15.9 -> 0.9.16.0
+Date: Sun, 05 Apr 2026 17:00:02 +0000
+Message-ID: <506999.patch.dc2b51adde10@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/5a08cfd1ae0f0b0fee81a106ebd7368acca619cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/dc2b51adde10d0ca23c36a23e1c082619e745942
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/phase1geo/minder/compare/2.0.5...2.0.8
 ---
- pkgs/by-name/mi/minder/package.nix | 4 ++--
+ pkgs/by-name/hi/hifile/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/minder/package.nix b/pkgs/by-name/mi/minder/package.nix
-index ef1b5513999f..80ac2d76452a 100644
---- a/pkgs/by-name/mi/minder/package.nix
-+++ b/pkgs/by-name/mi/minder/package.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
+index cc0645df5232..603fb82a1110 100644
+--- a/pkgs/by-name/hi/hifile/package.nix
++++ b/pkgs/by-name/hi/hifile/package.nix
+@@ -2,8 +2,8 @@
+   lib,
+   appimageTools,
+   fetchurl,
+-  version ? "0.9.15.9",
+-  hash ? "sha256-aJaygIDn3LxP5KhIpyLpof3OaNJrdWh0InBlb90p/uk=",
++  version ? "0.9.16.0",
++  hash ? "sha256-2DV+glvSDw6ZY1gJ0BKs0SLpIwx1bgPlloc7RQWTVKs=",
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "minder";
--  version = "2.0.5";
-+  version = "2.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "phase1geo";
-     repo = "minder";
-     tag = finalAttrs.version;
--    hash = "sha256-g1rz7yihbMtSvL3B9XTqtOEjjLP+DczOTCp47Cp9GHs=";
-+    hash = "sha256-5W2ff0TJPQnuUAqw4oRjUv/h1x1goVfUsYPyrqDwc9Q=";
-   };
- 
-   nativeBuildInputs = [
+ let
