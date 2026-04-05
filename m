@@ -1,27 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: reduce // merges, optimize ++ chains across hot paths
-Date: Sun, 05 Apr 2026 01:13:42 +0000
-Message-ID: <506793.rc3036253188@nixpkgs.nixlore.dev>
-In-Reply-To: <506793.rc3036248102@nixpkgs.nixlore.dev>
-References: <506793@nixpkgs.nixlore.dev> <506793.rc3036248102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
+Date: Sun, 05 Apr 2026 01:14:01 +0000
+Message-ID: <506777.c4188044531@nixpkgs.nixlore.dev>
+In-Reply-To: <506777@nixpkgs.nixlore.dev>
+References: <506777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793#discussion_r3036253188
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#issuecomment-4188044531
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -607,9 +605,23 @@ let
-> [...]
-> +                    else
-> +                      [ ]
-> +                  )
-> +                  [
-> +                    "build"
-> +                    "host"
-> +                    "target"
-> +                  ]
+> > The `postPatch` lockfile adjustment is intended as a temporary workaround until upstream corrects the lockfile in a follow-up release.
+> 
+> Is there an upstream issue? Or even a patch that we could use with `fetchpatch`?
 
-If we ok with 39k rebuilds due too changed order of build, host and target i can split [simplified](https://github.com/NixOS/nixpkgs/pull/506793#discussion_r3036227820) version of this to separate pr targeting staging.
+I didn't find a standalone upstream issue, but there is an upstream draft PR that mentions this same stale `@napi-rs/cli` lockfile mismatch, although it is not specifically a PR for this issue. It is part of a larger Angular/Storybook update: https://github.com/bitwarden/clients/pull/19725, and they're downgrading it instead of upgrading it, not sure why.
