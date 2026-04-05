@@ -1,87 +1,84 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] top-level/stage: replace // optionalAttrs with nullable attr names
-Date: Sun, 05 Apr 2026 00:02:50 +0000
-Message-ID: <506793.patch.702420055d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] rust/hooks: replace // optionalAttrs with nullable attr names
+Date: Sun, 05 Apr 2026 00:02:51 +0000
+Message-ID: <506793.patch.fbfe0b610e06@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/702420055d73abe212e13be26b3b191997613426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/fbfe0b610e06300f78646a08cb7171e3a2853447
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert 2 optionalAttrs: Darwin extraBuildInputs in stdenvNoCC
-override, and !isSupported stdenv override in pkgsi686Linux.
+Convert 5 identical optionalAttrs (stdenv.isLinux) for testCross
+in cargo{Build,Check,Install,Nextest,Setup}Hook passthru.tests.
 ---
- pkgs/top-level/stage.nix | 47 +++++++++++++++++-----------------------
- 1 file changed, 20 insertions(+), 27 deletions(-)
+ pkgs/build-support/rust/hooks/default.nix | 25 +++++++++--------------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 048ab88854ed..ac56e93e344e 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -54,15 +54,13 @@ in
- 
-   # `stdenv` without a C compiler. Passing in this helps avoid infinite
-   # recursions, and may eventually replace passing in the full stdenv.
--  stdenvNoCC ? stdenv.override (
--    {
--      cc = null;
--      hasCC = false;
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 0814f78edfef..1cfb56f785c0 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -26,9 +26,8 @@
+     };
+     passthru.tests = {
+       test = tests.rust-hooks.cargoBuildHook;
 -    }
-+  stdenvNoCC ? stdenv.override {
-+    cc = null;
-+    hasCC = false;
-     # Darwin doesn’t need an SDK in `stdenvNoCC`.  Dropping it shrinks the closure
-     # size down from ~1 GiB to ~83 MiB, which is a considerable reduction.
--    // lib.optionalAttrs stdenv.hostPlatform.isDarwin { extraBuildInputs = [ ]; }
--  ),
-+    ${if stdenv.hostPlatform.isDarwin then "extraBuildInputs" else null} = [ ];
-+  },
+-    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
+-      testCross = pkgsCross.riscv64.tests.rust-hooks.cargoBuildHook;
++      ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
++        pkgsCross.riscv64.tests.rust-hooks.cargoBuildHook;
+     };
+   } ./cargo-build-hook.sh;
  
-   # This is used because stdenv replacement and the stdenvCross do benefit from
-   # the overridden configuration provided by the user, as opposed to the normal
-@@ -218,26 +216,21 @@ let
-       if !config.allowAliases || isSupported then
-         nixpkgsFun {
-           overlays = [
--            (
--              self': super':
--              {
--                pkgsi686Linux = super';
--              }
--              // lib.optionalAttrs (!isSupported) {
--                # Overrides pkgsi686Linux.stdenv.mkDerivation to produce only broken derivations,
--                # when used on a non x86_64-linux platform in CI.
--                # TODO: Remove this, once pkgsi686Linux can become a variant.
--                stdenv = super'.stdenv // {
--                  mkDerivation =
--                    args:
--                    (super'.stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
--                      meta = prevAttrs.meta or { } // {
--                        broken = true;
--                      };
--                    });
--                };
--              }
--            )
-+            (self': super': {
-+              pkgsi686Linux = super';
-+              # Overrides pkgsi686Linux.stdenv.mkDerivation to produce only broken derivations,
-+              # when used on a non x86_64-linux platform in CI.
-+              # TODO: Remove this, once pkgsi686Linux can become a variant.
-+              ${if !isSupported then "stdenv" else null} = super'.stdenv // {
-+                mkDerivation =
-+                  args:
-+                  (super'.stdenv.mkDerivation args).overrideAttrs (prevAttrs: {
-+                    meta = prevAttrs.meta or { } // {
-+                      broken = true;
-+                    };
-+                  });
-+              };
-+            })
-           ]
-           ++ overlays;
-           ${if stdenv.hostPlatform == stdenv.buildPlatform then "localSystem" else "crossSystem"} = {
+@@ -40,9 +39,8 @@
+     };
+     passthru.tests = {
+       test = tests.rust-hooks.cargoCheckHook;
+-    }
+-    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
+-      testCross = pkgsCross.riscv64.tests.rust-hooks.cargoCheckHook;
++      ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
++        pkgsCross.riscv64.tests.rust-hooks.cargoCheckHook;
+     };
+   } ./cargo-check-hook.sh;
+ 
+@@ -53,9 +51,8 @@
+     };
+     passthru.tests = {
+       test = tests.rust-hooks.cargoInstallHook;
+-    }
+-    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
+-      testCross = pkgsCross.riscv64.tests.rust-hooks.cargoInstallHook;
++      ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
++        pkgsCross.riscv64.tests.rust-hooks.cargoInstallHook;
+     };
+   } ./cargo-install-hook.sh;
+ 
+@@ -67,9 +64,8 @@
+     };
+     passthru.tests = {
+       test = tests.rust-hooks.cargoNextestHook;
+-    }
+-    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
+-      testCross = pkgsCross.riscv64.tests.rust-hooks.cargoNextestHook;
++      ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
++        pkgsCross.riscv64.tests.rust-hooks.cargoNextestHook;
+     };
+   } ./cargo-nextest-hook.sh;
+ 
+@@ -106,9 +102,8 @@
+ 
+     passthru.tests = {
+       test = tests.rust-hooks.cargoSetupHook;
+-    }
+-    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
+-      testCross = pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
++      ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
++        pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
+     };
+   } ./cargo-setup-hook.sh;
+ 
