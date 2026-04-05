@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.web3: 7.14.1 -> 7.15.0
-Date: Sun, 05 Apr 2026 15:20:20 +0000
-Message-ID: <506567.c4189047294@nixpkgs.nixlore.dev>
-In-Reply-To: <506567@nixpkgs.nixlore.dev>
-References: <506567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prrte,pmix: 3.0.13 -> 4.1.0, 5.0.10 -> 6.1.0
+Date: Sun, 05 Apr 2026 15:21:59 +0000
+Message-ID: <506779.c4189049516@nixpkgs.nixlore.dev>
+In-Reply-To: <506779@nixpkgs.nixlore.dev>
+References: <506779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506567#issuecomment-4189047294
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506779#issuecomment-4189049516
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hellwolf wants to merge this PR.
+> > Replaces #411370
+> 
+> Why abandon it? It also contains 3 other commits worth committing.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hellwolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+It seemed easier to re-create it than to rebase after sitting for more than 6 months (just to see what is still relevant). The other two relevant commits are actually Slurm-related. Let's do them in separate PR.
