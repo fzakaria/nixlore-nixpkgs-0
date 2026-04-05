@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fortran-fpm: 0.11.0 -> 0.13.0
-Date: Sun, 05 Apr 2026 04:25:22 +0000
-Message-ID: <506818.closed.1775363122@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 04:25:28 +0000
+Message-ID: <506818.reopened.1775363128@nixpkgs.nixlore.dev>
 In-Reply-To: <506818@nixpkgs.nixlore.dev>
 References: <506818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
