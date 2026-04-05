@@ -1,60 +1,30 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] unixodbc: 2.3.12 -> 2.3.14
-Date: Sun, 05 Apr 2026 17:58:49 +0000
-Message-ID: <507014.patch.a34058168759@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] unixodbc: add meta.changelog
+Date: Sun, 05 Apr 2026 17:58:50 +0000
+Message-ID: <507014.patch.808c494caeff@nixpkgs.nixlore.dev>
 In-Reply-To: <507014@nixpkgs.nixlore.dev>
 References: <507014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507014/commits/a3405816875952c5d8db100a4fe91ae439e40313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507014/commits/808c494caeff4820c39848b4ceb67290196c7af3
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/lurcher/unixODBC/releases/tag/v2.3.14
-
-diff: https://github.com/lurcher/unixODBC/compare/2.3.12...v2.3.14
 ---
- pkgs/by-name/un/unixodbc/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/by-name/un/unixodbc/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/un/unixodbc/package.nix b/pkgs/by-name/un/unixodbc/package.nix
-index 3a1c4f6bc93c..19033127316f 100644
+index 19033127316f..8cd6072ae3bc 100644
 --- a/pkgs/by-name/un/unixodbc/package.nix
 +++ b/pkgs/by-name/un/unixodbc/package.nix
-@@ -1,22 +1,25 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  autoreconfHook,
-+  fetchFromGitHub,
- }:
+@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unixodbc";
--  version = "2.3.12";
-+  version = "2.3.14";
- 
--  # TODO: build from source https://github.com/lurcher/unixODBC
--  src = fetchurl {
--    urls = [
--      "ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-${finalAttrs.version}.tar.gz"
--      "https://www.unixodbc.org/unixODBC-${finalAttrs.version}.tar.gz"
--    ];
--    sha256 = "sha256-8hBQFEXOIb9ge6Ue+MEl4Q4i3/3/7Dd2RkYt9fAZFew=";
-+  src = fetchFromGitHub {
-+    owner = "lurcher";
-+    repo = "unixODBC";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2WhUnpiNTtsoOJ4rvdxaadcW1ROWfdoSVA8Crj8rpo8=";
-   };
- 
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-   configureFlags = [
-     "--disable-gui"
-     "--sysconfdir=/etc"
+   meta = {
++    changelog = "https://github.com/lurcher/unixODBC/releases/tag/v${finalAttrs.version}";
+     description = "ODBC driver manager for Unix";
+     homepage = "https://www.unixodbc.org/";
+     license = lib.licenses.lgpl2;
