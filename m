@@ -1,99 +1,50 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: vllm
-Date: Sun, 05 Apr 2026 17:38:05 +0000
-Message-ID: <507010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicale: 3.6.1 -> 3.7.0
+Date: Sun, 05 Apr 2026 17:38:40 +0000
+Message-ID: <507011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507010
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/Kozea/Radicale/compare/v3.6.1...v3.7.0
 
-- Unstable (26.05)
+Changelog: https://github.com/Kozea/Radicale/blob/v3.7.0/CHANGELOG.md
 
-### Steps to reproduce
+## Things done
 
-- use unstable-small
-- nix run nixpkgs#vllm
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/325800987/nixlog/1
-
-### Relevant log output
-```console
-error: Cannot build '/nix/store/xdhqdjz4dkv7yk99bw040jn7y8nysqrb-python3.13-vllm-0.16.0.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/bn9362186086lvm1rzrx6i37lld8pks2-python3.13-vllm-0.16.0
-         /nix/store/wshpmqca6in4xram9ynny3g3bmghb3is-python3.13-vllm-0.16.0-dist
-       Last 25 log lines:
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build.py", line 135, in run
-       >     self.run_command(cmd_name)
-       >     ~~~~~~~~~~~~~~~~^^^^^^^^^^
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/cmd.py", line 357, in run_command
-       >     self.distribution.run_command(command)
-       >     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py", line 1107, in run_command
-       >     super().run_command(command)
-       >     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
-       >     cmd_obj.run()
-       >     ~~~~~~~~~~~^^
-       >   File "<string>", line 370, in run
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py", line 97, in run
-       >     _build_ext.run(self)
-       >     ~~~~~~~~~~~~~~^^^^^^
-       >   File "/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py", line 368, in run
-       >     self.build_extensions()
-       >     ~~~~~~~~~~~~~~~~~~~~~^^
-       >   File "<string>", line 339, in build_extensions
-       >   File "/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py", line 419, in check_call
-       >     raise CalledProcessError(retcode, cmd)
-       > subprocess.CalledProcessError: Command '['cmake', '--build', '.', '-j=16', '--target=_C']' returned non-zero exit status 1.
-       >
-       > ERROR Backend subprocess exited when trying to invoke build_wheel
-       For full logs, run:
-         nix log /nix/store/xdhqdjz4dkv7yk99bw040jn7y8nysqrb-python3.13-vllm-0.16.0.drv
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.11-xanmod1, NixOS, 26.05 (Yarara), 26.05.20260405.ff2af6f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3+1`
- - nixpkgs: `/nix/store/vi63l58mflnlabxypl8m2q4sfpq258ww-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/507010
+GitHub: https://github.com/NixOS/nixpkgs/pull/507011
+base-commit: 9b58f20b19331b9d9da31895ccf3ea90df869b2f
