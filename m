@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wimboot: 2.8.0 -> 2.9.0
-Date: Sun, 05 Apr 2026 17:05:56 +0000
-Message-ID: <506996.c4189202634@nixpkgs.nixlore.dev>
-In-Reply-To: <506996@nixpkgs.nixlore.dev>
-References: <506996@nixpkgs.nixlore.dev>
+Subject: Re: CI rebuild guard should use a blocking review
+Date: Sun, 05 Apr 2026 17:07:57 +0000
+Message-ID: <506642.c4189205600@nixpkgs.nixlore.dev>
+In-Reply-To: <506642@nixpkgs.nixlore.dev>
+References: <506642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506996#issuecomment-4189202634
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506642#issuecomment-4189205600
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+It's not low-permission, unfortunately: because we want the reviews to block merging unless dismissed, the app needs "contents: write" permissions. (The app tokens, however, do not.)
