@@ -1,29 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
-Date: Sun, 05 Apr 2026 20:50:29 +0000
-Message-ID: <506404.rc3037340089@nixpkgs.nixlore.dev>
-In-Reply-To: <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
-References: <506404@nixpkgs.nixlore.dev> <506404.patch.2d69846ce83b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Sun, 05 Apr 2026 20:51:24 +0000
+Message-ID: <506150.rc3037341165@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.rc3037328205@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.rc3037328205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#discussion_r3037340089
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3037341165
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asphalt/package.nix b/pkgs/by-name/as/asphalt/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +    description = "An assets-as-files tool for Roblox";
-> +    longDescription = ''
-> +      Asphalt is a command line tool used to upload assets to Roblox
-> +      and easily reference them in code.  It's a modern alternative to
-> +      [Tarmac](https://github.com/Roblox/Tarmac).
-> +    '';
-> +    homepage = "https://github.com/jackTabsCode/asphalt";
-> +    changelog = "https://github.com/jackTabsCode/asphalt/releases/tag/v${finalAttrs.version}";
+> +    };
+> +    x86_64-linux = {
+> +      platform = "glnxa64";
+> +      hash = "sha256-lsCa2xT0mXUGunNcs2PsE04ItOOybxlQhmNuKa/qs6M=";
+> +    };
+> +  };
+> +
+> +  platformInfo = sources.${stdenv.hostPlatform.system};
 
-```suggestion
-    changelog = "https://github.com/jackTabsCode/asphalt/releases/tag/${finalAttrs.src.tag}";
-```
+My idea was to reduce duplication of the common parts of the URL passed to `fetchurl`. So I mapped the target platform to its MathWorks codename and the hashes of the respective binaries.
