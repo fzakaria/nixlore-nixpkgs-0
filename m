@@ -1,15 +1,53 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umap: 3.6.3 -> 3.7.1
-Date: Sun, 05 Apr 2026 21:43:20 +0000
-Message-ID: <507065.c4189576394@nixpkgs.nixlore.dev>
-In-Reply-To: <507065@nixpkgs.nixlore.dev>
-References: <507065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/drupal: only append nixos settings if it hasn't been done yet
+Date: Sun, 05 Apr 2026 21:45:32 +0000
+Message-ID: <507078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507065#issuecomment-4189576394
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507078
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This is a small bugfix that ensures that the settings.php file in `/var/lib/drupal/<hostname>/sites/default/settings.php` doesn't get the following code appended to it on every reboot or rebuild
+``` php
+// NixOS settings file import.
+require dirname(__FILE__) . '/settings.nixos-<hostname>.php';
+```
+The script responsible for this now checks the target file using `grep` and then only appends that code if it doesn't already exist.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507078
+base-commit: 04a6eaac23e913f4d5e1151d1bc312f61c69ea8b
