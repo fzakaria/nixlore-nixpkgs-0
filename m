@@ -1,22 +1,50 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
-Date: Sun, 05 Apr 2026 08:16:23 +0000
-Message-ID: <506626.c4188513798@nixpkgs.nixlore.dev>
-In-Reply-To: <506626@nixpkgs.nixlore.dev>
-References: <506626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: fix aarch64-linux build failure
+Date: Sun, 05 Apr 2026 08:17:39 +0000
+Message-ID: <506893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4188513798
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506893
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated:
+Upstream fix: https://github.com/denoland/deno/pull/33179
 
-- Added missing attribution for @Frontear 
+Closes https://github.com/NixOS/nixpkgs/issues/506707
 
-Some thoughts on remaining work:
+## Things done
 
-- Testing: I am not sure if this runs on non-Intel CPUs, or if there is a trivial way to verify what this program does.
-- Config generation: current PR should be mostly compatible with the old PR, but I removed the code for two reasons: Firstly, it seems the options are not so well-documented, whatever abstraction we create will be fragile and unreliable. Secondly, if the default config covers most consumer SKUs (especially considering this comes directly from Intel) them there isn't actual need to override the config.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506893
+base-commit: 5e11f7acce6c3469bef9df154d78534fa7ae8b6c
