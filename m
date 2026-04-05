@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.11] graylog(6_1, 6_0): mark vulnerable
-Date: Sun, 05 Apr 2026 15:01:12 +0000
-Message-ID: <501348.c4189020084@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 15:50:22 +0000
+Message-ID: <501348.c4189090005@nixpkgs.nixlore.dev>
 In-Reply-To: <501348@nixpkgs.nixlore.dev>
 References: <501348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501348#issuecomment-4189020084
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501348#issuecomment-4189090005
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-phaer: you would drop them from stable?
+Ah right, this is about stable. Then no: without vulns or such, I agree that we should just leave everything as is for 25.11.
+
+
+But the also seem to be in master still? Or am I missing anything (writing on mobile)?
