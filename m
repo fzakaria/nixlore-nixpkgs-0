@@ -1,15 +1,60 @@
-From: "CristianCapsuna" <CristianCapsuna@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: switch to binary distribution from GCS
-Date: Sun, 05 Apr 2026 14:32:02 +0000
-Message-ID: <506671.c4188978498@nixpkgs.nixlore.dev>
-In-Reply-To: <506671@nixpkgs.nixlore.dev>
-References: <506671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Init vimPlugins.{duck-nvim,fluoromachine-nvim,nvim-ansible,nvim-dap-ruby}
+Date: Sun, 05 Apr 2026 14:33:44 +0000
+Message-ID: <506953.c4188980957@nixpkgs.nixlore.dev>
+In-Reply-To: <506953@nixpkgs.nixlore.dev>
+References: <506953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506671#issuecomment-4188978498
-X-GitHub-Login: CristianCapsuna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506953#issuecomment-4188980957
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually search for packages [here](https://search.nixos.org/packages?channel=25.11&query=claude-code) and claude-code-bin does not show up there so I was unaware of it. I don't have a preference in how this gets resolved, although, as a user, I think the claude code package should show up under the claude-code name and the binary distribution is the official installation method. If someone else has tested and has been using claude-code-bin we can use that instead. I have been using the here proposed package for a few days and have not encountered any issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506953 --package vimPlugins.nvim-ansible --package vimPlugins.fluoromachine-nvim --package vimPlugins.duck-nvim --package vimPlugins.nvim-dap-ruby`
+Commit: `f8c3bd59211cb712a9601441be008df0bdb9efe9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.duck-nvim
+- vimPlugins.fluoromachine-nvim
+- vimPlugins.nvim-ansible
+- vimPlugins.nvim-dap-ruby
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.duck-nvim
+- vimPlugins.fluoromachine-nvim
+- vimPlugins.nvim-ansible
+- vimPlugins.nvim-dap-ruby
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.duck-nvim
+- vimPlugins.fluoromachine-nvim
+- vimPlugins.nvim-ansible
+- vimPlugins.nvim-dap-ruby
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- vimPlugins.duck-nvim
+- vimPlugins.fluoromachine-nvim
+- vimPlugins.nvim-ansible
+- vimPlugins.nvim-dap-ruby
