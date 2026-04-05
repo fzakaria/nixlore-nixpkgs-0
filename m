@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghgrab: enable tests on darwin
-Date: Sun, 05 Apr 2026 17:26:39 +0000
-Message-ID: <506933.merged.1775409999@nixpkgs.nixlore.dev>
-In-Reply-To: <506933@nixpkgs.nixlore.dev>
-References: <506933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ghgrab: enable tests on darwin
+Date: Sun, 05 Apr 2026 17:27:18 +0000
+Message-ID: <507006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506933
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507006
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f914796aa133a498c189637fcc92ef445b9c66b0.
+Bot-based backport to `release-25.11`, triggered by a label in #506933.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507006
+base-commit: bdb47b127f865fcf2bd5aa8a853033983ad07181
