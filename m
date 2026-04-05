@@ -1,79 +1,27 @@
-From: "Myzel394" <myzel394.xyllian@pm.me>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openusage: init at 0.6.13
-Date: Sun, 05 Apr 2026 20:21:24 +0000
-Message-ID: <507055.patch.5bbc0ca205eb@nixpkgs.nixlore.dev>
-In-Reply-To: <507055@nixpkgs.nixlore.dev>
-References: <507055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: refactor sites dir interface
+Date: Sun, 05 Apr 2026 20:21:31 +0000
+Message-ID: <506644.rc3037310844@nixpkgs.nixlore.dev>
+In-Reply-To: <506644.rc3037292000@nixpkgs.nixlore.dev>
+References: <506644@nixpkgs.nixlore.dev> <506644.rc3037292000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507055/commits/5bbc0ca205eb1ec55775d34f62ad6d359912346e
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506644#discussion_r3037310844
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openusage/package.nix | 54 +++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/op/openusage/package.nix
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -41,23 +45,41 @@ let
+> [...]
+> +      name = "drupal-sites-${hostName}";
+> +      src = cfg.package;
+> +
+> +      installPhase = ''
+> +        runHook preInstall
+> +
+> +        mkdir -p $out/sites
+> +        cp -a ./share/php/${cfg.package.pname}${cfg.webRoot}/sites/. $out/sites/
 
-diff --git a/pkgs/by-name/op/openusage/package.nix b/pkgs/by-name/op/openusage/package.nix
-new file mode 100644
-index 000000000000..6d4326bc5d68
---- /dev/null
-+++ b/pkgs/by-name/op/openusage/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  nix-update-script,
-+  undmg,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "openusage";
-+  version = "0.6.13";
-+
-+  # if is aarch64 download aarch64, otherwise intel
-+  src =
-+    if stdenvNoCC.hostPlatform.isAarch64 then
-+      fetchurl {
-+        url = "https://github.com/robinebers/openusage/releases/download/v${finalAttrs.version}/OpenUsage_${finalAttrs.version}_aarch64.dmg";
-+        hash = "sha256-Zfv1VAJSDHFdo2R9KgZ3TN/gu2Ua9Uleq5wNXrBBEH4=";
-+      }
-+    else if stdenvNoCC.hostPlatform.isx86_64 then
-+      fetchurl {
-+        url = "https://github.com/robinebers/openusage/releases/download/v${finalAttrs.version}/OpenUsage_${finalAttrs.version}_x64.dmg";
-+        hash = "sha256-tllecJOGNUDG3GwQhjeRaNrTHVK2GPzstfiT/GanZmM=";
-+      }
-+    else
-+      throw "Unsupported architecture";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r "OpenUsage.app" $out/Applications/
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ undmg ];
-+  sourceRoot = ".";
-+
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Burning through your subscriptions too fast? Paying for stuff you never use? Stop guessing. OpenUsage is free and open source.";
-+    homepage = "https://www.openusage.ai/";
-+    changelog = "https://github.com/robinebers/openusage/releases/tag/v${finalAttrs.version}";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.platforms.darwin;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ myzel394 ];
-+  };
-+})
+Might as well
