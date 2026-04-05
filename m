@@ -1,44 +1,27 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Myzel394" <Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixpkgs-vet: 0.2.0 -> 0.3.0
-Date: Sun, 05 Apr 2026 16:59:37 +0000
-Message-ID: <506999.patch.593eb3a624c7@nixpkgs.nixlore.dev>
-In-Reply-To: <506999@nixpkgs.nixlore.dev>
-References: <506999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macshot: init at 4.0.4
+Date: Sun, 05 Apr 2026 16:59:38 +0000
+Message-ID: <506894.c4189193063@nixpkgs.nixlore.dev>
+In-Reply-To: <506894@nixpkgs.nixlore.dev>
+References: <506894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/593eb3a624c7d3c56eb02cb0a0f56d5e219c645d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506894#issuecomment-4189193063
+X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/NixOS/nixpkgs-vet/pull/214
-Diff: https://github.com/NixOS/nixpkgs-vet/compare/0.2.0...0.3.0
----
- pkgs/by-name/ni/nixpkgs-vet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-index a982f30d2fe0..290ce53852e9 100644
---- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixpkgs-vet";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "nixpkgs-vet";
-     tag = finalAttrs.version;
--    hash = "sha256-TxQkD9jPoONec87qGXOIQNh+lZ7kyFM6q1RtlgxEqy4=";
-+    hash = "sha256-Rk1p6qAqAtl5bwg9dNZ0yc4m1yOOxybWvTwfuNcOkFQ=";
-   };
- 
--  cargoHash = "sha256-Wx8AwgUENVbxv9GgB/DTH5aGIRznAslABjxRu/X0l2s=";
-+  cargoHash = "sha256-GaQ2ldsGabsDMx1bHuZwnSvtPp1LgPkj2C07cnEBdDY=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506894`
+Commit: `918d7bda4b37df06cc5d5d4eb22a26e68c18e11a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- macshot
