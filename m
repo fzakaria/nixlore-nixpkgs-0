@@ -1,90 +1,50 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.chess-com-api: init at 1.1.0
+Subject: [PATCH 0/1] python3Packages.pysnooper: disable failing test on x86_64-darwin
 Date: Sun, 05 Apr 2026 00:18:23 +0000
-Message-ID: <506797.patch.0d960fa17a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <506797@nixpkgs.nixlore.dev>
-References: <506797@nixpkgs.nixlore.dev>
+Message-ID: <506798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506797/commits/0d960fa17a4c057f8099412ee1bf3f8207cbfa95
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506798
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/chess-com-api/default.nix  | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/chess-com-api/default.nix
+This one is timing sensitive and has been failing a lot of on hydra.
 
-diff --git a/pkgs/development/python-modules/chess-com-api/default.nix b/pkgs/development/python-modules/chess-com-api/default.nix
-new file mode 100644
-index 000000000000..94be25991aaf
---- /dev/null
-+++ b/pkgs/development/python-modules/chess-com-api/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  aiohttp,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytest-mock,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "chess-com-api";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Stupidoodle";
-+    repo = "chess-com-api";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/84rDQwD1Qxl1x7AOF6KFTYqYOdqQyzuhgiz5gArMmo=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytest-mock
-+  ];
-+
-+  disabledTestPaths = [
-+    # require network access
-+    "tests/test_client.py"
-+    "tests/test_integration.py"
-+  ];
-+
-+  pythonImportsCheck = [ "chess_com_api" ];
-+
-+  meta = {
-+    description = "An async Python wrapper for the Chess.com API";
-+    homepage = "https://github.com/Stupidoodle/chess-com-api";
-+    changelog = "https://github.com/Stupidoodle/chess-com-api/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d08f34e023de..1a5131369101 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2689,6 +2689,8 @@ self: super: with self; {
- 
-   chess = callPackage ../development/python-modules/chess { };
- 
-+  chess-com-api = callPackage ../development/python-modules/chess-com-api { };
-+
-   chevron = callPackage ../development/python-modules/chevron { };
- 
-   chex = callPackage ../development/python-modules/chex { };
+https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.pysnooper.x86_64-darwin
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506798
+base-commit: 8ae8408a618e0593e7e3afc950d2a96fcf83ad8e
