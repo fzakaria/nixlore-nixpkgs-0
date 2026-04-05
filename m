@@ -1,78 +1,62 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-desktop: memory leak
-Date: Sun, 05 Apr 2026 20:46:32 +0000
-Message-ID: <507068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.7.2 -> 5.7.3
+Date: Sun, 05 Apr 2026 20:59:13 +0000
+Message-ID: <507058.c4189519674@nixpkgs.nixlore.dev>
+In-Reply-To: <507058@nixpkgs.nixlore.dev>
+References: <507058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507068
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507058#issuecomment-4189519674
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Signal desktop appears to leak memory. The memory usage keeps increasing over time, and I just got this notification about it:
-
-https://github.com/user-attachments/assets/4d51e2e6-7651-4e9a-9bda-4a81e3d3cdc0
-
-### Steps to reproduce
-
-1. Open signal desktop
-2. Use it to message people over time
-3. Watch memory usage to rise rapidly over time
-
-### Expected behaviour
-
-For the memory usage to stay somewhat consistent.
-
-### Screenshots
-
-Screenshot from before:
-
-https://github.com/user-attachments/assets/4eb360ec-e8aa-4a49-bdce-24ae84dd5313
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.10, NixOS, 26.05 (Yarara), 26.05.20260401.6201e20`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/xaknai40sz4yyy5658prwrwmfycj4xvm-source`
-
-### Notify maintainers
-
-@eclairevoyant @Iamanaws @marcin-serwin @teutat3s
+Command: `nixpkgs-review pr 507058`
+Commit: `fb9ab76d96bae44a844e4ab3959bbb48f605dfcd`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 8 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python314Packages.mplhep
+- python314Packages.mplhep.dist
+- python314Packages.uproot
+- python314Packages.uproot.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507068
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python314Packages.mplhep
+- python314Packages.mplhep.dist
+- python314Packages.uproot
+- python314Packages.uproot.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python314Packages.mplhep
+- python314Packages.mplhep.dist
+- python314Packages.uproot
+- python314Packages.uproot.dist
