@@ -1,65 +1,50 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chess-com-api: init at 1.1.0
-Date: Sun, 05 Apr 2026 00:24:36 +0000
-Message-ID: <506797.c4187984592@nixpkgs.nixlore.dev>
-In-Reply-To: <506797@nixpkgs.nixlore.dev>
-References: <506797@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/34] [Testing] hdf5_2: init at 2.1.1
+Date: Sun, 05 Apr 2026 00:29:15 +0000
+Message-ID: <506802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506797#issuecomment-4187984592
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+testing recipe for pr https://github.com/NixOS/nixpkgs/pull/482818.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+note the commit  "hdf5-threadsafe: build hl by default" is wrong and got reverted later
 
-Command: `nixpkgs-review pr 506797`
-Commit: [`24b951bb7969a5f6b585d6f4e78a00268933dedc`](https://github.com/NixOS/nixpkgs/commit/24b951bb7969a5f6b585d6f4e78a00268933dedc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24b951bb7969a5f6b585d6f4e78a00268933dedc..pull/506797/head))
-Merge: [`b0cb077a52677016c73763fcabd1d6d9ea1a00f9`](https://github.com/NixOS/nixpkgs/commit/b0cb077a52677016c73763fcabd1d6d9ea1a00f9)
+## Things done
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23990589152
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 5 packages built:
-
-- python313Packages.chess-com-api
-- python313Packages.chess-com-api.dist
-- python314Packages.chess-com-api
-- python314Packages.chess-com-api.dist
-- tests.home-assistant-component-tests.chess_com
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.chess-com-api
-- python313Packages.chess-com-api.dist
-- python314Packages.chess-com-api
-- python314Packages.chess-com-api.dist
-- tests.home-assistant-component-tests.chess_com
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chess-com-api
-- python313Packages.chess-com-api.dist
-- python314Packages.chess-com-api
-- python314Packages.chess-com-api.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chess-com-api
-- python313Packages.chess-com-api.dist
-- python314Packages.chess-com-api
-- python314Packages.chess-com-api.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/506802
+base-commit: 7df5b8ff68eb5a7c1821ea92f354a4a948d01aed
