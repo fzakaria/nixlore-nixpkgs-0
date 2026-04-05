@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openimageio: 3.1.11.0 -> 3.1.12.0
-Date: Sun, 05 Apr 2026 14:26:04 +0000
-Message-ID: <505661.c4188970509@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 14:30:23 +0000
+Message-ID: <505661.merged.1775399423@nixpkgs.nixlore.dev>
 In-Reply-To: <505661@nixpkgs.nixlore.dev>
 References: <505661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505661#issuecomment-4188970509
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openusd encounter an OOM error, opengamepadui is an unrelated error
+Merged into master as f6cd75c8083739dc2337fd8174db36c6ada1d98c.
