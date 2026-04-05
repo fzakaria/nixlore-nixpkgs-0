@@ -1,13 +1,13 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.5
-Date: Sun, 05 Apr 2026 15:15:49 +0000
-Message-ID: <501635.rc3036978510@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 15:21:33 +0000
+Message-ID: <501635.rc3036984941@nixpkgs.nixlore.dev>
 In-Reply-To: <501635.rc3036890015@nixpkgs.nixlore.dev>
 References: <501635@nixpkgs.nixlore.dev> <501635.rc3036890015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501635#discussion_r3036978510
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501635#discussion_r3036984941
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    if [ "$(id -u)" = "0" ]; then
 > +      echo "Please do not run PINCE as root!";
 
-I don't actually want to have sudo installed and I instead use doas so this is actually a feature for me.
+pkexec just integrates better with GUI, so the escalation works inside GUI and doesn't require a terminal. The idea of this change upstream is that you can now add a desktop entry for pince, and it prompts you to escalate without needing to launch inside terminal.
 
-I might have misunderstood how this particular implementation of pkexec works for pince then. From what I understand polkit is more dynamic and should only give access to the particular permissions as required, but if I'm understanding you correctly in this instance it just executes it as root anyway without more granularity?
+I checked upstream, and looks like this check is added because upstream uses venv and this doesn't work root. However, as we build python envs with Nix, this check isn't needed. https://github.com/korcankaraokcu/PINCE/pull/180
