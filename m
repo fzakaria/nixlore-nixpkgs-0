@@ -1,44 +1,46 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-index: 0.1.9-unstable-2026-04-20 -> 0.1.10
-Date: Sun, 05 Apr 2026 20:34:05 +0000
-Message-ID: <507059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-index: 0.1.9-unstable-2026-04-20 -> 0.1.10
+Date: Sun, 05 Apr 2026 20:34:06 +0000
+Message-ID: <507059.patch.c86d76939c52@nixpkgs.nixlore.dev>
+In-Reply-To: <507059@nixpkgs.nixlore.dev>
+References: <507059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507059/commits/c86d76939c52ed9a8f3cb443a65f1ceba7d77e18
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/nix-community/nix-index/compare/0f68b51886bde4014629e43d9be4b66cff450990...8c84f67a33c4c26ec12f166cb5f63a77fafebe21
+
 Changelog: https://github.com/nix-community/nix-index/releases/tag/v0.1.10
-
-In particular, this prevents nix-index from failing due to #496365
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507059
-base-commit: aaaebe1fa141b4dfde46327eec8b8fd3fb50e35a
+ pkgs/by-name/ni/nix-index-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+index 7ae10d730c82..2738ea4dd735 100644
+--- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nix-index";
+-  version = "0.1.9-unstable-2026-04-20";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-index";
+-    rev = "0f68b51886bde4014629e43d9be4b66cff450990";
+-    hash = "sha256-polUDx4tWFmyxsn83XRrw9YQlDq/ggNY1hq6xw9NOoQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IBVI/4hwq84/vZx7Kr/Ci/P/CzPTsn1/oiCIF2vPHXg=";
+   };
+ 
+-  cargoHash = "sha256-2Ar7mj9r5eKdbXDC4+jSWG7HvGFTeowEPt2SBM6a6e4=";
++  cargoHash = "sha256-9xzC5PE2nyEtbhWGagCX2yZ0/tfo2v3fatnNU+GdVH8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
