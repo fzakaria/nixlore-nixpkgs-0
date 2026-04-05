@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
-Date: Sun, 05 Apr 2026 20:13:02 +0000
-Message-ID: <507021.c4189459655@nixpkgs.nixlore.dev>
-In-Reply-To: <507021@nixpkgs.nixlore.dev>
-References: <507021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: generate and passthru schema for `config.json` and `tui.json`
+Date: Sun, 05 Apr 2026 20:13:04 +0000
+Message-ID: <506689.merged.1775419984@nixpkgs.nixlore.dev>
+In-Reply-To: <506689@nixpkgs.nixlore.dev>
+References: <506689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#issuecomment-4189459655
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506689
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No builds for Darwin, i assume because of the X11 and Wayland stuff, which i assume dont exist for darwin. How should i handle this and does it need something else for darwin specifically?
+Merged into master as 6d054f121e4d56e1dad6492f03d180a4fbf6c981.
