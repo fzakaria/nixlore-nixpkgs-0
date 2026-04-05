@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termframe: init at 0.8.5
-Date: Sun, 05 Apr 2026 18:35:10 +0000
-Message-ID: <506863.r4059724020@nixpkgs.nixlore.dev>
-In-Reply-To: <506863@nixpkgs.nixlore.dev>
-References: <506863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mona-sans: use installFonts hook
+Date: Sun, 05 Apr 2026 18:36:16 +0000
+Message-ID: <506923.r4059727001@nixpkgs.nixlore.dev>
+In-Reply-To: <506923@nixpkgs.nixlore.dev>
+References: <506923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506863#pullrequestreview-4059724020
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506923#pullrequestreview-4059727001
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a couple of notes
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
