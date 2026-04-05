@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] bird3: 3.2.0 -> 3.2.1
-Date: Sun, 05 Apr 2026 23:50:57 +0000
-Message-ID: <507110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird3: 3.2.0 -> 3.2.1
+Date: Sun, 05 Apr 2026 23:50:58 +0000
+Message-ID: <507110.patch.e5a28e273a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <507110@nixpkgs.nixlore.dev>
+References: <507110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507110/commits/e5a28e273a5f4989926e8186c24893e91470b880
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506448.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cfb3ae95f208a36f9295f393b57c05d9a8f7d556)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507110
-base-commit: 5a9f8fb2275f4755ce7cd603c62dec98b1813c58
+ pkgs/by-name/bi/bird3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
+index 8d8dee71dc81..182439cd6846 100644
+--- a/pkgs/by-name/bi/bird3/package.nix
++++ b/pkgs/by-name/bi/bird3/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bird";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.nic.cz";
+     owner = "labs";
+     repo = "bird";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-J+I+FJvPOOnjif2jy0ko+BuEcXd3kFjmlDtQpHL2cNc=";
++    hash = "sha256-FkrVrjT4Q9zLeauP2GOX38a7a4q7h2aQbEe/kmfKB3A=";
+   };
+ 
+   nativeBuildInputs = [
