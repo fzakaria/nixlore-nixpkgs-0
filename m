@@ -1,55 +1,55 @@
-From: "jennydaman" <jennydaman@users.noreply.github.com>
+From: "Jennings Zhang" <dev@sl.jennin.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emissary: add wayland dependencies
-Date: Sun, 05 Apr 2026 22:31:23 +0000
-Message-ID: <507091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emissary: add wayland dependencies
+Date: Sun, 05 Apr 2026 22:31:24 +0000
+Message-ID: <507091.patch.37244fc3b6ff@nixpkgs.nixlore.dev>
+In-Reply-To: <507091@nixpkgs.nixlore.dev>
+References: <507091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507091/commits/37244fc3b6ff8596a8e9f0a42df4801c5222a15f
 X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes startup crash when running `emissary-cli` on Linux Wayland
-```
-thread 'main' (130817) panicked at /build/emissary-0.3.1-vendor/source-registry-0/iced_winit-0.13.0/src/program.rs:192:10:
-Create event loop: Os(OsError { line: 81, file: "/build/emissary-0.3.1-vendor/source-registry-0/winit-0.30.5/src/platform_impl/linux/wayland/event_loop/mod.rs", error: WaylandError(Connection(NoWaylandLib)) })
-```
-Solution is inspired by
-
-https://github.com/NixOS/nixpkgs/blob/bcd464ccd2a1a7cd09aa2f8d4ffba83b761b1d0e/pkgs/by-name/sn/sniffnet/package.nix#L76-L86
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507091
-base-commit: b6974f6ce9b44f909c3accf69ce03dc9fdfaeb24
+ pkgs/by-name/em/emissary/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
+index 8f4293038f95..75df1f462851 100644
+--- a/pkgs/by-name/em/emissary/package.nix
++++ b/pkgs/by-name/em/emissary/package.nix
+@@ -2,9 +2,14 @@
+   rustPlatform,
+   fetchFromGitHub,
+   lib,
++  stdenv,
+   pkg-config,
+   openssl,
+   fontconfig,
++
++  libGL,
++  libxkbcommon,
++  wayland,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "emissary";
+@@ -27,6 +32,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     fontconfig
+   ];
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf $out/bin/emissary-cli \
++      --add-rpath ${
++        lib.makeLibraryPath [
++          libxkbcommon
++          wayland
++          libGL
++        ]
++      }
++  '';
++
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {
