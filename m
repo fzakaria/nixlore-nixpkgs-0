@@ -1,71 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Snektron" <Snektron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nominatim-api: 5.2.0 -> 5.3.0
-Date: Sun, 05 Apr 2026 16:29:48 +0000
-Message-ID: <506951.c4189150248@nixpkgs.nixlore.dev>
-In-Reply-To: <506951@nixpkgs.nixlore.dev>
-References: <506951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rocmPackages.rocprofiler-sdk: init at 7.2.1
+Date: Sun, 05 Apr 2026 16:30:01 +0000
+Message-ID: <506820.rc3037064744@nixpkgs.nixlore.dev>
+In-Reply-To: <506820.rc3036404854@nixpkgs.nixlore.dev>
+References: <506820@nixpkgs.nixlore.dev> <506820.rc3036404854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506951#issuecomment-4189150248
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506820#discussion_r3037064744
+X-GitHub-Login: Snektron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix b/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +    (fetchpatch {
+> +      # [rocprofiler-sdk] stop manually setting warning flags on integration tests
+> +      url = "https://github.com/ROCm/rocm-systems/commit/77b9f43b2f0aafafb7088d42cc31b756a716874d.patch";
+> +      hash = "sha256-PHsHqBUus3vXxfSGlBQkADDiCk4mwcZos6LsvUw395w=";
+> +      relative = "projects/rocprofiler-sdk";
+> +      excludes = [ "tests/bin/roctx-pause-resume/CMakeLists.txt" ];
+> +    })
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 506951`
-Commit: [`6359671d701f9589a04720de5a105306c8cdf01e`](https://github.com/NixOS/nixpkgs/commit/6359671d701f9589a04720de5a105306c8cdf01e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6359671d701f9589a04720de5a105306c8cdf01e..pull/506951/head))
-Merge: [`281edc8d2e8340a8e47887c6518e70267dea8f29`](https://github.com/NixOS/nixpkgs/commit/281edc8d2e8340a8e47887c6518e70267dea8f29)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24005514711
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nominatim
-- nominatim.dist
-- python313Packages.nominatim-api
-- python313Packages.nominatim-api.dist
-- python314Packages.nominatim-api
-- python314Packages.nominatim-api.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nominatim
-- nominatim.dist
-- python313Packages.nominatim-api
-- python313Packages.nominatim-api.dist
-- python314Packages.nominatim-api
-- python314Packages.nominatim-api.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- nominatim
-- nominatim.dist
-- python313Packages.nominatim-api
-- python313Packages.nominatim-api.dist
-- python314Packages.nominatim-api
-- python314Packages.nominatim-api.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- nominatim
-- nominatim.dist
-- python313Packages.nominatim-api
-- python313Packages.nominatim-api.dist
-- python314Packages.nominatim-api
-- python314Packages.nominatim-api.dist
+Aahh, oops, I missed that :) I've also updated the elfio patch, that was also a pull request previously.
