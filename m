@@ -1,33 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstk: init at 0.5.7
-Date: Sun, 05 Apr 2026 16:41:02 +0000
-Message-ID: <499495.rc3037076839@nixpkgs.nixlore.dev>
-In-Reply-To: <499495.patch.2cc910e4005c@nixpkgs.nixlore.dev>
-References: <499495@nixpkgs.nixlore.dev> <499495.patch.2cc910e4005c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp2plantuml: fix build
+Date: Sun, 05 Apr 2026 19:42:56 +0000
+Message-ID: <499196.c4189418747@nixpkgs.nixlore.dev>
+In-Reply-To: <499196@nixpkgs.nixlore.dev>
+References: <499196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499495#discussion_r3037076839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499196#issuecomment-4189418747
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ls/lstk/package.nix b/pkgs/by-name/ls/lstk/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  vendorHash = "sha256-eA4pJQuLOE3qA93jwUe48KmaN06uXmTUUaKssaKaDAY=";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  excludedPackages = "test/integration";
-> +
-> +  __darwinAllowLocalNetworking = true;
+## `nixpkgs-review` result
 
-```suggestion
-  excludedPackages = "test/integration";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  __darwinAllowLocalNetworking = true;
+Command: `nixpkgs-review pr 499196`
+Commit: `031cf746283b50141441364878c031001197871e`
 
-  passthru.updateScript = nix-update-script { };
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hpp2plantuml
+- hpp2plantuml.dist
