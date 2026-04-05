@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzotero: init at 1.11.0
-Date: Sun, 05 Apr 2026 00:10:01 +0000
-Message-ID: <506058.merged.1775347801@nixpkgs.nixlore.dev>
-In-Reply-To: <506058@nixpkgs.nixlore.dev>
-References: <506058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-04-03
+Date: Sun, 05 Apr 2026 00:13:51 +0000
+Message-ID: <506410.merged.1775348031@nixpkgs.nixlore.dev>
+In-Reply-To: <506410@nixpkgs.nixlore.dev>
+References: <506410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506410
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4102f0ef5db4303174a9e5643b830b58e6d62db0.
+Merged into master as 31fc0b92a8eb2a6a64eb7a3a3ee672ef968ff599.
