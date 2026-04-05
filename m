@@ -1,50 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uproot: 5.7.2 -> 5.7.3
-Date: Sun, 05 Apr 2026 20:29:26 +0000
-Message-ID: <507058.patch.fb9ab76d96ba@nixpkgs.nixlore.dev>
-In-Reply-To: <507058@nixpkgs.nixlore.dev>
-References: <507058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-index: 0.1.9-unstable-2026-04-20 -> 0.1.10
+Date: Sun, 05 Apr 2026 20:34:05 +0000
+Message-ID: <507059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507058/commits/fb9ab76d96bae44a844e4ab3959bbb48f605dfcd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507059
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/v5.7.2...v5.7.3
+Changelog: https://github.com/nix-community/nix-index/releases/tag/v0.1.10
 
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.7.3
+In particular, this prevents nix-index from failing due to #496365
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/uproot/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 4053ad783d6b..a7f7a2eb87e9 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uproot";
--  version = "5.7.2";
-+  version = "5.7.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5FTGUYn+wveNA10ccIVmDuAmAuCZ5DdMAhRXRIgExg8=";
-+    hash = "sha256-16+AIHjGN/XbpyXLYATLzzBxl7kN9/XNyV5uz4LIZ2k=";
-   };
- 
-   build-system = [
-@@ -94,6 +94,7 @@ buildPythonPackage (finalAttrs: {
-     # Tests that try to download files
-     "tests/test_0066_fix_http_fallback_freeze.py"
-     "tests/test_0220_contiguous_byte_ranges_in_http.py"
-+    "tests/test_1610_read_TMatrixTSym_from_ttree.py"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/507059
+base-commit: aaaebe1fa141b4dfde46327eec8b8fd3fb50e35a
