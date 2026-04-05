@@ -1,29 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
-Date: Sun, 05 Apr 2026 05:44:25 +0000
-Message-ID: <506869.rc3036448478@nixpkgs.nixlore.dev>
-In-Reply-To: <506869.patch.5e9b494b809c@nixpkgs.nixlore.dev>
-References: <506869@nixpkgs.nixlore.dev> <506869.patch.5e9b494b809c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.57.4 -> 1.59.1
+Date: Sun, 05 Apr 2026 05:45:12 +0000
+Message-ID: <506775.c4188342861@nixpkgs.nixlore.dev>
+In-Reply-To: <506775@nixpkgs.nixlore.dev>
+References: <506775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#discussion_r3036448478
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506775#issuecomment-4188342861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnparser/package.nix b/pkgs/by-name/gn/gnparser/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    description = "Parser for scientific names";
-> +    homepage = "https://github.com/gnames/gnparser";
-> +    changelog = "https://github.com/gnames/gnparser/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "gnparser";
-> +    maintainers = with lib.maintainers; [ attila ];
-> +  };
-> +}
+@kaynetik wants to merge this PR.
 
-```suggestion
-})
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kaynetik is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
