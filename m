@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
-Date: Sun, 05 Apr 2026 18:53:05 +0000
-Message-ID: <507021.c4189351793@nixpkgs.nixlore.dev>
-In-Reply-To: <507021@nixpkgs.nixlore.dev>
-References: <507021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shaka-packager: 3.7.0 -> 3.7.1
+Date: Sun, 05 Apr 2026 18:54:22 +0000
+Message-ID: <507020.merged.1775415262@nixpkgs.nixlore.dev>
+In-Reply-To: <507020@nixpkgs.nixlore.dev>
+References: <507020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#issuecomment-4189351793
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507020
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to understand why the CI stuff failed, and im kinda baffled. Why are the darwin builds faling? I specifically limited this package to Linux via `platforms = lib.platforms.linux;` and then why are the linux things failing with some weird error about libX11, but when i build this locally it works fine.
+Merged into release-25.11 as 224493791abc0662ea84f828a5707d30254f30db.
