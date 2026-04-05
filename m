@@ -1,38 +1,44 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] maybe better to put testers before options?
+Subject: [PATCH 2/2] home-assistant: update component packages
 Date: Sun, 05 Apr 2026 00:29:42 +0000
-Message-ID: <506802.patch.85b21855f402@nixpkgs.nixlore.dev>
-In-Reply-To: <506802@nixpkgs.nixlore.dev>
-References: <506802@nixpkgs.nixlore.dev>
+Message-ID: <506803.patch.66be0b4e9fb8@nixpkgs.nixlore.dev>
+In-Reply-To: <506803@nixpkgs.nixlore.dev>
+References: <506803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802/commits/85b21855f4020b3427b7f82543938311c65495a1
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506803/commits/66be0b4e9fb878e8dc5d24fbeee3587ac6582c3e
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5_2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 7896b01ad065..3f9467c28281 100644
---- a/pkgs/by-name/hd/hdf5_2/package.nix
-+++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -11,6 +11,7 @@
-   jdk,
-   ctestCheckHook,
-   mpiCheckPhaseHook,
-+  testers,
-   enableShared ? !stdenv.hostPlatform.isStatic,
-   enableStatic ? stdenv.hostPlatform.isStatic,
-   cppSupport ? !(mpiSupport || threadsafe),
-@@ -20,7 +21,6 @@
-   threadsafe ? false,
-   allowUnsupported ? false,
-   apiVersion ? "v200",
--  testers,
- }:
- 
- assert (cppSupport && mpiSupport) -> allowUnsupported;
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index cd3a3632099c..25f1ef1aeab0 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2527,11 +2527,12 @@
+         fnv-hash-fast
+         ha-ffmpeg
+         hap-python
++        homekit-audio-proxy
+         ifaddr
+         pyqrcode
+         pyturbojpeg
+         zeroconf
+-      ]; # missing inputs: homekit-audio-proxy
++      ];
+     "homekit_controller" =
+       ps: with ps; [
+         aioesphomeapi
+@@ -7733,6 +7734,7 @@
+     "homeassistant_sky_connect"
+     "homeassistant_yellow"
+     "homee"
++    "homekit"
+     "homekit_controller"
+     "homematic"
+     "homematicip_cloud"
