@@ -1,125 +1,109 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.jfx-bridge: drop
-Date: Sun, 05 Apr 2026 23:43:26 +0000
-Message-ID: <507105.patch.1e331e9dbff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pyhidra: drop
+Date: Sun, 05 Apr 2026 23:43:27 +0000
+Message-ID: <507105.patch.36f3208413b6@nixpkgs.nixlore.dev>
 In-Reply-To: <507105@nixpkgs.nixlore.dev>
 References: <507105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507105/commits/1e331e9dbff0a1a2da78668a06f2fb7d65d6a868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507105/commits/36f3208413b6fa8e104e120dde7db918c153f9ae
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jfx-bridge/default.nix     | 52 -------------------
- .../jfx-bridge/no-invoke-git.patch            | 13 -----
+ .../python-modules/pyhidra/default.nix        | 57 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 1 insertion(+), 67 deletions(-)
- delete mode 100644 pkgs/development/python-modules/jfx-bridge/default.nix
- delete mode 100644 pkgs/development/python-modules/jfx-bridge/no-invoke-git.patch
+ 3 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyhidra/default.nix
 
-diff --git a/pkgs/development/python-modules/jfx-bridge/default.nix b/pkgs/development/python-modules/jfx-bridge/default.nix
+diff --git a/pkgs/development/python-modules/pyhidra/default.nix b/pkgs/development/python-modules/pyhidra/default.nix
 deleted file mode 100644
-index 2c261be4b96a..000000000000
---- a/pkgs/development/python-modules/jfx-bridge/default.nix
+index 0afc76e3e63c..000000000000
+--- a/pkgs/development/python-modules/pyhidra/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
+-  jpype1,
+-  pytest-datadir,
 -  pytestCheckHook,
--  python,
 -  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "jfx-bridge";
--  version = "1.0.0";
+-  pname = "pyhidra";
+-  version = "1.3.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "justfoxing";
--    repo = "jfx_bridge";
+-    owner = "dod-cyber-crime-center";
+-    repo = "pyhidra";
 -    tag = version;
--    hash = "sha256-fpUrKNGqTpthhTfohCbwO1GBDAP/YnLWeapVhZftldg=";
+-    hash = "sha256-8xouU+S7Apy1ySIlvOLPerTApqKy/MNdl9vuBdt+9Vk=";
 -  };
--
--  patches = [ ./no-invoke-git.patch ];
--
--  postPatch = ''
--    substituteInPlace ./setup.py --subst-var-by version ${version}
--  '';
 -
 -  build-system = [ setuptools ];
 -
--  nativeCheckInputs = [ pytestCheckHook ];
+-  dependencies = [ jpype1 ];
 -
--  preCheck = ''
--    ${python.interpreter} test_bridge_server.py &
--  '';
--
--  disabledTests = [
--    # known to cause timeout with newer python (acknowledged in test comment)
--    "test_nonreturn_marker_local"
--    # the mechanisms that hook into the python import machinery seem broken on newer python
--    "TestBridgeHookImport"
+-  nativeCheckInputs = [
+-    pytest-datadir
+-    pytestCheckHook
 -  ];
 -
--  pythonImportsCheck = [ "jfx_bridge" ];
+-  pythonImportsCheck = [ "pyhidra" ];
+-
+-  disabledTests = [
+-    # Tests require a running Ghidra instance
+-    "test_invalid_jpype_keyword_arg"
+-    "test_invalid_vm_arg_succeed"
+-    "test_run_script"
+-    "test_open_program"
+-    "test_no_compiler"
+-    "test_no_language_with_compiler"
+-    "test_loader"
+-    "test_invalid_loader_type"
+-    "test_no_project"
+-    "test_no_program"
+-    "test_import_script"
+-    "test_import_ghidra_base_java_packages"
+-  ];
 -
 -  meta = {
--    description = "Base Python RPC bridge used for ghidra_bridge";
--    homepage = "https://github.com/justfoxing/jfx_bridge";
--    changelog = "https://github.com/justfoxing/jfx_bridge/releases/tag/${src.tag}";
+-    description = "Provides direct access to the Ghidra API within a native CPython interpreter using jpype";
+-    homepage = "https://github.com/dod-cyber-crime-center/pyhidra";
+-    changelog = "https://github.com/dod-cyber-crime-center/pyhidra/blob/${src.tag}/CHANGELOG.md";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ scoder12 ];
 -  };
 -}
-diff --git a/pkgs/development/python-modules/jfx-bridge/no-invoke-git.patch b/pkgs/development/python-modules/jfx-bridge/no-invoke-git.patch
-deleted file mode 100644
-index 2c1f53ca2d6c..000000000000
---- a/pkgs/development/python-modules/jfx-bridge/no-invoke-git.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/setup.py b/setup.py
--index 079cb01..c5e71b8 100644
----- a/setup.py
--+++ b/setup.py
--@@ -6,7 +6,7 @@ with open("README.md", "r") as fh:
--     long_description = fh.read()
-- 
-- # determine the version, then write it out into the bridge.py file
---version = subprocess.check_output("git describe --tags", shell=True).decode("utf-8").strip()
--+version = "@version@"
-- # check if this is a non-tag release and remark it as a dev release
-- if "-" in version:
--     ver, commits, hash = version.split("-")
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 4527c21e2e45..5dc3ae361d00 100644
+index 5dc3ae361d00..0c9f9a81f1c8 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -272,6 +272,7 @@ mapAliases {
-   jaraco_stream = throw "'jaraco_stream' has been renamed to/replaced by 'jaraco-stream'"; # Converted to throw 2025-10-29
-   jaraco_text = throw "'jaraco_text' has been renamed to/replaced by 'jaraco-text'"; # Converted to throw 2025-10-29
-   JayDeBeApi = throw "'JayDeBeApi' has been renamed to/replaced by 'jaydebeapi'"; # Converted to throw 2025-10-29
-+  jfx-bridge = throw "'jfx-bridge' has been removed as it was unmaintained upstream"; # Added 2026-04-05
-   jinja2_pluralize = throw "'jinja2_pluralize' has been renamed to/replaced by 'jinja2-pluralize'"; # Converted to throw 2025-10-29
-   jinja2_time = throw "'jinja2_time' has been renamed to/replaced by 'jinja2-time'"; # Converted to throw 2025-10-29
-   JPype1 = throw "'JPype1' has been renamed to/replaced by 'jpype1'"; # Converted to throw 2025-10-29
+@@ -411,6 +411,7 @@ mapAliases {
+   pygls_2 = pygls; # added 2026-01-05
+   pygtk = throw "pygtk has been removed because it was not supported by python3"; # Added 2026-01-14
+   pyheif = throw "pyheif has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
++  pyhidra = throw "'pyhidra' has been removed as it was incorporated into upstream and renamed 'pyghidra'"; # Added 2026-04-21
+   pyhiveapi = throw "'pyhiveapi' has been renamed to/replaced by 'pyhive-integration'"; # Converted to throw 2025-10-29
+   pyialarmxr = throw "'pyialarmxr' has been renamed to/replaced by 'pyialarmxr-homeassistant'"; # Converted to throw 2025-10-29
+   PyICU = throw "'PyICU' has been renamed to/replaced by 'pyicu'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0123a8767605..57fa745aa87d 100644
+index 57fa745aa87d..cadba9fbe839 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7859,8 +7859,6 @@ self: super: with self; {
+@@ -13900,8 +13900,6 @@ self: super: with self; {
  
-   jenkinsapi = callPackage ../development/python-modules/jenkinsapi { };
+   pyhibp = callPackage ../development/python-modules/pyhibp { };
  
--  jfx-bridge = callPackage ../development/python-modules/jfx-bridge { };
+-  pyhidra = callPackage ../development/python-modules/pyhidra { };
 -
-   jh2 = callPackage ../development/python-modules/jh2 { };
+   pyhik = callPackage ../development/python-modules/pyhik { };
  
-   jianpu-ly = callPackage ../development/python-modules/jianpu-ly { };
+   pyhive-integration = callPackage ../development/python-modules/pyhive-integration { };
