@@ -1,48 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.polaris-mqtt: update source hash
-Date: Sun, 05 Apr 2026 09:04:04 +0000
-Message-ID: <506899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.polaris-mqtt: update source hash
+Date: Sun, 05 Apr 2026 09:04:05 +0000
+Message-ID: <506899.patch.8aac16ab5ec0@nixpkgs.nixlore.dev>
+In-Reply-To: <506899@nixpkgs.nixlore.dev>
+References: <506899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506899/commits/8aac16ab5ec075c30e09b48f08a6b7daab7c0db7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting until we find out what changed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506899
-base-commit: 07f4a3c0ebb04ba9a86cc8a982954e3786358426
+ .../home-assistant/custom-components/polaris-mqtt/package.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+index 5dcb54c919eb..31009c79d092 100644
+--- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+@@ -13,7 +13,7 @@ buildHomeAssistantComponent rec {
+     owner = "samoswall";
+     repo = "polaris-mqtt";
+     tag = "v${version}";
+-    hash = "sha256-GKwc9EwPygA1ZJx7wcDOdV7FzhOdrNhQuKv3h35NgUU=";
++    hash = "sha256-H/SYO3suxtLnvAvk2gdgMT+gBlvymmgmvRCVk1zMtHo=";
+   };
+ 
+   meta = {
