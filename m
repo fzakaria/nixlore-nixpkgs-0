@@ -1,46 +1,74 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "Myzel394" <myzel394.xyllian@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] macshot: init at 4.0.4
-Date: Sun, 05 Apr 2026 08:23:13 +0000
-Message-ID: <506894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] macshot: init at 4.1.1
+Date: Sun, 05 Apr 2026 08:23:14 +0000
+Message-ID: <506894.patch.1b27481c417a@nixpkgs.nixlore.dev>
+In-Reply-To: <506894@nixpkgs.nixlore.dev>
+References: <506894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506894/commits/1b27481c417a1d449a0759284f86addbd630b739
 X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506894
-base-commit: 6caa4224c67cfaf501054e5e1c8d27fd1ca8ae57
+ pkgs/by-name/ma/macshot/package.nix | 49 +++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ma/macshot/package.nix
+
+diff --git a/pkgs/by-name/ma/macshot/package.nix b/pkgs/by-name/ma/macshot/package.nix
+new file mode 100644
+index 000000000000..65341b34bf76
+--- /dev/null
++++ b/pkgs/by-name/ma/macshot/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  nix-update-script,
++  _7zz,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "macshot";
++  version = "4.1.1";
++
++  src = fetchurl {
++    url = "https://github.com/sw33tLie/macshot/releases/download/v${finalAttrs.version}/MacShot.dmg";
++    hash = "sha256-ieSCKAesm2bIg3D0eRv2ZeDFNVNduH+Jb8x8jezT2mM=";
++  };
++
++  nativeBuildInputs = [ _7zz ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -R macshot.app "$out/Applications/"
++
++    runHook postInstall
++  '';
++
++  dontBuild = true;
++  dontFixup = true;
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "The most feature-rich open-source screenshot tool on macOS.";
++    longDescription = "Feature-packed native macOS screenshot tool: annotate, auto-redact PII, record GIFs, OCR + translate, scroll capture, beautify, and more. No Electron, no subscription.";
++    homepage = "https://macshot.io/";
++    changelog = "https://github.com/sw33tLie/macshot/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ myzel394 ];
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
