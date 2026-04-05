@@ -1,40 +1,44 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
+Subject: [PATCH 1/1] python3Packages.pysnooper: disable failing test on x86_64-darwin
 Date: Sun, 05 Apr 2026 00:18:24 +0000
-Message-ID: <506797.patch.24b951bb7969@nixpkgs.nixlore.dev>
-In-Reply-To: <506797@nixpkgs.nixlore.dev>
-References: <506797@nixpkgs.nixlore.dev>
+Message-ID: <506798.patch.c3b4d95540fd@nixpkgs.nixlore.dev>
+In-Reply-To: <506798@nixpkgs.nixlore.dev>
+References: <506798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506797/commits/24b951bb7969a5f6b585d6f4e78a00268933dedc
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506798/commits/c3b4d95540fd438a6c258abe3364bdf2b348b7a8
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This one is timing sensitive and has been failing a lot of on hydra.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index cd3a3632099c..b83850ec74c4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -950,7 +950,8 @@
-       ];
-     "chess_com" =
-       ps: with ps; [
--      ]; # missing inputs: chess-com-api
-+        chess-com-api
-+      ];
-     "cisco_ios" =
-       ps: with ps; [
-         pexpect
-@@ -7488,6 +7489,7 @@
-     "ccm15"
-     "cert_expiry"
-     "chacon_dio"
-+    "chess_com"
-     "clicksend_tts"
-     "climate"
-     "cloud"
+https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.pysnooper.x86_64-darwin
+---
+ pkgs/development/python-modules/pysnooper/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
+index 03f5ed36644e..7b2c7282b033 100644
+--- a/pkgs/development/python-modules/pysnooper/default.nix
++++ b/pkgs/development/python-modules/pysnooper/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+@@ -22,6 +23,11 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
++    # timing-sensitive and often breaks on x86_64-darwin
++    "test_relative_time"
++  ];
++
+   pythonImportsCheck = [ "pysnooper" ];
+ 
+   meta = {
