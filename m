@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextpnr: 0.9-unstable-2026-02-08 -> 0.10
-Date: Sun, 05 Apr 2026 19:15:24 +0000
-Message-ID: <500969.c4189382048@nixpkgs.nixlore.dev>
-In-Reply-To: <500969@nixpkgs.nixlore.dev>
-References: <500969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiosource: 1.4 -> 1.5
+Date: Sun, 05 Apr 2026 19:42:46 +0000
+Message-ID: <500868.c4189418507@nixpkgs.nixlore.dev>
+In-Reply-To: <500868@nixpkgs.nixlore.dev>
+References: <500868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500969#issuecomment-4189382048
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500868#issuecomment-4189418507
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,59 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 500969`
-Commit: `b5da6a11050bd2f74f25065036b60917c2fe4036`
+Command: `nixpkgs-review pr 500868`
+Commit: `890ae29cb89d426c6d30b8b00c10e08f8e406c74`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-- python313Packages.apycula
-- python313Packages.apycula.dist
-- python314Packages.apycula
-- python314Packages.apycula.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-- python313Packages.apycula
-- python313Packages.apycula.dist
-- python314Packages.apycula
-- python314Packages.apycula.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- nextpnr
-- nextpnrWithGui
-- python313Packages.apycula
-- python313Packages.apycula.dist
-- python314Packages.apycula
-- python314Packages.apycula.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-- python313Packages.apycula
-- python313Packages.apycula.dist
-- python314Packages.apycula
-- python314Packages.apycula.dist
+- audiosource
