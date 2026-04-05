@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.89 -> 0.92
-Date: Sat, 04 Apr 2026 19:06:39 +0000
-Message-ID: <468245.closed.1775329599@nixpkgs.nixlore.dev>
-In-Reply-To: <468245@nixpkgs.nixlore.dev>
-References: <468245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Sun, 05 Apr 2026 15:54:11 +0000
+Message-ID: <468378.r4059596946@nixpkgs.nixlore.dev>
+In-Reply-To: <468378@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468245
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#pullrequestreview-4059596946
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Sept for the obvious/already been said, It looks good to me. Very cool change.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
