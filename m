@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hritwik" <hritwiksinghal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] filebrowser: 2.61.2 -> 2.62.2 [CVE]
-Date: Sun, 05 Apr 2026 20:35:44 +0000
-Message-ID: <507061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] filebrowser: 2.61.2 -> 2.62.2
+Date: Sun, 05 Apr 2026 20:35:45 +0000
+Message-ID: <507061.patch.458ed356cb2f@nixpkgs.nixlore.dev>
+In-Reply-To: <507061@nixpkgs.nixlore.dev>
+References: <507061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507061/commits/458ed356cb2ff01b5be192d53de2f266329c76d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506228.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Hritwik <hritwiksinghal@protonmail.com>
+(cherry picked from commit 36b987aa5233165502896b5882452651b47b293c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507061
-base-commit: 622536acd703be1e6f88fced5b2bdcd72c36d051
+ pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index 496adbf26209..9923fd9c2eaa 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "2.61.2";
++  version = "2.62.2";
+ 
+   src = fetchFromGitHub {
+     owner = "filebrowser";
+     repo = "filebrowser";
+     rev = "v${version}";
+-    hash = "sha256-/8bBYRzWJ00FpcLMB8M6hkyMUEM/0PM8jsvR+m7jfpc=";
++    hash = "sha256-yjy3RMgC38oktxMpvw78w5VVCUE/1+Lv37G/RJaQte0=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -41,7 +41,7 @@ let
+         ;
+       fetcherVersion = 3;
+       pnpm = pnpm_10;
+-      hash = "sha256-2e3Gr5/pdOsT3cSTdOz5mAjZaWB1C3qGDikpoa5BoII=";
++      hash = "sha256-0n2HxluqIcCzo1QA5D/YRCk5+mbTntLA8PFxZAC3YA8=";
+     };
+ 
+     installPhase = ''
+@@ -59,7 +59,7 @@ buildGoModule {
+   pname = "filebrowser";
+   inherit version src;
+ 
+-  vendorHash = "sha256-aY3OIr0Kbno38Y/PZ03JK5wCCD4HRdnznJ3OaaH/WVA=";
++  vendorHash = "sha256-YM/aIx1gDhFAKNNZmXvG3AVd4xSNC8AHIya4Gyeq9/Y=";
+ 
+   excludedPackages = [ "tools" ];
+ 
