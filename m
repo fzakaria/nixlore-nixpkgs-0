@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.handy: 0-unstable-2025-06-16 -> 0-unstable-2026-03-31
-Date: Sun, 05 Apr 2026 09:22:29 +0000
-Message-ID: <506903.patch.f89f88ca2c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <506903@nixpkgs.nixlore.dev>
-References: <506903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qiling: 1.4.6 -> 1.4.7
+Date: Sun, 05 Apr 2026 09:29:26 +0000
+Message-ID: <506904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506903/commits/f89f88ca2c2c71bf306a3434e76f7c6d05aa7509
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506904
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/handy.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Step up as a maintainer and no longer mark the package as broken.
+I updated build system to poetry (since that's what qiling now uses) and relaxed dependencies a bit so that we can use libs from nixpkgs. From my quick (~20 minutes) of testing everything seems to work just fine.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/handy.nix b/pkgs/applications/emulators/libretro/cores/handy.nix
-index 4d9f9ec997f7..6d6a3efae9d9 100644
---- a/pkgs/applications/emulators/libretro/cores/handy.nix
-+++ b/pkgs/applications/emulators/libretro/cores/handy.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "handy";
--  version = "0-unstable-2025-06-16";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-handy";
--    rev = "fca239207e9c111da3e85d2faf0b1b9d7524e498";
--    hash = "sha256-8RpRhGgW5JWY6TZa9CEaXF66WpbjcjprorVqu+FGYu0=";
-+    rev = "ae216ac46e15b0f7af20d0d42042d7db1a28ec96";
-+    hash = "sha256-KKYdAEzFnUCbzanB8P+ME2pEdz90eAzAE79pTOFSHZo=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506904
+base-commit: f89ad591def03a66880d8f834311266327f49e38
