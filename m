@@ -1,23 +1,27 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix aarch64-linux build failure
-Date: Sun, 05 Apr 2026 14:57:44 +0000
-Message-ID: <506893.rc3036959225@nixpkgs.nixlore.dev>
-In-Reply-To: <506893.rc3036616177@nixpkgs.nixlore.dev>
-References: <506893@nixpkgs.nixlore.dev> <506893.rc3036616177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.9 -> 1.10.0
+Date: Sun, 05 Apr 2026 14:58:54 +0000
+Message-ID: <506963.c4189016856@nixpkgs.nixlore.dev>
+In-Reply-To: <506963@nixpkgs.nixlore.dev>
+References: <506963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506893#discussion_r3036959225
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506963#issuecomment-4189016856
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-> @@ -46,6 +47,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      ./patches/0002-tests-replace-hardcoded-paths.patch
->      ./patches/0003-tests-linux-no-chown.patch
->      ./patches/0004-tests-darwin-fixes.patch
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/denoland/deno/pull/33179.patch";
+## `nixpkgs-review` result
 
-Thank you, fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506963`
+Commit: `12a60e4d69ca2f33e90be905444b2fc65b841e76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiaki-ng
