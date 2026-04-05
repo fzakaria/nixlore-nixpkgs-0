@@ -1,8 +1,8 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Sun, 05 Apr 2026 07:30:26 +0000
-Message-ID: <505715.closed.1775374226@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 07:30:28 +0000
+Message-ID: <505715.reopened.1775374228@nixpkgs.nixlore.dev>
 In-Reply-To: <505715@nixpkgs.nixlore.dev>
 References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
