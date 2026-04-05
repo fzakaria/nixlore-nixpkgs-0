@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snid: init at 0.4.0
-Date: Sun, 05 Apr 2026 01:49:26 +0000
-Message-ID: <506555.merged.1775353766@nixpkgs.nixlore.dev>
-In-Reply-To: <506555@nixpkgs.nixlore.dev>
-References: <506555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.18.4 -> 0.18.6
+Date: Sun, 05 Apr 2026 02:13:57 +0000
+Message-ID: <506554.c4188107112@nixpkgs.nixlore.dev>
+In-Reply-To: <506554@nixpkgs.nixlore.dev>
+References: <506554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506555
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506554#issuecomment-4188107112
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4e98c97f1c037fd1155d3307cd8a7bcb81248aa.
+> We might as well backport this one? Since 25.11 is already at 18.4?
+
+There is no breaking changes since 18.4, so this should be fine.
