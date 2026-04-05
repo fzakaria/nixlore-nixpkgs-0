@@ -1,15 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.16.1-unstable-2026-03-31 -> 1.16.1-unstable-2026-04-03
-Date: Sun, 05 Apr 2026 01:07:41 +0000
-Message-ID: <506808.c4188037749@nixpkgs.nixlore.dev>
-In-Reply-To: <506808@nixpkgs.nixlore.dev>
-References: <506808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
+Date: Sun, 05 Apr 2026 01:09:58 +0000
+Message-ID: <506777.rc3036250550@nixpkgs.nixlore.dev>
+In-Reply-To: <506777.rc3036235756@nixpkgs.nixlore.dev>
+References: <506777@nixpkgs.nixlore.dev> <506777.rc3036235756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506808#issuecomment-4188037749
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#discussion_r3036250550
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+> @@ -14,23 +14,32 @@
+> [...]
+>  
+>    postPatch = ''
+>      # remove code under unfree license
+>      rm -r bitwarden_license
+> +
+> +    # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
+> +    # but the root lockfile still points that entry at 3.2.0.
+> +    sed -i '/"apps\/desktop\/node_modules\/@napi-rs\/cli": {/,/^[[:space:]]*},$/ {
+
+Done
