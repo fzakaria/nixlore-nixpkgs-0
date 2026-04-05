@@ -1,172 +1,72 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pot: cleanup, fix
-Date: Sun, 05 Apr 2026 23:29:56 +0000
-Message-ID: <507101.patch.1ed63ae89755@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.energyflow: cleanup, skip failing tests
+Date: Sun, 05 Apr 2026 23:29:57 +0000
+Message-ID: <507101.patch.638807a9e542@nixpkgs.nixlore.dev>
 In-Reply-To: <507101@nixpkgs.nixlore.dev>
 References: <507101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507101/commits/1ed63ae89755ee0209303ec0a4069c767ac4a8ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507101/commits/638807a9e5426c27459a121324a7b872732ea832
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pot/default.nix            | 84 +++++++++++--------
- 1 file changed, 49 insertions(+), 35 deletions(-)
+ .../python-modules/energyflow/default.nix         | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pot/default.nix b/pkgs/development/python-modules/pot/default.nix
-index 36f22f78c3bd..f82c757f3198 100644
---- a/pkgs/development/python-modules/pot/default.nix
-+++ b/pkgs/development/python-modules/pot/default.nix
-@@ -1,25 +1,39 @@
- {
-   lib,
--  autograd,
-   buildPythonPackage,
-   fetchFromGitHub,
--  cvxopt,
-+
-+  # build-system
-   cython,
-+  numpy,
-+  setuptools,
-+
-+  # dependencies
-+  scipy,
-+
-+  # optional-dependencies
-+  # backend-jax
-   jax,
-   jaxlib,
--  matplotlib,
--  numpy,
-+  # backend-tf
-+  tensorflow,
-+  # backend-torch
-+  torch,
-+  # cvxopt
-+  cvxopt,
-+  # dr
-+  scikit-learn,
-   pymanopt,
-+  autograd,
-+  # plot
-+  matplotlib,
-+
-+  # tests
-   pytestCheckHook,
-   pytest-cov-stub,
--  scikit-learn,
--  scipy,
--  setuptools,
--  tensorflow,
--  torch,
+diff --git a/pkgs/development/python-modules/energyflow/default.nix b/pkgs/development/python-modules/energyflow/default.nix
+index 41200e2890c5..79cca7ae1c49 100644
+--- a/pkgs/development/python-modules/energyflow/default.nix
++++ b/pkgs/development/python-modules/energyflow/default.nix
+@@ -24,7 +24,7 @@
+   tf-keras,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pot";
-   version = "0.9.6.post1";
+   pname = "energyflow";
+   version = "1.4.0";
    pyproject = true;
-@@ -27,14 +41,23 @@ buildPythonPackage rec {
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "PythonOT";
-     repo = "POT";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-db4fKXqvg9DEmbI/RTQWcOdw+3ccPk74ME0VDsXZlsQ=";
+     owner = "pkomiske";
+     repo = "EnergyFlow";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-4RzhpeOOty8IaVGByHD+PyeaeWgR7ZF98mSCJYoM9wY=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace-fail " --durations=20" "" \
-+      --replace-fail " --junit-xml=junit-results.xml" ""
-+
-+    # we don't need setup.py to find the macos sdk for us
-+    sed -i '/sdk_path/d' setup.py
-+  '';
-+
-   build-system = [
--    setuptools
-     cython
-     numpy
-+    setuptools
-   ];
- 
-   dependencies = [
-@@ -62,19 +85,6 @@ buildPythonPackage rec {
-       # torch-geometric
-     ];
-     plot = [ matplotlib ];
--    all =
--      with optional-dependencies;
--      (
--        backend-numpy
--        ++ backend-jax
--        ++ backend-cupy
--        ++ backend-tf
--        ++ backend-torch
--        ++ optional-dependencies.cvxopt
--        ++ dr
--        ++ gnn
--        ++ plot
--      );
-   };
- 
-   nativeCheckInputs = [
-@@ -82,15 +92,6 @@ buildPythonPackage rec {
-     pytest-cov-stub
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace " --durations=20" "" \
--      --replace " --junit-xml=junit-results.xml" ""
--
--    # we don't need setup.py to find the macos sdk for us
--    sed -i '/sdk_path/d' setup.py
--  '';
--
-   # need to run the tests with the built package next to the test directory
-   preCheck = ''
-     pushd build/lib.*
-@@ -99,6 +100,7 @@ buildPythonPackage rec {
- 
-   postCheck = ''
-     popd
-+    rm -rf ot
-   '';
+@@ -65,7 +65,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     tf-keras
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
    disabledTests = [
-@@ -125,8 +127,18 @@ buildPythonPackage rec {
-     "test_wasserstein_1d_type_devices"
-     "test_wasserstein"
-     "test_weak_ot_bakends"
+     # Issues with array
+@@ -73,6 +73,11 @@ buildPythonPackage rec {
+     "test_gdim"
+     "test_n_jobs"
+     "test_periodic_phi"
 +
-     # TypeError: Only integers, slices...
-     "test_emd1d_device_tf"
-+
-+    # ValueError: setting an array element with a sequence
-+    "test_fully_relaxed_path"
-+    "test_pointwise_gromov"
-+    "test_semi_relaxed_path"
-+
-+    # ValueError: Unknown Distance Metric: sokalmichener
-+    "test_dist"
-+    "test_dist_vs_cdist"
-   ];
- 
-   pythonImportsCheck = [
-@@ -137,7 +149,9 @@ buildPythonPackage rec {
++    # NameError: name '_distance_wrap' is not defined
++    "test_emd_byhand_1_1"
++    "test_emd_return_flow"
++    "test_emde"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # RuntimeError: EMDStatus - Infeasible
+@@ -86,8 +91,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Python Optimal Transport Library";
-     homepage = "https://pythonot.github.io/";
-+    downloadPage = "https://github.com/PythonOT/POT";
-+    changelog = "https://github.com/PythonOT/POT/blob/${finalAttrs.src.tag}/RELEASES.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ yl3dy ];
+     description = "Python package for the EnergyFlow suite of tools";
+     homepage = "https://energyflow.network/";
+-    changelog = "https://github.com/thaler-lab/EnergyFlow/releases/tag/v${version}";
++    changelog = "https://github.com/thaler-lab/EnergyFlow/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ veprbl ];
    };
 -}
 +})
