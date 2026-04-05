@@ -1,17 +1,15 @@
-From: "dbeley" <dbeley@users.noreply.github.com>
+From: "ErmitaVulpe" <ErmitaVulpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.20.01 -> 0.21.00
-Date: Sun, 05 Apr 2026 12:38:53 +0000
-Message-ID: <505786.r4059441529@nixpkgs.nixlore.dev>
-In-Reply-To: <505786@nixpkgs.nixlore.dev>
-References: <505786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.7.5
+Date: Sun, 05 Apr 2026 13:20:30 +0000
+Message-ID: <505892.c4188882855@nixpkgs.nixlore.dev>
+In-Reply-To: <505892@nixpkgs.nixlore.dev>
+References: <505892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505786#pullrequestreview-4059441529
-X-GitHub-Login: dbeley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505892#issuecomment-4188882855
+X-GitHub-Login: ErmitaVulpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dbeley <dbeley@users.noreply.github.com>
+This is a duplicate of #488785, which also includes a less hacky way to make the tests work
