@@ -1,35 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
-Date: Sun, 05 Apr 2026 17:18:10 +0000
-Message-ID: <506777.rc3037116807@nixpkgs.nixlore.dev>
-In-Reply-To: <506777.patch.86290eecbd0a@nixpkgs.nixlore.dev>
-References: <506777@nixpkgs.nixlore.dev> <506777.patch.86290eecbd0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wimboot: 2.8.0 -> 2.9.0
+Date: Sun, 05 Apr 2026 17:19:39 +0000
+Message-ID: <506996.c4189222058@nixpkgs.nixlore.dev>
+In-Reply-To: <506996@nixpkgs.nixlore.dev>
+References: <506996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#discussion_r3037116807
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506996#issuecomment-4189222058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-> @@ -14,23 +14,41 @@
-> [...]
-> -    rm -r bitwarden_license
-> +        # remove code under unfree license
-> +        rm -r bitwarden_license
-> +
-> +        # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
-> +        # but the root lockfile still points that entry at 3.2.0.
-> +        substituteInPlace package-lock.json \
-> +          --replace-fail "$(cat <<'EOF'
+@felixsinger wants to merge this PR.
 
-```suggestion
-      # remove code under unfree license
-      rm -r bitwarden_license
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: felixsinger is a maintainer of all touched packages.
 
-      # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
-      # but the root lockfile still points that entry at 3.2.0.
-      substituteInPlace package-lock.json \
-        --replace-fail "$(cat <<'EOF'
-```
+> [!TIP]
+> Maintainers eligible to merge are:
+> - dasJ
+> - helsinki-Jo
+
+:x: Pull Request could not be merged (#305350)
