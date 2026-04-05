@@ -1,19 +1,27 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daktari: init at 0.0.319
-Date: Sun, 05 Apr 2026 14:54:55 +0000
-Message-ID: <503764.c4189011513@nixpkgs.nixlore.dev>
-In-Reply-To: <503764@nixpkgs.nixlore.dev>
-References: <503764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
+Date: Sun, 05 Apr 2026 16:16:42 +0000
+Message-ID: <504002.rc3037050127@nixpkgs.nixlore.dev>
+In-Reply-To: <504002.rc3036712681@nixpkgs.nixlore.dev>
+References: <504002@nixpkgs.nixlore.dev> <504002.rc3036712681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503764#issuecomment-4189011513
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#discussion_r3037050127
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems as 
->   - pyobjc-core not installed
->   - pyobjc-framework-cocoa not installed
-  
-It cant find these.
+> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+> @@ -50,86 +113,157 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # fix write_target looking for wrong file locations when launcher creates new project
+> +    # https://github.com/renpy/renpy/pull/6978
+> +    ./new-project-prefix.patch
+> +  ];
+>  
+>    postPatch = ''
+> +    # use nix out path instead of python var `renpy_base` to avoid problems with distributed renpy
+> +    substituteInPlace renpy/script.py --replace-fail "@systemRenpy@" "$out/share/renpy"
+
+It cannot expand `$out`.
