@@ -1,27 +1,19 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "yuxqiu" <yuxqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
-Date: Sun, 05 Apr 2026 04:52:54 +0000
-Message-ID: <506869.c4188282965@nixpkgs.nixlore.dev>
-In-Reply-To: <506869@nixpkgs.nixlore.dev>
-References: <506869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowfi: set ALSA_PLUGIN_DIR
+Date: Sun, 05 Apr 2026 04:54:21 +0000
+Message-ID: <506870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#issuecomment-4188282965
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506870
+X-GitHub-Login: yuxqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+On non-NixOS, lowfi fails to open because ALSA can’t find plugin shared objects (e.g. pipewire/pulse) under the default alsa-lib path. Set ALSA_PLUGIN_DIR to alsa-plugins via a wrapper to make those plugins discoverable.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506869`
-Commit: `e0db31a9344d39e675e813d0c967da4c8ff5815e`
+Fixes #471445.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnparser
+GitHub: https://github.com/NixOS/nixpkgs/pull/506870
+base-commit: 8a35203930b2ab159f3340fb2bdc56dbebf4b304
