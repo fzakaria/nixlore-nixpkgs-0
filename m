@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xq-xml: add progrm_jarvis to maintainers
-Date: Sun, 05 Apr 2026 00:07:36 +0000
-Message-ID: <504972.merged.1775347656@nixpkgs.nixlore.dev>
-In-Reply-To: <504972@nixpkgs.nixlore.dev>
-References: <504972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: disable failing tests on aarch64-linux
+Date: Sun, 05 Apr 2026 00:27:32 +0000
+Message-ID: <504999.merged.1775348852@nixpkgs.nixlore.dev>
+In-Reply-To: <504999@nixpkgs.nixlore.dev>
+References: <504999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504972
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504999
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c71ecb55bf17907e454e2a1caa792572b4db382.
+Merged into master as 8ae8408a618e0593e7e3afc950d2a96fcf83ad8e.
