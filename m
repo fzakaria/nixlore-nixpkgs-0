@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-{dns-server,relay}: 0.95.1 -> 0.96.0
-Date: Sat, 04 Apr 2026 20:14:12 +0000
-Message-ID: <486280.c4187682370@nixpkgs.nixlore.dev>
-In-Reply-To: <486280@nixpkgs.nixlore.dev>
-References: <486280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.47 -> 1.1.56
+Date: Sun, 05 Apr 2026 04:45:31 +0000
+Message-ID: <486214.rc3036401659@nixpkgs.nixlore.dev>
+In-Reply-To: <486214.patch.bb63ef984caa@nixpkgs.nixlore.dev>
+References: <486214@nixpkgs.nixlore.dev> <486214.patch.bb63ef984caa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486280#issuecomment-4187682370
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486214#discussion_r3036401659
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andreashgk wants to merge this PR.
+> diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
+> @@ -36,12 +36,12 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "glamoroustoolkit";
+> -  version = "1.1.47";
+> +  version = "1.1.56";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: andreashgk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+could you bump to [v1.1.58](https://github.com/feenkcom/gtoolkit-vm/releases/tag/v1.1.58)?
