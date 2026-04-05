@@ -1,57 +1,44 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] cc-wrapper: replace // optionalAttrs with nullable attr names
-Date: Sun, 05 Apr 2026 00:02:48 +0000
-Message-ID: <506793.patch.77d67d4b7646@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] bintools-wrapper: replace // optionalAttrs with nullable attr names
+Date: Sun, 05 Apr 2026 00:02:49 +0000
+Message-ID: <506793.patch.ce3c5727ee52@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/77d67d4b7646a82ddb27b76056a930b1425e9928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793/commits/ce3c5727ee5268e3aa0e574d2fbc2a579a358f01
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inline optionalAttrs for Go passthru attrs and fallback_sdk.
-Replace mapAttrs+optionalString for Darwin env vars with direct
-optionalString calls, eliminating intermediate attrset and // merge.
+Same pattern as cc-wrapper: inline mapAttrs+optionalString for Darwin
+env vars and replace optionalAttrs for fallback_sdk.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 103e5e9f5994..fd857d0c152d 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -453,13 +453,12 @@ stdenvNoCC.mkDerivation {
-     inherit nixSupport;
- 
-     inherit defaultHardeningFlags;
--  }
--  // optionalAttrs cc.langGo or false {
--    # So gccgo looks more like go for buildGoModule
--
--    inherit (targetPlatform.go) GOOS GOARCH GOARM;
- 
--    CGO_ENABLED = 1;
-+    # So gccgo looks more like go for buildGoModule
-+    ${if cc.langGo or false then "GOOS" else null} = targetPlatform.go.GOOS;
-+    ${if cc.langGo or false then "GOARCH" else null} = targetPlatform.go.GOARCH;
-+    ${if cc.langGo or false then "GOARM" else null} = targetPlatform.go.GOARM;
-+    ${if cc.langGo or false then "CGO_ENABLED" else null} = 1;
-   };
- 
-   dontBuild = true;
-@@ -995,14 +994,12 @@ stdenvNoCC.mkDerivation {
-     inherit darwinPlatformForCC;
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index b97eb905bd31..1a9ce996c0dd 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -468,19 +468,14 @@ stdenvNoCC.mkDerivation {
+       libc_lib
+       ;
      default_hardening_flags_str = toString defaultHardeningFlags;
-     inherit useMacroPrefixMap;
 -  }
 -  // lib.mapAttrs (_: lib.optionalString targetPlatform.isDarwin) {
      # These will become empty strings when not targeting Darwin.
--    inherit (targetPlatform) darwinMinVersion darwinMinVersionVariable;
+-    inherit (targetPlatform)
+-      darwinPlatform
+-      darwinSdkVersion
+-      darwinMinVersion
+-      darwinMinVersionVariable
+-      ;
 -  }
 -  // lib.optionalAttrs (stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null) {
++    darwinPlatform = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinPlatform;
++    darwinSdkVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinSdkVersion;
 +    darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
 +    darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
      # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
