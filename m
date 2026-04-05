@@ -1,42 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.ctranslate2: disable failing tests on aarch64-linux
-Date: Sun, 05 Apr 2026 16:59:43 +0000
-Message-ID: <506999.patch.97fa105a39b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] open-policy-agent: 1.15.0 -> 1.15.1
+Date: Sun, 05 Apr 2026 16:59:44 +0000
+Message-ID: <506999.patch.f70c5455a603@nixpkgs.nixlore.dev>
 In-Reply-To: <506999@nixpkgs.nixlore.dev>
 References: <506999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/97fa105a39b6220855672d7fd33d185ab58cc9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506999/commits/f70c5455a60385fee072d1503a8ea7e317c7a7c8
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ctranslate2/default.nix          | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/open-policy-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ctranslate2/default.nix b/pkgs/development/python-modules/ctranslate2/default.nix
-index 26de059fba7b..5c84d2b1ca1c 100644
---- a/pkgs/development/python-modules/ctranslate2/default.nix
-+++ b/pkgs/development/python-modules/ctranslate2/default.nix
-@@ -67,10 +67,15 @@ buildPythonPackage rec {
-     rm -rf ctranslate2
-   '';
+diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
+index 5bccd1c423b7..ec506f9f55b8 100644
+--- a/pkgs/by-name/op/open-policy-agent/package.nix
++++ b/pkgs/by-name/op/open-policy-agent/package.nix
+@@ -14,13 +14,13 @@ assert
  
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Fatal Python error: Aborted
--    "test_invalid_model_path"
--  ];
-+  disabledTests =
-+    lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
-+      # RuntimeError: Failed to initialize cpuinfo!"
-+      "test_torch_variables"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Fatal Python error: Aborted
-+      "test_invalid_model_path"
-+    ];
+ buildGoModule (finalAttrs: {
+   pname = "open-policy-agent";
+-  version = "1.15.0";
++  version = "1.15.1";
  
-   disabledTestPaths = [
-     # TODO: ModuleNotFoundError: No module named 'opennmt'
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "opa";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IzgqQ52nTkcQLg1w9yn3op5Q2P/7rVMNh3IgVYb5sFI=";
++    hash = "sha256-TUFVyrRX0eqXCY+wOYA9yAFTzsupBO4d7bHmQXRRGDE=";
+   };
+ 
+   vendorHash = "sha256-l2HrTap6qZeKOvvCY6d+issQT2pL6TPU0pIdDN8vfVc=";
