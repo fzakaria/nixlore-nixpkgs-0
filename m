@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop: minor improvements
+Subject: [PATCH 1/5] signal-desktop: deprecate commandLineArgs override
 Date: Sun, 05 Apr 2026 20:17:21 +0000
-Message-ID: <506698.c4189465792@nixpkgs.nixlore.dev>
-In-Reply-To: <506698@nixpkgs.nixlore.dev>
-References: <506698@nixpkgs.nixlore.dev>
+Message-ID: <507051.patch.ec3275174034@nixpkgs.nixlore.dev>
+In-Reply-To: <507051@nixpkgs.nixlore.dev>
+References: <507051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506698#issuecomment-4189465792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507051/commits/ec327517403436f4159d0cf2e901a012f75b8579
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507051
+Changing default program arguments should be done via wrappers, not
+build time overrides.
+
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit 60304c712e2f68a3331cd7af142035262effa218)
+---
+ pkgs/by-name/si/signal-desktop/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index bb0a6c5c49d3..5e2af7646019 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -23,6 +23,9 @@
+ 
+   withAppleEmojis ? false,
+ }:
++assert lib.warnIf (commandLineArgs != "")
++  "`commandLineArgs` has been deprecated and will be removed in the future. Consider creating a wrapper script or a desktop entry with your desired flags."
++  true;
+ let
+   nodejs = nodejs_24;
+   pnpm = pnpm_10;
