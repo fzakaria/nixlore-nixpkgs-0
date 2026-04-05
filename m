@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] nghttp2: 1.67.1 -> 1.68.1
-Date: Sun, 05 Apr 2026 19:39:00 +0000
-Message-ID: <507041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nghttp2: 1.67.1 -> 1.68.1
+Date: Sun, 05 Apr 2026 19:39:01 +0000
+Message-ID: <507041.patch.d9aedfa58cde@nixpkgs.nixlore.dev>
+In-Reply-To: <507041@nixpkgs.nixlore.dev>
+References: <507041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507041/commits/d9aedfa58cde4be0ca3f4affcfc654d069ba337d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #505021.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e881fb4d865e41071a39310cd9bb9822e6b0574e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507041
-base-commit: cb537d36e697f57e64ed67ea7850eee087634b1d
+ pkgs/by-name/ng/nghttp2/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ng/nghttp2/package.nix b/pkgs/by-name/ng/nghttp2/package.nix
+index a3a62ffa0e5c..d82a8bc6ce4b 100644
+--- a/pkgs/by-name/ng/nghttp2/package.nix
++++ b/pkgs/by-name/ng/nghttp2/package.nix
+@@ -22,7 +22,6 @@
+   jemalloc,
+   enablePython ? false,
+   python3,
+-  ncurses,
+ 
+   # Unit tests ; we have to set TZDIR, which is a GNUism.
+   enableTests ? stdenv.hostPlatform.isGnu,
+@@ -45,11 +44,11 @@ assert enableJemalloc -> enableApp;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nghttp2";
+-  version = "1.67.1";
++  version = "1.68.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/nghttp2/nghttp2/releases/download/v${version}/nghttp2-${version}.tar.bz2";
+-    hash = "sha256-37cg1CQ6eVBYn6JjI3i+te6a1ELpS3lLO44soowdfio=";
++    hash = "sha256-t2G1PLZJFmV+qEQ3lz1Qj9Z16Wuy/rlZOh5D0ZWavpU=";
+   };
+ 
+   outputs = [
