@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mapillary_tools, mapillary-desktop-uploader: init
-Date: Sun, 05 Apr 2026 16:31:09 +0000
-Message-ID: <500152.rc3037066138@nixpkgs.nixlore.dev>
-In-Reply-To: <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
-References: <500152@nixpkgs.nixlore.dev> <500152.patch.d75596bcecb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] easyeffects: 8.0.9 -> 8.1.2
+Date: Sun, 05 Apr 2026 16:50:48 +0000
+Message-ID: <500413.r4059644646@nixpkgs.nixlore.dev>
+In-Reply-To: <500413@nixpkgs.nixlore.dev>
+References: <500413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500152#discussion_r3037066138
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500413#pullrequestreview-4059644646
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix b/pkgs/by-name/ma/mapillary-desktop-uploader/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +}:
-> +
-> +let
-> +  pname = "mapillary-desktop-uploader";
-> +  version = "5.0.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://tools.mapillary.com/uploader/download/linux";
+Approved.
 
-hash will be broken on next version bump
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
