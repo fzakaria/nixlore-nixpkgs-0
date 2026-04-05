@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vice-x128: 0-unstable-2026-03-09 -> 0-unstable-2026-04-02
-Date: Sun, 05 Apr 2026 19:02:12 +0000
-Message-ID: <507024.patch.6081e846b80d@nixpkgs.nixlore.dev>
-In-Reply-To: <507024@nixpkgs.nixlore.dev>
-References: <507024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?In_OpenSSH_before_10.3,_command_execution_can_occur_via_shell_?= =?utf-8?q?=E2=80=A6?=
+Date: Sun, 05 Apr 2026 19:03:37 +0000
+Message-ID: <507025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507024/commits/6081e846b80db1428998a6eb5af23cb64324b2d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507025
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/vice.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-35386](https://nvd.nist.gov/vuln/detail/CVE-2026-35386)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0946)
+- affected package maintainers: cc @philiptaron, @dasJ, @Conni2461, @helsinki-Jo, @wahjava
 
-diff --git a/pkgs/applications/emulators/libretro/cores/vice.nix b/pkgs/applications/emulators/libretro/cores/vice.nix
-index ccf7ca01f7bc..fef84e62f32f 100644
---- a/pkgs/applications/emulators/libretro/cores/vice.nix
-+++ b/pkgs/applications/emulators/libretro/cores/vice.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "vice-${type}";
--  version = "0-unstable-2026-03-09";
-+  version = "0-unstable-2026-04-02";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vice-libretro";
--    rev = "8818c3a39146b9a26df23a1e4880b4420f93a255";
--    hash = "sha256-Nw+F2hn97F1rKB2UOh/MMNrqmNj87XzRPgEptYoTe7o=";
-+    rev = "8cf6a20017b1f331d5d3ac63b49a5fa75440073a";
-+    hash = "sha256-KnqSx/wv5YTV4MnjEsgIIMnus3m5Rat4go8GzPNUZHs=";
-   };
- 
-   makefile = "Makefile";
+## Description
+
+In OpenSSH before 10.3, command execution can occur via shell metacharacters in a username within a command line. This requires a scenario where the username on the command line is untrusted, and also requires a non-default configurations of % in ssh_config.
+
+## References
+
+- https://www.openssh.org/releasenotes.html#10.3p1
+- https://www.openwall.com/lists/oss-security/2026/04/02/3
+
+**3.6 LOW** | CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+
+Affected packages
+- `openssh` (10.2p1@nixos-25.11, 10.2p1@nixos-unstable)
+- `openssh_hpn` (10.2p1@nixos-25.11, 10.2p1@nixos-unstable)
+- `openssh_gssapi` (10.2p1@nixos-25.11, 10.2p1@nixos-unstable)
+- `opensshWithKerberos` (10.2p1@nixos-25.11, 10.2p1@nixos-unstable)
+- `openssh_hpnWithKerberos` (10.2p1@nixos-25.11, 10.2p1@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/507025
