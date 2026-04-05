@@ -1,60 +1,187 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grails: migrate to by-name, modernize derivation
-Date: Sun, 05 Apr 2026 19:06:20 +0000
-Message-ID: <507031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grails: migrate to by-name
+Date: Sun, 05 Apr 2026 19:06:21 +0000
+Message-ID: <507031.patch.0a08dd15c3f4@nixpkgs.nixlore.dev>
+In-Reply-To: <507031@nixpkgs.nixlore.dev>
+References: <507031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507031/commits/0a08dd15c3f4e58accb0f75907d2294823811161
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request reorganizes and refactors the packaging for the `grails` package in Nixpkgs. The main focus is on moving the package to the new by-name directory structure and improving the clarity and purity of its JDK dependency handling. The most important changes are:
-
-**Refactoring and Directory Restructuring:**
-* Moved the `grails` package from `pkgs/development/web/grails/default.nix` to `pkgs/by-name/gr/grails/package.nix` to follow the by-name directory convention.
-
-**JDK Dependency Handling Improvements:**
-* Renamed the `jdk` argument to `grailsJdk` to avoid unintentional injection of `pkgs.jdk` and clarified its usage throughout the package. All references to `jdk` are updated to `grailsJdk`, and the logic for setting `JAVA_HOME` in the wrapper script is updated accordingly.
-
-**Derivation Modernization:**
-* Updated the derivation to use the argument form `stdenv.mkDerivation (finalAttrs: { ... })` instead of the deprecated `rec` form, and used `finalAttrs.version` in the `src` URL for better maintainability.
-
-**Top-level Package List Cleanup:**
-* Removed the old reference to `grails` from `pkgs/top-level/all-packages.nix`, as part of the migration to the new directory structure.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+ - switch from jdk to grailsJdk to avoid callPackage silently injecting jdk when jdk is null.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507031
-base-commit: 26f5e10f11381dfc88b525df9a1fab9cc2a84759
+ pkgs/by-name/gr/grails/package.nix      | 70 +++++++++++++++++++++++++
+ pkgs/development/web/grails/default.nix | 69 ------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 70 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grails/package.nix
+ delete mode 100644 pkgs/development/web/grails/default.nix
+
+diff --git a/pkgs/by-name/gr/grails/package.nix b/pkgs/by-name/gr/grails/package.nix
+new file mode 100644
+index 000000000000..515442f90456
+--- /dev/null
++++ b/pkgs/by-name/gr/grails/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  unzip,
++  # Renamed from 'jdk' to avoid callPackage auto-injecting pkgs.jdk.
++  # If grailsJdk is null, require JAVA_HOME in runtime environment,
++  # else store JAVA_HOME=${grailsJdk.home} into grails.
++  grailsJdk ? null,
++  coreutils,
++  ncurses,
++  gnused,
++  gnugrep, # for purity
++}:
++
++let
++  binpath = lib.makeBinPath (
++    [
++      coreutils
++      ncurses
++      gnused
++      gnugrep
++    ]
++    ++ lib.optional (grailsJdk != null) grailsJdk
++  );
++in
++stdenv.mkDerivation rec {
++  pname = "grails";
++  version = "7.0.0-M3";
++
++  src = fetchurl {
++    url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
++    sha256 = "sha256-BM3fxmf86o+Ob63bE9aSCBh2MlkIS4AsYj7CZr/PVWU=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p "$out"
++    cp -vr . "$out"
++    # Remove (for now) uneeded Windows .bat files
++    rm -f "$out"/bin/*.bat
++    # Improve purity
++    sed -i -e '2iPATH=${binpath}:\$PATH' "$out"/bin/grails
++  ''
++  + lib.optionalString (grailsJdk != null) ''
++    # Inject JDK path into grails
++    sed -i -e '2iJAVA_HOME=${grailsJdk.home}' "$out"/bin/grails
++  '';
++
++  preferLocalBuild = true;
++
++  meta = {
++    description = "Full stack, web application framework for the JVM";
++    mainProgram = "grails";
++    longDescription = ''
++      Grails is an Open Source, full stack, web application framework for the
++      JVM. It takes advantage of the Groovy programming language and convention
++      over configuration to provide a productive and stream-lined development
++      experience.
++    '';
++    homepage = "https://grails.org/";
++    license = lib.licenses.asl20;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.bjornfor ];
++  };
++}
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+deleted file mode 100644
+index 1747917d053b..000000000000
+--- a/pkgs/development/web/grails/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  unzip,
+-  # If jdk is null, require JAVA_HOME in runtime environment, else store
+-  # JAVA_HOME=${jdk.home} into grails.
+-  jdk ? null,
+-  coreutils,
+-  ncurses,
+-  gnused,
+-  gnugrep, # for purity
+-}:
+-
+-let
+-  binpath = lib.makeBinPath (
+-    [
+-      coreutils
+-      ncurses
+-      gnused
+-      gnugrep
+-    ]
+-    ++ lib.optional (jdk != null) jdk
+-  );
+-in
+-stdenv.mkDerivation rec {
+-  pname = "grails";
+-  version = "7.0.0-M3";
+-
+-  src = fetchurl {
+-    url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
+-    sha256 = "sha256-BM3fxmf86o+Ob63bE9aSCBh2MlkIS4AsYj7CZr/PVWU=";
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    mkdir -p "$out"
+-    cp -vr . "$out"
+-    # Remove (for now) uneeded Windows .bat files
+-    rm -f "$out"/bin/*.bat
+-    # Improve purity
+-    sed -i -e '2iPATH=${binpath}:\$PATH' "$out"/bin/grails
+-  ''
+-  + lib.optionalString (jdk != null) ''
+-    # Inject JDK path into grails
+-    sed -i -e '2iJAVA_HOME=${jdk.home}' "$out"/bin/grails
+-  '';
+-
+-  preferLocalBuild = true;
+-
+-  meta = {
+-    description = "Full stack, web application framework for the JVM";
+-    mainProgram = "grails";
+-    longDescription = ''
+-      Grails is an Open Source, full stack, web application framework for the
+-      JVM. It takes advantage of the Groovy programming language and convention
+-      over configuration to provide a productive and stream-lined development
+-      experience.
+-    '';
+-    homepage = "https://grails.org/";
+-    license = lib.licenses.asl20;
+-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.bjornfor ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b74acf1f8d7..22d8531a36ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2541,8 +2541,6 @@ with pkgs;
+ 
+   gprof2dot = with python3Packages; toPythonApplication gprof2dot;
+ 
+-  grails = callPackage ../development/web/grails { jdk = null; };
+-
+   graylog-6_0 = callPackage ../tools/misc/graylog/6.0.nix { };
+ 
+   inherit
