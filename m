@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ghgrab: 1.2.0 -> 1.3.1
-Date: Sun, 05 Apr 2026 12:56:01 +0000
-Message-ID: <506938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghgrab: 1.2.0 -> 1.3.1
+Date: Sun, 05 Apr 2026 12:56:02 +0000
+Message-ID: <506938.patch.587372ca6864@nixpkgs.nixlore.dev>
+In-Reply-To: <506938@nixpkgs.nixlore.dev>
+References: <506938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506938/commits/587372ca68645ce2322cc14698ba7897759dbd22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506776.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a89360eae5416e44005a036a807a2efb67b4e9f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506938
-base-commit: caba14b95351d020d141812c0cd4415758fb84e6
+ pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
+index cbc2b6fc5b4f..def198f92320 100644
+--- a/pkgs/by-name/gh/ghgrab/package.nix
++++ b/pkgs/by-name/gh/ghgrab/package.nix
+@@ -8,16 +8,16 @@
+ # note: upstream has a flake
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ghgrab";
+-  version = "1.2.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "abhixdd";
+     repo = "ghgrab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
++    hash = "sha256-Ea5JdOKu4LBD77Nlj9gmISb6GPDhOZc3XCrRj2X/cB0=";
+   };
+ 
+-  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
++  cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
+ 
+   # fails on darwin
+   # https://github.com/abhixdd/ghgrab/issues/31
