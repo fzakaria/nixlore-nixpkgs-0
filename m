@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ghgrab: enable tests on darwin
-Date: Sun, 05 Apr 2026 17:27:18 +0000
-Message-ID: <507006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghgrab: enable tests on darwin
+Date: Sun, 05 Apr 2026 17:27:19 +0000
+Message-ID: <507006.patch.b7c2cabf6f71@nixpkgs.nixlore.dev>
+In-Reply-To: <507006@nixpkgs.nixlore.dev>
+References: <507006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507006/commits/b7c2cabf6f71223a7574d6b726a9845bd8d68b2b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506933.
+- add versionCheckHook
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit bf9a894adc8fabcbcf2c8abaffed3dadaec14e72)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507006
-base-commit: bdb47b127f865fcf2bd5aa8a853033983ad07181
+ pkgs/by-name/gh/ghgrab/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
+index def198f92320..1ed827e79dbd 100644
+--- a/pkgs/by-name/gh/ghgrab/package.nix
++++ b/pkgs/by-name/gh/ghgrab/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  stdenv,
++  versionCheckHook,
+ }:
+ 
+ # note: upstream has a flake
+@@ -19,18 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
+ 
+-  # fails on darwin
+-  # https://github.com/abhixdd/ghgrab/issues/31
+-  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--skip=agent_tree_invalid_url_returns_json_error"
+-  ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+     changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
+     description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
+     homepage = "https://github.com/abhixdd/ghgrab";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ phanirithvij ];
+     mainProgram = "ghgrab";
++    maintainers = with lib.maintainers; [ phanirithvij ];
+   };
+ })
