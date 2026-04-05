@@ -1,58 +1,16 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: enable tests on darwin
-Date: Sun, 05 Apr 2026 17:27:19 +0000
-Message-ID: <507006.patch.b7c2cabf6f71@nixpkgs.nixlore.dev>
-In-Reply-To: <507006@nixpkgs.nixlore.dev>
-References: <507006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: enable tests on darwin
+Date: Sun, 05 Apr 2026 17:27:20 +0000
+Message-ID: <506933.c4189232625@nixpkgs.nixlore.dev>
+In-Reply-To: <506933@nixpkgs.nixlore.dev>
+References: <506933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507006/commits/b7c2cabf6f71223a7574d6b726a9845bd8d68b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506933#issuecomment-4189232625
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add versionCheckHook
-
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit bf9a894adc8fabcbcf2c8abaffed3dadaec14e72)
----
- pkgs/by-name/gh/ghgrab/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index def198f92320..1ed827e79dbd 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  stdenv,
-+  versionCheckHook,
- }:
- 
- # note: upstream has a flake
-@@ -19,18 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
- 
--  # fails on darwin
--  # https://github.com/abhixdd/ghgrab/issues/31
--  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    "--skip=agent_tree_invalid_url_returns_json_error"
--  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   meta = {
-     changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
-     description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
-     homepage = "https://github.com/abhixdd/ghgrab";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ phanirithvij ];
-     mainProgram = "ghgrab";
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-   };
- })
+Successfully created backport PR for `release-25.11`:
+- #507006
