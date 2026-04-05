@@ -1,31 +1,29 @@
-From: "Alba Mendez" <me@alba.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: go: mention edge case that needs proxyVendor
-Date: Sun, 05 Apr 2026 13:20:14 +0000
-Message-ID: <506947.patch.60daf8130928@nixpkgs.nixlore.dev>
-In-Reply-To: <506947@nixpkgs.nixlore.dev>
-References: <506947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 8664 -> 8667
+Date: Sun, 05 Apr 2026 13:23:08 +0000
+Message-ID: <506919.c4188886179@nixpkgs.nixlore.dev>
+In-Reply-To: <506919@nixpkgs.nixlore.dev>
+References: <506919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506947/commits/60daf813092809dddc8596a21308339df13155d5
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506919#issuecomment-4188886179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #506926.
----
- doc/languages-frameworks/go.section.md | 1 +
- 1 file changed, 1 insertion(+)
+@yuannan wants to merge this PR.
 
-diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-index 77b6d67e83d5..565884597553 100644
---- a/doc/languages-frameworks/go.section.md
-+++ b/doc/languages-frameworks/go.section.md
-@@ -101,6 +101,7 @@ If `true`, the intermediate fetcher downloads dependencies from the
- 
- This is useful if your code depends on C code and `go mod tidy` does not include the needed sources to build or
- if any dependency has case-insensitive conflicts which will produce platform-dependent `vendorHash` checksums.
-+It may also be needed if the module targets language version 1.16 or earlier, since vendoring compiles all dependencies against language version 1.16 in this case.
- 
- Defaults to `false`.
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yuannan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
