@@ -1,52 +1,90 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.whisperx: 3.8.1 -> 3.8.5
-Date: Sun, 05 Apr 2026 23:44:06 +0000
-Message-ID: <507106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.whisperx: 3.8.1 -> 3.8.5
+Date: Sun, 05 Apr 2026 23:44:07 +0000
+Message-ID: <507106.patch.4817cbcb08f1@nixpkgs.nixlore.dev>
+In-Reply-To: <507106@nixpkgs.nixlore.dev>
+References: <507106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507106/commits/4817cbcb08f1bc62dd9ede1df9e87e6635b6b8d6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/m-bain/whisperX/compare/v3.8.1...v3.8.5
+
 Changelog: https://github.com/m-bain/whisperX/releases/tag/v3.8.5
-
-cc @bengsparks
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507106
-base-commit: 51ec94a2f475b4caa2e229d23eb49a5648919b71
+ .../python-modules/whisperx/default.nix        | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/whisperx/default.nix b/pkgs/development/python-modules/whisperx/default.nix
+index ca4a6e297eb9..c3873ff9e938 100644
+--- a/pkgs/development/python-modules/whisperx/default.nix
++++ b/pkgs/development/python-modules/whisperx/default.nix
+@@ -18,6 +18,8 @@
+   pyannote-audio,
+   torch,
+   torchaudio,
++  torchcodec,
++  torchvision,
+   transformers,
+   triton,
+ 
+@@ -25,6 +27,9 @@
+   ffmpeg,
+   ctranslate2-cpp, # alias for `pkgs.ctranslate2`, required due to colliding with the `ctranslate2` Python module.
+ 
++  # tests
++  versionCheckHook,
++
+   # enable GPU support
+   cudaSupport ? torch.cudaSupport,
+ }:
+@@ -39,14 +44,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "whisperx";
+-  version = "3.8.1";
++  version = "3.8.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "m-bain";
+     repo = "whisperX";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2HjQtb8k3px0kqXowKtCXkiG2GuKLCuCtDOPYYa/tbc=";
++    hash = "sha256-dFjB0X7JUqv7r64QLbsQwJNRWti+xGUOWKkhOxJE1tg=";
+   };
+ 
+   # As `makeWrapperArgs` does not apply to the module, and whisperx depends on `ffmpeg`,
+@@ -61,6 +66,7 @@ buildPythonPackage (finalAttrs: {
+   build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [
++    "huggingface-hub"
+     "torch"
+     "torchaudio"
+   ];
+@@ -75,14 +81,18 @@ buildPythonPackage (finalAttrs: {
+     pyannote-audio
+     torch
+     torchaudio
++    torchcodec
++    torchvision
+     transformers
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
+     triton
+   ];
+ 
+-  # No tests in repository
+-  doCheck = false;
++  # No python tests in repository
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "whisperx" ];
+ 
