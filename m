@@ -1,65 +1,41 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "14NGiestas" <14NGiestas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lojack-api: init at 0.7.2
-Date: Sun, 05 Apr 2026 00:53:22 +0000
-Message-ID: <506813.c4188020851@nixpkgs.nixlore.dev>
-In-Reply-To: <506813@nixpkgs.nixlore.dev>
-References: <506813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fortran-fpm: 0.11.0 -> 0.13.0
+Date: Sun, 05 Apr 2026 00:54:26 +0000
+Message-ID: <506818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506813#issuecomment-4188020851
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506818
+X-GitHub-Login: 14NGiestas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Package update
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Bump `fortran-fpm` from 0.11.0 to 0.13.0.
 
-Command: `nixpkgs-review pr 506813`
-Commit: [`ab8c50089011f8b4fd064d159c45d48d939e56f8`](https://github.com/NixOS/nixpkgs/commit/ab8c50089011f8b4fd064d159c45d48d939e56f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab8c50089011f8b4fd064d159c45d48d939e56f8..pull/506813/head))
-Merge: [`078744880c3e157af5cb441817f8a148adafea70`](https://github.com/NixOS/nixpkgs/commit/078744880c3e157af5cb441817f8a148adafea70)
+Resolves #506814
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23991018759
+## Changelog
 
----
-### `x86_64-linux`
+- [v0.12.0](https://github.com/fortran-lang/fpm/releases/tag/v0.12.0)
+- [v0.13.0](https://github.com/fortran-lang/fpm/releases/tag/v0.13.0) (latest, 2026-02-17)
 
-  :white_check_mark: 5 packages built:
+### Highlights
+- Custom module install directory
+- Custom build folder
+- Features and profiles support
+- Multiple simultaneous library targets
+- flang-new first-class support
+- AMD flang compiler support
+- macOS ARM64 and Intel x86_64 release artifacts
+- Numerous bug fixes
 
-- python313Packages.lojack-api
-- python313Packages.lojack-api.dist
-- python314Packages.lojack-api
-- python314Packages.lojack-api.dist
-- tests.home-assistant-component-tests.lojack
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.lojack-api
-- python313Packages.lojack-api.dist
-- python314Packages.lojack-api
-- python314Packages.lojack-api.dist
-- tests.home-assistant-component-tests.lojack
+## Things done
+- Built on platform: x86_64-linux (hash verified)
+- Source: single-file Fortran 90 bootstrap (`fpm-0.13.0.F90`)
+- Hash computed via `nix hash path --type sha256`
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lojack-api
-- python313Packages.lojack-api.dist
-- python314Packages.lojack-api
-- python314Packages.lojack-api.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lojack-api
-- python313Packages.lojack-api.dist
-- python314Packages.lojack-api
-- python314Packages.lojack-api.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/506818
+base-commit: f97e195236002ce34b91d43ffe68557ac7d007fc
