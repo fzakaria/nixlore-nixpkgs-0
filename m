@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler-sdk: init at 7.2.0
-Date: Sun, 05 Apr 2026 08:03:44 +0000
-Message-ID: <501337.closed.1775376224@nixpkgs.nixlore.dev>
-In-Reply-To: <501337@nixpkgs.nixlore.dev>
-References: <501337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-documentserver: 9.2.1 to 9.3.1
+Date: Sun, 05 Apr 2026 12:57:12 +0000
+Message-ID: <501328.c4188852896@nixpkgs.nixlore.dev>
+In-Reply-To: <501328@nixpkgs.nixlore.dev>
+References: <501328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501337
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501328#issuecomment-4188852896
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(I think I committed the fix, but keeping as draft until I've been able to test)
