@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "apteryks" <apteryks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebels-in-the-sky: 1.5.1 -> 1.6.0
-Date: Sat, 04 Apr 2026 21:28:39 +0000
-Message-ID: <482018.merged.1775338119@nixpkgs.nixlore.dev>
-In-Reply-To: <482018@nixpkgs.nixlore.dev>
-References: <482018@nixpkgs.nixlore.dev>
+Subject: Re: MakeMKV: does not launch with application icon
+Date: Sun, 05 Apr 2026 09:11:58 +0000
+Message-ID: <481571.c4188579857@nixpkgs.nixlore.dev>
+In-Reply-To: <481571@nixpkgs.nixlore.dev>
+References: <481571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482018
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481571#issuecomment-4188579857
+X-GitHub-Login: apteryks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86eebd6fa06d8131beadb29b03271a03812c7791.
+Hi, I packaged makemkv in the nonguix Guix channel (https://gitlab.com/nonguix/nonguix/-/merge_requests/853), and came up with a fix for this; apparently in Qt 5 applications needed to explicitly call setDesktopFileName with the name of their desktop file for the app-id to be provided correctly.
+
+See the patch: https://gitlab.com/nonguix/nonguix/-/blob/2d1f3691546f007c7cd96ae87e4e970fed789182/nongnu/packages/patches/makemkv-app-id.patch
