@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.20.21 -> 9.20.22
-Date: Sun, 05 Apr 2026 02:57:45 +0000
-Message-ID: <506842.patch.f655b835a08b@nixpkgs.nixlore.dev>
-In-Reply-To: <506842@nixpkgs.nixlore.dev>
-References: <506842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysilero-vad: mark broken on darwin
+Date: Sun, 05 Apr 2026 02:58:57 +0000
+Message-ID: <506839.merged.1775357937@nixpkgs.nixlore.dev>
+In-Reply-To: <506839@nixpkgs.nixlore.dev>
+References: <506839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506842/commits/f655b835a08bd4d7534aef86c17820fa7fb2868c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506839
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bind/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index 0c4a7dd86461..aa435fcb2feb 100644
---- a/pkgs/by-name/bi/bind/package.nix
-+++ b/pkgs/by-name/bi/bind/package.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bind";
--  version = "9.20.21";
-+  version = "9.20.22";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
--    hash = "sha256-FeG1oifSiQ98ToI6bqAY3nDuLzoOhZy/89gqrYWQ3gM=";
-+    hash = "sha256-y6kv9jG5SWVfR1/ktUKQ9oYP0AcNOZ8iefZDfA04PsY=";
-   };
- 
-   outputs = [
+Merged into master as 211035fa6590610a7af181f62426514a7ee8377d.
