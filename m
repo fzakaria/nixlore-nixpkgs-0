@@ -1,27 +1,27 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
-Date: Sun, 05 Apr 2026 01:09:58 +0000
-Message-ID: <506777.rc3036250550@nixpkgs.nixlore.dev>
-In-Reply-To: <506777.rc3036235756@nixpkgs.nixlore.dev>
-References: <506777@nixpkgs.nixlore.dev> <506777.rc3036235756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: reduce // merges, optimize ++ chains across hot paths
+Date: Sun, 05 Apr 2026 01:13:42 +0000
+Message-ID: <506793.rc3036253188@nixpkgs.nixlore.dev>
+In-Reply-To: <506793.rc3036248102@nixpkgs.nixlore.dev>
+References: <506793@nixpkgs.nixlore.dev> <506793.rc3036248102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#discussion_r3036250550
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793#discussion_r3036253188
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-> @@ -14,23 +14,32 @@
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -607,9 +605,23 @@ let
 > [...]
->  
->    postPatch = ''
->      # remove code under unfree license
->      rm -r bitwarden_license
-> +
-> +    # Upstream cli-v2026.3.0 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
-> +    # but the root lockfile still points that entry at 3.2.0.
-> +    sed -i '/"apps\/desktop\/node_modules\/@napi-rs\/cli": {/,/^[[:space:]]*},$/ {
+> +                    else
+> +                      [ ]
+> +                  )
+> +                  [
+> +                    "build"
+> +                    "host"
+> +                    "target"
+> +                  ]
 
-Done
+If we ok with 39k rebuilds due too changed order of build, host and target i can split [simplified](https://github.com/NixOS/nixpkgs/pull/506793#discussion_r3036227820) version of this to separate pr targeting staging.
