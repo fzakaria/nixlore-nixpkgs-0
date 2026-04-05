@@ -1,91 +1,24 @@
-From: "vrm" <sotormd@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kloak: init at 0.7.8-1
-Date: Sun, 05 Apr 2026 20:34:29 +0000
-Message-ID: <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <507060@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] filebrowser: 2.61.2 -> 2.62.2 [CVE]
+Date: Sun, 05 Apr 2026 20:35:44 +0000
+Message-ID: <507061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060/commits/3460741a4c5fe041b478f280f6a990215b7ff0b8
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kl/kloak/package.nix | 66 +++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/kl/kloak/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #506228.
 
-diff --git a/pkgs/by-name/kl/kloak/package.nix b/pkgs/by-name/kl/kloak/package.nix
-new file mode 100644
-index 000000000000..59b2c18c2e5f
---- /dev/null
-+++ b/pkgs/by-name/kl/kloak/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  which,
-+  wayland-scanner,
-+  ronn,
-+  installShellFiles,
-+  libevdev,
-+  libsodium,
-+  libinput,
-+  wayland,
-+  libxkbcommon,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kloak";
-+  version = "0.7.8-1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Whonix";
-+    repo = "kloak";
-+    tag = finalAttrs.version;
-+    hash = "sha256-V9t7fQ3K5OIWKhvFiX5Hsf0WzAQUWiZojgbjc38Z1Nk=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    which
-+    wayland-scanner
-+    ronn
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    libevdev
-+    libsodium
-+    libinput
-+    wayland
-+    libxkbcommon
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D kloak $out/bin/kloak
-+
-+    ronn --roff man/kloak.8.ronn
-+    installManPage man/kloak.8
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Privacy tool for anonymizing keyboard and mouse use";
-+    homepage = "https://github.com/Whonix/kloak";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ sotormd ];
-+    mainProgram = "kloak";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507061
+base-commit: 622536acd703be1e6f88fced5b2bdcd72c36d051
