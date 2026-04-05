@@ -1,22 +1,27 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: 0.35.3 -> 0.36.0
-Date: Sun, 05 Apr 2026 06:34:52 +0000
-Message-ID: <506800.rc3036489303@nixpkgs.nixlore.dev>
-In-Reply-To: <506800.patch.4bc5b0c2d796@nixpkgs.nixlore.dev>
-References: <506800@nixpkgs.nixlore.dev> <506800.patch.4bc5b0c2d796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
+Date: Sun, 05 Apr 2026 06:35:05 +0000
+Message-ID: <506869.c4188398415@nixpkgs.nixlore.dev>
+In-Reply-To: <506869@nixpkgs.nixlore.dev>
+References: <506869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506800#discussion_r3036489303
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#issuecomment-4188398415
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -117,6 +117,7 @@ buildNpmPackage (finalAttrs: {
->        xiaoxiangmoe
->        FlameFlag
->        taranarmo
-> +      caverav
+## `nixpkgs-review` result
 
-This should be in a separate commit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506869`
+Commit: `98af58e33e2ff3f0712db63c426e31f06956d7a2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnparser
