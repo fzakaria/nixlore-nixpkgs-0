@@ -1,37 +1,51 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
-Date: Sun, 05 Apr 2026 19:17:22 +0000
-Message-ID: <506770.c4189384818@nixpkgs.nixlore.dev>
-In-Reply-To: <506770@nixpkgs.nixlore.dev>
-References: <506770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.3.5 -> 3.3.6
+Date: Sun, 05 Apr 2026 19:18:12 +0000
+Message-ID: <506593.c4189385923@nixpkgs.nixlore.dev>
+In-Reply-To: <506593@nixpkgs.nixlore.dev>
+References: <506593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770#issuecomment-4189384818
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506593#issuecomment-4189385923
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#506593](https://github.com/NixOS/nixpkgs/pull/506593)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 506770`
-Commit: [`ec6239e2b8c51337e4b02679a09021d2213c2fbc`](https://github.com/NixOS/nixpkgs/commit/ec6239e2b8c51337e4b02679a09021d2213c2fbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec6239e2b8c51337e4b02679a09021d2213c2fbc..pull/506770/head))
-Merge: [`e6cfe77f2df5ce31126f9120891e42f113319492`](https://github.com/NixOS/nixpkgs/commit/e6cfe77f2df5ce31126f9120891e42f113319492)
+Command: `nixpkgs-review pr 506593`
+Commit: [`cd0acd1a3b8ef132dcbb26023619c6a195df3be8`](https://github.com/NixOS/nixpkgs/commit/cd0acd1a3b8ef132dcbb26023619c6a195df3be8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd0acd1a3b8ef132dcbb26023619c6a195df3be8..pull/506593/head))
+Merge: [`4205283187b441b14caaf8affc3a37b7243062ee`](https://github.com/NixOS/nixpkgs/commit/4205283187b441b14caaf8affc3a37b7243062ee)
 
-Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/24008481863
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/24008262701
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- edmarketconnector
+- argocd
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- edmarketconnector
+- argocd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- argocd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- argocd
