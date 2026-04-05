@@ -1,74 +1,50 @@
-From: "preArcMed821" <228732420+preArcMed821@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wlctl: init at 0.1.5
-Date: Sun, 05 Apr 2026 10:22:28 +0000
-Message-ID: <506913.patch.44fa3d50ab37@nixpkgs.nixlore.dev>
-In-Reply-To: <506913@nixpkgs.nixlore.dev>
-References: <506913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202604041 -> 0.1.202604051
+Date: Sun, 05 Apr 2026 10:22:55 +0000
+Message-ID: <506914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506913/commits/44fa3d50ab375fd8f5070f61c544d4252475b579
-X-GitHub-Login: preArcMed821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506914
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   |  5 ++---
- pkgs/by-name/wl/wlctl/package.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/wl/wlctl/package.nix
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202604041...v0.1.202604051
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6b333b84aec2..620a50d1b662 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21703,12 +21703,11 @@
-     keys = [ { fingerprint = "240B 57DE 4271 2480 7CE3  EAC8 4F74 D536 1C4C A31E"; } ];
-   };
-   preArcMed821 = {
--    email = "228732420+preArcMed821@users.noreply.github.com";
-     github = "preArcMed821";
-     githubId = 228732420;
-     name = "preArcMed821";
--    keys = [ { fingrerprint = "0FF1 4046 5246 E4FB 6C5D  0302 8454 3F17 ADB9 6273"; }];
--  }
-+    keys = [ { fingerprint = "0FF1 4046 5246 E4FB 6C5D  0302 8454 3F17 ADB9 6273"; } ];
-+  };
-   preisschild = {
-     email = "florian@florianstroeger.com";
-     github = "Preisschild";
-diff --git a/pkgs/by-name/wl/wlctl/package.nix b/pkgs/by-name/wl/wlctl/package.nix
-new file mode 100644
-index 000000000000..a7b6a4f15ab3
---- /dev/null
-+++ b/pkgs/by-name/wl/wlctl/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "wlctl";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "aashish-thapa";
-+    repo = "wlctl";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-omeRIERhax7lmBYcjKm2Vp32yTKvnkOEAgMhRL4/uUY=";
-+  };
-+
-+  cargoHash = "sha256-8LTC5fRdwyXZD8EUz2gR0GTaZuldUTYF/WgAfpMsguM=";
-+
-+  meta = {
-+    description = "TUI for managing WiFi using NetworkManager (fork of Impala)";
-+    homepage = "https://github.com/aashish-thapa/wlctl";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      preArcMed821
-+    ];
-+    mainProgram = "wlctl";
-+  };
-+})
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202604051
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506914
+base-commit: eae07e1ee2611bdaf1d30644436b7f470cc6591b
