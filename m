@@ -1,66 +1,64 @@
 From: "GGG" <github@ggg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vscode-extensions.ms-dotnettools.csharp: 2.93.22 -> 2.131.79
-Date: Sun, 05 Apr 2026 20:15:41 +0000
-Message-ID: <507050.patch.2baa46ae0b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.ms-dotnettools.csdevkit: 1.80.7 -> 3.10.4
+Date: Sun, 05 Apr 2026 20:15:42 +0000
+Message-ID: <507050.patch.aa8854c92e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <507050@nixpkgs.nixlore.dev>
 References: <507050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507050/commits/2baa46ae0b505899e7aa9c45970730478016cac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507050/commits/aa8854c92e1bd141b2d9f8e1af6dc71f29ae30f9
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/ms-dotnettools.csharp/default.nix   | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../extensions/ms-dotnettools.csdevkit/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-index 44374aba418c..33ddac94f58f 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-@@ -18,19 +18,19 @@ let
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
+index 52d427ed9079..7d6d5dca8190 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
+@@ -16,19 +16,19 @@ let
      {
        x86_64-linux = {
          arch = "linux-x64";
--        hash = "sha256-gey2F+TrWJFbcyDHwwSUijt4mJZSZND+0WUyVFF3eUg=";
-+        hash = "sha256-DtvdlODo0tbFxHTXR0MBOCM2wxWYqUCYbJRU1um+Pck=";
+-        hash = "sha256-7BC+pL9rT/lG60F4mYPMLS9BTjMvJq3pzkpp/Dk5bak=";
++        hash = "sha256-ils23RuuuEn25DJl79mMkCXXXdoI+Pyr53VKer1Lvs8=";
        };
        aarch64-linux = {
          arch = "linux-arm64";
--        hash = "sha256-RxUEzWX4NPZZegdwMa+cLBZAdTNIrwHdsmyZQQ7ike4=";
-+        hash = "sha256-WduoZivxgoePof1H/DGEdnqXN7sLvQMq9I0z9NzwDnI=";
+-        hash = "sha256-aB/VNj361Z38rmIzwYc8JSCaFyYGkIxxCcBZE6YBSjU=";
++        hash = "sha256-RULUblmg5P0EU7PnTLJO6zl27AXhzbqCHWoFDSlI65E=";
        };
        x86_64-darwin = {
          arch = "darwin-x64";
--        hash = "sha256-o2MOxeDUnXkS6RaG3RajP1Mzi+2gKLFlb+WiRPG4R1s=";
-+        hash = "sha256-a5njdsMEvqVcbfzaB5APzoGCHhl0Fcmo4tylckcv80U=";
+-        hash = "sha256-ajOmvfdpiXN+qpT7u6mEnKL9VAeWUxFrECain6Pc/qM=";
++        hash = "sha256-30RHJ6hwjY1OrYYJNsycjcf2TcxhmL6YQCeIMiYRGrc=";
        };
        aarch64-darwin = {
          arch = "darwin-arm64";
--        hash = "sha256-XgM+0q5BoLORDVQueLABJP5X31iTB7lLv2o7FZH+DFk=";
-+        hash = "sha256-6tFj6Am2SyhF/rHBhQIR7eL866Jq6Vqfl3IKWYu85zY=";
+-        hash = "sha256-6MtUbdL8Q94/trh/B714n0ZMUhtUvjRPOLHFzvqQq2s=";
++        hash = "sha256-3bV8J09LzTj6i+YvBoP+Tqy7OIqGvBxDI7pDO0eOLGk=";
        };
      }
      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
-@@ -41,8 +41,8 @@ let
-   #       ideally should be done at the vscode-extensions level for
-   #       everyone to reuse.
-   roslyn-copilot = fetchzip {
--    url = "https://roslyn.blob.core.windows.net/releases/Microsoft.VisualStudio.Copilot.Roslyn.LanguageServer-18.0.479-alpha.zip";
--    hash = "sha256-xq66gY3N3/R9bG6XWqLy53T/ExzGdZi3ZBNEzYAeqM8=";
-+    url = "https://roslyn.blob.core.windows.net/releases/Microsoft.VisualStudio.Copilot.Roslyn.LanguageServer-18.3.72-alpha.zip";
-+    hash = "sha256-Eh1XaF9eCN5saTrIf4NeZZKDeiEvrTo0m+vOiM5QZoI=";
-     postFetch = ''
-       touch install.Lock
-     '';
-@@ -52,7 +52,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+@@ -38,7 +38,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
    mktplcRef = {
-     name = "csharp";
+     name = "csdevkit";
      publisher = "ms-dotnettools";
--    version = "2.93.22";
-+    version = "2.131.79";
+-    version = "1.80.7";
++    version = "3.10.4";
      inherit (extInfo) hash arch;
    };
+   sourceRoot = "extension"; # This has more than one folder.
+@@ -63,7 +63,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
  
+     substituteInPlace dist/extension.js \
+       --replace-fail 'e.extensionPath,"cache"' 'require("os").tmpdir(),"'"$ext_unique_id"'"' \
+-      --replace-fail 't.setExecuteBit=async function(e){if("win32"!==process.platform){const t=i.join(e[a.SERVICEHUB_CONTROLLER_COMPONENT_NAME],"Microsoft.VisualStudio.Code.ServiceController"),r=i.join(e[a.SERVICEHUB_HOST_COMPONENT_NAME],(0,a.getServiceHubHostEntrypointName)()),n=[(0,a.getServerPath)(e),t,r,(0,c.getReliabilityMonitorPath)(e)];await Promise.all(n.map((e=>(0,o.chmod)(e,"0755"))))}}' 't.setExecuteBit=async function(e){}'
++      --replace-fail 't.setExecuteBit=async function(e){if("win32"!==process.platform){const t=o.join(e[a.SERVICEHUB_CONTROLLER_COMPONENT_NAME],"Microsoft.VisualStudio.Code.ServiceController"),r=o.join(e[a.SERVICEHUB_HOST_COMPONENT_NAME],(0,a.getServiceHubHostEntrypointName)()),n=[(0,a.getServerPath)(e),t,r,(0,c.getReliabilityMonitorPath)(e)];await Promise.all(n.map((e=>(0,i.chmod)(e,"0755"))))}}' 't.setExecuteBit=async function(e){}'
+   '';
+ 
+   preFixup = ''
