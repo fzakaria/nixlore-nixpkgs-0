@@ -1,15 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.16.1-unstable-2026-03-31 -> 1.16.1-unstable-2026-04-03
-Date: Sun, 05 Apr 2026 20:45:04 +0000
-Message-ID: <506808.c4189501342@nixpkgs.nixlore.dev>
-In-Reply-To: <506808@nixpkgs.nixlore.dev>
-References: <506808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolate: 2.2 -> 2.3
+Date: Sun, 05 Apr 2026 20:45:27 +0000
+Message-ID: <506806.merged.1775421927@nixpkgs.nixlore.dev>
+In-Reply-To: <506806@nixpkgs.nixlore.dev>
+References: <506806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506808#issuecomment-4189501342
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506806
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f16991f7f256007b51a0201b9ad045133d0312ef.
