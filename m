@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] zammad: 6.5.2 -> 7.0.0
-Date: Sun, 05 Apr 2026 00:45:24 +0000
-Message-ID: <497766.r4058979150@nixpkgs.nixlore.dev>
-In-Reply-To: <497766@nixpkgs.nixlore.dev>
-References: <497766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] warpgate 0.18.0 -> 0.21.1
+Date: Sun, 05 Apr 2026 08:39:28 +0000
+Message-ID: <497606.rc3036593716@nixpkgs.nixlore.dev>
+In-Reply-To: <497606.patch.572c4a1df231@nixpkgs.nixlore.dev>
+References: <497606@nixpkgs.nixlore.dev> <497606.patch.572c4a1df231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497766#pullrequestreview-4058979150
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497606#discussion_r3036593716
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/warpgate.nix b/nixos/modules/services/security/warpgate.nix
+> @@ -297,17 +337,6 @@ in
+>                  type = nullOr str;
+>                };
+>              };
+> -            config_provider = mkOption {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This deletion should be declared with `mkRemovedOptionModule`.
