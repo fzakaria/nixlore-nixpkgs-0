@@ -1,29 +1,87 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Sun, 05 Apr 2026 07:18:20 +0000
-Message-ID: <500971.rc3036525549@nixpkgs.nixlore.dev>
-In-Reply-To: <500971.rc3035956611@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev> <500971.rc3035956611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextpnr: 0.9-unstable-2026-02-08 -> 0.10
+Date: Sun, 05 Apr 2026 09:10:53 +0000
+Message-ID: <500969.c4188578548@nixpkgs.nixlore.dev>
+In-Reply-To: <500969@nixpkgs.nixlore.dev>
+References: <500969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3036525549
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500969#issuecomment-4188578548
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py
-> @@ -0,0 +1,322 @@
-> [...]
-> +
-> +        path = Path(path_str)
-> +        if not (path.is_dir() or path.is_symlink()):
-> +            continue
-> +
-> +        paths = [path]
-> +        if path.is_dir():
-> +            paths += [child for child in path.iterdir()]
+## `nixpkgs-review` result
 
-i improved this now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-i assume that you are looking at this from the perspective that nix builders run this code on every derivation, leading to measurable overhead if this application turns out to be slow?
+Command: `nixpkgs-review pr 500969`
+Commit: `70ce7111b5b1fe10e089ee9f0e1d36cf23ba1548`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- glasgow
+- glasgow.dist
+- nextpnr
+- nextpnrWithGui
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.apycula
+- python313Packages.apycula.dist
+- python314Packages.apycula
+- python314Packages.apycula.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+nextpnr
+<pre>Generate nodes for TILE[9x16]...
+Generate nodes for TILE[9x20]...
+Generate nodes for TILE[9x24]...
+Generate nodes for TILE[9x26]...
+Generate nodes for TILE[9x28]...
+Generate nodes for TILE[9x2]...
+Generate nodes for TILE[9x32]...
+Generate nodes for TILE[9x36]...
+Generate nodes for TILE[9x38]...
+Generate nodes for TILE[9x40]...
+Generate nodes for TILE[9x44]...
+Generate nodes for TILE[9x48]...
+Generate nodes for TILE[9x4]...
+Generate nodes for TILE[9x8]...
+Generate nodes for TUBE...
+Deduplicating tile shapes...
+5830 unique tile routing shapes
+[ 14%] Generating chipdb-ng-ultra.bin
+[ 14%] Built target nextpnr-himbaechel-ng-ultra-chipdb
+make: *** [Makefile:146: all] Error 2</pre>
+
+nextpnrWithGui
+<pre>Generate nodes for TILE[9x16]...
+Generate nodes for TILE[9x20]...
+Generate nodes for TILE[9x24]...
+Generate nodes for TILE[9x26]...
+Generate nodes for TILE[9x28]...
+Generate nodes for TILE[9x2]...
+Generate nodes for TILE[9x32]...
+Generate nodes for TILE[9x36]...
+Generate nodes for TILE[9x38]...
+Generate nodes for TILE[9x40]...
+Generate nodes for TILE[9x44]...
+Generate nodes for TILE[9x48]...
+Generate nodes for TILE[9x4]...
+Generate nodes for TILE[9x8]...
+Generate nodes for TUBE...
+Deduplicating tile shapes...
+5830 unique tile routing shapes
+[  6%] Generating chipdb-ng-ultra.bin
+[  6%] Built target nextpnr-himbaechel-ng-ultra-chipdb
+make: *** [Makefile:146: all] Error 2</pre>
+
+Probably out of memory.
