@@ -1,57 +1,29 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghgrab: enable tests on darwin
-Date: Sun, 05 Apr 2026 12:41:45 +0000
-Message-ID: <506933.patch.bf9a894adc8f@nixpkgs.nixlore.dev>
-In-Reply-To: <506933@nixpkgs.nixlore.dev>
-References: <506933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] freshrss: fix CVE-2025-62166
+Date: Sun, 05 Apr 2026 12:42:19 +0000
+Message-ID: <506917.rc3036819462@nixpkgs.nixlore.dev>
+In-Reply-To: <506917.patch.bda8662f3205@nixpkgs.nixlore.dev>
+References: <506917@nixpkgs.nixlore.dev> <506917.patch.bda8662f3205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506933/commits/bf9a894adc8fabcbcf2c8abaffed3dadaec14e72
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506917#discussion_r3036819462
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add versionCheckHook
+> diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+> @@ -18,6 +19,15 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    # fix https://nvd.nist.gov/vuln/detail/CVE-2025-62166
+> +    (fetchpatch {
+> +      name = "CVE-2025-62166.patch";
+> +      url = "https://github.com/FreshRSS/FreshRSS/commit/60cf5ea297a17db861e73cd65d7b7862bd6bcc24.patch";
+> +      sha256 = "sha256-PzfPnsRMz0SDkXss3zH7rojt6J/2+9g1xnxUnDC/eBg=";
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/gh/ghgrab/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
-index def198f92320..1ed827e79dbd 100644
---- a/pkgs/by-name/gh/ghgrab/package.nix
-+++ b/pkgs/by-name/gh/ghgrab/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  stdenv,
-+  versionCheckHook,
- }:
- 
- # note: upstream has a flake
-@@ -19,18 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
- 
--  # fails on darwin
--  # https://github.com/abhixdd/ghgrab/issues/31
--  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    "--skip=agent_tree_invalid_url_returns_json_error"
--  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   meta = {
-     changelog = "https://github.com/abhixdd/ghgrab/releases/tag/v${finalAttrs.version}";
-     description = "Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI";
-     homepage = "https://github.com/abhixdd/ghgrab";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ phanirithvij ];
-     mainProgram = "ghgrab";
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-   };
- })
+```suggestion
+      hash = "sha256-PzfPnsRMz0SDkXss3zH7rojt6J/2+9g1xnxUnDC/eBg=";
+```
