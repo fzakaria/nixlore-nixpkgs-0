@@ -1,65 +1,30 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "14NGiestas" <14NGiestas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.homekit-audio-proxy: init at 1.2.1
-Date: Sun, 05 Apr 2026 00:46:56 +0000
-Message-ID: <506803.c4188012895@nixpkgs.nixlore.dev>
-In-Reply-To: <506803@nixpkgs.nixlore.dev>
-References: <506803@nixpkgs.nixlore.dev>
+Subject: fortran-fpm: 0.11.0 -> 0.13.0
+Date: Sun, 05 Apr 2026 00:47:07 +0000
+Message-ID: <506814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506803#issuecomment-4188012895
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506814
+X-GitHub-Login: 14NGiestas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Package update request
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**fortran-fpm** is at `0.11.0` in nixpkgs but upstream is at `0.13.0` (released 2026-02-17).
 
-Command: `nixpkgs-review pr 506803`
-Commit: [`66be0b4e9fb878e8dc5d24fbeee3587ac6582c3e`](https://github.com/NixOS/nixpkgs/commit/66be0b4e9fb878e8dc5d24fbeee3587ac6582c3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66be0b4e9fb878e8dc5d24fbeee3587ac6582c3e..pull/506803/head))
-Merge: [`44a7acc1ece9f4063c354aa3c12b13dd9a2e8e75`](https://github.com/NixOS/nixpkgs/commit/44a7acc1ece9f4063c354aa3c12b13dd9a2e8e75)
+## Upstream release highlights
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/23990935650
+- [v0.13.0](https://github.com/fortran-lang/fpm/releases/tag/v0.13.0) - Latest
+- Multiple bug fixes and new features including custom module install directory, custom build folder, features/profiles support, multiple simultaneous library targets, flang-new first-class support
+- 50+ commits since v0.12.0
 
----
-### `x86_64-linux`
+## Links
 
-  :white_check_mark: 5 packages built:
-
-- python313Packages.homekit-audio-proxy
-- python313Packages.homekit-audio-proxy.dist
-- python314Packages.homekit-audio-proxy
-- python314Packages.homekit-audio-proxy.dist
-- tests.home-assistant-component-tests.homekit
+- Upstream repo: https://github.com/fortran-lang/fpm
+- Release: https://github.com/fortran-lang/fpm/releases/tag/v0.13.0
+- Current nixpkgs package: pkgs/by-name/fo/fortran-fpm/package.nix
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.homekit-audio-proxy
-- python313Packages.homekit-audio-proxy.dist
-- python314Packages.homekit-audio-proxy
-- python314Packages.homekit-audio-proxy.dist
-- tests.home-assistant-component-tests.homekit
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.homekit-audio-proxy
-- python313Packages.homekit-audio-proxy.dist
-- python314Packages.homekit-audio-proxy
-- python314Packages.homekit-audio-proxy.dist
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.homekit-audio-proxy
-- python313Packages.homekit-audio-proxy.dist
-- python314Packages.homekit-audio-proxy
-- python314Packages.homekit-audio-proxy.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/506814
