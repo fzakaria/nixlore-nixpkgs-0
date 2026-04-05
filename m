@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.28 -> 0.0.29
-Date: Sun, 05 Apr 2026 18:15:25 +0000
-Message-ID: <506989.merged.1775412925@nixpkgs.nixlore.dev>
-In-Reply-To: <506989@nixpkgs.nixlore.dev>
-References: <506989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2026.2.0 -> 2026.3.0
+Date: Sun, 05 Apr 2026 18:16:20 +0000
+Message-ID: <506777.c4189300587@nixpkgs.nixlore.dev>
+In-Reply-To: <506777@nixpkgs.nixlore.dev>
+References: <506777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506989
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506777#issuecomment-4189300587
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8690463d9bda1a71f624381c7f213d61ed3060.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506777`
+Commit: `86290eecbd0a96a6373efe170593a931c8d06713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-cli
