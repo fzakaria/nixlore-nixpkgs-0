@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ghgrab: enable tests on darwin
-Date: Sun, 05 Apr 2026 19:05:55 +0000
-Message-ID: <507006.c4189369265@nixpkgs.nixlore.dev>
-In-Reply-To: <507006@nixpkgs.nixlore.dev>
-References: <507006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfdeck: init at 0.3.0
+Date: Sun, 05 Apr 2026 19:06:13 +0000
+Message-ID: <507022.rc3037234697@nixpkgs.nixlore.dev>
+In-Reply-To: <507022.r4059749798@nixpkgs.nixlore.dev>
+References: <507022@nixpkgs.nixlore.dev> <507022.r4059749798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507006#issuecomment-4189369265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507022#discussion_r3037234697
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+> diff --git a/pkgs/by-name/pe/perfmon/package.nix b/pkgs/by-name/pe/perfmon/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+```suggestion
+```
+i checked this out and this line wasn't necessary
