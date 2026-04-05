@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nemorosa: 0.4.3 -> 0.5.0
-Date: Sun, 05 Apr 2026 15:56:56 +0000
-Message-ID: <506979.patch.a86ebd63a58f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc: backward incompatibility of `nemorosa`
+Date: Sun, 05 Apr 2026 15:56:57 +0000
+Message-ID: <506979.patch.88fdcae447df@nixpkgs.nixlore.dev>
 In-Reply-To: <506979@nixpkgs.nixlore.dev>
 References: <506979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506979/commits/a86ebd63a58f5a042ce341bff5e03d075ef6d184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506979/commits/88fdcae447df04640a7b61f1da86b3038ddac345
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nemorosa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/release-notes/rl-2605.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ne/nemorosa/package.nix b/pkgs/by-name/ne/nemorosa/package.nix
-index 821853c9b45f..a1030892425d 100644
---- a/pkgs/by-name/ne/nemorosa/package.nix
-+++ b/pkgs/by-name/ne/nemorosa/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 657978141a02..14960a9527bf 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -139,6 +139,8 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nemorosa";
--  version = "0.4.3";
-+  version = "0.5.0";
-   pyproject = true;
+ - `mozc` and `mozc-ut` no longer contains the IBus front-end, which are now provided by `ibus-engines.mozc` and `ibus-engines.mozc-ut`.
  
-   src = fetchFromGitHub {
-     owner = "KyokoMiki";
-     repo = "nemorosa";
-     tag = finalAttrs.version;
--    hash = "sha256-1mP+sdAScXAFp4wjPiSCez6BvzCDgOt/MtGWQv0PD0E=";
-+    hash = "sha256-1Heh6iE33IM5SSrXjQMUTOS5xDh+c9nlpzQRNIkUqck=";
-   };
++- `nemorosa` has been updated from `0.4.3` to `0.5.0`. Version [0.5.0](https://github.com/KyokoMiki/nemorosa/releases/tag/0.5.0) introduced breaking changes to the package configuration.
++
+ - `n8n` has been updated to version 2. You can find the breaking changes here: https://docs.n8n.io/2-0-breaking-changes/.
  
-   # Upstream uses overly strict, fresh version specifiers
+ - The default NVIDIA drivers no longer support Maxwell (GTX 1xxx) or older GPUs. Pin the nvidia package to ` config.boot.kernelPackages.nvidiaPackages.legacy_580` for continued support.
