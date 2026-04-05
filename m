@@ -1,56 +1,56 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "Nikita Rudenko" <rudenkornk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Init vimPlugins.{duck-nvim,fluoromachine-nvim,nvim-ansible,nvim-dap-ruby}
-Date: Sun, 05 Apr 2026 13:55:44 +0000
-Message-ID: <506953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.duck-nvim : init at 1.0.0-unstable-2024-03-07
+Date: Sun, 05 Apr 2026 13:55:45 +0000
+Message-ID: <506953.patch.68330f2a918f@nixpkgs.nixlore.dev>
+In-Reply-To: <506953@nixpkgs.nixlore.dev>
+References: <506953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506953/commits/68330f2a918f17c19dd97d21d1676b57f9ac8d0c
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added 4 vimPlugins.
-nvim-ansible and nvim-dap-ruby are used by LazyVim extras:
-https://www.lazyvim.org/extras/lang/ruby#nvim-dap-ruby
-https://www.lazyvim.org/extras/lang/ansible#nvim-ansible
-
-https://github.com/suketa/nvim-dap-ruby/
-https://github.com/mfussenegger/nvim-ansible
-https://github.com/maxmx03/fluoromachine.nvim
 https://github.com/tamton-aquib/duck.nvim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506953
-base-commit: f84b0a8e23a02b0b7a91184c6cdae1eaadfcdd7d
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 59bff468f7a6..87adc951a5ca 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4848,6 +4848,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  duck-nvim = buildVimPlugin {
++    pname = "duck.nvim";
++    version = "1.0.0-unstable-2024-03-07";
++    src = fetchFromGitHub {
++      owner = "tamton-aquib";
++      repo = "duck.nvim";
++      rev = "d8a6b08af440e5a0e2b3b357e2f78bb1883272cd";
++      hash = "sha256-97QSkZHpHLq1XyLNhPz88i9VuWy6ux7ZFNJx/g44K2A=";
++    };
++    meta.homepage = "https://github.com/tamton-aquib/duck.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   earthly-vim = buildVimPlugin {
+     pname = "earthly.vim";
+     version = "0-unstable-2024-04-02";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index f2f6ca228063..d7ef9e330bda 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -371,6 +371,7 @@ https://github.com/dracula/vim/,,dracula-vim
+ https://github.com/Mofiqul/dracula.nvim/,HEAD,
+ https://github.com/stevearc/dressing.nvim/,,
+ https://github.com/Bekaboo/dropbar.nvim/,HEAD,
++https://github.com/tamton-aquib/duck.nvim/,HEAD,
+ https://github.com/earthly/earthly.vim/,HEAD,
+ https://github.com/GustavEikaas/easy-dotnet.nvim/,HEAD,
+ https://github.com/JellyApple102/easyread.nvim/,HEAD,
