@@ -1,56 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "bloominstrong" <bloominstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-mcp: 1.3.3 -> 3.2.0
-Date: Sun, 05 Apr 2026 04:45:11 +0000
-Message-ID: <506426.c4188275674@nixpkgs.nixlore.dev>
-In-Reply-To: <506426@nixpkgs.nixlore.dev>
-References: <506426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] openvpn: 2.6.14 -> 2.6.19
+Date: Sun, 05 Apr 2026 05:49:33 +0000
+Message-ID: <506535.r4059158582@nixpkgs.nixlore.dev>
+In-Reply-To: <506535@nixpkgs.nixlore.dev>
+References: <506535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506426#issuecomment-4188275674
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506535#pullrequestreview-4059158582
+X-GitHub-Login: bloominstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506426`
-Commit: `79d62617f27dae8d285e349c963ea49fdc4af219`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
-- python313Packages.scalar-fastapi
-- python313Packages.scalar-fastapi.dist
-- python314Packages.docling
-- python314Packages.docling-ibm-models
-- python314Packages.docling-ibm-models.dist
-- python314Packages.docling-jobkit
-- python314Packages.docling-jobkit.dist
-- python314Packages.docling-mcp
-- python314Packages.docling-mcp.dist
-- python314Packages.docling-parse
-- python314Packages.docling-parse.dist
-- python314Packages.docling-serve
-- python314Packages.docling-serve.dist
-- python314Packages.docling.dist
-- python314Packages.scalar-fastapi
-- python314Packages.scalar-fastapi.dist
+Reviewed-by: bloominstrong <bloominstrong@users.noreply.github.com>
