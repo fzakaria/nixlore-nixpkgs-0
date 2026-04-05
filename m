@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unifi-discovery: 1.2.0 -> 1.3.0
-Date: Sun, 05 Apr 2026 20:28:22 +0000
-Message-ID: <506974.merged.1775420902@nixpkgs.nixlore.dev>
-In-Reply-To: <506974@nixpkgs.nixlore.dev>
-References: <506974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: refactor sites dir interface
+Date: Sun, 05 Apr 2026 20:29:54 +0000
+Message-ID: <506644.rc3037319381@nixpkgs.nixlore.dev>
+In-Reply-To: <506644.rc3037292000@nixpkgs.nixlore.dev>
+References: <506644@nixpkgs.nixlore.dev> <506644.rc3037292000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506974
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506644#discussion_r3037319381
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9673dc9c0682fe350da00c259243fb00ff3a9ac.
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -41,23 +45,41 @@ let
+> [...]
+> +      name = "drupal-sites-${hostName}";
+> +      src = cfg.package;
+> +
+> +      installPhase = ''
+> +        runHook preInstall
+> +
+> +        mkdir -p $out/sites
+> +        cp -a ./share/php/${cfg.package.pname}${cfg.webRoot}/sites/. $out/sites/
+
+Done!
