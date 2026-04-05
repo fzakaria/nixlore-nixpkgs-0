@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-command-source: 0.5.0 -> 0.5.1
-Date: Sun, 05 Apr 2026 02:06:06 +0000
-Message-ID: <506831.patch.ad7ff019bb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <506831@nixpkgs.nixlore.dev>
-References: <506831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] beszel: 0.18.4 -> 0.18.6
+Date: Sun, 05 Apr 2026 02:15:13 +0000
+Message-ID: <506832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506831/commits/ad7ff019bb1c7aab770553f50dd7dfe44ed9f229
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-command-source.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #506554.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-command-source.nix b/pkgs/applications/video/obs-studio/plugins/obs-command-source.nix
-index 16f87c75cb02..410b40f79340 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-command-source.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-command-source.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-command-source";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-command-source";
-     rev = version;
--    sha256 = "sha256-yrzY4pHSupkkdRlx725oSVtQTH1Ci9zFolHN3i2Vm28=";
-+    sha256 = "sha256-z5TKVA0WI/pqfca1VCXfDvYHxDG2EoD6PFCV7pSXe7c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/506832
+base-commit: 36643231654bc49df94fcaceb65827b1d9080d75
