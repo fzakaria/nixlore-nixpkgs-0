@@ -1,38 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Sun, 05 Apr 2026 14:35:59 +0000
-Message-ID: <505715.c4188984168@nixpkgs.nixlore.dev>
-In-Reply-To: <505715@nixpkgs.nixlore.dev>
-References: <505715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.4.0 -> 2.5.0
+Date: Sun, 05 Apr 2026 14:45:50 +0000
+Message-ID: <505880.merged.1775400350@nixpkgs.nixlore.dev>
+In-Reply-To: <505880@nixpkgs.nixlore.dev>
+References: <505880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4188984168
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505880
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the aarch64 app - LGTM
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505715`
-Commit: `baeece0f5532ed072f8c14d6e3902cd18d068e80`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alt-tab-macos
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alt-tab-macos
+Merged into master as 4fe01fe13b137f40434cff010c52c9e854671493.
