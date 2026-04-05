@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghgrab: 1.2.0 -> 1.3.1
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-03-26 -> 0-unstable-2026-04-02
 Date: Sun, 05 Apr 2026 12:55:05 +0000
-Message-ID: <506776.merged.1775393705@nixpkgs.nixlore.dev>
-In-Reply-To: <506776@nixpkgs.nixlore.dev>
-References: <506776@nixpkgs.nixlore.dev>
+Message-ID: <506796.merged.1775393705@nixpkgs.nixlore.dev>
+In-Reply-To: <506796@nixpkgs.nixlore.dev>
+References: <506796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506796
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83b2aeb90c4f7d62a2dbbc91af513aadcd4a8f9c.
+Merged into master as 8e7387cbbe86629b2ac17fc33ef7ea0d8533c0cc.
