@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serigy: 2.0.0 -> 2.1.1
-Date: Mon, 06 Apr 2026 22:01:20 +0000
-Message-ID: <506987.merged.1775512880@nixpkgs.nixlore.dev>
-In-Reply-To: <506987@nixpkgs.nixlore.dev>
-References: <506987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 1.0.6 -> 1.0.8
+Date: Mon, 06 Apr 2026 22:03:35 +0000
+Message-ID: <506892.merged.1775513015@nixpkgs.nixlore.dev>
+In-Reply-To: <506892@nixpkgs.nixlore.dev>
+References: <506892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506892
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a864c4f08e50c76ba06e137bc8b27596b901fa6.
+Merged into master as e3932366b38cf73e9870251bc3b364afbef006c0.
