@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxModules.acme: init at 0.4.1
-Date: Wed, 25 Mar 2026 09:59:06 +0000
-Message-ID: <433676.c4125219606@nixpkgs.nixlore.dev>
-In-Reply-To: <433676@nixpkgs.nixlore.dev>
-References: <433676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: fix claiming of instance
+Date: Mon, 06 Apr 2026 23:22:51 +0000
+Message-ID: <433990.closed.1775517771@nixpkgs.nixlore.dev>
+In-Reply-To: <433990@nixpkgs.nixlore.dev>
+References: <433990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433676#issuecomment-4125219606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433990
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2885
+Closed without merging.
