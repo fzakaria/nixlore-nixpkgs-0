@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various: fix build with boost 1.89
-Date: Mon, 06 Apr 2026 21:53:26 +0000
-Message-ID: <505830.merged.1775512406@nixpkgs.nixlore.dev>
-In-Reply-To: <505830@nixpkgs.nixlore.dev>
-References: <505830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ly: 0.9.9 -> 0.9.10
+Date: Mon, 06 Apr 2026 22:58:16 +0000
+Message-ID: <505871.r4064950979@nixpkgs.nixlore.dev>
+In-Reply-To: <505871@nixpkgs.nixlore.dev>
+References: <505871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505830
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505871#pullrequestreview-4064950979
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee75d2f1f2daaa621634f0b00fe64ccb0949b246.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
