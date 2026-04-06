@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 1.15.0 -> 1.16.0
-Date: Mon, 06 Apr 2026 03:58:39 +0000
-Message-ID: <507033.c4190222129@nixpkgs.nixlore.dev>
-In-Reply-To: <507033@nixpkgs.nixlore.dev>
-References: <507033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
+Date: Mon, 06 Apr 2026 04:01:45 +0000
+Message-ID: <507021.c4190228873@nixpkgs.nixlore.dev>
+In-Reply-To: <507021@nixpkgs.nixlore.dev>
+References: <507021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507033#issuecomment-4190222129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#issuecomment-4190228873
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@psibi wants to merge this PR.
+> No builds for Darwin, i assume because of the X11 and Wayland stuff, which i assume dont exist for darwin. How should i handle this and does it need something else for darwin specifically?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: psibi is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+x11 stuff _is_ available on Mac, the ones that aren't are Wayland and Udev. let's maybe try filtering them with `lib.optionals stdenv.hostPlatform.isLinux`
