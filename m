@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] bird3: 3.2.0 -> 3.2.1
-Date: Mon, 06 Apr 2026 22:01:16 +0000
-Message-ID: <507110.r4064766272@nixpkgs.nixlore.dev>
-In-Reply-To: <507110@nixpkgs.nixlore.dev>
-References: <507110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.stylelint.vscode-stylelint: 2.2.0 -> 2.2.1
+Date: Mon, 06 Apr 2026 22:01:45 +0000
+Message-ID: <507123.r4064767859@nixpkgs.nixlore.dev>
+In-Reply-To: <507123@nixpkgs.nixlore.dev>
+References: <507123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507110#pullrequestreview-4064766272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507123#pullrequestreview-4064767859
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
