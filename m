@@ -1,30 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] audio-share: new module and package init a v0.3.4
-Date: Mon, 06 Apr 2026 08:09:28 +0000
-Message-ID: <506760.rc3038514482@nixpkgs.nixlore.dev>
-In-Reply-To: <506760.patch.c5f5eb248436@nixpkgs.nixlore.dev>
-References: <506760@nixpkgs.nixlore.dev> <506760.patch.c5f5eb248436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.speechbrain: 1.0.3 -> 1.1.0
+Date: Mon, 06 Apr 2026 08:14:09 +0000
+Message-ID: <506614.merged.1775463249@nixpkgs.nixlore.dev>
+In-Reply-To: <506614@nixpkgs.nixlore.dev>
+References: <506614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506760#discussion_r3038514482
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506614
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audio-share/package.nix b/pkgs/by-name/au/audio-share/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  autoPatchelfHook,
-> +  pipewire,
-> +}:
-> +stdenv.mkDerivation rec {
-
-please use the `finalAttrs` syntax instead of `rec`. `rec` is hard on static analysis. 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
-see [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md)
+Merged into master as 2317021bb22000624e84e73d2618a4c6c7dd88a2.
