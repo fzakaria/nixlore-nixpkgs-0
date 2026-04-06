@@ -1,51 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.glances-api: migrate to finalAttrs
-Date: Mon, 06 Apr 2026 23:33:04 +0000
-Message-ID: <507416.patch.deb8e4ee2bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <507416@nixpkgs.nixlore.dev>
-References: <507416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spoof-mac: migrate to by-name, switch to hash, use 0-unstable
+Date: Mon, 06 Apr 2026 23:34:00 +0000
+Message-ID: <507417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507416/commits/deb8e4ee2bb75191e0b2aff8c5bbc79f372b6814
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507417
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glances-api/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This pull request refactors the packaging of the `spoof-mac` Python tool to align with the new package organization and modern Nixpkgs conventions. The package definition is moved and updated, and its inclusion in `all-packages.nix` is removed, likely as part of a migration to the new by-name package structure.
 
-diff --git a/pkgs/development/python-modules/glances-api/default.nix b/pkgs/development/python-modules/glances-api/default.nix
-index 8ce1cea18396..3e386596155d 100644
---- a/pkgs/development/python-modules/glances-api/default.nix
-+++ b/pkgs/development/python-modules/glances-api/default.nix
-@@ -9,7 +9,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "glances-api";
-   version = "0.9.1";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "home-assistant-ecosystem";
-     repo = "python-glances-api";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Hi9MvqxrqYB9MbTtm8XWJ1U4KpO9aB2lAIdZbrvNEdY=";
-   };
- 
-@@ -36,8 +36,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API for interacting with Glances";
-     homepage = "https://github.com/home-assistant-ecosystem/python-glances-api";
--    changelog = "https://github.com/home-assistant-ecosystem/python-glances-api/releases/tag/${version}";
-+    changelog = "https://github.com/home-assistant-ecosystem/python-glances-api/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+**Package migration and modernization:**
+
+* Moved the `spoof-mac` package definition from `pkgs/tools/networking/spoof-mac/default.nix` to `pkgs/by-name/sp/spoof-mac/package.nix`, updating it to use `python3Packages.buildPythonPackage` and referencing dependencies from `python3Packages` for improved consistency and maintainability.
+
+**Top-level package list update:**
+
+* Removed the explicit `spoof-mac` entry from `pkgs/top-level/all-packages.nix`, reflecting its migration to the by-name packaging system.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507417
+base-commit: aa351cfb8d21ece7974c588f884ea630370f8db5
