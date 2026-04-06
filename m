@@ -1,15 +1,15 @@
-From: "username-generic" <username-generic@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
-Date: Mon, 06 Apr 2026 22:04:32 +0000
-Message-ID: <506992.c4195264240@nixpkgs.nixlore.dev>
-In-Reply-To: <506992@nixpkgs.nixlore.dev>
-References: <506992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-youtube: 1.4.1 -> 1.5.0
+Date: Mon, 06 Apr 2026 22:06:09 +0000
+Message-ID: <506915.merged.1775513169@nixpkgs.nixlore.dev>
+In-Reply-To: <506915@nixpkgs.nixlore.dev>
+References: <506915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4195264240
-X-GitHub-Login: username-generic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I presume `makeDesktopItem.comment` and `makeDesktopItem.genericName` are both fine?
+Merged into master as b382a56cbf53b4ae30b86da6c1d974aa9eeac011.
