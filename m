@@ -1,48 +1,51 @@
 From: "Zach Thieme" <zach@techsage.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tick: init at 0.1.1
-Date: Mon, 06 Apr 2026 03:30:24 +0000
-Message-ID: <507161.patch.8e081c3268ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pike-md: init at 1.8.1
+Date: Mon, 06 Apr 2026 03:30:25 +0000
+Message-ID: <507161.patch.7fb7ca8532a9@nixpkgs.nixlore.dev>
 In-Reply-To: <507161@nixpkgs.nixlore.dev>
 References: <507161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507161/commits/8e081c3268ff891f09e4ec5e376ed697719b8d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507161/commits/7fb7ca8532a91215113b4486a9ec6fe070519a46
 X-GitHub-Login: zachthieme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Terminal dashboard showing nightly host upgrade quota to hit a deadline.
+Task extraction tool that scans markdown files for checkboxes and tagged items.
+Named pike-md to avoid conflict with the Pike programming language package.
 
-https://github.com/zachthieme/tick
+https://github.com/zachthieme/pike
 ---
- pkgs/by-name/ti/tick/package.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ti/tick/package.nix
+ pkgs/by-name/pi/pike-md/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pike-md/package.nix
 
-diff --git a/pkgs/by-name/ti/tick/package.nix b/pkgs/by-name/ti/tick/package.nix
+diff --git a/pkgs/by-name/pi/pike-md/package.nix b/pkgs/by-name/pi/pike-md/package.nix
 new file mode 100644
-index 000000000000..d553bbc529b5
+index 000000000000..d6f6b6a99c6b
 --- /dev/null
-+++ b/pkgs/by-name/ti/tick/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/pi/pike-md/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
 +}:
 +buildGoModule (finalAttrs: {
-+  pname = "tick";
-+  version = "0.1.1";
++  pname = "pike-md";
++  version = "1.8.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "zachthieme";
-+    repo = "tick";
++    repo = "pike";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dnAsyGjVcLjmSe0Go1mJWhzuSpMnq8tUYmfXiOdRVOQ=";
++    hash = "sha256-YGYmsbpmDBN0rYlUi7Xrpf+bCW0B9criOaFbazPQe94=";
 +  };
 +
-+  vendorHash = "sha256-3AGoHAxfwXaano2hYf0wa/VoYQmjZuRnpCr6QXTILMc=";
++  vendorHash = "sha256-tN+9O4Z1Gtm1AwHTgjM3jJNk4jAhdlb6oOwdaGYpM6o=";
++
++  subPackages = [ "cmd/pike" ];
 +
 +  ldflags = [
 +    "-s"
@@ -50,11 +53,15 @@ index 000000000000..d553bbc529b5
 +    "-X main.version=v${finalAttrs.version}"
 +  ];
 +
++  postInstall = ''
++    mv $out/bin/pike $out/bin/pike-md
++  '';
++
 +  meta = {
-+    description = "Terminal dashboard showing nightly host upgrade quota to hit a deadline";
-+    homepage = "https://github.com/zachthieme/tick";
++    description = "Task extraction tool that scans markdown files for checkboxes and tagged items";
++    homepage = "https://github.com/zachthieme/pike";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
-+    mainProgram = "tick";
++    mainProgram = "pike-md";
 +  };
 +})
