@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qbz: init at 1.2.2
-Date: Mon, 06 Apr 2026 21:49:22 +0000
-Message-ID: <507311.r4064723968@nixpkgs.nixlore.dev>
-In-Reply-To: <507311@nixpkgs.nixlore.dev>
-References: <507311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20260323 -> 20260330
+Date: Mon, 06 Apr 2026 21:49:25 +0000
+Message-ID: <507223.r4064724142@nixpkgs.nixlore.dev>
+In-Reply-To: <507223@nixpkgs.nixlore.dev>
+References: <507223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507311#pullrequestreview-4064723968
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507223#pullrequestreview-4064724142
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built on x86_64-linux
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
