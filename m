@@ -1,15 +1,17 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.14.1 -> 0.14.2
-Date: Mon, 06 Apr 2026 09:07:34 +0000
-Message-ID: <507206.c4191303588@nixpkgs.nixlore.dev>
-In-Reply-To: <507206@nixpkgs.nixlore.dev>
-References: <507206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: propagate infrared-protocols
+Date: Mon, 06 Apr 2026 09:08:19 +0000
+Message-ID: <507215.r4061182568@nixpkgs.nixlore.dev>
+In-Reply-To: <507215@nixpkgs.nixlore.dev>
+References: <507215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507206#issuecomment-4191303588
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507215#pullrequestreview-4061182568
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 1092 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
