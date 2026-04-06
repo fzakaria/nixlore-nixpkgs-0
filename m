@@ -1,48 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] applyPatches: fix the check for src.meta
-Date: Mon, 06 Apr 2026 13:01:13 +0000
-Message-ID: <507265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] applyPatches: fix the check for src.meta
+Date: Mon, 06 Apr 2026 13:01:14 +0000
+Message-ID: <507265.patch.45aa145c8a22@nixpkgs.nixlore.dev>
+In-Reply-To: <507265@nixpkgs.nixlore.dev>
+References: <507265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507265/commits/45aa145c8a229ece8d21a272f6085a9f6942aafe
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 If finalAttrs.src.meta is used, then its presence and not src.meta should be the condition
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507265
-base-commit: fabccea41ba821e3f25c20f430c92a266a0d89f0
+ pkgs/build-support/trivial-builders/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 6e812fe8f756..9218cf846a91 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -1045,7 +1045,7 @@ rec {
+         passthru = extraPassthru // finalAttrs.src.passthru or { };
+ 
+         # Carry (and merge) information from the underlying `src` if present.
+-        meta = lib.optionalAttrs (src ? meta) (removeAttrs finalAttrs.src.meta [ "position" ]);
++        meta = lib.optionalAttrs (finalAttrs.src ? meta) (removeAttrs finalAttrs.src.meta [ "position" ]);
+       };
+   };
+ 
