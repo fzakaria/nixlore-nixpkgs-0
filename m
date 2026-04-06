@@ -1,13 +1,13 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoclue2: add D-Bus policy to access wpa_supplicant
-Date: Mon, 06 Apr 2026 09:34:52 +0000
-Message-ID: <482749.rc3038809269@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 10:30:15 +0000
+Message-ID: <482749.rc3039014347@nixpkgs.nixlore.dev>
 In-Reply-To: <482749.rc2899638152@nixpkgs.nixlore.dev>
 References: <482749@nixpkgs.nixlore.dev> <482749.rc2899638152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482749#discussion_r3038809269
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482749#discussion_r3039014347
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            </policy>
 > +          </busconfig>
 
-I don't have the original error message anymore, but when geoclue tries to query wpa_supplicant for a scan of networks to determine location it returns an policy error and fallsback to geoip reverse lookup (which is often inaccurate).
+Yes, I get that, but the policy we already include says it's supposed to already do all this. So it's unclear to me what else the new policy allows.
