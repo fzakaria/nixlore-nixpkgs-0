@@ -1,72 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.7.0 -> 0.8.0
-Date: Mon, 06 Apr 2026 21:15:22 +0000
-Message-ID: <507379.patch.599f2b281727@nixpkgs.nixlore.dev>
-In-Reply-To: <507379@nixpkgs.nixlore.dev>
-References: <507379@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] osmocom: update osmocom GSM suite.
+Date: Mon, 06 Apr 2026 21:15:25 +0000
+Message-ID: <507380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379/commits/599f2b281727e5298268f78f1eb1743add9c723f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507380
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uutils/coreutils/compare/0.7.0...0.8.0
+Collective update of libraries and service packages.
 
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.8.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 4cb084c17172..3a77aad6cd87 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -21,13 +21,13 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-mS1KjnMUQzRqsmy1GCLDlDh2kOSfPhc59RnR9abqtu4=";
-+    hash = "sha256-nH0WtsVP1uwPvimpGnmWx5v0VButIFJu9K5wXsiC4cA=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-jNFZEafyW0DGpG0tPiI3lzANBiAXYxoOnTsKoGjeOK0=";
-+    hash = "sha256-FMTzMgXcAg9dk7dfYG7lTOHYJxN3YHjf0R96LS7W3FI=";
-   };
- 
-   buildInputs =
-@@ -77,14 +77,18 @@ stdenv.mkDerivation (finalAttrs: {
-     }"
-     "SKIP_UTILS=${lib.optionalString stdenv.hostPlatform.isStatic "stdbuf"}"
-   ]
--  ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
--  ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
-+  ++ lib.optionals (prefix != null) [
-+    "PROG_PREFIX=${prefix}"
-+  ]
-+  ++ lib.optionals buildMulticallBinary [
-+    "MULTICALL=y"
-+  ];
- 
-   env = {
-     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-   }
-   // lib.optionalAttrs selinuxSupport {
--    SELINUX_INCLUDE_DIR = "${libselinux.dev}/include";
-+    SELINUX_INCLUDE_DIR = "${lib.getInclude libselinux}/include";
-     SELINUX_LIB_DIR = lib.makeLibraryPath [
-       libselinux
-     ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/507380
+base-commit: 136af631b42e71868c86afb3d34e58530051a294
