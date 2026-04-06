@@ -1,66 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pot: cleanup, fix
-Date: Mon, 06 Apr 2026 08:17:45 +0000
-Message-ID: <507101.c4191091224@nixpkgs.nixlore.dev>
-In-Reply-To: <507101@nixpkgs.nixlore.dev>
-References: <507101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-secret: 0.1.7 -> 0.1.8
+Date: Mon, 06 Apr 2026 08:18:51 +0000
+Message-ID: <507190.r4060983931@nixpkgs.nixlore.dev>
+In-Reply-To: <507190@nixpkgs.nixlore.dev>
+References: <507190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507101#issuecomment-4191091224
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507190#pullrequestreview-4060983931
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 507101`
-Commit: `5713e6ae5a42e782b60099a6a9ef43403158ca71`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.energyflow
-- python313Packages.energyflow.dist
-- python313Packages.pot
-- python313Packages.pot.dist
-- python314Packages.pot
-- python314Packages.pot.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.energyflow
-- python313Packages.energyflow.dist
-- python313Packages.pot
-- python313Packages.pot.dist
-- python314Packages.pot
-- python314Packages.pot.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pot
-- python313Packages.pot.dist
-- python314Packages.pot
-- python314Packages.pot.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.energyflow
-- python313Packages.energyflow.dist
-- python313Packages.pot
-- python313Packages.pot.dist
-- python314Packages.pot
-- python314Packages.pot.dist
+Reviewed-by: psibi <psibi@users.noreply.github.com>
