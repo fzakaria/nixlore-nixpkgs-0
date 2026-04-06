@@ -1,51 +1,44 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firewalk: fix build with gcc15
-Date: Mon, 06 Apr 2026 08:23:45 +0000
-Message-ID: <507204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firewalk: fix build with gcc15
+Date: Mon, 06 Apr 2026 08:23:46 +0000
+Message-ID: <507204.patch.3aba7a6c557b@nixpkgs.nixlore.dev>
+In-Reply-To: <507204@nixpkgs.nixlore.dev>
+References: <507204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507204/commits/3aba7a6c557b2a42ad8674c5b33d796c634ba9e3
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479
-- https://hydra.nixos.org/build/323325495
-
-Fixes #481763
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507204
-base-commit: 8fe134f0ca3af3506d97a07929bde9e1af55c773
+ pkgs/by-name/fi/firewalk/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/fi/firewalk/package.nix b/pkgs/by-name/fi/firewalk/package.nix
+index a88e4182d81d..9d58cb894888 100644
+--- a/pkgs/by-name/fi/firewalk/package.nix
++++ b/pkgs/by-name/fi/firewalk/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   libnet,
+   libpcap,
+   libdnet,
+@@ -16,6 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-f0sHzcH3faeg7epfpWXbgaHrRWaWBKMEqLdy38+svGo=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/f/firewalk/5.0-6/debian/patches/060_fix-ftbfs-gcc-15.patch";
++      hash = "sha256-KEYHTSnUtNIGqm/uE2ZLV79KIWmofHeKVYdfTkpm4rI=";
++    })
++  ];
++
+   buildInputs = [
+     libnet
+     libpcap
