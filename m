@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 1.6.0 -> 2.2.0
-Date: Mon, 06 Apr 2026 18:27:39 +0000
-Message-ID: <507320.r4063735395@nixpkgs.nixlore.dev>
-In-Reply-To: <507320@nixpkgs.nixlore.dev>
-References: <507320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.9.0 -> 1.10.0
+Date: Mon, 06 Apr 2026 18:31:05 +0000
+Message-ID: <507334.r4063758771@nixpkgs.nixlore.dev>
+In-Reply-To: <507334@nixpkgs.nixlore.dev>
+References: <507334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507320#pullrequestreview-4063735395
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507334#pullrequestreview-4063758771
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
