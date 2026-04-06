@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_In_OpenSSH_before_10.3,_command_execution_can_occur_via_she?= =?utf-8?q?ll_=E2=80=A6?=
-Date: Mon, 06 Apr 2026 17:19:52 +0000
-Message-ID: <507025.c4193802741@nixpkgs.nixlore.dev>
-In-Reply-To: <507025@nixpkgs.nixlore.dev>
-References: <507025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: 2.8.7 -> 2.9.1
+Date: Mon, 06 Apr 2026 17:28:21 +0000
+Message-ID: <506944.merged.1775496501@nixpkgs.nixlore.dev>
+In-Reply-To: <506944@nixpkgs.nixlore.dev>
+References: <506944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507025#issuecomment-4193802741
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506944
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. I just got pinged by #507036.
+Merged into master as b163943f513fa8bb1800beb45cb9bc72ba953d92.
