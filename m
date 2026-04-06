@@ -1,15 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "favonia" <favonia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2025.10 -> 2026.01
-Date: Mon, 06 Apr 2026 15:13:56 +0000
-Message-ID: <505203.c4193018868@nixpkgs.nixlore.dev>
-In-Reply-To: <505203@nixpkgs.nixlore.dev>
-References: <505203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cloudflare-ddns: package new options and update assertions
+Date: Mon, 06 Apr 2026 15:39:14 +0000
+Message-ID: <505505.c4193234755@nixpkgs.nixlore.dev>
+In-Reply-To: <505505@nixpkgs.nixlore.dev>
+References: <505505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505203#issuecomment-4193018868
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505505#issuecomment-4193234755
+X-GitHub-Login: favonia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof Thanks for testing. If you're happy with the change, would you be able to merge please?
+@MiniHarinn Hi, I made three further revisions:
+
+- explicitly marked `ip4DefaultPrefixLen` and `ip6DefaultPrefixLen` as experimental
+- removed `cloudflare.doh` and `static.empty` from common values (I added `static.empty` in my previous attempts)
+- added `AF_NETLINK` that I believe is needed by `local.iface:<iface>` to query addresses on an interface on Linux
