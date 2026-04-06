@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fluss-api: 0.1.9.20 -> 0.2.0
-Date: Mon, 06 Apr 2026 21:18:57 +0000
-Message-ID: <506482.r4064603339@nixpkgs.nixlore.dev>
-In-Reply-To: <506482@nixpkgs.nixlore.dev>
-References: <506482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openshell: init at 0.0.22
+Date: Mon, 06 Apr 2026 21:22:25 +0000
+Message-ID: <506365.merged.1775510545@nixpkgs.nixlore.dev>
+In-Reply-To: <506365@nixpkgs.nixlore.dev>
+References: <506365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506482#pullrequestreview-4064603339
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506365
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f89ad591def03a66880d8f834311266327f49e38.
