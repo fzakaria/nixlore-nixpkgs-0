@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgtcalc: 0-unstable-2025-10-11 -> 0.1.0
-Date: Mon, 06 Apr 2026 11:15:40 +0000
-Message-ID: <507241.patch.e9c1553f2e11@nixpkgs.nixlore.dev>
-In-Reply-To: <507241@nixpkgs.nixlore.dev>
-References: <507241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Splice mapattrs optimize
+Date: Mon, 06 Apr 2026 11:16:16 +0000
+Message-ID: <507232.merged.1775474176@nixpkgs.nixlore.dev>
+In-Reply-To: <507232@nixpkgs.nixlore.dev>
+References: <507232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507241/commits/e9c1553f2e11a930e2c7889439ef12d1409f9422
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507232
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgtcalc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cg/cgtcalc/package.nix b/pkgs/by-name/cg/cgtcalc/package.nix
-index eae6cbd7e32e..4ccf6d607a83 100644
---- a/pkgs/by-name/cg/cgtcalc/package.nix
-+++ b/pkgs/by-name/cg/cgtcalc/package.nix
-@@ -13,7 +13,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgtcalc";
--  version = "0-unstable-2025-10-11";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattjgalloway";
+Merged into master as 8faeccdcf74ca612bf07225f485affffce0461fb.
