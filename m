@@ -1,19 +1,17 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Mon, 06 Apr 2026 11:37:47 +0000
-Message-ID: <506150.r4061349760@nixpkgs.nixlore.dev>
-In-Reply-To: <506150@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-weather: 49.0 -> 50.0
+Date: Mon, 06 Apr 2026 12:00:59 +0000
+Message-ID: <506137.c4192121050@nixpkgs.nixlore.dev>
+In-Reply-To: <506137@nixpkgs.nixlore.dev>
+References: <506137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4061349760
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506137#issuecomment-4192121050
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 Thank you for your comments that educated me a lot! I appreciate that.
+Welcome to nixpkgs! 🌟
 
-Please refer to the updated commit and my replies to your comments.
-
-This version includes all your suggestions. The build works on both macOS and NixOS, with all the tests and versionCheckHook kept for both platforms.
+Note that this is also part of https://github.com/NixOS/nixpkgs/pull/501286. We typically update GNOME packages in one batch.
