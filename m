@@ -1,19 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Obs studio darwin
-Date: Sun, 05 Apr 2026 21:58:01 +0000
-Message-ID: <498663.c4189594469@nixpkgs.nixlore.dev>
-In-Reply-To: <498663@nixpkgs.nixlore.dev>
-References: <498663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: 1.105.4 -> 1.110
+Date: Mon, 06 Apr 2026 00:49:18 +0000
+Message-ID: <498881.merged.1775436558@nixpkgs.nixlore.dev>
+In-Reply-To: <498881@nixpkgs.nixlore.dev>
+References: <498881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498663#issuecomment-4189594469
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498881
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55
-@materus
-@fpletz
-
-Friendly bump!
+Merged into master as 4b23124b97740fb3cced220114bf391195b52401.
