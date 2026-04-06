@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kstars: 3.8.1 -> 3.8.2
-Date: Mon, 06 Apr 2026 09:22:33 +0000
-Message-ID: <507130.c4191366106@nixpkgs.nixlore.dev>
-In-Reply-To: <507130@nixpkgs.nixlore.dev>
-References: <507130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: 0.14.1 -> 0.14.2
+Date: Mon, 06 Apr 2026 09:22:37 +0000
+Message-ID: <507206.c4191366369@nixpkgs.nixlore.dev>
+In-Reply-To: <507206@nixpkgs.nixlore.dev>
+References: <507206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507130#issuecomment-4191366106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507206#issuecomment-4191366369
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@returntoreality wants to merge this PR.
+@jthulhu wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,10 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: returntoreality is a maintainer of all touched packages.
+- :white_check_mark: jthulhu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jthulhu is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
