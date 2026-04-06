@@ -1,21 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llrCUDA: init at 4.0.0
-Date: Mon, 06 Apr 2026 18:54:33 +0000
-Message-ID: <491184.r4063901926@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 20:02:12 +0000
+Message-ID: <491184.c4194683941@nixpkgs.nixlore.dev>
 In-Reply-To: <491184@nixpkgs.nixlore.dev>
 References: <491184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#pullrequestreview-4063901926
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491184#issuecomment-4194683941
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Just one nit, otherwise looks good to me. Let me know if you want me to merge it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-When you run Nixpkgs-review, make sure that you're specifically enabling cudaSupport.
+Command: `nixpkgs-review pr 491184 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `888db0f1bcff9d7d045654363041b36cdd6565c4`
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- llrCUDA
+- nixpkgs-manual
