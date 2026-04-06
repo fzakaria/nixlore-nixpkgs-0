@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qiling: 1.4.6 -> 1.4.7
-Date: Mon, 06 Apr 2026 13:01:41 +0000
-Message-ID: <506904.rc3039560767@nixpkgs.nixlore.dev>
-In-Reply-To: <506904.patch.a8299ca0ec84@nixpkgs.nixlore.dev>
-References: <506904@nixpkgs.nixlore.dev> <506904.patch.a8299ca0ec84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
+Date: Mon, 06 Apr 2026 13:01:59 +0000
+Message-ID: <506626.c4192388123@nixpkgs.nixlore.dev>
+In-Reply-To: <506626@nixpkgs.nixlore.dev>
+References: <506626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506904#discussion_r3039560767
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4192388123
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
-> @@ -15,17 +16,20 @@
-> [...]
-> +  pyproject = true;
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-l3WQBlJic4lXCe5Z1FmoxaqOblE7uAaW2gG/nTn84Kc=";
-> +  src = fetchFromGitHub {
-> +    owner = "qilingframework";
-> +    repo = finalAttrs.pname;
+Update:
 
-```suggestion
-    repo = "qiling";
-```
+- Added release notes
