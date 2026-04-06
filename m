@@ -1,52 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.cwl-upgrader: migrate to finalAttrs
-Date: Mon, 06 Apr 2026 16:57:53 +0000
-Message-ID: <507318.patch.46f7e7ea2c0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.cwl-utils: 0.40 -> 0.41
+Date: Mon, 06 Apr 2026 16:57:54 +0000
+Message-ID: <507318.patch.99de7935b490@nixpkgs.nixlore.dev>
 In-Reply-To: <507318@nixpkgs.nixlore.dev>
 References: <507318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507318/commits/46f7e7ea2c0c88eaa53a137122ec304446e6c700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507318/commits/99de7935b4906bbade28d18573c22e950ee3da0a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/common-workflow-language/cwl-utils/releases/tag/v0.41
 ---
- pkgs/development/python-modules/cwl-upgrader/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/cwl-utils/default.nix        | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cwl-upgrader/default.nix b/pkgs/development/python-modules/cwl-upgrader/default.nix
-index e0dbc1e4df7e..bf378e69b529 100644
---- a/pkgs/development/python-modules/cwl-upgrader/default.nix
-+++ b/pkgs/development/python-modules/cwl-upgrader/default.nix
-@@ -10,7 +10,7 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/cwl-utils/default.nix b/pkgs/development/python-modules/cwl-utils/default.nix
+index 66334e24b503..37392acb299a 100644
+--- a/pkgs/development/python-modules/cwl-utils/default.nix
++++ b/pkgs/development/python-modules/cwl-utils/default.nix
+@@ -4,6 +4,7 @@
+   cwl-upgrader,
+   cwlformat,
+   fetchFromGitHub,
++  hatchling,
+   jsonschema,
+   packaging,
+   pytest-mock,
+@@ -13,22 +14,21 @@
+   requests,
+   ruamel-yaml,
+   schema-salad,
+-  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cwl-upgrader";
-   version = "1.2.15";
+ buildPythonPackage rec {
+   pname = "cwl-utils";
+-  version = "0.40";
++  version = "0.41";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "common-workflow-language";
-     repo = "cwl-upgrader";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7gmwz3a3IYky/Eof4fnSp3P5oSAko91drcX7i9CwZUY=";
+     repo = "cwl-utils";
+     tag = "v${version}";
+-    hash = "sha256-A9+JvtSTPfXK/FGJ8pplT06kkuatZu1fgjjmg74oTvE=";
++    hash = "sha256-78Kx+LCEcPE7qsV6MFtfSY6tVj5KZhifFOib7beCU2c=";
    };
  
-@@ -46,9 +46,9 @@ buildPythonPackage rec {
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     cwl-upgrader
+@@ -62,15 +62,6 @@ buildPythonPackage rec {
+     "test_cwl_inputs_to_jsonschema"
+   ];
+ 
+-  disabledTestPaths = [
+-    # Tests require podman
+-    "tests/test_docker_extract.py"
+-    # Tests requires singularity
+-    "tests/test_js_sandbox.py"
+-    # Circular dependencies
+-    "tests/test_graph_split.py"
+-  ];
+-
    meta = {
-     description = "Library to upgrade CWL syntax to a newer version";
-     homepage = "https://github.com/common-workflow-language/cwl-upgrader";
--    changelog = "https://github.com/common-workflow-language/cwl-upgrader/releases/tag/${src.tag}";
-+    changelog = "https://github.com/common-workflow-language/cwl-upgrader/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "cwl-upgrader";
-   };
--}
-+})
+     description = "Utilities for CWL";
+     homepage = "https://github.com/common-workflow-language/cwl-utils";
