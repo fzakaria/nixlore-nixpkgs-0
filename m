@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/roundcube: increase client_max_body_size for maxAttachmentSize
-Date: Mon, 06 Apr 2026 15:11:31 +0000
-Message-ID: <507291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/roundcube: increase client_max_body_size for maxAttachmentSize
+Date: Mon, 06 Apr 2026 15:11:32 +0000
+Message-ID: <507291.patch.a6a8eb85ed40@nixpkgs.nixlore.dev>
+In-Reply-To: <507291@nixpkgs.nixlore.dev>
+References: <507291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507291/commits/a6a8eb85ed4008aec5326b990b189e7d602e9865
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506239.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d965362c0d1633423a88e644b4e620bd22f8ef06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507291
-base-commit: 3f761a03be6c4838d71377723baf2cf1092bd163
+ nixos/modules/services/mail/roundcube.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index fe1eacafebbd..9a6ca6fa9635 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -190,6 +190,7 @@ in
+             priority = 1100;
+             extraConfig = ''
+               add_header Cache-Control 'public, max-age=604800, must-revalidate';
++              client_max_body_size ${toString cfg.maxAttachmentSize};
+             '';
+           };
+           locations."~ ^/(SQL|bin|config|logs|temp|vendor)/" = {
