@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oscar64: 1.32.268 -> 1.32.270
-Date: Mon, 06 Apr 2026 02:46:59 +0000
-Message-ID: <507154.patch.b1f200565e57@nixpkgs.nixlore.dev>
-In-Reply-To: <507154@nixpkgs.nixlore.dev>
-References: <507154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-03-18 -> 0-unstable-2026-03-30
+Date: Mon, 06 Apr 2026 02:48:48 +0000
+Message-ID: <507099.c4190086063@nixpkgs.nixlore.dev>
+In-Reply-To: <507099@nixpkgs.nixlore.dev>
+References: <507099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507154/commits/b1f200565e573f91f6e07062c38312905cd82200
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507099#issuecomment-4190086063
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/oscar64/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sudosubin wants to merge this PR.
 
-diff --git a/pkgs/by-name/os/oscar64/package.nix b/pkgs/by-name/os/oscar64/package.nix
-index 7e76207bf779..dfa3c434b94a 100644
---- a/pkgs/by-name/os/oscar64/package.nix
-+++ b/pkgs/by-name/os/oscar64/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "oscar64";
--  version = "1.32.268";
-+  version = "1.32.270";
- 
-   src = fetchFromGitHub {
-     owner = "drmortalwombat";
-     repo = "oscar64";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZpXC8G7PUWCW5m9JnEuq2jt2YeMK/t9XzWqjZAjOqqc=";
-+    hash = "sha256-KOXX+utLRhU9Zls28uXdbmBRMJ3AVM1sjyLq+wLrls8=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sudosubin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sudosubin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
