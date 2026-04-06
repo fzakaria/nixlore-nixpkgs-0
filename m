@@ -1,15 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onefetch: 2.26.1 -> 2.27.1
-Date: Mon, 06 Apr 2026 00:37:21 +0000
-Message-ID: <502826.merged.1775435841@nixpkgs.nixlore.dev>
-In-Reply-To: <502826@nixpkgs.nixlore.dev>
-References: <502826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsnes2: 2.0.12 -> 2.1.0
+Date: Mon, 06 Apr 2026 01:42:43 +0000
+Message-ID: <503026.rc3037637500@nixpkgs.nixlore.dev>
+In-Reply-To: <503026.patch.2fb615865612@nixpkgs.nixlore.dev>
+References: <503026@nixpkgs.nixlore.dev> <503026.patch.2fb615865612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503026#discussion_r3037637500
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7642b9cc07816cfc76593bb54a17e62edc5260d.
+> diff --git a/pkgs/by-name/zs/zsnes2/package.nix b/pkgs/by-name/zs/zsnes2/package.nix
+> @@ -6,23 +6,26 @@
+> [...]
+>      pkgsi686Linux.udevCheckHook
+>    ];
+>  
+>    buildInputs = [
+> -    pkgsi686Linux.SDL
+> +    (pkgsi686Linux.sdl3.overrideAttrs (oldAttrs: {
+> +      doCheck = false;
+> +    }))
+
+cc @NixOS/sdl
