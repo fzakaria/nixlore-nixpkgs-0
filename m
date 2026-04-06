@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qiling: 1.4.6 -> 1.4.7
-Date: Mon, 06 Apr 2026 12:59:28 +0000
-Message-ID: <506904.rc3039553176@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 13:01:20 +0000
+Message-ID: <506904.rc3039559551@nixpkgs.nixlore.dev>
 In-Reply-To: <506904.patch.a8299ca0ec84@nixpkgs.nixlore.dev>
 References: <506904@nixpkgs.nixlore.dev> <506904.patch.a8299ca0ec84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506904#discussion_r3039553176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506904#discussion_r3039559551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -  pythonImportsCheck = [ "qiling" ];
 > +  doCheck = true;
 
-Please leave `pythonImportsCheck`.
+For the tests it might be needed to add a hook.
+
+```
+  nativeCheckInputs = [  unittestCheckHook ];
+```
