@@ -1,21 +1,15 @@
-From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
-Date: Mon, 06 Apr 2026 09:38:53 +0000
-Message-ID: <504260.c4191440363@nixpkgs.nixlore.dev>
-In-Reply-To: <504260@nixpkgs.nixlore.dev>
-References: <504260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] prisma_7, prisma-engines_7: 7.3.0 -> 7.5.0
+Date: Mon, 06 Apr 2026 16:17:55 +0000
+Message-ID: <504280.merged.1775492275@nixpkgs.nixlore.dev>
+In-Reply-To: <504280@nixpkgs.nixlore.dev>
+References: <504280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4191440363
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this PR to Gridix 3.7.1.
-
-- refreshed src.hash and cargoHash
-- verified locally with nix-build -A gridix
-- the build completed successfully and ran the package test suite during checkPhase
-
-GitHub Release v3.7.1 and downstream packages (AUR/Homebrew) have already been updated.
+Merged into release-25.11 as eccaada7c9f48e9ab1afd7611e67c6a192c890e5.
