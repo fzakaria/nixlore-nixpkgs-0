@@ -1,40 +1,29 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylogPlugins: remove unused maintainers and lib.platforms let binding
-Date: Mon, 06 Apr 2026 14:35:24 +0000
-Message-ID: <507285.c4192829540@nixpkgs.nixlore.dev>
-In-Reply-To: <507285@nixpkgs.nixlore.dev>
-References: <507285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1340 -> 1.0.1351
+Date: Mon, 06 Apr 2026 14:36:27 +0000
+Message-ID: <507230.c4192834784@nixpkgs.nixlore.dev>
+In-Reply-To: <507230@nixpkgs.nixlore.dev>
+References: <507230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507285#issuecomment-4192829540
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507230#issuecomment-4192834784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 507285`
-Commit: [`c27224dea8d98be9e9fec5079a0391cd95f85d6d`](https://github.com/NixOS/nixpkgs/commit/c27224dea8d98be9e9fec5079a0391cd95f85d6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27224dea8d98be9e9fec5079a0391cd95f85d6d..pull/507285/head))
-Merge: [`f5ad5e2f0c95859f4a9e02da70c30b9b1cc4788b`](https://github.com/NixOS/nixpkgs/commit/f5ad5e2f0c95859f4a9e02da70c30b9b1cc4788b)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24035855238
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
