@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiogram: 3.26.0 -> 3.27.0
-Date: Mon, 06 Apr 2026 12:57:45 +0000
-Message-ID: <507264.patch.0705785ec548@nixpkgs.nixlore.dev>
-In-Reply-To: <507264@nixpkgs.nixlore.dev>
-References: <507264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-reader: 1.1.4 -> 1.2.0
+Date: Mon, 06 Apr 2026 13:00:23 +0000
+Message-ID: <507207.c4192381618@nixpkgs.nixlore.dev>
+In-Reply-To: <507207@nixpkgs.nixlore.dev>
+References: <507207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507264/commits/0705785ec548cdf90888e4f9b20b942973a5a229
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507207#issuecomment-4192381618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@zendo wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index df6844e81a02..6202c02c770b 100644
---- a/pkgs/development/python-modules/aiogram/default.nix
-+++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.26.0";
-+  version = "3.27.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aiogram";
-     repo = "aiogram";
-     tag = "v${version}";
--    hash = "sha256-zhI84vLvL9enC5SGeK5u7OnFDxvlZDNkZ3MyVMFZTSU=";
-+    hash = "sha256-asMTUfC2hRL8vSmv+q86kKzVNFrT5Nk9pGkSjrFsMuo=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
