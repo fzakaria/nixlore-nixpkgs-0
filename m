@@ -1,19 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pgmpy: 1.0.0-unstable-2025-12-20 -> 1.1.0
-Date: Sun, 05 Apr 2026 16:33:01 +0000
-Message-ID: <498447.r4059629485@nixpkgs.nixlore.dev>
-In-Reply-To: <498447@nixpkgs.nixlore.dev>
-References: <498447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xephem: 4.2.0 -> 4.3.0, fix build, move icon to spec-compliant location
+Date: Mon, 06 Apr 2026 02:58:23 +0000
+Message-ID: <498408.rc3037760546@nixpkgs.nixlore.dev>
+In-Reply-To: <498408.patch.c5ee05029bcc@nixpkgs.nixlore.dev>
+References: <498408@nixpkgs.nixlore.dev> <498408.patch.c5ee05029bcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498447#pullrequestreview-4059629485
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498408#discussion_r3037760546
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xe/xephem/package.nix b/pkgs/by-name/xe/xephem/package.nix
+> @@ -53,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      substituteInPlace xephem.c splash.c --replace-fail '/etc/XEphem' '${placeholder "out"}/etc/XEphem'
+>    '';
+>  
+> +  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+> +
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```suggestion
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+  enableParallelBuilding = true;
+
+```
