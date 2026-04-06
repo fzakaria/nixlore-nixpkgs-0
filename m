@@ -1,91 +1,48 @@
-From: "Yiheng He" <yiheng.he@proton.me>
+From: "nishithkhanna" <nishithkhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ankiAddons.anki-contanki: init at 1.0
-Date: Mon, 06 Apr 2026 14:37:57 +0000
-Message-ID: <507286.patch.37bbf44fbebc@nixpkgs.nixlore.dev>
-In-Reply-To: <507286@nixpkgs.nixlore.dev>
-References: <507286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actual-server: 26.3.0 -> 26.4.0
+Date: Mon, 06 Apr 2026 14:38:41 +0000
+Message-ID: <507287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286/commits/37bbf44fbebcafd445dbb4f04e68277361a3fe12
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507287
+X-GitHub-Login: nishithkhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../an/anki/addons/anki-contanki/config.patch | 13 ++++++++
- .../an/anki/addons/anki-contanki/default.nix  | 31 +++++++++++++++++++
- pkgs/by-name/an/anki/addons/default.nix       |  2 ++
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/an/anki/addons/anki-contanki/config.patch
- create mode 100644 pkgs/by-name/an/anki/addons/anki-contanki/default.nix
+Release notes - https://actualbudget.org/blog/release-26.4.0/
 
-diff --git a/pkgs/by-name/an/anki/addons/anki-contanki/config.patch b/pkgs/by-name/an/anki/addons/anki-contanki/config.patch
-new file mode 100644
-index 000000000000..ef3ec977a41d
---- /dev/null
-+++ b/pkgs/by-name/an/anki/addons/anki-contanki/config.patch
-@@ -0,0 +1,13 @@
-+diff --git i/contanki/funcs.py w/contanki/funcs.py
-+index ad54c72..7fb0a2c 100644
-+--- i/contanki/funcs.py
-++++ w/contanki/funcs.py
-+@@ -72,7 +72,7 @@ def get_config() -> dict:
-+     else:
-+         config.update(loaded_config)
-+ 
-+-    mw.addonManager.writeConfig(__name__, config)
-++    # mw.addonManager.writeConfig(__name__, config)
-+     return config
-+ 
-+ 
-diff --git a/pkgs/by-name/an/anki/addons/anki-contanki/default.nix b/pkgs/by-name/an/anki/addons/anki-contanki/default.nix
-new file mode 100644
-index 000000000000..acb5c71dd952
---- /dev/null
-+++ b/pkgs/by-name/an/anki/addons/anki-contanki/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  anki-utils,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+anki-utils.buildAnkiAddon (finalAttrs: {
-+  pname = "anki-contanki";
-+  version = "1.0";
-+  src = fetchFromGitHub {
-+    owner = "roxgib";
-+    repo = "anki-contanki";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-a8EbCQVuxJv04RVtiGUz5ypRdqFUIqK8Uqz5Zf0XkqI=";
-+  };
-+  patches = [ ./config.patch ];
-+  patchFlags = [
-+    "-p1"
-+    "-d"
-+    ".."
-+  ];
-+  sourceRoot = "${finalAttrs.src.name}/contanki";
-+  passthru.updateScript = nix-update-script { };
-+  meta = {
-+    description = "An add-on for Anki which allows users to control Anki using a gamepad or other controller device.";
-+    homepage = "https://github.com/roxgib/anki-contanki";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ hey2022 ];
-+  };
-+})
-diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
-index 7aadfabde19d..47cefd637a8b 100644
---- a/pkgs/by-name/an/anki/addons/default.nix
-+++ b/pkgs/by-name/an/anki/addons/default.nix
-@@ -8,6 +8,8 @@
- 
-   anki-connect = callPackage ./anki-connect { };
- 
-+  anki-contanki = callPackage ./anki-contanki { };
-+
-   anki-quizlet-importer-extended = callPackage ./anki-quizlet-importer-extended { };
- 
-   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507287
+base-commit: 9fbdd71af3bff567a9fed8537f68527953c44779
