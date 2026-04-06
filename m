@@ -1,50 +1,39 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-25.11] util-linux: 2.41.3 -> 2.41.4
-Date: Mon, 06 Apr 2026 07:27:14 +0000
-Message-ID: <507199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] util-linux: add in-tree comments for patches
+Date: Mon, 06 Apr 2026 07:27:15 +0000
+Message-ID: <507199.patch.7773e8a80c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <507199@nixpkgs.nixlore.dev>
+References: <507199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507199/commits/7773e8a80c3aa32aa3db20039a514c158f468644
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pick up the patch from #507036 as well as two other commits that it depended on.
+Adds in-tree comments for all patches, to better comply with the style
+guide.
 
-See #507117 for the staging pr.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9754f5e62e2f9f990f3564f48918e0f2989f7976)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507199
-base-commit: a6c24f232dfa43e4f2980d3403b6aa758953fc77
+ pkgs/by-name/ut/util-linux/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 0b1cb579bfd3..0cb22af94bd6 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -48,7 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # Search $PATH for the shutdown binary instead of hard-coding /sbin/shutdown,
++    # which isn't valid on NixOS (and a compatibility link on most other modern
++    # distros anyway).
+     ./rtcwake-search-PATH-for-shutdown.patch
++    # bits: only build when cpu_set_t is available
++    # Otherwise, the build fails on macOS
+     (fetchurl {
+       name = "bits-only-build-when-cpu_set_t-is-available.patch";
+       url = "https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/raw";
