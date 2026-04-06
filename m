@@ -1,41 +1,15 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rgx: enable PCRE2 engine
-Date: Mon, 06 Apr 2026 19:51:12 +0000
-Message-ID: <507358.patch.5de195f1878f@nixpkgs.nixlore.dev>
-In-Reply-To: <507358@nixpkgs.nixlore.dev>
-References: <507358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic{,-core}: 2.12.5 -> 2.13.0b3, repo move
+Date: Mon, 06 Apr 2026 19:52:10 +0000
+Message-ID: <507357.closed.1775505130@nixpkgs.nixlore.dev>
+In-Reply-To: <507357@nixpkgs.nixlore.dev>
+References: <507357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507358/commits/5de195f1878f51ba475d4f2ee2ab868a6410d354
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rg/rgx/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
-index fbb0df0aee7f..d8802bd82d9b 100644
---- a/pkgs/by-name/rg/rgx/package.nix
-+++ b/pkgs/by-name/rg/rgx/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  pcre2,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-hTR4eZKUOxvib5lAV/l76GZQPQ6s+Hgl3DT2kaGlaGg=";
- 
-+  buildInputs = [ pcre2 ];
-+
-+  buildFeatures = [ "pcre2-engine" ];
-+
-   meta = {
-     homepage = "https://github.com/brevity1swos/rgx";
-     description = "Terminal regex tester with real-time matching and multi-engine support";
+Closed without merging.
