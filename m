@@ -1,17 +1,31 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "FlorianFreudiger" <FlorianFreudiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Mon, 06 Apr 2026 20:13:08 +0000
-Message-ID: <494583.c4194735499@nixpkgs.nixlore.dev>
-In-Reply-To: <494583@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/kopia: init module
+Date: Mon, 06 Apr 2026 21:24:31 +0000
+Message-ID: <494870.rc3041777270@nixpkgs.nixlore.dev>
+In-Reply-To: <494870.rc3040581145@nixpkgs.nixlore.dev>
+References: <494870@nixpkgs.nixlore.dev> <494870.rc3040581145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#issuecomment-4194735499
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3041777270
+X-GitHub-Login: FlorianFreudiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Based on https://github.com/ceph/ceph/blob/489fcd2a2b26616f5b401fac55b4b2be21f2525f/systemd/CMakeLists.txt#L9-L10, it should be `lib.cmakeOptionType "path" "SYSTEMD_SYSTEM_UNIT_DIR" "${placeholder "out"}/lib/systemd/system"`. Does that not work?
+> diff --git a/nixos/modules/services/backup/kopia/repository-service.nix b/nixos/modules/services/backup/kopia/repository-service.nix
+> @@ -0,0 +1,649 @@
+> [...]
+> +        description = ''
+> +          WebDAV server URL.
+> +          Mutually exclusive with {option}`urlFile`.
+> +        '';
+> +        example = "https://webdav.example.com/backup";
+> +      };
+> +
+> +      urlFile = lib.mkOption {
 
-Yes. It fails with all of *string*, *path*, and *filepath*.
+User of this module here.
+I would prefer if the `urlFile` option would be kept as I do not want to expose where exactly or on which provider I store my backups.
+
+Additionally, while in my case I do not care about the username being exposed, keeping the `usernameFile` option available might be worth it too.
+For example when the username contains private info like full name or email (as could be the case when accessing certain WebDAV cloud-storage providers)
