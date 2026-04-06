@@ -1,27 +1,27 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
-Date: Mon, 06 Apr 2026 15:52:58 +0000
-Message-ID: <506976.rc3040316025@nixpkgs.nixlore.dev>
-In-Reply-To: <506976.rc3039503918@nixpkgs.nixlore.dev>
-References: <506976@nixpkgs.nixlore.dev> <506976.rc3039503918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-02-14 -> 0-unstable-2026-04-04
+Date: Mon, 06 Apr 2026 16:01:02 +0000
+Message-ID: <506687.rc3040348326@nixpkgs.nixlore.dev>
+In-Reply-To: <506687.patch.1c8c37471b48@nixpkgs.nixlore.dev>
+References: <506687@nixpkgs.nixlore.dev> <506687.patch.1c8c37471b48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r3040316025
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506687#discussion_r3040348326
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gradient/default.nix b/nixos/modules/services/continuous-integration/gradient/default.nix
-> @@ -0,0 +1,411 @@
+> diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+> @@ -36,18 +40,27 @@
 > [...]
-> +        description = "Database encryption password file.";
-> +        type = lib.types.path;
-> +      };
-> +
-> +      databaseUrl = lib.mkOption {
-> +        description = "URL of the database to use.";
-> +        type = lib.types.str;
-> +        default = "postgresql://localhost/gradient?host=/run/postgresql";
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-5CB5mRdmvsmTmy3PGKhCx3NZm7Et2cIwIg9vF2wA7xE=";
+>    };
+>  
+>    postPatch = ''
+>      sed -i '/iconutil/d' UI/CMakeLists.txt
+>  
+> +    # Can be removed when https://github.com/NixOS/nixpkgs/pull/500489 is merged.
 
-i don't get what you mean?
+it's merged
