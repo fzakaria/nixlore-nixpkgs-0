@@ -1,21 +1,17 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 9.7.1 -> 9.8.0
-Date: Mon, 06 Apr 2026 15:27:56 +0000
-Message-ID: <498606.c4193143809@nixpkgs.nixlore.dev>
-In-Reply-To: <498606@nixpkgs.nixlore.dev>
-References: <498606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.prometrix: 0.1.18-unstable-2024-04-30 -> 0.2.9-unstable-2026-03-01; krr: 1.7.1 -> 1.28.0
+Date: Mon, 06 Apr 2026 16:22:14 +0000
+Message-ID: <498992.r4063084546@nixpkgs.nixlore.dev>
+In-Reply-To: <498992@nixpkgs.nixlore.dev>
+References: <498992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498606#issuecomment-4193143809
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498992#pullrequestreview-4063084546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We'll need it before ZHF anyway, right?
-> 
-> Why?
+Approved.
 
-Well, I thought it was better to break things before this period, when you're supposed to *fix* things. Also, during ZHF, people may be more proactive to fix other dependant projects. Also I think it'd be nice to have it in NixOS 26.05.
-
-None of those are really deal-breakers though, because I guess we can still backport later.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
