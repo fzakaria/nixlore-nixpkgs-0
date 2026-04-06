@@ -1,26 +1,29 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] unifi: mark vulnerable
-Date: Sun, 05 Apr 2026 23:36:43 +0000
-Message-ID: <501798.rc3037497646@nixpkgs.nixlore.dev>
-In-Reply-To: <501798.patch.e1d4673b29e3@nixpkgs.nixlore.dev>
-References: <501798@nixpkgs.nixlore.dev> <501798.patch.e1d4673b29e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyads: fix build failure; 3.5.1 -> 3.5.2
+Date: Mon, 06 Apr 2026 02:46:31 +0000
+Message-ID: <501815.rc3037740820@nixpkgs.nixlore.dev>
+In-Reply-To: <501815.patch.f7c53d4d6d82@nixpkgs.nixlore.dev>
+References: <501815@nixpkgs.nixlore.dev> <501815.patch.f7c53d4d6d82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501798#discussion_r3037497646
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501815#discussion_r3037740820
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-> @@ -42,6 +42,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      homepage = "https://www.ui.com";
->      description = "Controller for Ubiquiti UniFi access points";
->      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-> +    knownVulnerabilities = [
-> +      "The following vulnerabilities are fixed in version 9.0.118 and 10.1.89:"
-> +      "CVE-2026-22557 (CVSSv3.1 10.0/Critical)"
-> +      "CVE-2026-22558 (CVSSv3.1 7.7/High)"
-> +      "Version 10.1.89 is packaged in Nixpkgs' unstable branch, and contains some breaking changes compared to this version."
+> diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
+> @@ -9,27 +10,39 @@
+> [...]
+> +        'return sys.platform.startswith("linux") or sys.platform.startswith("darwin")' \
+> +        'return False'
+> +
+> +    # Load adslib from nix store instead of searching sys.path
+> +    substituteInPlace src/pyads/pyads_ex.py \
+> +      --replace-fail \
+> +        'ctypes.CDLL(adslib_path)' \
+> +        'ctypes.CDLL("${adslib}/lib/adslib.so")'
 
-It would be nice to have any hints or breadcrumbs about *what* breaking changes I must immediately deal with.
+```suggestion
+        'ctypes.CDLL("${lib.getLib adslib}/lib/adslib.so")'
+```
