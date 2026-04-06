@@ -1,15 +1,62 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "m-bou" <m-bou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prrte,pmix: 3.0.13 -> 4.1.0, 5.0.10 -> 6.1.0
-Date: Mon, 06 Apr 2026 10:27:45 +0000
-Message-ID: <506779.merged.1775471265@nixpkgs.nixlore.dev>
-In-Reply-To: <506779@nixpkgs.nixlore.dev>
-References: <506779@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: 2.1.88 returns error 404
+Date: Mon, 06 Apr 2026 11:27:24 +0000
+Message-ID: <507045.c4191973649@nixpkgs.nixlore.dev>
+In-Reply-To: <507045@nixpkgs.nixlore.dev>
+References: <507045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506779
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507045#issuecomment-4191973649
+X-GitHub-Login: m-bou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1214688b6d26cf0bc44a69cac463e69be4e2852a.
+Indeed, I use to base my packages on **nixos-unstable**. My workaround was to only import claude-code from **nixpkgs-unstable** .
+
+Here is my flake configuration.
+
+### flake.nix
+```
+  inputs = {
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+  };
+
+outputs =
+    inputs@{
+      <your-inputs>
+    }:
+    {
+      nixosConfigurations.<your-user> = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; }; # This passes all inputs to modules
+        modules = [
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            ...
+          }
+        ];
+      };
+
+```
+### home.nix
+```
+{ pkgs, inputs, ... }:
+let
+  unstablePkgs = import inputs.nixpkgs-unstable {
+    system = pkgs.system;
+    config.allowUnfree = true;
+  };
+in
+{
+  home.packages = with pkgs; [
+    unstablePkgs.claude-code
+  ];
+
+  programs.claude-code = {
+    enable = true;
+    package = unstablePkgs.claude-code;
+  };
+}
+
+```
