@@ -1,46 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 06 Apr 2026 19:58:33 +0000
-Message-ID: <507362.patch.a0ee4e7cc019@nixpkgs.nixlore.dev>
-In-Reply-To: <507362@nixpkgs.nixlore.dev>
-References: <507362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cgit: migrate to by-name, switch to hash
+Date: Mon, 06 Apr 2026 19:58:41 +0000
+Message-ID: <507324.rc3041400705@nixpkgs.nixlore.dev>
+In-Reply-To: <507324.patch.ead688b1cf23@nixpkgs.nixlore.dev>
+References: <507324@nixpkgs.nixlore.dev> <507324.patch.ead688b1cf23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507362/commits/a0ee4e7cc0194e516219a215b7e8f021ef107787
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507324#discussion_r3041400705
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cg/cgit/package.nix b/pkgs/by-name/cg/cgit/package.nix
+> @@ -29,15 +29,15 @@ stdenv.mkDerivation {
+>  
+>    src = fetchurl {
+>      url = "https://git.zx2c4.com/cgit/snapshot/cgit-1.2.3.tar.xz";
+> -    sha256 = "193d990ym10qlslk0p8mjwp2j6rhqa7fq0y1iff65lvbyv914pss";
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 29f5be17af91..e9fd10dbf1de 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -41,6 +41,7 @@
-     "description": "Maintenance of https://bazel.build/ and related packages",
-     "id": 5468470,
-     "maintainers": {
-+      "Profpatsch": 3153638
-     },
-     "members": {
-       "aherrmann": 732652,
-@@ -128,7 +129,6 @@
-       "HeitorAugustoLN": 44377258,
-       "Pandapip1": 45835846,
-       "a-kenji": 65275785,
--      "ahoneybun": 4884946,
-       "drakon64": 6444703,
-       "michaelBelsanti": 62124625,
-       "thefossguy": 44400303
-@@ -213,7 +213,6 @@
-       "fulsomenko": 14945057,
-       "gador": 1883533,
-       "griff": 4368,
--      "groodt": 343415,
-       "gshpychka": 23005347,
-       "hexagonal-sun": 222664,
-       "heywoodlh": 18178614,
+Upstream publishes sha256 hashes in base16 format, so it's useful to be able to directly use them here (and textually compare). This feature is not deprecated, so it's fine to keep using it.
