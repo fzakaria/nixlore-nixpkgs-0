@@ -1,45 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 13.0.0 -> 15.0.0
+Subject: Re: kdePackages.kdenlive: built-in ML Speech-To-Text and Object detection plugins currently broken
 Date: Mon, 06 Apr 2026 17:40:17 +0000
-Message-ID: <507326.c4193920286@nixpkgs.nixlore.dev>
-In-Reply-To: <507326@nixpkgs.nixlore.dev>
-References: <507326@nixpkgs.nixlore.dev>
+Message-ID: <507330.c4193920277@nixpkgs.nixlore.dev>
+In-Reply-To: <507330@nixpkgs.nixlore.dev>
+References: <507330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507326#issuecomment-4193920286
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507330#issuecomment-4193920277
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 507326`
-Commit: [`806eaaaa58cf3cb563f6a34f15c222d2c47959aa`](https://github.com/NixOS/nixpkgs/commit/806eaaaa58cf3cb563f6a34f15c222d2c47959aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/806eaaaa58cf3cb563f6a34f15c222d2c47959aa..pull/507326/head))
-Merge: [`17367a956c0e364665a87132acdcfe3cf6fd096f`](https://github.com/NixOS/nixpkgs/commit/17367a956c0e364665a87132acdcfe3cf6fd096f)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24042521036
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copyq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copyq
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Yeah, that needs a significant rework to make it so it doesn't `pip install` things. I don't have spare capacity for that, but feel free to investigate if you're interested.
