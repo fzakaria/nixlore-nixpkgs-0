@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yus314" <Yus314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
-Date: Mon, 06 Apr 2026 22:39:13 +0000
-Message-ID: <504588.rc3042038392@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 23:08:54 +0000
+Message-ID: <504588.rc3042119562@nixpkgs.nixlore.dev>
 In-Reply-To: <504588.rc3005797388@nixpkgs.nixlore.dev>
 References: <504588@nixpkgs.nixlore.dev> <504588.rc3005797388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3042038392
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3042119562
+X-GitHub-Login: Yus314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/Yus314/kasane/releases/tag/v${finalAttrs.version}";
 > +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Not fixed yet
+Removed in a6bf2d5. `buildRustPackage` intersects `meta.platforms` with `rustc.targetPlatforms` by default, so the explicit list was redundant.
