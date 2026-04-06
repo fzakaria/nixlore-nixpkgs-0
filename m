@@ -1,46 +1,66 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigtool: fix build with GCC on Linux
-Date: Mon, 06 Apr 2026 00:06:29 +0000
-Message-ID: <507114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigtool: fix build with GCC on Linux
+Date: Mon, 06 Apr 2026 00:06:30 +0000
+Message-ID: <507114.patch.6537fb0a2380@nixpkgs.nixlore.dev>
+In-Reply-To: <507114@nixpkgs.nixlore.dev>
+References: <507114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507114/commits/6537fb0a23806c79f6eecf920e9aae485202314b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507114
-base-commit: 9b331020db372991031cf444272aca65c0a643f5
+ .../sigtool/0001-fix-build-with-gcc.patch     | 24 +++++++++++++++++++
+ pkgs/os-specific/darwin/sigtool/default.nix   |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
+
+diff --git a/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch b/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
+new file mode 100644
+index 000000000000..dfebbdfb566e
+--- /dev/null
++++ b/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
+@@ -0,0 +1,24 @@
++From b18ae56b1bee86808d40f89900f999e835a7e1e9 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 13 Feb 2026 19:05:02 -0500
++Subject: [PATCH] fix-build-with-gcc
++
++---
++ emit.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/emit.h b/emit.h
++index 340f314..a8a6d3b 100644
++--- a/emit.h
+++++ b/emit.h
++@@ -6,6 +6,7 @@
++ #include <memory>
++ #include <arpa/inet.h>
++ #include <cmath>
+++#include <cstdint>
++ 
++ namespace SigTool {
++ 
++-- 
++2.51.2
++
+diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
+index 226956ba1cdd..d565bd4fb8c8 100644
+--- a/pkgs/os-specific/darwin/sigtool/default.nix
++++ b/pkgs/os-specific/darwin/sigtool/default.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-K3VSFaqcZEomF7kROJz+AwxdW1MmxxEFDaRnWnzcw54=";
+   };
+ 
++  patches = [
++    # Fix missing `UINT64_C` when building with GCC on Linux
++    ./0001-fix-build-with-gcc.patch
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+ 
