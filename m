@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.15.0 -> 1.16.1
-Date: Mon, 06 Apr 2026 05:58:36 +0000
-Message-ID: <507089.c4190589469@nixpkgs.nixlore.dev>
-In-Reply-To: <507089@nixpkgs.nixlore.dev>
-References: <507089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acli: 1.3.14-stable -> 1.3.17-stable
+Date: Mon, 06 Apr 2026 05:58:37 +0000
+Message-ID: <507122.c4190589507@nixpkgs.nixlore.dev>
+In-Reply-To: <507122@nixpkgs.nixlore.dev>
+References: <507122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507089#issuecomment-4190589469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507122#issuecomment-4190589507
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
