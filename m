@@ -1,15 +1,19 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "favonia" <favonia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {python3Packages.,}catboost: 1.2.7 -> 1.2.10
-Date: Mon, 06 Apr 2026 13:24:51 +0000
-Message-ID: <505428.c4192487394@nixpkgs.nixlore.dev>
-In-Reply-To: <505428@nixpkgs.nixlore.dev>
-References: <505428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cloudflare-ddns: package new options and update assertions
+Date: Mon, 06 Apr 2026 13:38:57 +0000
+Message-ID: <505505.c4192550783@nixpkgs.nixlore.dev>
+In-Reply-To: <505505@nixpkgs.nixlore.dev>
+References: <505505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505428#issuecomment-4192487394
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505505#issuecomment-4192550783
+X-GitHub-Login: favonia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium is there any chance this can be merged?
+@MiniHarinn I have force-pushed the changes with a detailed commit message explaining them. I am also not using Nix myself yet, so I may still be missing some Nixpkgs conventions. I have two questions:
+
+1. The current handling of `credentialsFile` (pointing to an environment file containing `CLOUDFLARE_API_TOKEN=X`) is functional, but I think a better interface would be to use `CLOUDFLARE_API_TOKEN_FILE` instead, pointing to a file containing just the token. The current approach works, but I feel that allowing arbitrary environment variables in that file is a bit too permissive. On the other hand, changing it now would be a breaking change.
+
+2. The environment variables `IP4_PROVIDER` and `IP6_PROVIDER` are currently mapped to `providers.ipv4` and `providers.ipv6`, and I am still not sure when I should follow that kind of more structured mapping. None of the new options I added use that kind of structure. Is that the style people would expect me to follow for similar options as well?
