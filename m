@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radcli: 1.4.0 -> 1.5.0
-Date: Mon, 06 Apr 2026 12:11:26 +0000
-Message-ID: <507222.r4061879034@nixpkgs.nixlore.dev>
-In-Reply-To: <507222@nixpkgs.nixlore.dev>
-References: <507222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/rspamd: drop
+Date: Mon, 06 Apr 2026 12:11:34 +0000
+Message-ID: <507069.merged.1775477494@nixpkgs.nixlore.dev>
+In-Reply-To: <507069@nixpkgs.nixlore.dev>
+References: <507069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507222#pullrequestreview-4061879034
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507069
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 84fb1544d76583bd34a52724bf97660e36df6d52.
