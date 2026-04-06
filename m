@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai: 1.11.0 -> 1.13.0
-Date: Mon, 06 Apr 2026 15:47:18 +0000
-Message-ID: <507302.patch.77f9cbb55cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <507302@nixpkgs.nixlore.dev>
-References: <507302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: migrate to by-name
+Date: Mon, 06 Apr 2026 15:47:29 +0000
+Message-ID: <507136.rc3040294256@nixpkgs.nixlore.dev>
+In-Reply-To: <507136.patch.aa5028110f34@nixpkgs.nixlore.dev>
+References: <507136@nixpkgs.nixlore.dev> <507136.patch.aa5028110f34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507302/commits/77f9cbb55cf19d80fa20df9ab2a148382b7f4158
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507136#discussion_r3040294256
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crewAIInc/crewAI/compare/1.11.0...1.13.0
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12379,7 +12377,33 @@ with pkgs;
+> [...]
+> +      ''
+> +        mkdir -p $out/lib
+> +        mkdir -p $out/include
+> +        ${ghcName} ${src} -staticlib -outputdir . -o $out/lib/${name}.a -stubdir $out/include
+> +        for file in ${ghc}/lib/${ghcName}-${ghc.version}/include/*; do
+> +          ln -sv $file $out/include
+> +        done
+> +      '';
 
-Changelog: https://github.com/crewAIInc/crewAI/releases/tag/1.13.0
----
- pkgs/development/python-modules/crewai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 52031bac1414..53030b0495cc 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -54,14 +54,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.11.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crewAIInc";
-     repo = "crewAI";
-     tag = finalAttrs.version;
--    hash = "sha256-i2UBgni0XRRBijidLVvSDUljnXwgGy52L8bc5WJkV64=";
-+    hash = "sha256-IKtfwM9xOMNs993ggT1EejjWKixWEjDMFUuq+RXXvfQ=";
-   };
- 
-   postPatch = ''
+This change is a little mystifying to me.
