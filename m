@@ -1,12 +1,12 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add motd files and directories options
-Date: Mon, 06 Apr 2026 07:29:17 +0000
-Message-ID: <501536.rc3038383984@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 07:34:58 +0000
+Message-ID: <501536.rc3038401647@nixpkgs.nixlore.dev>
 In-Reply-To: <501536.rc3029191389@nixpkgs.nixlore.dev>
 References: <501536@nixpkgs.nixlore.dev> <501536.rc3029191389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501536#discussion_r3038383984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501536#discussion_r3038401647
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    security.pam.services.sshd.motd.enable = lib.mkIf cfg.enableMotdInSSHD true;
 >      users.motdFile = lib.mkIf cfg.enableMotdInSSHD "/var/lib/rust-motd/motd";
 
-Well, that and it sets it as the motd file everywhere, since rust-motd is supposed to be the "owner" of the motd (i.e. render it entirely and not as a dropin file). It could also work by symlinking it to /etc/motd, on one hand that would make more sense since a lot of programs (e.g. sshd built-in motd functionality) read /etc/motd by default, on the other hand setting motdFile produces a better error message when the user sets their own motdFile, that there is a conflicting definition of that option, instead of a conflicting definition of the /etc/motd symlink.
+Actually I'm not sure why it uses motdFile here, since it only uses it when it's configured to show the motd in sshd. When that option is not enabled, I can't see anywhere how it shows the motd on the tty, maybe it's supposed to require manual setup. I am not sure, when I was updating this module I was just updating for the new-style `motd.enable` option.
