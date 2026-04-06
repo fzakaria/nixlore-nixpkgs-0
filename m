@@ -1,50 +1,83 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mattermost: fix override for mattermostLatest and mmctl
-Date: Mon, 06 Apr 2026 02:08:35 +0000
-Message-ID: <507143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mattermost: fix override for mattermostLatest
+Date: Mon, 06 Apr 2026 02:08:36 +0000
+Message-ID: <507143.patch.24773d4f5542@nixpkgs.nixlore.dev>
+In-Reply-To: <507143@nixpkgs.nixlore.dev>
+References: <507143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507143/commits/24773d4f5542e8600df67ca47eec1e354895685d
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes .override on mattermostLatest and mmctl.
-
-Backport for update script reasons.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507143
-base-commit: 48aeb0197ac4545215f7f9a205f01afe72f8d309
+ pkgs/by-name/ma/mattermost/package.nix       |  1 +
+ pkgs/by-name/ma/mattermostLatest/package.nix | 44 +++++++++++---------
+ 2 files changed, 25 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index e836dfdfdedd..9eea16f3504a 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -28,6 +28,7 @@
+       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
+     '';
+   },
++  ...
+ }:
+ 
+ let
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index 33facbda2518..138b7df0cfdf 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -1,23 +1,27 @@
+ {
+   mattermost,
+-}:
++  ...
++}@args:
+ 
+-mattermost.override {
+-  versionInfo = {
+-    # Latest, non-RC releases only.
+-    # If the latest is an ESR (Extended Support Release),
+-    # duplicate it here to facilitate the update script.
+-    # See https://docs.mattermost.com/about/mattermost-server-releases.html
+-    # and make sure the version regex is up to date here.
+-    # Ensure you also check ../mattermost/package.nix for ESR releases.
+-    regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
+-    version = "11.5.1";
+-    srcHash = "sha256-3ij6JYGectkAYc2z6caD3L0NUP1UJJ6QaR2qLcTWXoI=";
+-    vendorHash = "sha256-ao8jWfrzMTs9JJokaGH0kuoZ0d3VnIDGc5uDN2hCrhk=";
+-    npmDepsHash = "sha256-r7iq1pCAJjFyspZBdeNWe00W7A3l73PGC6rrsZ7O6Uw=";
+-    lockfileOverlay = ''
+-      unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
+-    '';
+-    autoUpdate = ./package.nix;
+-  };
+-}
++mattermost.override (
++  {
++    versionInfo = {
++      # Latest, non-RC releases only.
++      # If the latest is an ESR (Extended Support Release),
++      # duplicate it here to facilitate the update script.
++      # See https://docs.mattermost.com/about/mattermost-server-releases.html
++      # and make sure the version regex is up to date here.
++      # Ensure you also check ../mattermost/package.nix for ESR releases.
++      regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
++      version = "11.5.1";
++      srcHash = "sha256-3ij6JYGectkAYc2z6caD3L0NUP1UJJ6QaR2qLcTWXoI=";
++      vendorHash = "sha256-ao8jWfrzMTs9JJokaGH0kuoZ0d3VnIDGc5uDN2hCrhk=";
++      npmDepsHash = "sha256-r7iq1pCAJjFyspZBdeNWe00W7A3l73PGC6rrsZ7O6Uw=";
++      lockfileOverlay = ''
++        unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
++      '';
++      autoUpdate = ./package.nix;
++    };
++  }
++  // args
++)
