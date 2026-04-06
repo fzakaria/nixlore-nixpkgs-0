@@ -1,8 +1,8 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Mon, 06 Apr 2026 19:39:58 +0000
-Message-ID: <489526.closed.1775504398@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 19:40:06 +0000
+Message-ID: <489526.reopened.1775504406@nixpkgs.nixlore.dev>
 In-Reply-To: <489526@nixpkgs.nixlore.dev>
 References: <489526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
