@@ -1,44 +1,27 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalk: fix build with gcc15
-Date: Mon, 06 Apr 2026 08:23:46 +0000
-Message-ID: <507204.patch.3aba7a6c557b@nixpkgs.nixlore.dev>
-In-Reply-To: <507204@nixpkgs.nixlore.dev>
-References: <507204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pot: cleanup, fix
+Date: Mon, 06 Apr 2026 08:24:30 +0000
+Message-ID: <507101.rc3038561836@nixpkgs.nixlore.dev>
+In-Reply-To: <507101.patch.1ed63ae89755@nixpkgs.nixlore.dev>
+References: <507101@nixpkgs.nixlore.dev> <507101.patch.1ed63ae89755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507204/commits/3aba7a6c557b2a42ad8674c5b33d796c634ba9e3
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507101#discussion_r3038561836
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firewalk/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/python-modules/pot/default.nix b/pkgs/development/python-modules/pot/default.nix
+> @@ -1,40 +1,63 @@
+> [...]
+> -    tag = version;
+> +    tag = finalAttrs.version;
+>      hash = "sha256-db4fKXqvg9DEmbI/RTQWcOdw+3ccPk74ME0VDsXZlsQ=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace setup.cfg \
+> +      --replace " --durations=20" "" \
 
-diff --git a/pkgs/by-name/fi/firewalk/package.nix b/pkgs/by-name/fi/firewalk/package.nix
-index a88e4182d81d..9d58cb894888 100644
---- a/pkgs/by-name/fi/firewalk/package.nix
-+++ b/pkgs/by-name/fi/firewalk/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   libnet,
-   libpcap,
-   libdnet,
-@@ -16,6 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-f0sHzcH3faeg7epfpWXbgaHrRWaWBKMEqLdy38+svGo=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/f/firewalk/5.0-6/debian/patches/060_fix-ftbfs-gcc-15.patch";
-+      hash = "sha256-KEYHTSnUtNIGqm/uE2ZLV79KIWmofHeKVYdfTkpm4rI=";
-+    })
-+  ];
-+
-   buildInputs = [
-     libnet
-     libpcap
+optional: `--replace-fail` , I know you just moved it
