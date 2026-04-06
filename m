@@ -1,50 +1,53 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] util-linux: 2.41.3 -> 2.42
-Date: Mon, 06 Apr 2026 00:13:22 +0000
-Message-ID: <507117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] util-linux: 2.41.3 -> 2.41.4
+Date: Mon, 06 Apr 2026 00:13:23 +0000
+Message-ID: <507117.patch.9cb7c5019565@nixpkgs.nixlore.dev>
+In-Reply-To: <507117@nixpkgs.nixlore.dev>
+References: <507117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117/commits/9cb7c50195654b80ea09a225a7c246f146462fca
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR includes ~~two~~ three commits. We'll backport 9cb7c50195654b80ea09a225a7c246f146462fca to staging-25.11.
-
-Fixes #507036.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Pick up the patch from #507036.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507117
-base-commit: 9b331020db372991031cf444272aca65c0a643f5
+ pkgs/by-name/ut/util-linux/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 95f68397d57c..9c036d6ba9dc 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -43,11 +43,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
+-  version = "2.41.3";
++  version = "2.41.4";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-MzDYc/D861VguJp9wU5PMoi72IDpaQPtm1DsK1eZ5Ys=";
++    hash = "sha256-qMITzAYEiGJgKkKy0pmzQAAfbQXEQHtUnz4DUh34Nog=";
+   };
+ 
+   patches = [
+@@ -60,12 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # see https://github.com/NixOS/nixpkgs/issues/493934
+     ./pam_lastlog2-add-lpam-to-Makemodule.am.patch
+ 
+-    # bits: only build when cpu_set_t is available
+-    # Otherwise, the build fails on macOS
+     (fetchurl {
+-      name = "bits-only-build-when-cpu_set_t-is-available.patch";
+-      url = "https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/raw";
+-      hash = "sha256-G7Cdv8636wJEjgt9am7PaDI8bpSF8sO9bFWEIiAL25A=";
++      name = "CVE-2026-3184.patch";
++      url = "https://github.com/util-linux/util-linux/commit/8b29aeb081e297e48c4c1ac53d88ae07e1331984.patch";
++      hash = "sha256-bCITNB/k3CPcAYK4BXYFr1RWOsQ09PpgQw16SDZJES4=";
+     })
+   ];
+ 
