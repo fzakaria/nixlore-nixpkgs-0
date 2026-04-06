@@ -1,15 +1,24 @@
-From: "MaddyGuthridge" <MaddyGuthridge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: Fix icon in GNOME dash.
-Date: Mon, 06 Apr 2026 16:28:12 +0000
-Message-ID: <507248.c4193472896@nixpkgs.nixlore.dev>
-In-Reply-To: <507248@nixpkgs.nixlore.dev>
-References: <507248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qbz: init at 1.2.2
+Date: Mon, 06 Apr 2026 16:28:13 +0000
+Message-ID: <507311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507248#issuecomment-4193472896
-X-GitHub-Login: MaddyGuthridge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to merge this (even though it doesn't seem to be working in my tests), my PR (created before this one) should pass linting: #507224
+Bot-based backport to `release-25.11`, triggered by a label in #498106.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507311
+base-commit: eccaada7c9f48e9ab1afd7611e67c6a192c890e5
