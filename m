@@ -1,15 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: playwright-driver.browsers: Chromium and WebKit are broken
-Date: Mon, 06 Apr 2026 23:06:40 +0000
-Message-ID: <507112.c4195486533@nixpkgs.nixlore.dev>
-In-Reply-To: <507112@nixpkgs.nixlore.dev>
-References: <507112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.7.0 -> 0.8.0
+Date: Mon, 06 Apr 2026 23:06:41 +0000
+Message-ID: <507379.rc3042114346@nixpkgs.nixlore.dev>
+In-Reply-To: <507379.patch.599f2b281727@nixpkgs.nixlore.dev>
+References: <507379@nixpkgs.nixlore.dev> <507379.patch.599f2b281727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507112#issuecomment-4195486533
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379#discussion_r3042114346
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay the real culprit is this: https://issues.chromium.org/issues/443000819
+> diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+> @@ -77,14 +77,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ];
+>  
+>    env = {
+>      CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+>    }
+>    // lib.optionalAttrs selinuxSupport {
+> -    SELINUX_INCLUDE_DIR = "${libselinux.dev}/include";
+> +    SELINUX_INCLUDE_DIR = "${lib.getDev libselinux}/include";
+
+getInclude?
