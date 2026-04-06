@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperpyyaml: unbreak
-Date: Sun, 05 Apr 2026 23:39:11 +0000
-Message-ID: <501624.c4189731035@nixpkgs.nixlore.dev>
-In-Reply-To: <501624@nixpkgs.nixlore.dev>
-References: <501624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.33.2 -> 2.34.24
+Date: Mon, 06 Apr 2026 00:22:46 +0000
+Message-ID: <501614.rc3037540997@nixpkgs.nixlore.dev>
+In-Reply-To: <501614.patch.208fa7a5d344@nixpkgs.nixlore.dev>
+References: <501614@nixpkgs.nixlore.dev> <501614.patch.208fa7a5d344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501624#issuecomment-4189731035
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501614#discussion_r3037540997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/507090
+> diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+> @@ -54,28 +54,29 @@ let
+> [...]
+>      repo = "aws-cli";
+>      tag = version;
+> -    hash = "sha256-dAtcYDdrZASrwBjQfnZ4DUR4F5WhY59/UX92QcILavs=";
+> +    hash = "sha256-PDoztQYKfH6FjdSyMQGsT8No3LB56naQ/AxTPN/dslQ=";
+>    };
+>  
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+
+Why not use the relaxDeps hook?
