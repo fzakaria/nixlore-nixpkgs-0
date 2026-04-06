@@ -1,17 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chroma: 2.22.0 -> 2.23.1; Modernize
-Date: Mon, 06 Apr 2026 14:43:29 +0000
-Message-ID: <507001.c4192868919@nixpkgs.nixlore.dev>
-In-Reply-To: <507001@nixpkgs.nixlore.dev>
-References: <507001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
+Date: Mon, 06 Apr 2026 14:43:33 +0000
+Message-ID: <506976.rc3040008136@nixpkgs.nixlore.dev>
+In-Reply-To: <506976.rc3039446496@nixpkgs.nixlore.dev>
+References: <506976@nixpkgs.nixlore.dev> <506976.rc3039446496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507001#issuecomment-4192868919
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r3040008136
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't believe that is possible while maintaining compat with r-ryantm.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2547,6 +2547,14 @@ with pkgs;
+> [...]
+>  
+> +  gradient-cli = callPackage ../development/tools/continuous-integration/gradient/cli.nix { };
+> +
+> +  gradient-frontend =
+> +    callPackage ../development/tools/continuous-integration/gradient/frontend.nix
+> +      { };
+> +
+> +  gradient-server = callPackage ../development/tools/continuous-integration/gradient/server.nix { };
 
-Ah, right, at first I thought `src.rev` would work, but it doesn’t. :(
+where do i put the common.nix?
