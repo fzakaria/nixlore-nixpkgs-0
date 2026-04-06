@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctest: 2.4.12 -> 2.5.0, clean, adopt
-Date: Mon, 06 Apr 2026 17:15:41 +0000
-Message-ID: <504075.merged.1775495741@nixpkgs.nixlore.dev>
-In-Reply-To: <504075@nixpkgs.nixlore.dev>
-References: <504075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
+Date: Mon, 06 Apr 2026 17:56:34 +0000
+Message-ID: <504293.rc3040845398@nixpkgs.nixlore.dev>
+In-Reply-To: <504293@nixpkgs.nixlore.dev>
+References: <504293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504075
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#discussion_r3040845398
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 92745f5d92dae702d9e714b6942d33d6ef962deb.
+> diff --git a/pkgs/by-name/ej/ejabberd/update.sh b/pkgs/by-name/ej/ejabberd/update.sh
+> @@ -8,7 +8,7 @@ version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+>      https://api.github.com/repos/processone/ejabberd/releases/latest | jq -e -r .tag_name)
+>  old_version=$(nix-instantiate --eval -A ejabberd.version | jq -e -r)
+>  
+> -if [[ $version == "$old_version" ]]; then
+> +if [ "$version" = "$old_version" ]; then
+
+Why do we remove bashism in a script that is always executed by bash?
