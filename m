@@ -1,15 +1,16 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "MaddyGuthridge" <MaddyGuthridge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.12.0 -> 0.12.1
-Date: Mon, 06 Apr 2026 16:15:16 +0000
-Message-ID: <507289.c4193410976@nixpkgs.nixlore.dev>
-In-Reply-To: <507289@nixpkgs.nixlore.dev>
-References: <507289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: Fix icon in GNOME dash.
+Date: Mon, 06 Apr 2026 16:16:42 +0000
+Message-ID: <507248.c4193417971@nixpkgs.nixlore.dev>
+In-Reply-To: <507248@nixpkgs.nixlore.dev>
+References: <507248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507289#issuecomment-4193410976
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507248#issuecomment-4193417971
+X-GitHub-Login: MaddyGuthridge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grug always seems to fail since the breaking changes in 0.12
+After waiting a good 30 minutes for `gh pr checkout`, I can confirm this PR doesn't work on my end either:
+https://github.com/user-attachments/assets/9eae99ff-e47d-47d4-ac8b-5659eb08d279
