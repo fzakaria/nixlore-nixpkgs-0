@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: init at 2.12
-Date: Mon, 06 Apr 2026 22:57:22 +0000
-Message-ID: <473703.rc3042090185@nixpkgs.nixlore.dev>
-In-Reply-To: <473703.rc3042050605@nixpkgs.nixlore.dev>
-References: <473703@nixpkgs.nixlore.dev> <473703.rc3042050605@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 22:59:00 +0000
+Message-ID: <473703.rc3042094515@nixpkgs.nixlore.dev>
+In-Reply-To: <473703.rc3042059912@nixpkgs.nixlore.dev>
+References: <473703@nixpkgs.nixlore.dev> <473703.rc3042059912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473703#discussion_r3042090185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473703#discussion_r3042094515
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
 > @@ -0,0 +1,272 @@
 > [...]
-> +    # Providing 10.0 and 12.0 respectively is enough as the CMake file will automatically add the
-> +    # correct compilation flags for supporting those architectures.
-> +    "10.3"
-> +    "12.1"
-> +  ] cudaCapabilities;
-> +
-> +in
-> +buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+> +    setuptools
+> +  ]
+> +  ++ optionals withJax [
+> +    flax
+> +    jax
+> +  ]
+> +  ++ optionals withPytorch [
+> +    torch
 
-This is a pattern I've seen widely across the tree. I haven't tried to do differently.
+Yes, I added a comment.
