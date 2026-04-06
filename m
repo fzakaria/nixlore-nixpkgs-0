@@ -1,17 +1,15 @@
-From: "hoptodesk" <hoptodesk@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
-Date: Mon, 06 Apr 2026 14:26:07 +0000
-Message-ID: <495142.c4192781527@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 14:30:18 +0000
+Message-ID: <495142.c4192801587@nixpkgs.nixlore.dev>
 In-Reply-To: <495142@nixpkgs.nixlore.dev>
 References: <495142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#issuecomment-4192781527
-X-GitHub-Login: hoptodesk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#issuecomment-4192801587
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about building from source?
-
-The build process involves a few steps with platform-specific native dependencies, making a fully reproducible source build non-trivial. We are packaging from the official .deb binary for now, similar to how other complex desktop applications (e.g., Discord, Slack, VS Code) are packaged in nixpkgs. We are open to exploring a source build in the future as the build toolchain matures.
+For Discord, Slack and VSCode the source code is not available. That's why they're not built from source. Platform-specific native dependencies don't sound like a challenge. If you have specific questions, please, go ahead and we'll get it built.
