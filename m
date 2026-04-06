@@ -1,96 +1,91 @@
 From: "Yiheng He" <yiheng.he@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] anki: show addon user_file writes
-Date: Mon, 06 Apr 2026 14:37:56 +0000
-Message-ID: <507286.patch.344735ba4488@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ankiAddons.anki-contanki: init at 1.0
+Date: Mon, 06 Apr 2026 14:37:57 +0000
+Message-ID: <507286.patch.37bbf44fbebc@nixpkgs.nixlore.dev>
 In-Reply-To: <507286@nixpkgs.nixlore.dev>
 References: <507286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286/commits/344735ba44884ca665871296da0aa6529b299e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286/commits/37bbf44fbebcafd445dbb4f04e68277361a3fe12
 X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anki/with-addons.nix | 56 +++++++++++++++++++++++++++-
- 1 file changed, 55 insertions(+), 1 deletion(-)
+ .../an/anki/addons/anki-contanki/config.patch | 13 ++++++++
+ .../an/anki/addons/anki-contanki/default.nix  | 31 +++++++++++++++++++
+ pkgs/by-name/an/anki/addons/default.nix       |  2 ++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/an/anki/addons/anki-contanki/config.patch
+ create mode 100644 pkgs/by-name/an/anki/addons/anki-contanki/default.nix
 
-diff --git a/pkgs/by-name/an/anki/with-addons.nix b/pkgs/by-name/an/anki/with-addons.nix
-index f86018341fb4..37bea9e71110 100644
---- a/pkgs/by-name/an/anki/with-addons.nix
-+++ b/pkgs/by-name/an/anki/with-addons.nix
-@@ -54,9 +54,15 @@ let
-       pname = "nixos";
-       version = "1.0";
-       src = writeTextDir "__init__.py" ''
-+        import builtins
-+        import io
-+        import json
-+        from pathlib import Path
-         import aqt
-         from aqt.qt import QMessageBox
--        import json
+diff --git a/pkgs/by-name/an/anki/addons/anki-contanki/config.patch b/pkgs/by-name/an/anki/addons/anki-contanki/config.patch
+new file mode 100644
+index 000000000000..ef3ec977a41d
+--- /dev/null
++++ b/pkgs/by-name/an/anki/addons/anki-contanki/config.patch
+@@ -0,0 +1,13 @@
++diff --git i/contanki/funcs.py w/contanki/funcs.py
++index ad54c72..7fb0a2c 100644
++--- i/contanki/funcs.py
+++++ w/contanki/funcs.py
++@@ -72,7 +72,7 @@ def get_config() -> dict:
++     else:
++         config.update(loaded_config)
++ 
++-    mw.addonManager.writeConfig(__name__, config)
+++    # mw.addonManager.writeConfig(__name__, config)
++     return config
++ 
++ 
+diff --git a/pkgs/by-name/an/anki/addons/anki-contanki/default.nix b/pkgs/by-name/an/anki/addons/anki-contanki/default.nix
+new file mode 100644
+index 000000000000..acb5c71dd952
+--- /dev/null
++++ b/pkgs/by-name/an/anki/addons/anki-contanki/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  anki-utils,
++  fetchFromGitHub,
++  nix-update-script,
++}:
 +
-+        ADDONS_PATH = Path(aqt.mw.addonManager.addonsFolder()).expanduser().absolute()
-+
++anki-utils.buildAnkiAddon (finalAttrs: {
++  pname = "anki-contanki";
++  version = "1.0";
++  src = fetchFromGitHub {
++    owner = "roxgib";
++    repo = "anki-contanki";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-a8EbCQVuxJv04RVtiGUz5ypRdqFUIqK8Uqz5Zf0XkqI=";
++  };
++  patches = [ ./config.patch ];
++  patchFlags = [
++    "-p1"
++    "-d"
++    ".."
++  ];
++  sourceRoot = "${finalAttrs.src.name}/contanki";
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    description = "An add-on for Anki which allows users to control Anki using a gamepad or other controller device.";
++    homepage = "https://github.com/roxgib/anki-contanki";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ hey2022 ];
++  };
++})
+diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
+index 7aadfabde19d..47cefd637a8b 100644
+--- a/pkgs/by-name/an/anki/addons/default.nix
++++ b/pkgs/by-name/an/anki/addons/default.nix
+@@ -8,6 +8,8 @@
  
-         def addons_dialog_will_show(dialog: aqt.addons.AddonsDialog) -> None:
-           dialog.setEnabled(False)
-@@ -80,8 +86,56 @@ let
-           message_box.setDetailedText(json.dumps(conf))
-           message_box.exec()
+   anki-connect = callPackage ./anki-connect { };
  
++  anki-contanki = callPackage ./anki-contanki { };
 +
-+        class _InterceptedWrite(io.StringIO):
-+          def __init__(self, path: str):
-+            super().__init__()
-+            self.path = path
-+
-+          def close(self):
-+            if self.closed:
-+              return
-+            text = self.getvalue()
-+            super().close()
-+            message_box = QMessageBox(
-+              QMessageBox.Icon.Warning,
-+              "NixOS Info",
-+              (f"An attempt was made to write to the user_file at {self.path}<br>"
-+                "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix'>"
-+                "github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix</a>"
-+                " for how to configure add-ons managed by NixOS."
-+              ),
-+            )
-+            message_box.setDetailedText(text)
-+            message_box.exec()
-+
-+
-+        def open_hook(real_open, file, mode="r", *args, **kwargs):
-+          target = Path(file).expanduser().absolute()
-+          base_path = Path(ADDONS_PATH).expanduser().absolute()
-+          if target.is_relative_to(base_path):
-+            parts = target.relative_to(base_path).parts
-+            is_user_file = len(parts) >= 2 and parts[1] == "user_files"
-+            if is_user_file and any(m in mode for m in "wax+"):
-+              return _InterceptedWrite(file)
-+          return real_open(file, mode, *args, **kwargs)
-+
-+
-+        def builtin_open_hook(file, mode="r", *args, **kwargs):
-+            return open_hook(_real_builtin_open, file, mode, *args, **kwargs)
-+
-+
-+        def io_open_hook(file, mode="r", *args, **kwargs):
-+            return open_hook(_real_io_open, file, mode, *args, **kwargs)
-+
-+
-         aqt.gui_hooks.addons_dialog_will_show.append(addons_dialog_will_show)
-         aqt.mw.addonManager.writeConfig = addon_tried_to_write_config
-+
-+        _real_builtin_open = builtins.open
-+        _real_io_open = io.open
-+        builtins.open = builtin_open_hook
-+        io.open = io_open_hook
-       '';
-       meta.maintainers = with lib.maintainers; [ junestepp ];
-     })
+   anki-quizlet-importer-extended = callPackage ./anki-quizlet-importer-extended { };
+ 
+   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
