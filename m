@@ -1,27 +1,17 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.3.0 -> 26.4.0
-Date: Mon, 06 Apr 2026 15:16:15 +0000
-Message-ID: <507287.c4193029417@nixpkgs.nixlore.dev>
-In-Reply-To: <507287@nixpkgs.nixlore.dev>
-References: <507287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/roundcube: increase client_max_body_size for maxAttachmentSize
+Date: Mon, 06 Apr 2026 15:16:32 +0000
+Message-ID: <507291.r4062776157@nixpkgs.nixlore.dev>
+In-Reply-To: <507291@nixpkgs.nixlore.dev>
+References: <507291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507287#issuecomment-4193029417
-X-GitHub-Login: yash-garg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507291#pullrequestreview-4062776157
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507287`
-Commit: `eda0d54cbb2698eb1c04ddf557be7c8b136ed152`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
