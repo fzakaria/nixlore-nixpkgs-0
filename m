@@ -1,24 +1,21 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syncyomi: 1.1.4 -> 1.1.7
-Date: Mon, 06 Apr 2026 06:13:43 +0000
-Message-ID: <504447.rc3038159245@nixpkgs.nixlore.dev>
-In-Reply-To: <504447.rc3030559799@nixpkgs.nixlore.dev>
-References: <504447@nixpkgs.nixlore.dev> <504447.rc3030559799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
+Date: Mon, 06 Apr 2026 06:52:55 +0000
+Message-ID: <504260.c4190781920@nixpkgs.nixlore.dev>
+In-Reply-To: <504260@nixpkgs.nixlore.dev>
+References: <504260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504447#discussion_r3038159245
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4190781920
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-> @@ -12,29 +12,29 @@
->  let
->    lockedEsbuild = esbuild.overrideAttrs (
+Updated this PR to Gridix 3.7.0.
 
-The web build will fail if we use Nix’s esbuild.
+- refreshed src.hash and cargoHash
+- verified locally with nix-build -A gridix
+- the build completed successfully and ran the package test suite during checkPhase
 
-```
-Cannot start service: Host version "0.21.5" does not match binary version "0.27.2"
-```
+GitHub Release v3.7.0 and downstream packages (AUR/Homebrew) have also been updated.
