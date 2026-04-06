@@ -1,15 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-reader: 1.1.4 -> 1.2.0
-Date: Mon, 06 Apr 2026 12:50:27 +0000
-Message-ID: <507207.c4192337120@nixpkgs.nixlore.dev>
-In-Reply-To: <507207@nixpkgs.nixlore.dev>
-References: <507207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosonos: 0.1.9 -> 0.1.11
+Date: Mon, 06 Apr 2026 12:50:43 +0000
+Message-ID: <507111.r4062058851@nixpkgs.nixlore.dev>
+In-Reply-To: <507111@nixpkgs.nixlore.dev>
+References: <507111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507207#issuecomment-4192337120
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507111#pullrequestreview-4062058851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
