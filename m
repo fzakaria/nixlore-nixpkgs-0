@@ -1,50 +1,96 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "Yiheng He" <yiheng.he@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ankiAddons.anki-contanki: init at 1.0
-Date: Mon, 06 Apr 2026 14:37:55 +0000
-Message-ID: <507286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anki: show addon user_file writes
+Date: Mon, 06 Apr 2026 14:37:56 +0000
+Message-ID: <507286.patch.344735ba4488@nixpkgs.nixlore.dev>
+In-Reply-To: <507286@nixpkgs.nixlore.dev>
+References: <507286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286/commits/344735ba44884ca665871296da0aa6529b299e3e
 X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds anki-contanki, an add-on for Anki which allows users to control Anki using a gamepad or other controller device.
-
-~The addons write profiles for controllers in the plugin source directory; in our case, it fails because it is a read-only directory in the Nix store. I patched the addon to write to where the addon user_files directory would be if it weren't installed through nix `~/.local/share/Anki2/addons21/1898790263/user_files`, where `1898790263` is the addon id.~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507286
-base-commit: 5a9ffcc4ada7625187250c85fcdf840ebc27b117
+ pkgs/by-name/an/anki/with-addons.nix | 56 +++++++++++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/an/anki/with-addons.nix b/pkgs/by-name/an/anki/with-addons.nix
+index f86018341fb4..37bea9e71110 100644
+--- a/pkgs/by-name/an/anki/with-addons.nix
++++ b/pkgs/by-name/an/anki/with-addons.nix
+@@ -54,9 +54,15 @@ let
+       pname = "nixos";
+       version = "1.0";
+       src = writeTextDir "__init__.py" ''
++        import builtins
++        import io
++        import json
++        from pathlib import Path
+         import aqt
+         from aqt.qt import QMessageBox
+-        import json
++
++        ADDONS_PATH = Path(aqt.mw.addonManager.addonsFolder()).expanduser().absolute()
++
+ 
+         def addons_dialog_will_show(dialog: aqt.addons.AddonsDialog) -> None:
+           dialog.setEnabled(False)
+@@ -80,8 +86,56 @@ let
+           message_box.setDetailedText(json.dumps(conf))
+           message_box.exec()
+ 
++
++        class _InterceptedWrite(io.StringIO):
++          def __init__(self, path: str):
++            super().__init__()
++            self.path = path
++
++          def close(self):
++            if self.closed:
++              return
++            text = self.getvalue()
++            super().close()
++            message_box = QMessageBox(
++              QMessageBox.Icon.Warning,
++              "NixOS Info",
++              (f"An attempt was made to write to the user_file at {self.path}<br>"
++                "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix'>"
++                "github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix</a>"
++                " for how to configure add-ons managed by NixOS."
++              ),
++            )
++            message_box.setDetailedText(text)
++            message_box.exec()
++
++
++        def open_hook(real_open, file, mode="r", *args, **kwargs):
++          target = Path(file).expanduser().absolute()
++          base_path = Path(ADDONS_PATH).expanduser().absolute()
++          if target.is_relative_to(base_path):
++            parts = target.relative_to(base_path).parts
++            is_user_file = len(parts) >= 2 and parts[1] == "user_files"
++            if is_user_file and any(m in mode for m in "wax+"):
++              return _InterceptedWrite(file)
++          return real_open(file, mode, *args, **kwargs)
++
++
++        def builtin_open_hook(file, mode="r", *args, **kwargs):
++            return open_hook(_real_builtin_open, file, mode, *args, **kwargs)
++
++
++        def io_open_hook(file, mode="r", *args, **kwargs):
++            return open_hook(_real_io_open, file, mode, *args, **kwargs)
++
++
+         aqt.gui_hooks.addons_dialog_will_show.append(addons_dialog_will_show)
+         aqt.mw.addonManager.writeConfig = addon_tried_to_write_config
++
++        _real_builtin_open = builtins.open
++        _real_io_open = io.open
++        builtins.open = builtin_open_hook
++        io.open = io_open_hook
+       '';
+       meta.maintainers = with lib.maintainers; [ junestepp ];
+     })
