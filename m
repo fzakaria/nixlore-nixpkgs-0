@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] lrzip: 0.651 -> 0.660
-Date: Sat, 04 Apr 2026 12:06:07 +0000
-Message-ID: <502568.merged.1775304367@nixpkgs.nixlore.dev>
-In-Reply-To: <502568@nixpkgs.nixlore.dev>
-References: <502568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cinemagoer: 2023.5.1 -> 2025.12.31
+Date: Mon, 06 Apr 2026 01:45:11 +0000
+Message-ID: <502631.merged.1775439911@nixpkgs.nixlore.dev>
+In-Reply-To: <502631@nixpkgs.nixlore.dev>
+References: <502631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502568
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502631
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dd840b6726d0aad9b2c04919a400dc5baaae5849.
+Merged into master as 9471b1ec9d62ecd81999df8042b484ebb7a397f8.
