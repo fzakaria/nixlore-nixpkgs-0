@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
-Date: Mon, 06 Apr 2026 10:05:58 +0000
-Message-ID: <499866.c4191577959@nixpkgs.nixlore.dev>
-In-Reply-To: <499866@nixpkgs.nixlore.dev>
-References: <499866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xonsh: clean up disabled tests
+Date: Mon, 06 Apr 2026 19:40:49 +0000
+Message-ID: <499853.merged.1775504449@nixpkgs.nixlore.dev>
+In-Reply-To: <499853@nixpkgs.nixlore.dev>
+References: <499853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#issuecomment-4191577959
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499853
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR for 7.0: https://github.com/NixOS/nixpkgs/pull/500165
-
-Makes sense as even 6.3. will be EOL'ed relatively soon after 26.05 release. https://endoflife.date/graylog
+Merged into master as a8b56c79593b9007a243c905fe55ff33f5c748ad.
