@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanboard: 1.2.51 -> 1.2.52
-Date: Mon, 06 Apr 2026 11:47:42 +0000
-Message-ID: <507246.patch.76b34e58c001@nixpkgs.nixlore.dev>
-In-Reply-To: <507246@nixpkgs.nixlore.dev>
-References: <507246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604051 -> 0.1.202604061
+Date: Mon, 06 Apr 2026 12:00:35 +0000
+Message-ID: <507218.c4192119617@nixpkgs.nixlore.dev>
+In-Reply-To: <507218@nixpkgs.nixlore.dev>
+References: <507218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507246/commits/76b34e58c0018162f7726e53f3ab7a63ac4b219e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507218#issuecomment-4192119617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanboard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kanboard/package.nix b/pkgs/by-name/ka/kanboard/package.nix
-index 1697387c2cbb..2984ebb03d8a 100644
---- a/pkgs/by-name/ka/kanboard/package.nix
-+++ b/pkgs/by-name/ka/kanboard/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kanboard";
--  version = "1.2.51";
-+  version = "1.2.52";
- 
-   src = fetchFromGitHub {
-     owner = "kanboard";
-     repo = "kanboard";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2zNYlqn8Dk/GDdtSfuRLTPzOQfGKEytJtKz18mGmBM0=";
-+    hash = "sha256-iI9Dyno1s9P9t7IxfDs5gQUl9yFyu2taXvKY0WnF2Q0=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507218`
+Commit: `31615ce62866384f13111956e7ea20fa048f49b2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
