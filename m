@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-03-24 -> 0-unstable-2026-04-02
-Date: Mon, 06 Apr 2026 18:04:38 +0000
-Message-ID: <507332.merged.1775498678@nixpkgs.nixlore.dev>
-In-Reply-To: <507332@nixpkgs.nixlore.dev>
-References: <507332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mullvad-browser: 15.0.8 -> 15.0.9
+Date: Mon, 06 Apr 2026 18:05:35 +0000
+Message-ID: <507335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507332
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507335
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4eff7b1e4c8f9cf798ada059c3580b8d9e0a09f.
+Bot-based backport to `release-25.11`, triggered by a label in #506679.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507335
+base-commit: b02f83758d1b2af9cd8a509d9b0a5dce9784103b
