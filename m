@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clyp: init at 0.9.6
+Subject: Re: [PATCH 0/1] cursor-clip: init at 0-unstable-2026-02-10
 Date: Mon, 06 Apr 2026 18:24:59 +0000
-Message-ID: <489329.c4194165210@nixpkgs.nixlore.dev>
-In-Reply-To: <489329@nixpkgs.nixlore.dev>
-References: <489329@nixpkgs.nixlore.dev>
+Message-ID: <489330.c4194165145@nixpkgs.nixlore.dev>
+In-Reply-To: <489330@nixpkgs.nixlore.dev>
+References: <489330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489329#issuecomment-4194165210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489330#issuecomment-4194165145
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
