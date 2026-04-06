@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umka-lang: 1.5.5 -> 1.5.6
-Date: Mon, 06 Apr 2026 02:22:51 +0000
-Message-ID: <507148.patch.4ca33eb03380@nixpkgs.nixlore.dev>
-In-Reply-To: <507148@nixpkgs.nixlore.dev>
-References: <507148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] android-studio: fix update script substituting incorrect URLs
+Date: Mon, 06 Apr 2026 02:23:29 +0000
+Message-ID: <507149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507148/commits/4ca33eb0338074937e574d1e91e490e95f3f11d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507149
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umka-lang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Followup to https://github.com/NixOS/nixpkgs/commit/f31788b40bd4967804ee7a7d26ab0568b8b3dc4e.
 
-diff --git a/pkgs/by-name/um/umka-lang/package.nix b/pkgs/by-name/um/umka-lang/package.nix
-index e4a1a2960d42..431f3f5dda46 100644
---- a/pkgs/by-name/um/umka-lang/package.nix
-+++ b/pkgs/by-name/um/umka-lang/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umka-lang";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "vtereshkov";
-     repo = "umka-lang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+jt44mbV2gr7BuciCeT/YkAhJqZtzbuBpYGqfMpQsCQ=";
-+    hash = "sha256-wEgybH1L69iOGuwctaeQSigB4+LeTEBtpPWeqR5aT68=";
-   };
- 
-   postPatch = ''
+We need to substitute the entire URL now, and return 0 for dev.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507149
+base-commit: 47640c87966a1dacc1fa071eacd55dd7b076d807
