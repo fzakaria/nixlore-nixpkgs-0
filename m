@@ -1,38 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] libosmocore: 1.11.3 -> 1.13.1
-Date: Mon, 06 Apr 2026 21:15:26 +0000
-Message-ID: <507380.patch.f6b1d85f72c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] libosmoabis: 2.0.1 -> 2.1.0
+Date: Mon, 06 Apr 2026 21:15:27 +0000
+Message-ID: <507380.patch.37a64478b378@nixpkgs.nixlore.dev>
 In-Reply-To: <507380@nixpkgs.nixlore.dev>
 References: <507380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507380/commits/f6b1d85f72c969a18df3637091d1658b48706d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507380/commits/37a64478b3787112d53186dfd2c3a575289daee0
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libosmocore/package.nix | 4 ++--
+ pkgs/by-name/li/libosmoabis/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libosmocore/package.nix b/pkgs/by-name/li/libosmocore/package.nix
-index 454ecea1d58d..53b75ca5fd3f 100644
---- a/pkgs/by-name/li/libosmocore/package.nix
-+++ b/pkgs/by-name/li/libosmocore/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/li/libosmoabis/package.nix b/pkgs/by-name/li/libosmoabis/package.nix
+index 3e3bfc36174f..25ab6fd4d1ce 100644
+--- a/pkgs/by-name/li/libosmoabis/package.nix
++++ b/pkgs/by-name/li/libosmoabis/package.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libosmocore";
--  version = "1.11.3";
-+  version = "1.13.1";
+   pname = "libosmoabis";
+-  version = "2.0.1";
++  version = "2.1.0";
  
    src = fetchFromGitHub {
      owner = "osmocom";
-     repo = "libosmocore";
+     repo = "libosmo-abis";
      rev = finalAttrs.version;
--    hash = "sha256-4fb7vmA3iQuQZ+T2Gp0B7bc5+CYE1cTR3IoFwOde7SE=";
-+    hash = "sha256-lHPpV3wmsJFzanMUF6dhhmKTVCIz5MOfqr8U23sm6eI=";
+-    hash = "sha256-OdmegQXdbpwNBepY+7MeUjaEguVo2q9b8lSkRmlXHEc=";
++    hash = "sha256-jJD7XvwOBisN6womVSrY+V78KpFZ7WBvvh757dAS8y0=";
    };
  
-   postPatch = ''
+   configureFlags = [ "enable_dahdi=false" ];
