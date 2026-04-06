@@ -1,15 +1,19 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobus: 1.7.2 -> android_1.7.3
-Date: Mon, 06 Apr 2026 18:17:34 +0000
-Message-ID: <506909.closed.1775499454@nixpkgs.nixlore.dev>
-In-Reply-To: <506909@nixpkgs.nixlore.dev>
-References: <506909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
+Date: Mon, 06 Apr 2026 18:18:25 +0000
+Message-ID: <507021.r4063676343@nixpkgs.nixlore.dev>
+In-Reply-To: <507021@nixpkgs.nixlore.dev>
+References: <507021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506909
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#pullrequestreview-4063676343
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+i'll call this a win
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
