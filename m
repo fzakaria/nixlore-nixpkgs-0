@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
-Date: Mon, 06 Apr 2026 06:00:08 +0000
-Message-ID: <504588.rc3038125102@nixpkgs.nixlore.dev>
-In-Reply-To: <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
-References: <504588@nixpkgs.nixlore.dev> <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kermit: fix build
+Date: Mon, 06 Apr 2026 06:21:45 +0000
+Message-ID: <504607.r4060593776@nixpkgs.nixlore.dev>
+In-Reply-To: <504607@nixpkgs.nixlore.dev>
+References: <504607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3038125102
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607#pullrequestreview-4060593776
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    libxkbcommon
-> +    libx11
-> +    libxcursor
-> +    libxrandr
-> +    libxi
-> +    fontconfig
-> +    freetype
-> +  ];
+Approved.
 
-Nitpick, keep sorted alphabetically.
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
