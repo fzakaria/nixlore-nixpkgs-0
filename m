@@ -1,12 +1,12 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wiim: init at 0.1.0
-Date: Mon, 06 Apr 2026 06:28:57 +0000
-Message-ID: <506849.c4190690457@nixpkgs.nixlore.dev>
-In-Reply-To: <506849@nixpkgs.nixlore.dev>
-References: <506849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lojack-api: init at 0.7.2
+Date: Mon, 06 Apr 2026 06:30:42 +0000
+Message-ID: <506813.c4190695978@nixpkgs.nixlore.dev>
+In-Reply-To: <506813@nixpkgs.nixlore.dev>
+References: <506813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506849#issuecomment-4190690457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506813#issuecomment-4190695978
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,50 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 506849`
-Commit: [`2c14105aa867e2c12ef02c07e572be437869b095`](https://github.com/NixOS/nixpkgs/commit/2c14105aa867e2c12ef02c07e572be437869b095) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c14105aa867e2c12ef02c07e572be437869b095..pull/506849/head))
-Merge: [`b0feb07d4a0352b319d7d936904205a137f53d5a`](https://github.com/NixOS/nixpkgs/commit/b0feb07d4a0352b319d7d936904205a137f53d5a)
+Command: `nixpkgs-review pr 506813`
+Commit: [`9dd28dcbd783406e6adfa611742418819e4d8add`](https://github.com/NixOS/nixpkgs/commit/9dd28dcbd783406e6adfa611742418819e4d8add) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9dd28dcbd783406e6adfa611742418819e4d8add..pull/506813/head))
+Merge: [`39ca2e7f3110ed3ee94a0040179fe0ed8af4ea19`](https://github.com/NixOS/nixpkgs/commit/39ca2e7f3110ed3ee94a0040179fe0ed8af4ea19)
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/24021387863
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/24021434150
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- python313Packages.wiim
-- python313Packages.wiim.dist
-- python314Packages.wiim
-- python314Packages.wiim.dist
-- tests.home-assistant-component-tests.wiim
+- python313Packages.lojack-api
+- python313Packages.lojack-api.dist
+- python314Packages.lojack-api
+- python314Packages.lojack-api.dist
+- tests.home-assistant-component-tests.lojack
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 5 packages built:
 
-- python313Packages.wiim
-- python313Packages.wiim.dist
-- python314Packages.wiim
-- python314Packages.wiim.dist
-- tests.home-assistant-component-tests.wiim
+- python313Packages.lojack-api
+- python313Packages.lojack-api.dist
+- python314Packages.lojack-api
+- python314Packages.lojack-api.dist
+- tests.home-assistant-component-tests.lojack
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.wiim
-- python313Packages.wiim.dist
-- python314Packages.wiim
-- python314Packages.wiim.dist
+- python313Packages.lojack-api
+- python313Packages.lojack-api.dist
+- python314Packages.lojack-api
+- python314Packages.lojack-api.dist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.wiim
-- python313Packages.wiim.dist
-- python314Packages.wiim
-- python314Packages.wiim.dist
+- python313Packages.lojack-api
+- python313Packages.lojack-api.dist
+- python314Packages.lojack-api
+- python314Packages.lojack-api.dist
