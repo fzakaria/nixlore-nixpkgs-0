@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2003-plus: 0-unstable-2026-03-10 -> 0-unstable-2026-04-04
-Date: Mon, 06 Apr 2026 00:08:31 +0000
-Message-ID: <507116.patch.c826d429040c@nixpkgs.nixlore.dev>
-In-Reply-To: <507116@nixpkgs.nixlore.dev>
-References: <507116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: 3.8.1 -> 3.8.5
+Date: Mon, 06 Apr 2026 00:08:43 +0000
+Message-ID: <507106.c4189770893@nixpkgs.nixlore.dev>
+In-Reply-To: <507106@nixpkgs.nixlore.dev>
+References: <507106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507116/commits/c826d429040caf83160431a79274fe47fa0935ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507106#issuecomment-4189770893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/emulators/libretro/cores/mame2003-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-index b92b41037062..30a043cc3d91 100644
---- a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mame2003-plus";
--  version = "0-unstable-2026-03-10";
-+  version = "0-unstable-2026-04-04";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame2003-plus-libretro";
--    rev = "53453e57676ff31131441f08c0b734c9ad84e4f0";
--    hash = "sha256-IpVv/bpT7AHF8QaGFGgTWei5JKuy7H5/O70W2n88s1c=";
-+    rev = "3da943f4bcf264c7af83a07b78617e98ce3822cd";
-+    hash = "sha256-3hJj8BLePPdEEsQriHSWhIMhamr7pvpKswP5/RxtjcM=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507106`
+Commit: `4817cbcb08f1bc62dd9ede1df9e87e6635b6b8d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
