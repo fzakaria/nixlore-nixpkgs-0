@@ -1,51 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.asana: migrate to finalAttrs
-Date: Mon, 06 Apr 2026 03:47:43 +0000
-Message-ID: <507165.patch.0e7611602714@nixpkgs.nixlore.dev>
-In-Reply-To: <507165@nixpkgs.nixlore.dev>
-References: <507165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbdd: unstable-2021-04-26 -> unstable-2025-08-10
+Date: Mon, 06 Apr 2026 03:52:40 +0000
+Message-ID: <507164.c4190211108@nixpkgs.nixlore.dev>
+In-Reply-To: <507164@nixpkgs.nixlore.dev>
+References: <507164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507165/commits/0e761160271427d7dbd8821e185dbc57ff4d901a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507164#issuecomment-4190211108
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 2aa1af9320b5..65c1153aa194 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -11,7 +11,7 @@
-   urllib3,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asana";
-   version = "5.2.4";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "asana";
-     repo = "python-asana";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Bfq3FKJoZE8edAAFVNYYrLJ8vp44QYboEVsCGsI5WMY=";
-   };
- 
-@@ -45,8 +45,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client library for Asana";
-     homepage = "https://github.com/asana/python-asana";
--    changelog = "https://github.com/Asana/python-asana/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Asana/python-asana/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507164`
+Commit: `1be23a24b242c38fc03a78a6cc509f39d6239659`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kbdd
