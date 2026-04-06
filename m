@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rerun: 0.30.2 -> 0.31.1
-Date: Sun, 05 Apr 2026 23:39:29 +0000
-Message-ID: <506916.merged.1775432369@nixpkgs.nixlore.dev>
-In-Reply-To: <506916@nixpkgs.nixlore.dev>
-References: <506916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] beszel: 0.18.4 -> 0.18.6
+Date: Mon, 06 Apr 2026 00:09:25 +0000
+Message-ID: <506832.merged.1775434165@nixpkgs.nixlore.dev>
+In-Reply-To: <506832@nixpkgs.nixlore.dev>
+References: <506832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506916
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506832
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee00ba69a93e60d6021d6d94db5d36595fd4cc2.
+Merged into release-25.11 as 4c128cbc46181e1b3029ade0603b642ef2a760f6.
