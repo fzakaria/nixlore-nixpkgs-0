@@ -1,15 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmaxminddb: 1.12.2 -> 1.13.3
-Date: Mon, 06 Apr 2026 18:11:43 +0000
-Message-ID: <493874.merged.1775499103@nixpkgs.nixlore.dev>
-In-Reply-To: <493874@nixpkgs.nixlore.dev>
-References: <493874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torchao: 0.16.0 -> 0.17.0; python3Packages.executorch: 1.0.1 -> 1.2.0
+Date: Mon, 06 Apr 2026 19:17:23 +0000
+Message-ID: <493844.c4194462970@nixpkgs.nixlore.dev>
+In-Reply-To: <493844@nixpkgs.nixlore.dev>
+References: <493844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493844#issuecomment-4194462970
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 712b48224184fcd129ae781c7f3ceadad3ba7062.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493844`
+Commit: `7590991e44268a581fa120081353ee50265e3e2a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.torchao
+- python313Packages.torchao.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.torchao
+- python313Packages.torchao.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
