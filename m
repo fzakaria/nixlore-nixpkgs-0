@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.homekit-audio-proxy: init at 1.2.1
-Date: Mon, 06 Apr 2026 19:48:26 +0000
-Message-ID: <506803.r4064177592@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 19:54:32 +0000
+Message-ID: <506803.merged.1775505272@nixpkgs.nixlore.dev>
 In-Reply-To: <506803@nixpkgs.nixlore.dev>
 References: <506803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506803#pullrequestreview-4064177592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506803
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as d7f1a3a7b8d77f34979ba540315db3fc3493e084.
