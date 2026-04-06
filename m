@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fixed-point args for derivation builders
-Date: Mon, 06 Apr 2026 19:39:37 +0000
-Message-ID: <489490.c4194576645@nixpkgs.nixlore.dev>
-In-Reply-To: <489490@nixpkgs.nixlore.dev>
-References: <489490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
+Date: Mon, 06 Apr 2026 19:39:58 +0000
+Message-ID: <489526.c4194578181@nixpkgs.nixlore.dev>
+In-Reply-To: <489526@nixpkgs.nixlore.dev>
+References: <489526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489490#issuecomment-4194576645
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4194578181
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone is welcome to do that. They do not fit in the "typical" pattern of being a function of type `AttrSet -> Derivation` then modified to be `AttrSet | (AttrSet -> AttrSet) -> Derivation`. It can be done though modifying them to be something like `str -> AttrSet | (AttrSet -> AttrSet) -> Derivation`
+Not sure what happened in the [darwin CI job](https://github.com/NixOS/nixpkgs/actions/runs/24047477055/job/70134496116?pr=489526). How was that? If I close and reopen, the CI runs again?
