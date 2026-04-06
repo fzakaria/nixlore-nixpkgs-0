@@ -1,15 +1,16 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nemorosa: 0.4.3 -> 0.5.0
-Date: Mon, 06 Apr 2026 13:32:55 +0000
-Message-ID: <506979.merged.1775482375@nixpkgs.nixlore.dev>
-In-Reply-To: <506979@nixpkgs.nixlore.dev>
-References: <506979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 149.0 -> 149.0.1
+Date: Mon, 06 Apr 2026 13:36:16 +0000
+Message-ID: <506653.c4192538547@nixpkgs.nixlore.dev>
+In-Reply-To: <506653@nixpkgs.nixlore.dev>
+References: <506653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506979
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506653#issuecomment-4192538547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 678fd2430e5b502b5dce2fa779136396a9696b78.
+Successfully created backport PR for `release-25.11`:
+- #507276
