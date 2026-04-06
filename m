@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctest: 2.4.12 -> 2.5.0, clean, adopt
-Date: Mon, 06 Apr 2026 17:09:56 +0000
-Message-ID: <504075.r4063330117@nixpkgs.nixlore.dev>
-In-Reply-To: <504075@nixpkgs.nixlore.dev>
-References: <504075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gridix: init at 4.1.0
+Date: Mon, 06 Apr 2026 17:13:17 +0000
+Message-ID: <504260.c4193766654@nixpkgs.nixlore.dev>
+In-Reply-To: <504260@nixpkgs.nixlore.dev>
+References: <504260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504075#pullrequestreview-4063330117
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504260#issuecomment-4193766654
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated this PR to Gridix 3.8.0.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+- refreshed src.hash and cargoHash
+- verified locally with nix-build -A gridix
+- the build completed successfully and ran the package test suite during checkPhase
+- set RUST_TEST_THREADS=1 in preCheck because the upstream test suite currently has a shared runtime shortcut override that can fail nondeterministically when tests run in parallel
+
+GitHub Release v3.8.0 and downstream packages (AUR/Homebrew) have also been updated.
