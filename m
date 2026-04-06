@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/hardware/cpu/intel/npu: import module
-Date: Mon, 06 Apr 2026 23:30:06 +0000
-Message-ID: <507411.closed.1775518206@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 23:30:08 +0000
+Message-ID: <507411.reopened.1775518208@nixpkgs.nixlore.dev>
 In-Reply-To: <507411@nixpkgs.nixlore.dev>
 References: <507411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
