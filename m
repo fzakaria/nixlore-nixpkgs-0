@@ -1,48 +1,31 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "Nishimara" <59232119+Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia: modesetting doc fix
-Date: Mon, 06 Apr 2026 02:09:30 +0000
-Message-ID: <507144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia: modesetting doc fix
+Date: Mon, 06 Apr 2026 02:09:31 +0000
+Message-ID: <507144.patch.c4270ad8a338@nixpkgs.nixlore.dev>
+In-Reply-To: <507144@nixpkgs.nixlore.dev>
+References: <507144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507144/commits/c4270ad8a3383cf3420e147074e2759a23fb5400
 X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Default set to `lib.versionAtLeast cfg.package.version "535"` but documentation states 545 version.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507144
-base-commit: d160334aa3627ee1ab58570b59425c24bcf6a1b7
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 7d0a53370008..1b90ac911840 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -122,7 +122,7 @@ in
+           by default because it is not officially supported by NVIDIA and would not
+           work with SLI.
+ 
+-          Enabling this and using version 545 or newer of the proprietary NVIDIA
++          Enabling this and using version 535 or newer of the proprietary NVIDIA
+           driver causes it to provide its own framebuffer device, which can cause
+           Wayland compositors to work when they otherwise wouldn't.
+         ''
