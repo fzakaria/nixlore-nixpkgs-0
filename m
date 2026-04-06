@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] util-linux: 2.41.3 -> 2.42
-Date: Mon, 06 Apr 2026 07:14:15 +0000
-Message-ID: <507117.merged.1775459655@nixpkgs.nixlore.dev>
-In-Reply-To: <507117@nixpkgs.nixlore.dev>
-References: <507117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
+Date: Mon, 06 Apr 2026 07:14:37 +0000
+Message-ID: <507060.rc3038340822@nixpkgs.nixlore.dev>
+In-Reply-To: <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev> <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038340822
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3e4cdb45b383c28fed2de2e9976ac669f90e7b5.
+> diff --git a/pkgs/by-name/kl/kloak/package.nix b/pkgs/by-name/kl/kloak/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    hash = "sha256-Inr2o4+w1YFJ2R4MRHvlUhwtbFAtgR2FixJwy82Xvn8=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    which
+> +    wayland-scanner
+> +    ronn
+
+```suggestion
+    ronn
+    installShellFiles
+```
