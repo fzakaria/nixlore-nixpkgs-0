@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] famistudio: 4.4.4 -> 4.5.0
-Date: Mon, 06 Apr 2026 23:00:06 +0000
-Message-ID: <507410.patch.5cac8ff72911@nixpkgs.nixlore.dev>
-In-Reply-To: <507410@nixpkgs.nixlore.dev>
-References: <507410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.7.0 -> 0.8.0
+Date: Mon, 06 Apr 2026 23:00:07 +0000
+Message-ID: <507379.c4195465803@nixpkgs.nixlore.dev>
+In-Reply-To: <507379@nixpkgs.nixlore.dev>
+References: <507379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507410/commits/5cac8ff7291159095b2e97d9acc0048ed2f7310f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379#issuecomment-4195465803
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/famistudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/famistudio/package.nix b/pkgs/by-name/fa/famistudio/package.nix
-index 437fe12b4ff7..077a641a7d48 100644
---- a/pkgs/by-name/fa/famistudio/package.nix
-+++ b/pkgs/by-name/fa/famistudio/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildDotnetModule (finalAttrs: {
-   pname = "famistudio";
--  version = "4.4.4";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "BleuBleu";
-     repo = "FamiStudio";
-     tag = finalAttrs.version;
--    hash = "sha256-hYJ82EXR1kP8hzUj+CCXnGuohVzyA1O9TBpWjRccj9Y=";
-+    hash = "sha256-Yvbb8f3bFnSiC6AcYuczwPZhU7FZpqpB9YEd52brXtw=";
-   };
- 
-   postPatch =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507379`
+Commit: `715353a32f502a328d693316a1cb6c71d5d0934d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- atuin-desktop
+- bun
+- duplicati
+- filen-cli
+- gleam
+- gowebly
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+- opencode-desktop
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
