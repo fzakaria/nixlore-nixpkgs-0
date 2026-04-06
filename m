@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-opam: init at 0-unstable-2026-04-05
-Date: Mon, 06 Apr 2026 01:23:01 +0000
-Message-ID: <507132.c4189909350@nixpkgs.nixlore.dev>
-In-Reply-To: <507132@nixpkgs.nixlore.dev>
-References: <507132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: 2.41.3 -> 2.42
+Date: Mon, 06 Apr 2026 01:25:22 +0000
+Message-ID: <507117.c4189913308@nixpkgs.nixlore.dev>
+In-Reply-To: <507117@nixpkgs.nixlore.dev>
+References: <507117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507132#issuecomment-4189909350
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117#issuecomment-4189913308
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Submitting the patch upstream (not accepted yet, but it is just includes):
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6691
+https://lore.kernel.org/util-linux/CAEUYr6ZjVX1bd-xcBGtFN_ZYwQnXDYsw7d1-7sTpF2BbgfrR+g@mail.gmail.com/T/#u
