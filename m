@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: 1.2.2 -> 1.3.0
-Date: Mon, 06 Apr 2026 20:33:32 +0000
-Message-ID: <506309.r4064370557@nixpkgs.nixlore.dev>
-In-Reply-To: <506309@nixpkgs.nixlore.dev>
-References: <506309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: 7.23.0 -> 7.24.0
+Date: Mon, 06 Apr 2026 20:34:19 +0000
+Message-ID: <506187.r4064373748@nixpkgs.nixlore.dev>
+In-Reply-To: <506187@nixpkgs.nixlore.dev>
+References: <506187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506309#pullrequestreview-4064370557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506187#pullrequestreview-4064373748
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
