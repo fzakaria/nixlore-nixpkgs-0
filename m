@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.7.0 -> 0.8.0
-Date: Mon, 06 Apr 2026 23:24:58 +0000
-Message-ID: <507379.merged.1775517898@nixpkgs.nixlore.dev>
-In-Reply-To: <507379@nixpkgs.nixlore.dev>
-References: <507379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware/cpu/intel/npu: import module
+Date: Mon, 06 Apr 2026 23:25:22 +0000
+Message-ID: <507411.r4065020830@nixpkgs.nixlore.dev>
+In-Reply-To: <507411@nixpkgs.nixlore.dev>
+References: <507411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507411#pullrequestreview-4065020830
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa351cfb8d21ece7974c588f884ea630370f8db5.
+Approved.
+
+Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>
