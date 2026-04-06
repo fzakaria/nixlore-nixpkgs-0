@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.pkgs.pymupdf
-Date: Fri, 27 Mar 2026 12:10:07 +0000
-Message-ID: <463392.closed.1774613407@nixpkgs.nixlore.dev>
-In-Reply-To: <463392@nixpkgs.nixlore.dev>
-References: <463392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobsql: 0.9.0 -> 0.10.0
+Date: Mon, 06 Apr 2026 01:59:40 +0000
+Message-ID: <463297.closed.1775440780@nixpkgs.nixlore.dev>
+In-Reply-To: <463297@nixpkgs.nixlore.dev>
+References: <463297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463392
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463297
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
