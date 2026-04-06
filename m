@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_ivm: 1.13 -> 1.14
-Date: Mon, 06 Apr 2026 15:26:08 +0000
-Message-ID: <506762.merged.1775489168@nixpkgs.nixlore.dev>
-In-Reply-To: <506762@nixpkgs.nixlore.dev>
-References: <506762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
+Date: Mon, 06 Apr 2026 15:52:58 +0000
+Message-ID: <506976.rc3040316025@nixpkgs.nixlore.dev>
+In-Reply-To: <506976.rc3039503918@nixpkgs.nixlore.dev>
+References: <506976@nixpkgs.nixlore.dev> <506976.rc3039503918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506762
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r3040316025
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a1e65026b3b539e0d533b297fcfbd6ee64be250.
+> diff --git a/nixos/modules/services/continuous-integration/gradient/default.nix b/nixos/modules/services/continuous-integration/gradient/default.nix
+> @@ -0,0 +1,411 @@
+> [...]
+> +        description = "Database encryption password file.";
+> +        type = lib.types.path;
+> +      };
+> +
+> +      databaseUrl = lib.mkOption {
+> +        description = "URL of the database to use.";
+> +        type = lib.types.str;
+> +        default = "postgresql://localhost/gradient?host=/run/postgresql";
+
+i don't get what you mean?
