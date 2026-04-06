@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.15.0 -> 1.16.1
-Date: Mon, 06 Apr 2026 06:04:36 +0000
-Message-ID: <507184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hath-rust: 1.15.0 -> 1.16.1
+Date: Mon, 06 Apr 2026 06:04:37 +0000
+Message-ID: <507184.patch.cfeab73b572c@nixpkgs.nixlore.dev>
+In-Reply-To: <507184@nixpkgs.nixlore.dev>
+References: <507184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507184/commits/cfeab73b572c673309f0d39347df08e11155f136
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507089.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1b5ff2f9bf0c3f744247900aefc0b25850308b4a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507184
-base-commit: 8c2f602c603385f119989d329b591fe0b8652cb0
+ pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
+index 88e90eb7c83a..55494c313376 100644
+--- a/pkgs/by-name/ha/hath-rust/package.nix
++++ b/pkgs/by-name/ha/hath-rust/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hath-rust";
+-  version = "1.15.0";
++  version = "1.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "james58899";
+     repo = "hath-rust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jFpoEN2tH7uSJzs2XvvIcl4ZWY1DfupKhINoO37MVAw=";
++    hash = "sha256-pRaheUWEbd2ClDxt5GDE0LF2xa+GU2/UnzZF/nH7DKc=";
+   };
+ 
+-  cargoHash = "sha256-WSh4LxXRCKnE7vo9xM3bJK1s7rxONEnslWbE5YXVBXQ=";
++  cargoHash = "sha256-vndJckLMbu0bO5WLUtzX88xrb/SKRm3TwEfrV3S0bCU=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
