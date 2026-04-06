@@ -1,19 +1,15 @@
-From: "favonia" <favonia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cloudflare-ddns: package new options and update assertions
-Date: Mon, 06 Apr 2026 15:39:14 +0000
-Message-ID: <505505.c4193234755@nixpkgs.nixlore.dev>
-In-Reply-To: <505505@nixpkgs.nixlore.dev>
-References: <505505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-floorplan-plugin: 0.9.0 -> 0.9.1
+Date: Mon, 06 Apr 2026 15:58:27 +0000
+Message-ID: <505114.merged.1775491107@nixpkgs.nixlore.dev>
+In-Reply-To: <505114@nixpkgs.nixlore.dev>
+References: <505114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505505#issuecomment-4193234755
-X-GitHub-Login: favonia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn Hi, I made three further revisions:
-
-- explicitly marked `ip4DefaultPrefixLen` and `ip6DefaultPrefixLen` as experimental
-- removed `cloudflare.doh` and `static.empty` from common values (I added `static.empty` in my previous attempts)
-- added `AF_NETLINK` that I believe is needed by `local.iface:<iface>` to query addresses on an interface on Linux
+Merged into master as 16c809e98ba37ce75fade736f7e47077badd2a90.
