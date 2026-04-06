@@ -1,15 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.20 -> 0.5.22
-Date: Sun, 05 Apr 2026 08:59:33 +0000
-Message-ID: <495418.c4188564323@nixpkgs.nixlore.dev>
-In-Reply-To: <495418@nixpkgs.nixlore.dev>
-References: <495418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
+Date: Mon, 06 Apr 2026 13:43:01 +0000
+Message-ID: <495142.c4192568246@nixpkgs.nixlore.dev>
+In-Reply-To: <495142@nixpkgs.nixlore.dev>
+References: <495142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495418#issuecomment-4188564323
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#issuecomment-4192568246
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any updates?
+How about building from source?
