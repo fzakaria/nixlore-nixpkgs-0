@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: init at 2.12
-Date: Mon, 06 Apr 2026 22:09:53 +0000
-Message-ID: <473703.rc3041936573@nixpkgs.nixlore.dev>
-In-Reply-To: <473703.rc3041925213@nixpkgs.nixlore.dev>
-References: <473703@nixpkgs.nixlore.dev> <473703.rc3041925213@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 22:43:32 +0000
+Message-ID: <473703.rc3042050605@nixpkgs.nixlore.dev>
+In-Reply-To: <473703.patch.a0f2a8a1efa7@nixpkgs.nixlore.dev>
+References: <473703@nixpkgs.nixlore.dev> <473703.patch.a0f2a8a1efa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473703#discussion_r3041936573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473703#discussion_r3042050605
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
 > @@ -0,0 +1,272 @@
 > [...]
+> +    # Providing 10.0 and 12.0 respectively is enough as the CMake file will automatically add the
+> +    # correct compilation flags for supporting those architectures.
+> +    "10.3"
+> +    "12.1"
+> +  ] cudaCapabilities;
 > +
-> +    NVTE_CMAKE_EXTRA_ARGS = toString [
-> +      (cmakeFeature "CUDNN_FRONTEND_INCLUDE_DIR" "${getInclude cudaPackages.cudnn-frontend}/include")
-> +    ];
-> +
-> +    NVTE_UB_WITH_MPI = if withMpi then 1 else 0;
-> +    # NOTE: Make sure to use mpi from buildPackages to match the spliced version created through nativeBuildInputs.
-> +    MPI_HOME = optionalString withMpi (getLib mpi).outPath;
+> +in
+> +buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
 
-Took it from https://github.com/NixOS/nixpkgs/blob/80f182caeb36d027f010a74e1bbe9bd1ba70036e/pkgs/development/cuda-modules/packages/libnvshmem.nix#L166 but forgot to come back to it. Not sure what was the original meaning. Maybe @ConnorBaker can explain better.
-
-In any case, I can reword the comment.
+does `buildPythonPackages` not accept `stdenv` as an argument? It needs to be an override? I thought I remembered being able to do that...
