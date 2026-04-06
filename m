@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 1.2.22 -> 1.2.26
-Date: Mon, 06 Apr 2026 18:29:25 +0000
-Message-ID: <504011.closed.1775500165@nixpkgs.nixlore.dev>
-In-Reply-To: <504011@nixpkgs.nixlore.dev>
-References: <504011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nono: 0.5.0 -> 0.23.0
+Date: Mon, 06 Apr 2026 19:21:10 +0000
+Message-ID: <503601.c4194481233@nixpkgs.nixlore.dev>
+In-Reply-To: <503601@nixpkgs.nixlore.dev>
+References: <503601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504011
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503601#issuecomment-4194481233
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Version [0.29.1](https://github.com/always-further/nono/releases/tag/v0.29.1) is out. Please bump
