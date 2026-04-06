@@ -1,19 +1,17 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-secret: 0.1.7 -> 0.1.8
-Date: Mon, 06 Apr 2026 08:18:51 +0000
-Message-ID: <507190.r4060983931@nixpkgs.nixlore.dev>
-In-Reply-To: <507190@nixpkgs.nixlore.dev>
-References: <507190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/unifi: fix stop behavior
+Date: Mon, 06 Apr 2026 08:19:38 +0000
+Message-ID: <507128.r4060986332@nixpkgs.nixlore.dev>
+In-Reply-To: <507128@nixpkgs.nixlore.dev>
+References: <507128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507190#pullrequestreview-4060983931
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507128#pullrequestreview-4060986332
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
