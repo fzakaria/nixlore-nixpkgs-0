@@ -1,15 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.imbalanced-learn: fix build, enable upstream fixed test
-Date: Mon, 06 Apr 2026 02:53:30 +0000
-Message-ID: <500096.merged.1775444010@nixpkgs.nixlore.dev>
-In-Reply-To: <500096@nixpkgs.nixlore.dev>
-References: <500096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-7.0: init at 7.0.5
+Date: Mon, 06 Apr 2026 10:10:49 +0000
+Message-ID: <500165.r4061420244@nixpkgs.nixlore.dev>
+In-Reply-To: <500165@nixpkgs.nixlore.dev>
+References: <500165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500096
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500165#pullrequestreview-4061420244
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76dc873ee276a75bb727a9f377d21bcac50bf232.
+* diff LGTM
+* graylog 7.0.6 has been released
+* this would need a rebase
+* as graylog 6.3. [won't be added](https://github.com/NixOS/nixpkgs/pull/499866) and as 6.2 goes EOL at the end of this month, I think nothing would block the cleanups you are talking about anymore.
