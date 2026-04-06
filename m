@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: 0.26.1 -> 0.26.2
-Date: Mon, 06 Apr 2026 18:39:55 +0000
-Message-ID: <495103.merged.1775500795@nixpkgs.nixlore.dev>
-In-Reply-To: <495103@nixpkgs.nixlore.dev>
-References: <495103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seatd: 0.9.2 -> 0.9.3
+Date: Mon, 06 Apr 2026 21:06:39 +0000
+Message-ID: <495523.c4195001633@nixpkgs.nixlore.dev>
+In-Reply-To: <495523@nixpkgs.nixlore.dev>
+References: <495523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495103
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495523#issuecomment-4195001633
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab99bd196b3bb64c68d9304dba255ef8d1c0a150.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6697
