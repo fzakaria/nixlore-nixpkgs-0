@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundtouch: 2.4.0 -> 2.4.1
-Date: Mon, 06 Apr 2026 17:09:24 +0000
-Message-ID: <504823.merged.1775495364@nixpkgs.nixlore.dev>
-In-Reply-To: <504823@nixpkgs.nixlore.dev>
-References: <504823@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 06 Apr 2026 17:10:55 +0000
+Message-ID: <504935.c4193745331@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4193745331
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2dc10c19fd21979561864622bc91c961840e85fe.
+@NixOS/marketing-team has no blockers :)
