@@ -1,70 +1,29 @@
-From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unifi: fix stop behavior
-Date: Mon, 06 Apr 2026 00:58:55 +0000
-Message-ID: <507128.patch.f0f23e9ffeb5@nixpkgs.nixlore.dev>
-In-Reply-To: <507128@nixpkgs.nixlore.dev>
-References: <507128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.14 -> 2.43.1
+Date: Mon, 06 Apr 2026 00:59:11 +0000
+Message-ID: <507095.c4189865348@nixpkgs.nixlore.dev>
+In-Reply-To: <507095@nixpkgs.nixlore.dev>
+References: <507095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507128/commits/f0f23e9ffeb55161a111aa54726776a1e0a64c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507095#issuecomment-4189865348
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bf408f553dce51db28bca06f21b5a6e9128563e)
----
- nixos/modules/services/networking/unifi.nix | 11 ++++-------
- nixos/tests/unifi.nix                       | 11 +++++++++++
- 2 files changed, 15 insertions(+), 7 deletions(-)
+@Gerg-L wants to merge this PR.
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 50f8f844188a..1e6236e6d47c 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -160,17 +160,14 @@ in
-       serviceConfig = {
-         Type = "notify";
-         ExecStart = "${cmd} start";
--        ExecStop = "${cmd} stop";
-+        ExecStop = [
-+          "${cmd} stop"
-+          "${lib.getExe' pkgs.util-linux "waitpid"} -t 30 -e $MAINPID"
-+        ];
-         Restart = "always";
--        TimeoutSec = "5min";
-         User = "unifi";
-         UMask = "0077";
-         WorkingDirectory = "${stateDir}";
--        # the stop command exits while the main process is still running, and unifi
--        # wants to manage its own child processes. this means we have to set KillSignal
--        # to something the main process ignores, otherwise every stop will have unifi.service
--        # fail with SIGTERM status.
--        KillSignal = "SIGCONT";
- 
-         # Hardening
-         AmbientCapabilities = "";
-diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
-index 0f357630b587..a15a622f78b8 100644
---- a/nixos/tests/unifi.nix
-+++ b/nixos/tests/unifi.nix
-@@ -21,8 +21,19 @@
- 
-     machine.wait_for_unit("unifi.service")
-     machine.wait_for_open_port(8880)
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
-+    machine.succeed("pgrep mongod")
- 
-     status = json.loads(machine.succeed("curl --silent --show-error --fail-with-body http://localhost:8880/status"))
-     assert status["meta"]["rc"] == "ok"
-+
-+    machine.succeed("systemctl stop unifi.service")
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=inactive'")
-+    machine.fail("pgrep mongod")
-+
-+    machine.succeed("systemctl start unifi.service")
-+    machine.wait_for_unit("unifi.service")
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
-+    machine.succeed("pgrep mongod")
-   '';
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gerg-L is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
