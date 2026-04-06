@@ -1,20 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: propagate infrared-protocols
-Date: Mon, 06 Apr 2026 14:59:37 +0000
-Message-ID: <507279.c4192946597@nixpkgs.nixlore.dev>
-In-Reply-To: <507279@nixpkgs.nixlore.dev>
-References: <507279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.3.0 -> 26.4.0
+Date: Mon, 06 Apr 2026 15:08:47 +0000
+Message-ID: <507287.c4192993730@nixpkgs.nixlore.dev>
+In-Reply-To: <507287@nixpkgs.nixlore.dev>
+References: <507287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507279#issuecomment-4192946597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507287#issuecomment-4192993730
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an "entity platform requirement": https://github.com/home-assistant/core/blob/2026.4.1/script/gen_requirements_all.py#L476
-Our `dependencies` come with a comment
+## `nixpkgs-review` result
 
-> Only packages required in pyproject.toml
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-so we should decide whether to put everything in `requirements.txt` there or revert this.
+Command: `nixpkgs-review pr 507287`
+Commit: `eda0d54cbb2698eb1c04ddf557be7c8b136ed152`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- actual-server
