@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.quicknes: 0-unstable-2024-10-21 -> 0-unstable-2026-03-31
-Date: Mon, 06 Apr 2026 10:11:05 +0000
-Message-ID: <507203.merged.1775470265@nixpkgs.nixlore.dev>
-In-Reply-To: <507203@nixpkgs.nixlore.dev>
-References: <507203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccmeter: init at 2.0.0
+Date: Mon, 06 Apr 2026 10:11:21 +0000
+Message-ID: <507227.c4191614288@nixpkgs.nixlore.dev>
+In-Reply-To: <507227@nixpkgs.nixlore.dev>
+References: <507227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507203
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507227#issuecomment-4191614288
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14d9a1bab967cc785b1f59f725406a5ca6606e0e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507227`
+Commit: `e972749b8d527909d502b96fa5dc30bb0e1e00a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ccmeter
