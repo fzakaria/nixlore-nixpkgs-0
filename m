@@ -1,16 +1,46 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: knossosnet: Failure to Launch FSO AppImage on x86_64 NixOS
-Date: Mon, 06 Apr 2026 01:47:55 +0000
-Message-ID: <507134.c4189955993@nixpkgs.nixlore.dev>
-In-Reply-To: <507134@nixpkgs.nixlore.dev>
-References: <507134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musicfree-desktop: fix build by updating better-sqlite3
+Date: Mon, 06 Apr 2026 01:48:12 +0000
+Message-ID: <507138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507134#issuecomment-4189955993
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507138
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Knossos.net does not set the executable bit on downloaded FSO builds, but needs it set in order to run the game. Please ensure that the FSO appimage files in the bin directory of Knossos.net's game library are set executable (in your case: `chmod +x /home/is/Games/Knossos/bin/FSO-25.0.0/linux/fs2_open_25_0_0_x64_SSE2*.AppImage`) and try again.
-This will need to be done each time you download a new engine, but not for any mods you download.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507138
+base-commit: 9471b1ec9d62ecd81999df8042b484ebb7a397f8
