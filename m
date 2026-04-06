@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexa: review fixes, drop ffmpeg support
-Date: Mon, 06 Apr 2026 20:02:29 +0000
-Message-ID: <507360.c4194685280@nixpkgs.nixlore.dev>
-In-Reply-To: <507360@nixpkgs.nixlore.dev>
-References: <507360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lacy: 0.6.1 -> 0.7.0
+Date: Mon, 06 Apr 2026 20:02:39 +0000
+Message-ID: <507135.merged.1775505759@nixpkgs.nixlore.dev>
+In-Reply-To: <507135@nixpkgs.nixlore.dev>
+References: <507135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507360#issuecomment-4194685280
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507360`
-Commit: `326d40898b9983d2d014c226118dbc88972641a5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nexa
+Merged into master as 26dbf09114e76283b4d3e7d4c1bf2a15ce44ae79.
