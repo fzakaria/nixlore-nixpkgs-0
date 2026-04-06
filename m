@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: 0-unstable-2026-01-17 -> 0-unstable-2026-03-31
-Date: Mon, 06 Apr 2026 15:15:20 +0000
-Message-ID: <507294.patch.4f2617472f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <507294@nixpkgs.nixlore.dev>
-References: <507294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.3.0 -> 26.4.0
+Date: Mon, 06 Apr 2026 15:16:15 +0000
+Message-ID: <507287.c4193029417@nixpkgs.nixlore.dev>
+In-Reply-To: <507287@nixpkgs.nixlore.dev>
+References: <507287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507294/commits/4f2617472f7b15275a5daf7ed1f235acda5e50fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507287#issuecomment-4193029417
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index 7b7a27b4c3e3..23f5f5400e65 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -28,14 +28,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wezterm";
--  version = "0-unstable-2026-01-17";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "wezterm";
-     repo = "wezterm";
--    rev = "05343b387085842b434d267f91b6b0ec157e4331";
-+    rev = "577474d89ee61aef4a48145cdec82a638d874751";
-     fetchSubmodules = true;
--    hash = "sha256-V6WvkNZryYofarsyfcmsuvtpNJ/c3O+DmOKNvoYPbmA=";
-+    hash = "sha256-LNQJAYILUZ9LZ4E4soh7tr5Zy+rntHz1Gd66lyPPkdk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507287`
+Commit: `eda0d54cbb2698eb1c04ddf557be7c8b136ed152`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- actual-server
