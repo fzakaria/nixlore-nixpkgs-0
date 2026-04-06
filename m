@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: explain why pmix is not found with pkg-config
-Date: Mon, 06 Apr 2026 20:06:41 +0000
-Message-ID: <507323.merged.1775506001@nixpkgs.nixlore.dev>
-In-Reply-To: <507323@nixpkgs.nixlore.dev>
-References: <507323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.044 -> 5.046
+Date: Mon, 06 Apr 2026 20:10:26 +0000
+Message-ID: <507298.r4064272540@nixpkgs.nixlore.dev>
+In-Reply-To: <507298@nixpkgs.nixlore.dev>
+References: <507298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507323
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507298#pullrequestreview-4064272540
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d023353ced7276596b6c84041e06a6f7ba472b.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
