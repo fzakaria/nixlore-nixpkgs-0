@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.1.0 -> 18.1.3
-Date: Mon, 06 Apr 2026 18:37:56 +0000
-Message-ID: <507313.c4194245618@nixpkgs.nixlore.dev>
-In-Reply-To: <507313@nixpkgs.nixlore.dev>
-References: <507313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cgit: migrate to by-name, switch to hash
+Date: Mon, 06 Apr 2026 18:38:10 +0000
+Message-ID: <507324.r4063815514@nixpkgs.nixlore.dev>
+In-Reply-To: <507324@nixpkgs.nixlore.dev>
+References: <507324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507313#issuecomment-4194245618
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507324#pullrequestreview-4063815514
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
