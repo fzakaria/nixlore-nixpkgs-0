@@ -1,42 +1,50 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-enhanced: 1.4.2 -> 1.5.1
-Date: Mon, 06 Apr 2026 23:44:15 +0000
-Message-ID: <507415.c4195604697@nixpkgs.nixlore.dev>
-In-Reply-To: <507415@nixpkgs.nixlore.dev>
-References: <507415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.great-tables: cleanup, skip failing test
+Date: Mon, 06 Apr 2026 23:44:54 +0000
+Message-ID: <507420.c4195606513@nixpkgs.nixlore.dev>
+In-Reply-To: <507420@nixpkgs.nixlore.dev>
+References: <507420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507415#issuecomment-4195604697
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507420#issuecomment-4195606513
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 507415`
-Commit: [`9a6336d739338332fe91f94f86b9b41d4e4c27bc`](https://github.com/NixOS/nixpkgs/commit/9a6336d739338332fe91f94f86b9b41d4e4c27bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a6336d739338332fe91f94f86b9b41d4e4c27bc..pull/507415/head))
-Merge: [`69163965788dfd077aff0cd146de6c991ca62c8e`](https://github.com/NixOS/nixpkgs/commit/69163965788dfd077aff0cd146de6c991ca62c8e)
-
-Logs: https://github.com/tree-sapii/nixpkgs-review-gha/actions/runs/24056687537
+Command: `nixpkgs-review pr 507420`
+Commit: `53f60dd675e8064c19b5fd8cbd10e7d1747e7683`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- deezer-enhanced
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python314Packages.great-tables
+- python314Packages.great-tables.dist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 4 packages built:
+
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python314Packages.great-tables
+- python314Packages.great-tables.dist
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python314Packages.great-tables
+- python314Packages.great-tables.dist
