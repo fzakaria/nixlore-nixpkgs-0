@@ -1,17 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] Nextcloud updates (32.0.8, 33.0.2)
-Date: Mon, 06 Apr 2026 10:20:34 +0000
-Message-ID: <507220.r4061465338@nixpkgs.nixlore.dev>
-In-Reply-To: <507220@nixpkgs.nixlore.dev>
-References: <507220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: fix build, add torchvision to test dependencies
+Date: Mon, 06 Apr 2026 10:20:37 +0000
+Message-ID: <507217.merged.1775470837@nixpkgs.nixlore.dev>
+In-Reply-To: <507217@nixpkgs.nixlore.dev>
+References: <507217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507220#pullrequestreview-4061465338
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507217
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Merged into master as f70f42b622a934968aea579ea224aee066444198.
