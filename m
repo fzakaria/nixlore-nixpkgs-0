@@ -1,38 +1,28 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] osmo-sgsn: 1.13.0 -> 1.13.1
-Date: Mon, 06 Apr 2026 21:15:37 +0000
-Message-ID: <507380.patch.a85386bd5995@nixpkgs.nixlore.dev>
-In-Reply-To: <507380@nixpkgs.nixlore.dev>
-References: <507380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helion: 0.3.2 -> 1.0.0
+Date: Mon, 06 Apr 2026 21:16:26 +0000
+Message-ID: <507373.c4195049763@nixpkgs.nixlore.dev>
+In-Reply-To: <507373@nixpkgs.nixlore.dev>
+References: <507373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507380/commits/a85386bd59956feb9589d8e9d1c2ce2072f7cd40
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507373#issuecomment-4195049763
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmo-sgsn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/os/osmo-sgsn/package.nix b/pkgs/by-name/os/osmo-sgsn/package.nix
-index 3abbc3a01490..0b6f6065dcf9 100644
---- a/pkgs/by-name/os/osmo-sgsn/package.nix
-+++ b/pkgs/by-name/os/osmo-sgsn/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osmo-sgsn";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "osmo-sgsn";
-     rev = finalAttrs.version;
--    hash = "sha256-ht8ejeD2whV0Ww5G3coUntLrIp2S0gZBRS6kF7w9KZY=";
-+    hash = "sha256-POitmYZNSGlnIm65VmqneDOyoN+OaB69Fk3iG7L1UXQ=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507373 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.helion.gpuCheck`
+Commit: `7a9c3a84798aa01d1632d780c36832ddbd8ac733`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.helion.gpuCheck
+- python3Packages.helion.gpuCheck.dist (python3Packages.helion.gpuCheck.dist.dist)
