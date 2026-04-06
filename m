@@ -1,54 +1,118 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "David Mkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Mon, 06 Apr 2026 23:51:28 +0000
-Message-ID: <507424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flameshot: 13.3.0 -> 14.0rc1
+Date: Mon, 06 Apr 2026 23:51:29 +0000
+Message-ID: <507424.patch.d6df7a56a298@nixpkgs.nixlore.dev>
+In-Reply-To: <507424@nixpkgs.nixlore.dev>
+References: <507424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424/commits/d6df7a56a29849d74aaa73de7949241d150852c3
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Flameshot to the first release candidate of v14.
-Release notes: https://github.com/flameshot-org/flameshot/releases/tag/v14.0.rc1
-Diff: https://github.com/flameshot-org/flameshot/compare/v13.3.0...v14.0.rc1
-
-A notable change is a fix to something that has plagued users on GNOME Wayland, the clipboard copy failure. The capture window now stays briefly alive until the data is properly collected.
-
-~~I am yet to build and run the package on macOS, will do so tomorrow.~~ Builds and runs on **aarch64-darwin**.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507424
-base-commit: 66848708d590fd2d50c0af209abaca135dbb4c07
+ .../fl/flameshot/load-missing-deps.patch      | 54 +++++++++----------
+ pkgs/by-name/fl/flameshot/package.nix         |  4 +-
+ 2 files changed, 29 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flameshot/load-missing-deps.patch b/pkgs/by-name/fl/flameshot/load-missing-deps.patch
+index 848f5cdaeebe..ccd4efc29a3d 100644
+--- a/pkgs/by-name/fl/flameshot/load-missing-deps.patch
++++ b/pkgs/by-name/fl/flameshot/load-missing-deps.patch
+@@ -1,46 +1,46 @@
+---- a/CMakeLists.txt	2025-08-21 13:12:55
+-+++ b/CMakeLists.txt	2025-08-21 13:16:26
+-@@ -24,28 +24,8 @@
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -35,27 +35,7 @@
+  #Needed due to linker error with QtColorWidget
+  set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+  
+-+find_package(QtColorWidgets REQUIRED)
+- 
++-
+ -# Dependency can be fetched via flatpak builder
+ -if(EXISTS "${CMAKE_SOURCE_DIR}/external/Qt-Color-Widgets/CMakeLists.txt")
+--    add_subdirectory("${CMAKE_SOURCE_DIR}/external/Qt-Color-Widgets" EXCLUDE_FROM_ALL)
++-  add_subdirectory("${CMAKE_SOURCE_DIR}/external/Qt-Color-Widgets" EXCLUDE_FROM_ALL)
+ -else()
+--    FetchContent_Declare(
+--        qtColorWidgets
+--        GIT_REPOSITORY https://gitlab.com/mattbas/Qt-Color-Widgets.git
+--        GIT_TAG 352bc8f99bf2174d5724ee70623427aa31ddc26a
+--    )
++-  FetchContent_Declare(
++-    qtColorWidgets
++-    GIT_REPOSITORY https://gitlab.com/mattbas/Qt-Color-Widgets.git
++-    GIT_TAG 5d52e907e50dc88cf969b41cea44665ff6c475b1
++-  )
+ -  #Workaround for duplicate GUID in windows WIX installer
+--  if (WIN32)
+--      FetchContent_GetProperties(qtColorWidgets)
+--      if(NOT qtcolorwidgets_POPULATED)
+--          FetchContent_Populate(qtColorWidgets)
+--          add_subdirectory(${qtcolorwidgets_SOURCE_DIR} ${qtcolorwidgets_BINARY_DIR} EXCLUDE_FROM_ALL)
+--      endif()
++-  if(WIN32)
++-    FetchContent_GetProperties(qtColorWidgets)
++-    if(NOT qtcolorwidgets_POPULATED)
++-      FetchContent_Populate(qtColorWidgets)
++-      add_subdirectory(${qtcolorwidgets_SOURCE_DIR} ${qtcolorwidgets_BINARY_DIR} EXCLUDE_FROM_ALL)
++-    endif()
+ -  else()
+--      FetchContent_MakeAvailable(qtColorWidgets)
++-    FetchContent_MakeAvailable(qtColorWidgets)
+ -  endif()
+ -endif()
+--
+++find_package(QtColorWidgets REQUIRED)
++ 
+  # This can be read from ${PROJECT_NAME} after project() is called
+- if (APPLE)
+-   set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+-@@ -133,12 +113,7 @@
++ if(APPLE)
++@@ -124,12 +104,7 @@
++ # ToDo: Check if this is used anywhere
+  option(BUILD_STATIC_LIBS ON)
+  
+- if (APPLE)
++ if(WIN32 OR APPLE)
+ -  FetchContent_Declare(
+--      qHotKey
+--      GIT_REPOSITORY https://github.com/flameshot-org/QHotkey
+--      GIT_TAG master
++-    qHotKey
++-    GIT_REPOSITORY https://github.com/flameshot-org/QHotkey
++-    GIT_TAG master
+ -  )
+ -  FetchContent_MakeAvailable(QHotKey)
+ +  find_package(QHotKey REQUIRED)
+  endif()
+  
+- add_subdirectory(src)
++ add_subdirectory(src)
+\ No newline at end of file
+diff --git a/pkgs/by-name/fl/flameshot/package.nix b/pkgs/by-name/fl/flameshot/package.nix
+index 7ae09fd008df..274d439c040c 100644
+--- a/pkgs/by-name/fl/flameshot/package.nix
++++ b/pkgs/by-name/fl/flameshot/package.nix
+@@ -19,13 +19,13 @@ assert stdenv.hostPlatform.isDarwin -> (!enableWlrSupport);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flameshot";
+-  version = "13.3.0";
++  version = "14.0.rc1";
+ 
+   src = fetchFromGitHub {
+     owner = "flameshot-org";
+     repo = "flameshot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RyoLniRmJRinLUwgmaA4RprYAVHnoPxCP9LyhHfUPe0=";
++    hash = "sha256-7YvmZ9oSYD3VepIml4ixj40IPfTAR0R3MF8DuhdkHUM=";
+   };
+ 
+   cmakeFlags = [
