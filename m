@@ -1,39 +1,39 @@
-From: "sarahec" <sarahec@nextquestion.net>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python313Packages.langgraph-sdk: 0.3.12 -> 0.3.13
-Date: Mon, 06 Apr 2026 17:42:32 +0000
-Message-ID: <507331.patch.fa7823e7100e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python313Packages.langgraph: 1.1.3 -> 1.1.6
+Date: Mon, 06 Apr 2026 17:42:33 +0000
+Message-ID: <507331.patch.bf86b76aebec@nixpkgs.nixlore.dev>
 In-Reply-To: <507331@nixpkgs.nixlore.dev>
 References: <507331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507331/commits/fa7823e7100e0c12f092da0a4c05d2418761dcf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507331/commits/bf86b76aebec94f0d23b83da6163d32077dc00aa
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
+ pkgs/development/python-modules/langgraph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index f762f62a7a7a..22d1912f6d43 100644
---- a/pkgs/development/python-modules/langgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
-@@ -18,14 +18,14 @@
- 
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 42ca6a2feedb..01200d17308b 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -41,14 +41,14 @@
+ }:
  buildPythonPackage (finalAttrs: {
-   pname = "langgraph-sdk";
--  version = "0.3.12";
-+  version = "0.3.13";
+   pname = "langgraph";
+-  version = "1.1.4";
++  version = "1.1.6";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "sdk==${finalAttrs.version}";
--    hash = "sha256-J8QqbzJe5tW11Nuio2uFAJk2EZIL1LNGIbJn7TZvlaA=";
-+    hash = "sha256-pu2/iITwXJ1PdFJKu0g5cOqPukKURSITCpgCIxERRsw=";
+     tag = finalAttrs.version;
+-    hash = "sha256-7wFomrg5w4KTEprx9b93zQaeAbD5s1TPo97WZ/2R0S4=";
++    hash = "sha256-9YuvzPmyNOfx8AolUaY8XFeYUpWRmudtLEAUadRUAqY=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/sdk-py";
+   postgresqlTestSetupPost = ''
