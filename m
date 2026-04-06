@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x2010: 0-unstable-2024-11-19 -> 0-unstable-2026-03-31
-Date: Mon, 06 Apr 2026 06:31:23 +0000
-Message-ID: <507187.patch.3a1040fd5c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <507187@nixpkgs.nixlore.dev>
-References: <507187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] casilda: 1.2.0 -> 1.2.2
+Date: Mon, 06 Apr 2026 06:31:33 +0000
+Message-ID: <507188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507187/commits/3a1040fd5c7c5a7ba7604a84ce33798eed94b402
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507188
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x2010.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://gitlab.gnome.org/jpu/casilda/-/compare/1.2.0...1.2.2
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-index 7f0624716e60..64d38695d142 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "snes9x2010";
--  version = "0-unstable-2024-11-19";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "snes9x2010";
--    rev = "f9ae8fd28b13070a945a829ccf41cbf90a21d0f7";
--    hash = "sha256-nsExAYnzDenPvXzeN60jGykRTrCGMi/mRPV+vgS8ZtE=";
-+    rev = "693c0dd2a3004a6332a076a08d14c78086f26bc1";
-+    hash = "sha256-/+VdaLY6JycN2o1/LOPFIOmcp6ZVAqpX1MVuHN3B/Nc=";
-   };
- 
-   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
+https://gitlab.gnome.org/jpu/casilda/-/blob/1.2.2/CHANGELOG.md?ref_type=tags#122
+https://gitlab.gnome.org/jpu/casilda/-/tags/1.2.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507188
+base-commit: 00ec31ec5293e1ba5508d6139fcf9457e9df7e83
