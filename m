@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infracost: 0.10.43 -> 0.10.44
-Date: Mon, 06 Apr 2026 08:44:55 +0000
-Message-ID: <507211.patch.8e471692bc0c@nixpkgs.nixlore.dev>
-In-Reply-To: <507211@nixpkgs.nixlore.dev>
-References: <507211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin{,-web}: 10.11.7 -> 10.11.8
+Date: Mon, 06 Apr 2026 08:45:29 +0000
+Message-ID: <507129.c4191210886@nixpkgs.nixlore.dev>
+In-Reply-To: <507129@nixpkgs.nixlore.dev>
+References: <507129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507211/commits/8e471692bc0cfb967763fc8e379ba9761ff5c91c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507129#issuecomment-4191210886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infracost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
-index 261a61b30e6f..4f56c8ea08fd 100644
---- a/pkgs/by-name/in/infracost/package.nix
-+++ b/pkgs/by-name/in/infracost/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "infracost";
--  version = "0.10.43";
-+  version = "0.10.44";
- 
-   src = fetchFromGitHub {
-     owner = "infracost";
-     rev = "v${finalAttrs.version}";
-     repo = "infracost";
--    sha256 = "sha256-02HQp11MfUKK0tXcBRmGqatG5C7462VEWtHHCjLv32I=";
-+    sha256 = "sha256-7TH7ZWANQMlhfpCP5OdiQCL6OsFP1RK5YGV8hGuouBY=";
-   };
--  vendorHash = "sha256-cNL68orv14HhzwsuaqzfDbVnBsMNE3Lu4EiCvKQhgpM=";
-+  vendorHash = "sha256-ZG6DjYcHvEii55ayx6x168L2v04n/pAZRqqQ7DKvugA=";
- 
-   ldflags = [
-     "-s"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-507129-to-release-25.11 origin/release-25.11
+cd .worktree/backport-507129-to-release-25.11
+git switch --create backport-507129-to-release-25.11
+git cherry-pick -x 2cb104fae115fd2bb3976d9fc69bf23bd3c53555
+```
