@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoclue2: add D-Bus policy to access wpa_supplicant
-Date: Sun, 05 Apr 2026 23:06:38 +0000
-Message-ID: <482749.rc3037471125@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 09:34:52 +0000
+Message-ID: <482749.rc3038809269@nixpkgs.nixlore.dev>
 In-Reply-To: <482749.rc2899638152@nixpkgs.nixlore.dev>
 References: <482749@nixpkgs.nixlore.dev> <482749.rc2899638152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482749#discussion_r3037471125
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482749#discussion_r3038809269
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            </policy>
 > +          </busconfig>
 
-We /are/ using that already, that's what `services.dbus.package = [cfg.package]` does.
-
-Or is supposed to be doing.
-
-@domenkozar which requests are being blocked, and what does this rule allow?
-
-The rules shipped and enabled [haven't changed since 2018](https://gitlab.freedesktop.org/geoclue/geoclue/-/blob/master/data/org.freedesktop.GeoClue2.conf.in?ref_type=heads), and I doubt if these were incomplete there wouldn't have been other distros reporting it...
+I don't have the original error message anymore, but when geoclue tries to query wpa_supplicant for a scan of networks to determine location it returns an policy error and fallsback to geoip reverse lookup (which is often inaccurate).
