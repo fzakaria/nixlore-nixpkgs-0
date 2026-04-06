@@ -1,46 +1,64 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wsjtx: 2.7.0 -> 3.0.0
-Date: Mon, 06 Apr 2026 02:14:31 +0000
-Message-ID: <507145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wsjtx: add update script
+Date: Mon, 06 Apr 2026 02:14:32 +0000
+Message-ID: <507145.patch.86d196fad690@nixpkgs.nixlore.dev>
+In-Reply-To: <507145@nixpkgs.nixlore.dev>
+References: <507145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507145/commits/86d196fad6900b51c7283c28285dccd40e8cd383
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507145
-base-commit: d160334aa3627ee1ab58570b59425c24bcf6a1b7
+ pkgs/applications/radio/wsjtx/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
+index 6aabb7f824eb..387604e423ef 100644
+--- a/pkgs/applications/radio/wsjtx/default.nix
++++ b/pkgs/applications/radio/wsjtx/default.nix
+@@ -5,6 +5,7 @@
+   asciidoc,
+   asciidoctor,
+   cmake,
++  gitUpdater,
+   pkg-config,
+   fftw,
+   fftwFloat,
+@@ -21,13 +22,13 @@
+   wrapQtAppsHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "wsjtx";
+   version = "2.7.0";
+ 
+   src = fetchgit {
+     url = "https://git.code.sf.net/p/wsjt/wsjtx";
+-    rev = "wsjtx-${version}";
++    rev = "wsjtx-${finalAttrs.version}";
+     hash = "sha256-AAPZTJUhz3x/28B9rk2uwFs1bkcEvaj+hOzAjpsFALQ=";
+   };
+ 
+@@ -56,6 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+ 
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "wsjtx-";
++    ignoredVersions = "(-rc).*";
++  };
++
+   meta = {
+     description = "Weak-signal digital communication modes for amateur radio";
+     longDescription = ''
+@@ -73,4 +79,4 @@ stdenv.mkDerivation rec {
+       numinit
+     ];
+   };
+-}
++})
