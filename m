@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttplug-lite: init at 2.5.5
-Date: Mon, 06 Apr 2026 22:13:04 +0000
-Message-ID: <507021.r4064805163@nixpkgs.nixlore.dev>
-In-Reply-To: <507021@nixpkgs.nixlore.dev>
-References: <507021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: 1.30.0 -> 1.31.0
+Date: Mon, 06 Apr 2026 22:13:27 +0000
+Message-ID: <506729.merged.1775513607@nixpkgs.nixlore.dev>
+In-Reply-To: <506729@nixpkgs.nixlore.dev>
+References: <506729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507021#pullrequestreview-4064805163
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506729
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into master as d388231f6548db016050fb5699ab045a4024394e.
