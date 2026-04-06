@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: fix stop behavior
-Date: Mon, 06 Apr 2026 00:58:56 +0000
-Message-ID: <505784.c4189864913@nixpkgs.nixlore.dev>
-In-Reply-To: <505784@nixpkgs.nixlore.dev>
-References: <505784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] telegram-desktop: 6.6.2 -> 6.7.5, _64gram: 1.1.94 -> 1.1.99
+Date: Mon, 06 Apr 2026 05:26:58 +0000
+Message-ID: <505783.c4190492611@nixpkgs.nixlore.dev>
+In-Reply-To: <505783@nixpkgs.nixlore.dev>
+References: <505783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505784#issuecomment-4189864913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505783#issuecomment-4190492611
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507128
+> Hi, could you please update to version 6.7.2? It includes some fixes for MTProto that I really need.
+
+6.7.3 released
