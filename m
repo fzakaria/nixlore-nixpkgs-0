@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] engelsystem: 3.6.0 -> 3.7.0, adopt
-Date: Mon, 06 Apr 2026 01:59:25 +0000
-Message-ID: <504767.merged.1775440765@nixpkgs.nixlore.dev>
-In-Reply-To: <504767@nixpkgs.nixlore.dev>
-References: <504767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 06 Apr 2026 02:29:31 +0000
+Message-ID: <504935.c4190041395@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504767
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4190041395
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89117680ae126e15080417e8701e675aa2ab5718.
+Android just has #507124 since Google changed their version formatting (again).
