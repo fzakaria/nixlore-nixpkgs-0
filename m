@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rt: remove
-Date: Mon, 06 Apr 2026 12:00:07 +0000
-Message-ID: <502889.c4192117985@nixpkgs.nixlore.dev>
-In-Reply-To: <502889@nixpkgs.nixlore.dev>
-References: <502889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `codexia`, `codexia-web`: init at 0.26.0
+Date: Mon, 06 Apr 2026 12:34:17 +0000
+Message-ID: <502999.c4192268308@nixpkgs.nixlore.dev>
+In-Reply-To: <502999@nixpkgs.nixlore.dev>
+References: <502999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502889#issuecomment-4192117985
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502999#issuecomment-4192268308
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I think it would be a good idea to instead replace the outdated trees with overridden standard kernels that just set the few extra kernel options, like a slimmed down version of hardenedKernelFor, except it only touches the structuredExtraConfig.
+As said before
 
-This is orthogonal to the patch here, though: for the kernels removed this can't be done because they actually need the rt patchset to have PREEMPT_RT.
+> Nevertheless, maybe it's just me nitpicking - It shouldn't be a blocker.
 
-For newer kernels this _could_ be done, but isn't part of this PR at all. That being said, as outlined in https://github.com/NixOS/nixpkgs/pull/471091#issuecomment-3740441866 I don't see us adding more attributes for custo kconfig combinations some people need.
+I suggest submitting this issue to the Nixpkgs Review Requests channel on Matrix to bring it to the attention of a committer.
