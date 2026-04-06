@@ -1,50 +1,65 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydantic{,-core}: 2.12.5 -> 2.13.0b3, repo move
-Date: Mon, 06 Apr 2026 19:44:17 +0000
-Message-ID: <507357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydantic-core: 2.41.5 -> 2.45.0, repo move
+Date: Mon, 06 Apr 2026 19:44:18 +0000
+Message-ID: <507357.patch.75a17c10fbe7@nixpkgs.nixlore.dev>
+In-Reply-To: <507357@nixpkgs.nixlore.dev>
+References: <507357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507357/commits/75a17c10fbe703ac52e6ec8e1b4937c4adda7c7f
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `pydantic-core`, fetch from PyPI instead of GitHub since upstream has archived the `pydantic/pydantic-core` repo and merged the code into `pydantic/pydantic`. So far the Pydantic repo has no tags that point to pydantic-core releases.
-
-If they start tagging GitHub commits or making releases in the main repo for pydantic-core updates, we can switch back to fetching from GitHub.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507357
-base-commit: 89ec4ded9539a40dcdcaaf04627f0b1c90197630
+ .../python-modules/pydantic-core/default.nix     | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index c59679649a88..713620079896 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
+   cargo,
+   rustPlatform,
+   rustc,
+@@ -21,19 +21,18 @@
+ let
+   pydantic-core = buildPythonPackage rec {
+     pname = "pydantic-core";
+-    version = "2.41.5";
++    version = "2.45.0";
+     pyproject = true;
+ 
+-    src = fetchFromGitHub {
+-      owner = "pydantic";
+-      repo = "pydantic-core";
+-      tag = "v${version}";
+-      hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
++    src = fetchPypi {
++      pname = "pydantic_core";
++      inherit version;
++      hash = "sha256-o/9lkhfcs9E0Qu00jhLhLtbIdnkRVKV13vH+qbtmfY4=";
+     };
+ 
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       inherit pname version src;
+-      hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
++      hash = "sha256-OD2nw4tf5Xt75tfp5faaWz5BjEVsFSyLSqSeEXIZWl4=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -64,7 +63,6 @@ let
+     ];
+ 
+     meta = {
+-      changelog = "https://github.com/pydantic/pydantic-core/releases/tag/${src.tag}";
+       description = "Core validation logic for pydantic written in rust";
+       homepage = "https://github.com/pydantic/pydantic-core";
+       license = lib.licenses.mit;
