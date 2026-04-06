@@ -1,51 +1,33 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: 10.2p1 -> 10.3p1
-Date: Mon, 06 Apr 2026 04:06:18 +0000
-Message-ID: <507169.patch.625b04014302@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh_gssapi: update patch to latest
+Date: Mon, 06 Apr 2026 04:06:19 +0000
+Message-ID: <507169.patch.aa13fbfb81d1@nixpkgs.nixlore.dev>
 In-Reply-To: <507169@nixpkgs.nixlore.dev>
 References: <507169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507169/commits/625b04014302131fed8732b0f6b2fcc441bb9991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507169/commits/aa13fbfb81d1819c2665f7c20bd0574c5f2795a1
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/openssh/common.nix  | 3 ++-
  pkgs/tools/networking/openssh/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index fc59d8773bdd..deeab329d6cd 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -71,7 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
-     ./dont_create_privsep_path.patch
--
-+  ]
-+  ++ lib.optionals (lib.versionOlder finalAttrs.version "10.3") [
-     # See discussion in https://github.com/NixOS/nixpkgs/issues/466049 and
-     # https://gitlab.archlinux.org/archlinux/packaging/packages/openssh/-/issues/23
-     (fetchpatch {
 diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 29bdb80eebf1..dd58586699c9 100644
+index dd58586699c9..6c9f80ea429c 100644
 --- a/pkgs/tools/networking/openssh/default.nix
 +++ b/pkgs/tools/networking/openssh/default.nix
-@@ -14,11 +14,11 @@ in
- {
-   openssh = common rec {
-     pname = "openssh";
--    version = "10.2p1";
-+    version = "10.3p1";
+@@ -96,8 +96,8 @@ in
  
-     src = fetchurl {
-       url = urlFor version;
--      hash = "sha256-zMQsBBmTeVkmP6Hb0W2vwYxWuYTANWLSk3zlamD3mLI=";
-+      hash = "sha256-VmgqNruS3PS08Bb9jsjnQFm3mo3iXBXWcNcx59GORfQ=";
-     };
+       (fetchpatch {
+         name = "openssh-gssapi.patch";
+-        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.1p1-1/debian/patches/gssapi.patch";
+-        hash = "sha256-/wJ3AA+RscHjFRSeL0LENviKlCglpOi7HNuCxidpQV8=";
++        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.2p1-6/debian/patches/gssapi.patch";
++        hash = "sha256-mYrJJrE6l0r/VYLWlOTGkKLzj9Dj4wOLgJyW/NLGaeo=";
+       })
+     ];
  
-     extraPatches = [
