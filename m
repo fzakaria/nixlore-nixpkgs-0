@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smeagol: 0.5.0 -> 0.5.1
-Date: Mon, 06 Apr 2026 22:43:51 +0000
-Message-ID: <507363.r4064912232@nixpkgs.nixlore.dev>
-In-Reply-To: <507363@nixpkgs.nixlore.dev>
-References: <507363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
+Date: Mon, 06 Apr 2026 22:44:32 +0000
+Message-ID: <507371.c4195414145@nixpkgs.nixlore.dev>
+In-Reply-To: <507371@nixpkgs.nixlore.dev>
+References: <507371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507363#pullrequestreview-4064912232
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4195414145
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@gkaganov are you on 25.11 stable or on -unstable?
