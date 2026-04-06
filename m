@@ -1,27 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
-Date: Sun, 05 Apr 2026 18:42:54 +0000
-Message-ID: <498106.c4189337670@nixpkgs.nixlore.dev>
-In-Reply-To: <498106@nixpkgs.nixlore.dev>
-References: <498106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] me3: init at 0.11.0
+Date: Mon, 06 Apr 2026 02:03:47 +0000
+Message-ID: <498117.c4189985721@nixpkgs.nixlore.dev>
+In-Reply-To: <498117@nixpkgs.nixlore.dev>
+References: <498117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#issuecomment-4189337670
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498117#issuecomment-4189985721
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498106`
-Commit: `74247edddfff702ee41938750d73d8a2e4206172`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qbz
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6692
