@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.25.10 -> 0.26.8
-Date: Mon, 06 Apr 2026 16:19:34 +0000
-Message-ID: <506080.merged.1775492374@nixpkgs.nixlore.dev>
-In-Reply-To: <506080@nixpkgs.nixlore.dev>
-References: <506080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] utfcpp: make it an alias to utf8cpp
+Date: Mon, 06 Apr 2026 16:28:32 +0000
+Message-ID: <506096.merged.1775492912@nixpkgs.nixlore.dev>
+In-Reply-To: <506096@nixpkgs.nixlore.dev>
+References: <506096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506096
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3764ed5eeeeb430517ac7c40c03a53560a00acb4.
+Merged into staging as 524429fea6c569f00c90d57213c475a7381b9e14.
