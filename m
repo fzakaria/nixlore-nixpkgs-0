@@ -1,52 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Splice mapattrs optimize
-Date: Mon, 06 Apr 2026 10:31:10 +0000
-Message-ID: <507232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs/splice: bring mapAttrs into scope
+Date: Mon, 06 Apr 2026 10:31:11 +0000
+Message-ID: <507232.patch.d7dff39146a2@nixpkgs.nixlore.dev>
+In-Reply-To: <507232@nixpkgs.nixlore.dev>
+References: <507232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507232/commits/d7dff39146a2bfa4f9ecc2e9c2c88a83894910de
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-See commit messages.
-
-@zimbatm :wave:  thank you for discovering and improving this in #506588
-
-Please review, and if possible adopt these thoughts in future changes.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+... and take it from lib. Inconsequential, but it's a good convention
+because it has occasional improvements to builtins' intentionally
+highly unchanging behavior.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507232
-base-commit: a1233761aad4b03f1ab4c0267a76438a79310b5c
+ pkgs/top-level/splice.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 5468d23c377d..c08aceaa2abf 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -18,6 +18,7 @@ lib: pkgs: actuallySplice:
+ 
+ let
+   inherit (lib.customisation) mapCrossIndex renameCrossIndexFrom;
++  inherit (lib) mapAttrs;
+ 
+   spliceReal =
+     inputs:
+@@ -66,7 +67,7 @@ let
+           # `__functor__` for functions instead.
+           defaultValue;
+     in
+-    builtins.mapAttrs merge mash;
++    mapAttrs merge mash;
+ 
+   splicePackages =
+     {
