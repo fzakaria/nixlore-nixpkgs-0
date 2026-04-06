@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604051 -> 0.1.202604061
-Date: Mon, 06 Apr 2026 12:00:35 +0000
-Message-ID: <507218.c4192119617@nixpkgs.nixlore.dev>
-In-Reply-To: <507218@nixpkgs.nixlore.dev>
-References: <507218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: propagate infrared-protocols
+Date: Mon, 06 Apr 2026 12:01:52 +0000
+Message-ID: <507215.r4061828643@nixpkgs.nixlore.dev>
+In-Reply-To: <507215@nixpkgs.nixlore.dev>
+References: <507215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507218#issuecomment-4192119617
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507215#pullrequestreview-4061828643
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507218`
-Commit: `31615ce62866384f13111956e7ea20fa048f49b2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Sorry I missed that! Can you use the `wip-home-assistant` branch and remove mentions of the infrared component from `tests.nix` and the NixOS test?
