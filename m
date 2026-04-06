@@ -1,52 +1,631 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin: migrate to by-name
-Date: Mon, 06 Apr 2026 01:34:04 +0000
-Message-ID: <507136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin: migrate to by-name
+Date: Mon, 06 Apr 2026 01:34:05 +0000
+Message-ID: <507136.patch.aa5028110f34@nixpkgs.nixlore.dev>
+In-Reply-To: <507136@nixpkgs.nixlore.dev>
+References: <507136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507136/commits/aa5028110f3451cc1b7783c853ca957161a4423d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting `master` because this shouldn’t cause any rebuilds.
-
-- Updates `darwin` to use a `by-name` overlay (à la `tclPackages`);
-- Inlines `ghc-standalone-archive` in `all-packages.nix` because it’s a function; and
-- Moves `reattach-to-user-namespace` out because it was never in the `darwin` package set.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507136
-base-commit: d5fb4a5f56be1b5fcaff4510e5247ff79d4756ac
+ .../re/reattach-to-user-namespace/package.nix |  37 ++
+ .../darwin/DarwinTools/default.nix            |  40 --
+ .../darwin/DarwinTools/sw_vers-CFPriv.patch   |  19 -
+ .../AvailabilityVersions/package.nix          | 118 ----
+ ...t-setting-an-upper-bound-on-versions.patch | 243 --------
+ .../apple-source-releases/Csu/package.nix     |  31 -
+ .../Csu/setup-hooks/add-Csu-lib-path.sh       |   4 -
+ .../apple-source-releases/ICU/package.nix     | 237 -------
+ .../patches/suppress-icu-check-crash.patch    |  13 -
+ .../IOKitTools/meson.build.in                 |  75 ---
+ .../IOKitTools/package.nix                    |  61 --
+ .../PowerManagement/meson.build.in            |  23 -
+ .../PowerManagement/package.nix               |  29 -
+ .../adv_cmds/meson.build.in                   | 225 -------
+ .../adv_cmds/package.nix                      |  86 ---
+ .../basic_cmds/meson.build.in                 |  25 -
+ .../basic_cmds/package.nix                    |  20 -
+ .../bootstrap_cmds/meson.build.in             |  61 --
+ .../bootstrap_cmds/package.nix                |  80 ---
+ ...pecify-MIGCC-for-use-with-substitute.patch |  13 -
+ ...0002-Always-remove-working-directory.patch |  19 -
+ .../copyfile/meson.build.in                   |  38 --
+ .../copyfile/package.nix                      |  77 ---
+ .../developer_cmds/meson.build.in             |  92 ---
+ .../developer_cmds/package.nix                |  35 --
+ .../diskdev_cmds/meson.build.in               | 223 -------
+ .../diskdev_cmds/package.nix                  |  68 --
+ .../doc_cmds/meson.build.in                   |  31 -
+ .../doc_cmds/package.nix                      |  52 --
+ .../apple-source-releases/dyld/meson.build.in | 262 --------
+ .../apple-source-releases/dyld/package.nix    | 177 ------
+ .../patches/0001-Disable-kdebug-trace.patch   | 108 ----
+ .../dyld/patches/0003-Add-weaklinking_h.patch |  34 -
+ .../0004-Fix-llvm-op-info-callback-args.patch |  13 -
+ ...SL-based-CoreCrypto-digest-functions.patch | 370 -----------
+ .../0006-Add-dsc_extractor_bin_cpp.patch      |  39 --
+ .../0007-Fix-missing-writeChainEntry.patch    |  13 -
+ .../file_cmds/meson.build.in                  | 390 ------------
+ .../file_cmds/package.nix                     | 145 -----
+ ...missing-extern-unix2003_compat-to-ls.patch |  26 -
+ ...-missing-ifdef-for-private-APFS-APIs.patch |  33 -
+ .../apple-source-releases/libffi/package.nix  | 122 ----
+ .../libffi/patches/automake-1.18.patch        |  14 -
+ .../patches/fix-tramponline-memory-leak.patch |  13 -
+ .../libiconv/meson.build.in                   | 347 -----------
+ .../libiconv/meson.options                    |   1 -
+ .../libiconv/nixpkgs_test.c                   | 116 ----
+ .../libiconv/package.nix                      |  93 ---
+ .../0001-Support-static-module-loading.patch  |  73 ---
+ ...-of-bounds-write-with-encoded-charac.patch |  43 --
+ .../libiconv/static-modules.gperf             |  73 ---
+ .../apple-source-releases/libpcap/package.nix | 100 ---
+ .../libresolv/meson.build.in                  |  67 --
+ .../libresolv/package.nix                     |  60 --
+ .../libsbuf/meson.build.in                    |  17 -
+ .../apple-source-releases/libsbuf/package.nix |  86 ---
+ .../patches/0001-darwin-compatibility.patch   | 137 ----
+ .../libutil/meson.build.in                    |  49 --
+ .../apple-source-releases/libutil/package.nix |  22 -
+ .../apple-source-releases/locale/package.nix  |  63 --
+ .../mail_cmds/meson.build.in                  |  53 --
+ .../mail_cmds/package.nix                     |  20 -
+ .../misc_cmds/meson.build.in                  |  92 ---
+ .../misc_cmds/package.nix                     |  38 --
+ .../mkAppleDerivation.nix                     |  74 ---
+ .../network_cmds/meson.build.in               | 369 -----------
+ .../network_cmds/package.nix                  | 433 -------------
+ ...SL-based-CoreCrypto-digest-functions.patch | 311 ----------
+ .../patch_cmds/meson.build.in                 | 103 ----
+ .../patch_cmds/package.nix                    |  32 -
+ .../remote_cmds/meson.build.in                | 180 ------
+ .../remote_cmds/package.nix                   |  38 --
+ .../removefile/meson.build.in                 |  34 -
+ .../removefile/package.nix                    |  45 --
+ .../shell_cmds/meson.build.in                 | 423 -------------
+ .../shell_cmds/package.nix                    |  71 ---
+ .../system_cmds/meson.build.in                | 583 ------------------
+ .../system_cmds/package.nix                   | 149 -----
+ ...itionalize-security-transition-shims.patch |  33 -
+ .../text_cmds/meson.build.in                  | 396 ------------
+ .../text_cmds/package.nix                     |  86 ---
+ .../apple-source-releases/top/meson.build.in  |  80 ---
+ .../apple-source-releases/top/package.nix     |  42 --
+ ...-change-that-dropped-aarch64-support.patch |  68 --
+ .../update-source-releases.sh                 |  80 ---
+ .../apple-source-releases/versions.json       | 118 ----
+ pkgs/os-specific/darwin/binutils/default.nix  | 126 ----
+ .../darwin/by-name/ad/adv_cmds/meson.build.in | 225 +++++++
+ .../darwin/by-name/ad/adv_cmds/package.nix    |  86 +++
+ .../auto-sign-hook.sh                         |  31 +
+ .../au/autoSignDarwinBinariesHook/package.nix |   6 +
+ .../av/AvailabilityVersions/package.nix       | 118 ++++
+ ...t-setting-an-upper-bound-on-versions.patch | 243 ++++++++
+ .../by-name/ba/basic_cmds/meson.build.in      |  25 +
+ .../darwin/by-name/ba/basic_cmds/package.nix  |  20 +
+ .../by-name/bi/binutils-unwrapped/package.nix | 126 ++++
+ .../by-name/bo/bootstrap_cmds/meson.build.in  |  61 ++
+ .../by-name/bo/bootstrap_cmds/package.nix     |  80 +++
+ ...pecify-MIGCC-for-use-with-substitute.patch |  13 +
+ ...0002-Always-remove-working-directory.patch |  19 +
+ .../darwin/by-name/co/copyfile/meson.build.in |  38 ++
+ .../darwin/by-name/co/copyfile/package.nix    |  77 +++
+ .../darwin/by-name/cs/Csu/package.nix         |  32 +
+ .../cs/Csu/setup-hooks/add-Csu-lib-path.sh    |   4 +
+ .../by-name/cs/Csu/setup-hooks/role.bash      |  71 +++
+ .../darwin/by-name/da/DarwinTools/package.nix |  40 ++
+ .../da/DarwinTools/sw_vers-CFPriv.patch       |  19 +
+ .../by-name/de/developer_cmds/meson.build.in  |  92 +++
+ .../by-name/de/developer_cmds/package.nix     |  35 ++
+ .../by-name/di/diskdev_cmds/meson.build.in    | 223 +++++++
+ .../by-name/di/diskdev_cmds/package.nix       |  68 ++
+ .../darwin/by-name/do/doc_cmds/meson.build.in |  31 +
+ .../darwin/by-name/do/doc_cmds/package.nix    |  52 ++
+ .../darwin/by-name/dy/dyld/meson.build.in     | 262 ++++++++
+ .../darwin/by-name/dy/dyld/package.nix        | 177 ++++++
+ .../patches/0001-Disable-kdebug-trace.patch   | 108 ++++
+ .../dyld/patches/0003-Add-weaklinking_h.patch |  34 +
+ .../0004-Fix-llvm-op-info-callback-args.patch |  13 +
+ ...SL-based-CoreCrypto-digest-functions.patch | 370 +++++++++++
+ .../0006-Add-dsc_extractor_bin_cpp.patch      |  39 ++
+ .../0007-Fix-missing-writeChainEntry.patch    |  13 +
+ .../by-name/fi/file_cmds/meson.build.in       | 390 ++++++++++++
+ .../darwin/by-name/fi/file_cmds/package.nix   | 145 +++++
+ ...missing-extern-unix2003_compat-to-ls.patch |  26 +
+ ...-missing-ifdef-for-private-APFS-APIs.patch |  33 +
+ .../darwin/by-name/ic/ICU/package.nix         | 237 +++++++
+ .../patches/suppress-icu-check-crash.patch    |  13 +
+ .../by-name/io/IOKitTools/meson.build.in      |  75 +++
+ .../darwin/by-name/io/IOKitTools/package.nix  |  61 ++
+ .../darwin/by-name/io/iosSdkPkgs/package.nix  |  77 +++
+ .../darwin/by-name/li/libSystem/package.nix   |  13 +
+ .../darwin/by-name/li/libcxx/package.nix      |  28 +
+ .../darwin/by-name/li/libffi/package.nix      | 122 ++++
+ .../li/libffi/patches/automake-1.18.patch     |  14 +
+ .../patches/fix-tramponline-memory-leak.patch |  13 +
+ .../darwin/by-name/li/libiconv/meson.build.in | 347 +++++++++++
+ .../darwin/by-name/li/libiconv/meson.options  |   1 +
+ .../darwin/by-name/li/libiconv/nixpkgs_test.c | 116 ++++
+ .../darwin/by-name/li/libiconv/package.nix    |  93 +++
+ .../0001-Support-static-module-loading.patch  |  73 +++
+ ...-of-bounds-write-with-encoded-charac.patch |  43 ++
+ .../by-name/li/libiconv/static-modules.gperf  |  73 +++
+ .../darwin/by-name/li/libpcap/package.nix     | 100 +++
+ .../by-name/li/libresolv/meson.build.in       |  67 ++
+ .../darwin/by-name/li/libresolv/package.nix   |  60 ++
+ .../darwin/by-name/li/libsbuf/meson.build.in  |  17 +
+ .../darwin/by-name/li/libsbuf/package.nix     |  86 +++
+ .../patches/0001-darwin-compatibility.patch   | 137 ++++
+ .../darwin/by-name/li/libunwind/package.nix   |  28 +
+ .../darwin/by-name/li/libutil/meson.build.in  |  49 ++
+ .../darwin/by-name/li/libutil/package.nix     |  22 +
+ .../darwin/by-name/lo/locale/package.nix      |  63 ++
+ .../darwin/by-name/ls/lsusb/package.nix       |  32 +
+ .../by-name/ma/mail_cmds/meson.build.in       |  53 ++
+ .../darwin/by-name/ma/mail_cmds/package.nix   |  20 +
+ .../by-name/mi/misc_cmds/meson.build.in       |  92 +++
+ .../darwin/by-name/mi/misc_cmds/package.nix   |  38 ++
+ .../by-name/ne/network_cmds/meson.build.in    | 369 +++++++++++
+ .../by-name/ne/network_cmds/package.nix       | 433 +++++++++++++
+ ...SL-based-CoreCrypto-digest-functions.patch | 311 ++++++++++
+ .../by-name/pa/patch_cmds/meson.build.in      | 103 ++++
+ .../darwin/by-name/pa/patch_cmds/package.nix  |  32 +
+ .../by-name/po/PowerManagement/meson.build.in |  23 +
+ .../by-name/po/PowerManagement/package.nix    |  29 +
+ .../by-name/re/remote_cmds/meson.build.in     | 180 ++++++
+ .../darwin/by-name/re/remote_cmds/package.nix |  38 ++
+ .../by-name/re/removefile/meson.build.in      |  34 +
+ .../darwin/by-name/re/removefile/package.nix  |  45 ++
+ .../by-name/sh/shell_cmds/meson.build.in      | 423 +++++++++++++
+ .../darwin/by-name/sh/shell_cmds/package.nix  |  71 +++
+ .../by-name/si/signingUtils/package.nix       |  27 +
+ .../darwin/by-name/si/signingUtils/utils.sh   |  43 ++
+ .../darwin/by-name/si/sigtool/package.nix     |  32 +
+ .../by-name/sy/system_cmds/meson.build.in     | 583 ++++++++++++++++++
+ .../darwin/by-name/sy/system_cmds/package.nix | 149 +++++
+ ...itionalize-security-transition-shims.patch |  33 +
+ .../by-name/te/text_cmds/meson.build.in       | 396 ++++++++++++
+ .../darwin/by-name/te/text_cmds/package.nix   |  86 +++
+ .../darwin/by-name/to/top/meson.build.in      |  80 +++
+ .../darwin/by-name/to/top/package.nix         |  42 ++
+ ...-change-that-dropped-aarch64-support.patch |  68 ++
+ .../darwin/by-name/tr/trash/package.nix       |  41 ++
+ .../darwin/by-name/tr/trash/trash.diff        |  13 +
+ .../xc/xcodeProjectCheckHook/package.nix      |   6 +
+ .../xc/xcodeProjectCheckHook/setup-hook.sh    |  55 ++
+ .../darwin/ghc-standalone-archive/default.nix |  27 -
+ pkgs/os-specific/darwin/libSystem/default.nix |  13 -
+ pkgs/os-specific/darwin/libcxx/default.nix    |  28 -
+ pkgs/os-specific/darwin/libunwind/default.nix |  28 -
+ pkgs/os-specific/darwin/lsusb/default.nix     |  32 -
+ .../darwin/mk-apple-derivation/default.nix    |  84 +++
+ .../update-source-releases.sh                 |  80 +++
+ .../darwin/mk-apple-derivation/versions.json  | 118 ++++
+ .../reattach-to-user-namespace/default.nix    |  37 --
+ .../darwin/signing-utils/auto-sign-hook.sh    |  31 -
+ .../darwin/signing-utils/default.nix          |  27 -
+ .../os-specific/darwin/signing-utils/utils.sh |  43 --
+ pkgs/os-specific/darwin/sigtool/default.nix   |  32 -
+ pkgs/os-specific/darwin/trash/default.nix     |  41 --
+ pkgs/os-specific/darwin/trash/trash.diff      |  13 -
+ .../xcode-project-check-hook/setup-hook.sh    |  55 --
+ pkgs/os-specific/darwin/xcode/sdk-pkgs.nix    |  73 ---
+ pkgs/top-level/all-packages.nix               |  30 +-
+ pkgs/top-level/darwin-packages.nix            | 361 +++++------
+ 204 files changed, 9964 insertions(+), 9900 deletions(-)
+ create mode 100644 pkgs/by-name/re/reattach-to-user-namespace/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/DarwinTools/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/patches/suppress-icu-check-crash.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/IOKitTools/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/basic_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/basic_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/doc_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/doc_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0003-Add-weaklinking_h.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0007-Fix-missing-writeChainEntry.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libffi/patches/fix-tramponline-memory-leak.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.options
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/nixpkgs_test.c
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0001-Support-static-module-loading.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/static-modules.gperf
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libsbuf/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libsbuf/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libutil/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/mail_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/mail_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/misc_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/misc_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/patch_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/patch_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/remote_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/remote_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/shell_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/shell_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/conditionalize-security-transition-shims.patch
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch
+ delete mode 100755 pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/versions.json
+ delete mode 100644 pkgs/os-specific/darwin/binutils/default.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ad/adv_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/auto-sign-hook.sh
+ create mode 100644 pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/ba/basic_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/ba/basic_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/bi/binutils-unwrapped/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/co/copyfile/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/co/copyfile/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/cs/Csu/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/add-Csu-lib-path.sh
+ create mode 100644 pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/role.bash
+ create mode 100644 pkgs/os-specific/darwin/by-name/da/DarwinTools/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/da/DarwinTools/sw_vers-CFPriv.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/de/developer_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/de/developer_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/di/diskdev_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/do/doc_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0001-Disable-kdebug-trace.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0003-Add-weaklinking_h.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/dy/dyld/patches/0007-Fix-missing-writeChainEntry.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/fi/file_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ic/ICU/patches/suppress-icu-check-crash.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/io/IOKitTools/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/io/IOKitTools/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/io/iosSdkPkgs/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libSystem/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libcxx/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libffi/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libffi/patches/automake-1.18.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libffi/patches/fix-tramponline-memory-leak.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/meson.options
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/nixpkgs_test.c
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/patches/0001-Support-static-module-loading.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libiconv/static-modules.gperf
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libpcap/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libresolv/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libresolv/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libsbuf/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libsbuf/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libsbuf/patches/0001-darwin-compatibility.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libunwind/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/li/libutil/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/lo/locale/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ls/lsusb/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ma/mail_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/ma/mail_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/mi/misc_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/mi/misc_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/pa/patch_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/po/PowerManagement/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/re/removefile/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/re/removefile/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/sh/shell_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/sh/shell_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/si/signingUtils/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/si/signingUtils/utils.sh
+ create mode 100644 pkgs/os-specific/darwin/by-name/si/sigtool/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/sy/system_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/sy/system_cmds/patches/conditionalize-security-transition-shims.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/te/text_cmds/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/to/top/meson.build.in
+ create mode 100644 pkgs/os-specific/darwin/by-name/to/top/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/to/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/tr/trash/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/tr/trash/trash.diff
+ create mode 100644 pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/package.nix
+ create mode 100644 pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/setup-hook.sh
+ delete mode 100644 pkgs/os-specific/darwin/ghc-standalone-archive/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/libSystem/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/libcxx/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/libunwind/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/lsusb/default.nix
+ create mode 100644 pkgs/os-specific/darwin/mk-apple-derivation/default.nix
+ create mode 100755 pkgs/os-specific/darwin/mk-apple-derivation/update-source-releases.sh
+ create mode 100644 pkgs/os-specific/darwin/mk-apple-derivation/versions.json
+ delete mode 100644 pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh
+ delete mode 100644 pkgs/os-specific/darwin/signing-utils/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/signing-utils/utils.sh
+ delete mode 100644 pkgs/os-specific/darwin/sigtool/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/trash/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/trash/trash.diff
+ delete mode 100644 pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh
+ delete mode 100644 pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+
+[nixlore: this patch is 651815 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/re/reattach-to-user-namespace/package.nix b/pkgs/by-name/re/reattach-to-user-namespace/package.nix
+diff --git a/pkgs/os-specific/darwin/DarwinTools/default.nix b/pkgs/os-specific/darwin/DarwinTools/default.nix
+diff --git a/pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch b/pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix b/pkgs/os-specific/darwin/apple-source-releases/Csu/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh b/pkgs/os-specific/darwin/apple-source-releases/Csu/setup-hooks/add-Csu-lib-path.sh
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/suppress-icu-check-crash.patch b/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/suppress-icu-check-crash.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix b/pkgs/os-specific/darwin/apple-source-releases/IOKitTools/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix b/pkgs/os-specific/darwin/apple-source-releases/PowerManagement/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/basic_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch b/pkgs/os-specific/darwin/apple-source-releases/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/copyfile/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/copyfile/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/doc_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/doc_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/doc_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/doc_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/package.nix b/pkgs/os-specific/darwin/apple-source-releases/dyld/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0003-Add-weaklinking_h.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0003-Add-weaklinking_h.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0007-Fix-missing-writeChainEntry.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0007-Fix-missing-writeChainEntry.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libffi/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch b/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/automake-1.18.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/fix-tramponline-memory-leak.patch b/pkgs/os-specific/darwin/apple-source-releases/libffi/patches/fix-tramponline-memory-leak.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.options b/pkgs/os-specific/darwin/apple-source-releases/libiconv/meson.options
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/nixpkgs_test.c b/pkgs/os-specific/darwin/apple-source-releases/libiconv/nixpkgs_test.c
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0001-Support-static-module-loading.patch b/pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0001-Support-static-module-loading.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch b/pkgs/os-specific/darwin/apple-source-releases/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/static-modules.gperf b/pkgs/os-specific/darwin/apple-source-releases/libiconv/static-modules.gperf
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch b/pkgs/os-specific/darwin/apple-source-releases/libsbuf/patches/0001-darwin-compatibility.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libutil/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/libutil/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/mail_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/misc_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/misc_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/misc_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/misc_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix b/pkgs/os-specific/darwin/apple-source-releases/mkAppleDerivation.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/patch_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/patch_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/patch_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/patch_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/remote_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/remote_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/remote_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/remote_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/removefile/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix b/pkgs/os-specific/darwin/apple-source-releases/removefile/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/conditionalize-security-transition-shims.patch b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/patches/conditionalize-security-transition-shims.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/text_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/top/meson.build.in
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch b/pkgs/os-specific/darwin/apple-source-releases/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh b/pkgs/os-specific/darwin/apple-source-releases/update-source-releases.sh
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/auto-sign-hook.sh b/pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/auto-sign-hook.sh
+diff --git a/pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/package.nix b/pkgs/os-specific/darwin/by-name/au/autoSignDarwinBinariesHook/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix b/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+diff --git a/pkgs/os-specific/darwin/by-name/ba/basic_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/ba/basic_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/ba/basic_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ba/basic_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/bi/binutils-unwrapped/package.nix b/pkgs/os-specific/darwin/by-name/bi/binutils-unwrapped/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0001-Specify-MIGCC-for-use-with-substitute.patch
+diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/patches/0002-Always-remove-working-directory.patch
+diff --git a/pkgs/os-specific/darwin/by-name/co/copyfile/meson.build.in b/pkgs/os-specific/darwin/by-name/co/copyfile/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/co/copyfile/package.nix b/pkgs/os-specific/darwin/by-name/co/copyfile/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/cs/Csu/package.nix b/pkgs/os-specific/darwin/by-name/cs/Csu/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/add-Csu-lib-path.sh b/pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/add-Csu-lib-path.sh
+diff --git a/pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/role.bash b/pkgs/os-specific/darwin/by-name/cs/Csu/setup-hooks/role.bash
+diff --git a/pkgs/os-specific/darwin/by-name/da/DarwinTools/package.nix b/pkgs/os-specific/darwin/by-name/da/DarwinTools/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/da/DarwinTools/sw_vers-CFPriv.patch b/pkgs/os-specific/darwin/by-name/da/DarwinTools/sw_vers-CFPriv.patch
+diff --git a/pkgs/os-specific/darwin/by-name/de/developer_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/de/developer_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/de/developer_cmds/package.nix b/pkgs/os-specific/darwin/by-name/de/developer_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/do/doc_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/do/doc_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix b/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/meson.build.in b/pkgs/os-specific/darwin/by-name/dy/dyld/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix b/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0001-Disable-kdebug-trace.patch
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0003-Add-weaklinking_h.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0003-Add-weaklinking_h.patch
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0004-Fix-llvm-op-info-callback-args.patch
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0005-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0006-Add-dsc_extractor_bin_cpp.patch
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0007-Fix-missing-writeChainEntry.patch b/pkgs/os-specific/darwin/by-name/dy/dyld/patches/0007-Fix-missing-writeChainEntry.patch
+diff --git a/pkgs/os-specific/darwin/by-name/fi/file_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/fi/file_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix b/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch b/pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0001-Add-missing-extern-unix2003_compat-to-ls.patch
+diff --git a/pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch b/pkgs/os-specific/darwin/by-name/fi/file_cmds/patches/0002-Add-missing-ifdef-for-private-APFS-APIs.patch
+diff --git a/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix b/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ic/ICU/patches/suppress-icu-check-crash.patch b/pkgs/os-specific/darwin/by-name/ic/ICU/patches/suppress-icu-check-crash.patch
+diff --git a/pkgs/os-specific/darwin/by-name/io/IOKitTools/meson.build.in b/pkgs/os-specific/darwin/by-name/io/IOKitTools/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/io/IOKitTools/package.nix b/pkgs/os-specific/darwin/by-name/io/IOKitTools/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/io/iosSdkPkgs/package.nix b/pkgs/os-specific/darwin/by-name/io/iosSdkPkgs/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libSystem/package.nix b/pkgs/os-specific/darwin/by-name/li/libSystem/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libcxx/package.nix b/pkgs/os-specific/darwin/by-name/li/libcxx/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libffi/package.nix b/pkgs/os-specific/darwin/by-name/li/libffi/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libffi/patches/automake-1.18.patch b/pkgs/os-specific/darwin/by-name/li/libffi/patches/automake-1.18.patch
+diff --git a/pkgs/os-specific/darwin/by-name/li/libffi/patches/fix-tramponline-memory-leak.patch b/pkgs/os-specific/darwin/by-name/li/libffi/patches/fix-tramponline-memory-leak.patch
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/meson.build.in b/pkgs/os-specific/darwin/by-name/li/libiconv/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/meson.options b/pkgs/os-specific/darwin/by-name/li/libiconv/meson.options
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/nixpkgs_test.c b/pkgs/os-specific/darwin/by-name/li/libiconv/nixpkgs_test.c
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix b/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/patches/0001-Support-static-module-loading.patch b/pkgs/os-specific/darwin/by-name/li/libiconv/patches/0001-Support-static-module-loading.patch
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch b/pkgs/os-specific/darwin/by-name/li/libiconv/patches/0002-Fix-ISO-2022-out-of-bounds-write-with-encoded-charac.patch
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/static-modules.gperf b/pkgs/os-specific/darwin/by-name/li/libiconv/static-modules.gperf
+diff --git a/pkgs/os-specific/darwin/by-name/li/libpcap/package.nix b/pkgs/os-specific/darwin/by-name/li/libpcap/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libresolv/meson.build.in b/pkgs/os-specific/darwin/by-name/li/libresolv/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix b/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libsbuf/meson.build.in b/pkgs/os-specific/darwin/by-name/li/libsbuf/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/li/libsbuf/package.nix b/pkgs/os-specific/darwin/by-name/li/libsbuf/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libsbuf/patches/0001-darwin-compatibility.patch b/pkgs/os-specific/darwin/by-name/li/libsbuf/patches/0001-darwin-compatibility.patch
+diff --git a/pkgs/os-specific/darwin/by-name/li/libunwind/package.nix b/pkgs/os-specific/darwin/by-name/li/libunwind/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in b/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/li/libutil/package.nix b/pkgs/os-specific/darwin/by-name/li/libutil/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/lo/locale/package.nix b/pkgs/os-specific/darwin/by-name/lo/locale/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ls/lsusb/package.nix b/pkgs/os-specific/darwin/by-name/ls/lsusb/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ma/mail_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/ma/mail_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/ma/mail_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ma/mail_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/mi/misc_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/mi/misc_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/mi/misc_cmds/package.nix b/pkgs/os-specific/darwin/by-name/mi/misc_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+diff --git a/pkgs/os-specific/darwin/by-name/pa/patch_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/po/PowerManagement/meson.build.in b/pkgs/os-specific/darwin/by-name/po/PowerManagement/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix b/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix b/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/re/removefile/meson.build.in b/pkgs/os-specific/darwin/by-name/re/removefile/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/re/removefile/package.nix b/pkgs/os-specific/darwin/by-name/re/removefile/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/sh/shell_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/sh/shell_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/sh/shell_cmds/package.nix b/pkgs/os-specific/darwin/by-name/sh/shell_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/si/signingUtils/package.nix b/pkgs/os-specific/darwin/by-name/si/signingUtils/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/si/signingUtils/utils.sh b/pkgs/os-specific/darwin/by-name/si/signingUtils/utils.sh
+diff --git a/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix b/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/sy/system_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/sy/system_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix b/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/sy/system_cmds/patches/conditionalize-security-transition-shims.patch b/pkgs/os-specific/darwin/by-name/sy/system_cmds/patches/conditionalize-security-transition-shims.patch
+diff --git a/pkgs/os-specific/darwin/by-name/te/text_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/te/text_cmds/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix b/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/to/top/meson.build.in b/pkgs/os-specific/darwin/by-name/to/top/meson.build.in
+diff --git a/pkgs/os-specific/darwin/by-name/to/top/package.nix b/pkgs/os-specific/darwin/by-name/to/top/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/to/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch b/pkgs/os-specific/darwin/by-name/to/top/patches/0001-Revert-change-that-dropped-aarch64-support.patch
+diff --git a/pkgs/os-specific/darwin/by-name/tr/trash/package.nix b/pkgs/os-specific/darwin/by-name/tr/trash/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/tr/trash/trash.diff b/pkgs/os-specific/darwin/by-name/tr/trash/trash.diff
+diff --git a/pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/package.nix b/pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/package.nix
+diff --git a/pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/setup-hook.sh b/pkgs/os-specific/darwin/by-name/xc/xcodeProjectCheckHook/setup-hook.sh
+diff --git a/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix b/pkgs/os-specific/darwin/ghc-standalone-archive/default.nix
+diff --git a/pkgs/os-specific/darwin/libSystem/default.nix b/pkgs/os-specific/darwin/libSystem/default.nix
+diff --git a/pkgs/os-specific/darwin/libcxx/default.nix b/pkgs/os-specific/darwin/libcxx/default.nix
+diff --git a/pkgs/os-specific/darwin/libunwind/default.nix b/pkgs/os-specific/darwin/libunwind/default.nix
+diff --git a/pkgs/os-specific/darwin/lsusb/default.nix b/pkgs/os-specific/darwin/lsusb/default.nix
+diff --git a/pkgs/os-specific/darwin/mk-apple-derivation/default.nix b/pkgs/os-specific/darwin/mk-apple-derivation/default.nix
+diff --git a/pkgs/os-specific/darwin/mk-apple-derivation/update-source-releases.sh b/pkgs/os-specific/darwin/mk-apple-derivation/update-source-releases.sh
+diff --git a/pkgs/os-specific/darwin/mk-apple-derivation/versions.json b/pkgs/os-specific/darwin/mk-apple-derivation/versions.json
+diff --git a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+diff --git a/pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh b/pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh
+diff --git a/pkgs/os-specific/darwin/signing-utils/default.nix b/pkgs/os-specific/darwin/signing-utils/default.nix
+diff --git a/pkgs/os-specific/darwin/signing-utils/utils.sh b/pkgs/os-specific/darwin/signing-utils/utils.sh
+diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
+diff --git a/pkgs/os-specific/darwin/trash/default.nix b/pkgs/os-specific/darwin/trash/default.nix
+diff --git a/pkgs/os-specific/darwin/trash/trash.diff b/pkgs/os-specific/darwin/trash/trash.diff
+diff --git a/pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh b/pkgs/os-specific/darwin/xcode-project-check-hook/setup-hook.sh
+diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/aa5028110f3451cc1b7783c853ca957161a4423d.patch
