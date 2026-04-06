@@ -1,15 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.kdeconnect: bluetooth configuration incomplete
-Date: Mon, 06 Apr 2026 16:05:24 +0000
-Message-ID: <479507.c4193364852@nixpkgs.nixlore.dev>
-In-Reply-To: <479507@nixpkgs.nixlore.dev>
-References: <479507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [25.11] waywall: 0-unstable-2025-08-03 -> 0.2026.02.06
+Date: Mon, 06 Apr 2026 19:55:34 +0000
+Message-ID: <479079.closed.1775505334@nixpkgs.nixlore.dev>
+In-Reply-To: <479079@nixpkgs.nixlore.dev>
+References: <479079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479507#issuecomment-4193364852
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479079
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and Android says it has "accessed [nearby devices] in the past 24 hours".
+Closed without merging.
