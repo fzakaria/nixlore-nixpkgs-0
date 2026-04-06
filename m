@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulken_beta: 595.44.03 -> 595.44.05
-Date: Mon, 06 Apr 2026 20:26:52 +0000
-Message-ID: <506341.r4064339712@nixpkgs.nixlore.dev>
-In-Reply-To: <506341@nixpkgs.nixlore.dev>
-References: <506341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: fix package tag (1.18.1 -> 1.19.1)
+Date: Mon, 06 Apr 2026 20:27:58 +0000
+Message-ID: <506345.r4064344546@nixpkgs.nixlore.dev>
+In-Reply-To: <506345@nixpkgs.nixlore.dev>
+References: <506345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506341#pullrequestreview-4064339712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506345#pullrequestreview-4064344546
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
