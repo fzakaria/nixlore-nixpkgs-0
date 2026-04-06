@@ -1,50 +1,52 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: fix modprobe
-Date: Mon, 06 Apr 2026 22:04:34 +0000
-Message-ID: <507397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: fix modprobe
+Date: Mon, 06 Apr 2026 22:04:35 +0000
+Message-ID: <507397.patch.d36077c0b686@nixpkgs.nixlore.dev>
+In-Reply-To: <507397@nixpkgs.nixlore.dev>
+References: <507397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507397/commits/d36077c0b686c91cea9d20edd58da632d4f28318
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #504407
-
-Upstream systemd changed how modprobe is discovered. It is now searched for on path. Thus, add the kmod package to the ExecSearchPath of the modprobe@.service.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream systemd changed how modprobe is discovered. It is now searched
+for on path. Thus, add the kmod package to the ExecSearchPath of the
+modprobe@.service.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507397
-base-commit: ab4b7fa1709dd45ff2315b3fd9c95e96fb3a164d
+ nixos/modules/system/boot/systemd.nix | 4 ++++
+ nixos/tests/systemd-misc.nix          | 5 +++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 0b9124709f85..56b87de1f394 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -792,6 +792,10 @@ in
+       path = [ pkgs.util-linux ];
+       overrideStrategy = "asDropin";
+     };
++    systemd.services."modprobe@" = {
++      restartIfChanged = false;
++      serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
++    };
+     systemd.services.systemd-random-seed.restartIfChanged = false;
+     systemd.services.systemd-remount-fs.restartIfChanged = false;
+     systemd.services.systemd-update-utmp.restartIfChanged = false;
+diff --git a/nixos/tests/systemd-misc.nix b/nixos/tests/systemd-misc.nix
+index 2623f78add63..30f9fe720059 100644
+--- a/nixos/tests/systemd-misc.nix
++++ b/nixos/tests/systemd-misc.nix
+@@ -60,5 +60,10 @@ in
+     machine.succeed("systemctl status example.service | grep 'Active: active'")
+ 
+     machine.succeed("systemctl show --property TasksMax --value user-1000.slice | grep 100")
++
++    with subtest("modprobe@ services work"):
++      modprobe_service_status = machine.succeed("systemctl show --property ExecMainStatus modprobe@configfs.service")
++      print(modprobe_service_status)
++      t.assertEqual("ExecMainStatus=0\n", modprobe_service_status)
+   '';
+ }
