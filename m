@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
-Date: Mon, 06 Apr 2026 22:41:16 +0000
-Message-ID: <507371.c4195402865@nixpkgs.nixlore.dev>
-In-Reply-To: <507371@nixpkgs.nixlore.dev>
-References: <507371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.9.2 -> 0.9.3
+Date: Mon, 06 Apr 2026 22:41:21 +0000
+Message-ID: <507396.r4064905211@nixpkgs.nixlore.dev>
+In-Reply-To: <507396@nixpkgs.nixlore.dev>
+References: <507396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4195402865
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507396#pullrequestreview-4064905211
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with overriding the JRE instead. Leaning on `JAVA_HOME` isn't compatible with having determinate, hermetic builds.
+Approved.
 
-Let me investigate adding a custom `jre` option.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
