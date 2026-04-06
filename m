@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalapack: 2.2.2 -> 2.2.3
-Date: Mon, 06 Apr 2026 10:16:58 +0000
-Message-ID: <506293.c4191652025@nixpkgs.nixlore.dev>
-In-Reply-To: <506293@nixpkgs.nixlore.dev>
-References: <506293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
+Date: Mon, 06 Apr 2026 10:18:12 +0000
+Message-ID: <506201.c4191657608@nixpkgs.nixlore.dev>
+In-Reply-To: <506201@nixpkgs.nixlore.dev>
+References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506293#issuecomment-4191652025
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#issuecomment-4191657608
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fixed the commit message.
+@Peronia give that a shot
