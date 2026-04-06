@@ -1,24 +1,29 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-bin (149.0): constantly crashing
-Date: Mon, 06 Apr 2026 11:35:24 +0000
-Message-ID: <507167.c4192024878@nixpkgs.nixlore.dev>
-In-Reply-To: <507167@nixpkgs.nixlore.dev>
-References: <507167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: 0.14.1 -> 0.14.2
+Date: Mon, 06 Apr 2026 11:36:12 +0000
+Message-ID: <507206.c4192027595@nixpkgs.nixlore.dev>
+In-Reply-To: <507206@nixpkgs.nixlore.dev>
+References: <507206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507167#issuecomment-4192024878
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507206#issuecomment-4192027595
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error `failed to import supplied dmabufs: One or more argument values are invalid` may be related to NVIDIA driver:
+@eljamm wants to merge this PR.
 
-https://forums.developer.nvidia.com/t/wayland-on-egpu-nvidia-driver-failing-to-provide-buffers/276260
-https://github.com/gfx-rs/wgpu/issues/3747
-https://github.com/NVIDIA/egl-wayland/issues/41
-https://github.com/NVIDIA/egl-wayland/issues/72
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
 
-I cannot reproduce the problem with my Radeon desktop.
-
-@hedning do you have any insights on this? Firefox crashes when playing a video on fullscreen.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
