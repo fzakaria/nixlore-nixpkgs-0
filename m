@@ -1,15 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 06 Apr 2026 02:29:31 +0000
-Message-ID: <504935.c4190041395@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kermit: fix build
+Date: Mon, 06 Apr 2026 02:51:23 +0000
+Message-ID: <504607.rc3037749065@nixpkgs.nixlore.dev>
+In-Reply-To: <504607.rc3006586991@nixpkgs.nixlore.dev>
+References: <504607@nixpkgs.nixlore.dev> <504607.rc3006586991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4190041395
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607#discussion_r3037749065
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Android just has #507124 since Google changed their version formatting (again).
+> diff --git a/pkgs/by-name/ke/kermit/package.nix b/pkgs/by-name/ke/kermit/package.nix
+> @@ -1,51 +1,63 @@
+> [...]
+>    ];
+>  
+>    unpackPhase = ''
+> -    mkdir -p src
+> -    pushd src
+> +    runHook preUnpack
+>      tar xvzf $src
+> +    runHook postUnpack
+
+       > unpacking source archive /nix/store/8b8vkw55bpqz3xckc47b7h9mypnk1bl5-cku302.tar.gz
+       > unpacker appears to have produced no directories
