@@ -1,27 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 1.9.0 -> 1.10.0
-Date: Mon, 06 Apr 2026 18:04:17 +0000
-Message-ID: <507334.c4194055485@nixpkgs.nixlore.dev>
-In-Reply-To: <507334@nixpkgs.nixlore.dev>
-References: <507334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-03-24 -> 0-unstable-2026-04-02
+Date: Mon, 06 Apr 2026 18:04:38 +0000
+Message-ID: <507332.merged.1775498678@nixpkgs.nixlore.dev>
+In-Reply-To: <507332@nixpkgs.nixlore.dev>
+References: <507332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507334#issuecomment-4194055485
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507332
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507334`
-Commit: `81a5fdfd6b62fbf22ef1af4376d87250a21d6abe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feishin
+Merged into master as e4eff7b1e4c8f9cf798ada059c3580b8d9e0a09f.
