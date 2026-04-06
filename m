@@ -1,19 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-client: init at 26.7.0
-Date: Mon, 06 Apr 2026 17:03:48 +0000
-Message-ID: <506686.c4193692334@nixpkgs.nixlore.dev>
-In-Reply-To: <506686@nixpkgs.nixlore.dev>
-References: <506686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prrte,pmix: 3.0.13 -> 4.1.0, 5.0.10 -> 6.1.0
+Date: Mon, 06 Apr 2026 17:19:07 +0000
+Message-ID: <506779.c4193798379@nixpkgs.nixlore.dev>
+In-Reply-To: <506779@nixpkgs.nixlore.dev>
+References: <506779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506686#issuecomment-4193692334
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506779#issuecomment-4193798379
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will conflict with #506652 so let's wait until that is merged
+From some reason, the openmpi change from https://github.com/NixOS/nixpkgs/pull/411370 to make it find pmix with pkg-config fails the darwin build, so I opened a PR that documents this in a Nix comment:
 
-It doesn't, I just copied a few lines from there, so I can test actual-client after that PR is merged (client inherits server's `nativeBuildInputs`)
+- https://github.com/NixOS/nixpkgs/pull/507323
 
-EDIT: reverted those changes, since #506652 only touches Darwin, and this PR does not support it
+Should be 0 rebuilds, and trivial to merge.
