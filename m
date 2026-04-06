@@ -1,18 +1,29 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero-gui: 0.18.4.5 -> 0.18.4.7; monero-cli: 0.18.4.5 -> 0.18.4.6
-Date: Mon, 06 Apr 2026 07:07:19 +0000
-Message-ID: <507083.c4190839972@nixpkgs.nixlore.dev>
-In-Reply-To: <507083@nixpkgs.nixlore.dev>
-References: <507083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
+Date: Mon, 06 Apr 2026 07:09:53 +0000
+Message-ID: <507060.rc3038326534@nixpkgs.nixlore.dev>
+In-Reply-To: <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev> <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507083#issuecomment-4190839972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038326534
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would i structure the pr title if 2 different pkgs updated to 2 different versions?
+> diff --git a/pkgs/by-name/kl/kloak/package.nix b/pkgs/by-name/kl/kloak/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  libevdev,
+> +  libsodium,
+> +  libinput,
+> +  wayland,
+> +  libxkbcommon,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: rec {
 
-This should be sufficient:
-`monero-gui: 0.18.4.5 -> 0.18.4.7; monero-cli: 0.18.4.5 -> 0.18.4.6`
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
