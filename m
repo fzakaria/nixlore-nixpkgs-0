@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prisma_7, prisma-engines_7: 7.3.0 -> 7.5.0
-Date: Mon, 06 Apr 2026 16:17:55 +0000
-Message-ID: <504280.merged.1775492275@nixpkgs.nixlore.dev>
-In-Reply-To: <504280@nixpkgs.nixlore.dev>
-References: <504280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/telemt: init module
+Date: Mon, 06 Apr 2026 16:33:56 +0000
+Message-ID: <504272.rc3040477581@nixpkgs.nixlore.dev>
+In-Reply-To: <504272.patch.8cbf3ebedf70@nixpkgs.nixlore.dev>
+References: <504272@nixpkgs.nixlore.dev> <504272.patch.8cbf3ebedf70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272#discussion_r3040477581
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as eccaada7c9f48e9ab1afd7611e67c6a192c890e5.
+> diff --git a/nixos/modules/services/networking/telemt.nix b/nixos/modules/services/networking/telemt.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +let
+> +  cfg = config.services.telemt;
+> +
+> +  # TOML format generator for type-safe serialization of Nix attribute sets.
+
+```suggestion
+```
