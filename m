@@ -1,56 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: do not clear session cache on every start
-Date: Mon, 06 Apr 2026 23:49:03 +0000
-Message-ID: <507422.patch.15d83e044f90@nixpkgs.nixlore.dev>
-In-Reply-To: <507422@nixpkgs.nixlore.dev>
-References: <507422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] nixos/modules: import intel-npu module
+Date: Mon, 06 Apr 2026 23:50:07 +0000
+Message-ID: <507423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507422/commits/15d83e044f90c6bc4601985bc638b97ca28131ac
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507423
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../me/mediawiki/keep-session-object-cache.diff     | 13 +++++++++++++
- pkgs/by-name/me/mediawiki/package.nix               |  6 ++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/me/mediawiki/keep-session-object-cache.diff
+Backport #507411
 
-diff --git a/pkgs/by-name/me/mediawiki/keep-session-object-cache.diff b/pkgs/by-name/me/mediawiki/keep-session-object-cache.diff
-new file mode 100644
-index 000000000000..9d7f078b3ada
---- /dev/null
-+++ b/pkgs/by-name/me/mediawiki/keep-session-object-cache.diff
-@@ -0,0 +1,13 @@
-+diff --git a/includes/Installer/DatabaseUpdater.php b/includes/Installer/DatabaseUpdater.php
-+index 8ed996b9dee..733a3210096 100644
-+--- a/includes/Installer/DatabaseUpdater.php
-++++ b/includes/Installer/DatabaseUpdater.php
-+@@ -1380,7 +1380,7 @@ public function purgeCache() {
-+ 		// ObjectCache
-+ 		$this->db->newDeleteQueryBuilder()
-+ 			->deleteFrom( 'objectcache' )
-+-			->where( ISQLPlatform::ALL_ROWS )
-++			->where( "keyname NOT LIKE '%:MWSession:%'" )
-+ 			->caller( __METHOD__ )
-+ 			->execute();
-+ 
-diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-index 137a750715aa..9d81a3ccb17b 100644
---- a/pkgs/by-name/me/mediawiki/package.nix
-+++ b/pkgs/by-name/me/mediawiki/package.nix
-@@ -14,6 +14,12 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-XqjB8yHJ+Nuk0aweTsoYJ/sTUZ1KIZDiOfUUMgWKQmk=";
-   };
- 
-+  patches = [
-+    # NixOS runs the update script on every start as we might need to run some migrations.
-+    # Normally this clears all active sessions, for usability we do not do that.
-+    ./keep-session-object-cache.diff
-+  ];
-+
-   postPatch = ''
-     substituteInPlace includes/installer/CliInstaller.php \
-       --replace-fail '$vars = Installer::getExistingLocalSettings();' '$vars = null;'
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507423
+base-commit: 6a37d79277569f03b0bb684b4297de0ca82db16a
