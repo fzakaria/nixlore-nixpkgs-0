@@ -1,47 +1,27 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "ginsanches" <ginsanches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnucash: 5.14 -> 5.15
-Date: Mon, 06 Apr 2026 14:10:45 +0000
-Message-ID: <507281.patch.73c148d4c49a@nixpkgs.nixlore.dev>
-In-Reply-To: <507281@nixpkgs.nixlore.dev>
-References: <507281@nixpkgs.nixlore.dev>
+Subject: Re: ovito: crash on launching filechooser on gnome
+Date: Mon, 06 Apr 2026 14:13:01 +0000
+Message-ID: <507195.c4192706369@nixpkgs.nixlore.dev>
+In-Reply-To: <507195@nixpkgs.nixlore.dev>
+References: <507195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507281/commits/73c148d4c49a0315e3f23cb84c17c5ae3d78eb17
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507195#issuecomment-4192706369
+X-GitHub-Login: ginsanches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e52f0f6e961e7ac126c9858ebed835c51d9655b)
----
- pkgs/by-name/gn/gnucash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thank you for the tip! I ran the command for both the terminal and the desktop environment and pasted the output for the XDG_DATA_DIRS variable below.
 
-diff --git a/pkgs/by-name/gn/gnucash/package.nix b/pkgs/by-name/gn/gnucash/package.nix
-index 5fb43dfdf35e..dec0fde399c7 100644
---- a/pkgs/by-name/gn/gnucash/package.nix
-+++ b/pkgs/by-name/gn/gnucash/package.nix
-@@ -37,12 +37,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnucash";
--  version = "5.14";
-+  version = "5.15";
- 
-   # raw source code doesn't work out of box; fetchFromGitHub not usable
-   src = fetchurl {
-     url = "https://github.com/Gnucash/gnucash/releases/download/${finalAttrs.version}/gnucash-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-DG/SAhTahqmgRDNZ97YtmivU7YAv1oCFPaS3V6NxrJE=";
-+    hash = "sha256-sL1K9Dtr3jRUIn1LOY6ex6Db1RQ0acE3P8gkw8qrCQk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
-         owner = "Gnucash";
-         repo = "gnucash-docs";
-         tag = finalAttrs.version;
--        hash = "sha256-KaUkpqBSQnrWR/ynZC6DuUUnbCURxwFBVg+f4HVwy3Q=";
-+        hash = "sha256-EI/By0Ek3qDCmi6svX96Wg78UnmsDZzQLRSqErPUuxA=";
-       };
- 
-       nativeBuildInputs = [ cmake ];
+Launched from terminal:
+```
+-declare -x XDG_DATA_DIRS="/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/m7i7812sh0q2ghcxfq0rhs6zph0xlwc5-gtk+3-3.24.51/share/gsettings-schemas/gtk+3-3.24.51:/nix/store/w1iklywkzvz141r08jhsply2mnvjqgkh-libgnomekbd-3.28.1/share/gsettings-schemas/libgnomekbd-3.28.1:/nix/store/2xjf0q5wi2zc6lbs9m7xn26dhk28pgdw-colord-1.4.6/share/gsettings-schemas/colord-1.4.6:/nix/store/yv7fr51m8ifg8rvnwv36gj4imgnkxr6l-libgweather-4.4.4/share/gsettings-schemas/libgweather-4.4.4:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/v4nsbwddiq6cnsqgxhpa5bzmirx9hv3q-gtk4-4.20.3/share/gsettings-schemas/gtk4-4.20.3:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share/gsettings-schemas/gnome-session-49.2:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/v4nsbwddiq6cnsqgxhpa5bzmirx9hv3q-gtk4-4.20.3/share/gsettings-schemas/gtk4-4.20.3:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share/gsettings-schemas/gnome-session-49.2:/nix/store/znn1f8l3yq01zskdaffinshv9525rby1-desktops/share:/home/gin/.nix-profile/share:/nix/profile/share:/home/gin/.local/state/nix/profile/share:/etc/profiles/per-user/gin/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share/gsettings-schemas/gnome-shell-49.2:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share"
+```
+Launched from desktop:
+```
++declare -x XDG_DATA_DIRS="/nix/store/4q08g04dv942s8s40n37jii8mi7ilpib-shared-mime-info-2.4/share:/nix/store/zqc98446lvd5am7k02l1dj18x0qxra4f-glycin-loaders-2.0.7/share:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/v4nsbwddiq6cnsqgxhpa5bzmirx9hv3q-gtk4-4.20.3/share/gsettings-schemas/gtk4-4.20.3:/nix/store/lqfijpb2ildzlnh12vkq111ycj6lajls-gnome-keyring-48.0/share/gsettings-schemas/gnome-keyring-48.0:/nix/store/51hwbp7md5wkwcjdrxwxmpm1y012w6x8-mutter-49.2/share/gsettings-schemas/mutter-49.2:/nix/store/b6c8zlvk6d80h43qwc52npdjxl1z2yrz-evolution-data-server-3.58.2/share/gsettings-schemas/evolution-data-server-3.58.2:/nix/store/lqwqcybi3bgircxr3a1pffg1zmb85wmm-gdm-49.2/share/gsettings-schemas/gdm-49.2:/nix/store/jdp169adfn1jigzvwnma014xq6rnjy2k-gnome-clocks-49.0/share/gsettings-schemas/gnome-clocks-49.0:/nix/store/wf5z20gd4a32arbdnznsrz3dhfxlw2g0-ibus-1.5.33/share/gsettings-schemas/ibus-1.5.33:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/pb7b37q6gcksmcjaryv2cqrpnva2rd24-pipewire-1.4.9/share/gsettings-schemas/pipewire-1.4.9:/nix/store/yv7fr51m8ifg8rvnwv36gj4imgnkxr6l-libgweather-4.4.4/share/gsettings-schemas/libgweather-4.4.4:/nix/store/h26kj07l53y1ymx20i01fkjgam5ln5ps-libnma-1.10.6/share/gsettings-schemas/libnma-1.10.6:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share/gsettings-schemas/gnome-shell-49.2:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/v4nsbwddiq6cnsqgxhpa5bzmirx9hv3q-gtk4-4.20.3/share/gsettings-schemas/gtk4-4.20.3:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share/gsettings-schemas/gnome-session-49.2:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share:/nix/store/rrxqwm3ir4k5hdzfjqav4xnpv4il061k-gsettings-desktop-schemas-49.1/share/gsettings-schemas/gsettings-desktop-schemas-49.1:/nix/store/v4nsbwddiq6cnsqgxhpa5bzmirx9hv3q-gtk4-4.20.3/share/gsettings-schemas/gtk4-4.20.3:/nix/store/dh3ks9g3l0cy6h9iilncx2gnz21kwn9z-gnome-settings-daemon-49.1/share/gsettings-schemas/gnome-settings-daemon-49.1:/nix/store/27kwd1rnl11sf566i4l1j6zx0mf4mywx-gnome-session-49.2/share/gsettings-schemas/gnome-session-49.2:/nix/store/znn1f8l3yq01zskdaffinshv9525rby1-desktops/share:/home/gin/.nix-profile/share:/nix/profile/share:/home/gin/.local/state/nix/profile/share:/etc/profiles/per-user/gin/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share/gsettings-schemas/gnome-shell-49.2:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share:/nix/store/m24xyvj7ibcgcpqyhhdf4i5skmq0nqdd-gnome-shell-49.2/share"
+```
+The GTK3 schemas are only defined in the XDG_DATA_DIRS from the terminal launched program.
+
+I should have looked more closely earlier, but the issue happens with more [apps](https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-1004383128). This seems to confirm the need for the wrapGAppsHook.
