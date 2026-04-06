@@ -1,36 +1,24 @@
-From: "Minegame YTB" <53137994+minegameYTB@users.noreply.github.com>
+From: "gkaganov" <gkaganov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deezer-enhanced: 1.4.2 -> 1.5.1
-Date: Mon, 06 Apr 2026 23:22:43 +0000
-Message-ID: <507415.patch.9a6336d73933@nixpkgs.nixlore.dev>
-In-Reply-To: <507415@nixpkgs.nixlore.dev>
-References: <507415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
+Date: Mon, 06 Apr 2026 23:23:08 +0000
+Message-ID: <507371.c4195540599@nixpkgs.nixlore.dev>
+In-Reply-To: <507371@nixpkgs.nixlore.dev>
+References: <507371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507415/commits/9a6336d739338332fe91f94f86b9b41d4e4c27bc
-X-GitHub-Login: minegameYTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4195540599
+X-GitHub-Login: gkaganov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deezer-enhanced/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I agree with overriding the JRE instead. Leaning on `JAVA_HOME` isn't compatible with having determinate, hermetic builds.
+> 
+> Let me investigate adding a custom `jre` option.
 
-diff --git a/pkgs/by-name/de/deezer-enhanced/package.nix b/pkgs/by-name/de/deezer-enhanced/package.nix
-index 5f850f2cdd27..67de6767442a 100644
---- a/pkgs/by-name/de/deezer-enhanced/package.nix
-+++ b/pkgs/by-name/de/deezer-enhanced/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "deezer-enhanced";
--  version = "1.4.2";
-+  version = "1.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/duzda/deezer-enhanced/releases/download/v${version}/deezer-enhanced_${version}_amd64.deb";
--    hash = "sha256-PRq5R0AXCsW+cEuf1EU+o7g6oa8K5jGAphoNC8cSNFw=";
-+    hash = "sha256-iMqQ6mqP5/1nKjqH58kfiQERUeOF54gHvAOiI8narKI=";
-   };
- 
-   nativeBuildInputs = [
+i understand the concern, but imo respecting $JAVA_HOME is the way to go here because
+1. the maven package does as well (see above)
+2. expecting the user to manually override the jre or jdk for every tool they install creates a bad UX
+3. it does not break hermetic, determinate builds: this derivation does not care what the user's $JAVA_HOME is - the installed package does
+
+if we do want to make the user manually override jdk/jre it should be in a single place that all java tools respect and it should be well documented
