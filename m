@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: 1.4.4 -> 1.4.6
-Date: Mon, 06 Apr 2026 05:15:46 +0000
-Message-ID: <507174.r4060429344@nixpkgs.nixlore.dev>
-In-Reply-To: <507174@nixpkgs.nixlore.dev>
-References: <507174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 15.4.0 -> 15.6.1
+Date: Mon, 06 Apr 2026 05:16:22 +0000
+Message-ID: <507168.c4190464367@nixpkgs.nixlore.dev>
+In-Reply-To: <507168@nixpkgs.nixlore.dev>
+References: <507168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507174#pullrequestreview-4060429344
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507168#issuecomment-4190464367
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 52442 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+@NixOS/nixpkgs-merge-bot merge
