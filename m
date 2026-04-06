@@ -1,65 +1,70 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-core: 2.41.5 -> 2.45.0, repo move
-Date: Mon, 06 Apr 2026 19:44:18 +0000
-Message-ID: <507357.patch.75a17c10fbe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydantic: 2.12.5 -> 2.13.0b3
+Date: Mon, 06 Apr 2026 19:44:19 +0000
+Message-ID: <507357.patch.bce00217777c@nixpkgs.nixlore.dev>
 In-Reply-To: <507357@nixpkgs.nixlore.dev>
 References: <507357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507357/commits/75a17c10fbe703ac52e6ec8e1b4937c4adda7c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507357/commits/bce00217777c0d4cd3367ca216fb6c4af364bd50
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+DO NOT MERGE, pre-release version.
 ---
- .../python-modules/pydantic-core/default.nix     | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pydantic/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-index c59679649a88..713620079896 100644
---- a/pkgs/development/python-modules/pydantic-core/default.nix
-+++ b/pkgs/development/python-modules/pydantic-core/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
-   cargo,
-   rustPlatform,
-   rustc,
-@@ -21,19 +21,18 @@
- let
-   pydantic-core = buildPythonPackage rec {
-     pname = "pydantic-core";
--    version = "2.41.5";
-+    version = "2.45.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index a34ffbb95b29..5f211eed0e01 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -19,7 +19,9 @@
+   cloudpickle,
+   email-validator,
+   dirty-equals,
++  hypothesis,
+   jsonschema,
++  pytest-timeout,
+   pytestCheckHook,
+   pytest-mock,
+   pytest-run-parallel,
+@@ -27,14 +29,14 @@
  
--    src = fetchFromGitHub {
--      owner = "pydantic";
--      repo = "pydantic-core";
--      tag = "v${version}";
--      hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
-+    src = fetchPypi {
-+      pname = "pydantic_core";
-+      inherit version;
-+      hash = "sha256-o/9lkhfcs9E0Qu00jhLhLtbIdnkRVKV13vH+qbtmfY4=";
-     };
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "2.12.5";
++  version = "2.13.0b3";
+   pyproject = true;
  
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       inherit pname version src;
--      hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
-+      hash = "sha256-OD2nw4tf5Xt75tfp5faaWz5BjEVsFSyLSqSeEXIZWl4=";
-     };
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic";
+     tag = "v${version}";
+-    hash = "sha256-9TRLtVNBw2WHQnS0XFHg16Q7FdpTf3e2nb5qE5rlLUA=";
++    hash = "sha256-zxooO1fMqtD8Vy59odEcKBHaD6b7sSL4vScn0Z2+/Rs=";
+   };
  
-     nativeBuildInputs = [
-@@ -64,7 +63,6 @@ let
-     ];
+   patches = lib.optionals (lib.versionAtLeast python.version "3.14.1") [
+@@ -68,15 +70,19 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     cloudpickle
+     dirty-equals
++    hypothesis
+     jsonschema
+     pytest-mock
+     pytest-run-parallel
++    pytest-timeout
+     pytestCheckHook
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
-     meta = {
--      changelog = "https://github.com/pydantic/pydantic-core/releases/tag/${src.tag}";
-       description = "Core validation logic for pydantic written in rust";
-       homepage = "https://github.com/pydantic/pydantic-core";
-       license = lib.licenses.mit;
+   disabledTestPaths = [
+     "tests/benchmarks"
++    "tests/pydantic_core/benchmarks"
++    "tests/pydantic_core/validators/test_allow_partial.py"
+ 
+     # avoid cyclic dependency
+     "tests/test_docs.py"
