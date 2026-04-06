@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitnr: 0.2.2 -> 0.3.0
-Date: Mon, 06 Apr 2026 22:02:24 +0000
-Message-ID: <507131.r4064770053@nixpkgs.nixlore.dev>
-In-Reply-To: <507131@nixpkgs.nixlore.dev>
-References: <507131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.equals: use lib imports instead of builtins
+Date: Mon, 06 Apr 2026 22:03:42 +0000
+Message-ID: <507317.rc3041915900@nixpkgs.nixlore.dev>
+In-Reply-To: <507317.rc3040748259@nixpkgs.nixlore.dev>
+References: <507317@nixpkgs.nixlore.dev> <507317.rc3040748259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507131#pullrequestreview-4064770053
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507317#discussion_r3041915900
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -43,9 +43,8 @@ let
+>    */
+>    equals =
+>      let
+> -      # perf: avoid lib.isFunction because system attrs are never __functor-style attrsets.
+> -      removeFunctions =
+> -        a: removeAttrs a (builtins.filter (n: builtins.isFunction a.${n}) (builtins.attrNames a));
+> +      # System attrs are never __functor-style attrsets, so builtins.isFunction suffices.
+> +      removeFunctions = a: removeAttrs a (filter (n: builtins.isFunction a.${n}) (attrNames a));
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+good idea: https://github.com/NixOS/nixpkgs/pull/507394
