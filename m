@@ -1,19 +1,54 @@
-From: "ginsanches" <ginsanches@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ovito: crash on launching filechooser on gnome
+Subject: [PATCH 1/1] hdf5: fix sema-unused-def-let warning
 Date: Mon, 06 Apr 2026 13:34:28 +0000
-Message-ID: <507195.c4192530703@nixpkgs.nixlore.dev>
-In-Reply-To: <507195@nixpkgs.nixlore.dev>
-References: <507195@nixpkgs.nixlore.dev>
+Message-ID: <507273.patch.7fb2e42e8590@nixpkgs.nixlore.dev>
+In-Reply-To: <507273@nixpkgs.nixlore.dev>
+References: <507273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507195#issuecomment-4192530703
-X-GitHub-Login: ginsanches
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507273/commits/7fb2e42e8590524aae475dda174f2660bd8b3e2a
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully I can provide enough detail, because the cause is a bit vague. The method described to reproduce the error is the exact path I follow, with the addition that Ovito should be launched via the desktop icon. I do notice that your file chooser is different, as if the backend is different.
+---
+ pkgs/tools/misc/hdf5/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-From what I understand of the issue is that the environment when launched from the desktop icon is a separate environment, and that the path to the org.gtk.Settings.FileChooser seems to not be included in the XDG_DATA_DIRS environment variable when launched via the desktop icon, but is when launching via the shell environment of the terminal. When launching via the terminal with  ```env -u XDG_DATA_DIRS ovito``` I also get the crash with the error of the missing settings schema.
-
-https://github.com/user-attachments/assets/a2032fd6-80f0-4b1e-be1a-6435b66d2ee1
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 0507bab15ca4..b7e1a1ab091b 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -90,21 +90,21 @@ stdenv.mkDerivation rec {
+     "-DHDF5_INSTALL_CMAKE_DIR=${placeholder "dev"}/lib/cmake"
+     "-DBUILD_STATIC_LIBS=${lib.boolToString enableStatic}"
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin "-DHDF5_BUILD_WITH_INSTALL_NAME=ON"
+-  ++ lib.optional cppSupport "-DHDF5_BUILD_CPP_LIB=ON"
+-  ++ lib.optional fortranSupport "-DHDF5_BUILD_FORTRAN=ON"
+-  ++ lib.optional szipSupport "-DHDF5_ENABLE_SZIP_SUPPORT=ON"
+-  ++ lib.optionals mpiSupport [ "-DHDF5_ENABLE_PARALLEL=ON" ]
+-  ++ lib.optional enableShared "-DBUILD_SHARED_LIBS=ON"
+-  ++ lib.optional javaSupport "-DHDF5_BUILD_JAVA=ON"
+-  ++ lib.optional usev110Api "-DDEFAULT_API_VERSION=v110"
+-  ++ lib.optionals threadsafe [
++  ++ optional stdenv.hostPlatform.isDarwin "-DHDF5_BUILD_WITH_INSTALL_NAME=ON"
++  ++ optional cppSupport "-DHDF5_BUILD_CPP_LIB=ON"
++  ++ optional fortranSupport "-DHDF5_BUILD_FORTRAN=ON"
++  ++ optional szipSupport "-DHDF5_ENABLE_SZIP_SUPPORT=ON"
++  ++ optionals mpiSupport [ "-DHDF5_ENABLE_PARALLEL=ON" ]
++  ++ optional enableShared "-DBUILD_SHARED_LIBS=ON"
++  ++ optional javaSupport "-DHDF5_BUILD_JAVA=ON"
++  ++ optional usev110Api "-DDEFAULT_API_VERSION=v110"
++  ++ optionals threadsafe [
+     "-DHDF5_ENABLE_THREADSAFE:BOOL=ON"
+     "-DHDF5_BUILD_HL_LIB=OFF"
+   ]
+   # broken in nixpkgs since around 1.14.3 -> 1.14.4.3
+   # https://github.com/HDFGroup/hdf5/issues/4208#issuecomment-2098698567
+-  ++ lib.optional (
++  ++ optional (
+     stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
+   ) "-DHDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16=OFF";
+ 
