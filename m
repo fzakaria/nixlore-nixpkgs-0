@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshell: init at 0.0.22
-Date: Mon, 06 Apr 2026 19:52:01 +0000
-Message-ID: <506365.r4064193011@nixpkgs.nixlore.dev>
-In-Reply-To: <506365@nixpkgs.nixlore.dev>
-References: <506365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rundeck: 5.19.0 -> 5.20.0
+Date: Mon, 06 Apr 2026 19:56:17 +0000
+Message-ID: <506285.merged.1775505377@nixpkgs.nixlore.dev>
+In-Reply-To: <506285@nixpkgs.nixlore.dev>
+References: <506285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506365#pullrequestreview-4064193011
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506285
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into release-25.11 as 83ec596a26cfa7327cb8240982c760c52cc963df.
