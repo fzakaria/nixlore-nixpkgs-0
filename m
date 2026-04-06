@@ -1,50 +1,32 @@
-From: "devnchill" <devnchill@users.noreply.github.com>
+From: "Viena" <169875752+devnchill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] normcap: fix QT_QPA_PLATFORM
-Date: Mon, 06 Apr 2026 01:20:41 +0000
-Message-ID: <507133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] normcap: fix QT_QPA_PLATFORM
+Date: Mon, 06 Apr 2026 01:20:42 +0000
+Message-ID: <507133.patch.26e32306d92b@nixpkgs.nixlore.dev>
+In-Reply-To: <507133@nixpkgs.nixlore.dev>
+References: <507133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507133/commits/26e32306d92b078c8a790f3a19fb08643be0735d
 X-GitHub-Login: devnchill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-earlier xcb was forced causing errors on mac os darwin. this commit removes it so that it is automatically setup by QT .
-
-Closes #353029
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+earlier xcb was forced causing errors on mac os darwin. this commit
+removes it so that it is automatically setup by QT .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507133
-base-commit: be8392fa44fdc454d3f17020b66e598a7e7f52f1
+ pkgs/by-name/no/normcap/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index e4d419d43f50..e6a3da9b82b4 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -70,7 +70,6 @@ ps.buildPythonApplication (finalAttrs: {
+   preFixup = ''
+     makeWrapperArgs+=(
+       "''${qtWrapperArgs[@]}"
+-      --set QT_QPA_PLATFORM xcb
+       --prefix PATH : ${lib.makeBinPath wrapperDeps}
+     )
+   ''
