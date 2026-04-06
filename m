@@ -1,26 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.equals: use lib imports instead of builtins
-Date: Mon, 06 Apr 2026 18:48:59 +0000
-Message-ID: <507317.rc3041093148@nixpkgs.nixlore.dev>
-In-Reply-To: <507317.rc3040840387@nixpkgs.nixlore.dev>
-References: <507317@nixpkgs.nixlore.dev> <507317.rc3040840387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] firefly-iii-data-importer: 2.0.4 -> 2.2.2
+Date: Mon, 06 Apr 2026 18:49:03 +0000
+Message-ID: <507270.r4063877136@nixpkgs.nixlore.dev>
+In-Reply-To: <507270@nixpkgs.nixlore.dev>
+References: <507270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507317#discussion_r3041093148
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507270#pullrequestreview-4063877136
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -43,9 +43,8 @@ let
->    */
->    equals =
->      let
-> -      # perf: avoid lib.isFunction because system attrs are never __functor-style attrsets.
-> -      removeFunctions =
-> -        a: removeAttrs a (builtins.filter (n: builtins.isFunction a.${n}) (builtins.attrNames a));
-> +      # System attrs are never __functor-style attrsets, so builtins.isFunction suffices.
-> +      removeFunctions = a: removeAttrs a (filter (n: builtins.isFunction a.${n}) (attrNames a));
+Approved.
 
-This is not in a function though, so the very small overhead is constant (per `lib` technically) and it reduces the number of `Env`s traversed per `removeFunctions` reference, twice per invocation of the actual function.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507270 --additional-package firefly-iii-data-importer.tests`
+Commit: `aa6341245d11a3a31cae65980052509e6983a25d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii-data-importer
+- firefly-iii-data-importer.tests
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
