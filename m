@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
-Date: Tue, 31 Mar 2026 06:08:13 +0000
-Message-ID: <441878.r4034901925@nixpkgs.nixlore.dev>
-In-Reply-To: <441878@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems/ext: Enable by default with systemd initrd
+Date: Mon, 06 Apr 2026 21:07:45 +0000
+Message-ID: <441682.c4195006959@nixpkgs.nixlore.dev>
+In-Reply-To: <441682@nixpkgs.nixlore.dev>
+References: <441682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#pullrequestreview-4034901925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441682#issuecomment-4195006959
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Closing in favor of #444829
