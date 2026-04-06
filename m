@@ -1,15 +1,34 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiogram: 3.26.0 -> 3.27.0
-Date: Mon, 06 Apr 2026 18:59:23 +0000
-Message-ID: <507264.merged.1775501963@nixpkgs.nixlore.dev>
-In-Reply-To: <507264@nixpkgs.nixlore.dev>
-References: <507264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logurich: 0.7.1 -> 0.9.2
+Date: Mon, 06 Apr 2026 19:01:45 +0000
+Message-ID: <507345.c4194372626@nixpkgs.nixlore.dev>
+In-Reply-To: <507345@nixpkgs.nixlore.dev>
+References: <507345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507264
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507345#issuecomment-4194372626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0576b36abe9caf520c55b8a12313589aba7488ea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507345`
+Commit: `37b3b109f0d01d0568a666303b2ef362580cf2c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cyvest
+- python313Packages.cyvest.dist
+- python313Packages.logurich
+- python313Packages.logurich.dist
+- python314Packages.cyvest
+- python314Packages.cyvest.dist
+- python314Packages.logurich
+- python314Packages.logurich.dist
