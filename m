@@ -1,29 +1,33 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Mon, 06 Apr 2026 09:54:35 +0000
-Message-ID: <506150.rc3038876314@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.rc3037334860@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.rc3037334860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
+Date: Mon, 06 Apr 2026 09:57:46 +0000
+Message-ID: <506201.c4191522062@nixpkgs.nixlore.dev>
+In-Reply-To: <506201@nixpkgs.nixlore.dev>
+References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3038876314
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#issuecomment-4191522062
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      touch $out
-> +    '';
-> +
-> +    version = testers.testVersion {
-> +      command = "mpm --version";
-> +      package = finalPkg;
-> +      version = "MATLAB Package Manager ${finalPkg.version} (${platformInfo.platform})";
-> +    };
+I tried it and observed 2 things:
 
-I've added `versionCheckHook`. It indeed does grep the version substring, which is very good to have during the installation, not just in the tests. This is a great addition, thank you.
+1. I have this error during build:
+    ```log
+    warning: the following units failed: tdarr-node-config-test.service
+        ● tdarr-node-config-test.service - Apply Tdarr node config via API - test
+            Loaded: loaded (/etc/systemd/system/tdarr-node-config-test.service; enabled; preset: ignored)
+            Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-06 11:51:37 CEST; 275ms ago
+        Invocation: a7cf7ab1c7e64516b7249026e932cf43
+            Process: 35194 ExecStart=/nix/store/zr0bm0biirik53divqamrcvi63aa4n3l-unit-script-tdarr-node-config-test-start/bin/tdarr-node-config-test-start (code=exited, status=127)
+        Main PID: 35194 (code=exited, status=127)
+                IP: 0B in, 0B out
+                IO: 0B read, 0B written
+        Mem peak: 1.9M
+                CPU: 8ms
+    ```
 
-However, I would like to verify that the derivation downloads the correct binary. Which is why I would be happy to keep the `testVersion` test alongside `versionCheckHook`
+and after I looked in detail: `/nix/store/6q8l3cfg3i0gq9kwb1q59hfyv4my2s5x-unit-script-tdarr-node-config-test-start/bin/tdarr-node-config-test-start: line 11: /nix/store/xjazgaq1nzvckaza7rmjixwn1l0k8y01-unit-script-tdarr-node-config-test-start/bin/tdarr-node-config-test-start: line 11: /nix/store/xjazgaq1nzvckaza7rmjixwn1l0k8y01-tdarr-node-2.60.01/bin/tdarr-apply-node-db-config: Datei oder Verzeichnis nicht gefunden`
+2. The `pathTranslators` doesn't change (I assume due to the error from 1.)
