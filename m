@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
-Date: Mon, 06 Apr 2026 09:13:55 +0000
-Message-ID: <507060.rc3038731856@nixpkgs.nixlore.dev>
-In-Reply-To: <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev> <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 09:14:06 +0000
+Message-ID: <507060.rc3038732440@nixpkgs.nixlore.dev>
+In-Reply-To: <507060.rc3038731856@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev> <507060.rc3038731856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038731856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038732440
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "kloak";
 > +    rev = finalAttrs.version;
 
-```suggestion
-    tag = finalAttrs.version;
-```
+Seems like you forget this one :D
