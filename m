@@ -1,46 +1,98 @@
-From: "ajgon" <ajgon@users.noreply.github.com>
+From: "Igor Rzegocki" <igor@rzegocki.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsie: 5.0.0 -> 6.2.0
-Date: Mon, 06 Apr 2026 19:58:14 +0000
-Message-ID: <507361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsie: 5.0.0 -> 6.2.0
+Date: Mon, 06 Apr 2026 19:58:15 +0000
+Message-ID: <507361.patch.9e64032f7cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <507361@nixpkgs.nixlore.dev>
+References: <507361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507361/commits/9e64032f7cfeff1fa7673191ac8df9b03e700003
 X-GitHub-Login: ajgon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507361
-base-commit: 4041ddd0014d2cbe4bd80911ce22c546e84e1714
+ pkgs/by-name/wh/whatsie/package.nix | 44 +++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatsie/package.nix b/pkgs/by-name/wh/whatsie/package.nix
+index 7f2a6f1d8cdc..1066d16bfbd9 100644
+--- a/pkgs/by-name/wh/whatsie/package.nix
++++ b/pkgs/by-name/wh/whatsie/package.nix
+@@ -3,30 +3,43 @@
+   lib,
+   stdenv,
+   cmake,
+-  libx11,
+-  libxcb,
+   qt6,
++  linkFarm,
++  hunspellDictsChromium,
++  dictionaries ? [
++    hunspellDictsChromium.en-us
++  ],
+ }:
+ 
++let
++  qtwebengineDictionaries = linkFarm "whatsie-qtwebengine-dictionaries" (
++    map (d: {
++      name = d.dictFileName;
++      path = d;
++    }) dictionaries
++  );
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "whatsie";
+-  version = "5.0.0";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "keshavbhatt";
+     repo = "whatsie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GVXwZZFfPqAmBrP95zleHc2PpMMBj/8xZdW4JpFdYVs=";
++    hash = "sha256-08kJolKPSzKslsUonbwUccpHuThLUCelgqfR8pksnoE=";
+   };
+ 
+   buildInputs = [
+-    libx11
+-    libxcb
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtsvg
+     qt6.qtwebengine
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
++    qt6.qttools
+     qt6.wrapQtAppsHook
+   ];
+ 
+@@ -34,6 +47,25 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  doCheck = true;
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    ctest --output-on-failure --exclude-regex '^tst_(permissions|freedesktop_notifier)$'
++
++    runHook postCheck
++  '';
++
++  postInstall = lib.optionalString (dictionaries != [ ]) ''
++    install -Dm444 -t $out/share/whatsie/qtwebengine_dictionaries \
++      ${qtwebengineDictionaries}/*.bdic
++  '';
++
+   meta = {
+     homepage = "https://github.com/keshavbhatt/whatsie";
+     description = "Feature rich WhatsApp Client for Desktop Linux";
