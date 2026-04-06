@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shellhazard" <shellhazard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.14 -> 2.43.1
-Date: Mon, 06 Apr 2026 00:59:11 +0000
-Message-ID: <507095.c4189865348@nixpkgs.nixlore.dev>
-In-Reply-To: <507095@nixpkgs.nixlore.dev>
-References: <507095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jsonschema: 0.22.0 -> 0.23.1
+Date: Mon, 06 Apr 2026 01:00:05 +0000
+Message-ID: <507073.r4060021486@nixpkgs.nixlore.dev>
+In-Reply-To: <507073@nixpkgs.nixlore.dev>
+References: <507073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507095#issuecomment-4189865348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507073#pullrequestreview-4060021486
+X-GitHub-Login: shellhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gerg-L wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gerg-L is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: shellhazard <shellhazard@users.noreply.github.com>
