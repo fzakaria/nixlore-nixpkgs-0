@@ -1,114 +1,105 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] util-linux: 2.41.3 -> 2.42
-Date: Mon, 06 Apr 2026 00:13:24 +0000
-Message-ID: <507117.patch.4096ee569c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] util-linux: fix 2.42 compile on Darwin
+Date: Mon, 06 Apr 2026 00:13:25 +0000
+Message-ID: <507117.patch.8d4e67943ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <507117@nixpkgs.nixlore.dev>
 References: <507117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117/commits/4096ee569c1f33203eab942bfb2216b7d995e924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117/commits/8d4e67943ea318d486ceb42fc2bb73f2d76f9c41
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop a patch that has been merged upstream.
----
- pkgs/by-name/ut/util-linux/package.nix        | 14 +----
- ...m_lastlog2-add-lpam-to-Makemodule.am.patch | 52 -------------------
- 2 files changed, 2 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/by-name/ut/util-linux/pam_lastlog2-add-lpam-to-Makemodule.am.patch
+Patch submitted upstream:
 
+https://lore.kernel.org/util-linux/CAEUYr6ZjVX1bd-xcBGtFN_ZYwQnXDYsw7d1-7sTpF2BbgfrR+g@mail.gmail.com/T/
+---
+ ...include-correct-struct-statfs-header.patch | 61 +++++++++++++++++++
+ pkgs/by-name/ut/util-linux/package.nix        |  4 ++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ut/util-linux/include-correct-struct-statfs-header.patch
+
+diff --git a/pkgs/by-name/ut/util-linux/include-correct-struct-statfs-header.patch b/pkgs/by-name/ut/util-linux/include-correct-struct-statfs-header.patch
+new file mode 100644
+index 000000000000..6787ef311abf
+--- /dev/null
++++ b/pkgs/by-name/ut/util-linux/include-correct-struct-statfs-header.patch
+@@ -0,0 +1,61 @@
++From 145b6a66dcc725de3c3161db62db7047eb407214 Mon Sep 17 00:00:00 2001
++From: Morgan Jones <me@numin.it>
++Date: Sun, 5 Apr 2026 18:03:54 -0700
++Subject: [PATCH] pidfd-utils: include correct struct statfs header for darwin
++
++Fixes the build on Darwin since struct statfs is in sys/mount.h
++and sys/vfs.h doesn't even exist. Just conditionally include all the
++headers.
++---
++ include/statfs_magic.h | 16 ++++++++++++++++
++ lib/pidfd-utils.c      |  3 ---
++ 2 files changed, 16 insertions(+), 3 deletions(-)
++
++diff --git a/include/statfs_magic.h b/include/statfs_magic.h
++index 6921abaa4..28977f392 100644
++--- a/include/statfs_magic.h
+++++ b/include/statfs_magic.h
++@@ -5,10 +5,26 @@
++ #ifndef UTIL_LINUX_STATFS_MAGIC_H
++ #define UTIL_LINUX_STATFS_MAGIC_H
++ 
+++#ifdef HAVE_SYS_TYPES_H
+++# include <sys/types.h>
+++#endif
+++
+++#ifdef HAVE_SYS_STAT_H
+++# include <sys/stat.h>
+++#endif
+++
++ #ifdef HAVE_SYS_STATFS_H
++ # include <sys/statfs.h>
++ #endif
++ 
+++#ifdef HAVE_SYS_VFS_H
+++# include <sys/vfs.h>
+++#endif
+++
+++#ifdef HAVE_SYS_MOUNT_H
+++# include <sys/mount.h>
+++#endif
+++
++ /*
++  * If possible then don't depend on internal libc __SWORD_TYPE type.
++  */
++diff --git a/lib/pidfd-utils.c b/lib/pidfd-utils.c
++index a83735920..f7c649144 100644
++--- a/lib/pidfd-utils.c
+++++ b/lib/pidfd-utils.c
++@@ -5,9 +5,6 @@
++  * Authors: Christian Goeschel Ndjomouo <cgoesc2@wgu.edu> [2025]
++  */
++ #include <stdlib.h>
++-#include <sys/stat.h>
++-#include <sys/vfs.h>
++-#include <sys/types.h>
++ #include <errno.h>
++ #include <err.h>
++ 
++-- 
++2.50.1
++
 diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 9c036d6ba9dc..9306eaeac78c 100644
+index 9306eaeac78c..0751a15cfbc3 100644
 --- a/pkgs/by-name/ut/util-linux/package.nix
 +++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -43,11 +43,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
--  version = "2.41.4";
-+  version = "2.42";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qMITzAYEiGJgKkKy0pmzQAAfbQXEQHtUnz4DUh34Nog=";
-+    hash = "sha256-NFKyYLuqd11udJrDuyIRF4UAP8H0RJcAJcjaJt+nWOk=";
-   };
- 
-   patches = [
-@@ -55,16 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -55,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
      # which isn't valid on NixOS (and a compatibility link on most other modern
      # distros anyway).
      ./rtcwake-search-PATH-for-shutdown.patch
--
--    # pam_lastlog2: link with libpam
--    # see https://github.com/NixOS/nixpkgs/issues/493934
--    ./pam_lastlog2-add-lpam-to-Makemodule.am.patch
--
--    (fetchurl {
--      name = "CVE-2026-3184.patch";
--      url = "https://github.com/util-linux/util-linux/commit/8b29aeb081e297e48c4c1ac53d88ae07e1331984.patch";
--      hash = "sha256-bCITNB/k3CPcAYK4BXYFr1RWOsQ09PpgQw16SDZJES4=";
--    })
++
++    # Fix compile of 2.42+ on Darwin.
++    # https://lore.kernel.org/util-linux/CAEUYr6ZjVX1bd-xcBGtFN_ZYwQnXDYsw7d1-7sTpF2BbgfrR+g@mail.gmail.com/T/#u
++    ./include-correct-struct-statfs-header.patch
    ];
  
    # We separate some of the utilities into their own outputs. This
-diff --git a/pkgs/by-name/ut/util-linux/pam_lastlog2-add-lpam-to-Makemodule.am.patch b/pkgs/by-name/ut/util-linux/pam_lastlog2-add-lpam-to-Makemodule.am.patch
-deleted file mode 100644
-index 3ffb12387bb6..000000000000
---- a/pkgs/by-name/ut/util-linux/pam_lastlog2-add-lpam-to-Makemodule.am.patch
-+++ /dev/null
-@@ -1,52 +0,0 @@
--From c8e620c6bcd044786c59f822810fc973090dbfa2 Mon Sep 17 00:00:00 2001
--From: Morgan Jones <me@numin.it>
--Date: Mon, 2 Mar 2026 11:03:39 -0800
--Subject: [PATCH] pam_lastlog2: add -lpam to Makemodule.am
--
--If we don't add this, we don't actually link with PAM; compare the
--before and after of `lib/security/pam_lastlog2.so`.
--
--```
--Dynamic section at offset 0x2ce8 contains 31 entries:
--  Tag        Type                         Name/Value
-- 0x0000000000000001 (NEEDED)             Shared library: [liblastlog2.so.2]
-- 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so]
-- 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
-- 0x000000000000000e (SONAME)             Library soname: [pam_lastlog2.so]
--```
--
--```
--Dynamic section at offset 0x2cd8 contains 32 entries:
--  Tag        Type                         Name/Value
-- 0x0000000000000001 (NEEDED)             Shared library: [libpam.so.0]
-- 0x0000000000000001 (NEEDED)             Shared library: [liblastlog2.so.2]
-- 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so]
-- 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
-- 0x000000000000000e (SONAME)             Library soname: [pam_lastlog2.so]
--```
--
--This causes issues like https://github.com/NixOS/nixpkgs/issues/493934
--where the library has trouble linking with PAM symbols because it is not
--linked.
--
--Signed-off-by: Morgan Jones <me@numin.it>
-----
-- pam_lastlog2/src/Makemodule.am | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/pam_lastlog2/src/Makemodule.am b/pam_lastlog2/src/Makemodule.am
--index 40d597c58..629930853 100644
----- a/pam_lastlog2/src/Makemodule.am
--+++ b/pam_lastlog2/src/Makemodule.am
--@@ -13,7 +13,7 @@ pam_lastlog2_la_CFLAGS = \
-- 
-- pam_lastlog2_la_LIBADD = liblastlog2.la
-- 
---pam_lastlog2_la_LDFLAGS = $(SOLIB_LDFLAGS) -module -avoid-version -shared
--+pam_lastlog2_la_LDFLAGS = $(SOLIB_LDFLAGS) -lpam -module -avoid-version -shared
-- if HAVE_VSCRIPT
-- pam_lastlog2_la_LDFLAGS += $(VSCRIPT_LDFLAGS),$(top_srcdir)/pam_lastlog2/src/pam_lastlog2.sym
-- endif
---- 
--2.50.1
--
