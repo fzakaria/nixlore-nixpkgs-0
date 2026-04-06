@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "secretmango" <secretmango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: 0.1-unstable-2026-03-28 -> 0.1-unstable-2026-05-29
-Date: Mon, 06 Apr 2026 21:57:25 +0000
-Message-ID: <507392.patch.2744bfd8645f@nixpkgs.nixlore.dev>
-In-Reply-To: <507392@nixpkgs.nixlore.dev>
-References: <507392@nixpkgs.nixlore.dev>
+Subject: Build failure: makemkv
+Date: Mon, 06 Apr 2026 21:59:30 +0000
+Message-ID: <507393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507392/commits/2744bfd8645f93e7d10426e82c036bdf1eafd092
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507393
+X-GitHub-Login: secretmango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 145eefc82620..e7a388c33bf9 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "0.1-unstable-2026-03-28";
-+  version = "0.1-unstable-2026-05-29";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "b3c2a094163cad4aac7af09333fddf2c9838c348";
--    hash = "sha256-xr3Ih1HrAIlO9GGrmnVrmRh50GSPMWI4QWmbEwlbYq8=";
-+    rev = "bf1a7cdb086587e6bed6e8ecd285a81c01a11c54";
-+    hash = "sha256-epTJKmTCNL1Hm6/YdEWAgiOMVBSzC9/v/rjyOieP3yA=";
-   };
- 
-   strictDeps = true;
+- Unstable (26.05)
+
+### Steps to reproduce
+
+add makemkv to system packages.
+
+will add details later
+
+### Can Hydra reproduce this build failure?
+
+Hydra is currently rebuilding this package.
+
+### Link to Hydra build job
+
+error 500 for me
+
+### Relevant log output
+
+```console
+will add later
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.20, NixOS, 26.05 (Yarara), 26.05.20260328.8110df5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/dj9rm8vy5k06wsy0793xa5q9whlf1rv5-source`
+
+### Notify maintainers
+
+
+@jchv 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/507393
