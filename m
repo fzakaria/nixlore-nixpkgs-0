@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tomlc17: fix update script, 250712 -> 260323
-Date: Sun, 05 Apr 2026 14:34:46 +0000
-Message-ID: <476280.r4059530157@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 00:39:40 +0000
+Message-ID: <476280.merged.1775435980@nixpkgs.nixlore.dev>
 In-Reply-To: <476280@nixpkgs.nixlore.dev>
 References: <476280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476280#pullrequestreview-4059530157
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476280
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Merged into master as 34a67478bbfab320b69d521aafd99d89e841cc4d.
