@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: 1.2.51 -> 1.2.52
-Date: Mon, 06 Apr 2026 13:41:09 +0000
-Message-ID: <507246.c4192559858@nixpkgs.nixlore.dev>
-In-Reply-To: <507246@nixpkgs.nixlore.dev>
-References: <507246@nixpkgs.nixlore.dev>
+Subject: Re: ovito: crash on launching filechooser on gnome
+Date: Mon, 06 Apr 2026 13:44:47 +0000
+Message-ID: <507195.c4192576126@nixpkgs.nixlore.dev>
+In-Reply-To: <507195@nixpkgs.nixlore.dev>
+References: <507195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507246#issuecomment-4192559858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507195#issuecomment-4192576126
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzx9 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yzx9 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Another useful thing to do, would be to dump the environment it is getting when launched from the desktop (e.g., wrap it with a shell script that does a `declare -p > ~/ovito-env` before execing it and add this to the desktop by creating a `ovito-env.desktop` file in ~/.local/share/application` to launch it). Then source this and launch it from the terminal. If it crashes delete blocks of line from it and repeat until you find out which environment setting triggers the issue.
