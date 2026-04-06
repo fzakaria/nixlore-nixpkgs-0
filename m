@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.35.0 -> 0.36.0
-Date: Mon, 06 Apr 2026 06:53:09 +0000
-Message-ID: <505571.c4190783072@nixpkgs.nixlore.dev>
-In-Reply-To: <505571@nixpkgs.nixlore.dev>
-References: <505571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docstrfmt: 1.11.0 -> 2.0.2
+Date: Mon, 06 Apr 2026 07:34:35 +0000
+Message-ID: <505862.c4190939407@nixpkgs.nixlore.dev>
+In-Reply-To: <505862@nixpkgs.nixlore.dev>
+References: <505862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505571#issuecomment-4190783072
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505862#issuecomment-4190939407
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johannwagner wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: johannwagner is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: johannwagner is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Since upstream has been silent in https://github.com/LilSpazJoekp/docstrfmt/issues/186 , I'm merging this as is.
