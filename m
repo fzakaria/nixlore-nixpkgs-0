@@ -1,29 +1,17 @@
-From: "gkaganov" <gkaganov@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
-Date: Mon, 06 Apr 2026 23:13:07 +0000
-Message-ID: <507371.c4195508986@nixpkgs.nixlore.dev>
-In-Reply-To: <507371@nixpkgs.nixlore.dev>
-References: <507371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-03-26 -> 0-unstable-2026-04-06
+Date: Mon, 06 Apr 2026 23:14:14 +0000
+Message-ID: <507398.r4064990804@nixpkgs.nixlore.dev>
+In-Reply-To: <507398@nixpkgs.nixlore.dev>
+References: <507398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4195508986
-X-GitHub-Login: gkaganov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507398#pullrequestreview-4064990804
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What happens if `JAVA_HOME` is an older version of Java, say java 8? Older than antlr was compiled with? I'd almost encourage users to override the `jre` given with their later one, if that works. Does the following work for your use case?
-> 
-> ```nix
-> antlr.override {
->     jre = jre25;
-> }
-> ```
-> 
-> I'm honestly just hesitant to make some script rely on the local environment for it to run, it just seems wrong in nixpkgs.
+Approved.
 
-a valid point, this is why antlr is compiled against java 8, which was released 12 years ago and is the oldest jdk available in nixpkgs.
-
-my inspiration here was the maven package, which also respects the user's $JAVA_HOME.
-
-https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ma/maven/package.nix#L30
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
