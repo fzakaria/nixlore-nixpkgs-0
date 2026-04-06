@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.29.4 -> 1.29.6
-Date: Mon, 06 Apr 2026 13:06:47 +0000
-Message-ID: <507266.patch.ae36efc61c78@nixpkgs.nixlore.dev>
-In-Reply-To: <507266@nixpkgs.nixlore.dev>
-References: <507266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.9.3970.45 -> 7.9.3970.47
+Date: Mon, 06 Apr 2026 13:07:58 +0000
+Message-ID: <507237.merged.1775480878@nixpkgs.nixlore.dev>
+In-Reply-To: <507237@nixpkgs.nixlore.dev>
+References: <507237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507266/commits/ae36efc61c78ec5d05a0e4f74dc6bfe1d8e13404
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 9b9745deff96..47e513398a1f 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.29.4";
--  hash = "sha256-QNTXl49WgmixaWGHhjVcMJwj/AA3agwqlPRC3/Nnfsg=";
--  npmDepsHash = "sha256-lVbNT2CEEMS2DpJhUMd/ID8yu8PuRbWrciJ/h391czs=";
--  vendorHash = "sha256-ypFnKykiDFs8JxMkOnQYwJU5FfFhRrCSrhEgsfN1TVc=";
-+  version = "1.29.6";
-+  hash = "sha256-jkWrh2pQ4LBQMTb3r1kgbSmYRBCWPXIVC8ywM5yYnQg=";
-+  npmDepsHash = "sha256-vt28b02zDkrNWR4nTD2IH87gqGlhxxaF7L0N5jSS76k=";
-+  vendorHash = "sha256-k07JTSQ67ZVOiCUkRRW9u6V+E75gtfKpZ6zNa4eHH/Y=";
- }
+Merged into master as 4066587ef7f630a5757e805f11493063c5269d56.
