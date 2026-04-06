@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srtp: 2.7.0 -> 2.8.0
-Date: Mon, 06 Apr 2026 00:43:59 +0000
-Message-ID: <499828.merged.1775436239@nixpkgs.nixlore.dev>
-In-Reply-To: <499828@nixpkgs.nixlore.dev>
-References: <499828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graylog-6.3: init at 6.3.10
+Date: Mon, 06 Apr 2026 10:05:58 +0000
+Message-ID: <499866.c4191577959@nixpkgs.nixlore.dev>
+In-Reply-To: <499866@nixpkgs.nixlore.dev>
+References: <499866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499828
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499866#issuecomment-4191577959
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7a7834c47834981a413dcd908f1f985c681c737b.
+PR for 7.0: https://github.com/NixOS/nixpkgs/pull/500165
+
+Makes sense as even 6.3. will be EOL'ed relatively soon after 26.05 release. https://endoflife.date/graylog
