@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.31 -> 0.3.32
-Date: Mon, 06 Apr 2026 16:44:18 +0000
-Message-ID: <505666.merged.1775493858@nixpkgs.nixlore.dev>
-In-Reply-To: <505666@nixpkgs.nixlore.dev>
-References: <505666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attyx: 0.2.47 -> 0.3.6
+Date: Mon, 06 Apr 2026 17:23:51 +0000
+Message-ID: <505900.merged.1775496231@nixpkgs.nixlore.dev>
+In-Reply-To: <505900@nixpkgs.nixlore.dev>
+References: <505900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505666
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 905f32bacdc9033a6c4f4e80c90e777d82b782e8.
+Merged into master as 53ae497d910b9966ea53362540249ebc556cc6ee.
