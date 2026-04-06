@@ -1,50 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/hardware/cpu/intel/npu: import module
-Date: Mon, 06 Apr 2026 23:07:16 +0000
-Message-ID: <507411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/modules: import intel-npu module
+Date: Mon, 06 Apr 2026 23:07:17 +0000
+Message-ID: <507411.patch.e6fbe2b798b3@nixpkgs.nixlore.dev>
+In-Reply-To: <507411@nixpkgs.nixlore.dev>
+References: <507411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507411/commits/e6fbe2b798b3711e4fedbd7c3c6293aa6aac1270
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Importing a module is required for its options to become usable.
-
-https://discourse.nixos.org/t/not-able-to-use-hardware-cpu-intel-npu-enable-in-nixos-25-11/76869/8
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was missed twice during review.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507411
-base-commit: 67808a39d63ce39164faadbe207c87f9c00f2ae1
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 10d04094dd74..ee38f638dfcf 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -61,6 +61,7 @@
+   ./hardware/cpu/amd-ryzen-smu.nix
+   ./hardware/cpu/amd-sev.nix
+   ./hardware/cpu/intel-microcode.nix
++  ./hardware/cpu/intel-npu.nix
+   ./hardware/cpu/intel-sgx.nix
+   ./hardware/cpu/x86-msr.nix
+   ./hardware/decklink.nix
