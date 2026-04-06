@@ -1,15 +1,27 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lmstudio
-Date: Mon, 06 Apr 2026 01:50:00 +0000
-Message-ID: <503315.c4189959967@nixpkgs.nixlore.dev>
-In-Reply-To: <503315@nixpkgs.nixlore.dev>
-References: <503315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
+Date: Mon, 06 Apr 2026 05:43:07 +0000
+Message-ID: <503451.rc3038084239@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503315#issuecomment-4189959967
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3038084239
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rcambrj if you could at all run nixpkgs review on #507139 and confirm that this works I'd be grateful. 🙏
+> diff --git a/pkgs/by-name/bi/bitwig-studio6/package.nix b/pkgs/by-name/bi/bitwig-studio6/package.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    dpkg
+> +    makeBinaryWrapper
+> +    wrapGAppsHook3
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  buildInputs = [
+
+Can you keep theses sorted?
