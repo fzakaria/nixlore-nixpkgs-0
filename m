@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fence: 0.1.32 -> 0.1.42
-Date: Mon, 06 Apr 2026 11:05:56 +0000
-Message-ID: <507239.patch.c741d2319564@nixpkgs.nixlore.dev>
-In-Reply-To: <507239@nixpkgs.nixlore.dev>
-References: <507239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Splice mapattrs optimize
+Date: Mon, 06 Apr 2026 11:10:36 +0000
+Message-ID: <507232.r4061648772@nixpkgs.nixlore.dev>
+In-Reply-To: <507232@nixpkgs.nixlore.dev>
+References: <507232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507239/commits/c741d231956422146fe33aade19e23782f3c0a3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507232#pullrequestreview-4061648772
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fe/fence/package.nix b/pkgs/by-name/fe/fence/package.nix
-index ec528e557ee7..a5be31cc803f 100644
---- a/pkgs/by-name/fe/fence/package.nix
-+++ b/pkgs/by-name/fe/fence/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fence";
--  version = "0.1.32";
-+  version = "0.1.42";
- 
-   src = fetchFromGitHub {
-     owner = "Use-Tusk";
-     repo = "fence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D+mAwmeOGSuKqO72atjvlhg2ez4MXtrjlnHEXPX34jI=";
-+    hash = "sha256-TxSUgU32Y+IScFtAgWnB32OgyLaC7kWRVmYiM986nVo=";
-   };
- 
--  vendorHash = "sha256-8v6B39TCwzu6DgFr1nuaGBEQ9s06rbBCENiGUIVw9Rk=";
-+  vendorHash = "sha256-P30NCXYX27R7F/dNhWSwiLg8T2f6J0/hlu6G3wlENFI=";
- 
-   ldflags = [
-     "-s"
+agreed, you're right. Thanks for reviewing the changes thoroughly.
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
