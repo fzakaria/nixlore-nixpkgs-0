@@ -1,34 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nixos-generate-config: drop intel-npu import
-Date: Mon, 06 Apr 2026 23:48:34 +0000
-Message-ID: <507421.patch.0536b27dd97b@nixpkgs.nixlore.dev>
-In-Reply-To: <507421@nixpkgs.nixlore.dev>
-References: <507421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediawiki: do not clear session cache on every start
+Date: Mon, 06 Apr 2026 23:49:02 +0000
+Message-ID: <507422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507421/commits/0536b27dd97b7a82830de99a9930080e527af37a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loading modules at config gen time is wrong. This should only happen for
-profiles and the options should be available all the time instead.
+Closes #476338
 
-(cherry picked from commit 44cdcdf7aa52a4a71eaaae0bc215a71a4f297e18)
+Tested a similar patch on stable (casing of the filename changes)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index bbd0a093b998..5eb43ecd3300 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -211,7 +211,6 @@ sub pciCheck {
-         ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
-          $device eq "0x643e" || $device eq "0xb03e"))
-     {
--        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
-         push @attrs, "hardware.cpu.intel.npu.enable = true;";
-     }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/507422
+base-commit: d87b834371d09332e5f40ff1676ff16bbc12b1ac
