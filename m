@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chroma: 2.22.0 -> 2.23.1; Modernize
-Date: Mon, 06 Apr 2026 15:18:12 +0000
-Message-ID: <507001.merged.1775488692@nixpkgs.nixlore.dev>
-In-Reply-To: <507001@nixpkgs.nixlore.dev>
-References: <507001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-diet: 1.2.7 -> 1.3.0
+Date: Mon, 06 Apr 2026 15:23:35 +0000
+Message-ID: <506646.c4193091696@nixpkgs.nixlore.dev>
+In-Reply-To: <506646@nixpkgs.nixlore.dev>
+References: <506646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507001
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506646#issuecomment-4193091696
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deceef8dbd94ae9d864f2d1b18fe8ebcfd999a18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506646`
+Commit: `7d90cce6417c241936dada82f51945197819cb59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-diet
