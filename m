@@ -1,65 +1,24 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-user-chroot: init at 2.1.1
-Date: Mon, 06 Apr 2026 13:23:43 +0000
-Message-ID: <507269.patch.598e6fb72900@nixpkgs.nixlore.dev>
-In-Reply-To: <507269@nixpkgs.nixlore.dev>
-References: <507269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefly-iii-data-importer: 2.0.4 -> 2.2.2
+Date: Mon, 06 Apr 2026 13:24:40 +0000
+Message-ID: <507270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507269/commits/598e6fb7290092de0c128a05d69c66bc01153f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507270
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 034e700013fa793eda3c52c591b0d9f46d0b48e6)
----
- pkgs/by-name/ni/nix-user-chroot/package.nix | 39 +++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-user-chroot/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #498027.
 
-diff --git a/pkgs/by-name/ni/nix-user-chroot/package.nix b/pkgs/by-name/ni/nix-user-chroot/package.nix
-new file mode 100644
-index 000000000000..2c14c1d74971
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-user-chroot/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pkgsStatic,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nix-user-chroot";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = "nix-user-chroot";
-+    tag = finalAttrs.version;
-+    hash = "sha256-PU71ulCYaT7vM70ariJAgOXBqfBzWDsMh+l4tcnbGYw=";
-+  };
-+
-+  cargoHash = "sha256-VgwLuR+ZGIZi2aTBAevngTyZLswduFbKzoFgL9TFUj4=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  NIX_USER_CHROOT_TEST_BUSYBOX = "${pkgsStatic.busybox}/bin/busybox";
-+  checkFlags = [
-+    "--skip=run_nix_install" # Test requires network
-+  ];
-+
-+  meta = {
-+    description = "Install & Run Nix Programs without root permissions";
-+    homepage = "https://github.com/nix-community/nix-user-chroot";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      eveeifyeve
-+      mic92
-+    ];
-+    mainProgram = "nix-user-chroot";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507270
+base-commit: 6f248fbeb953194fd540df740379b276b56b4b9b
