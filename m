@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 23.0.0 -> 23.0.2
-Date: Mon, 06 Apr 2026 21:43:08 +0000
-Message-ID: <506643.merged.1775511788@nixpkgs.nixlore.dev>
-In-Reply-To: <506643@nixpkgs.nixlore.dev>
-References: <506643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.37 -> 0.3.1
+Date: Mon, 06 Apr 2026 21:46:08 +0000
+Message-ID: <506891.r4064713053@nixpkgs.nixlore.dev>
+In-Reply-To: <506891@nixpkgs.nixlore.dev>
+References: <506891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506643
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506891#pullrequestreview-4064713053
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66d884c02a59440e630530bc84a938b5fc5dcfd0.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
