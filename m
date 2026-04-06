@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
-Date: Mon, 06 Apr 2026 12:48:46 +0000
-Message-ID: <506976.rc3039513619@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 12:49:05 +0000
+Message-ID: <506976.rc3039514926@nixpkgs.nixlore.dev>
 In-Reply-To: <506976.patch.fc57f2fb5111@nixpkgs.nixlore.dev>
 References: <506976@nixpkgs.nixlore.dev> <506976.patch.fc57f2fb5111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r3039513619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r3039514926
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      settings = {
 > +        disableRegistration = lib.mkEnableOption "Disable registration. Users must be registered via OIDC.";
 
-Do we have per default an open registration? That is not that good.
+```suggestion
+        enableRegistration = lib.mkEnableOption "Disable registration. Users must be registered via OIDC." // { default = true; };
+```
+We always want to avoid double negation if possible
