@@ -1,19 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.14.1 -> 0.14.2
-Date: Mon, 06 Apr 2026 11:29:26 +0000
-Message-ID: <507206.r4061713285@nixpkgs.nixlore.dev>
-In-Reply-To: <507206@nixpkgs.nixlore.dev>
-References: <507206@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin (149.0): constantly crashing
+Date: Mon, 06 Apr 2026 11:35:24 +0000
+Message-ID: <507167.c4192024878@nixpkgs.nixlore.dev>
+In-Reply-To: <507167@nixpkgs.nixlore.dev>
+References: <507167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507206#pullrequestreview-4061713285
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507167#issuecomment-4192024878
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The error `failed to import supplied dmabufs: One or more argument values are invalid` may be related to NVIDIA driver:
 
-@NixOS/nixpkgs-merge-bot merge
+https://forums.developer.nvidia.com/t/wayland-on-egpu-nvidia-driver-failing-to-provide-buffers/276260
+https://github.com/gfx-rs/wgpu/issues/3747
+https://github.com/NVIDIA/egl-wayland/issues/41
+https://github.com/NVIDIA/egl-wayland/issues/72
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+I cannot reproduce the problem with my Radeon desktop.
+
+@hedning do you have any insights on this? Firefox crashes when playing a video on fullscreen.
