@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix polkit-agent-helper@ sandbox for pam_zfs_key
-Date: Mon, 06 Apr 2026 15:45:12 +0000
-Message-ID: <507200.merged.1775490312@nixpkgs.nixlore.dev>
-In-Reply-To: <507200@nixpkgs.nixlore.dev>
-References: <507200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests: 2.32.5 -> 2.33.1
+Date: Mon, 06 Apr 2026 15:46:17 +0000
+Message-ID: <507299.r4062924271@nixpkgs.nixlore.dev>
+In-Reply-To: <507299@nixpkgs.nixlore.dev>
+References: <507299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507200
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507299#pullrequestreview-4062924271
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322675f57863f4e49ba7694daaa207e3530926ed.
+The PR's base branch is set to `master`, but this PR causes 42421 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
