@@ -1,40 +1,60 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "galabovaa" <galabovaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cgit: switch from sha256 to hash
-Date: Mon, 06 Apr 2026 17:29:28 +0000
-Message-ID: <507324.patch.ead688b1cf23@nixpkgs.nixlore.dev>
-In-Reply-To: <507324@nixpkgs.nixlore.dev>
-References: <507324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_highs_1.12.0_=E2=86=92_1.14.0?=
+Date: Mon, 06 Apr 2026 17:29:50 +0000
+Message-ID: <507325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507324/commits/ead688b1cf233925d9321b90874906ec412102a0
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507325
+X-GitHub-Login: galabovaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cg/cgit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cg/cgit/package.nix b/pkgs/by-name/cg/cgit/package.nix
-index 4ff7ca269e82..d3d03dbdd0ab 100644
---- a/pkgs/by-name/cg/cgit/package.nix
-+++ b/pkgs/by-name/cg/cgit/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://git.zx2c4.com/cgit/snapshot/cgit-1.2.3.tar.xz";
--    sha256 = "193d990ym10qlslk0p8mjwp2j6rhqa7fq0y1iff65lvbyv914pss";
-+    hash = "sha256-5G0VCIO2b2U/2Y6/ndSk7AEJTUzJK0xdmHaG1yuwjkw=";
-   };
- 
-   # cgit is tightly coupled with git and needs a git source tree to build.
-@@ -37,7 +37,7 @@ stdenv.mkDerivation {
-   # bump (look for "GIT_VER" in the top-level Makefile).
-   gitSrc = fetchurl {
-     url = "mirror://kernel/software/scm/git/git-2.25.1.tar.xz";
--    sha256 = "09lzwa183nblr6l8ib35g2xrjf9wm9yhk3szfvyzkwivdv69c9r2";
-+    hash = "sha256-IieWzG478vn9dl+PCX2qPDmZu3hlrIioyXTZgYLinyY=";
-   };
- 
-   separateDebugInfo = true;
+- Unstable (26.05)
+
+### Package name
+
+highs
+
+### Upstream version
+
+1.14.0
+
+### Nixpkgs version
+
+1.12.0
+
+### Changelog
+
+https://github.com/ERGO-Code/HiGHS/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/507325
