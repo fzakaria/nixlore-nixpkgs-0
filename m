@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.virtualjaguar: 0-unstable-2024-10-21 -> 0-unstable-2026-04-03
-Date: Mon, 06 Apr 2026 09:03:34 +0000
-Message-ID: <507216.patch.72eefe960b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <507216@nixpkgs.nixlore.dev>
-References: <507216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.accelerate: fix build, add torchvision to test dependencies
+Date: Mon, 06 Apr 2026 09:05:46 +0000
+Message-ID: <507217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507216/commits/72eefe960b4c038b33f4fbab9b9cfd67c30ba35a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507217
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/emulators/libretro/cores/virtualjaguar.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix b/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-index 60b3ac75dd67..0ce4cc4c0ab6 100644
---- a/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-+++ b/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "virtualjaguar";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2026-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "virtualjaguar-libretro";
--    rev = "48096c1f6f8b98cfff048a5cb4e6a86686631072";
--    hash = "sha256-DLBQQARHqupGGQS8YznDSSMuxQliyt5apGA4Ku2jlYo=";
-+    rev = "68265f930f6120f8f05c1f71c9fc9e417dab0d28";
-+    hash = "sha256-BWpOm0DECqTqbQ1FR9YgjxjsxU7LdB4MlYHzGatcrJk=";
-   };
- 
-   makefile = "Makefile";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507217
+base-commit: 77abc42ec55716a6ef7ff2d5cb1d79a61a45ebc7
