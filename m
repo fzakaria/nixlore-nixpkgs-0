@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-03-18 -> 0-unstable-2026-03-25
-Date: Mon, 06 Apr 2026 10:22:59 +0000
-Message-ID: <503558.closed.1775470979@nixpkgs.nixlore.dev>
-In-Reply-To: <503558@nixpkgs.nixlore.dev>
-References: <503558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-language-pack: 0.13.0 -> 1.4.1
+Date: Mon, 06 Apr 2026 11:45:42 +0000
+Message-ID: <503590.merged.1775475942@nixpkgs.nixlore.dev>
+In-Reply-To: <503590@nixpkgs.nixlore.dev>
+References: <503590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503558
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503590
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 079adbf2afdfb63b688df96ec4666854d8f9c4a4.
