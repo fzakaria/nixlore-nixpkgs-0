@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.solarman-opendata: init at 0.0.3
-Date: Mon, 06 Apr 2026 00:20:06 +0000
-Message-ID: <506840.rc3037538080@nixpkgs.nixlore.dev>
-In-Reply-To: <506840.patch.9ecae23b4bf9@nixpkgs.nixlore.dev>
-References: <506840@nixpkgs.nixlore.dev> <506840.patch.9ecae23b4bf9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=EF=BB=BFhome-assistant.tests.components.conver?= =?utf-8?q?sation:_re-enable_test=5Ferror=5Fno=5Fdevice=5Fon=5Ffloor?=
+Date: Mon, 06 Apr 2026 00:21:11 +0000
+Message-ID: <507016.c4189797227@nixpkgs.nixlore.dev>
+In-Reply-To: <507016@nixpkgs.nixlore.dev>
+References: <507016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506840#discussion_r3037538080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507016#issuecomment-4189797227
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/solarman-opendata/default.nix b/pkgs/development/python-modules/solarman-opendata/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    repo = "solarman-opendata";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-mLwvAs+RFaHXjOgMaIhKKTU4Dqzdu/pLtAwYc/B6oj4=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-
-```suggestion
-```
+It fails on aarch64 though... Maybe make it conditional?
