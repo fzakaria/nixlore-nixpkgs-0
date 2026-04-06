@@ -1,83 +1,30 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mattermost: fix override for mattermostLatest
-Date: Mon, 06 Apr 2026 02:08:36 +0000
-Message-ID: <507143.patch.24773d4f5542@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mattermost: use GH releases for updates
+Date: Mon, 06 Apr 2026 02:08:37 +0000
+Message-ID: <507143.patch.e35c1c8a60b6@nixpkgs.nixlore.dev>
 In-Reply-To: <507143@nixpkgs.nixlore.dev>
 References: <507143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507143/commits/24773d4f5542e8600df67ca47eec1e354895685d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507143/commits/e35c1c8a60b636a4233e1143390d415a2fe204c6
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mattermost/package.nix       |  1 +
- pkgs/by-name/ma/mattermostLatest/package.nix | 44 +++++++++++---------
- 2 files changed, 25 insertions(+), 20 deletions(-)
+ pkgs/by-name/ma/mattermost/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index e836dfdfdedd..9eea16f3504a 100644
+index 9eea16f3504a..14c84a120070 100644
 --- a/pkgs/by-name/ma/mattermost/package.nix
 +++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -28,6 +28,7 @@
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-     '';
-   },
-+  ...
- }:
- 
- let
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 33facbda2518..138b7df0cfdf 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -1,23 +1,27 @@
- {
-   mattermost,
--}:
-+  ...
-+}@args:
- 
--mattermost.override {
--  versionInfo = {
--    # Latest, non-RC releases only.
--    # If the latest is an ESR (Extended Support Release),
--    # duplicate it here to facilitate the update script.
--    # See https://docs.mattermost.com/about/mattermost-server-releases.html
--    # and make sure the version regex is up to date here.
--    # Ensure you also check ../mattermost/package.nix for ESR releases.
--    regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
--    version = "11.5.1";
--    srcHash = "sha256-3ij6JYGectkAYc2z6caD3L0NUP1UJJ6QaR2qLcTWXoI=";
--    vendorHash = "sha256-ao8jWfrzMTs9JJokaGH0kuoZ0d3VnIDGc5uDN2hCrhk=";
--    npmDepsHash = "sha256-r7iq1pCAJjFyspZBdeNWe00W7A3l73PGC6rrsZ7O6Uw=";
--    lockfileOverlay = ''
--      unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
--    '';
--    autoUpdate = ./package.nix;
--  };
--}
-+mattermost.override (
-+  {
-+    versionInfo = {
-+      # Latest, non-RC releases only.
-+      # If the latest is an ESR (Extended Support Release),
-+      # duplicate it here to facilitate the update script.
-+      # See https://docs.mattermost.com/about/mattermost-server-releases.html
-+      # and make sure the version regex is up to date here.
-+      # Ensure you also check ../mattermost/package.nix for ESR releases.
-+      regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
-+      version = "11.5.1";
-+      srcHash = "sha256-3ij6JYGectkAYc2z6caD3L0NUP1UJJ6QaR2qLcTWXoI=";
-+      vendorHash = "sha256-ao8jWfrzMTs9JJokaGH0kuoZ0d3VnIDGc5uDN2hCrhk=";
-+      npmDepsHash = "sha256-r7iq1pCAJjFyspZBdeNWe00W7A3l73PGC6rrsZ7O6Uw=";
-+      lockfileOverlay = ''
-+        unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-+      '';
-+      autoUpdate = ./package.nix;
-+    };
-+  }
-+  // args
-+)
+@@ -195,6 +195,7 @@ buildMattermost rec {
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [
++        "--use-github-releases"
+         "--version-regex"
+         versionInfo.regex
+       ]
