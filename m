@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.grug-far-nvim: prevent screenshot tests from failing
-Date: Mon, 06 Apr 2026 21:43:14 +0000
-Message-ID: <507388.c4195176659@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 21:47:00 +0000
+Message-ID: <507388.c4195192644@nixpkgs.nixlore.dev>
 In-Reply-To: <507388@nixpkgs.nixlore.dev>
 References: <507388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507388#issuecomment-4195176659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507388#issuecomment-4195192644
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 507388 --package vimPlugins.grug-far-nvim`
-Commit: `04661931273068d70124bad30c9f74ce0de57aba`
+Commit: `45396e09f53918e5f7bfc89257535fb5d6671e86`
 
 ---
 ### `x86_64-linux`
