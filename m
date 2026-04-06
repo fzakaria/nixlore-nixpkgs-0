@@ -1,19 +1,31 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.24.12 -> 1.25.0
-Date: Mon, 06 Apr 2026 08:01:31 +0000
-Message-ID: <507170.r4060930492@nixpkgs.nixlore.dev>
-In-Reply-To: <507170@nixpkgs.nixlore.dev>
-References: <507170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
+Date: Mon, 06 Apr 2026 08:01:35 +0000
+Message-ID: <507139.c4191033934@nixpkgs.nixlore.dev>
+In-Reply-To: <507139@nixpkgs.nixlore.dev>
+References: <507139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507170#pullrequestreview-4060930492
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#issuecomment-4191033934
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+================================================================================
+PR #507139: lmstudio: Fix signing on Darwin
+================================================================================
 
-LGTM
+--------- Impacted packages on 'aarch64-darwin' ---------
+2 packages updated:
+lmstudio nixpkgs-manual
 
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+--------- Report for 'aarch64-darwin' ---------
+2 packages built:
+lmstudio nixpkgs-manual
+```
+
+Unsure why nixpkgs-manual is affected, is that expected?
+
+Thanks for the ongoing effort as maintainer!
