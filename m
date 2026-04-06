@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: 1.0.204 -> 1.0.206
-Date: Mon, 06 Apr 2026 20:30:31 +0000
-Message-ID: <506316.merged.1775507431@nixpkgs.nixlore.dev>
-In-Reply-To: <506316@nixpkgs.nixlore.dev>
-References: <506316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.milc: 1.9.1 -> 1.10.0
+Date: Mon, 06 Apr 2026 20:31:01 +0000
+Message-ID: <506323.merged.1775507461@nixpkgs.nixlore.dev>
+In-Reply-To: <506323@nixpkgs.nixlore.dev>
+References: <506323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506323
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26287e81604141c9703b0a3769e25869d5f41aaa.
+Merged into master as d403f9d6e3b8030aa7d6c249b1d104f30cfc3ff7.
