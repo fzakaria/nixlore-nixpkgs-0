@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xenicle" <xenicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 6.6.2 -> 6.7.5, _64gram: 1.1.94 -> 1.1.99
-Date: Mon, 06 Apr 2026 11:40:38 +0000
-Message-ID: <505783.c4192044908@nixpkgs.nixlore.dev>
-In-Reply-To: <505783@nixpkgs.nixlore.dev>
-References: <505783@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: (2.1.88) error 404 when trying to nixos-rebuild
+Date: Mon, 06 Apr 2026 11:43:56 +0000
+Message-ID: <505962.c4192055876@nixpkgs.nixlore.dev>
+In-Reply-To: <505962@nixpkgs.nixlore.dev>
+References: <505962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505783#issuecomment-4192044908
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505962#issuecomment-4192055876
+X-GitHub-Login: xenicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, could you please update to version 6.7.2? It includes some fixes for MTProto that I really need.
+> This seems to be a duplicate of: [#505936](https://github.com/NixOS/nixpkgs/issues/505936)
 
-I'll need some time to write a patch dropping the dependency on swift first.
+Sorry I have forget to check the closed issue
