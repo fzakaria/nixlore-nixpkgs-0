@@ -1,53 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ginsanches" <ginsanches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5: fix sema-unused-def-let warning
-Date: Mon, 06 Apr 2026 13:34:27 +0000
-Message-ID: <507273@nixpkgs.nixlore.dev>
+Subject: Re: ovito: crash on launching filechooser on gnome
+Date: Mon, 06 Apr 2026 13:34:28 +0000
+Message-ID: <507195.c4192530703@nixpkgs.nixlore.dev>
+In-Reply-To: <507195@nixpkgs.nixlore.dev>
+References: <507195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507273
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507195#issuecomment-4192530703
+X-GitHub-Login: ginsanches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hopefully I can provide enough detail, because the cause is a bit vague. The method described to reproduce the error is the exact path I follow, with the addition that Ovito should be launched via the desktop icon. I do notice that your file chooser is different, as if the backend is different.
 
-This pull request updates the way build options are specified in the `hdf5` package derivation. The main change is replacing uses of the `lib.optional` and `lib.optionals` functions with the locally scoped `optional` and `optionals` functions, likely for consistency or to use updated helpers.
+From what I understand of the issue is that the environment when launched from the desktop icon is a separate environment, and that the path to the org.gtk.Settings.FileChooser seems to not be included in the XDG_DATA_DIRS environment variable when launched via the desktop icon, but is when launching via the shell environment of the terminal. When launching via the terminal with  ```env -u XDG_DATA_DIRS ovito``` I also get the crash with the error of the missing settings schema.
 
-Build option specification cleanup:
-
-* Replaced all instances of `lib.optional` and `lib.optionals` with `optional` and `optionals` in the `cmakeFlags` list in `default.nix`, improving consistency and possibly compatibility with updated Nixpkgs conventions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/507273
-base-commit: 678fd2430e5b502b5dce2fa779136396a9696b78
+https://github.com/user-attachments/assets/a2032fd6-80f0-4b1e-be1a-6435b66d2ee1
