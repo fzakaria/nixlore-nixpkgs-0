@@ -1,48 +1,31 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylogPlugins: remove unused maintainers and lib.platforms let binding
-Date: Mon, 06 Apr 2026 14:30:01 +0000
-Message-ID: <507285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylogPlugins: remove unused maintainers and lib.platforms let binding
+Date: Mon, 06 Apr 2026 14:30:02 +0000
+Message-ID: <507285.patch.c27224dea8d9@nixpkgs.nixlore.dev>
+In-Reply-To: <507285@nixpkgs.nixlore.dev>
+References: <507285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507285/commits/c27224dea8d98be9e9fec5079a0391cd95f85d6d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request makes a minor cleanup to the `pkgs/tools/misc/graylog/plugins.nix` file by removing unused imports. No functional changes are introduced.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507285
-base-commit: 9fbdd71af3bff567a9fed8537f68527953c44779
+ pkgs/tools/misc/graylog/plugins.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+index 49ae37312f11..cf8c88806e14 100644
+--- a/pkgs/tools/misc/graylog/plugins.nix
++++ b/pkgs/tools/misc/graylog/plugins.nix
+@@ -9,8 +9,6 @@
+ let
+   inherit (lib)
+     licenses
+-    maintainers
+-    platforms
+     sourceTypes
+     ;
+ 
