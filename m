@@ -1,19 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `codexia`, `codexia-web`: init at 0.26.0
-Date: Mon, 06 Apr 2026 12:34:17 +0000
-Message-ID: <502999.c4192268308@nixpkgs.nixlore.dev>
-In-Reply-To: <502999@nixpkgs.nixlore.dev>
-References: <502999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 4.4 -> 4.5.1
+Date: Mon, 06 Apr 2026 17:14:04 +0000
+Message-ID: <502824.merged.1775495644@nixpkgs.nixlore.dev>
+In-Reply-To: <502824@nixpkgs.nixlore.dev>
+References: <502824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502999#issuecomment-4192268308
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502824
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As said before
-
-> Nevertheless, maybe it's just me nitpicking - It shouldn't be a blocker.
-
-I suggest submitting this issue to the Nixpkgs Review Requests channel on Matrix to bring it to the attention of a committer.
+Merged into staging as 7fe9fce476d82a80d6e6175842b33f1dd8f0681c.
