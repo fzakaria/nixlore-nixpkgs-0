@@ -1,48 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.docx2python: 4.0.0 -> 3.6.2
-Date: Mon, 06 Apr 2026 16:00:12 +0000
-Message-ID: <507305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.docx2python: 4.0.0 -> 3.6.2
+Date: Mon, 06 Apr 2026 16:00:13 +0000
+Message-ID: <507305.patch.fa7e1d522f33@nixpkgs.nixlore.dev>
+In-Reply-To: <507305@nixpkgs.nixlore.dev>
+References: <507305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507305/commits/fa7e1d522f33d0afe956fdb1b83ef0c6b9407341
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 4.0.0 was removed by upstream
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507305
-base-commit: def160872e0df06cb7300a71f1813c1c26d55aae
+ pkgs/development/python-modules/docx2python/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docx2python/default.nix b/pkgs/development/python-modules/docx2python/default.nix
+index 08dbbdc24756..ab96eb07d971 100644
+--- a/pkgs/development/python-modules/docx2python/default.nix
++++ b/pkgs/development/python-modules/docx2python/default.nix
+@@ -7,19 +7,20 @@
+   setuptools,
+   setuptools-scm,
+   pytestCheckHook,
++  types-lxml,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "docx2python";
+-  version = "4.0.0";
++  version = "3.6.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ShayHill";
+     repo = "docx2python";
+     tag = version;
+-    hash = "sha256-seOm5u5PDqDaPytQ8kfVr0CJV/Uv4NtWhmANWcSLp/M=";
++    hash = "sha256-1/v8slL7EYwXM8ybcJKIdjLBKNBxHgdF4gQHDYyJg6w=";
+   };
+ 
+   build-system = [
+@@ -30,6 +31,7 @@ buildPythonPackage rec {
+   dependencies = [
+     lxml
+     paragraphs
++    types-lxml
+     typing-extensions
+   ];
+ 
