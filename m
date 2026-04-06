@@ -1,50 +1,39 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-opam: init at 0-unstable-2026-04-05
-Date: Mon, 06 Apr 2026 01:20:17 +0000
-Message-ID: <507132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-opam: init at 0-unstable-2026-04-05
+Date: Mon, 06 Apr 2026 01:20:18 +0000
+Message-ID: <507132.patch.b8e7248314f1@nixpkgs.nixlore.dev>
+In-Reply-To: <507132@nixpkgs.nixlore.dev>
+References: <507132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507132/commits/b8e7248314f1888ce7cfca8db9cc74e6527c3c47
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tree-sitter grammar for opam files
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-tree-sitter-grammars.tree-sitter-opam: init at 0-unstable-2026-04-05
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507132
-base-commit: 5de70f8992f28ab919f5850cf58aa91b729be66f
+ .../parsing/tree-sitter/grammars/grammar-sources.nix   | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+index 7360c7a66d6b..75a74bbf40f4 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+@@ -1807,6 +1807,16 @@
+     };
+   };
+ 
++  opam = {
++    version = "0-unstable-2026-04-05";
++    url = "github:tmcgilchrist/tree-sitter-opam";
++    rev = "8869773f9cef795cc02da3b98cfafcaf9febc6b0";
++    hash = "sha256-q/BLM4d3H+dw93CbFLtynCJ1K4I4hJ9XBM4yaG2Z5Rk=";
++    meta = {
++      license = lib.licenses.mit;
++    };
++  };
++
+   opencl = {
+     version = "0-unstable-2023-03-30";
+     url = "github:lefp/tree-sitter-opencl";
