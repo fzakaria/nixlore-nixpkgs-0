@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zipline: 4.4.2 -> 4.5.2
-Date: Mon, 06 Apr 2026 00:13:50 +0000
-Message-ID: <507118.patch.f16ece0769d4@nixpkgs.nixlore.dev>
-In-Reply-To: <507118@nixpkgs.nixlore.dev>
-References: <507118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: 2.41.3 -> 2.42
+Date: Mon, 06 Apr 2026 00:15:08 +0000
+Message-ID: <507117.c4189783079@nixpkgs.nixlore.dev>
+In-Reply-To: <507117@nixpkgs.nixlore.dev>
+References: <507117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507118/commits/f16ece0769d4c40910d6dd86285b2c47ed868b35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507117#issuecomment-4189783079
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zipline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.kernel.org/pub/linux/utils/util-linux/v2.41/v2.41.4-ReleaseNotes
 
-diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index d8a51297cddf..ba7d5cd39991 100644
---- a/pkgs/by-name/zi/zipline/package.nix
-+++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -36,13 +36,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zipline";
--  version = "4.4.2";
-+  version = "4.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "diced";
-     repo = "zipline";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RFajEXewnOCkp4xz/fhugVEt+BPNrrQY4Oeqt6Gg6p0=";
-+    hash = "sha256-StseTNZAmJzd+uk5FaBvDXr1wF/AahQp1GXFsZDzSz0=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm';
-     fetcherVersion = 2;
--    hash = "sha256-cYoZNalVDI1rLEYFLhJZ9pAZQCvieZL+Rj5VK7Q2/vk=";
-+    hash = "sha256-d1EvqV+WiLE4mzn4Ewpi9A42xxyIPMewB6CKpSnipi8=";
-   };
- 
-   buildInputs = [
+```
+ CVE-2026-27456 - mount(8) TOCTOU symlink attack via loop device.
+   The SUID mount follows symlinks when resolving loop backing file
+   paths. On systems where non-root users are permitted to mount loop
+   devices (via 'user' option in fstab), this allows access to
+   arbitrary files.
+```
