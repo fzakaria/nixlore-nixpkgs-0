@@ -1,8 +1,8 @@
 From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.sebaubuntu-libs: init at 1.5.0-unstable-2025-07-25
-Date: Mon, 06 Apr 2026 19:24:22 +0000
-Message-ID: <433029.closed.1775503462@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 19:24:41 +0000
+Message-ID: <433029.reopened.1775503481@nixpkgs.nixlore.dev>
 In-Reply-To: <433029@nixpkgs.nixlore.dev>
 References: <433029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
