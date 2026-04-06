@@ -1,51 +1,57 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] casilda: 1.2.0 -> 1.2.2
-Date: Mon, 06 Apr 2026 06:31:33 +0000
-Message-ID: <507188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] casilda: 1.2.0 -> 1.2.2
+Date: Mon, 06 Apr 2026 06:31:34 +0000
+Message-ID: <507188.patch.ca9588ad5312@nixpkgs.nixlore.dev>
+In-Reply-To: <507188@nixpkgs.nixlore.dev>
+References: <507188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507188/commits/ca9588ad53126c4d86c31168f6a5ccd0c864b318
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.gnome.org/jpu/casilda/-/compare/1.2.0...1.2.2
-
-https://gitlab.gnome.org/jpu/casilda/-/blob/1.2.2/CHANGELOG.md?ref_type=tags#122
-https://gitlab.gnome.org/jpu/casilda/-/tags/1.2.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507188
-base-commit: 00ec31ec5293e1ba5508d6139fcf9457e9df7e83
+ pkgs/by-name/ca/casilda/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ca/casilda/package.nix b/pkgs/by-name/ca/casilda/package.nix
+index 9eb66096be3e..ecc82d21079f 100644
+--- a/pkgs/by-name/ca/casilda/package.nix
++++ b/pkgs/by-name/ca/casilda/package.nix
+@@ -12,13 +12,13 @@
+   libepoxy,
+   wayland,
+   wayland-scanner,
+-  wlroots_0_19,
++  wlroots_0_20,
+   libxkbcommon,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "casilda";
+-  version = "1.2.0";
++  version = "1.2.2";
+ 
+   outputs = [
+     "out"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "jpu";
+     repo = "casilda";
+     tag = finalAttrs.version;
+-    hash = "sha256-JaWHKKNYeeW7QKB6DpGrXowvufeBZUnc9pP0ZAAo3gU=";
++    hash = "sha256-JMDS+fx0vUZnfNz5bzmTy8/4BkgMypWBp+qjorTVmK4=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-protocols
+     wayland # for wayland-server
+     libxkbcommon
+-    wlroots_0_19
++    wlroots_0_20
+   ];
+ 
+   propagatedBuildInputs = [ gtk4 ];
