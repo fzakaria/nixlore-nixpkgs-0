@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fabric: 3.2.2 -> 3.2.3
-Date: Mon, 06 Apr 2026 15:15:13 +0000
-Message-ID: <507293.patch.74b33ba41fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] awsebcli: relax fabric version
+Date: Mon, 06 Apr 2026 15:15:14 +0000
+Message-ID: <507293.patch.205c347345a6@nixpkgs.nixlore.dev>
 In-Reply-To: <507293@nixpkgs.nixlore.dev>
 References: <507293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507293/commits/74b33ba41fbae2ead356807b854c80bc428c4cf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507293/commits/205c347345a68b12926d6d4de7936b6607b4b62c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fabric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/awsebcli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
-index ada40a9ba905..b2f7013432be 100644
---- a/pkgs/development/python-modules/fabric/default.nix
-+++ b/pkgs/development/python-modules/fabric/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "fabric";
--  version = "3.2.2";
-+  version = "3.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabric";
-     repo = "fabric";
-     tag = version;
--    hash = "sha256-7qC2UuI0RP5xlKIYSz1sLyK/nQYegXOou1mlJYFk7M0=";
-+    hash = "sha256-GbZQ6rFKQyJZXYfe9b4j6yjKgAB0ct8AD1xYG0yGZl8=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 856a8ee7ac0b..580885fb4d06 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -41,6 +41,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+   pythonRelaxDeps = [
+     "botocore"
+     "colorama"
++    "fabric"
+     "pathspec"
+     "packaging"
+     "PyYAML"
