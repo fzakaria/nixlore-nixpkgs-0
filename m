@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openproject-cli: init at 0.5.3
-Date: Fri, 03 Apr 2026 15:30:48 +0000
-Message-ID: <445022.c4183956189@nixpkgs.nixlore.dev>
-In-Reply-To: <445022@nixpkgs.nixlore.dev>
-References: <445022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: Remove `default = "auto"` from `fsType`
+Date: Mon, 06 Apr 2026 01:51:30 +0000
+Message-ID: <444829.merged.1775440290@nixpkgs.nixlore.dev>
+In-Reply-To: <444829@nixpkgs.nixlore.dev>
+References: <444829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445022#issuecomment-4183956189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444829
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-I closed the PR because there hasn't been any activity or feedback since a couple of months now.
+Merged into master as d5fb4a5f56be1b5fcaff4510e5247ff79d4756ac.
