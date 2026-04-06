@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] litestream: 0.3.14 -> 0.5.10
-Date: Mon, 06 Apr 2026 03:43:58 +0000
-Message-ID: <500605.c4190194909@nixpkgs.nixlore.dev>
-In-Reply-To: <500605@nixpkgs.nixlore.dev>
-References: <500605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metacubexd: 1.241.3 -> 1.244.2
+Date: Mon, 06 Apr 2026 07:51:04 +0000
+Message-ID: <500955.r4060893381@nixpkgs.nixlore.dev>
+In-Reply-To: <500955@nixpkgs.nixlore.dev>
+References: <500955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500605#issuecomment-4190194909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500955#pullrequestreview-4060893381
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2919
+Tested locally.
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
