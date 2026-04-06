@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Mon, 06 Apr 2026 08:05:23 +0000
-Message-ID: <503451.rc3038501733@nixpkgs.nixlore.dev>
-In-Reply-To: <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
-References: <503451@nixpkgs.nixlore.dev> <503451.patch.655e3354167d@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 08:15:14 +0000
+Message-ID: <503451.rc3038532183@nixpkgs.nixlore.dev>
+In-Reply-To: <503451.rc3038501733@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev> <503451.rc3038501733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3038501733
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3038532183
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = [
 > +      "aarch64-darwin"
 
-Something about this is off.  I think you need a custom `installPhase` for Darwin. 
-
-Some examples:
-
-- https://github.com/yzhou216/nixpkgs/blob/critiq-init/pkgs/by-name/cr/critiq/package.nix
-
-- https://github.com/yzhou216/nixpkgs/blob/wizql-init/pkgs/by-name/wi/wizql/package.nix
+I was thinking that as well, especially since they have a different installer for `aarch64-darwin`. I'll look more into this tomorrow - do you have any tips for building and testing? I don't have any systems on that architecture.
