@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mosquitto: service fails when etc overlay enabled
-Date: Tue, 31 Mar 2026 22:13:44 +0000
-Message-ID: <474135.closed.1774995224@nixpkgs.nixlore.dev>
-In-Reply-To: <474135@nixpkgs.nixlore.dev>
-References: <474135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: add netdata to system path
+Date: Mon, 06 Apr 2026 23:22:46 +0000
+Message-ID: <474234.c4195539401@nixpkgs.nixlore.dev>
+In-Reply-To: <474234@nixpkgs.nixlore.dev>
+References: <474234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474135
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474234#issuecomment-4195539401
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#507414
