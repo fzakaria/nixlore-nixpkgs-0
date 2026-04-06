@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mkdocs-material: 9.7.1 -> 9.7.6
-Date: Mon, 06 Apr 2026 00:57:27 +0000
-Message-ID: <502490.merged.1775437047@nixpkgs.nixlore.dev>
-In-Reply-To: <502490@nixpkgs.nixlore.dev>
-References: <502490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-identity-broker: 2.5.0 -> 2.5.2
+Date: Mon, 06 Apr 2026 02:19:58 +0000
+Message-ID: <502070.c4190021391@nixpkgs.nixlore.dev>
+In-Reply-To: <502070@nixpkgs.nixlore.dev>
+References: <502070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502490
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502070#issuecomment-4190021391
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2822e8991956330cf01a15d3c23fb3580364f44f.
+Newer version was merged in #489800
