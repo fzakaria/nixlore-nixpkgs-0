@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] signal-cli: 0.13.22 -> 0.13.24
-Date: Mon, 06 Apr 2026 20:30:26 +0000
-Message-ID: <507370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-cli: 0.13.22 -> 0.13.24
+Date: Mon, 06 Apr 2026 20:30:27 +0000
+Message-ID: <507370.patch.b07dfb6d4bde@nixpkgs.nixlore.dev>
+In-Reply-To: <507370@nixpkgs.nixlore.dev>
+References: <507370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507370/commits/b07dfb6d4bde27604fd5ef5127df3c88a2f5bc70
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483436.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9deb8507aa42e1511e834bced62bf698410b3a75)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507370
-base-commit: 50f49a6926b959d7111ff54913f669fd64049701
+ pkgs/by-name/si/signal-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
+index 3f9db37f9e08..31b75d968226 100644
+--- a/pkgs/by-name/si/signal-cli/package.nix
++++ b/pkgs/by-name/si/signal-cli/package.nix
+@@ -12,12 +12,12 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "signal-cli";
+-  version = "0.13.22";
++  version = "0.13.24";
+ 
+   # Building from source would be preferred, but is much more involved.
+   src = fetchurl {
+     url = "https://github.com/AsamK/signal-cli/releases/download/v${finalAttrs.version}/signal-cli-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-FFPChw0w0QqX8ZJnqpwxS5mf2OeDlVW8QQyDjTozOAs=";
++    hash = "sha256-Xg43pmLi5k+H58UYOhtzYogjuJWQcHxU5IsIS+Zd1D8=";
+   };
+ 
+   buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
