@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.15.0 -> 1.16.1
-Date: Mon, 06 Apr 2026 06:09:45 +0000
-Message-ID: <507184.c4190621866@nixpkgs.nixlore.dev>
-In-Reply-To: <507184@nixpkgs.nixlore.dev>
-References: <507184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.3.0 -> 4.3.1
+Date: Mon, 06 Apr 2026 06:11:32 +0000
+Message-ID: <507177.r4060566538@nixpkgs.nixlore.dev>
+In-Reply-To: <507177@nixpkgs.nixlore.dev>
+References: <507177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507184#issuecomment-4190621866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507177#pullrequestreview-4060566538
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+@NixOS/nixpkgs-merge-bot merge
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: maj0e <maj0e@users.noreply.github.com>
