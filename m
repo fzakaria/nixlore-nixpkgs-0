@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagref: 1.10.0 -> 1.11.0
-Date: Mon, 06 Apr 2026 12:43:23 +0000
-Message-ID: <507260.patch.9d15c79159e8@nixpkgs.nixlore.dev>
-In-Reply-To: <507260@nixpkgs.nixlore.dev>
-References: <507260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.apple-weatherkit: 1.1.3 -> 1.2.0
+Date: Mon, 06 Apr 2026 12:44:55 +0000
+Message-ID: <507258.c4192307814@nixpkgs.nixlore.dev>
+In-Reply-To: <507258@nixpkgs.nixlore.dev>
+References: <507258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507260/commits/9d15c79159e8e5872762cebe8029d7260b22c23f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507258#issuecomment-4192307814
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tagref/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tagref/package.nix b/pkgs/by-name/ta/tagref/package.nix
-index 02b0e8437d2f..d4165f220a2d 100644
---- a/pkgs/by-name/ta/tagref/package.nix
-+++ b/pkgs/by-name/ta/tagref/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tagref";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "stepchowfun";
-     repo = "tagref";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-ANQxW5Qznu2JbiazFElB1sxpX4BwPgk6SVGgYpJ6DUw=";
-+    sha256 = "sha256-DjxRK3Ih58vzxvPM0YmRkFU4fogiFsI/WrdHyAonQ7A=";
-   };
- 
--  cargoHash = "sha256-XQ0/J8o9yqEGWH1Cy5VDkpsK60SS6JhYxMNsI08uI6U=";
-+  cargoHash = "sha256-Pj86GQoIAf20F7z18Er7frX0aRacGNDQpeyUdr5kwz4=";
- 
-   meta = {
-     description = "Manage cross-references in your code";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507258`
+Commit: `0915ce85135ca6c592e9ee754e37b716351ce6b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.apple-weatherkit
+- python313Packages.apple-weatherkit.dist
+- python314Packages.apple-weatherkit
+- python314Packages.apple-weatherkit.dist
+- tests.home-assistant-component-tests.weatherkit
