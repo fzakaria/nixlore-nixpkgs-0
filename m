@@ -1,8 +1,8 @@
 From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [25.11] waywall: 0-unstable-2025-08-03 -> 0.2026.02.06
-Date: Mon, 06 Apr 2026 19:55:34 +0000
-Message-ID: <479079.closed.1775505334@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 19:55:37 +0000
+Message-ID: <479079.reopened.1775505337@nixpkgs.nixlore.dev>
 In-Reply-To: <479079@nixpkgs.nixlore.dev>
 References: <479079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
