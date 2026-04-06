@@ -1,15 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_In_OpenSSH_before_10.3,_command_execution_can_occur_via_she?= =?utf-8?q?ll_=E2=80=A6?=
-Date: Mon, 06 Apr 2026 16:49:17 +0000
-Message-ID: <507025.c4193607529@nixpkgs.nixlore.dev>
-In-Reply-To: <507025@nixpkgs.nixlore.dev>
-References: <507025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: document `pkgs<theirHost><theirTarget>` better
+Date: Mon, 06 Apr 2026 16:57:35 +0000
+Message-ID: <506577.r4063267478@nixpkgs.nixlore.dev>
+In-Reply-To: <506577@nixpkgs.nixlore.dev>
+References: <506577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507025#issuecomment-4193607529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506577#pullrequestreview-4063267478
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
