@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "f0rki" <f0rki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.6.40 -> 1.6.41
-Date: Mon, 06 Apr 2026 18:17:02 +0000
-Message-ID: <497548.merged.1775499422@nixpkgs.nixlore.dev>
-In-Reply-To: <497548@nixpkgs.nixlore.dev>
-References: <497548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.habanero: adding missing dependencies
+Date: Mon, 06 Apr 2026 21:36:05 +0000
+Message-ID: <497160.rc3041820038@nixpkgs.nixlore.dev>
+In-Reply-To: <497160.rc2937352584@nixpkgs.nixlore.dev>
+References: <497160@nixpkgs.nixlore.dev> <497160.rc2937352584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497548
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497160#discussion_r3041820038
+X-GitHub-Login: f0rki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 579d9d82e82718fe62ad182b8090b17b2012e956.
+> diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
+> @@ -30,6 +32,8 @@ buildPythonPackage rec {
+>      httpx
+>      tqdm
+>      urllib3
+> +    packaging
+> +    pyyaml
+
+removed the yaml dependency.
