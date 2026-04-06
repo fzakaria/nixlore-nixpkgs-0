@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hardware/cpu/intel/npu: import module
-Date: Mon, 06 Apr 2026 23:38:22 +0000
-Message-ID: <507411.c4195587433@nixpkgs.nixlore.dev>
-In-Reply-To: <507411@nixpkgs.nixlore.dev>
-References: <507411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-enhanced: 1.4.2 -> 1.5.1
+Date: Mon, 06 Apr 2026 23:39:25 +0000
+Message-ID: <507415.r4065050965@nixpkgs.nixlore.dev>
+In-Reply-To: <507415@nixpkgs.nixlore.dev>
+References: <507415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507411#issuecomment-4195587433
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507415#pullrequestreview-4065050965
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because y'all touched nixos-generate-config you'll need to wait until the next kernel bumps for this to reach unstable.
+Approved.
+
+Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
