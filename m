@@ -1,48 +1,39 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: fix videoAcceleration option description
-Date: Mon, 06 Apr 2026 03:54:30 +0000
-Message-ID: <507166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: fix videoAcceleration option description
+Date: Mon, 06 Apr 2026 03:54:31 +0000
+Message-ID: <507166.patch.156e6799b495@nixpkgs.nixlore.dev>
+In-Reply-To: <507166@nixpkgs.nixlore.dev>
+References: <507166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507166/commits/156e6799b49533a560167d16b1d493e176afb12f
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix description of videoAcceleration Enable Option
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507166
-base-commit: 3e1eecf7e7d43c6ed4b70cb372e4d449db72675d
+ nixos/modules/hardware/video/nvidia.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 7d0a53370008..d8c42c128438 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -329,13 +329,9 @@ in
+           '';
+         };
+ 
+-      videoAcceleration =
+-        (lib.mkEnableOption ''
+-          Whether video acceleration (VA-API) should be enabled.
+-        '')
+-        // {
+-          default = true;
+-        };
++      videoAcceleration = lib.mkEnableOption "video acceleration (VA-API)" // {
++        default = true;
++      };
+     };
+   };
+ 
