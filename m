@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
-Date: Mon, 06 Apr 2026 07:14:37 +0000
-Message-ID: <507060.rc3038340822@nixpkgs.nixlore.dev>
-In-Reply-To: <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev> <507060.patch.3460741a4c5f@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 07:14:51 +0000
+Message-ID: <507060.rc3038341647@nixpkgs.nixlore.dev>
+In-Reply-To: <507060.rc3038340822@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev> <507060.rc3038340822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038340822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#discussion_r3038341647
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wayland-scanner
 > +    ronn
 
-```suggestion
-    ronn
-    installShellFiles
-```
+for `installManPage` below
