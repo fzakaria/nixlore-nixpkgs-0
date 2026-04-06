@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mullvad: Remove openvpn to reflect dropped upstream support
-Date: Mon, 06 Apr 2026 18:51:41 +0000
-Message-ID: <506778.merged.1775501501@nixpkgs.nixlore.dev>
-In-Reply-To: <506778@nixpkgs.nixlore.dev>
-References: <506778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mediafile: 0.14.0 -> 0.16.0
+Date: Mon, 06 Apr 2026 18:56:35 +0000
+Message-ID: <507049.closed.1775501795@nixpkgs.nixlore.dev>
+In-Reply-To: <507049@nixpkgs.nixlore.dev>
+References: <507049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506778
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507049
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6f248fbeb953194fd540df740379b276b56b4b9b.
+Closed without merging.
