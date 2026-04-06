@@ -1,15 +1,15 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] Nextcloud updates
-Date: Mon, 06 Apr 2026 09:28:49 +0000
-Message-ID: <505698.c4191391989@nixpkgs.nixlore.dev>
-In-Reply-To: <505698@nixpkgs.nixlore.dev>
-References: <505698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.6.1 -> 3.6.3
+Date: Mon, 06 Apr 2026 10:17:08 +0000
+Message-ID: <505800.c4191652990@nixpkgs.nixlore.dev>
+In-Reply-To: <505800@nixpkgs.nixlore.dev>
+References: <505800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505698#issuecomment-4191391989
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505800#issuecomment-4191652990
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been new versions since this was opened so I've created a new backport PR https://github.com/NixOS/nixpkgs/pull/507220 (based on https://github.com/NixOS/nixpkgs/pull/507205).
+@NixOS/nixpkgs-merge-bot merge
