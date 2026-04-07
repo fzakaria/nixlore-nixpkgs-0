@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohttp: 3.13.4 -> 3.13.5
-Date: Tue, 07 Apr 2026 23:34:09 +0000
-Message-ID: <507757.patch.978ad05cb855@nixpkgs.nixlore.dev>
-In-Reply-To: <507757@nixpkgs.nixlore.dev>
-References: <507757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] python3Packages.aiohttp: 3.13.3 -> 3.13.4
+Date: Tue, 07 Apr 2026 23:36:10 +0000
+Message-ID: <507758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507757/commits/978ad05cb855c0a166dd5ee3011dc6daca95f220
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.4...v3.13.5
+Bot-based backport to `staging-25.11`, triggered by a label in #504739.
 
-Changelog: https://docs.aiohttp.org/en/v3.13.5/changes.html
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 84e3199959be..277b16898650 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -50,14 +50,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.13.4";
-+  version = "3.13.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-/MpN8Lvdm6ZN18eLip0YXHEFzJqRsWWyx1HHfqTmjqA=";
-+    hash = "sha256-bAP1/a2COHbe+39KY3GHXSo1Iq9x9xX8O2mLhmFlMlE=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/507758
+base-commit: 717f0e17e24d5b8b03d9c0a1c035d09846f559ca
