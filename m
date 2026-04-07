@@ -1,37 +1,60 @@
 From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mariadb_106: 10.6.24 -> 10.6.27
-Date: Tue, 07 Apr 2026 05:55:52 +0000
-Message-ID: <507491.patch.9ce3ec1b92c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mariadb_1011: 10.11.15 -> 10.11.18
+Date: Tue, 07 Apr 2026 05:55:53 +0000
+Message-ID: <507491.patch.88ce9b04e97d@nixpkgs.nixlore.dev>
 In-Reply-To: <507491@nixpkgs.nixlore.dev>
 References: <507491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507491/commits/9ce3ec1b92c7922f57fbecc673c07c3de28df792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507491/commits/88ce9b04e97d22a1a78fd9915d4fd1790d868187
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog:
-- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.25
-- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.26
-- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.27
+- https://mariadb.com/docs/release-notes/community-server/10.11/10.11.16
+- https://mariadb.com/docs/release-notes/community-server/10.11/10.11.17
+- https://mariadb.com/docs/release-notes/community-server/10.11/10.11.18
 ---
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 4f44473df795..d68105b9857d 100644
+index d68105b9857d..f8df4f0803e4 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -382,8 +382,8 @@ self: {
-   # see https://mariadb.org/about/#maintenance-policy for EOLs
-   mariadb_106 = self.callPackage generic {
-     # Supported until 2026-07-06
--    version = "10.6.24";
--    hash = "sha256-SeK63GdFcMhg48t6LAFhJKpmKMlfMBMwMEEeXImqFy8=";
-+    version = "10.6.27";
-+    hash = "sha256-jrdq07Gz0UxWYRzMkQQoFB/lYWAEOBnmR0FgOF9pZl4=";
+@@ -359,8 +359,20 @@ let
+           + lib.optionalString withStorageMroonga ''
+             mv "$out"/share/{groonga,groonga-normalizer-mysql} "$out"/share/doc/mysql
+           ''
+-          + lib.optionalString (!stdenv.hostPlatform.isDarwin && lib.versionAtLeast common.version "10.4") ''
+-            mv "$out"/OFF/suite/plugins/pam/pam_mariadb_mtr.so "$out"/share/pam/lib/security
++          +
++            lib.optionalString
++              (
++                !stdenv.hostPlatform.isDarwin
++                && lib.versionAtLeast common.version "10.6"
++                && lib.versionOlder common.version "10.11"
++              )
++              ''
++                mv "$out"/OFF/suite/plugins/pam/pam_mariadb_mtr.so "$out"/share/pam/lib/security
++              ''
++          + lib.optionalString (!stdenv.hostPlatform.isDarwin && lib.versionAtLeast common.version "10.11") ''
++            mv "$out"/lib/mysql/plugin/test_pam_modules/pam_mariadb_mtr.so "$out"/share/pam/lib/security
++          ''
++          + lib.optionalString (!stdenv.hostPlatform.isDarwin && lib.versionAtLeast common.version "10.6") ''
+             mv "$out"/OFF/suite/plugins/pam/mariadb_mtr "$out"/share/pam/etc/security
+             rm -r "$out"/OFF
+           '';
+@@ -387,8 +399,8 @@ self: {
    };
    mariadb_1011 = self.callPackage generic {
      # Supported until 2028-02-16
+-    version = "10.11.15";
+-    hash = "sha256-UxHoV2VAK95agamnsmQ6c3jSAxaigiv61LbdzxBHWaU=";
++    version = "10.11.18";
++    hash = "sha256-pGhSxoB1vnwxx7M/7iM8W1oAyMKBF/UgTRJOTy/Vb6g=";
+   };
+   mariadb_114 = self.callPackage generic {
+     # Supported until 2029-05-29
