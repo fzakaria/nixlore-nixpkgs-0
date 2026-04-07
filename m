@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.12 -> 2.7.13
-Date: Tue, 07 Apr 2026 11:02:34 +0000
-Message-ID: <507567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams-for-linux: 2.7.12 -> 2.7.13
+Date: Tue, 07 Apr 2026 11:02:35 +0000
+Message-ID: <507567.patch.5f257d293de6@nixpkgs.nixlore.dev>
+In-Reply-To: <507567@nixpkgs.nixlore.dev>
+References: <507567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507567/commits/5f257d293de6dbe3035e898568302320b280a475
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506456.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c49910f9a54a78d26b0b402ce9e1c32223b134b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507567
-base-commit: 83d310d36e9d6fd7cb1964fd9ca445e9a6f314f2
+ pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index d369ef786d34..41874fb97bc1 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -16,16 +16,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+-  version = "2.7.12";
++  version = "2.7.13";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = "teams-for-linux";
+     tag = "v${version}";
+-    hash = "sha256-76pp0ON36aRBDnU4rsg/jTr+kNV+JsOMIclkxKp4JQk=";
++    hash = "sha256-5JgmV4VeeM3mMlI3AI4BuF9wFzjsrLnmOCESnKbqY9c=";
+   };
+ 
+-  npmDepsHash = "sha256-UkgNfuIwDWc/5zn3m5cvcNgZVRYJdKb6XkncF5CCowU=";
++  npmDepsHash = "sha256-ChtRC+NtjZdl5mFirSSz6Jo4CvebH1UqtJ4ywfjWEOI=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
