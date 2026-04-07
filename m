@@ -1,51 +1,65 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Tue, 07 Apr 2026 10:16:21 +0000
-Message-ID: <507424.c4198245533@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty{-graphics}: 0.16.1 -> 0.17.0
+Date: Tue, 07 Apr 2026 10:20:02 +0000
+Message-ID: <507399.c4198266360@nixpkgs.nixlore.dev>
+In-Reply-To: <507399@nixpkgs.nixlore.dev>
+References: <507399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4198245533
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507399#issuecomment-4198266360
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#507424](https://github.com/NixOS/nixpkgs/pull/507424)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 507424`
-Commit: [`d6df7a56a29849d74aaa73de7949241d150852c3`](https://github.com/NixOS/nixpkgs/commit/d6df7a56a29849d74aaa73de7949241d150852c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6df7a56a29849d74aaa73de7949241d150852c3..pull/507424/head))
-Merge: [`52893bc81609b6a580bead6d61a5def9b5054f86`](https://github.com/NixOS/nixpkgs/commit/52893bc81609b6a580bead6d61a5def9b5054f86)
+Command: `nixpkgs-review pr 507399`
+Commit: [`29df70a5904a25aa42d3bbf4270f3cf6448c26d8`](https://github.com/NixOS/nixpkgs/commit/29df70a5904a25aa42d3bbf4270f3cf6448c26d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29df70a5904a25aa42d3bbf4270f3cf6448c26d8..pull/507399/head))
+Merge: [`f17354ac853ea72a26b5a136027e43302adb5821`](https://github.com/NixOS/nixpkgs/commit/f17354ac853ea72a26b5a136027e43302adb5821)
 
-Logs: https://github.com/dmkhitaryan/nixpkgs-review-gha/actions/runs/24075139614
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/24075838962
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- flameshot
+- alacritty
+- alacritty-graphics
+- alacritty-graphics.terminfo
+- alacritty.terminfo
+- wio
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- flameshot
+- alacritty
+- alacritty-graphics
+- alacritty-graphics.terminfo
+- alacritty.terminfo
+- wio
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- flameshot
+- alacritty
+- alacritty-graphics
+- alacritty-graphics.terminfo
+- alacritty.terminfo
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- flameshot
+- alacritty
+- alacritty-graphics
+- alacritty-graphics.terminfo
+- alacritty.terminfo
