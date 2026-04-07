@@ -1,140 +1,51 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nixos/userdbd: optionalAttrs for services.openssh config set
-Date: Tue, 07 Apr 2026 19:24:17 +0000
-Message-ID: <507695.patch.a89748eb1d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nixos/binfmt: optionalAttrs for nix.settings config set
+Date: Tue, 07 Apr 2026 19:24:18 +0000
+Message-ID: <507695.patch.93c9ce766a98@nixpkgs.nixlore.dev>
 In-Reply-To: <507695@nixpkgs.nixlore.dev>
 References: <507695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/a89748eb1d8df71e838744122cdd9c7baffd5157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/93c9ce766a98f5f9a228b7c49373e651201ae7c1
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-userdbd.nix sets services.openssh.authorizedKeysCommand, defined in
-services/networking/ssh/sshd.nix.
+binfmt.nix sets nix.settings.extra-platforms, defined in
+config/nix.nix.
 ---
- nixos/modules/system/boot/systemd/userdbd.nix | 98 +++++++++++--------
- 1 file changed, 55 insertions(+), 43 deletions(-)
+ nixos/modules/system/boot/binfmt.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
-index 8f88f0960433..25b2fcca9f2b 100644
---- a/nixos/modules/system/boot/systemd/userdbd.nix
-+++ b/nixos/modules/system/boot/systemd/userdbd.nix
-@@ -1,4 +1,9 @@
--{ config, lib, ... }:
-+{
-+  config,
-+  lib,
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index c31245352846..d296c4042d35 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -1,6 +1,7 @@
+ {
+   config,
+   lib,
 +  options,
-+  ...
-+}:
- 
- let
-   cfg = config.services.userdbd;
-@@ -30,55 +35,62 @@ in
+   pkgs,
+   utils,
+   ...
+@@ -271,6 +272,8 @@ in
+         }
+       ) cfg.emulatedSystems
+     );
++  }
++  // lib.optionalAttrs (options ? nix.settings) {
+     nix.settings = lib.mkIf (cfg.addEmulatedSystemsToNixSandbox && cfg.emulatedSystems != [ ]) {
+       extra-platforms =
+         cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux";
+@@ -286,7 +289,8 @@ in
+           map (system: (ruleFor system).interpreterSandboxPath) cfg.emulatedSystems
+         );
      };
-   };
- 
--  config = lib.mkIf cfg.enable {
--    assertions = lib.singleton {
--      assertion = cfg.enableSSHSupport -> config.security.enableWrappers;
--      message = "OpenSSH userdb integration requires security wrappers.";
--    };
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        assertions = lib.singleton {
-+          assertion = cfg.enableSSHSupport -> config.security.enableWrappers;
-+          message = "OpenSSH userdb integration requires security wrappers.";
-+        };
- 
--    warnings = lib.optional (lib.length highSystemUsers > 0 && !cfg.silenceHighSystemUsers) ''
--      The following system users have UIDs higher than 1000:
-+        warnings = lib.optional (lib.length highSystemUsers > 0 && !cfg.silenceHighSystemUsers) ''
-+          The following system users have UIDs higher than 1000:
- 
--      ${lib.concatLines (lib.map (user: user.name) highSystemUsers)}
-+          ${lib.concatLines (lib.map (user: user.name) highSystemUsers)}
- 
--      These users will be recognized by systemd-userdb as "regular" users, not
--      "system" users. This will affect programs that query regular users, such
--      as systemd-homed, which will not run the first boot user creation flow,
--      as regular users already exist.
-+          These users will be recognized by systemd-userdb as "regular" users, not
-+          "system" users. This will affect programs that query regular users, such
-+          as systemd-homed, which will not run the first boot user creation flow,
-+          as regular users already exist.
- 
--      To fix this issue, please remove or redefine these system users to have
--      UIDs below 1000. For Nix build users, it's possible to adjust the base
--      build user ID using the `ids.uids.nixbld` option, however care must be
--      taken to avoid collisions with UIDs of other services. Alternatively, you
--      may enable the `auto-allocate-uids` experimental feature and option in
--      the Nix configuration to avoid creating these users, however please note
--      that this option is experimental and subject to change.
-+          To fix this issue, please remove or redefine these system users to have
-+          UIDs below 1000. For Nix build users, it's possible to adjust the base
-+          build user ID using the `ids.uids.nixbld` option, however care must be
-+          taken to avoid collisions with UIDs of other services. Alternatively, you
-+          may enable the `auto-allocate-uids` experimental feature and option in
-+          the Nix configuration to avoid creating these users, however please note
-+          that this option is experimental and subject to change.
- 
--      Alternatively, to acknowledge and silence this warning, set
--      `services.userdbd.silenceHighSystemUsers` to true.
--    '';
-+          Alternatively, to acknowledge and silence this warning, set
-+          `services.userdbd.silenceHighSystemUsers` to true.
-+        '';
- 
--    systemd.additionalUpstreamSystemUnits = [
--      "systemd-userdbd.socket"
--      "systemd-userdbd.service"
--    ];
-+        systemd.additionalUpstreamSystemUnits = [
-+          "systemd-userdbd.socket"
-+          "systemd-userdbd.service"
-+        ];
- 
--    systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
-+        systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
- 
--    # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
--    # Referencing `userdbctl` directly from the Nix store won't work, as
--    # `/nix/store` is owned by the `nixbld` group.
--    security.wrappers = lib.mkIf cfg.enableSSHSupport {
--      userdbctl = {
--        owner = "root";
--        group = "root";
--        source = lib.getExe' config.systemd.package "userdbctl";
--      };
--    };
-+        # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
-+        # Referencing `userdbctl` directly from the Nix store won't work, as
-+        # `/nix/store` is owned by the `nixbld` group.
-+        security.wrappers = lib.mkIf cfg.enableSSHSupport {
-+          userdbctl = {
-+            owner = "root";
-+            group = "root";
-+            source = lib.getExe' config.systemd.package "userdbctl";
-+          };
-+        };
- 
--    services.openssh = lib.mkIf cfg.enableSSHSupport {
--      authorizedKeysCommand = "/run/wrappers/bin/userdbctl ssh-authorized-keys %u";
--      authorizedKeysCommandUser = "root";
--    };
--  };
-+      }
-+
-+      (lib.optionalAttrs (options ? services.openssh) {
-+        services.openssh = lib.mkIf cfg.enableSSHSupport {
-+          authorizedKeysCommand = "/run/wrappers/bin/userdbctl ssh-authorized-keys %u";
-+          authorizedKeysCommandUser = "root";
-+        };
-+      })
-+    ]
-+  );
- }
+-
++  }
++  // {
+     environment.etc."binfmt.d/nixos.conf".source = builtins.toFile "binfmt_nixos.conf" (
+       lib.concatStringsSep "\n" (lib.mapAttrsToList makeBinfmtLine config.boot.binfmt.registrations)
+     );
