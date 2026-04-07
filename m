@@ -1,789 +1,601 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] nixos/systemd: optionalAttrs for services.logrotate config set
-Date: Tue, 07 Apr 2026 19:24:13 +0000
-Message-ID: <507695.patch.a2c3f18293a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] nixos/network-interfaces: optionalAttrs for mstpd and vswitch
+Date: Tue, 07 Apr 2026 19:24:14 +0000
+Message-ID: <507695.patch.4b879a70bd6f@nixpkgs.nixlore.dev>
 In-Reply-To: <507695@nixpkgs.nixlore.dev>
 References: <507695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/a2c3f18293a7631cb29f6ca19e05e3f324636a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/4b879a70bd6fba9b95495882db261fb39ef7d2c1
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd.nix sets services.logrotate.settings for btmp/wtmp rotation,
-defined in services/logging/logrotate.nix.
+network-interfaces.nix sets services.mstpd.enable and
+virtualisation.vswitch.enable, defined in their respective modules.
 ---
- nixos/modules/system/boot/systemd.nix | 721 +++++++++++++-------------
- 1 file changed, 362 insertions(+), 359 deletions(-)
+ nixos/modules/tasks/network-interfaces.nix | 558 +++++++++++----------
+ 1 file changed, 281 insertions(+), 277 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index acfb213b98e0..74c802880bfe 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1,5 +1,6 @@
- {
-   config,
-+  options,
-   lib,
-   pkgs,
-   utils,
-@@ -529,396 +530,398 @@ in
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 06b38deff6b6..e7c64b728d39 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1721,295 +1721,299 @@ in
  
-   ###### implementation
+   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
  
 -  config = {
 -
 -    warnings =
--      let
--        mkOneNetOnlineWarn =
--          typeStr: name: def:
--          lib.optional (
--            lib.elem "network-online.target" def.after
--            && !(lib.elem "network-online.target" (def.wants ++ def.requires ++ def.bindsTo))
--          ) "${name}.${typeStr} is ordered after 'network-online.target' but doesn't depend on it";
--        mkNetOnlineWarns =
--          typeStr: defs: lib.concatLists (lib.mapAttrsToList (mkOneNetOnlineWarn typeStr) defs);
--        mkMountNetOnlineWarns =
--          typeStr: defs: lib.concatLists (map (m: mkOneNetOnlineWarn typeStr m.what m) defs);
--      in
--      concatLists (
+-      (concatMap (i: i.warnings) interfaces)
+-      ++ (lib.optional (config.systemd.network.enable && cfg.useDHCP && !cfg.useNetworkd) ''
+-        The combination of `systemd.network.enable = true`, `networking.useDHCP = true` and `networking.useNetworkd = false` can cause both networkd and dhcpcd to manage the same interfaces. This can lead to loss of networking. It is recommended you choose only one of networkd (by also enabling `networking.useNetworkd`) or scripting (by disabling `systemd.network.enable`)
+-      '');
+-
+-    assertions =
+-      (forEach interfaces (i: {
+-        # With the linux kernel, interface name length is limited by IFNAMSIZ
+-        # to 16 bytes, including the trailing null byte.
+-        # See include/linux/if.h in the kernel sources
+-        assertion = stringLength i.name < 16;
+-        message = ''
+-          The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
+-        '';
+-      }))
+-      ++ (forEach slaveIfs (i: {
+-        assertion = i.ipv4.addresses == [ ] && i.ipv6.addresses == [ ];
+-        message = ''
+-          The networking.interfaces."${i.name}" must not have any defined ips when it is a slave.
+-        '';
+-      }))
+-      ++ (forEach interfaces (i: {
+-        assertion = i.tempAddress != "disabled" -> cfg.enableIPv6;
+-        message = ''
+-          Temporary addresses are only needed when IPv6 is enabled.
+-        '';
+-      }))
+-      ++ (forEach interfaces (i: {
+-        assertion = (i.virtual && i.virtualType == "tun") -> i.macAddress == null;
+-        message = ''
+-          Setting a MAC Address for tun device ${i.name} isn't supported.
+-        '';
+-      }))
+-      ++ [
+-        {
+-          assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
+-          message = "Invalid value given to the networking.hostId option.";
+-        }
+-      ];
 +  config = lib.mkMerge [
 +    {
-+
-+      warnings =
-+        let
-+          mkOneNetOnlineWarn =
-+            typeStr: name: def:
-+            lib.optional (
-+              lib.elem "network-online.target" def.after
-+              && !(lib.elem "network-online.target" (def.wants ++ def.requires ++ def.bindsTo))
-+            ) "${name}.${typeStr} is ordered after 'network-online.target' but doesn't depend on it";
-+          mkNetOnlineWarns =
-+            typeStr: defs: lib.concatLists (lib.mapAttrsToList (mkOneNetOnlineWarn typeStr) defs);
-+          mkMountNetOnlineWarns =
-+            typeStr: defs: lib.concatLists (map (m: mkOneNetOnlineWarn typeStr m.what m) defs);
-+        in
-+        concatLists (
-+          mapAttrsToList (
-+            name: service:
-+            let
-+              type = service.serviceConfig.Type or "";
-+              restart = service.serviceConfig.Restart or "no";
-+              hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
-+            in
-+            concatLists [
-+              (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
-+                "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'"
-+              )
-+              (optional hasDeprecated "Service '${name}.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786.")
-+              (optional (service.reloadIfChanged && service.reloadTriggers != [ ])
-+                "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
-+              )
-+            ]
-+          ) cfg.services
-+        )
-+        ++ (mkNetOnlineWarns "target" cfg.targets)
-+        ++ (mkNetOnlineWarns "service" cfg.services)
-+        ++ (mkNetOnlineWarns "socket" cfg.sockets)
-+        ++ (mkNetOnlineWarns "timer" cfg.timers)
-+        ++ (mkNetOnlineWarns "path" cfg.paths)
-+        ++ (mkMountNetOnlineWarns "mount" cfg.mounts)
-+        ++ (mkMountNetOnlineWarns "automount" cfg.automounts)
-+        ++ (mkNetOnlineWarns "slice" cfg.slices);
-+
-+      assertions = concatLists (
-         mapAttrsToList (
-           name: service:
--          let
--            type = service.serviceConfig.Type or "";
--            restart = service.serviceConfig.Restart or "no";
--            hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
--          in
--          concatLists [
--            (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
--              "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'"
--            )
--            (optional hasDeprecated "Service '${name}.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786.")
--            (optional (service.reloadIfChanged && service.reloadTriggers != [ ])
--              "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
--            )
--          ]
--        ) cfg.services
+ 
+-    boot.kernelModules =
+-      [ ]
+-      ++ optional hasVirtuals "tun"
+-      ++ optional hasSits "sit"
+-      ++ optional hasGres "gre"
+-      ++ optional hasBonds "bonding"
+-      ++ optional hasFous "fou";
+-
+-    boot.extraModprobeConfig =
+-      # This setting is intentional as it prevents default bond devices
+-      # from being created.
+-      optionalString hasBonds "options bonding max_bonds=0";
+-
+-    boot.kernel.sysctl = {
+-      # Only set when proxyARP needs it; never write =0 (the kernel default),
+-      # which would race with systemd-networkd's IPv4Forwarding= on switch.
+-      "net.ipv4.conf.all.forwarding" = mkIf (any (i: i.proxyARP) interfaces) (mkDefault true);
+-      "net.ipv6.conf.all.disable_ipv6" = mkDefault (!cfg.enableIPv6);
+-      "net.ipv6.conf.default.disable_ipv6" = mkDefault (!cfg.enableIPv6);
+-      # allow all users to do ICMP echo requests (ping)
+-      "net.ipv4.ping_group_range" = mkDefault "0 2147483647";
+-      # networkmanager falls back to "/proc/sys/net/ipv6/conf/default/use_tempaddr"
+-      "net.ipv6.conf.default.use_tempaddr" = tempaddrValues.${cfg.tempAddresses}.sysctl;
+-    }
+-    // listToAttrs (
+-      forEach interfaces (
+-        i: nameValuePair "net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
 -      )
--      ++ (mkNetOnlineWarns "target" cfg.targets)
--      ++ (mkNetOnlineWarns "service" cfg.services)
--      ++ (mkNetOnlineWarns "socket" cfg.sockets)
--      ++ (mkNetOnlineWarns "timer" cfg.timers)
--      ++ (mkNetOnlineWarns "path" cfg.paths)
--      ++ (mkMountNetOnlineWarns "mount" cfg.mounts)
--      ++ (mkMountNetOnlineWarns "automount" cfg.automounts)
--      ++ (mkNetOnlineWarns "slice" cfg.slices);
--
--    assertions = concatLists (
--      mapAttrsToList (
--        name: service:
--        map
--          (message: {
--            assertion = false;
--            inherit message;
--          })
--          (concatLists [
--            (optional
--              (
--                (builtins.elem "network-interfaces.target" service.after)
--                || (builtins.elem "network-interfaces.target" service.wants)
-+          map
-+            (message: {
-+              assertion = false;
-+              inherit message;
-+            })
-+            (concatLists [
-+              (optional
-+                (
-+                  (builtins.elem "network-interfaces.target" service.after)
-+                  || (builtins.elem "network-interfaces.target" service.wants)
-+                )
-+                "Service '${name}.service' is using the deprecated target network-interfaces.target, which no longer exists. Using network.target is recommended instead."
-               )
--              "Service '${name}.service' is using the deprecated target network-interfaces.target, which no longer exists. Using network.target is recommended instead."
--            )
--          ])
--      ) cfg.services
+-    )
+-    // listToAttrs (
+-      forEach interfaces (
+-        i:
+-        let
+-          opt = i.tempAddress;
+-          val = tempaddrValues.${opt}.sysctl;
+-        in
+-        nameValuePair "net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
+-      )
 -    );
--
--    system.build.units = cfg.units;
--
--    system.nssModules = [ cfg.package.out ];
--    system.nssDatabases = {
--      hosts = (
--        mkMerge [
--          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
--          (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
--        ]
--      );
--      passwd = (
--        mkMerge [
--          (mkAfter [ "systemd" ])
--        ]
--      );
--      group = (
--        mkMerge [
--          (mkAfter [ "[success=merge] systemd" ]) # need merge so that NSS won't stop at file-based groups
--        ]
--      );
--      shadow = (
--        mkMerge [
--          (mkAfter [ "systemd" ])
--        ]
-+            ])
-+        ) cfg.services
-       );
--    };
- 
--    environment.systemPackages = [ cfg.package ];
-+      system.build.units = cfg.units;
- 
--    environment.variables = {
--      SYSTEMD_XKB_DIRECTORY = "/etc/X11/xkb";
--    };
-+      system.nssModules = [ cfg.package.out ];
-+      system.nssDatabases = {
-+        hosts = (
-+          mkMerge [
-+            (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
-+            (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
-+          ]
-+        );
-+        passwd = (
-+          mkMerge [
-+            (mkAfter [ "systemd" ])
-+          ]
-+        );
-+        group = (
-+          mkMerge [
-+            (mkAfter [ "[success=merge] systemd" ]) # need merge so that NSS won't stop at file-based groups
-+          ]
-+        );
-+        shadow = (
-+          mkMerge [
-+            (mkAfter [ "systemd" ])
-+          ]
-+        );
-+      };
++      warnings =
++        (concatMap (i: i.warnings) interfaces)
++        ++ (lib.optional (config.systemd.network.enable && cfg.useDHCP && !cfg.useNetworkd) ''
++          The combination of `systemd.network.enable = true`, `networking.useDHCP = true` and `networking.useNetworkd = false` can cause both networkd and dhcpcd to manage the same interfaces. This can lead to loss of networking. It is recommended you choose only one of networkd (by also enabling `networking.useNetworkd`) or scripting (by disabling `systemd.network.enable`)
++        '');
 +
-+      environment.systemPackages = [ cfg.package ];
++      assertions =
++        (forEach interfaces (i: {
++          # With the linux kernel, interface name length is limited by IFNAMSIZ
++          # to 16 bytes, including the trailing null byte.
++          # See include/linux/if.h in the kernel sources
++          assertion = stringLength i.name < 16;
++          message = ''
++            The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
++          '';
++        }))
++        ++ (forEach slaveIfs (i: {
++          assertion = i.ipv4.addresses == [ ] && i.ipv6.addresses == [ ];
++          message = ''
++            The networking.interfaces."${i.name}" must not have any defined ips when it is a slave.
++          '';
++        }))
++        ++ (forEach interfaces (i: {
++          assertion = i.tempAddress != "disabled" -> cfg.enableIPv6;
++          message = ''
++            Temporary addresses are only needed when IPv6 is enabled.
++          '';
++        }))
++        ++ (forEach interfaces (i: {
++          assertion = (i.virtual && i.virtualType == "tun") -> i.macAddress == null;
++          message = ''
++            Setting a MAC Address for tun device ${i.name} isn't supported.
++          '';
++        }))
++        ++ [
++          {
++            assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
++            message = "Invalid value given to the networking.hostId option.";
++          }
++        ];
  
--    environment.etc =
--      let
--        # generate contents for /etc/systemd/${dir} from attrset of links and packages
--        hooks =
--          dir: links:
--          pkgs.runCommand "${dir}"
--            {
--              preferLocalBuild = true;
--              packages = cfg.packages;
--            }
+-    environment.etc.hostid = mkIf (cfg.hostId != null) { source = hostidFile; };
+-    boot.initrd.systemd.contents."/etc/hostid" = mkIf (cfg.hostId != null) { source = hostidFile; };
++      boot.kernelModules =
++        [ ]
++        ++ optional hasVirtuals "tun"
++        ++ optional hasSits "sit"
++        ++ optional hasGres "gre"
++        ++ optional hasBonds "bonding"
++        ++ optional hasFous "fou";
++
++      boot.extraModprobeConfig =
++        # This setting is intentional as it prevents default bond devices
++        # from being created.
++        optionalString hasBonds "options bonding max_bonds=0";
++
++      boot.kernel.sysctl = {
++        # Only set when proxyARP needs it; never write =0 (the kernel default),
++        # which would race with systemd-networkd's IPv4Forwarding= on switch.
++        "net.ipv4.conf.all.forwarding" = mkIf (any (i: i.proxyARP) interfaces) (mkDefault true);
++        "net.ipv6.conf.all.disable_ipv6" = mkDefault (!cfg.enableIPv6);
++        "net.ipv6.conf.default.disable_ipv6" = mkDefault (!cfg.enableIPv6);
++        # allow all users to do ICMP echo requests (ping)
++        "net.ipv4.ping_group_range" = mkDefault "0 2147483647";
++        # networkmanager falls back to "/proc/sys/net/ipv6/conf/default/use_tempaddr"
++        "net.ipv6.conf.default.use_tempaddr" = tempaddrValues.${cfg.tempAddresses}.sysctl;
++      }
++      // listToAttrs (
++        forEach interfaces (
++          i: nameValuePair "net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
++        )
++      )
++      // listToAttrs (
++        forEach interfaces (
++          i:
++          let
++            opt = i.tempAddress;
++            val = tempaddrValues.${opt}.sysctl;
++          in
++          nameValuePair "net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
++        )
++      );
+ 
+-    # static hostname configuration needed for hostnamectl and the
+-    # org.freedesktop.hostname1 dbus service (both provided by systemd)
+-    environment.etc.hostname = mkIf (cfg.hostName != "") {
+-      text = cfg.hostName + "\n";
+-    };
++      environment.etc.hostid = mkIf (cfg.hostId != null) { source = hostidFile; };
++      boot.initrd.systemd.contents."/etc/hostid" = mkIf (cfg.hostId != null) { source = hostidFile; };
+ 
+-    environment.corePackages = [
+-      pkgs.host
+-      pkgs.hostname
+-      pkgs.iproute2
+-      pkgs.iputils # ping
+-    ]
+-    ++ bridgeStp;
+-
+-    # Wake-on-LAN configuration is shared by the scripted and networkd backends.
+-    systemd.network.links = pipe interfaces [
+-      (filter (i: i.wakeOnLan.enable))
+-      (map (
+-        i:
+-        nameValuePair "40-${i.name}" {
+-          matchConfig.OriginalName = i.name;
+-          linkConfig.WakeOnLan = concatStringsSep " " i.wakeOnLan.policy;
+-        }
+-      ))
+-      listToAttrs
+-    ];
+-
+-    systemd.services = {
+-      network-local-commands = {
+-        enable = (cfg.localCommands != "");
+-        description = "Extra networking commands.";
+-        before = [ "network.target" ];
+-        wantedBy = [ "network.target" ];
+-        after = [ "network-pre.target" ];
+-        unitConfig.ConditionCapability = "CAP_NET_ADMIN";
+-        path = [ pkgs.iproute2 ];
+-        serviceConfig.Type = "oneshot";
+-        serviceConfig.RemainAfterExit = true;
+-        script = ''
+-          # Run any user-specified commands.
+-          ${cfg.localCommands}
+-        '';
++      # static hostname configuration needed for hostnamectl and the
++      # org.freedesktop.hostname1 dbus service (both provided by systemd)
++      environment.etc.hostname = mkIf (cfg.hostName != "") {
++        text = cfg.hostName + "\n";
+       };
+-    };
+ 
+-    networking.localCommands = lib.mkIf config.networking.resolvconf.enable ''
+-      # Set the static DNS configuration, if given.
+-      ${pkgs.openresolv}/sbin/resolvconf -m 1 -a static <<EOF
+-      ${optionalString (cfg.nameservers != [ ] && cfg.domain != null) ''
+-        domain ${cfg.domain}
+-      ''}
+-      ${optionalString (cfg.search != [ ]) ("search " + concatStringsSep " " cfg.search)}
+-      ${flip concatMapStrings cfg.nameservers (ns: ''
+-        nameserver ${ns}
+-      '')}
+-      EOF
+-    '';
+-
+-    services.mstpd = mkIf needsMstpd { enable = true; };
+-
+-    virtualisation.vswitch = mkIf (cfg.vswitches != { }) { enable = true; };
+-
+-    services.udev.packages =
+-      lib.optionals (!config.systemd.network.enable) [
+-        (pkgs.writeTextFile rec {
+-          name = "ipv6-privacy-extensions.rules";
+-          destination = "/etc/udev/rules.d/98-${name}";
+-          text =
+-            let
+-              sysctl-value = tempaddrValues.${cfg.tempAddresses}.sysctl;
+-            in
 -            ''
--              set -e
--              mkdir -p $out
--              for package in $packages
--              do
--                for hook in $package/lib/systemd/${dir}/*
-+      environment.variables = {
-+        SYSTEMD_XKB_DIRECTORY = "/etc/X11/xkb";
-+      };
-+
-+      environment.etc =
-+        let
-+          # generate contents for /etc/systemd/${dir} from attrset of links and packages
-+          hooks =
-+            dir: links:
-+            pkgs.runCommand "${dir}"
-+              {
-+                preferLocalBuild = true;
-+                packages = cfg.packages;
-+              }
-+              ''
-+                set -e
-+                mkdir -p $out
-+                for package in $packages
-                 do
--                  ln -s $hook $out/
-+                  for hook in $package/lib/systemd/${dir}/*
-+                  do
-+                    ln -s $hook $out/
-+                  done
-                 done
--              done
--              ${concatStrings (mapAttrsToList (exec: target: "ln -s ${target} $out/${exec};\n") links)}
+-              # enable and prefer IPv6 privacy addresses by default
+-              ACTION=="add", SUBSYSTEM=="net", RUN+="${pkgs.bash}/bin/sh -c 'echo ${sysctl-value} > /proc/sys/net/ipv6/conf/$name/use_tempaddr'"
 -            '';
+-        })
+-        (pkgs.writeTextFile rec {
+-          name = "ipv6-privacy-extensions.rules";
+-          destination = "/etc/udev/rules.d/99-${name}";
+-          text = concatMapStrings (
+-            i:
+-            let
+-              opt = i.tempAddress;
+-              val = tempaddrValues.${opt}.sysctl;
+-              msg = tempaddrValues.${opt}.description;
+-            in
+-            ''
+-              # override to ${msg} for ${i.name}
+-              ACTION=="add", SUBSYSTEM=="net", NAME=="${i.name}", RUN+="${pkgs.procps}/bin/sysctl net.ipv6.conf.${
+-                replaceStrings [ "." ] [ "/" ] i.name
+-              }.use_tempaddr=${val}"
+-            ''
+-          ) (filter (i: i.tempAddress != cfg.tempAddresses) interfaces);
+-        })
++      environment.corePackages = [
++        pkgs.host
++        pkgs.hostname
++        pkgs.iproute2
++        pkgs.iputils # ping
+       ]
+-      ++ lib.optional (cfg.wlanInterfaces != { }) (
+-        pkgs.writeTextFile {
+-          name = "99-zzz-40-wlanInterfaces.rules";
+-          destination = "/etc/udev/rules.d/99-zzz-40-wlanInterfaces.rules";
+-          text =
+-            let
+-              # Collect all interfaces that are defined for a device
+-              # as device:interface key:value pairs.
+-              wlanDeviceInterfaces =
+-                let
+-                  allDevices = unique (mapAttrsToList (_: v: v.device) cfg.wlanInterfaces);
+-                  interfacesOfDevice = d: filterAttrs (_: v: v.device == d) cfg.wlanInterfaces;
+-                in
+-                genAttrs allDevices (d: interfacesOfDevice d);
 -
--        enabledUpstreamSystemUnits = filter (n: !elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
--        enabledUnits = removeAttrs cfg.units cfg.suppressedSystemUnits;
+-              # Convert device:interface key:value pairs into a list, and if it exists,
+-              # place the interface which is named after the device at the beginning.
+-              wlanListDeviceFirst =
+-                device: interfaces:
+-                if hasAttr device interfaces then
+-                  mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n == device) interfaces)
+-                  ++ mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n != device) interfaces)
+-                else
+-                  mapAttrsToList (n: v: v // { _iName = n; }) interfaces;
 -
--      in
--      {
--        "systemd/system".source = generateUnits {
--          type = "system";
--          units = enabledUnits;
--          upstreamUnits = enabledUpstreamSystemUnits;
--          upstreamWants = upstreamSystemWants;
--        };
-+                ${concatStrings (mapAttrsToList (exec: target: "ln -s ${target} $out/${exec};\n") links)}
+-              # Udev script to execute for the default WLAN interface with the persistend udev name.
+-              # The script creates the required, new WLAN interfaces interfaces and configures the
+-              # existing, default interface.
+-              curInterfaceScript =
+-                device: current: new:
+-                pkgs.writeScript "udev-run-script-wlan-interfaces-${device}.sh" ''
+-                  #!${pkgs.runtimeShell}
+-                  # Change the wireless phy device to a predictable name.
+-                  ${pkgs.iw}/bin/iw phy `${pkgs.coreutils}/bin/cat /sys/class/net/$INTERFACE/phy80211/name` set name ${device}
+-
+-                  # Add new WLAN interfaces
+-                  ${flip concatMapStrings new (i: ''
+-                    ${pkgs.iw}/bin/iw phy ${device} interface add ${i._iName} type managed
+-                  '')}
+-
+-                  # Configure the current interface
+-                  ${pkgs.iw}/bin/iw dev ${device} set type ${current.type}
+-                  ${optionalString (
+-                    current.type == "mesh" && current.meshID != null
+-                  ) "${pkgs.iw}/bin/iw dev ${device} set meshid ${current.meshID}"}
+-                  ${optionalString (
+-                    current.type == "monitor" && current.flags != null
+-                  ) "${pkgs.iw}/bin/iw dev ${device} set monitor ${current.flags}"}
+-                  ${optionalString (
+-                    current.type == "managed" && current.fourAddr != null
+-                  ) "${pkgs.iw}/bin/iw dev ${device} set 4addr ${if current.fourAddr then "on" else "off"}"}
+-                  ${optionalString (
+-                    current.mac != null
+-                  ) "${pkgs.iproute2}/bin/ip link set dev ${device} address ${current.mac}"}
+-                '';
++      ++ bridgeStp;
++
++      # Wake-on-LAN configuration is shared by the scripted and networkd backends.
++      systemd.network.links = pipe interfaces [
++        (filter (i: i.wakeOnLan.enable))
++        (map (
++          i:
++          nameValuePair "40-${i.name}" {
++            matchConfig.OriginalName = i.name;
++            linkConfig.WakeOnLan = concatStringsSep " " i.wakeOnLan.policy;
++          }
++        ))
++        listToAttrs
++      ];
+ 
+-              # Udev script to execute for a new WLAN interface. The script configures the new WLAN interface.
+-              newInterfaceScript =
+-                new:
+-                pkgs.writeScript "udev-run-script-wlan-interfaces-${new._iName}.sh" ''
+-                  #!${pkgs.runtimeShell}
+-                  # Configure the new interface
+-                  ${pkgs.iw}/bin/iw dev ${new._iName} set type ${new.type}
+-                  ${optionalString (
+-                    new.type == "mesh" && new.meshID != null
+-                  ) "${pkgs.iw}/bin/iw dev ${new._iName} set meshid ${new.meshID}"}
+-                  ${optionalString (
+-                    new.type == "monitor" && new.flags != null
+-                  ) "${pkgs.iw}/bin/iw dev ${new._iName} set monitor ${new.flags}"}
+-                  ${optionalString (
+-                    new.type == "managed" && new.fourAddr != null
+-                  ) "${pkgs.iw}/bin/iw dev ${new._iName} set 4addr ${if new.fourAddr then "on" else "off"}"}
+-                  ${optionalString (
+-                    new.mac != null
+-                  ) "${pkgs.iproute2}/bin/ip link set dev ${new._iName} address ${new.mac}"}
+-                '';
++      systemd.services = {
++        network-local-commands = {
++          enable = (cfg.localCommands != "");
++          description = "Extra networking commands.";
++          before = [ "network.target" ];
++          wantedBy = [ "network.target" ];
++          after = [ "network-pre.target" ];
++          unitConfig.ConditionCapability = "CAP_NET_ADMIN";
++          path = [ pkgs.iproute2 ];
++          serviceConfig.Type = "oneshot";
++          serviceConfig.RemainAfterExit = true;
++          script = ''
++            # Run any user-specified commands.
++            ${cfg.localCommands}
++          '';
++        };
++      };
+ 
+-              # Udev attributes for systemd to name the device and to create a .device target.
+-              systemdAttrs =
+-                n:
+-                ''NAME:="${n}", ENV{ID_NET_NAME}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
+-            in
+-            flip (concatMapStringsSep "\n") (attrNames wlanDeviceInterfaces) (
+-              device:
++      networking.localCommands = lib.mkIf config.networking.resolvconf.enable ''
++        # Set the static DNS configuration, if given.
++        ${pkgs.openresolv}/sbin/resolvconf -m 1 -a static <<EOF
++        ${optionalString (cfg.nameservers != [ ] && cfg.domain != null) ''
++          domain ${cfg.domain}
++        ''}
++        ${optionalString (cfg.search != [ ]) ("search " + concatStringsSep " " cfg.search)}
++        ${flip concatMapStrings cfg.nameservers (ns: ''
++          nameserver ${ns}
++        '')}
++        EOF
++      '';
++
++      services.udev.packages =
++        lib.optionals (!config.systemd.network.enable) [
++          (pkgs.writeTextFile rec {
++            name = "ipv6-privacy-extensions.rules";
++            destination = "/etc/udev/rules.d/98-${name}";
++            text =
+               let
+-                interfaces = wlanListDeviceFirst device wlanDeviceInterfaces.${device};
+-                curInterface = elemAt interfaces 0;
+-                newInterfaces = drop 1 interfaces;
++                sysctl-value = tempaddrValues.${cfg.tempAddresses}.sysctl;
+               in
+               ''
+-                # It is important to have that rule first as overwriting the NAME attribute also prevents the
+-                # next rules from matching.
+-                ${flip (concatMapStringsSep "\n") (wlanListDeviceFirst device wlanDeviceInterfaces.${device}) (
+-                  interface:
+-                  ''ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", ENV{INTERFACE}=="${interface._iName}", ${systemdAttrs interface._iName}, RUN+="${newInterfaceScript interface}"''
+-                )}
+-
+-                # Add the required, new WLAN interfaces to the default WLAN interface with the
+-                # persistent, default name as assigned by udev.
+-                ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", NAME=="${device}", ${systemdAttrs curInterface._iName}, RUN+="${
+-                  curInterfaceScript device curInterface newInterfaces
+-                }"
+-                # Generate the same systemd events for both 'add' and 'move' udev events.
+-                ACTION=="move", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", NAME=="${device}", ${systemdAttrs curInterface._iName}
++                # enable and prefer IPv6 privacy addresses by default
++                ACTION=="add", SUBSYSTEM=="net", RUN+="${pkgs.bash}/bin/sh -c 'echo ${sysctl-value} > /proc/sys/net/ipv6/conf/$name/use_tempaddr'"
 +              '';
- 
--        "systemd/system.conf".text = settingsToSections cfg.settings;
-+          enabledUpstreamSystemUnits = filter (n: !elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
-+          enabledUnits = removeAttrs cfg.units cfg.suppressedSystemUnits;
- 
--        "systemd/sleep.conf".text = settingsToSections cfg.sleep.settings;
--
--        "systemd/user-generators" = {
--          source = hooks "user-generators" cfg.user.generators;
--        };
--        "systemd/system-generators" = {
--          source = hooks "system-generators" cfg.generators;
--        };
--        "systemd/system-shutdown" = {
--          source = hooks "system-shutdown" cfg.shutdown;
-+        in
-+        {
-+          "systemd/system".source = generateUnits {
-+            type = "system";
-+            units = enabledUnits;
-+            upstreamUnits = enabledUpstreamSystemUnits;
-+            upstreamWants = upstreamSystemWants;
-+          };
-+
-+          "systemd/system.conf".text = settingsToSections cfg.settings;
-+
-+          "systemd/sleep.conf".text = settingsToSections cfg.sleep.settings;
-+
-+          "systemd/user-generators" = {
-+            source = hooks "user-generators" cfg.user.generators;
-+          };
-+          "systemd/system-generators" = {
-+            source = hooks "system-generators" cfg.generators;
-+          };
-+          "systemd/system-shutdown" = {
-+            source = hooks "system-shutdown" cfg.shutdown;
-+          };
-+
-+          # Ignore all other preset files so systemd doesn't try to enable/disable
-+          # units during runtime.
-+          "systemd/system-preset/00-nixos.preset".text = ''
-+            ignore *
-+          '';
-+          "systemd/user-preset/00-nixos.preset".text = ''
-+            ignore *
-+          '';
-+
-+          "systemd/generator-environment.json".source =
-+            json.generate "systemd-generator-environment.json" cfg.generatorEnvironment;
-+
-+          "systemd/system-environment-generators/env-generator".source =
-+            "${config.system.nixos-init.package}/bin/env-generator";
-+
-+          "sysctl.d/50-default.conf".source = "${cfg.package}/example/sysctl.d/50-default.conf";
-         };
- 
--        # Ignore all other preset files so systemd doesn't try to enable/disable
--        # units during runtime.
--        "systemd/system-preset/00-nixos.preset".text = ''
--          ignore *
--        '';
--        "systemd/user-preset/00-nixos.preset".text = ''
--          ignore *
--        '';
-+      services.dbus.enable = true;
- 
--        "systemd/generator-environment.json".source =
--          json.generate "systemd-generator-environment.json" cfg.generatorEnvironment;
-+      users.users.systemd-network = {
-+        uid = config.ids.uids.systemd-network;
-+        group = "systemd-network";
-+      };
-+      users.groups.systemd-network.gid = config.ids.gids.systemd-network;
-+      users.users.systemd-resolve = {
-+        uid = config.ids.uids.systemd-resolve;
-+        group = "systemd-resolve";
-+      };
-+      users.groups.systemd-resolve.gid = config.ids.gids.systemd-resolve;
- 
--        "systemd/system-environment-generators/env-generator".source =
--          "${config.system.nixos-init.package}/bin/env-generator";
-+      # Target for ‘charon send-keys’ to hook into.
-+      users.groups.keys.gid = config.ids.gids.keys;
- 
--        "sysctl.d/50-default.conf".source = "${cfg.package}/example/sysctl.d/50-default.conf";
-+      systemd.targets.keys = {
-+        description = "Security Keys";
-+        unitConfig.X-StopOnReconfiguration = true;
-       };
- 
--    services.dbus.enable = true;
-+      # This target only exists so that services ordered before sysinit.target
-+      # are restarted in the correct order, notably BEFORE the other services,
-+      # when switching configurations.
-+      systemd.targets.sysinit-reactivation = {
-+        description = "Reactivate sysinit units";
-+      };
- 
--    users.users.systemd-network = {
--      uid = config.ids.uids.systemd-network;
--      group = "systemd-network";
--    };
--    users.groups.systemd-network.gid = config.ids.gids.systemd-network;
--    users.users.systemd-resolve = {
--      uid = config.ids.uids.systemd-resolve;
--      group = "systemd-resolve";
--    };
--    users.groups.systemd-resolve.gid = config.ids.gids.systemd-resolve;
-+      systemd.units =
-+        let
-+          withName = cfgToUnit: cfg: lib.nameValuePair cfg.name (cfgToUnit cfg);
-+        in
-+        mapAttrs' (_: withName pathToUnit) cfg.paths
-+        // mapAttrs' (_: withName serviceToUnit) cfg.services
-+        // mapAttrs' (_: withName sliceToUnit) cfg.slices
-+        // mapAttrs' (_: withName socketToUnit) cfg.sockets
-+        // mapAttrs' (_: withName targetToUnit) cfg.targets
-+        // mapAttrs' (_: withName timerToUnit) cfg.timers
-+        // listToAttrs (map (withName mountToUnit) cfg.mounts)
-+        // listToAttrs (map (withName automountToUnit) cfg.automounts);
-+
-+      # Environment of PID 1
-+      systemd.managerEnvironment = {
-+        # Doesn't contain systemd itself - everything works so it seems to use the compiled-in value for its tools
-+        # util-linux is needed for the main fsck utility wrapping the fs-specific ones
-+        PATH = lib.makeBinPath (
-+          config.system.fsPackages
-+          ++ [ cfg.package.util-linux ]
-+          # systemd-ssh-generator needs sshd in PATH
-+          ++ lib.optional config.services.openssh.enable config.services.openssh.package
-+        );
-+        LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-+        TZDIR = "/etc/zoneinfo";
-+        # If SYSTEMD_UNIT_PATH ends with an empty component (":"), the usual unit load path will be appended to the contents of the variable
-+        SYSTEMD_UNIT_PATH = lib.mkIf (
-+          config.boot.extraSystemdUnitPaths != [ ]
-+        ) "${builtins.concatStringsSep ":" config.boot.extraSystemdUnitPaths}:";
-+      };
-+      systemd.settings.Manager = {
-+        ManagerEnvironment = lib.concatStringsSep " " (
-+          lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment
-+        );
-+        DefaultIOAccounting = lib.mkDefault true;
-+        DefaultIPAccounting = lib.mkDefault true;
-+      };
- 
--    # Target for ‘charon send-keys’ to hook into.
--    users.groups.keys.gid = config.ids.gids.keys;
-+      # These are needed for systemd-fstab-generator to schedule systemd-fsck@
-+      # units.
-+      systemd.generatorPath = config.system.fsPackages ++ [
-+        cfg.package.util-linux
-+      ];
- 
--    systemd.targets.keys = {
--      description = "Security Keys";
--      unitConfig.X-StopOnReconfiguration = true;
--    };
-+      systemd.generatorEnvironment = {
-+        PATH = lib.makeBinPath cfg.generatorPath;
-+      };
- 
--    # This target only exists so that services ordered before sysinit.target
--    # are restarted in the correct order, notably BEFORE the other services,
--    # when switching configurations.
--    systemd.targets.sysinit-reactivation = {
--      description = "Reactivate sysinit units";
--    };
-+      system.requiredKernelConfig = map config.lib.kernelConfig.isEnabled [
-+        "DEVTMPFS"
-+        "CGROUPS"
-+        "INOTIFY_USER"
-+        "SIGNALFD"
-+        "TIMERFD"
-+        "EPOLL"
-+        "NET"
-+        "SYSFS"
-+        "PROC_FS"
-+        "FHANDLE"
-+        "CRYPTO_USER_API_HASH"
-+        "CRYPTO_HMAC"
-+        "CRYPTO_SHA256"
-+        "DMIID"
-+        "AUTOFS_FS"
-+        "TMPFS_POSIX_ACL"
-+        "TMPFS_XATTR"
-+        "SECCOMP"
-+      ];
- 
--    systemd.units =
--      let
--        withName = cfgToUnit: cfg: lib.nameValuePair cfg.name (cfgToUnit cfg);
--      in
--      mapAttrs' (_: withName pathToUnit) cfg.paths
--      // mapAttrs' (_: withName serviceToUnit) cfg.services
--      // mapAttrs' (_: withName sliceToUnit) cfg.slices
--      // mapAttrs' (_: withName socketToUnit) cfg.sockets
--      // mapAttrs' (_: withName targetToUnit) cfg.targets
--      // mapAttrs' (_: withName timerToUnit) cfg.timers
--      // listToAttrs (map (withName mountToUnit) cfg.mounts)
--      // listToAttrs (map (withName automountToUnit) cfg.automounts);
--
--    # Environment of PID 1
--    systemd.managerEnvironment = {
--      # Doesn't contain systemd itself - everything works so it seems to use the compiled-in value for its tools
--      # util-linux is needed for the main fsck utility wrapping the fs-specific ones
--      PATH = lib.makeBinPath (
--        config.system.fsPackages
--        ++ [ cfg.package.util-linux ]
--        # systemd-ssh-generator needs sshd in PATH
--        ++ lib.optional config.services.openssh.enable config.services.openssh.package
++          })
++          (pkgs.writeTextFile rec {
++            name = "ipv6-privacy-extensions.rules";
++            destination = "/etc/udev/rules.d/99-${name}";
++            text = concatMapStrings (
++              i:
++              let
++                opt = i.tempAddress;
++                val = tempaddrValues.${opt}.sysctl;
++                msg = tempaddrValues.${opt}.description;
++              in
+               ''
+-            );
+-        }
 -      );
--      LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
--      TZDIR = "/etc/zoneinfo";
--      # If SYSTEMD_UNIT_PATH ends with an empty component (":"), the usual unit load path will be appended to the contents of the variable
--      SYSTEMD_UNIT_PATH = lib.mkIf (
--        config.boot.extraSystemdUnitPaths != [ ]
--      ) "${builtins.concatStringsSep ":" config.boot.extraSystemdUnitPaths}:";
--    };
--    systemd.settings.Manager = {
--      ManagerEnvironment = lib.concatStringsSep " " (
--        lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment
--      );
--      DefaultIOAccounting = lib.mkDefault true;
--      DefaultIPAccounting = lib.mkDefault true;
--    };
-+      # Generate timer units for all services that have a ‘startAt’ value.
-+      systemd.timers = mapAttrs (name: service: {
-+        wantedBy = [ "timers.target" ];
-+        timerConfig.OnCalendar = service.startAt;
-+      }) (filterAttrs (name: service: service.enable && service.startAt != [ ]) cfg.services);
-+
-+      # Some overrides to upstream units.
-+      systemd.services."systemd-backlight@".restartIfChanged = false;
-+      systemd.services."systemd-fsck@".restartIfChanged = false;
-+      systemd.services."systemd-fsck@".path = [ pkgs.util-linux ] ++ config.system.fsPackages;
-+      systemd.services."systemd-makefs@" = {
-+        restartIfChanged = false;
-+        path = [ pkgs.util-linux ] ++ config.system.fsPackages;
-+        # Since there is no /etc/systemd/system/systemd-makefs@.service
-+        # file, the units generated in /run/systemd/generator would
-+        # override anything we put here. But by forcing the use of a
-+        # drop-in in /etc, it does apply.
-+        overrideStrategy = "asDropin";
-+      };
-+      systemd.services."systemd-mkswap@" = {
-+        restartIfChanged = false;
-+        path = [ pkgs.util-linux ];
-+        overrideStrategy = "asDropin";
-+      };
-+      systemd.services."modprobe@" = {
-+        restartIfChanged = false;
-+        serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
-+      };
-+      systemd.services.systemd-random-seed.restartIfChanged = false;
-+      systemd.services.systemd-remount-fs.restartIfChanged = false;
-+      systemd.services.systemd-update-utmp.restartIfChanged = false;
-+      systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
-+      systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
-+      systemd.services.systemd-importd = lib.mkIf cfg.package.withImportd {
-+        environment = proxy_env;
-+        path = [ pkgs.gnupgMinimal ];
-+      };
-+      systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
- 
--    # These are needed for systemd-fstab-generator to schedule systemd-fsck@
--    # units.
--    systemd.generatorPath = config.system.fsPackages ++ [
--      cfg.package.util-linux
--    ];
-+      # NixOS has kernel modules in a different location, so override that here.
-+      systemd.services.kmod-static-nodes.unitConfig.ConditionFileNotEmpty = [
-+        "" # required to unset the previous value!
-+        "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
-+      ];
- 
--    systemd.generatorEnvironment = {
--      PATH = lib.makeBinPath cfg.generatorPath;
--    };
-+      # Don't bother with certain units in containers.
-+      systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
-+
-+      # When using the classic /etc mechanism, we set certain paths in /etc to
-+      # /etc/static so that systemd cannot change them (as they are symlinks to
-+      # the read-only Nix Store). This is only done so that these services cannot
-+      # change the values. All other parts of systemd should read them from their
-+      # canonical locations.
-+      #
-+      # If you use the overlay mechanism to manage /etc, this is unnecessary
-+      # because either the overlay is mutable (and users can legitimately change
-+      # values without them being overridden) or it is immutable and systemd will
-+      # suggest to only make runtime changes.
-+      systemd.services."systemd-localed".environment =
-+        lib.mkIf (!config.system.etc.overlay.enable && !config.i18n.imperativeLocale)
-+          {
-+            SYSTEMD_ETC_LOCALE_CONF = "/etc/static/locale.conf";
-+            SYSTEMD_ETC_VCONSOLE_CONF = "/etc/static/vconsole.conf";
-+          };
-+      systemd.services."systemd-timedated".environment =
-+        lib.mkIf (!config.system.etc.overlay.enable && config.time.timeZone != null)
-+          {
-+            SYSTEMD_ETC_LOCALTIME = "/etc/static/localtime";
-+            SYSTEMD_ETC_ADJTIME = "/etc/static/adjtime";
-+          };
-+      systemd.services."systemd-hostnamed".environment = lib.mkIf (!config.system.etc.overlay.enable) {
-+        SYSTEMD_ETC_HOSTNAME = "/etc/static/hostname";
-+        SYSTEMD_ETC_MACHINE_INFO = "/etc/static/machine-info";
-+      };
- 
--    system.requiredKernelConfig = map config.lib.kernelConfig.isEnabled [
--      "DEVTMPFS"
--      "CGROUPS"
--      "INOTIFY_USER"
--      "SIGNALFD"
--      "TIMERFD"
--      "EPOLL"
--      "NET"
--      "SYSFS"
--      "PROC_FS"
--      "FHANDLE"
--      "CRYPTO_USER_API_HASH"
--      "CRYPTO_HMAC"
--      "CRYPTO_SHA256"
--      "DMIID"
--      "AUTOFS_FS"
--      "TMPFS_POSIX_ACL"
--      "TMPFS_XATTR"
--      "SECCOMP"
--    ];
--
--    # Generate timer units for all services that have a ‘startAt’ value.
--    systemd.timers = mapAttrs (name: service: {
--      wantedBy = [ "timers.target" ];
--      timerConfig.OnCalendar = service.startAt;
--    }) (filterAttrs (name: service: service.enable && service.startAt != [ ]) cfg.services);
--
--    # Some overrides to upstream units.
--    systemd.services."systemd-backlight@".restartIfChanged = false;
--    systemd.services."systemd-fsck@".restartIfChanged = false;
--    systemd.services."systemd-fsck@".path = [ pkgs.util-linux ] ++ config.system.fsPackages;
--    systemd.services."systemd-makefs@" = {
--      restartIfChanged = false;
--      path = [ pkgs.util-linux ] ++ config.system.fsPackages;
--      # Since there is no /etc/systemd/system/systemd-makefs@.service
--      # file, the units generated in /run/systemd/generator would
--      # override anything we put here. But by forcing the use of a
--      # drop-in in /etc, it does apply.
--      overrideStrategy = "asDropin";
--    };
--    systemd.services."systemd-mkswap@" = {
--      restartIfChanged = false;
--      path = [ pkgs.util-linux ];
--      overrideStrategy = "asDropin";
--    };
--    systemd.services."modprobe@" = {
--      restartIfChanged = false;
--      serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
--    };
--    systemd.services.systemd-random-seed.restartIfChanged = false;
--    systemd.services.systemd-remount-fs.restartIfChanged = false;
--    systemd.services.systemd-update-utmp.restartIfChanged = false;
--    systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
--    systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
--    systemd.services.systemd-importd = lib.mkIf cfg.package.withImportd {
--      environment = proxy_env;
--      path = [ pkgs.gnupgMinimal ];
--    };
--    systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
--
--    # NixOS has kernel modules in a different location, so override that here.
--    systemd.services.kmod-static-nodes.unitConfig.ConditionFileNotEmpty = [
--      "" # required to unset the previous value!
--      "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
--    ];
--
--    # Don't bother with certain units in containers.
--    systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
--
--    # When using the classic /etc mechanism, we set certain paths in /etc to
--    # /etc/static so that systemd cannot change them (as they are symlinks to
--    # the read-only Nix Store). This is only done so that these services cannot
--    # change the values. All other parts of systemd should read them from their
--    # canonical locations.
--    #
--    # If you use the overlay mechanism to manage /etc, this is unnecessary
--    # because either the overlay is mutable (and users can legitimately change
--    # values without them being overridden) or it is immutable and systemd will
--    # suggest to only make runtime changes.
--    systemd.services."systemd-localed".environment =
--      lib.mkIf (!config.system.etc.overlay.enable && !config.i18n.imperativeLocale)
--        {
--          SYSTEMD_ETC_LOCALE_CONF = "/etc/static/locale.conf";
--          SYSTEMD_ETC_VCONSOLE_CONF = "/etc/static/vconsole.conf";
--        };
--    systemd.services."systemd-timedated".environment =
--      lib.mkIf (!config.system.etc.overlay.enable && config.time.timeZone != null)
--        {
--          SYSTEMD_ETC_LOCALTIME = "/etc/static/localtime";
--          SYSTEMD_ETC_ADJTIME = "/etc/static/adjtime";
-+      # Increase numeric PID range (set directly instead of copying a one-line file from systemd)
-+      # https://github.com/systemd/systemd/pull/12226
-+      boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.hostPlatform.is64bit (lib.mkDefault 4194304);
-+
-+      # run0 is supposed to authenticate the user via polkit and then run a command. Without this next
-+      # part, run0 would fail to run the command even if authentication is successful and the user has
-+      # permission to run the command. This next part is only enabled if polkit is enabled because the
-+      # error that we’re trying to avoid can’t possibly happen if polkit isn’t enabled. When polkit isn’t
-+      # enabled, run0 will fail before it even tries to run the command.
-+      security.pam.services = mkIf config.security.polkit.enable {
-+        systemd-run0 = {
-+          # Upstream config: https://github.com/systemd/systemd/blob/main/src/run/systemd-run0.in
-+          setLoginUid = true;
-+          pamMount = false;
-         };
--    systemd.services."systemd-hostnamed".environment = lib.mkIf (!config.system.etc.overlay.enable) {
--      SYSTEMD_ETC_HOSTNAME = "/etc/static/hostname";
--      SYSTEMD_ETC_MACHINE_INFO = "/etc/static/machine-info";
--    };
--
--    # Increase numeric PID range (set directly instead of copying a one-line file from systemd)
--    # https://github.com/systemd/systemd/pull/12226
--    boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.hostPlatform.is64bit (lib.mkDefault 4194304);
--
--    services.logrotate.settings = {
--      "/var/log/btmp" = mapAttrs (_: mkDefault) {
--        frequency = "monthly";
--        rotate = 1;
--        create = "0660 root ${config.users.groups.utmp.name}";
--        minsize = "1M";
-       };
--      "/var/log/wtmp" = mapAttrs (_: mkDefault) {
--        frequency = "monthly";
--        rotate = 1;
--        create = "0664 root ${config.users.groups.utmp.name}";
--        minsize = "1M";
-+      # the systemd vmspawn credential dropin executes sshd and expects ExecSearchPath to be set, see:
-+      # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
-+      # this service is used, for example, when NixOS is started via systemd-vmspawn
-+      systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
-+        serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
-+        overrideStrategy = "asDropin";
-       };
--    };
- 
--    # run0 is supposed to authenticate the user via polkit and then run a command. Without this next
--    # part, run0 would fail to run the command even if authentication is successful and the user has
--    # permission to run the command. This next part is only enabled if polkit is enabled because the
--    # error that we’re trying to avoid can’t possibly happen if polkit isn’t enabled. When polkit isn’t
--    # enabled, run0 will fail before it even tries to run the command.
--    security.pam.services = mkIf config.security.polkit.enable {
--      systemd-run0 = {
--        # Upstream config: https://github.com/systemd/systemd/blob/main/src/run/systemd-run0.in
--        setLoginUid = true;
--        pamMount = false;
-+      # Fix paths in sshd-vsock.socket
-+      # https://github.com/systemd/systemd/blob/v259.3/src/ssh-generator/ssh-generator.c#L239
-+      # this socket is used, for example, when NixOS is started via systemd-vmspawn
-+      systemd.sockets.sshd-vsock = mkIf config.services.openssh.enable {
-+        overrideStrategy = "asDropin";
-+        socketConfig.ExecStartPost = [
-+          ""
-+          "${config.systemd.package}/lib/systemd/systemd-ssh-issue --make-vsock"
-+        ];
-+        socketConfig.ExecStopPre = [
-+          ""
-+          "${config.systemd.package}/lib/systemd/systemd-ssh-issue --rm-vsock"
-+        ];
-       };
--    };
--
--    # the systemd vmspawn credential dropin executes sshd and expects ExecSearchPath to be set, see:
--    # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
--    # this service is used, for example, when NixOS is started via systemd-vmspawn
--    systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
--      serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
--      overrideStrategy = "asDropin";
--    };
--
--    # Fix paths in sshd-vsock.socket
--    # https://github.com/systemd/systemd/blob/v259.3/src/ssh-generator/ssh-generator.c#L239
--    # this socket is used, for example, when NixOS is started via systemd-vmspawn
--    systemd.sockets.sshd-vsock = mkIf config.services.openssh.enable {
--      overrideStrategy = "asDropin";
--      socketConfig.ExecStartPost = [
--        ""
--        "${config.systemd.package}/lib/systemd/systemd-ssh-issue --make-vsock"
--      ];
--      socketConfig.ExecStopPre = [
--        ""
--        "${config.systemd.package}/lib/systemd/systemd-ssh-issue --rm-vsock"
--      ];
--    };
 -  };
++                # override to ${msg} for ${i.name}
++                ACTION=="add", SUBSYSTEM=="net", NAME=="${i.name}", RUN+="${pkgs.procps}/bin/sysctl net.ipv6.conf.${
++                  replaceStrings [ "." ] [ "/" ] i.name
++                }.use_tempaddr=${val}"
++              ''
++            ) (filter (i: i.tempAddress != cfg.tempAddresses) interfaces);
++          })
++        ]
++        ++ lib.optional (cfg.wlanInterfaces != { }) (
++          pkgs.writeTextFile {
++            name = "99-zzz-40-wlanInterfaces.rules";
++            destination = "/etc/udev/rules.d/99-zzz-40-wlanInterfaces.rules";
++            text =
++              let
++                # Collect all interfaces that are defined for a device
++                # as device:interface key:value pairs.
++                wlanDeviceInterfaces =
++                  let
++                    allDevices = unique (mapAttrsToList (_: v: v.device) cfg.wlanInterfaces);
++                    interfacesOfDevice = d: filterAttrs (_: v: v.device == d) cfg.wlanInterfaces;
++                  in
++                  genAttrs allDevices (d: interfacesOfDevice d);
++
++                # Convert device:interface key:value pairs into a list, and if it exists,
++                # place the interface which is named after the device at the beginning.
++                wlanListDeviceFirst =
++                  device: interfaces:
++                  if hasAttr device interfaces then
++                    mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n == device) interfaces)
++                    ++ mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n != device) interfaces)
++                  else
++                    mapAttrsToList (n: v: v // { _iName = n; }) interfaces;
++
++                # Udev script to execute for the default WLAN interface with the persistend udev name.
++                # The script creates the required, new WLAN interfaces interfaces and configures the
++                # existing, default interface.
++                curInterfaceScript =
++                  device: current: new:
++                  pkgs.writeScript "udev-run-script-wlan-interfaces-${device}.sh" ''
++                    #!${pkgs.runtimeShell}
++                    # Change the wireless phy device to a predictable name.
++                    ${pkgs.iw}/bin/iw phy `${pkgs.coreutils}/bin/cat /sys/class/net/$INTERFACE/phy80211/name` set name ${device}
++
++                    # Add new WLAN interfaces
++                    ${flip concatMapStrings new (i: ''
++                      ${pkgs.iw}/bin/iw phy ${device} interface add ${i._iName} type managed
++                    '')}
++
++                    # Configure the current interface
++                    ${pkgs.iw}/bin/iw dev ${device} set type ${current.type}
++                    ${optionalString (
++                      current.type == "mesh" && current.meshID != null
++                    ) "${pkgs.iw}/bin/iw dev ${device} set meshid ${current.meshID}"}
++                    ${optionalString (
++                      current.type == "monitor" && current.flags != null
++                    ) "${pkgs.iw}/bin/iw dev ${device} set monitor ${current.flags}"}
++                    ${optionalString (
++                      current.type == "managed" && current.fourAddr != null
++                    ) "${pkgs.iw}/bin/iw dev ${device} set 4addr ${if current.fourAddr then "on" else "off"}"}
++                    ${optionalString (
++                      current.mac != null
++                    ) "${pkgs.iproute2}/bin/ip link set dev ${device} address ${current.mac}"}
++                  '';
++
++                # Udev script to execute for a new WLAN interface. The script configures the new WLAN interface.
++                newInterfaceScript =
++                  new:
++                  pkgs.writeScript "udev-run-script-wlan-interfaces-${new._iName}.sh" ''
++                    #!${pkgs.runtimeShell}
++                    # Configure the new interface
++                    ${pkgs.iw}/bin/iw dev ${new._iName} set type ${new.type}
++                    ${optionalString (
++                      new.type == "mesh" && new.meshID != null
++                    ) "${pkgs.iw}/bin/iw dev ${new._iName} set meshid ${new.meshID}"}
++                    ${optionalString (
++                      new.type == "monitor" && new.flags != null
++                    ) "${pkgs.iw}/bin/iw dev ${new._iName} set monitor ${new.flags}"}
++                    ${optionalString (
++                      new.type == "managed" && new.fourAddr != null
++                    ) "${pkgs.iw}/bin/iw dev ${new._iName} set 4addr ${if new.fourAddr then "on" else "off"}"}
++                    ${optionalString (
++                      new.mac != null
++                    ) "${pkgs.iproute2}/bin/ip link set dev ${new._iName} address ${new.mac}"}
++                  '';
++
++                # Udev attributes for systemd to name the device and to create a .device target.
++                systemdAttrs =
++                  n:
++                  ''NAME:="${n}", ENV{ID_NET_NAME}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
++              in
++              flip (concatMapStringsSep "\n") (attrNames wlanDeviceInterfaces) (
++                device:
++                let
++                  interfaces = wlanListDeviceFirst device wlanDeviceInterfaces.${device};
++                  curInterface = elemAt interfaces 0;
++                  newInterfaces = drop 1 interfaces;
++                in
++                ''
++                  # It is important to have that rule first as overwriting the NAME attribute also prevents the
++                  # next rules from matching.
++                  ${flip (concatMapStringsSep "\n") (wlanListDeviceFirst device wlanDeviceInterfaces.${device}) (
++                    interface:
++                    ''ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", ENV{INTERFACE}=="${interface._iName}", ${systemdAttrs interface._iName}, RUN+="${newInterfaceScript interface}"''
++                  )}
++
++                  # Add the required, new WLAN interfaces to the default WLAN interface with the
++                  # persistent, default name as assigned by udev.
++                  ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", NAME=="${device}", ${systemdAttrs curInterface._iName}, RUN+="${
++                    curInterfaceScript device curInterface newInterfaces
++                  }"
++                  # Generate the same systemd events for both 'add' and 'move' udev events.
++                  ACTION=="move", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", NAME=="${device}", ${systemdAttrs curInterface._iName}
++                ''
++              );
++          }
++        );
 +    }
-+    (lib.optionalAttrs (options ? services.logrotate) {
-+      services.logrotate.settings = {
-+        "/var/log/btmp" = mapAttrs (_: mkDefault) {
-+          frequency = "monthly";
-+          rotate = 1;
-+          create = "0660 root ${config.users.groups.utmp.name}";
-+          minsize = "1M";
-+        };
-+        "/var/log/wtmp" = mapAttrs (_: mkDefault) {
-+          frequency = "monthly";
-+          rotate = 1;
-+          create = "0664 root ${config.users.groups.utmp.name}";
-+          minsize = "1M";
-+        };
-+      };
++    (lib.optionalAttrs (options ? services.mstpd) {
++      services.mstpd = mkIf needsMstpd { enable = true; };
++    })
++    (lib.optionalAttrs (options ? virtualisation.vswitch) {
++      virtualisation.vswitch = mkIf (cfg.vswitches != { }) { enable = true; };
 +    })
 +  ];
  
-   # FIXME: Remove these eventually.
-   imports = [
+ }
