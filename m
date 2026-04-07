@@ -1,47 +1,26 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.150.0 -> 1.151.0
-Date: Tue, 07 Apr 2026 20:32:31 +0000
-Message-ID: <507717.patch.3c35ad0f9f21@nixpkgs.nixlore.dev>
-In-Reply-To: <507717@nixpkgs.nixlore.dev>
-References: <507717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [release-25.11] nix: apply patches for GHSA-g3g9-5vj6-r3gj
+Date: Tue, 07 Apr 2026 20:36:30 +0000
+Message-ID: <507681.c4202055258@nixpkgs.nixlore.dev>
+In-Reply-To: <507681@nixpkgs.nixlore.dev>
+References: <507681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507717/commits/3c35ad0f9f211f787bab919f72192e6629bbcc0f
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507681#issuecomment-4202055258
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/synapse/releases/tag/v1.151.0
-Full changelog: https://github.com/element-hq/synapse/compare/v1.150.0...v1.151.0
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > `nix_2_32` doesn't build here as the functional-tests fail.
+> > ```
+> >        >
+> >        > Summary of Failures:
+> >        >
+> >        > 187/205 nix-functional-tests:local-overlay-store / stale-file-handle        FAIL            0.54s   exit status 1
+> >        >
+> > ```
+> 
+> know issue: [NixOS/nix#15572](https://github.com/NixOS/nix/pull/15572) , unrelated to this change.
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 2860f2bb9a32..5874e298015a 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,19 +14,19 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.150.0";
-+  version = "1.151.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-+Fj0hPl1ftI0o1P/VOagnzYRh9WUfUn0Q7NNdnR1DhI=";
-+    hash = "sha256-Ha0GXVdOyAqBwC0iRX41kZSW9onutdsfkhn7z/fNai8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-RSBaRHtE0UVN5lt0iE7xywWa8bMJ202wtbReCH8wP+4=";
-+    hash = "sha256-bEAXUoyerS7KjP1f15Z+5nktX1H7Mx4wATJBRfbJW+4=";
-   };
- 
-   build-system =
+the latest patch release bump now also fixes this issue.
