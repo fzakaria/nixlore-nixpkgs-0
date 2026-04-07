@@ -1,19 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.4.1 -> 2.5.0
-Date: Tue, 07 Apr 2026 21:02:16 +0000
-Message-ID: <507711.r4071281236@nixpkgs.nixlore.dev>
-In-Reply-To: <507711@nixpkgs.nixlore.dev>
-References: <507711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fetch distros at build time
+Date: Tue, 07 Apr 2026 21:04:31 +0000
+Message-ID: <507728.c4202198198@nixpkgs.nixlore.dev>
+In-Reply-To: <507728@nixpkgs.nixlore.dev>
+References: <507728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507711#pullrequestreview-4071281236
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#issuecomment-4202198198
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 507728`
+Commit: `f4c3856a87859cc521074e2ae0f5851d4cef2cf4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
