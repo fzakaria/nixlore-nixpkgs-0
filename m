@@ -1,30 +1,30 @@
-From: "viserctul" <viserctul@pm.me>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapQtAppsHook: dont inherit NIXPKGS_QT6_QML_IMPORT_PATH
-Date: Tue, 07 Apr 2026 21:17:53 +0000
-Message-ID: <507734.patch.4a2fd9cfbd3b@nixpkgs.nixlore.dev>
-In-Reply-To: <507734@nixpkgs.nixlore.dev>
-References: <507734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rocmPackages.miopen: disable MIOPEN_USE_SQLITE_PERFDB to fix bnorm crash
+Date: Tue, 07 Apr 2026 21:17:54 +0000
+Message-ID: <507733.patch.853d5aa78073@nixpkgs.nixlore.dev>
+In-Reply-To: <507733@nixpkgs.nixlore.dev>
+References: <507733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507734/commits/4a2fd9cfbd3b0758b23c91fc46c88d90c2850028
-X-GitHub-Login: viserctul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733/commits/853d5aa780730a58366605d06b9e45eabe63ef03
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/rocm-modules/miopen/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh
-index 18056b9ddf3b..ec919c89c8bd 100644
---- a/pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh
-+++ b/pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh
-@@ -5,6 +5,7 @@ if [[ -z "${__nix_wrapQtAppsHook-}" ]]; then
- 
-     # Inherit arguments given in mkDerivation
-     qtWrapperArgs=(${qtWrapperArgs-})
-+    qtWrapperArgs+=(--unset NIXPKGS_QT6_QML_IMPORT_PATH)
- 
-     qtHostPathSeen=()
- 
+diff --git a/pkgs/development/rocm-modules/miopen/default.nix b/pkgs/development/rocm-modules/miopen/default.nix
+index 4718ea0e4949..6d894fc47575 100644
+--- a/pkgs/development/rocm-modules/miopen/default.nix
++++ b/pkgs/development/rocm-modules/miopen/default.nix
+@@ -203,7 +203,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" supportedTargets}"
+     "-DGPU_TARGETS=${lib.concatStringsSep ";" supportedTargets}"
+     "-DGPU_ARCHS=${lib.concatStringsSep ";" supportedTargets}"
+-    "-DMIOPEN_USE_SQLITE_PERFDB=ON"
+     "-DCMAKE_VERBOSE_MAKEFILE=ON"
+     "-DCMAKE_MODULE_PATH=${clr}/hip/cmake"
+     "-DCMAKE_BUILD_TYPE=Release"
