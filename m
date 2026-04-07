@@ -1,33 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Leon Klingele" <git@leonklingele.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] gts: only rebuild on *-darwin for now
-Date: Tue, 07 Apr 2026 03:45:30 +0000
-Message-ID: <507470.patch.f90111ac03ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] go_1_26: 1.26.1 -> 1.26.2
+Date: Tue, 07 Apr 2026 03:45:31 +0000
+Message-ID: <507470.patch.74d2e9ac6131@nixpkgs.nixlore.dev>
 In-Reply-To: <507470@nixpkgs.nixlore.dev>
 References: <507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/f90111ac03ef042f704666fd1986ce655d34bb58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/74d2e9ac6131f6bfb6bce9b2fb93a70e06101f29
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 5184d1a93ca3d7fdb75320cecaae87eaeebc2a26)
+Picking to get into nixpkgs master sooner; original PR: #507704
 ---
- pkgs/by-name/gt/gts/package.nix | 4 ++--
+ pkgs/development/compilers/go/1.26.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gt/gts/package.nix b/pkgs/by-name/gt/gts/package.nix
-index 849bcd18c0b2..e51a67eb374a 100644
---- a/pkgs/by-name/gt/gts/package.nix
-+++ b/pkgs/by-name/gt/gts/package.nix
-@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [ gettext ];
-   propagatedBuildInputs = [ glib ];
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index 57c3227d5f76..003798243198 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.26.1";
++  version = "1.26.2";
  
--  env = {
--    # Doesn't build on Darwin with -std=gnu23. Apply uniformly as C standard target is something unlikely to vary across platforms.
-+  env = lib.optionalAttrs stdenv.isDarwin {
-+    # Doesn't build on Darwin with -std=gnu23.
-     NIX_CFLAGS_COMPILE = "-std=gnu17";
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-MXIpPQSyCdwRRGmOe6E/BHf2uoxf/QvmbCD9vJeF37s=";
++    hash = "sha256-LpHrtpR6lulDb7KzkmqIAu/mOm03Xf/sT4Kqnb1v1Ds=";
    };
  
+   strictDeps = true;
