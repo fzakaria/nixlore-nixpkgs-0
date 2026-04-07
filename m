@@ -1,19 +1,76 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovito: add wrapGAppsHook3 to nativeBuildInputs
-Date: Tue, 07 Apr 2026 11:38:12 +0000
-Message-ID: <507382.c4198668814@nixpkgs.nixlore.dev>
-In-Reply-To: <507382@nixpkgs.nixlore.dev>
-References: <507382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 2.2.1 -> 2.3.0
+Date: Tue, 07 Apr 2026 11:45:47 +0000
+Message-ID: <507542.c4198710855@nixpkgs.nixlore.dev>
+In-Reply-To: <507542@nixpkgs.nixlore.dev>
+References: <507542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507382#issuecomment-4198668814
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507542#issuecomment-4198710855
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think we should hold back on this one as https://github.com/NixOS/nixpkgs/pull/507455 is likely to be merged in the very near future ...
+## `nixpkgs-review` result
 
-I don't know what is the procedure to merge something like #507455 and how long it would take, or how long it takes for `staging` to be merged into `master` afterwards.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So my personal opinion would be: #507455 shouldn't block this or similar PRs, if they can deliver fixes to the users quicker; it should be relatively easy to track down these commits/PRs to revert in the future when the time comes.
+Command: `nixpkgs-review pr 507542`
+Commit: `6cc12666a716980c345a57c5a1e0aeb8f3c1f265`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration-ui
+- python313Packages.jupyter-collaboration-ui.dist
+- python313Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration-ui
+- python314Packages.jupyter-collaboration-ui.dist
+- python314Packages.jupyter-collaboration.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration-ui
+- python313Packages.jupyter-collaboration-ui.dist
+- python313Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration-ui
+- python314Packages.jupyter-collaboration-ui.dist
+- python314Packages.jupyter-collaboration.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration-ui
+- python313Packages.jupyter-collaboration-ui.dist
+- python313Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration-ui
+- python314Packages.jupyter-collaboration-ui.dist
+- python314Packages.jupyter-collaboration.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration-ui
+- python313Packages.jupyter-collaboration-ui.dist
+- python313Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration-ui
+- python314Packages.jupyter-collaboration-ui.dist
+- python314Packages.jupyter-collaboration.dist
