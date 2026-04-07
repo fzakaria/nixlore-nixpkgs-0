@@ -1,28 +1,41 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set cap_sys_nice capability
-Date: Tue, 07 Apr 2026 03:56:59 +0000
-Message-ID: <507419.rc3042780067@nixpkgs.nixlore.dev>
-In-Reply-To: <507419.patch.da13d40d003f@nixpkgs.nixlore.dev>
-References: <507419@nixpkgs.nixlore.dev> <507419.patch.da13d40d003f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.43.9 -> 2.43.10
+Date: Tue, 07 Apr 2026 03:57:54 +0000
+Message-ID: <507452.c4196360006@nixpkgs.nixlore.dev>
+In-Reply-To: <507452@nixpkgs.nixlore.dev>
+References: <507452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507419#discussion_r3042780067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507452#issuecomment-4196360006
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -83,6 +83,13 @@ in
->        {
->          environment.systemPackages = [ cfg.package ];
->  
-> +        security.wrappers.Hyprland = {
-> +          owner = "root";
-> +          group = "root";
-> +          capabilities = "cap_sys_nice+ep";
-> +          source = "${cfg.package}/bin/Hyprland";
+## `nixpkgs-review` result
 
-```suggestion
-          source = lib.getExe cfg.package;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507452`
+Commit: `1026e55ce8b7908434fec2c366c8bc3949332c45`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
