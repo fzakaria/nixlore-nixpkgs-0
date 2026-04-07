@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdmr: 0.14.0 -> 0.14.1
-Date: Tue, 07 Apr 2026 13:12:31 +0000
-Message-ID: <507608.patch.903f763a9d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <507608@nixpkgs.nixlore.dev>
-References: <507608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.ltreesitter{,-ts}: move env variables into env for structuredAttrs
+Date: Tue, 07 Apr 2026 13:14:06 +0000
+Message-ID: <507593.c4199216172@nixpkgs.nixlore.dev>
+In-Reply-To: <507593@nixpkgs.nixlore.dev>
+References: <507593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507608/commits/903f763a9d1c066e1fa19cf075babf0c70ed6ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507593#issuecomment-4199216172
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qd/qdmr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qd/qdmr/package.nix b/pkgs/by-name/qd/qdmr/package.nix
-index 3aecb74a2d66..6396354fc71b 100644
---- a/pkgs/by-name/qd/qdmr/package.nix
-+++ b/pkgs/by-name/qd/qdmr/package.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qdmr";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "hmatuschek";
-     repo = "qdmr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9YYMU64AWBp3YAyWEQiER0lH8OeI7AczEztw6UHqmOE=";
-+    hash = "sha256-epttTJbqOtkacIu7IfBCAG1aGk02+0Ncalo7wRz+44k=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507593`
+Commit: `7d4b9e18749c1179739525d157dc769993a23a78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.ltreesitter
+- lua51Packages.ltreesitter-ts
+- lua51Packages.teal-language-server
+- luaPackages.ltreesitter (lua52Packages.ltreesitter)
+- luaPackages.ltreesitter-ts (lua52Packages.ltreesitter-ts)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- lua53Packages.ltreesitter
+- lua53Packages.ltreesitter-ts
+- lua53Packages.teal-language-server
+- lua54Packages.ltreesitter
+- lua54Packages.ltreesitter-ts
+- lua54Packages.teal-language-server
+- lua55Packages.ltreesitter
+- lua55Packages.ltreesitter-ts
+- luajitPackages.ltreesitter
+- luajitPackages.ltreesitter-ts
+- luajitPackages.teal-language-server
