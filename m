@@ -1,42 +1,48 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] import-npm-lock: fix build with structuredAttrs
-Date: Tue, 07 Apr 2026 03:45:02 +0000
-Message-ID: <507470.patch.b68eb306fc20@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nix-functional-tests: skip test broken by util-linux regression
+Date: Tue, 07 Apr 2026 03:45:03 +0000
+Message-ID: <507470.patch.64d65a80f2c8@nixpkgs.nixlore.dev>
 In-Reply-To: <507470@nixpkgs.nixlore.dev>
 References: <507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/b68eb306fc20e0713e3e07d1437a4566daf534ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/64d65a80f2c844edb3b22277c6ebe2a33c5cdf6d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/node/import-npm-lock/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../nix/modular/tests/functional/package.nix         | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
-index 22cf37e0e1bb..11686b2ae88e 100644
---- a/pkgs/build-support/node/import-npm-lock/default.nix
-+++ b/pkgs/build-support/node/import-npm-lock/default.nix
-@@ -158,15 +158,15 @@ lib.fix (self: {
-       {
-         inherit pname version;
+diff --git a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+index 1cd52f7d5057..8907b4408078 100644
+--- a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
++++ b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+@@ -15,7 +15,6 @@
+   nix-store,
+   nix-expr,
+   nix-cli,
+-  toml11,
  
--        package = toFile (toJSON packageJSON');
--        packageLock = toFile (toJSON packageLock');
-+        package = toJSON packageJSON';
-+        packageLock = toJSON packageLock';
+   busybox-sandbox-shell ? null,
  
-         __structuredAttrs = true;
-       }
-       ''
-         mkdir $out
--        cp "${package}" > $out/package.json
--        cp "${packageLock}" > $out/package-lock.json
-+        printf "%s" "$package" > $out/package.json
-+        printf "%s" "$packageLock" > $out/package-lock.json
+@@ -71,12 +70,11 @@ mkMesonDerivation (
+         echo $PWD | grep tests/functional
        '';
  
-   # Build node modules from package.json & package-lock.json
+-    # `toml11` upgrade causes these to fail in 2.32+: https://github.com/NixOS/nixpkgs/pull/442682
+-    # Remove when that PR lands in master.
+-    ${if lib.versionAtLeast (lib.versions.majorMinor version) "2.32" then "preCheck" else null} =
+-      lib.optionalString (lib.versionOlder toml11.version "4.0") ''
+-        rm -f ../lang/eval-fail-fromTOML-{over,under}flow*
+-      '';
++    # Test contains invocation of `script` broken by util-linux regression:
++    # https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed
++    preCheck = assert util-linux.version == "2.42"; ''
++      echo "exit 77" > ../json.sh
++    '';
+ 
+     mesonCheckFlags = [
+       "--print-errorlogs"
