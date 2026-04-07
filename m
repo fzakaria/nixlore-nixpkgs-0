@@ -1,42 +1,17 @@
-From: "Brian McGee" <brian@bmcgee.ie>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt: 2.4.1 -> 2.5.0
-Date: Tue, 07 Apr 2026 17:26:00 +0000
-Message-ID: <507665.patch.0531ad87aef5@nixpkgs.nixlore.dev>
-In-Reply-To: <507665@nixpkgs.nixlore.dev>
-References: <507665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nix: add patches for GHSA-g3g9-5vj6-r3gj, CVE-2025-46416
+Date: Tue, 07 Apr 2026 17:26:20 +0000
+Message-ID: <507666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507665/commits/0531ad87aef5ca083d3617cb5aaf3894834d64a0
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507666
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/treefmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds patches for GHSA-g3g9-5vj6-r3gj across nix versions 2.28, 2.30, 2.31, 2.34, and git.
 
-diff --git a/pkgs/by-name/tr/treefmt/package.nix b/pkgs/by-name/tr/treefmt/package.nix
-index a7d898037fb1..4f78a463fdd6 100644
---- a/pkgs/by-name/tr/treefmt/package.nix
-+++ b/pkgs/by-name/tr/treefmt/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "treefmt";
--  version = "2.4.1";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "treefmt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-OhzmgeSTlbChglTAEk7lefVwH1zrfJTc9eroihpPveg=";
-+    hash = "sha256-aZzbw5dQGLNqvfENNX6dtkxgjjMeL53l4mIeVpQpprA=";
-   };
- 
--  vendorHash = "sha256-mpUFtc7LBRXevid9KzhCj9RxTUSeNO1XIPVWWvqPS9s=";
-+  vendorHash = "sha256-FoXzUsioqTcdtNNKL9X9MhCXysH+bxabITqOUd+bmHE=";
- 
-   subPackages = [ "." ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507666
+base-commit: 77bb0683a4d1cd66d08ccfe62a851e1068fbd23a
