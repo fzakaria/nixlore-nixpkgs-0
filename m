@@ -1,12 +1,12 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/44] nix_2_28: add patch for GHSA-g3g9-5vj6-r3gj
-Date: Tue, 07 Apr 2026 21:00:27 +0000
-Message-ID: <507729.patch.128dad70c66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/44] nixComponents_2_30: add patch for GHSA-g3g9-5vj6-r3gj
+Date: Tue, 07 Apr 2026 21:00:28 +0000
+Message-ID: <507729.patch.69e8fef8129d@nixpkgs.nixlore.dev>
 In-Reply-To: <507729@nixpkgs.nixlore.dev>
 References: <507729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/128dad70c66d00c248c9821fc3e45222818a0e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/69e8fef8129d2a7377f212f8fbd0a1ceb1f38ca3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,29 +22,29 @@ store (instead of the chroot) and tightens permissions on the
 in-store temporary directory.
 ---
  pkgs/tools/package-management/nix/default.nix |   1 +
- .../patches/ghsa-g3g9-5vj6-r3gj-2.28.patch    | 126 ++++++++++++++++++
+ .../patches/ghsa-g3g9-5vj6-r3gj-2.30.patch    | 126 ++++++++++++++++++
  2 files changed, 127 insertions(+)
- create mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.28.patch
+ create mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index bbb45c9d419d..70533da7574b 100644
+index 70533da7574b..66cb2fc91636 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -165,6 +165,7 @@ lib.makeExtensible (
-             hash = "sha256-vFv/D08x9urtoIE9wiC7Lln4Eq3sgNBwU7TBE1iyrfI=";
-           })
-           lowdown30PatchOld
-+          ./patches/ghsa-g3g9-5vj6-r3gj-2.28.patch
-         ];
-       };
+@@ -190,6 +190,7 @@ lib.makeExtensible (
+                 hash = "sha256-r2ZF1zBZDKMvyX6X4VsaTMrg0zdjn59Jf6Hqg56r29E=";
+               })
+               lowdown30PatchOld
++              ./patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
+             ]
+           );
  
-diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.28.patch b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.28.patch
+diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
 new file mode 100644
-index 000000000000..ae50b007a30b
+index 000000000000..d7514f864afa
 --- /dev/null
-+++ b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.28.patch
++++ b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
 @@ -0,0 +1,126 @@
-+From 32b09e0bfeb33434866610994d89f48da8a2bf41 Mon Sep 17 00:00:00 2001
++From 4d0a078f1dae9a07d04e1a72e7e62fbf2ca249e0 Mon Sep 17 00:00:00 2001
 +From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
 +Date: Mon, 6 Apr 2026 16:49:13 +0200
 +Subject: [PATCH] Fixes for GHSA-g3g9-5vj6-r3gj
@@ -54,13 +54,13 @@ index 000000000000..ae50b007a30b
 +
 +Squashed commit of the following:
 +
-+commit 716dba6692c42e301a1e769e5eac02a4d6e63150
++commit a8e5b27728e3b18e63c2503a83afd04031994623
 +Author: Sergei Zimmerman <sergei@zimmerman.foo>
 +Date:   Fri Apr 3 00:21:31 2026 +0300
 +
 +    derivation-builder: Don't use copyFile for FOD output copying, put the output in a temporary directory in the store
 +
-+commit a3215e7c5c260fab5f2cb034c4df01dfa3b284e5
++commit 49ff4d6779ec20c5339b237dec9b240c3eabf535
 +Author: Sergei Zimmerman <sergei@zimmerman.foo>
 +Date:   Fri Apr 3 00:21:21 2026 +0300
 +
@@ -70,14 +70,14 @@ index 000000000000..ae50b007a30b
 +---
 + src/libstore/include/nix/store/local-store.hh |  2 ++
 + src/libstore/local-store.cc                   |  5 +--
-+ .../unix/build/local-derivation-goal.cc       | 36 ++++++++++++++-----
++ src/libstore/unix/build/derivation-builder.cc | 36 ++++++++++++++-----
 + 3 files changed, 33 insertions(+), 10 deletions(-)
 +
 +diff --git a/src/libstore/include/nix/store/local-store.hh b/src/libstore/include/nix/store/local-store.hh
-+index 5893b7d8b..c9266f6b4 100644
++index 5f3a249f8..74fa1c2e8 100644
 +--- a/src/libstore/include/nix/store/local-store.hh
 ++++ b/src/libstore/include/nix/store/local-store.hh
-+@@ -408,6 +408,8 @@ private:
++@@ -446,6 +446,8 @@ private:
 +     friend struct PathSubstitutionGoal;
 +     friend struct SubstitutionGoal;
 +     friend struct DerivationGoal;
@@ -87,28 +87,28 @@ index 000000000000..ae50b007a30b
 + 
 + } // namespace nix
 +diff --git a/src/libstore/local-store.cc b/src/libstore/local-store.cc
-+index 63108fab4..ab3a0d034 100644
++index 49c499e3f..5f897856f 100644
 +--- a/src/libstore/local-store.cc
 ++++ b/src/libstore/local-store.cc
-+@@ -1311,8 +1311,9 @@ std::pair<std::filesystem::path, AutoCloseFD> LocalStore::createTempDirInStore()
++@@ -1316,8 +1316,9 @@ std::pair<std::filesystem::path, AutoCloseFD> LocalStore::createTempDirInStore()
 +     do {
 +         /* There is a slight possibility that `tmpDir' gets deleted by
 +            the GC between createTempDir() and when we acquire a lock on it.
 +-           We'll repeat until 'tmpDir' exists and we've locked it. */
-+-        tmpDirFn = createTempDir(realStoreDir, "tmp");
++-        tmpDirFn = createTempDir(config->realStoreDir, "tmp");
 ++           We'll repeat until 'tmpDir' exists and we've locked it.
 ++           Make the directory accessible only to the current user.*/
-++        tmpDirFn = createTempDir(realStoreDir, "tmp", /*mode=*/0700);
+++        tmpDirFn = createTempDir(config->realStoreDir, "tmp", /*mode=*/0700);
 +         tmpDirFd = openDirectory(tmpDirFn);
 +         if (!tmpDirFd) {
 +             continue;
-+diff --git a/src/libstore/unix/build/local-derivation-goal.cc b/src/libstore/unix/build/local-derivation-goal.cc
-+index 88c82e063..3e4c3017d 100644
-+--- a/src/libstore/unix/build/local-derivation-goal.cc
-++++ b/src/libstore/unix/build/local-derivation-goal.cc
-+@@ -2547,6 +2547,13 @@ SingleDrvOutputs LocalDerivationGoal::registerOutputs()
++diff --git a/src/libstore/unix/build/derivation-builder.cc b/src/libstore/unix/build/derivation-builder.cc
++index 5f9dafb57..609d88a79 100644
++--- a/src/libstore/unix/build/derivation-builder.cc
+++++ b/src/libstore/unix/build/derivation-builder.cc
++@@ -1581,6 +1581,13 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 +         assert(output && scratchPath);
-+         auto actualPath = toRealPathChroot(worker.store.printStorePath(*scratchPath));
++         auto actualPath = realPathInSandbox(store.printStorePath(*scratchPath));
 + 
 ++        /* An optional file descriptor of a directory used for intermediate
 ++           operations. */
@@ -120,13 +120,13 @@ index 000000000000..ae50b007a30b
 +         auto finish = [&](StorePath finalStorePath) {
 +             /* Store the final path */
 +             finalOutputs.insert_or_assign(outputName, finalStorePath);
-+@@ -2681,6 +2688,25 @@ SingleDrvOutputs LocalDerivationGoal::registerOutputs()
++@@ -1715,6 +1722,25 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 +             return newInfo0;
 +         };
 + 
 ++        auto moveOutputToTempDir = [&]() -> void {
 ++            std::filesystem::path tempDir;
-++            std::tie(tempDir, tempDirFd) = getLocalStore().createTempDirInStore();
+++            std::tie(tempDir, tempDirFd) = getLocalStore(store).createTempDirInStore();
 ++            delTempDir.emplace(tempDir);
 ++
 ++            auto tmpOutput = tempDir / "x";
@@ -146,7 +146,7 @@ index 000000000000..ae50b007a30b
 +         ValidPathInfo newInfo = std::visit(
 +             overloaded{
 + 
-+@@ -2708,14 +2734,7 @@ SingleDrvOutputs LocalDerivationGoal::registerOutputs()
++@@ -1742,14 +1768,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 + 
 +                 [&](const DerivationOutput::CAFixed & dof) {
 +                     auto & wanted = dof.ca.hash;
@@ -162,7 +162,7 @@ index 000000000000..ae50b007a30b
 +                     auto newInfo0 = newInfoFromCA(
 +                         DerivationOutput::CAFloating{
 +                             .method = dof.ca.method,
-+@@ -2756,6 +2775,7 @@ SingleDrvOutputs LocalDerivationGoal::registerOutputs()
++@@ -1790,6 +1809,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 +                 },
 + 
 +                 [&](const DerivationOutput::Impure & doi) {
