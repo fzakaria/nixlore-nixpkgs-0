@@ -1,64 +1,66 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixVersions.nix_2_31: 2.31.3 -> 2.31.4
-Date: Tue, 07 Apr 2026 19:33:12 +0000
-Message-ID: <507699.patch.83250692a8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixVersions.nix_2_34: 2.34.4 -> 2.34.5
+Date: Tue, 07 Apr 2026 19:33:13 +0000
+Message-ID: <507699.patch.123da3798527@nixpkgs.nixlore.dev>
 In-Reply-To: <507699@nixpkgs.nixlore.dev>
 References: <507699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507699/commits/83250692a8ffc491590b6f490137d12db1c77853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507699/commits/123da37985273eed01b34db436538c45e05c5cbd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 2.31.4 tarball already contains the lowdown 3.0 compatibility fix,
-the GHSA-g3g9-5vj6-r3gj sandbox escape fix and the landlock abstract
-socket hardening, so drop the now-redundant downstream backports.
+The 2.34.5 tarball already contains the GHSA-g3g9-5vj6-r3gj sandbox
+escape fix and the landlock abstract socket hardening, so drop the
+now-redundant downstream backports.
 ---
- pkgs/tools/package-management/nix/default.nix |  10 +-
- .../patches/ghsa-g3g9-5vj6-r3gj-2.31.patch    | 126 ----------
- ...dlock-abstract-socket-hardening-2.31.patch | 232 ------------------
- 3 files changed, 3 insertions(+), 365 deletions(-)
- delete mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.31.patch
- delete mode 100644 pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.31.patch
+ pkgs/tools/package-management/nix/default.nix |  12 +-
+ .../patches/ghsa-g3g9-5vj6-r3gj-2.34.patch    | 126 ----------
+ ...dlock-abstract-socket-hardening-2.34.patch | 234 ------------------
+ 3 files changed, 3 insertions(+), 369 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.34.patch
+ delete mode 100644 pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.34.patch
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index edadd2782e83..26e77581f121 100644
+index 26e77581f121..13a8a74e7a41 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -187,21 +187,17 @@ lib.makeExtensible (
+@@ -203,23 +203,17 @@ lib.makeExtensible (
  
-       nixComponents_2_31 =
+       nixComponents_2_34 =
          (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.31.3";
-+          version = "2.31.4";
+-          version = "2.34.4";
++          version = "2.34.5";
            inherit teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_2_31";
+           otherSplices = generateSplicesForNixComponents "nixComponents_2_34";
            src = fetchFromGitHub {
              owner = "NixOS";
              repo = "nix";
              tag = version;
--            hash = "sha256-oe0YWe8f+pwQH4aYD2XXLW5iEHyXNUddurqJ5CUVCIk=";
-+            hash = "sha256-f/haYfcI+9IiYVH+g6cjhF8cK7QWHAFfcPtF+57ujZ0=";
+-            hash = "sha256-WPuGqMQGepXoRYjtRudMAMHEoLsIObw2x4sVfho5feA=";
++            hash = "sha256-/S2bnz+TbRFGmNyR31Hfa70uFvJoMM9wYDjpyEw8I+U=";
            };
          }).appendPatches
--          [
--            lowdown30Patch
--            ./patches/ghsa-g3g9-5vj6-r3gj-2.31.patch
--            ./patches/landlock-abstract-socket-hardening-2.31.patch
--          ];
-+          [ ];
+-          (
+-            patches_common
+-            ++ [
+-              ./patches/ghsa-g3g9-5vj6-r3gj-2.34.patch
+-              ./patches/landlock-abstract-socket-hardening-2.34.patch
+-            ]
+-          );
++          patches_common;
  
-       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
+       nix_2_34 = addTests "nix_2_34" self.nixComponents_2_34.nix-everything;
  
-diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.31.patch b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.31.patch
+diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.34.patch b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.34.patch
 deleted file mode 100644
-index 4d08316d67a7..000000000000
---- a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.31.patch
+index ea140e3fb149..000000000000
+--- a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.34.patch
 +++ /dev/null
 @@ -1,126 +0,0 @@
--From df0153a9eca42c4ed5ac784657c8c5d0664c9e0e Mon Sep 17 00:00:00 2001
+-From dfda33d358f4522450737c40407ba8d8403a86a1 Mon Sep 17 00:00:00 2001
 -From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
 -Date: Mon, 6 Apr 2026 16:49:13 +0200
 -Subject: [PATCH] Fixes for GHSA-g3g9-5vj6-r3gj
@@ -68,13 +70,13 @@ index 4d08316d67a7..000000000000
 -
 -Squashed commit of the following:
 -
--commit bf1d95ae399e47daeafa9e0dfac967f415c52447
+-commit d1f2de7d683bef1e2a164f23f33172c79c7725ea
 -Author: Sergei Zimmerman <sergei@zimmerman.foo>
 -Date:   Fri Apr 3 00:21:31 2026 +0300
 -
 -    derivation-builder: Don't use copyFile for FOD output copying, put the output in a temporary directory in the store
 -
--commit ca5986fa353d402738acf961bcaa017c61019809
+-commit 2f13ee6dc4ade1d919c14757891d5d8a1001eee8
 -Author: Sergei Zimmerman <sergei@zimmerman.foo>
 -Date:   Fri Apr 3 00:21:21 2026 +0300
 -
@@ -88,10 +90,10 @@ index 4d08316d67a7..000000000000
 - 3 files changed, 33 insertions(+), 10 deletions(-)
 -
 -diff --git a/src/libstore/include/nix/store/local-store.hh b/src/libstore/include/nix/store/local-store.hh
--index ec88ffb4f..91df9cd77 100644
+-index 512c198b0..0b1e13b51 100644
 ---- a/src/libstore/include/nix/store/local-store.hh
 -+++ b/src/libstore/include/nix/store/local-store.hh
--@@ -455,6 +455,8 @@ private:
+-@@ -505,6 +505,8 @@ private:
 - 
 -     friend struct PathSubstitutionGoal;
 -     friend struct DerivationGoal;
@@ -101,47 +103,47 @@ index 4d08316d67a7..000000000000
 - 
 - } // namespace nix
 -diff --git a/src/libstore/local-store.cc b/src/libstore/local-store.cc
--index d24bc415c..524a9fdda 100644
+-index 649ad70dd..686e9988e 100644
 ---- a/src/libstore/local-store.cc
 -+++ b/src/libstore/local-store.cc
--@@ -1342,8 +1342,9 @@ std::pair<std::filesystem::path, AutoCloseFD> LocalStore::createTempDirInStore()
+-@@ -1283,8 +1283,9 @@ std::pair<std::filesystem::path, AutoCloseFD> LocalStore::createTempDirInStore()
 -     do {
 -         /* There is a slight possibility that `tmpDir' gets deleted by
 -            the GC between createTempDir() and when we acquire a lock on it.
 --           We'll repeat until 'tmpDir' exists and we've locked it. */
---        tmpDirFn = createTempDir(config->realStoreDir, "tmp");
+--        tmpDirFn = createTempDir(std::filesystem::path{config->realStoreDir.get()}, "tmp");
 -+           We'll repeat until 'tmpDir' exists and we've locked it.
--+           Make the directory accessible only to the current user.*/
--+        tmpDirFn = createTempDir(config->realStoreDir, "tmp", /*mode=*/0700);
+-+           Make the directory accessible only to the current user. */
+-+        tmpDirFn = createTempDir(std::filesystem::path{config->realStoreDir.get()}, "tmp", /*mode=*/0700);
 -         tmpDirFd = openDirectory(tmpDirFn);
 -         if (!tmpDirFd) {
 -             continue;
 -diff --git a/src/libstore/unix/build/derivation-builder.cc b/src/libstore/unix/build/derivation-builder.cc
--index 73bb026a2..d11f80159 100644
+-index da225dc0d..fc877dd56 100644
 ---- a/src/libstore/unix/build/derivation-builder.cc
 -+++ b/src/libstore/unix/build/derivation-builder.cc
--@@ -1473,6 +1473,13 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-@@ -1595,6 +1595,13 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 -         assert(output && scratchPath);
--         auto actualPath = realPathInSandbox(store.printStorePath(*scratchPath));
+-         auto actualPath = realPathInHost(store.printStorePath(*scratchPath));
 - 
 -+        /* An optional file descriptor of a directory used for intermediate
 -+           operations. */
 -+        AutoCloseFD tempDirFd;
 -+        /* RAII cleanup of a temporary directory inside the store that is used
 -+           for intermediate operations. */
--+        std::optional<AutoDelete> delTempDir;
+-+        AutoDelete delTempDir;
 -+
 -         auto finish = [&](StorePath finalStorePath) {
 -             /* Store the final path */
 -             finalOutputs.insert_or_assign(outputName, finalStorePath);
--@@ -1607,6 +1614,25 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-@@ -1742,6 +1749,25 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 -             return newInfo0;
 -         };
 - 
 -+        auto moveOutputToTempDir = [&]() -> void {
 -+            std::filesystem::path tempDir;
 -+            std::tie(tempDir, tempDirFd) = store.createTempDirInStore();
--+            delTempDir.emplace(tempDir);
+-+            delTempDir = AutoDelete(tempDir);
 -+
 -+            auto tmpOutput = tempDir / "x";
 -+
@@ -150,7 +152,7 @@ index 4d08316d67a7..000000000000
 -+               serialisation/deserialisation. TODO: Use copyRecursive here and
 -+               make use of reflinking. */
 -+            auto source = sinkToSource([&](Sink & nextSink) { dumpPath(actualPath, nextSink); });
--+            restorePath(tmpOutput, *source, settings.fsyncStorePaths);
+-+            restorePath(tmpOutput, *source, store.config->getLocalSettings().fsyncStorePaths);
 -+            /* This makes it slightly harder to make sense of the control flow. The rule
 -+               of thumb is that actualPath points to the current location of the stuff
 -+               that we'll end up registering. */
@@ -160,23 +162,23 @@ index 4d08316d67a7..000000000000
 -         ValidPathInfo newInfo = std::visit(
 -             overloaded{
 - 
--@@ -1634,14 +1660,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-@@ -1769,14 +1795,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 - 
 -                 [&](const DerivationOutput::CAFixed & dof) {
 -                     auto & wanted = dof.ca.hash;
 --
 --                    // Replace the output by a fresh copy of itself to make sure
 --                    // that there's no stale file descriptor pointing to it
---                    Path tmpOutput = actualPath + ".tmp";
---                    copyFile(std::filesystem::path(actualPath), std::filesystem::path(tmpOutput), true);
+--                    std::filesystem::path tmpOutput = actualPath.native() + ".tmp";
+--                    copyFile(actualPath, tmpOutput, true);
 --
 --                    std::filesystem::rename(tmpOutput, actualPath);
 --
 -+                    moveOutputToTempDir();
--                     auto newInfo0 = newInfoFromCA(
+-                     return newInfoFromCA(
 -                         DerivationOutput::CAFloating{
 -                             .method = dof.ca.method,
--@@ -1682,6 +1701,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-@@ -1793,6 +1812,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
 -                 },
 - 
 -                 [&](const DerivationOutput::Impure & doi) {
@@ -184,13 +186,13 @@ index 4d08316d67a7..000000000000
 -                     return newInfoFromCA(
 -                         DerivationOutput::CAFloating{
 -                             .method = doi.method,
-diff --git a/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.31.patch b/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.31.patch
+diff --git a/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.34.patch b/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.34.patch
 deleted file mode 100644
-index 7584a608db7f..000000000000
---- a/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.31.patch
+index 1ca40ee24b17..000000000000
+--- a/pkgs/tools/package-management/nix/patches/landlock-abstract-socket-hardening-2.34.patch
 +++ /dev/null
-@@ -1,232 +0,0 @@
--From b743f908b10aa56b88fb490de8a0d893bd2d83d5 Mon Sep 17 00:00:00 2001
+@@ -1,234 +0,0 @@
+-From 23c7a6490a829a978af1acd56d76cc2dee7f4ad6 Mon Sep 17 00:00:00 2001
 -From: Sergei Zimmerman <sergei@zimmerman.foo>
 -Date: Sun, 5 Apr 2026 16:39:58 +0300
 -Subject: [PATCH] libstore: Use landlock with
@@ -228,10 +230,10 @@ index 7584a608db7f..000000000000
 - 3 files changed, 114 insertions(+), 2 deletions(-)
 -
 -diff --git a/src/libstore/meson.build b/src/libstore/meson.build
--index a275f4edc..dc8a7a940 100644
+-index 9e52517d4..edc476ae7 100644
 ---- a/src/libstore/meson.build
 -+++ b/src/libstore/meson.build
--@@ -77,6 +77,11 @@ foreach funcspec : check_funcs
+-@@ -79,6 +79,11 @@ foreach funcspec : check_funcs
 -   configdata_priv.set(define_name, define_value)
 - endforeach
 - 
@@ -244,17 +246,19 @@ index 7584a608db7f..000000000000
 -   and cxx.has_function('llistxattr') \
 -   and cxx.has_function('lremovexattr')
 -diff --git a/src/libstore/unix/build/linux-derivation-builder.cc b/src/libstore/unix/build/linux-derivation-builder.cc
--index eaac2bc28..dc5abf808 100644
+-index 555a3b6da..476baabe2 100644
 ---- a/src/libstore/unix/build/linux-derivation-builder.cc
 -+++ b/src/libstore/unix/build/linux-derivation-builder.cc
--@@ -1,10 +1,16 @@
+-@@ -1,5 +1,7 @@
 - #ifdef __linux__
 - 
 -+#  include "store-config-private.hh"
 -+
+- #  include "nix/store/globals.hh"
 - #  include "nix/store/personality.hh"
-- #  include "nix/util/cgroup.hh"
-- #  include "nix/util/linux-namespaces.hh"
+- #  include "nix/store/filetransfer.hh"
+-@@ -9,6 +11,10 @@
+- #  include "nix/util/serialise.hh"
 - #  include "linux/fchmodat2-compat.hh"
 - 
 -+#  include <algorithm>
@@ -264,7 +268,7 @@ index 7584a608db7f..000000000000
 - #  include <sys/ioctl.h>
 - #  include <net/if.h>
 - #  include <netinet/ip.h>
--@@ -13,11 +19,16 @@
+-@@ -17,11 +23,16 @@
 - #  include <sys/param.h>
 - #  include <sys/mount.h>
 - #  include <sys/syscall.h>
@@ -281,7 +285,7 @@ index 7584a608db7f..000000000000
 - #  define pivot_root(new_root, put_old) (syscall(SYS_pivot_root, new_root, put_old))
 - 
 - namespace nix {
--@@ -121,6 +132,77 @@ static void setupSeccomp()
+-@@ -125,6 +136,77 @@ static void setupSeccomp(const LocalSettings & localSettings)
 - #  endif
 - }
 - 
@@ -356,21 +360,21 @@ index 7584a608db7f..000000000000
 -+
 -+#  endif
 -+
-- static void doBind(const Path & source, const Path & target, bool optional = false)
+- static void doBind(const std::filesystem::path & source, const std::filesystem::path & target, bool optional = false)
 - {
--     debug("bind mounting '%1%' to '%2%'", source, target);
--@@ -159,8 +241,27 @@ struct LinuxDerivationBuilder : virtual DerivationBuilderImpl
-- 
--     void enterChroot() override
+-     debug("bind mounting %1% to %2%", PathFmt(source), PathFmt(target));
+-@@ -165,8 +247,27 @@ struct LinuxDerivationBuilder : virtual DerivationBuilderImpl
 -     {
+-         auto & localSettings = store.config->getLocalSettings();
+- 
 -+        /* Set the NO_NEW_PRIVS before doing seccomp/landlock setup.
 -+           landlock_restrict_self requires either NO_NEW_PRIVS or CAP_SYS_ADMIN.
 -+           With user namespaces we do get CAP_SYS_ADMIN. */
--+        if (!settings.allowNewPrivileges)
+-+        if (!localSettings.allowNewPrivileges)
 -+            if (::prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == -1)
 -+                throw SysError("failed to set PR_SET_NO_NEW_PRIVS");
 -+
--         setupSeccomp();
+-         setupSeccomp(localSettings);
 - 
 -+#  if DO_LANDLOCK
 -+        try {
@@ -384,10 +388,10 @@ index 7584a608db7f..000000000000
 -+        }
 -+#  endif
 -+
--         linux::setPersonality(drv.platform);
--     }
-- };
--@@ -709,4 +810,6 @@ struct ChrootLinuxDerivationBuilder : ChrootDerivationBuilder, LinuxDerivationBu
+-         linux::setPersonality({
+-             .system = drv.platform,
+-             .impersonateLinux26 = localSettings.impersonateLinux26,
+-@@ -760,4 +861,6 @@ struct ChrootLinuxDerivationBuilder : ChrootDerivationBuilder, LinuxDerivationBu
 - 
 - } // namespace nix
 - 
