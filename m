@@ -1,484 +1,637 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] makeHardcodeGsettingsPatch: add default-first lookup mode
-Date: Tue, 07 Apr 2026 02:06:33 +0000
-Message-ID: <507455.patch.25da59fe711d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gtk3: generate hardcode-gsettings patch automatically
+Date: Tue, 07 Apr 2026 02:06:34 +0000
+Message-ID: <507455.patch.a2ebd8af7a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <507455@nixpkgs.nixlore.dev>
 References: <507455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507455/commits/25da59fe711d147e9ab32425513492d0aa4c66ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507455/commits/a2ebd8af7a0a2b353554cc63ad2d86729d64b38c
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing generator always prefers the hardcoded schema directory and
-only uses the default schema source as a parent. Some consumers, such as
-`gtk3`, need the opposite precedence so environment-driven overrides
-continue to work.
+Use `makeHardcodeGsettingsPatch` with the new default-first lookup mode
+and fold patch regeneration into `updateScript`.
 
-Add an opt-in `preferDefaultSchemaSource` mode that first looks up the
-schema in the default source and only falls back to the hardcoded
-directory when it is missing there. Keep the current hardcoded-first
-behavior as the default and cover the new mode with a fixture test.
+The generated patch currently covers the full GTK source tree, so the
+checked-in patch now includes the demo and example schema callsites
+again in addition to the library callsites that motivated the original
+fix.
+
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../make-hardcode-gsettings-patch/default.nix |  14 +-
- .../hardcode-gsettings-default-first.cocci    | 192 ++++++++++++++++++
- .../make-hardcode-gsettings-patch/default.nix |  14 ++
- .../main.c                                    | 183 +++++++++++++++++
- 4 files changed, 402 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings-default-first.cocci
- create mode 100644 pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-default-first/main.c
+ pkgs/by-name/gt/gtk3/package.nix              |  31 +-
+ .../gtk3/patches/3.0-hardcode-gsettings.patch | 517 +++++++++++++++---
+ 2 files changed, 483 insertions(+), 65 deletions(-)
 
-diff --git a/pkgs/build-support/make-hardcode-gsettings-patch/default.nix b/pkgs/build-support/make-hardcode-gsettings-patch/default.nix
-index b803bd97eacf..d957d583665f 100644
---- a/pkgs/build-support/make-hardcode-gsettings-patch/default.nix
-+++ b/pkgs/build-support/make-hardcode-gsettings-patch/default.nix
-@@ -31,6 +31,10 @@
-     if optional schema exists. Its invocation will be replaced with TRUE
-     for known schemas.
- 
-+  - `preferDefaultSchemaSource`: when true, generated patches will first
-+    look up the schema in the default schema source and only fall back to
-+    the hardcoded schema directory if it is missing there.
-+
-   - `patches`: A list of patches to apply before generating the patch.
- 
-   Example:
-@@ -59,8 +63,16 @@
-   patches ? [ ],
-   schemaIdToVariableMapping,
-   schemaExistsFunction ? null,
-+  preferDefaultSchemaSource ? false,
+diff --git a/pkgs/by-name/gt/gtk3/package.nix b/pkgs/by-name/gt/gtk3/package.nix
+index 42666a5f0c91..9e816724f7d8 100644
+--- a/pkgs/by-name/gt/gtk3/package.nix
++++ b/pkgs/by-name/gt/gtk3/package.nix
+@@ -57,6 +57,8 @@
+   cups,
+   broadwaySupport ? true,
+   wayland-scanner,
++  _experimental-update-script-combinators,
++  makeHardcodeGsettingsPatch,
+   testers,
  }:
  
-+let
-+  spFile =
-+    if preferDefaultSchemaSource then
-+      ./hardcode-gsettings-default-first.cocci
-+    else
-+      ./hardcode-gsettings.cocci;
-+in
- runCommand "hardcode-gsettings.patch"
-   {
-     inherit src patches;
-@@ -79,6 +91,6 @@ runCommand "hardcode-gsettings.patch"
-     cp ${builtins.toFile "glib-schema-exists-function.json" (builtins.toJSON schemaExistsFunction)} ./glib-schema-exists-function.json
-     git init
-     git add -A
--    spatch --sp-file "${./hardcode-gsettings.cocci}" --dir . --in-place
-+    spatch --sp-file "${spFile}" --dir . --in-place
-     git diff > "$out"
-   ''
-diff --git a/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings-default-first.cocci b/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings-default-first.cocci
-new file mode 100644
-index 000000000000..ac88ae2a4f0b
---- /dev/null
-+++ b/pkgs/build-support/make-hardcode-gsettings-patch/hardcode-gsettings-default-first.cocci
-@@ -0,0 +1,192 @@
-+/**
-+ * Since Nix does not have a standard location like /usr/share where GSettings system
-+ * could look for schemas, we need to point the software to a correct location somehow.
-+ * For executables, we handle this using wrappers but this is not an option for libraries like e-d-s.
-+ * Instead, we patch the source code to look for the schema in a schema source
-+ * through a hardcoded path to the schema.
-+ *
-+ * This variant keeps the default schema source first and only falls back to a hardcoded
-+ * directory when the schema is missing there.
-+ *
-+ * For each schema id referenced in the source code (e.g. org.gnome.evolution),
-+ * a variable name such as `EVOLUTION` must be provided in the ./glib-schema-to-var.json JSON file.
-+ * It will end up in the resulting patch as `@EVOLUTION@` placeholder, which should be replaced at build time
-+ * with a path to the directory containing a `gschemas.compiled` file that includes the schema.
-+ */
+@@ -281,11 +283,32 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "gtk";
+-      attrPath = "gtk3";
+-      freeze = true;
++    hardcodeGsettingsPatch = makeHardcodeGsettingsPatch {
++      schemaIdToVariableMapping = {
++        "org.gtk.Settings.ColorChooser" = "gtk";
++        "org.gtk.Settings.EmojiChooser" = "gtk";
++        "org.gtk.Settings.FileChooser" = "gtk";
++        "org.gtk.Demo" = "gtk";
++        "org.gtk.exampleapp" = "gtk"; # Not actually installed.
++      };
++      inherit (finalAttrs) src;
++      preferDefaultSchemaSource = true;
+     };
 +
-+@initialize:python@
-+@@
-+import json
++    updateScript =
++      let
++        updateSource = gnome.updateScript {
++          packageName = "gtk";
++          attrPath = "gtk3";
++          freeze = true;
++        };
++        updatePatch = _experimental-update-script-combinators.copyAttrOutputToFile "gtk3.hardcodeGsettingsPatch" ./patches/3.0-hardcode-gsettings.patch;
++      in
++      _experimental-update-script-combinators.sequence [
++        updateSource
++        updatePatch
++      ];
 +
-+cpp_constants = {}
-+
-+def register_cpp_constant(const_name, val):
-+    cpp_constants[const_name] = val.strip()
-+
-+def resolve_cpp_constant(const_name):
-+    return cpp_constants.get(const_name, const_name)
-+
-+with open("./glib-schema-to-var.json") as mapping_file:
-+    schema_to_var = json.load(mapping_file);
-+
-+def get_schema_directory(schema_id):
-+    # Sometimes the schema id is referenced using C preprocessor #define constant in the same file
-+    # let’s try to resolve it first.
-+    schema_id = resolve_cpp_constant(schema_id.strip()).strip('"')
-+    if schema_id in schema_to_var:
-+        return f'"@{schema_to_var[schema_id]}@"'
-+    raise Exception(f"Unknown schema path {schema_id!r}, please add it to ./glib-schema-to-var.json")
-+
-+
-+@script:python schema_exists_fn@
-+fn;
-+@@
-+import json
-+
-+with open("./glib-schema-exists-function.json") as fn_file:
-+    if (fn := json.load(fn_file)):
-+        coccinelle.fn = fn
-+
-+
-+@find_cpp_constants@
-+identifier const_name;
-+expression val;
-+@@
-+
-+#define const_name val
-+
-+@script:python record_cpp_constants depends on find_cpp_constants@
-+const_name << find_cpp_constants.const_name;
-+val << find_cpp_constants.val;
-+@@
-+
-+register_cpp_constant(const_name, val)
-+
-+
-+@depends on ever record_cpp_constants || never record_cpp_constants@
-+// We want to run after #define constants have been collected but even if there are no #defines.
-+expression SCHEMA_ID;
-+expression settings;
-+// Coccinelle does not like autocleanup macros in + sections,
-+// let’s use fresh id with concatenation to produce the code as a string.
-+fresh identifier schema_source_decl = "g_autoptr(GSettingsSchemaSource) " ## "schema_source = NULL";
-+fresh identifier schema_decl = "g_autoptr(GSettingsSchema) " ## "schema = NULL";
-+fresh identifier SCHEMA_DIRECTORY = script:python(SCHEMA_ID) { get_schema_directory(SCHEMA_ID) };
-+@@
-+-settings = g_settings_new(SCHEMA_ID);
-++{
-++	GSettingsSchemaSource *default_schema_source;
-++	schema_source_decl;
-++	schema_decl;
-++	default_schema_source = g_settings_schema_source_get_default();
-++	if (default_schema_source != NULL)
-++		schema = g_settings_schema_source_lookup(default_schema_source, SCHEMA_ID, TRUE);
-++	if (schema == NULL) {
-++		schema_source = g_settings_schema_source_new_from_directory(SCHEMA_DIRECTORY,
-++		                                                            default_schema_source,
-++		                                                            TRUE,
-++		                                                            NULL);
-++		schema = g_settings_schema_source_lookup(schema_source, SCHEMA_ID, FALSE);
-++	}
-++	settings = g_settings_new_full(schema, NULL, NULL);
-++}
-+
-+
-+@depends on ever record_cpp_constants || never record_cpp_constants@
-+// We want to run after #define constants have been collected but even if there are no #defines.
-+expression SCHEMA_ID;
-+expression settings;
-+expression BACKEND;
-+// Coccinelle does not like autocleanup macros in + sections,
-+// let’s use fresh id with concatenation to produce the code as a string.
-+fresh identifier schema_source_decl = "g_autoptr(GSettingsSchemaSource) " ## "schema_source = NULL";
-+fresh identifier schema_decl = "g_autoptr(GSettingsSchema) " ## "schema = NULL";
-+fresh identifier SCHEMA_DIRECTORY = script:python(SCHEMA_ID) { get_schema_directory(SCHEMA_ID) };
-+@@
-+-settings = g_settings_new_with_backend(SCHEMA_ID, BACKEND);
-++{
-++   GSettingsSchemaSource *default_schema_source;
-++   schema_source_decl;
-++   schema_decl;
-++   default_schema_source = g_settings_schema_source_get_default();
-++   if (default_schema_source != NULL)
-++      schema = g_settings_schema_source_lookup(default_schema_source, SCHEMA_ID, TRUE);
-++   if (schema == NULL) {
-++      schema_source = g_settings_schema_source_new_from_directory(SCHEMA_DIRECTORY,
-++		                                                            default_schema_source,
-++		                                                            TRUE,
-++		                                                            NULL);
-++      schema = g_settings_schema_source_lookup(schema_source, SCHEMA_ID, FALSE);
-++   }
-++   settings = g_settings_new_full(schema, BACKEND, NULL);
-++}
-+
-+
-+@depends on ever record_cpp_constants || never record_cpp_constants@
-+// We want to run after #define constants have been collected but even if there are no #defines.
-+expression SCHEMA_ID;
-+expression settings;
-+expression BACKEND;
-+expression PATH;
-+// Coccinelle does not like autocleanup macros in + sections,
-+// let’s use fresh id with concatenation to produce the code as a string.
-+fresh identifier schema_source_decl = "g_autoptr(GSettingsSchemaSource) " ## "schema_source = NULL";
-+fresh identifier schema_decl = "g_autoptr(GSettingsSchema) " ## "schema = NULL";
-+fresh identifier SCHEMA_DIRECTORY = script:python(SCHEMA_ID) { get_schema_directory(SCHEMA_ID) };
-+@@
-+-settings = g_settings_new_with_backend_and_path(SCHEMA_ID, BACKEND, PATH);
-++{
-++   GSettingsSchemaSource *default_schema_source;
-++   schema_source_decl;
-++   schema_decl;
-++   default_schema_source = g_settings_schema_source_get_default();
-++   if (default_schema_source != NULL)
-++      schema = g_settings_schema_source_lookup(default_schema_source, SCHEMA_ID, TRUE);
-++   if (schema == NULL) {
-++      schema_source = g_settings_schema_source_new_from_directory(SCHEMA_DIRECTORY,
-++		                                                            default_schema_source,
-++		                                                            TRUE,
-++		                                                            NULL);
-++      schema = g_settings_schema_source_lookup(schema_source, SCHEMA_ID, FALSE);
-++   }
-++   settings = g_settings_new_full(schema, BACKEND, PATH);
-++}
-+
-+
-+@depends on ever record_cpp_constants || never record_cpp_constants@
-+// We want to run after #define constants have been collected but even if there are no #defines.
-+expression SCHEMA_ID;
-+expression settings;
-+expression PATH;
-+// Coccinelle does not like autocleanup macros in + sections,
-+// let’s use fresh id with concatenation to produce the code as a string.
-+fresh identifier schema_source_decl = "g_autoptr(GSettingsSchemaSource) " ## "schema_source = NULL";
-+fresh identifier schema_decl = "g_autoptr(GSettingsSchema) " ## "schema = NULL";
-+fresh identifier SCHEMA_DIRECTORY = script:python(SCHEMA_ID) { get_schema_directory(SCHEMA_ID) };
-+@@
-+-settings = g_settings_new_with_path(SCHEMA_ID, PATH);
-++{
-++   GSettingsSchemaSource *default_schema_source;
-++   schema_source_decl;
-++   schema_decl;
-++   default_schema_source = g_settings_schema_source_get_default();
-++   if (default_schema_source != NULL)
-++      schema = g_settings_schema_source_lookup(default_schema_source, SCHEMA_ID, TRUE);
-++   if (schema == NULL) {
-++      schema_source = g_settings_schema_source_new_from_directory(SCHEMA_DIRECTORY,
-++		                                                            default_schema_source,
-++		                                                            TRUE,
-++		                                                            NULL);
-++      schema = g_settings_schema_source_lookup(schema_source, SCHEMA_ID, FALSE);
-++   }
-++   settings = g_settings_new_full(schema, NULL, PATH);
-++}
-+
-+
-+@replace_schema_exists_fns depends on ever record_cpp_constants || never record_cpp_constants@
-+// We want to run after #define constants have been collected but even if there are no #defines.
-+expression SCHEMA_ID;
-+identifier schema_exists_fn.fn;
-+@@
-+-fn(SCHEMA_ID)
-++TRUE
-diff --git a/pkgs/test/make-hardcode-gsettings-patch/default.nix b/pkgs/test/make-hardcode-gsettings-patch/default.nix
-index 2bf63f56aa46..f6d6e9c61224 100644
---- a/pkgs/test/make-hardcode-gsettings-patch/default.nix
-+++ b/pkgs/test/make-hardcode-gsettings-patch/default.nix
-@@ -66,6 +66,20 @@ in
-     expected = ./fixtures/example-project-patched;
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
    };
  
-+  defaultFirst = mkTest {
-+    name = "default-first";
-+    src = ./fixtures/example-project;
-+    args = {
-+      schemaIdToVariableMapping = {
-+        "org.gnome.evolution-data-server.addressbook" = "EDS";
-+        "org.gnome.evolution.calendar" = "EVO";
-+        "org.gnome.seahorse.nautilus.window" = "SEANAUT";
-+      };
-+      preferDefaultSchemaSource = true;
-+    };
-+    expected = ./fixtures/example-project-patched-default-first;
-+  };
-+
-   patches = mkTest {
-     name = "patches";
-     src = ./fixtures/example-project-wrapped-settings-constructor;
-diff --git a/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-default-first/main.c b/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-default-first/main.c
-new file mode 100644
-index 000000000000..0562f5405a57
---- /dev/null
-+++ b/pkgs/test/make-hardcode-gsettings-patch/fixtures/example-project-patched-default-first/main.c
-@@ -0,0 +1,183 @@
-+#include <gio/gio.h>
-+#include <glib-object.h>
-+
-+void schema_id_literal() {
-+  GSettings *settings;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution-data-server.addressbook", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@EDS@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution-data-server.addressbook", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, NULL, NULL);
-+  }
-+  g_object_unref(settings);
-+}
-+
-+#define SELF_UID_PATH_ID "org.gnome.evolution-data-server.addressbook"
-+int schema_id_from_constant() {
-+  GSettings *settings;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, SELF_UID_PATH_ID, TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@EDS@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, SELF_UID_PATH_ID, FALSE);
-+    }
-+    settings = g_settings_new_full(schema, NULL, NULL);
-+  }
-+  g_object_unref(settings);
-+}
-+
-+void schema_id_autoptr() {
-+  g_autoptr(GSettings) settings = NULL;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution.calendar", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@EVO@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution.calendar", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, NULL, NULL);
-+  }
-+}
-+
-+void schema_id_with_backend() {
-+  GSettings *settings;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution-data-server.addressbook", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@EDS@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution-data-server.addressbook", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, g_settings_backend_get_default(), NULL);
-+  }
-+  g_object_unref(settings);
-+}
-+
-+void schema_id_with_backend_and_path() {
-+  GSettings *settings;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.seahorse.nautilus.window", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@SEANAUT@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.seahorse.nautilus.window", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, g_settings_backend_get_default(), "/org/gnome/seahorse/nautilus/windows/123/");
-+  }
-+  g_object_unref(settings);
-+}
-+
-+void schema_id_with_path() {
-+  GSettings *settings;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.seahorse.nautilus.window", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@SEANAUT@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.seahorse.nautilus.window", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, NULL, "/org/gnome/seahorse/nautilus/windows/123/");
-+  }
-+  g_object_unref(settings);
-+}
-+
-+void exists_fn_guard() {
-+  if (!e_ews_common_utils_gsettings_schema_exists("org.gnome.evolution.calendar")) {
-+    return;
-+  }
-+
-+  g_autoptr(GSettings) settings = NULL;
-+  {
-+    GSettingsSchemaSource *default_schema_source;
-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+    g_autoptr(GSettingsSchema) schema = NULL;
-+    default_schema_source = g_settings_schema_source_get_default();
-+    if (default_schema_source != NULL)
-+      schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution.calendar", TRUE);
-+    if (schema == NULL) {
-+      schema_source = g_settings_schema_source_new_from_directory("@EVO@", default_schema_source, TRUE, NULL);
-+      schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution.calendar", FALSE);
-+    }
-+    settings = g_settings_new_full(schema, NULL, NULL);
-+  }
-+}
-+
-+void exists_fn_nested() {
-+  if (e_ews_common_utils_gsettings_schema_exists("org.gnome.evolution.calendar")) {
-+    g_autoptr(GSettings) settings = NULL;
-+    {
-+      GSettingsSchemaSource *default_schema_source;
-+      g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+      g_autoptr(GSettingsSchema) schema = NULL;
-+      default_schema_source = g_settings_schema_source_get_default();
-+      if (default_schema_source != NULL)
-+        schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution.calendar", TRUE);
-+      if (schema == NULL) {
-+        schema_source = g_settings_schema_source_new_from_directory("@EVO@", default_schema_source, TRUE, NULL);
-+        schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution.calendar", FALSE);
-+      }
-+      settings = g_settings_new_full(schema, NULL, NULL);
-+    }
-+  }
-+}
-+
-+void exists_fn_unknown() {
-+  if (e_ews_common_utils_gsettings_schema_exists("org.gnome.foo")) {
-+    g_autoptr(GSettings) settings = NULL;
-+    {
-+      GSettingsSchemaSource *default_schema_source;
-+      g_autoptr(GSettingsSchemaSource) schema_source = NULL;
-+      g_autoptr(GSettingsSchema) schema = NULL;
-+      default_schema_source = g_settings_schema_source_get_default();
-+      if (default_schema_source != NULL)
-+        schema = g_settings_schema_source_lookup(default_schema_source, "org.gnome.evolution.calendar", TRUE);
-+      if (schema == NULL) {
-+        schema_source = g_settings_schema_source_new_from_directory("@EVO@", default_schema_source, TRUE, NULL);
-+        schema = g_settings_schema_source_lookup(schema_source, "org.gnome.evolution.calendar", FALSE);
-+      }
-+      settings = g_settings_new_full(schema, NULL, NULL);
-+    }
-+  }
-+}
-+
-+int main() {
-+  schema_id_literal();
-+  schema_id_from_constant();
-+  schema_id_autoptr();
-+  schema_id_with_backend();
-+  schema_id_with_backend_and_path();
-+  schema_id_with_path();
-+  exists_fn_guard();
-+  exists_fn_nested();
-+  exists_fn_unknown();
-+
-+  return 0;
-+}
+diff --git a/pkgs/by-name/gt/gtk3/patches/3.0-hardcode-gsettings.patch b/pkgs/by-name/gt/gtk3/patches/3.0-hardcode-gsettings.patch
+index 5ad24826db7e..0f01951dbf46 100644
+--- a/pkgs/by-name/gt/gtk3/patches/3.0-hardcode-gsettings.patch
++++ b/pkgs/by-name/gt/gtk3/patches/3.0-hardcode-gsettings.patch
+@@ -1,98 +1,493 @@
++diff --git a/demos/gtk-demo/application.c b/demos/gtk-demo/application.c
++index 289f73a..43491e6 100644
++--- a/demos/gtk-demo/application.c
+++++ b/demos/gtk-demo/application.c
++@@ -384,7 +384,23 @@ demo_application_init (DemoApplication *app)
++   GSettings *settings;
++   GAction *action;
++ 
++-  settings = g_settings_new ("org.gtk.Demo");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.Demo", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source, "org.gtk.Demo",
+++                                               FALSE);
+++    }
+++    settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_action_map_add_action_entries (G_ACTION_MAP (app),
++                                    app_entries, G_N_ELEMENTS (app_entries),
++@@ -411,7 +427,23 @@ demo_application_window_store_state (DemoApplicationWindow *win)
++ {
++   GSettings *settings;
++ 
++-  settings = g_settings_new ("org.gtk.Demo");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.Demo", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source, "org.gtk.Demo",
+++                                               FALSE);
+++    }
+++    settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++   g_settings_set (settings, "window-size", "(ii)", win->width, win->height);
++   g_settings_set_boolean (settings, "maximized", win->maximized);
++   g_settings_set_boolean (settings, "fullscreen", win->fullscreen);
++@@ -423,7 +455,23 @@ demo_application_window_load_state (DemoApplicationWindow *win)
++ {
++   GSettings *settings;
++ 
++-  settings = g_settings_new ("org.gtk.Demo");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.Demo", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source, "org.gtk.Demo",
+++                                               FALSE);
+++    }
+++    settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++   g_settings_get (settings, "window-size", "(ii)", &win->width, &win->height);
++   win->maximized = g_settings_get_boolean (settings, "maximized");
++   win->fullscreen = g_settings_get_boolean (settings, "fullscreen");
++diff --git a/examples/application10/exampleappprefs.c b/examples/application10/exampleappprefs.c
++index 9b3cc33..6c646aa 100644
++--- a/examples/application10/exampleappprefs.c
+++++ b/examples/application10/exampleappprefs.c
++@@ -27,7 +27,23 @@ example_app_prefs_init (ExampleAppPrefs *prefs)
++ 
++   priv = example_app_prefs_get_instance_private (prefs);
++   gtk_widget_init_template (GTK_WIDGET (prefs));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "font",
++                    priv->font, "font",
++diff --git a/examples/application10/exampleappwin.c b/examples/application10/exampleappwin.c
++index 294650f..7d9c37b 100644
++--- a/examples/application10/exampleappwin.c
+++++ b/examples/application10/exampleappwin.c
++@@ -203,7 +203,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
++diff --git a/examples/application5/exampleappwin.c b/examples/application5/exampleappwin.c
++index d716f2a..db256e6 100644
++--- a/examples/application5/exampleappwin.c
+++++ b/examples/application5/exampleappwin.c
++@@ -25,7 +25,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
++diff --git a/examples/application6/exampleappprefs.c b/examples/application6/exampleappprefs.c
++index 9b3cc33..6c646aa 100644
++--- a/examples/application6/exampleappprefs.c
+++++ b/examples/application6/exampleappprefs.c
++@@ -27,7 +27,23 @@ example_app_prefs_init (ExampleAppPrefs *prefs)
++ 
++   priv = example_app_prefs_get_instance_private (prefs);
++   gtk_widget_init_template (GTK_WIDGET (prefs));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "font",
++                    priv->font, "font",
++diff --git a/examples/application6/exampleappwin.c b/examples/application6/exampleappwin.c
++index 45e7de4..1b3b90e 100644
++--- a/examples/application6/exampleappwin.c
+++++ b/examples/application6/exampleappwin.c
++@@ -25,7 +25,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
++diff --git a/examples/application7/exampleappprefs.c b/examples/application7/exampleappprefs.c
++index 9b3cc33..6c646aa 100644
++--- a/examples/application7/exampleappprefs.c
+++++ b/examples/application7/exampleappprefs.c
++@@ -27,7 +27,23 @@ example_app_prefs_init (ExampleAppPrefs *prefs)
++ 
++   priv = example_app_prefs_get_instance_private (prefs);
++   gtk_widget_init_template (GTK_WIDGET (prefs));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "font",
++                    priv->font, "font",
++diff --git a/examples/application7/exampleappwin.c b/examples/application7/exampleappwin.c
++index 2980393..0fb293d 100644
++--- a/examples/application7/exampleappwin.c
+++++ b/examples/application7/exampleappwin.c
++@@ -77,7 +77,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
++diff --git a/examples/application8/exampleappprefs.c b/examples/application8/exampleappprefs.c
++index 9b3cc33..6c646aa 100644
++--- a/examples/application8/exampleappprefs.c
+++++ b/examples/application8/exampleappprefs.c
++@@ -27,7 +27,23 @@ example_app_prefs_init (ExampleAppPrefs *prefs)
++ 
++   priv = example_app_prefs_get_instance_private (prefs);
++   gtk_widget_init_template (GTK_WIDGET (prefs));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "font",
++                    priv->font, "font",
++diff --git a/examples/application8/exampleappwin.c b/examples/application8/exampleappwin.c
++index 3570d45..f6258e6 100644
++--- a/examples/application8/exampleappwin.c
+++++ b/examples/application8/exampleappwin.c
++@@ -166,7 +166,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
++diff --git a/examples/application9/exampleappprefs.c b/examples/application9/exampleappprefs.c
++index 9b3cc33..6c646aa 100644
++--- a/examples/application9/exampleappprefs.c
+++++ b/examples/application9/exampleappprefs.c
++@@ -27,7 +27,23 @@ example_app_prefs_init (ExampleAppPrefs *prefs)
++ 
++   priv = example_app_prefs_get_instance_private (prefs);
++   gtk_widget_init_template (GTK_WIDGET (prefs));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "font",
++                    priv->font, "font",
++diff --git a/examples/application9/exampleappwin.c b/examples/application9/exampleappwin.c
++index 15ceb1e..945b930 100644
++--- a/examples/application9/exampleappwin.c
+++++ b/examples/application9/exampleappwin.c
++@@ -203,7 +203,23 @@ example_app_window_init (ExampleAppWindow *win)
++ 
++   priv = example_app_window_get_instance_private (win);
++   gtk_widget_init_template (GTK_WIDGET (win));
++-  priv->settings = g_settings_new ("org.gtk.exampleapp");
+++  {
+++    GSettingsSchemaSource *default_schema_source;
+++    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++    g_autoptr(GSettingsSchema) schema = NULL;
+++    default_schema_source = g_settings_schema_source_get_default();
+++    if (default_schema_source != NULL)
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.exampleapp", TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.exampleapp", FALSE);
+++    }
+++    priv->settings = g_settings_new_full(schema, NULL, NULL);
+++  }
++ 
++   g_settings_bind (priv->settings, "transition",
++                    priv->stack, "transition-type",
+ diff --git a/gtk/gtkcolorchooserwidget.c b/gtk/gtkcolorchooserwidget.c
+-index 9fca31d..b37057b 100644
++index 9fca31d..62a916d 100644
+ --- a/gtk/gtkcolorchooserwidget.c
+ +++ b/gtk/gtkcolorchooserwidget.c
+-@@ -545,7 +545,28 @@ gtk_color_chooser_widget_init (GtkColorChooserWidget *cc)
++@@ -545,7 +545,26 @@ gtk_color_chooser_widget_init (GtkColorChooserWidget *cc)
+    gtk_color_swatch_set_selectable (GTK_COLOR_SWATCH (button), FALSE);
+    gtk_container_add (GTK_CONTAINER (box), button);
+-
++ 
+ -  cc->priv->settings = g_settings_new ("org.gtk.Settings.ColorChooser");
+ +  {
+-+    GSettingsSchemaSource *default_schema_source;
+-+    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+-+    g_autoptr(GSettingsSchema) schema = NULL;
+-+
+-+    default_schema_source = g_settings_schema_source_get_default ();
+-+    if (default_schema_source != NULL)
+-+      schema = g_settings_schema_source_lookup (default_schema_source,
+-+                                                "org.gtk.Settings.ColorChooser",
+-+                                                TRUE);
+-+
+-+    if (schema == NULL)
+-+      {
+-+        schema_source = g_settings_schema_source_new_from_directory ("@gtk@", NULL, TRUE, NULL);
+-+        schema = g_settings_schema_source_lookup (schema_source,
+-+                                                  "org.gtk.Settings.ColorChooser",
+-+                                                  FALSE);
+++      GSettingsSchemaSource *default_schema_source;
+++      g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++      g_autoptr(GSettingsSchema) schema = NULL;
+++      default_schema_source = g_settings_schema_source_get_default();
+++      if (default_schema_source != NULL)
+++        schema = g_settings_schema_source_lookup(default_schema_source,
+++                                                 "org.gtk.Settings.ColorChooser",
+++                                                 TRUE);
+++      if (schema == NULL) {
+++        schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                    default_schema_source,
+++                                                                    TRUE,
+++                                                                    NULL);
+++        schema = g_settings_schema_source_lookup(schema_source,
+++                                                 "org.gtk.Settings.ColorChooser",
+++                                                 FALSE);
+ +      }
+-+
+-+    cc->priv->settings = g_settings_new_full (schema, NULL, NULL);
+++      cc->priv->settings = g_settings_new_full(schema, NULL, NULL);
+ +  }
+-+
+    variant = g_settings_get_value (cc->priv->settings, "custom-colors");
+    g_variant_iter_init (&iter, variant);
+    i = 0;
+ diff --git a/gtk/gtkemojichooser.c b/gtk/gtkemojichooser.c
+-index 1ef9e51..16de780 100644
++index 1ef9e51..7fd8c7b 100644
+ --- a/gtk/gtkemojichooser.c
+ +++ b/gtk/gtkemojichooser.c
+ @@ -851,7 +851,25 @@ gtk_emoji_chooser_init (GtkEmojiChooser *chooser)
+  {
+    GtkAdjustment *adj;
+-
++ 
+ -  chooser->settings = g_settings_new ("org.gtk.Settings.EmojiChooser");
+ +  {
+ +    GSettingsSchemaSource *default_schema_source;
+ +    g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+ +    g_autoptr(GSettingsSchema) schema = NULL;
+-+
+-+    default_schema_source = g_settings_schema_source_get_default ();
+++    default_schema_source = g_settings_schema_source_get_default();
+ +    if (default_schema_source != NULL)
+-+      schema = g_settings_schema_source_lookup (default_schema_source,
+-+                                                "org.gtk.Settings.EmojiChooser",
+-+                                                TRUE);
+-+
+-+    if (schema == NULL)
+-+      {
+-+        schema_source = g_settings_schema_source_new_from_directory ("@gtk@", NULL, TRUE, NULL);
+-+        schema = g_settings_schema_source_lookup (schema_source, "org.gtk.Settings.EmojiChooser", FALSE);
+-+      }
+-+
+-+    chooser->settings = g_settings_new_full (schema, NULL, NULL);
+++      schema = g_settings_schema_source_lookup(default_schema_source,
+++                                               "org.gtk.Settings.EmojiChooser",
+++                                               TRUE);
+++    if (schema == NULL) {
+++      schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                  default_schema_source,
+++                                                                  TRUE, NULL);
+++      schema = g_settings_schema_source_lookup(schema_source,
+++                                               "org.gtk.Settings.EmojiChooser",
+++                                               FALSE);
+++    }
+++    chooser->settings = g_settings_new_full(schema, NULL, NULL);
+ +  }
+  
+    gtk_widget_init_template (GTK_WIDGET (chooser));
+-
+-   adj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (chooser->scrolled_window));
++ 
+ diff --git a/gtk/gtkfilechooserutils.c b/gtk/gtkfilechooserutils.c
+-index 7965ab0..865a4fc 100644
++index 7965ab0..72f8385 100644
+ --- a/gtk/gtkfilechooserutils.c
+ +++ b/gtk/gtkfilechooserutils.c
+ @@ -455,7 +455,26 @@ _gtk_file_chooser_get_settings_for_widget (GtkWidget *widget)
+-
++ 
+    if (G_UNLIKELY (settings == NULL))
+      {
+ -      settings = g_settings_new ("org.gtk.Settings.FileChooser");
+-+      GSettingsSchemaSource *default_schema_source;
+-+      g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+-+      g_autoptr(GSettingsSchema) schema = NULL;
+-+
+-+      default_schema_source = g_settings_schema_source_get_default ();
+-+      if (default_schema_source != NULL)
+-+        schema = g_settings_schema_source_lookup (default_schema_source,
+-+                                                  "org.gtk.Settings.FileChooser",
+-+                                                  TRUE);
+-+
+-+      if (schema == NULL)
+-+        {
+-+          schema_source = g_settings_schema_source_new_from_directory ("@gtk@", NULL, TRUE, NULL);
+-+          schema = g_settings_schema_source_lookup (schema_source,
+-+                                                    "org.gtk.Settings.FileChooser",
+-+                                                    FALSE);
+++      {
+++        GSettingsSchemaSource *default_schema_source;
+++        g_autoptr(GSettingsSchemaSource) schema_source = NULL;
+++        g_autoptr(GSettingsSchema) schema = NULL;
+++        default_schema_source = g_settings_schema_source_get_default();
+++        if (default_schema_source != NULL)
+++          schema = g_settings_schema_source_lookup(default_schema_source,
+++                                                   "org.gtk.Settings.FileChooser",
+++                                                   TRUE);
+++        if (schema == NULL) {
+++          schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+++                                                                      default_schema_source,
+++                                                                      TRUE,
+++                                                                      NULL);
+++          schema = g_settings_schema_source_lookup(schema_source,
+++                                                   "org.gtk.Settings.FileChooser",
+++                                                   FALSE);
+ +        }
+-+
+-+      settings = g_settings_new_full (schema, NULL, NULL);
+-+
+++        settings = g_settings_new_full(schema, NULL, NULL);
+++      }
+        g_settings_delay (settings);
+-
++ 
+        g_object_set_qdata_full (G_OBJECT (gtksettings),
