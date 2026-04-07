@@ -1,42 +1,55 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mlx-lm: 0.31.1 -> 0.31.2
-Date: Tue, 07 Apr 2026 22:35:23 +0000
-Message-ID: <507750.patch.1f6c203c6eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mlx-vlm: 0.4.2 -> 0.4.4
+Date: Tue, 07 Apr 2026 22:35:24 +0000
+Message-ID: <507750.patch.5795e6d577cc@nixpkgs.nixlore.dev>
 In-Reply-To: <507750@nixpkgs.nixlore.dev>
 References: <507750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507750/commits/1f6c203c6eac0e0cc9aadf7227a55a6453bfcb6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507750/commits/5795e6d577cce22b374049f972d36a80fa344d8d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ml-explore/mlx-lm/compare/v0.31.1...v0.31.2
+Diff: https://github.com/Blaizzy/mlx-vlm/compare/v0.4.2...v0.4.4
 
-Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.31.2
+Changelog: https://github.com/Blaizzy/mlx-vlm/releases/tag/v0.4.4
 ---
- pkgs/development/python-modules/mlx-lm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mlx-vlm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-index d86518623c1f..cff7c736fa53 100644
---- a/pkgs/development/python-modules/mlx-lm/default.nix
-+++ b/pkgs/development/python-modules/mlx-lm/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/mlx-vlm/default.nix b/pkgs/development/python-modules/mlx-vlm/default.nix
+index 9319be349917..638135822d46 100644
+--- a/pkgs/development/python-modules/mlx-vlm/default.nix
++++ b/pkgs/development/python-modules/mlx-vlm/default.nix
+@@ -24,18 +24,19 @@
+   psutil,
+   pytestCheckHook,
+   rich,
++  sentencepiece,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "mlx-lm";
--  version = "0.31.1";
-+  version = "0.31.2";
+   pname = "mlx-vlm";
+-  version = "0.4.2";
++  version = "0.4.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ml-explore";
-     repo = "mlx-lm";
+     owner = "Blaizzy";
+     repo = "mlx-vlm";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-5KGXLpzGEmyay6HvEM8qOe5zUmFRo1VbZKzOQvfr7Sk=";
-+    hash = "sha256-Ujt0KMs4dzIlbg7cg72TudAvlwJ4uWEG5Lx7+5j8cOU=";
+-    hash = "sha256-GmeMcANmztICfYR9Ca5wQfLOugOlK1mt5j3q616n6TQ=";
++    hash = "sha256-08cSwN8IkERxUaXyT9qAg9vmLw7FvU5qDygAkDsOxpU=";
    };
  
    build-system = [
+@@ -63,6 +64,7 @@ buildPythonPackage (finalAttrs: {
+     psutil
+     pytestCheckHook
+     rich
++    sentencepiece
+   ];
+ 
+   disabledTests = [
