@@ -1,50 +1,47 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] papra: 26.2.2 -> 26.4.0; misc.
-Date: Tue, 07 Apr 2026 19:24:25 +0000
-Message-ID: <507696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] papra: 26.2.2 -> 26.4.0
+Date: Tue, 07 Apr 2026 19:24:26 +0000
+Message-ID: <507696.patch.b95570397e14@nixpkgs.nixlore.dev>
+In-Reply-To: <507696@nixpkgs.nixlore.dev>
+References: <507696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696/commits/b95570397e1417272da4bedaa42331596434850e
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/papra-hq/papra/releases/tag/%40papra%2Fapp%4026.4.0
-
-I've also move things around, added myself as a maintainer, add `passthru.updateScript`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507696
-base-commit: 70932d8ed183f871c26b2e8bab739bb8ed2c3419
+ pkgs/by-name/pa/papra/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+index 2853e4f2cf82..ed13e14bebda 100644
+--- a/pkgs/by-name/pa/papra/package.nix
++++ b/pkgs/by-name/pa/papra/package.nix
+@@ -17,12 +17,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "papra";
+-  version = "26.2.2";
++  version = "26.4.0";
++
+   src = fetchFromGitHub {
+     owner = "papra-hq";
+     repo = "papra";
+     tag = "@papra/app@${finalAttrs.version}";
+-    hash = "sha256-0MIar+fBwXRE8LlVLZDx/C0GOYVpobDTqFwkMs2k06Y=";
++    hash = "sha256-wQdDBS+QRarZhEIRmLQ4VRtq73I5YFIN2P3ZtAZWvxw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -84,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-NQakyRlL6deG13yt+FlmVcVvEkNWHW0Lhf/3NecfwaE=";
++    hash = "sha256-8k8hzpyOQuHAPF+zzIhW+5vo6lHSyZeKAY+tYIf6jKU=";
+     pnpmWorkspaces = [
+       "@papra/app-client..."
+       "@papra/app-server..."
