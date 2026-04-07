@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix: apply patches for GHSA-g3g9-5vj6-r3gj
-Date: Tue, 07 Apr 2026 18:04:11 +0000
-Message-ID: <507672.c4201184587@nixpkgs.nixlore.dev>
-In-Reply-To: <507672@nixpkgs.nixlore.dev>
-References: <507672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_6: 6.0.3 -> 6.0.4
+Date: Tue, 07 Apr 2026 18:05:02 +0000
+Message-ID: <507659.merged.1775585102@nixpkgs.nixlore.dev>
+In-Reply-To: <507659@nixpkgs.nixlore.dev>
+References: <507659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507672#issuecomment-4201184587
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507659
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message from @Mic92's patch was errenous, see upstream commits for details. Also that was brought up by @winterqt in the triage room.
+Merged into master as c67b51a4456ceaf91c63c925c1001e8f7fdf2729.
