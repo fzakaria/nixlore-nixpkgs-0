@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] govee2mqtt: 2025.11.25-60a39bcc -> 2026.03.25-ab9deb66
-Date: Tue, 07 Apr 2026 19:07:40 +0000
-Message-ID: <507689.c4201538487@nixpkgs.nixlore.dev>
-In-Reply-To: <507689@nixpkgs.nixlore.dev>
-References: <507689@nixpkgs.nixlore.dev>
+Subject: Re: uutils-coreutils: 0.8.0 package size 100x larger
+Date: Tue, 07 Apr 2026 19:10:14 +0000
+Message-ID: <507675.c4201553458@nixpkgs.nixlore.dev>
+In-Reply-To: <507675@nixpkgs.nixlore.dev>
+References: <507675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507689#issuecomment-4201538487
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507675#issuecomment-4201553458
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-linux with home-assistant, my LED strip works again
+With nixpkgs-unstable at a3db02183b5da6fbf728203492a5d1b9d109b7f9 (current nixpkgs-unstable) I cannot reproduce.
