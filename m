@@ -1,33 +1,51 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/48] nixos/getty: use 'or false' for services.displayManager.enable read
-Date: Tue, 07 Apr 2026 21:43:26 +0000
-Message-ID: <507740.patch.ed7c9ce8326d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/48] nixos/systemd: use 'or false' for services.openssh reads
+Date: Tue, 07 Apr 2026 21:43:27 +0000
+Message-ID: <507740.patch.07ffda82f454@nixpkgs.nixlore.dev>
 In-Reply-To: <507740@nixpkgs.nixlore.dev>
 References: <507740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/ed7c9ce8326dee4d273b3a0909a9b7c44c4bd9cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/07ffda82f454fb94eaccd616764d8b7dd0414e26
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getty.nix reads services.displayManager.enable which is defined in
-services/display-managers/default.nix.
+systemd.nix reads services.openssh.{enable,package} for
+systemd-ssh-generator PATH, defined in services/networking/ssh/sshd.nix.
 ---
- nixos/modules/services/ttys/getty.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index 7f6313936369..283eb9911899 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -171,7 +171,7 @@ in
-     # We can't just rely on 'Conflicts=autovt@tty1.service' because
-     # 'switch-to-configuration switch' will start 'autovt@tty1.service'
-     # and kill the display manager.
--    systemd.targets.getty.wants = lib.mkIf (!config.services.displayManager.enable) [
-+    systemd.targets.getty.wants = lib.mkIf (!(config.services.displayManager.enable or false)) [
-       "autovt@tty1.service"
-     ];
- 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 3020e9d62199..1c33d9143e5e 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -741,7 +741,7 @@ in
+         config.system.fsPackages
+         ++ [ cfg.package.util-linux ]
+         # systemd-ssh-generator needs sshd in PATH
+-        ++ lib.optional config.services.openssh.enable config.services.openssh.package
++        ++ lib.optional (config.services.openssh.enable or false) config.services.openssh.package
+       );
+       LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
+       TZDIR = "/etc/zoneinfo";
+@@ -899,7 +899,7 @@ in
+     # the systemd vmspawn credential dropin executes sshd and expects ExecSearchPath to be set, see:
+     # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
+     # this service is used, for example, when NixOS is started via systemd-vmspawn
+-    systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
++    systemd.services."sshd-vsock@" = mkIf (config.services.openssh.enable or false) {
+       serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
+       overrideStrategy = "asDropin";
+     };
+@@ -907,7 +907,7 @@ in
+     # Fix paths in sshd-vsock.socket
+     # https://github.com/systemd/systemd/blob/v259.3/src/ssh-generator/ssh-generator.c#L239
+     # this socket is used, for example, when NixOS is started via systemd-vmspawn
+-    systemd.sockets.sshd-vsock = mkIf config.services.openssh.enable {
++    systemd.sockets.sshd-vsock = mkIf (config.services.openssh.enable or false) {
+       overrideStrategy = "asDropin";
+       socketConfig.ExecStartPost = [
+         ""
