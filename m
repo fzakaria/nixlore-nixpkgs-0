@@ -1,15 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Tue, 07 Apr 2026 17:17:42 +0000
-Message-ID: <500971.c4200915527@nixpkgs.nixlore.dev>
-In-Reply-To: <500971@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 17:36:43 +0000
+Message-ID: <500971.rc3046817251@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.patch.7a9bf2776062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#issuecomment-4200915527
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3046817251
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge done
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -49,154 +53,274 @@ class Pattern(TypedDict):
+> [...]
+>              " Cf. https://github.com/NixOS/nix/issues/9272"
+>              " Exiting the hook",
+>          )
+>  
+>      proc = subprocess.run(
+>          [
+> -            args.nix_exe,
+> +            nix_exe if nix_exe else "nix",
+
+Non-blocker: this argument is currently `required=True` and without a `default=`.
