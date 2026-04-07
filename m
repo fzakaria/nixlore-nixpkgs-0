@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.tt-kmd: 2.7.0 -> 2.10.0
-Date: Tue, 07 Apr 2026 13:01:15 +0000
-Message-ID: <507602.patch.d8a385f20737@nixpkgs.nixlore.dev>
-In-Reply-To: <507602@nixpkgs.nixlore.dev>
-References: <507602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] github-runner: 2.332.0 -> 2.333.1
+Date: Tue, 07 Apr 2026 13:01:41 +0000
+Message-ID: <507557.c4199135267@nixpkgs.nixlore.dev>
+In-Reply-To: <507557@nixpkgs.nixlore.dev>
+References: <507557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507602/commits/d8a385f207374f57d5b59811e94fda208105e295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507557#issuecomment-4199135267
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tt-kmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] ran nixpkgs-review
 
-diff --git a/pkgs/os-specific/linux/tt-kmd/default.nix b/pkgs/os-specific/linux/tt-kmd/default.nix
-index 1e3923f6f787..ebe56b8bf6f9 100644
---- a/pkgs/os-specific/linux/tt-kmd/default.nix
-+++ b/pkgs/os-specific/linux/tt-kmd/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tt-kmd";
--  version = "2.7.0";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "tt-kmd";
-     tag = "ttkmd-${finalAttrs.version}";
--    hash = "sha256-+4Wqj91EsPthKQXajiDd9Y77oTp9BNqCgFCQrTAp6ag=";
-+    hash = "sha256-CMZk1q/ybrpNEr8XoCtMsV5127bYKsUXl0ZitImIaPY=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+--------- Report for 'x86_64-linux' ---------
+2 packages built:
+github-runner nixpkgs-manual
