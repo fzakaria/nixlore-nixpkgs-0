@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signal-cli: 0.14.1 -> 0.14.2
-Date: Tue, 07 Apr 2026 08:36:50 +0000
-Message-ID: <507524.patch.8ed180421050@nixpkgs.nixlore.dev>
-In-Reply-To: <507524@nixpkgs.nixlore.dev>
-References: <507524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ghostfolio: 2.251.0 -> 2.252.0
+Date: Tue, 07 Apr 2026 08:39:44 +0000
+Message-ID: <507507.c4197674243@nixpkgs.nixlore.dev>
+In-Reply-To: <507507@nixpkgs.nixlore.dev>
+References: <507507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507524/commits/8ed1804210501032631d2a7695999c8558475c75
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507507#issuecomment-4197674243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ebaf096fc734a2e4b95748b52c1241525e94d2a)
----
- pkgs/by-name/si/signal-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
-index f74faa5b2140..90408305c6d6 100644
---- a/pkgs/by-name/si/signal-cli/package.nix
-+++ b/pkgs/by-name/si/signal-cli/package.nix
-@@ -12,12 +12,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "signal-cli";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   # Building from source would be preferred, but is much more involved.
-   src = fetchurl {
-     url = "https://github.com/AsamK/signal-cli/releases/download/v${finalAttrs.version}/signal-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-zs2ksSxCwYhEZ/Oh8BN3U2ISwqXPshCl82HoL4wWNug=";
-+    hash = "sha256-riu8b8ZomoqyPVfmN9fpzbtDQpN72xtU1M9rVkDfHg0=";
-   };
- 
-   buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
