@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tcl-9_0: 9.0.1 -> 9.0.3
-Date: Tue, 07 Apr 2026 12:39:55 +0000
-Message-ID: <507591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcl-9_0: 9.0.1 -> 9.0.3
+Date: Tue, 07 Apr 2026 12:39:56 +0000
+Message-ID: <507591.patch.c2cd0d39bfdd@nixpkgs.nixlore.dev>
+In-Reply-To: <507591@nixpkgs.nixlore.dev>
+References: <507591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507591/commits/c2cd0d39bfdd806f5d4d418db798cda51d8d76b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #504365.
+Also the tk that goes alongside.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fbf93c36fe5afc813c29d719c99d1568a008d9c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507591
-base-commit: 41be82731b837b517ea1ab40c23611fbaa2b9673
+ pkgs/development/interpreters/tcl/9.0.nix | 4 ++--
+ pkgs/development/libraries/tk/9.0.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/tcl/9.0.nix b/pkgs/development/interpreters/tcl/9.0.nix
+index 30108004c318..dd134db49c11 100644
+--- a/pkgs/development/interpreters/tcl/9.0.nix
++++ b/pkgs/development/interpreters/tcl/9.0.nix
+@@ -4,13 +4,13 @@ callPackage ./generic.nix (
+   args
+   // rec {
+     release = "9.0";
+-    version = "${release}.1";
++    version = "${release}.3";
+ 
+     # Note: when updating, the hash in pkgs/development/libraries/tk/9.0.nix must also be updated!
+ 
+     src = fetchzip {
+       url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+-      hash = "sha256-NWwCQGyaUzfTgHqpib4lLeflULWKuLE4qYxP+0EizHs=";
++      hash = "sha256-qKh2QYRy+dcX3tk6DS23YfrKfiN9V8RMU1es999KBE0=";
+     };
+   }
+ )
+diff --git a/pkgs/development/libraries/tk/9.0.nix b/pkgs/development/libraries/tk/9.0.nix
+index 671fa80ed8bc..370e53059a6c 100644
+--- a/pkgs/development/libraries/tk/9.0.nix
++++ b/pkgs/development/libraries/tk/9.0.nix
+@@ -11,7 +11,7 @@ callPackage ./generic.nix (
+ 
+     src = fetchzip {
+       url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
+-      hash = "sha256-eX9HSPnNHeWkCaH0TBhmxQ3keTb4he3KY5rS1w4ubTo=";
++      hash = "sha256-ssgvJdgXCtBPfnPvX9AR9uo4zGbzRGsCjOowxe5cfjM=";
+     };
+ 
+     patches = [
