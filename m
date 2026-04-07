@@ -1,24 +1,83 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] motioneye: init at 0.43.1
-Date: Tue, 07 Apr 2026 20:45:08 +0000
-Message-ID: <507719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] motioneye: init at 0.43.1
+Date: Tue, 07 Apr 2026 20:45:09 +0000
+Message-ID: <507719.patch.9c751560c9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <507719@nixpkgs.nixlore.dev>
+References: <507719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507719/commits/9c751560c9d9ad81dca094fd03d32d381588cf27
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502230.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit faa5144a470d4a2ce8b6cc905cec89220e6ffde3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507719
-base-commit: c531240ab0a2dcdd4c2cf70b13e0b79370c29938
+ pkgs/by-name/mo/motioneye/package.nix | 57 +++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/mo/motioneye/package.nix
+
+diff --git a/pkgs/by-name/mo/motioneye/package.nix b/pkgs/by-name/mo/motioneye/package.nix
+new file mode 100644
+index 000000000000..7a5ee72311ef
+--- /dev/null
++++ b/pkgs/by-name/mo/motioneye/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  fetchpatch,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "motioneye";
++  version = "0.43.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "motioneye-project";
++    repo = "motioneye";
++    tag = version;
++    hash = "sha256-ckOgYmOP5irjNutcC3FMZPBexn/CldG0UtFZ+tPYNJ4=";
++  };
++
++  patches = [
++    # fix pytest
++    # https://github.com/motioneye-project/motioneye/pull/3271
++    (fetchpatch {
++      url = "https://github.com/motioneye-project/motioneye/commit/41c0727e2872af1b758743c41b529e76dcac6f84.patch";
++      hash = "sha256-0zDveoAN1T0SuCob0U/9GEGTh7pj2CXH/j4YrjO0VE0=";
++      includes = [ "conftest.py" ];
++    })
++  ];
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    babel
++    boto3
++    jinja2
++    pillow
++    pycurl
++    tornado
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "motioneye"
++  ];
++
++  meta = {
++    description = "Web frontend for the motion daemon";
++    homepage = "https://github.com/motioneye-project/motioneye";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ marcel ];
++  };
++}
