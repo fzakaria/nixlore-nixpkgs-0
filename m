@@ -1,29 +1,45 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qradiolink: 0.9.1-3 -> 0.10.2-1
-Date: Tue, 07 Apr 2026 09:28:10 +0000
-Message-ID: <507479.rc3044075807@nixpkgs.nixlore.dev>
-In-Reply-To: <507479.patch.02f91c884a73@nixpkgs.nixlore.dev>
-References: <507479@nixpkgs.nixlore.dev> <507479.patch.02f91c884a73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdctl: 2.2.1 -> 2.2.2
+Date: Tue, 07 Apr 2026 09:29:15 +0000
+Message-ID: <507544.c4197948970@nixpkgs.nixlore.dev>
+In-Reply-To: <507544@nixpkgs.nixlore.dev>
+References: <507544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507479#discussion_r3044075807
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507544#issuecomment-4197948970
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qr/qradiolink/package.nix b/pkgs/by-name/qr/qradiolink/package.nix
-> @@ -28,28 +27,15 @@
-> [...]
->  
-> -  src = fetchFromGitHub {
-> +  src = fetchFromCodeberg {
->      owner = "qradiolink";
->      repo = "qradiolink";
-> -    tag = version;
-> -    hash = "sha256-0inXfeOSVmJYtNhD6WBExjT43STfBjePomKILxoHO6Q=";
-> +    rev = version;
+## `nixpkgs-review` result
 
-```suggestion
-    tag = version;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507544`
+Commit: [`4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679`](https://github.com/NixOS/nixpkgs/commit/4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679..pull/507544/head))
+Merge: [`80a847985beb7f97df564188d8d7f3cb13f98f85`](https://github.com/NixOS/nixpkgs/commit/80a847985beb7f97df564188d8d7f3cb13f98f85)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24074143257
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerdctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerdctl
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
