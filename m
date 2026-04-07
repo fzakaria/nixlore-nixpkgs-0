@@ -1,19 +1,17 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] papra: 26.2.2 -> 26.4.0; misc.
-Date: Tue, 07 Apr 2026 20:01:06 +0000
-Message-ID: <507696.r4070942795@nixpkgs.nixlore.dev>
-In-Reply-To: <507696@nixpkgs.nixlore.dev>
-References: <507696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfreshr: 1.2.0 -> 1.2.1
+Date: Tue, 07 Apr 2026 20:01:34 +0000
+Message-ID: <507595.r4070945150@nixpkgs.nixlore.dev>
+In-Reply-To: <507595@nixpkgs.nixlore.dev>
+References: <507595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696#pullrequestreview-4070942795
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507595#pullrequestreview-4070945150
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you, looks good!
-
-Reviewed-by: wariuccio <wariuccio@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
