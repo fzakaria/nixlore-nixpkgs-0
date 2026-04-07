@@ -1,49 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hoppscotch: 26.2.1-0 -> 26.3.0-0
-Date: Tue, 07 Apr 2026 00:20:07 +0000
-Message-ID: <507433.patch.dea260a8f559@nixpkgs.nixlore.dev>
-In-Reply-To: <507433@nixpkgs.nixlore.dev>
-References: <507433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icinga2-agent: restore backwards compatibility
+Date: Tue, 07 Apr 2026 00:25:11 +0000
+Message-ID: <507434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507433/commits/dea260a8f559eed6f5d4ddcbe9254ab84dc2505f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507434
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hoppscotch/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This pull request refactors the `icinga2-agent` package definition to make it more flexible and maintainable. The main changes involve updating the function signature to accept additional arguments and ensuring the package name is set correctly.
 
-diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
-index 3a4549cc81df..ae67d53a0fca 100644
---- a/pkgs/by-name/ho/hoppscotch/package.nix
-+++ b/pkgs/by-name/ho/hoppscotch/package.nix
-@@ -8,22 +8,22 @@
- 
- let
-   pname = "hoppscotch";
--  version = "26.2.1-0";
-+  version = "26.3.0-0";
- 
-   src =
-     fetchurl
-       {
-         aarch64-darwin = {
-           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_aarch64.dmg";
--          hash = "sha256-F9kEa1trZKm2sUs5JMQY8lwkM+Vs0SFGd5NGbrmythQ=";
-+          hash = "sha256-nfXk6N4cVp9NCE/kKZsVeEIQ+zYssw8XlBQgcKMHJ2A=";
-         };
-         x86_64-darwin = {
-           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_x64.dmg";
--          hash = "sha256-jxqYV3OsfJljfFi5PeMD/rOnpuuEJ0+08lozjCTZlOc=";
-+          hash = "sha256-emnwjmBPL/eKAVPmgnpDK/N9hiwTenCCa123fJfXLE4=";
-         };
-         x86_64-linux = {
-           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_linux_x64.AppImage";
--          hash = "sha256-PiFcLAAXvR1GlIAeKlK066NE/bCCpLqJ32tVEY/VZ1s=";
-+          hash = "sha256-V7CI0j1C3UZuhyY6KeL1CAILfpc8N0cJxyI4M5lnRPg=";
-         };
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+**Refactoring and flexibility improvements:**
+
+* Changed the function signature in `package.nix` to accept a set of arguments (`{ icinga2, ... }@args`) instead of just `icinga2`, allowing for greater extensibility.
+* Used `removeAttrs` to exclude the `icinga2` attribute from the arguments passed to the override, preventing potential conflicts.
+
+**Package naming:**
+
+* Added an `overrideAttrs` block to explicitly set `pname` to `"icinga2-agent"`, ensuring the package name is correct.
+
+before:
+
+guyc@guyc:~/nixpkgs$ nix-build -E '(import ./. {})."icinga2-agent".override { withMysql = true; }'
+
+error:
+
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at «string»:1:1:
+            1| (import ./. {})."icinga2-agent".override { withMysql = true; }
+             | ^
+
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at /home/guyc/nixpkgs/lib/customisation.nix:193:20:
+          192|           */
+          193|           newArgs: makeOverridable f (overrideWith newArgs)
+             |                    ^
+          194|         );
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: function 'anonymous lambda' called with unexpected argument 'withMysql'
+       at /home/guyc/nixpkgs/pkgs/by-name/ic/icinga2-agent/package.nix:1:1:
+            1| { icinga2 }:
+             | ^
+            2| icinga2.override {
+
+  after:
+
+guyc@guyc:~/nixpkgs$ nix-build -E '(import ./. {})."icinga2-agent".override { withMysql = true; }'
+(after rebuild)
+/nix/store/133s8x6f1qvaqs8j4hgyb33r51bns0wr-icinga2-agent-2.15.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507434
+base-commit: cfa6d66e717adbdff5a4a35e49aeaf579336e216
