@@ -1,15 +1,191 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/44] Merge master into staging-nixos
-Date: Tue, 07 Apr 2026 21:00:33 +0000
-Message-ID: <507729.patch.17ebd034170a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/44] nixVersions.nix_2_30: 2.30.3 -> 2.30.4
+Date: Tue, 07 Apr 2026 21:00:34 +0000
+Message-ID: <507729.patch.b368cceed7f6@nixpkgs.nixlore.dev>
 In-Reply-To: <507729@nixpkgs.nixlore.dev>
 References: <507729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/17ebd034170a137b9c25245629dbcc8339989277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/b368cceed7f6ff4aa8154507da051055e886132b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 17ebd034170a137b9c25245629dbcc8339989277 is a merge and has no patch of its own.]
+The 2.30.4 tarball already contains the mdbook 0.5, lowdown 3.0 and
+GHSA-g3g9-5vj6-r3gj fixes that were previously backported downstream,
+so drop the now-redundant patches.
+---
+ pkgs/tools/package-management/nix/default.nix |  17 +--
+ .../patches/ghsa-g3g9-5vj6-r3gj-2.30.patch    | 126 ------------------
+ 2 files changed, 3 insertions(+), 140 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 4460014ad689..edadd2782e83 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -171,28 +171,17 @@ lib.makeExtensible (
+ 
+       nixComponents_2_30 =
+         (nixDependencies.callPackage ./modular/packages.nix rec {
+-          version = "2.30.3";
++          version = "2.30.4";
+           inherit teams;
+           otherSplices = generateSplicesForNixComponents "nixComponents_2_30";
+           src = fetchFromGitHub {
+             owner = "NixOS";
+             repo = "nix";
+             tag = version;
+-            hash = "sha256-kBuwzMgIE9Tmve0Rpp+q+YCsE2mw9d62M/950ViWeJ0=";
++            hash = "sha256-cJ96IBZCYoX0Tdlo5Q7qDSAKfL6QcUq/4Kr1UplH50E=";
+           };
+         }).appendPatches
+-          (
+-            patches_common
+-            ++ [
+-              (fetchpatch2 {
+-                name = "nix-2.30-14695-mdbook-0.5-support.patch";
+-                url = "https://github.com/NixOS/nix/commit/5cbd7856de0a9c13351f98e32a1e26d0854d87fd.patch?full_index=1";
+-                hash = "sha256-r2ZF1zBZDKMvyX6X4VsaTMrg0zdjn59Jf6Hqg56r29E=";
+-              })
+-              lowdown30PatchOld
+-              ./patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
+-            ]
+-          );
++          (patches_common ++ [ lowdown30PatchOld ]);
+ 
+       nix_2_30 = addTests "nix_2_30" self.nixComponents_2_30.nix-everything;
+ 
+diff --git a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch b/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
+deleted file mode 100644
+index d7514f864afa..000000000000
+--- a/pkgs/tools/package-management/nix/patches/ghsa-g3g9-5vj6-r3gj-2.30.patch
++++ /dev/null
+@@ -1,126 +0,0 @@
+-From 4d0a078f1dae9a07d04e1a72e7e62fbf2ca249e0 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
+-Date: Mon, 6 Apr 2026 16:49:13 +0200
+-Subject: [PATCH] Fixes for GHSA-g3g9-5vj6-r3gj
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Squashed commit of the following:
+-
+-commit a8e5b27728e3b18e63c2503a83afd04031994623
+-Author: Sergei Zimmerman <sergei@zimmerman.foo>
+-Date:   Fri Apr 3 00:21:31 2026 +0300
+-
+-    derivation-builder: Don't use copyFile for FOD output copying, put the output in a temporary directory in the store
+-
+-commit 49ff4d6779ec20c5339b237dec9b240c3eabf535
+-Author: Sergei Zimmerman <sergei@zimmerman.foo>
+-Date:   Fri Apr 3 00:21:21 2026 +0300
+-
+-    libstore: Make temporary in-store directory not world-readable
+-
+-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
+----
+- src/libstore/include/nix/store/local-store.hh |  2 ++
+- src/libstore/local-store.cc                   |  5 +--
+- src/libstore/unix/build/derivation-builder.cc | 36 ++++++++++++++-----
+- 3 files changed, 33 insertions(+), 10 deletions(-)
+-
+-diff --git a/src/libstore/include/nix/store/local-store.hh b/src/libstore/include/nix/store/local-store.hh
+-index 5f3a249f8..74fa1c2e8 100644
+---- a/src/libstore/include/nix/store/local-store.hh
+-+++ b/src/libstore/include/nix/store/local-store.hh
+-@@ -446,6 +446,8 @@ private:
+-     friend struct PathSubstitutionGoal;
+-     friend struct SubstitutionGoal;
+-     friend struct DerivationGoal;
+-+    /* Only used for createTempDirInStore. */
+-+    friend class DerivationBuilderImpl;
+- };
+- 
+- } // namespace nix
+-diff --git a/src/libstore/local-store.cc b/src/libstore/local-store.cc
+-index 49c499e3f..5f897856f 100644
+---- a/src/libstore/local-store.cc
+-+++ b/src/libstore/local-store.cc
+-@@ -1316,8 +1316,9 @@ std::pair<std::filesystem::path, AutoCloseFD> LocalStore::createTempDirInStore()
+-     do {
+-         /* There is a slight possibility that `tmpDir' gets deleted by
+-            the GC between createTempDir() and when we acquire a lock on it.
+--           We'll repeat until 'tmpDir' exists and we've locked it. */
+--        tmpDirFn = createTempDir(config->realStoreDir, "tmp");
+-+           We'll repeat until 'tmpDir' exists and we've locked it.
+-+           Make the directory accessible only to the current user.*/
+-+        tmpDirFn = createTempDir(config->realStoreDir, "tmp", /*mode=*/0700);
+-         tmpDirFd = openDirectory(tmpDirFn);
+-         if (!tmpDirFd) {
+-             continue;
+-diff --git a/src/libstore/unix/build/derivation-builder.cc b/src/libstore/unix/build/derivation-builder.cc
+-index 5f9dafb57..609d88a79 100644
+---- a/src/libstore/unix/build/derivation-builder.cc
+-+++ b/src/libstore/unix/build/derivation-builder.cc
+-@@ -1581,6 +1581,13 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-         assert(output && scratchPath);
+-         auto actualPath = realPathInSandbox(store.printStorePath(*scratchPath));
+- 
+-+        /* An optional file descriptor of a directory used for intermediate
+-+           operations. */
+-+        AutoCloseFD tempDirFd;
+-+        /* RAII cleanup of a temporary directory inside the store that is used
+-+           for intermediate operations. */
+-+        std::optional<AutoDelete> delTempDir;
+-+
+-         auto finish = [&](StorePath finalStorePath) {
+-             /* Store the final path */
+-             finalOutputs.insert_or_assign(outputName, finalStorePath);
+-@@ -1715,6 +1722,25 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-             return newInfo0;
+-         };
+- 
+-+        auto moveOutputToTempDir = [&]() -> void {
+-+            std::filesystem::path tempDir;
+-+            std::tie(tempDir, tempDirFd) = getLocalStore(store).createTempDirInStore();
+-+            delTempDir.emplace(tempDir);
+-+
+-+            auto tmpOutput = tempDir / "x";
+-+
+-+            /* Serialise and create a fresh copy of the output to break
+-+               any stale writable file descriptors. Copy through the
+-+               serialisation/deserialisation. TODO: Use copyRecursive here and
+-+               make use of reflinking. */
+-+            auto source = sinkToSource([&](Sink & nextSink) { dumpPath(actualPath, nextSink); });
+-+            restorePath(tmpOutput, *source, settings.fsyncStorePaths);
+-+            /* This makes it slightly harder to make sense of the control flow. The rule
+-+               of thumb is that actualPath points to the current location of the stuff
+-+               that we'll end up registering. */
+-+            actualPath = std::move(tmpOutput);
+-+        };
+-+
+-         ValidPathInfo newInfo = std::visit(
+-             overloaded{
+- 
+-@@ -1742,14 +1768,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+- 
+-                 [&](const DerivationOutput::CAFixed & dof) {
+-                     auto & wanted = dof.ca.hash;
+--
+--                    // Replace the output by a fresh copy of itself to make sure
+--                    // that there's no stale file descriptor pointing to it
+--                    Path tmpOutput = actualPath + ".tmp";
+--                    copyFile(std::filesystem::path(actualPath), std::filesystem::path(tmpOutput), true);
+--
+--                    std::filesystem::rename(tmpOutput, actualPath);
+--
+-+                    moveOutputToTempDir();
+-                     auto newInfo0 = newInfoFromCA(
+-                         DerivationOutput::CAFloating{
+-                             .method = dof.ca.method,
+-@@ -1790,6 +1809,7 @@ SingleDrvOutputs DerivationBuilderImpl::registerOutputs()
+-                 },
+- 
+-                 [&](const DerivationOutput::Impure & doi) {
+-+                    moveOutputToTempDir();
+-                     return newInfoFromCA(
+-                         DerivationOutput::CAFloating{
+-                             .method = doi.method,
