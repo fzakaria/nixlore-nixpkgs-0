@@ -1,15 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiocomelit: 2.0.0 -> 2.0.1
-Date: Tue, 07 Apr 2026 06:15:45 +0000
-Message-ID: <500793.closed.1775542545@nixpkgs.nixlore.dev>
-In-Reply-To: <500793@nixpkgs.nixlore.dev>
-References: <500793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
+Date: Tue, 07 Apr 2026 06:58:30 +0000
+Message-ID: <500971.rc3043344018@nixpkgs.nixlore.dev>
+In-Reply-To: <500971.rc3041531160@nixpkgs.nixlore.dev>
+References: <500971@nixpkgs.nixlore.dev> <500971.rc3041531160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500793
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#discussion_r3043344018
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix-required-mounts/nix_required_mounts.py
+> @@ -0,0 +1,321 @@
+> [...]
+> +        out.append(p)
+> +
+> +    return out
+> +
+> +
+> +def discover_reachable_paths(
+> +    inputs: Iterable[PathString], follow_symlinks: bool
+> +) -> list[PathString]:
+
+ok.
