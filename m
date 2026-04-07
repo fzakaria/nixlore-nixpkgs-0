@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: add missing hash for x86_64-linux GPU
-Date: Tue, 07 Apr 2026 10:50:01 +0000
-Message-ID: <507520.merged.1775559001@nixpkgs.nixlore.dev>
-In-Reply-To: <507520@nixpkgs.nixlore.dev>
-References: <507520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.11.0 -> 0.11.1
+Date: Tue, 07 Apr 2026 10:57:10 +0000
+Message-ID: <507462.r4067560439@nixpkgs.nixlore.dev>
+In-Reply-To: <507462@nixpkgs.nixlore.dev>
+References: <507462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507520
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507462#pullrequestreview-4067560439
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47eec4c404a452b59fd959da32111d5c95af657e.
+Approved.
+
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
