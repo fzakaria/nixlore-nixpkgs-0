@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.3 -> 1.29.4
-Date: Tue, 07 Apr 2026 08:44:48 +0000
-Message-ID: <507509.merged.1775551488@nixpkgs.nixlore.dev>
-In-Reply-To: <507509@nixpkgs.nixlore.dev>
-References: <507509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.5 -> 0.12.6
+Date: Tue, 07 Apr 2026 08:45:11 +0000
+Message-ID: <507250.merged.1775551511@nixpkgs.nixlore.dev>
+In-Reply-To: <507250@nixpkgs.nixlore.dev>
+References: <507250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507250
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4c77b48357db1875aff804716daf0e6d33935548.
+Merged into master as 7109126b640f6e533d769f9612054523c7ee22cb.
