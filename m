@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-02-14 -> 0-unstable-2026-04-04
-Date: Tue, 07 Apr 2026 08:39:49 +0000
-Message-ID: <506687.c4197674636@nixpkgs.nixlore.dev>
-In-Reply-To: <506687@nixpkgs.nixlore.dev>
-References: <506687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: 6.0.0 -> 6.1.0
+Date: Tue, 07 Apr 2026 10:21:37 +0000
+Message-ID: <506772.c4198275007@nixpkgs.nixlore.dev>
+In-Reply-To: <506772@nixpkgs.nixlore.dev>
+References: <506772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506687#issuecomment-4197674636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506772#issuecomment-4198275007
+X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507525
+This should also get the security label, as it includes security fixes.
