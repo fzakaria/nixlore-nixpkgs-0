@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: re-install grub on package change
-Date: Tue, 07 Apr 2026 13:23:14 +0000
-Message-ID: <495788.c4199274427@nixpkgs.nixlore.dev>
-In-Reply-To: <495788@nixpkgs.nixlore.dev>
-References: <495788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.0 -> 2.20.1; heroic-unwrapped.legendary: 0.20.41 -> 0.20.42
+Date: Tue, 07 Apr 2026 15:46:25 +0000
+Message-ID: <495568.c4200323418@nixpkgs.nixlore.dev>
+In-Reply-To: <495568@nixpkgs.nixlore.dev>
+References: <495568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495788#issuecomment-4199274427
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495568#issuecomment-4200323418
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why this PR seems to cause boot issues on my old remote server when upgrading from a commit on March 25. Anyway, reinstalling GRUB using `grub-install` from a rescue system resolved the issue.
+@NixOS/nixpkgs-merge-bot merge
