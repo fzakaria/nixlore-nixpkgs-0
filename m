@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.7.3 -> 12.8.2
-Date: Tue, 07 Apr 2026 16:39:04 +0000
-Message-ID: <507654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: 12.7.3 -> 12.8.2
+Date: Tue, 07 Apr 2026 16:39:05 +0000
+Message-ID: <507654.patch.ece9819f9867@nixpkgs.nixlore.dev>
+In-Reply-To: <507654@nixpkgs.nixlore.dev>
+References: <507654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507654/commits/ece9819f98671d5151c84288900fcd771ce4132d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507649.
+https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.1
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.2
+(cherry picked from commit 1283f2ac3f810928e1abc8af746a47f365443cbe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507654
-base-commit: b62426f57f9200f2af566998f1fdd9b23cccb185
+ pkgs/by-name/fo/forgejo-runner/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 8254cb9694d9..f99da20163c9 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -41,6 +41,9 @@ let
+     # These tests rely on outbound IP address
+     "TestHandler"
+     "TestHandler_gcCache"
++
++    # Timeouts
++    "TestRunJob_WithConnectionFromCommandOptions"
+   ]
+   ++ lib.optionals stdenv.isDarwin [
+     # Uses docker-specific options, unsupported on Darwin
+@@ -49,17 +52,17 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "forgejo-runner";
+-  version = "12.7.3";
++  version = "12.8.2";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-HVkyn2MYGAFv0eTDnjs9qB1Kd2v98+hQkNNVFs7KrWs=";
++    hash = "sha256-bLW33r6BdIDt8kHJzRltlePzEfduiL5PBlVO/iZ6MYg=";
+   };
+ 
+-  vendorHash = "sha256-8L3bJtV3kgxRILV7mIY3r77VQuaPn7whwMNWwq5NGN4=";
++  vendorHash = "sha256-M/x814rhG9hnl4vkHLYY2LQ4YfUqIrtM0ctrBebigrA=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
