@@ -1,58 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fred21O4" <67189813+fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] subversionClient: fix `swig-4.4` build
-Date: Tue, 07 Apr 2026 03:44:45 +0000
-Message-ID: <507470.patch.6bef40495463@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] busybox: don't use hardcoded /sbin/resolvconf
+Date: Tue, 07 Apr 2026 03:44:46 +0000
+Message-ID: <507470.patch.7894aae821d6@nixpkgs.nixlore.dev>
 In-Reply-To: <507470@nixpkgs.nixlore.dev>
 References: <507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/6bef404954630b70426c6e7990f0fdc6fe79546f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/7894aae821d6b9da7e0d651b79cd5e52197afa5b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails as https://hydra.nixos.org/build/326115854:
-
-```
-subversion/bindings/swig/python/svn_client.c:4259:7: error: implicit declaration of function 'SWIG_Python_TypeError'; did you mean 'SWIG_Python_TypeQuery'? [-Wimplicit-function-declaration]
- 4259 |       SWIG_Python_TypeError(SWIG_TypePrettyName(SWIGTYPE_p_apr_pool_t), obj2);
-      |       ^~~~~~~~~~~~~~~~~~~~~
-      |       SWIG_Python_TypeQuery
-```
 ---
- .../version-management/subversion/default.nix      | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/busybox/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 58a84a759c1b..b47618c7e42c 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -9,6 +9,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   apr,
-   aprutil,
-   zlib,
-@@ -81,7 +82,18 @@ let
-       ++ lib.optional perlBindings perl
-       ++ lib.optional saslSupport sasl;
- 
--      patches = [ ./apr-1.patch ] ++ extraPatches;
-+      patches = [
-+        ./apr-1.patch
-+
-+        # swig-4.4 support:
-+        #   https://lists.apache.org/thread/7rtyfcmg737bnmnrwf6bjmlxx4wpq2og
-+        (fetchpatch {
-+          name = "swig-4.4.patch";
-+          url = "https://github.com/apache/subversion/commit/bf72420e86059a894fa3aacbbd6e3bee9286e46e.patch";
-+          hash = "sha256-0X9y/0qDDctKo1vu86pKu3k79zIqhOhQU9rvyG4v6jg=";
-+        })
-+      ]
-+      ++ extraPatches;
- 
-       # remove vendored swig-3 files as these will shadow the swig provided
-       # ones and result in compile errors
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 677b884d1c6d..4155f345bc7e 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -167,6 +167,7 @@ stdenv.mkDerivation rec {
+     1 a busybox() { '$out'/bin/busybox "$@"; }\
+     logger() { '$out'/bin/logger "$@"; }\
+     ' ${debianDispatcherScript} > ${outDispatchPath}
++    sed -i 's|/sbin/resolvconf|"$(busybox which resolvconf)"|g' ${outDispatchPath}
+     chmod 555 ${outDispatchPath}
+     HOST_PATH=$out/bin patchShebangs --host ${outDispatchPath}
+   '';
