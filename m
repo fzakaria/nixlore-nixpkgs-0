@@ -1,10 +1,12 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel: 20260122 -> 20260322
-Date: Tue, 07 Apr 2026 10:16:09 +0000
-Message-ID: <507559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel: 20260122 -> 20260322
+Date: Tue, 07 Apr 2026 10:16:10 +0000
+Message-ID: <507559.patch.3f321a8eae65@nixpkgs.nixlore.dev>
+In-Reply-To: <507559@nixpkgs.nixlore.dev>
+References: <507559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507559/commits/3f321a8eae65b38925ef137e17e39ddf890d7042
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,25 @@ Content-Transfer-Encoding: 8bit
 Diff: https://cgit.git.savannah.gnu.org/cgit/parallel.git/diff/?id=20260322&id2=20260122
 Changelog: https://savannah.gnu.org/news/?id=10856
 Changelog: https://savannah.gnu.org/news/?id=10874
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507559
-base-commit: 92011722eeb6d9285866de9e237256e9ea84058b
+ pkgs/by-name/pa/parallel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
+index 900b035c5428..2ca95585973c 100644
+--- a/pkgs/by-name/pa/parallel/package.nix
++++ b/pkgs/by-name/pa/parallel/package.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "parallel";
+-  version = "20260122";
++  version = "20260322";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-gx944B8/KKwkQeZrEBcVYscaAwA1OJOqBbvCd/E8xZY=";
++    hash = "sha256-dkaA6TL00NIc8DKb2fnu1lmJXeFoNgAfZJFTO4Ir7+A=";
+   };
+ 
+   outputs = [
