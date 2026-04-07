@@ -1,30 +1,28 @@
-From: "Reputable2772" <Reputable2772@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redact: update version to 0.21.18 & fix passthru.updateScript
-Date: Tue, 07 Apr 2026 17:01:34 +0000
-Message-ID: <507657.c4200826587@nixpkgs.nixlore.dev>
-In-Reply-To: <507657@nixpkgs.nixlore.dev>
-References: <507657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfreebuds: 0.17.1 -> 0.17.3
+Date: Tue, 07 Apr 2026 17:02:02 +0000
+Message-ID: <507658.c4200828978@nixpkgs.nixlore.dev>
+In-Reply-To: <507658@nixpkgs.nixlore.dev>
+References: <507658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507657#issuecomment-4200826587
-X-GitHub-Login: Reputable2772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507658#issuecomment-4200828978
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 507657`
-Commit: [`f5942ae4a81ffc831543a9261b8f6029d80c2668`](https://github.com/NixOS/nixpkgs/commit/f5942ae4a81ffc831543a9261b8f6029d80c2668) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5942ae4a81ffc831543a9261b8f6029d80c2668..pull/507657/head))
-Merge: [`3774d84aeb05eb833f494feee3e006c44cfa6591`](https://github.com/NixOS/nixpkgs/commit/3774d84aeb05eb833f494feee3e006c44cfa6591)
-
-Logs: https://github.com/Reputable2772/nixpkgs-review-gha/actions/runs/24093409157
+Command: `nixpkgs-review pr 507658`
+Commit: `84d742bba87bebba71d5fe0a50bec4071ad635ec`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- redact
+- openfreebuds
+- openfreebuds.dist
