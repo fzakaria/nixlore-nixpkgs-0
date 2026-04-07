@@ -1,17 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeroclaw: 0.5.1 -> 0.6.5
-Date: Tue, 07 Apr 2026 15:56:27 +0000
-Message-ID: <504655.c4200389818@nixpkgs.nixlore.dev>
-In-Reply-To: <504655@nixpkgs.nixlore.dev>
-References: <504655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sone: init at 0.14.1
+Date: Tue, 07 Apr 2026 16:33:43 +0000
+Message-ID: <504965.c4200655422@nixpkgs.nixlore.dev>
+In-Reply-To: <504965@nixpkgs.nixlore.dev>
+References: <504965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504655#issuecomment-4200389818
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504965#issuecomment-4200655422
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Greetings yall, I'm here just to say that [v0.6.8](https://github.com/zeroclaw-labs/zeroclaw/releases/tag/v0.6.8) is out. 👋
+## `nixpkgs-review` result
 
-I have it locally, will push now. I didn't have time to test it with the module yet though. I have experience with the postPatch hook in the current packate where with the new version this didn't built with the webserver.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504965`
+Commit: `bf2329ea02728323866a1f59dcbe5edabd5a1c14`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sone
