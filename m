@@ -1,53 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 18.0.0 -> 19.0.0
-Date: Tue, 07 Apr 2026 09:00:31 +0000
-Message-ID: <507536.patch.41f07cc6dd31@nixpkgs.nixlore.dev>
-In-Reply-To: <507536@nixpkgs.nixlore.dev>
-References: <507536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.4 -> 1.29.6
+Date: Tue, 07 Apr 2026 09:02:06 +0000
+Message-ID: <507530.c4197795990@nixpkgs.nixlore.dev>
+In-Reply-To: <507530@nixpkgs.nixlore.dev>
+References: <507530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507536/commits/41f07cc6dd31afe3e1fb94e8a0181a64330783f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507530#issuecomment-4197795990
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 28f3d73dca03..4a79efdfe70f 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -15,7 +15,7 @@
-   withUi ? true,
-   buildFeatures ?
-     # enable all features except self_update by default
--    # https://github.com/dathere/qsv/blob/18.0.0/Cargo.toml#L370
-+    # https://github.com/dathere/qsv/blob/19.0.0/Cargo.toml#L370
-     [
-       "apply"
-       "feature_capable"
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "18.0.0";
-+  version = "19.0.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-2S10BYLSB2pLMX5kiLv1v4naSwFL66rl7NPzBGrz9Rg=";
-+    hash = "sha256-/v1dP+9YIhIbqpOYCOseMZLNCpqz/FzVs6gynjlH53k=";
-   };
- 
--  cargoHash = "sha256-IdzTG3L3bzOMrmQls1mTsPQYp3hHThZ5l968fH+4Q5s=";
-+  cargoHash = "sha256-oswPJRzbvVnhrDLQQceKwgJ3Klza1G6dT4eQvpAy+8Y=";
- 
-   buildInputs = [
-     file
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507530 --package mailpit --package mailpit.passthru.tests`
+Commit: [`e839b0a592913a6fa548437b0dc7e38e69bf1031`](https://github.com/NixOS/nixpkgs/commit/e839b0a592913a6fa548437b0dc7e38e69bf1031) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e839b0a592913a6fa548437b0dc7e38e69bf1031..pull/507530/head))
+Merge: [`8385f776003589dfd55d58eee8880aefb012f70a`](https://github.com/NixOS/nixpkgs/commit/8385f776003589dfd55d58eee8880aefb012f70a)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/24072721132
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.passthru.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.passthru.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
