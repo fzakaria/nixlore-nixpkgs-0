@@ -1,13 +1,13 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutterPackages: refactor
-Date: Tue, 07 Apr 2026 22:47:45 +0000
-Message-ID: <500309.rc3048274104@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 22:49:39 +0000
+Message-ID: <500309.rc3048279305@nixpkgs.nixlore.dev>
 In-Reply-To: <500309.rc3047788286@nixpkgs.nixlore.dev>
 References: <500309@nixpkgs.nixlore.dev> <500309.rc3047788286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500309#discussion_r3048274104
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500309#discussion_r3048279305
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +      url = "https://chromium.googlesource.com/chromium/tools/depot_tools.git";
 > +      rev = "a0e694f18f15b364d2f9c23c4dde396bfc973fd1";
 
-I don't understand what commit id refers to? The rev here refers to the latest commit at that time.
+If you do
+
+```
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+cd depot_tools
+git checkout a0e694f18f15b364d2f9c23c4dde396bfc973fd1
+```
+
+It will error with
+
+```
+fatal: Cannot switch branch to a non-commit 'a0e694f18f15b364d2f9c23c4dde396bfc973fd1'
+```
