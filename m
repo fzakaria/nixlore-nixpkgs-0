@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: add section on renaming packages
-Date: Tue, 07 Apr 2026 10:33:27 +0000
-Message-ID: <506335.r4067421272@nixpkgs.nixlore.dev>
-In-Reply-To: <506335@nixpkgs.nixlore.dev>
-References: <506335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
+Date: Tue, 07 Apr 2026 10:59:01 +0000
+Message-ID: <506201.c4198472899@nixpkgs.nixlore.dev>
+In-Reply-To: <506201@nixpkgs.nixlore.dev>
+References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506335#pullrequestreview-4067421272
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#issuecomment-4198472899
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally looks good, left some suggestions
+That should hopefully fix that bug
