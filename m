@@ -1,15 +1,15 @@
-From: "daschinmoy21" <daschinmoy21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: unpin buildGo125Module
-Date: Tue, 07 Apr 2026 21:05:14 +0000
-Message-ID: <507647.c4202202348@nixpkgs.nixlore.dev>
-In-Reply-To: <507647@nixpkgs.nixlore.dev>
-References: <507647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: guard all cross-module dependencies
+Date: Tue, 07 Apr 2026 21:06:07 +0000
+Message-ID: <507727.closed.1775595967@nixpkgs.nixlore.dev>
+In-Reply-To: <507727@nixpkgs.nixlore.dev>
+References: <507727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507647#issuecomment-4202202348
-X-GitHub-Login: daschinmoy21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry messed up while pushing. Should be updated now.
+Closed without merging.
