@@ -1,40 +1,30 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
-Date: Tue, 07 Apr 2026 00:01:04 +0000
-Message-ID: <507371.c4195654043@nixpkgs.nixlore.dev>
-In-Reply-To: <507371@nixpkgs.nixlore.dev>
-References: <507371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.smbprotocol: 1.16.0 -> 1.16.1
+Date: Tue, 07 Apr 2026 00:02:12 +0000
+Message-ID: <507409.c4195657242@nixpkgs.nixlore.dev>
+In-Reply-To: <507409@nixpkgs.nixlore.dev>
+References: <507409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4195654043
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507409#issuecomment-4195657242
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What happens if `JAVA_HOME` is an older version of Java, say java 8? Older than antlr was compiled with? I'd almost encourage users to override the `jre` given with their later one, if that works. Does the following work for your use case?
-> > ```nix
-> > antlr.override {
-> >     jre = jre25;
-> > }
-> > ```
-> > 
-> > 
-> >     
-> >       
-> >     
-> > 
-> >       
-> >     
-> > 
-> >     
-> >   
-> > I'm honestly just hesitant to make some script rely on the local environment for it to run, it just seems wrong in nixpkgs.
-> 
-> a valid point, this is why antlr is compiled against java 8, which was released 12 years ago and is the oldest jdk available in nixpkgs.
-> 
-> my inspiration here was the maven package, which also respects the user's $JAVA_HOME.
-> 
-> https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ma/maven/package.nix#L30
+## `nixpkgs-review` result
 
-If this is so, then we literally do not have a jre version in nixpkgs that would not run antlr. If you can also apply the changes to `antlr` 3.4 and 3.5 that would be great! Otherwise, everything looks good to me. I'd like testing to ensure that even with jre8/jdk8 as the java_home on a system, that antlr runs sucessfully, if possible?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507409`
+Commit: `8de83745eff26c8e74ed80a8781c01cbca5eef5c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.smbprotocol
+- python313Packages.smbprotocol.dist
+- python314Packages.smbprotocol
+- python314Packages.smbprotocol.dist
