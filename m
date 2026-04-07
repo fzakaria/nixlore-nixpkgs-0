@@ -1,29 +1,17 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
-Date: Tue, 07 Apr 2026 03:44:56 +0000
-Message-ID: <498106.rc3042751051@nixpkgs.nixlore.dev>
-In-Reply-To: <498106.rc2973212407@nixpkgs.nixlore.dev>
-References: <498106@nixpkgs.nixlore.dev> <498106.rc2973212407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demucs-rs: init at 0.3.4
+Date: Tue, 07 Apr 2026 09:26:21 +0000
+Message-ID: <498241.c4197932642@nixpkgs.nixlore.dev>
+In-Reply-To: <498241@nixpkgs.nixlore.dev>
+References: <498241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#discussion_r3042751051
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498241#issuecomment-4197932642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cargo-tauri.hook
-> +    clang
-> +    makeWrapper
-> +    nodejs
-> +    npmHooks.npmConfigHook
-> +    pkg-config
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-~~Shouldnt `glib` go in `buildInputs`?~~
-
-nvm was missing context
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6699
