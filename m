@@ -1,54 +1,51 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] nixos: allow core modules to be evaluated more independently: optionalAttrs
-Date: Tue, 07 Apr 2026 19:24:11 +0000
-Message-ID: <507695@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] nixos/locale: optionalAttrs for services.geoclue2 config set
+Date: Tue, 07 Apr 2026 19:24:12 +0000
+Message-ID: <507695.patch.c2c766226574@nixpkgs.nixlore.dev>
+In-Reply-To: <507695@nixpkgs.nixlore.dev>
+References: <507695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/c2c7662265748712407b5d57fb43fd99b21e8b72
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second part of https://github.com/NixOS/nixpkgs/pull/507676.
-
-uses `optionalAttrs` in order to keep references for options defined outside the given module optional in core moduels.
-
-This is deliberately kept simple and boring in the hopes of making reviews easier and minimizing risk.
-
-It's another small step towards evaluating NixOS from a potentially much smaller set of modules. (see https://github.com/NixOS/nixpkgs/pull/507740)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+locale.nix sets services.geoclue2.enable which is defined in
+services/desktops/geoclue2.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507695
-base-commit: 911e567ddab4fea15bddeeb9aa6fe952914b5613
+ nixos/modules/config/locale.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/locale.nix b/nixos/modules/config/locale.nix
+index a3a8dfab7b25..6906c9d3b9bf 100644
+--- a/nixos/modules/config/locale.nix
++++ b/nixos/modules/config/locale.nix
+@@ -1,6 +1,7 @@
+ {
+   config,
+   lib,
++  options,
+   pkgs,
+   ...
+ }:
+@@ -81,8 +82,6 @@ in
+ 
+     environment.sessionVariables.TZDIR = "/etc/zoneinfo";
+ 
+-    services.geoclue2.enable = lib.mkIf (lcfg.provider == "geoclue2") true;
+-
+     # This way services are restarted when tzdata changes.
+     systemd.globalEnvironment.TZDIR = tzdir;
+ 
+@@ -102,6 +101,9 @@ in
+         LOCAL
+       '';
+     };
++  }
++  // lib.optionalAttrs (options ? services.geoclue2) {
++    services.geoclue2.enable = lib.mkIf (lcfg.provider == "geoclue2") true;
+   };
+ 
+ }
