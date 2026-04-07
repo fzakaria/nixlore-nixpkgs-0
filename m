@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfreebuds: 0.17.1 -> 0.17.3
-Date: Tue, 07 Apr 2026 16:53:49 +0000
-Message-ID: <507658.patch.84d742bba87b@nixpkgs.nixlore.dev>
-In-Reply-To: <507658@nixpkgs.nixlore.dev>
-References: <507658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django_6: 6.0.3 -> 6.0.4
+Date: Tue, 07 Apr 2026 17:00:42 +0000
+Message-ID: <507659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507658/commits/84d742bba87bebba71d5fe0a50bec4071ad635ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507659
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfreebuds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://docs.djangoproject.com/en/6.0/releases/6.0.4/ https://www.djangoproject.com/weblog/2026/apr/07/security-releases/
 
-diff --git a/pkgs/by-name/op/openfreebuds/package.nix b/pkgs/by-name/op/openfreebuds/package.nix
-index 62ccf9cc3123..b0f5c07e8b77 100644
---- a/pkgs/by-name/op/openfreebuds/package.nix
-+++ b/pkgs/by-name/op/openfreebuds/package.nix
-@@ -8,13 +8,13 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "openfreebuds";
--  version = "0.17.1";
-+  version = "0.17.3";
- 
-   src = fetchFromGitHub {
-     owner = "melianmiko";
-     repo = "OpenFreebuds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y89BTKk14P/2kkYo63i9HgAdenzCVVnNArDsTmo4bPU=";
-+    hash = "sha256-3DTSoVnHYB8GjKw0G8O3hlkOdQmDxe6B2O7h6LT1+jg=";
-   };
- 
-   pyproject = true;
+Fixes: CVE-2026-3902, CVE-2026-4277, CVE-2026-4292, CVE-2026-33033,
+       CVE-2026-33034
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507659
+base-commit: dfd9566f82a6e1d55c30f861879186440614696e
