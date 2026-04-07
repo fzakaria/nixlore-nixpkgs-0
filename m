@@ -1,55 +1,50 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kuma-dp: migrate to by-name, preserve override behavior
-Date: Tue, 07 Apr 2026 14:48:40 +0000
-Message-ID: <507629.patch.910f5141a594@nixpkgs.nixlore.dev>
-In-Reply-To: <507629@nixpkgs.nixlore.dev>
-References: <507629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rfc-reader: init at 0.11.2
+Date: Tue, 07 Apr 2026 14:52:59 +0000
+Message-ID: <507630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507629/commits/910f5141a5947e4c71cec6269666ccf57f2f526d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507630
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kuma-dp/package.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix     |  5 -----
- 2 files changed, 13 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/ku/kuma-dp/package.nix
+Added `rfc-reader`
 
-diff --git a/pkgs/by-name/ku/kuma-dp/package.nix b/pkgs/by-name/ku/kuma-dp/package.nix
-new file mode 100644
-index 000000000000..fc21766a6aff
---- /dev/null
-+++ b/pkgs/by-name/ku/kuma-dp/package.nix
-@@ -0,0 +1,13 @@
-+{
-+  kuma,
-+  ...
-+}@args:
-+
-+kuma.override (
-+  {
-+    pname = "kuma-dp";
-+    isFull = false;
-+    components = [ "kuma-dp" ];
-+  }
-+  // removeAttrs args [ "kuma" ]
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df7b4e6de963..ce47db94f8a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9605,11 +9605,6 @@ with pkgs;
-   linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
-   linkerd_stable = linkerd;
- 
--  kuma-dp = callPackage ../applications/networking/cluster/kuma {
--    components = [ "kuma-dp" ];
--    pname = "kuma-dp";
--  };
--
-   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
- 
-   wrapHelm = callPackage ../applications/networking/cluster/helm/wrapper.nix { };
+Release: https://github.com/ozan2003/rfc_reader/releases/tag/v0.11.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507630
+base-commit: 6a127052205c80714baa70a4af4ed0e71c52acca
