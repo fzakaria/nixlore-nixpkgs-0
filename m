@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 8.2.1 -> 8.2.3
-Date: Tue, 07 Apr 2026 23:18:33 +0000
-Message-ID: <507690.r4071855937@nixpkgs.nixlore.dev>
-In-Reply-To: <507690@nixpkgs.nixlore.dev>
-References: <507690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 146.0.7680.177 -> 147.0.7727.55
+Date: Tue, 07 Apr 2026 23:19:38 +0000
+Message-ID: <507752.c4202763354@nixpkgs.nixlore.dev>
+In-Reply-To: <507752@nixpkgs.nixlore.dev>
+References: <507752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507690#pullrequestreview-4071855937
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507752#issuecomment-4202763354
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! I've tested on x86_64-linux, and will merge once it builds on Mac.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Adding security and backport tags: they have a habit of not marking security updates as such for a day or two.
