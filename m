@@ -1,119 +1,48 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twinejs: init at 2.11.1
-Date: Tue, 07 Apr 2026 04:41:30 +0000
-Message-ID: <507480.patch.a79197591129@nixpkgs.nixlore.dev>
-In-Reply-To: <507480@nixpkgs.nixlore.dev>
-References: <507480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.stanza: 1.11.0 -> 1.11.1; python3Packages.udtools: init at 0.2.7; python3Packages.udapi: init at 0.5.2
+Date: Tue, 07 Apr 2026 04:42:26 +0000
+Message-ID: <507478.c4196500204@nixpkgs.nixlore.dev>
+In-Reply-To: <507478@nixpkgs.nixlore.dev>
+References: <507478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507480/commits/a791975911293a148495ab92f2adc573fdc247dc
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507478#issuecomment-4196500204
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twinejs/package.nix | 94 +++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/tw/twinejs/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tw/twinejs/package.nix b/pkgs/by-name/tw/twinejs/package.nix
-new file mode 100644
-index 000000000000..fb0a3fdb9461
---- /dev/null
-+++ b/pkgs/by-name/tw/twinejs/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenv,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron,
-+  jq,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  desktopToDarwinBundle,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "twine";
-+  version = "2.11.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "klembot";
-+    repo = "twinejs";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+y25XxTRxmCKjNL74Wb3hgAkw8yQNznYNzTuDL3uIvg=";
-+  };
-+
-+  npmDepsHash = "sha256-9gMdbFibt6RwMxEsBAQE7nM0rfE7PqgUxTs87+g0Ok8=";
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
-+
-+  nativeBuildInputs = [
-+    jq
-+    makeWrapper
-+    copyDesktopItems
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    npm run build:web
-+    npm run build:electron-main
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    files="$(node -e 'process.stdout.write(require("./electron-builder.config.js").files.join(" "))')"
-+    packageJson="$(jq -s '.[0] * .[1]' package.json <(node -e 'process.stdout.write(JSON.stringify(require("./electron-builder.config.js").extraMetadata))'))"
-+
-+    # so that dev dependencies will not be installed
-+    npm prune --production
-+
-+    phome="$out/lib/node_modules/$(jq -r .name package.json)"
-+    mkdir -p "$phome"
-+    tar -cf - --wildcards $files | tar -C "$phome" -xf -
-+    echo "$packageJson" > "$phome/package.json"
-+
-+    makeWrapper ${lib.getExe electron} $out/bin/twine \
-+      --add-flags "$phome" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-+      --set ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --inherit-argv0
-+
-+    install -Dm644 icons/app-pwa.svg $out/share/icons/hicolor/scalable/apps/twine.svg
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "twine";
-+      desktopName = "Twine";
-+      comment = finalAttrs.meta.description;
-+      exec = "twine %U";
-+      icon = "twine";
-+      categories = [ "Development" ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open-source tool for telling interactive, nonlinear stories";
-+    homepage = "https://twinery.org";
-+    changelog = "https://github.com/klembot/twinejs/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ulysseszhan ];
-+    platforms = electron.meta.platforms;
-+    mainProgram = "twine";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507478`
+Commit: `75b99e9e2a5e8ce4c7dceb310817e55536744bbf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.udapi
+- python313Packages.udapi.dist
+- python313Packages.udtools
+- python313Packages.udtools.dist
+- python314Packages.stanza
+- python314Packages.stanza.dist
+- python314Packages.udapi
+- python314Packages.udapi.dist
+- python314Packages.udtools
+- python314Packages.udtools.dist
