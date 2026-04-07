@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arnis: init at 2.6.0
-Date: Tue, 07 Apr 2026 22:33:36 +0000
-Message-ID: <505157.c4202602062@nixpkgs.nixlore.dev>
-In-Reply-To: <505157@nixpkgs.nixlore.dev>
-References: <505157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.2.0106 -> 9.2.0272
+Date: Tue, 07 Apr 2026 22:37:47 +0000
+Message-ID: <505178.c4202619056@nixpkgs.nixlore.dev>
+In-Reply-To: <505178@nixpkgs.nixlore.dev>
+References: <505178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505157#issuecomment-4202602062
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505178#issuecomment-4202619056
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505157`
-Commit: `8138e69f7f379ac3c8fca11014161f09b27d5cda`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arnis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arnis
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- arnis
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- arnis
+Hi, shouldn't this be backported to 25.11 or am I missing something?
