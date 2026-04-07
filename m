@@ -1,45 +1,15 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailspin: 5.5.0 -> 6.0.0
-Date: Tue, 07 Apr 2026 04:48:49 +0000
-Message-ID: <507482.patch.bc80cfd7800e@nixpkgs.nixlore.dev>
-In-Reply-To: <507482@nixpkgs.nixlore.dev>
-References: <507482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guestfs-tools: 1.52.3 -> 1.54.0, add nix+9p based variant
+Date: Tue, 07 Apr 2026 04:49:07 +0000
+Message-ID: <507367.c4196522209@nixpkgs.nixlore.dev>
+In-Reply-To: <507367@nixpkgs.nixlore.dev>
+References: <507367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507482/commits/bc80cfd7800e47aae8b64ce6ee45c094f82202e5
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507367#issuecomment-4196522209
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bensadeh/tailspin/compare/5.5.0...6.0.0
-Changelog: https://github.com/bensadeh/tailspin/blob/6.0.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/by-name/ta/tailspin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tailspin/package.nix b/pkgs/by-name/ta/tailspin/package.nix
-index 40eee21c2f35..7aaa3c536602 100644
---- a/pkgs/by-name/ta/tailspin/package.nix
-+++ b/pkgs/by-name/ta/tailspin/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tailspin";
--  version = "5.5.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "bensadeh";
-     repo = "tailspin";
-     tag = finalAttrs.version;
--    hash = "sha256-coatx8Ud6iLnXvr+/X9hUEe3+0j9jnP5N3+aHQ+eWV8=";
-+    hash = "sha256-4svEASZKztuqlwrfOWRdwzU8uf95pf0AEOlzchMX5Xw=";
-   };
- 
--  cargoHash = "sha256-7N/vkhytkDF2ef0T6RJv8YzCpjzi+hjg061Uz9dyEM0=";
-+  cargoHash = "sha256-g1COvkUdbBzD2ESucLWY7ogzI9yKzHU0GWW8+JdINAo=";
- 
-   postPatch = ''
-     substituteInPlace tests/utils.rs --replace-fail \
+@lukts30 this PR is similar to yours at https://github.com/NixOS/nixpkgs/pull/467947, except it uses 9p to keep the rootfs image small. This way every time you bump nixpkgs you won't end up with a new large image in the nix store. I've tested basic functionality, using various tools from guestfs-tools. I'll fix the CI errors (caused by libguestfs version mismatch warning) and add aarch64 support. Meanwhile can you please review the changes so far?
