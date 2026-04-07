@@ -1,29 +1,17 @@
-From: "abdelq" <abdelq@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: 0.30.7 -> 0.30.8 using Qt6
-Date: Tue, 07 Apr 2026 02:46:09 +0000
-Message-ID: <506841.c4196155961@nixpkgs.nixlore.dev>
-In-Reply-To: <506841@nixpkgs.nixlore.dev>
-References: <506841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] freshrss: fix CVE-2025-62166
+Date: Tue, 07 Apr 2026 02:53:54 +0000
+Message-ID: <506917.r4065506505@nixpkgs.nixlore.dev>
+In-Reply-To: <506917@nixpkgs.nixlore.dev>
+References: <506917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506841#issuecomment-4196155961
-X-GitHub-Login: abdelq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506917#pullrequestreview-4065506505
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506841`
-Commit: `3581c4d48308edec6df468c90b414752e9315eda`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- klayout
-- librelane
-- librelane.dist
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
