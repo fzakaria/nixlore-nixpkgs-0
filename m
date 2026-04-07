@@ -1,35 +1,72 @@
 From: "Samuel Bozeman" <sbozeman@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add SamuelBozeman
-Date: Tue, 07 Apr 2026 16:38:24 +0000
-Message-ID: <507653.patch.ca61d6ab1983@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wordreaper: init at 2.3.1
+Date: Tue, 07 Apr 2026 16:38:25 +0000
+Message-ID: <507653.patch.56c0ca3eb4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <507653@nixpkgs.nixlore.dev>
 References: <507653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507653/commits/ca61d6ab198366fb1f8d97edff046480562c77d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507653/commits/56c0ca3eb4e1d6723a4f6299a46f172d8bfcbc12
 X-GitHub-Login: SamuelBozeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wo/wordreaper/package.nix | 47 ++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/wo/wordreaper/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 25a9eb1f0272..4ed62431d75e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24008,6 +24008,12 @@
-     githubId = 226872;
-     name = "Samuel Ainsworth";
-   };
-+  SamuelBozeman = {
-+    email = "sbozeman@proton.me";
-+    github = "SamuelBozeman";
-+    githubId = 110150973;
-+    name = "Samuel Bozeman";
+diff --git a/pkgs/by-name/wo/wordreaper/package.nix b/pkgs/by-name/wo/wordreaper/package.nix
+new file mode 100644
+index 000000000000..e745d842e07c
+--- /dev/null
++++ b/pkgs/by-name/wo/wordreaper/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonPackage (finalAttrs: {
++  pname = "wordreaper";
++  version = "2.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Nemorous";
++    repo = "wordreaper";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-pZpKL2FHnbuYCMkaVYqo3SuIUvbepgE39byYHcbPo3M=";
 +  };
-   samuelefacenda = {
-     name = "Samuele Facenda";
-     email = "samuele.facenda@gmail.com";
++
++  build-system = with python3Packages; [
++    setuptools
++    wheel
++  ];
++
++  dependencies = with python3Packages; [
++    colorama
++    beautifulsoup4
++    requests
++    tqdm
++    psutil
++    wordninja
++  ];
++
++  doCheck = false; # upstream has no tests
++
++  postInstall = ''
++    chmod +x $out/${python3Packages.python.sitePackages}/word_reaper/bin/*.bin
++  '';
++
++  meta = {
++    description = "Scrape targeted wordlists for password cracking using CSS selectors";
++    homepage = "https://github.com/Nemorous/wordreaper";
++    changelog = "https://github.com/Nemorous/wordreaper/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.SamuelBozeman ];
++    mainProgram = "wordreaper";
++  };
++})
