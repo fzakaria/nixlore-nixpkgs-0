@@ -1,38 +1,47 @@
-From: "daschinmoy21" <daschinmoy21@users.noreply.github.com>
+From: "daschinmoy21" <daschinmoyy21@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] retroshare: fix build with gcc 14 and newer cmake
-Date: Tue, 07 Apr 2026 14:27:20 +0000
-Message-ID: <507625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] retroshare: fix build
+Date: Tue, 07 Apr 2026 14:27:21 +0000
+Message-ID: <507625.patch.256cdc7c521f@nixpkgs.nixlore.dev>
+In-Reply-To: <507625@nixpkgs.nixlore.dev>
+References: <507625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507625/commits/256cdc7c521f014f2ad28a708d7a646cc608fcc8
 X-GitHub-Login: daschinmoy21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #507584
-### Cause
-Starting with GCC 14, the C compiler implicitly defaults to `-std=c23`, making `bool` a reserved language keyword. The `openpgpsdk` submodule in `retroshare` historically used `bool` as a variable name, which triggered build failures during `packet-print.c` and `packet-parse.c` compilation.
-
-Furthermore, once past the GCC 14 issues, the build failed configuring the `udp-discovery-cpp` submodule because its `CMakeLists.txt` strictly requested CMake `2.8`. Modern CMake in Nixpkgs dropped compatibility for `< 3.5`, resulting in configuration failures.
-
-### Changes
-- Rename `bool` variables in openpgpsdk to `bool_val` to resolve
-  GCC 14 / C23 keyword compilation errors (Fixes #507584)
-- Bump minimum required CMake version in udp-discovery-cpp from
-  2.8 to 3.5 to fix configuration errors with newer CMake versions
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-
-- Tested, as applicable:
-ran ```nix-build -A retroshare``` which builds successfully on NixOS 26.05.
-- [x] Tested basic functionality of  binary in `./result/bin/`
-
-Maintainer ping for review/testing: @Stekke
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507625
-base-commit: 06a58900d1ad661b03b4371cae1a890365295b01
+ .../networking/p2p/retroshare/default.nix      | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
+index 272a1a78a381..1fd659c48e69 100644
+--- a/pkgs/applications/networking/p2p/retroshare/default.nix
++++ b/pkgs/applications/networking/p2p/retroshare/default.nix
+@@ -88,6 +88,24 @@ stdenv.mkDerivation rec {
+       --replace-fail \
+         "LIBSAM3_MAKE_PARAMS =" \
+         "LIBSAM3_MAKE_PARAMS = CC=$CC AR=$AR"
++
++    # openpgpsdk uses 'bool' as a variable name, which became a C23 keyword.
++    # Rename it to avoid compile errors with GCC 14+ which defaults to c23.
++    substituteInPlace openpgpsdk/src/openpgpsdk/packet-print.c \
++      --replace-fail \
++        "static void print_boolean(const char *name, unsigned char bool)" \
++        "static void print_boolean(const char *name, unsigned char bool_val)" \
++      --replace-fail "    if(bool)" "    if(bool_val)"
++    # The C source inconsistently uses 'limited_read (bool,' (with a space) on line 1600
++    substituteInPlace openpgpsdk/src/openpgpsdk/packet-parse.c \
++      --replace-fail "unsigned char bool[1]=" 'unsigned char bool_val[1]=' \
++      --replace-fail "limited_read(bool," "limited_read(bool_val," \
++      --replace-fail "limited_read (bool," "limited_read (bool_val," \
++      --replace-fail "!!bool[0]" "!!bool_val[0]"
++
++    # Update cmake version for supportlibs to fix build with newer cmake
++    substituteInPlace supportlibs/udp-discovery-cpp/CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.5)"
+   '';
+ 
+   postInstall = ''
