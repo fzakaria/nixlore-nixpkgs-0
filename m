@@ -1,48 +1,34 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.stanza: 1.11.0 -> 1.11.1; python3Packages.udtools: init at 0.2.7; python3Packages.udapi: init at 0.5.2
-Date: Tue, 07 Apr 2026 04:42:26 +0000
-Message-ID: <507478.c4196500204@nixpkgs.nixlore.dev>
-In-Reply-To: <507478@nixpkgs.nixlore.dev>
-References: <507478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guestfs-tools: 1.52.3 -> 1.54.0, add nix+9p based variant
+Date: Tue, 07 Apr 2026 04:42:35 +0000
+Message-ID: <507367.c4196500660@nixpkgs.nixlore.dev>
+In-Reply-To: <507367@nixpkgs.nixlore.dev>
+References: <507367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507478#issuecomment-4196500204
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507367#issuecomment-4196500660
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+--------- Impacted packages on 'x86_64-linux' ---------
+3 packages added:
+guestfs-tools-nix (init at 1.54.0) libguestfs-with-appliance-nix (init at 1.58.1) libguestfs-appliance-nix (init at 1.58.1)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+8 packages updated:
+diffoscope guestfs-tools (1.52.3 → 1.54.0) python313Packages.guestfs (1.56.2 → 1.58.1) libguestfs (1.56.2 → 1.58.1) python314Packages.guestfs (1.56.2 → 1.58.1) libguestfs-with-appliance (1.56.2 → 1.58.1) vagrant virt-v2v
 
-Command: `nixpkgs-review pr 507478`
-Commit: `75b99e9e2a5e8ce4c7dceb310817e55536744bbf`
+evaluation warning: libguestfs has a different version than libguestfs-appliance (1.58.1 > 1.56.0), runtime errors may occur!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.argostranslate
-- python313Packages.argostranslate.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.stanza
-- python313Packages.stanza.dist
-- python313Packages.translatehtml
-- python313Packages.translatehtml.dist
-- python313Packages.udapi
-- python313Packages.udapi.dist
-- python313Packages.udtools
-- python313Packages.udtools.dist
-- python314Packages.stanza
-- python314Packages.stanza.dist
-- python314Packages.udapi
-- python314Packages.udapi.dist
-- python314Packages.udtools
-- python314Packages.udtools.dist
+$ nix build --file /nix/store/bngr2fmvjxcpqxfx281qlr1wlv7684sf-nixpkgs-review-3.4.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/illustris/.cache/nixpkgs-review/rev-4966c0c32b67c080214342e66ff3ea54c2a1997a-1/nixpkgs nixpkgs-ove
+rlays=/tmp/nix-shell-3827300-0/tmpfceewye0' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/illustris/.cac
+he/nixpkgs-review/rev-4966c0c32b67c080214342e66ff3ea54c2a1997a-1/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-3827300-0/tmpg463ya1s.nix --argstr attrs-path /home/illustris/.cache/nixpkgs-review/rev-4966c0c32b67c080214342e66ff3ea54c2a1997a-1/attrs.nix
+evaluation warning: libguestfs has a different version than libguestfs-appliance (1.58.1 > 1.56.0), runtime errors may occur!
+--------- Report for 'x86_64-linux' ---------
+24 packages built:
+diffoscope diffoscope.dist diffoscope.man guestfs-tools guestfs-tools-nix libguestfs libguestfs-appliance-nix libguestfs-with-appliance libguestfs-with-appliance-nix libguestfs-with-appliance-nix.guestfsd libguestfs-with-appliance-nix.init libguestfs-with-appliance-nix.ude
+v libguestfs-with-appliance.guestfsd libguestfs-with-appliance.init libguestfs-with-appliance.udev libguestfs.guestfsd libguestfs.init libguestfs.udev python314Packages.guestfs python314Packages.guestfs.guestfsd python314Packages.guestfs.init python314Packages.guestfs.udev
+ vagrant virt-v2v
+ ```
