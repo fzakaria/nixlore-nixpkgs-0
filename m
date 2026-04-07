@@ -1,27 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "carschandler" <carschandler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Tue, 07 Apr 2026 02:42:41 +0000
-Message-ID: <505715.rc3042610289@nixpkgs.nixlore.dev>
-In-Reply-To: <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
-References: <505715@nixpkgs.nixlore.dev> <505715.patch.e5bd7c436c88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.16.0; modernize
+Date: Tue, 07 Apr 2026 02:48:38 +0000
+Message-ID: <506053.c4196163675@nixpkgs.nixlore.dev>
+In-Reply-To: <506053@nixpkgs.nixlore.dev>
+References: <506053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#discussion_r3042610289
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506053#issuecomment-4196163675
+X-GitHub-Login: carschandler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-> @@ -1,29 +1,332 @@
-> [...]
-> -  unzip,
->  }:
->  
-> -stdenvNoCC.mkDerivation (finalAttrs: {
-> +let
-> +  inherit (swiftPackages) stdenv swift;
-> +
-> +  shortcutRecorderSrc = fetchFromGitHub {
-
-Have you considered defining these extra sources as attributes on the derivation itself? By defining them this way, if I want to override the derivation to change things (e.g. update to newer source) I don't have any way of touching these extra sources. It also looks like these three source derivations are all just referenced from the build/install phases, so making these be attributes on the main derivation turns those interpolations into just env var references.
+@Ma27 just pinging you here since you asked about a rebase on the previous PR at https://github.com/NixOS/nixpkgs/pull/483965#issuecomment-4143867367
