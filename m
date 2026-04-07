@@ -1,58 +1,15 @@
-From: "emilylange" <git@emilylange.de>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.7.3 -> 12.8.2
-Date: Tue, 07 Apr 2026 16:22:41 +0000
-Message-ID: <507649.patch.1283f2ac3f81@nixpkgs.nixlore.dev>
-In-Reply-To: <507649@nixpkgs.nixlore.dev>
-References: <507649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] calibre-web: fix build by relaxing wand dependency
+Date: Tue, 07 Apr 2026 16:23:50 +0000
+Message-ID: <507614.merged.1775579030@nixpkgs.nixlore.dev>
+In-Reply-To: <507614@nixpkgs.nixlore.dev>
+References: <507614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507649/commits/1283f2ac3f810928e1abc8af746a47f365443cbe
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507614
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.0
-
-https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.1
-
-https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.2
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 8254cb9694d9..f99da20163c9 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -41,6 +41,9 @@ let
-     # These tests rely on outbound IP address
-     "TestHandler"
-     "TestHandler_gcCache"
-+
-+    # Timeouts
-+    "TestRunJob_WithConnectionFromCommandOptions"
-   ]
-   ++ lib.optionals stdenv.isDarwin [
-     # Uses docker-specific options, unsupported on Darwin
-@@ -49,17 +52,17 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.7.3";
-+  version = "12.8.2";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HVkyn2MYGAFv0eTDnjs9qB1Kd2v98+hQkNNVFs7KrWs=";
-+    hash = "sha256-bLW33r6BdIDt8kHJzRltlePzEfduiL5PBlVO/iZ6MYg=";
-   };
- 
--  vendorHash = "sha256-8L3bJtV3kgxRILV7mIY3r77VQuaPn7whwMNWwq5NGN4=";
-+  vendorHash = "sha256-M/x814rhG9hnl4vkHLYY2LQ4YfUqIrtM0ctrBebigrA=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Merged into release-25.11 as b62426f57f9200f2af566998f1fdd9b23cccb185.
