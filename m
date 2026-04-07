@@ -1,17 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] revive: 1.11.0 -> 1.12.0
-Date: Sun, 05 Apr 2026 08:23:29 +0000
-Message-ID: <437931.r4059259530@nixpkgs.nixlore.dev>
-In-Reply-To: <437931@nixpkgs.nixlore.dev>
-References: <437931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
+Date: Tue, 07 Apr 2026 21:04:56 +0000
+Message-ID: <438016.c4202200639@nixpkgs.nixlore.dev>
+In-Reply-To: <438016@nixpkgs.nixlore.dev>
+References: <438016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437931#pullrequestreview-4059259530
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#issuecomment-4202200639
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+@SuperSandro2000 is there anything else I can do here?
