@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.16.3 -> 1.16.4
-Date: Tue, 07 Apr 2026 23:42:36 +0000
-Message-ID: <507753.c4202847530@nixpkgs.nixlore.dev>
-In-Reply-To: <507753@nixpkgs.nixlore.dev>
-References: <507753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: don't use hardcoded /sbin/resolvconf in udhcpc default.script
+Date: Tue, 07 Apr 2026 23:45:38 +0000
+Message-ID: <507760.r4071986776@nixpkgs.nixlore.dev>
+In-Reply-To: <507760@nixpkgs.nixlore.dev>
+References: <507760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507753#issuecomment-4202847530
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760#pullrequestreview-4071986776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The interesting part is that I cannot reproduce any of this locally, just compiles fine.~~ Ignore my message, of course these tests don't pass inside GHA
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
