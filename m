@@ -1,59 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.phalcon: 5.10.0 -> 5.22.1
-Date: Tue, 07 Apr 2026 12:02:16 +0000
-Message-ID: <507571.c4198797319@nixpkgs.nixlore.dev>
-In-Reply-To: <507571@nixpkgs.nixlore.dev>
-References: <507571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.62 -> 0.1.67
+Date: Tue, 07 Apr 2026 12:04:25 +0000
+Message-ID: <507568.c4198808743@nixpkgs.nixlore.dev>
+In-Reply-To: <507568@nixpkgs.nixlore.dev>
+References: <507568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507571#issuecomment-4198797319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507568#issuecomment-4198808743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@kachick wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 507571`
-Commit: [`9efad126275b4b1e623fb1312296fc2cb4b78744`](https://github.com/NixOS/nixpkgs/commit/9efad126275b4b1e623fb1312296fc2cb4b78744) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9efad126275b4b1e623fb1312296fc2cb4b78744..pull/507571/head))
-Merge: [`1314f0b5c5c32215e1ce1a09bd99a90554a9ab02`](https://github.com/NixOS/nixpkgs/commit/1314f0b5c5c32215e1ce1a09bd99a90554a9ab02)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24079983582
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- php82Extensions.phalcon
-- php83Extensions.phalcon
-- phpExtensions.phalcon (php84Extensions.phalcon)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- php82Extensions.phalcon
-- php83Extensions.phalcon
-- phpExtensions.phalcon (php84Extensions.phalcon)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- php82Extensions.phalcon
-- php83Extensions.phalcon
-- phpExtensions.phalcon (php84Extensions.phalcon)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- php82Extensions.phalcon
-- php83Extensions.phalcon
-- phpExtensions.phalcon (php84Extensions.phalcon)
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
