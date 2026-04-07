@@ -1,47 +1,15 @@
-From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuban: 0.6.2 -> 0.7.0
-Date: Tue, 07 Apr 2026 07:40:26 +0000
-Message-ID: <507510.patch.9941a3b9b82a@nixpkgs.nixlore.dev>
-In-Reply-To: <507510@nixpkgs.nixlore.dev>
-References: <507510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.20.0 -> 2.21.0; python3Packages.keras: 3.13.2 -> 3.14.0
+Date: Tue, 07 Apr 2026 07:40:32 +0000
+Message-ID: <507074.merged.1775547632@nixpkgs.nixlore.dev>
+In-Reply-To: <507074@nixpkgs.nixlore.dev>
+References: <507074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507510/commits/9941a3b9b82aa6883f5ff0c3186fd086d5f78998
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507074
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zu/zuban/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zu/zuban/package.nix b/pkgs/by-name/zu/zuban/package.nix
-index f43296e6d349..e3060670c43c 100644
---- a/pkgs/by-name/zu/zuban/package.nix
-+++ b/pkgs/by-name/zu/zuban/package.nix
-@@ -9,13 +9,13 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zuban";
- 
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "zubanls";
-     repo = "zuban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZpoRHEcvl/np3JHhGh1E9MBMKWyKd7jQTeNk3PwhaLA=";
-+    hash = "sha256-PuD9go5aQJh3qOjWxRX1+43SfHfRcYEulvJ2Mc1lfus=";
-     fetchSubmodules = true;
-   };
- 
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildAndTestSubdir = "crates/zuban";
- 
--  cargoHash = "sha256-U4F+HjR4Bwjyj7dZU/XV77Gj3qjCUmeqh7XYYqmhzVI=";
-+  cargoHash = "sha256-96hcuvsrtFrQgP2CDLEdssvxXFg9Iy00v1DiJJxkdOU=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Merged into master as 8fe8260eb10f6de0632b52e4e2aacb6259d9a760.
