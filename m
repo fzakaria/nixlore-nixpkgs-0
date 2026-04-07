@@ -1,19 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wheelwizard: 2.4.2 -> 2.4.3
-Date: Tue, 07 Apr 2026 19:58:45 +0000
-Message-ID: <507576.r4070928890@nixpkgs.nixlore.dev>
-In-Reply-To: <507576@nixpkgs.nixlore.dev>
-References: <507576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.equinix_equinix: 4.13.0 -> 4.15.0
+Date: Tue, 07 Apr 2026 19:59:29 +0000
+Message-ID: <507627.merged.1775591969@nixpkgs.nixlore.dev>
+In-Reply-To: <507627@nixpkgs.nixlore.dev>
+References: <507627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507576#pullrequestreview-4070928890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507627
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Late to the 4/1 party!
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bfe5e828e6b41e6de1dcffc915cf2093e4200f0d.
