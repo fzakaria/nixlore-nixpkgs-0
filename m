@@ -1,46 +1,49 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/48] nixos/top-level: fall back to distroId for config.networking.hostName read
-Date: Tue, 07 Apr 2026 21:43:36 +0000
-Message-ID: <507740.patch.40cc29f40c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/48] nixos/networking: use 'or ...' for cfg.{hostName,domain,enableIPv6} reads
+Date: Tue, 07 Apr 2026 21:43:37 +0000
+Message-ID: <507740.patch.59267b7eceaa@nixpkgs.nixlore.dev>
 In-Reply-To: <507740@nixpkgs.nixlore.dev>
 References: <507740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/40cc29f40c65b837a8ba8488b0bc9e257506191c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/59267b7eceaa83e43e1bd31327071783c6ff71ba
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-config.networking.hostName is defined in tasks/network-interfaces.nix.
-Guard the reads in the system.name default so top-level.nix works
-without network-interfaces.nix loaded — e.g. for container profiles
-that inherit host networking. Fall back to system.nixos.distroId,
-matching misc/version.nix's DEFAULT_HOSTNAME in /etc/os-release.
+config.networking.{hostName,domain,enableIPv6} are defined in
+tasks/network-interfaces.nix. Guard the reads in config/networking.nix
+so it works without network-interfaces.nix loaded — e.g. for container
+profiles that inherit host networking.
 ---
- nixos/modules/system/activation/top-level.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/modules/config/networking.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index a9607773de48..c2276ca6d416 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -285,11 +285,15 @@ in
- 
-     system.name = mkOption {
-       type = types.str;
--      default = if config.networking.hostName == "" then "unnamed" else config.networking.hostName;
-+      default =
-+        if (config.networking.hostName or config.system.nixos.distroId) == "" then
-+          "unnamed"
-+        else
-+          config.networking.hostName or config.system.nixos.distroId;
-       defaultText = literalExpression ''
--        if config.networking.hostName == ""
-+        if (config.networking.hostName or config.system.nixos.distroId) == ""
-         then "unnamed"
--        else config.networking.hostName;
-+        else config.networking.hostName or config.system.nixos.distroId;
-       '';
-       description = ''
-         The name of the system used in the {option}`system.build.toplevel` derivation.
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index c71147c4f72a..ffc04ce23d86 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -174,9 +174,11 @@ in
+     # hostname and FQDN correctly:
+     networking.hosts =
+       let
++        hostName = cfg.hostName or config.system.nixos.distroId;
++        domain = cfg.domain or null;
+         hostnames = # Note: The FQDN (canonical hostname) has to come first:
+-          lib.optional (cfg.hostName != "" && cfg.domain != null) "${cfg.hostName}.${cfg.domain}"
+-          ++ lib.optional (cfg.hostName != "") cfg.hostName; # Then the hostname (without the domain)
++          lib.optional (hostName != "" && domain != null) "${hostName}.${domain}"
++          ++ lib.optional (hostName != "") hostName; # Then the hostname (without the domain)
+       in
+       {
+         "127.0.0.2" = hostnames;
+@@ -190,7 +192,7 @@ in
+         # FQDN so that e.g. "hostname -f" works correctly.
+         localhostHosts = pkgs.writeText "localhost-hosts" ''
+           127.0.0.1 localhost
+-          ${lib.optionalString cfg.enableIPv6 "::1 localhost"}
++          ${lib.optionalString (cfg.enableIPv6 or true) "::1 localhost"}
+         '';
+         stringHosts =
+           let
