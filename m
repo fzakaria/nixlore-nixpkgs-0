@@ -1,29 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-04-07
-Date: Tue, 07 Apr 2026 03:44:10 +0000
-Message-ID: <507470@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libssh: 0.11.3 -> 0.12.0
+Date: Tue, 07 Apr 2026 03:44:11 +0000
+Message-ID: <507470.patch.e8b0ba92eff7@nixpkgs.nixlore.dev>
+In-Reply-To: <507470@nixpkgs.nixlore.dev>
+References: <507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470/commits/e8b0ba92eff7e9c0a8e6f119985e0e9f5962829f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/497493
-##### Important breakages
-_nothing so far :-)_
-
+https://www.libssh.org/2026/02/10/libssh-0-12-0-and-0-11-4-security-releases/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507470
-base-commit: ae3803233d8c8dcc524862ab39ac41723c3dd21b
+ pkgs/by-name/li/libssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
+index 8518c4c01c86..93876d1b72d8 100644
+--- a/pkgs/by-name/li/libssh/package.nix
++++ b/pkgs/by-name/li/libssh/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libssh";
+-  version = "0.11.4";
++  version = "0.12.0";
+ 
+   src = fetchurl {
+     url = "https://www.libssh.org/files/${lib.versions.majorMinor finalAttrs.version}/libssh-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ACrDIOPWbJ4QDsZXbj6EqgxIlJ79479bQKKAKZIpdwE=";
++    hash = "sha256-Gmr0JNgyfl7t705f5/W5JCJt1hesnz3oDyF9gqNqcSE=";
+   };
+ 
+   outputs = [
