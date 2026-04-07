@@ -1,34 +1,56 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "Paul Mulders" <justinkb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rocmPackages.miopen: add impureTest for droupout kernels
-Date: Tue, 07 Apr 2026 21:17:55 +0000
-Message-ID: <507733.patch.61efb76ea10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] miopen: fix src/comgr.cpp patching for HIPRTC compile ROCM PATH
+Date: Tue, 07 Apr 2026 21:17:56 +0000
+Message-ID: <507733.patch.9342064af943@nixpkgs.nixlore.dev>
 In-Reply-To: <507733@nixpkgs.nixlore.dev>
 References: <507733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733/commits/61efb76ea10cd9d2982900d1f3bc7606020676ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733/commits/9342064af943ad960842a4f301b246e71b74cab6
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Luna Nova <git@lunnova.dev>
 ---
- pkgs/development/rocm-modules/miopen/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/rocm-modules/miopen/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/rocm-modules/miopen/default.nix b/pkgs/development/rocm-modules/miopen/default.nix
-index 6d894fc47575..88d824355ed3 100644
+index 88d824355ed3..396f23b00291 100644
 --- a/pkgs/development/rocm-modules/miopen/default.nix
 +++ b/pkgs/development/rocm-modules/miopen/default.nix
-@@ -295,6 +295,11 @@ stdenv.mkDerivation (finalAttrs: {
-       name = "conv";
-       testScript = "MIOpenDriver conv -n 1 -c 1 -H 4 -W 4 -k 1 -y 3 -x 3 -p 0 -q 0 -V 0";
-     };
-+    dropout = callPackage ./test-runtime-compilation.nix {
-+      miopen = finalAttrs.finalPackage;
-+      name = "dropout";
-+      testScript = "MIOpenDriver dropout -d 64,32,14,14";
-+    };
-     pool = callPackage ./test-runtime-compilation.nix {
-       miopen = finalAttrs.finalPackage;
-       name = "pool";
+@@ -23,6 +23,7 @@
+   half,
+   boost,
+   sqlite,
++  symlinkJoin,
+   bzip2,
+   lbzip2,
+   nlohmann_json,
+@@ -82,6 +83,15 @@ let
+     )
+   );
+ 
++  # for hiprtcCompileProgram (dropout kernels require rocrand in -I at runtime)
++  hiprtcCompileRocmPath = symlinkJoin {
++    name = "miopen-hiprtc-compile-rocm-path";
++    paths = [
++      clr
++      rocrand
++    ];
++  };
++
+   # Kernel databases moved from Git LFS to DVC (anonymous s3 bucket s3://therock-dvc/rocm-libraries)
+   fetchKdb =
+     name:
+@@ -243,7 +253,7 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs test src/composable_kernel fin utils install_deps.cmake
+ 
+     substituteInPlace src/comgr.cpp \
+-      --replace-fail '"/opt/rocm"' '"${clr}"'
++      --replace-fail '"/opt/rocm"' '"${hiprtcCompileRocmPath}"'
+   ''
+   + linkKDBsTo "src/kernels"
+   + ''
