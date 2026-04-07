@@ -1,31 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfreshr: 1.2.0 -> 1.2.1
-Date: Tue, 07 Apr 2026 12:50:14 +0000
-Message-ID: <507595.patch.53c83a034465@nixpkgs.nixlore.dev>
-In-Reply-To: <507595@nixpkgs.nixlore.dev>
-References: <507595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dawarich: 1.3.4 -> 1.6.1
+Date: Tue, 07 Apr 2026 12:50:23 +0000
+Message-ID: <507596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507595/commits/53c83a0344651a1f4f8626bbea7d00301cc4bdcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507596
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfreshr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #502254.
 
-diff --git a/pkgs/development/python-modules/pyfreshr/default.nix b/pkgs/development/python-modules/pyfreshr/default.nix
-index 355042617106..fe68d297bd20 100644
---- a/pkgs/development/python-modules/pyfreshr/default.nix
-+++ b/pkgs/development/python-modules/pyfreshr/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfreshr";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507596
+base-commit: 41be82731b837b517ea1ab40c23611fbaa2b9673
