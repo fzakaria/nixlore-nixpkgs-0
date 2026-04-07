@@ -1,27 +1,19 @@
 From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazygit: 0.60.0 -> 0.61.0
-Date: Tue, 07 Apr 2026 03:35:04 +0000
-Message-ID: <507391.c4196298044@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 03:35:05 +0000
+Message-ID: <507391.r4065595401@nixpkgs.nixlore.dev>
 In-Reply-To: <507391@nixpkgs.nixlore.dev>
 References: <507391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507391#issuecomment-4196298044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507391#pullrequestreview-4065595401
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 507391`
-Commit: `ac5883b951369e34981373608d8db9a7f6d8a225`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>
