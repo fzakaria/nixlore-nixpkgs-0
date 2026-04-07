@@ -1,56 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lordkekz" <lordkekz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.microsoft-kiota-authentication-azure: migrate to finalAttrs
-Date: Tue, 07 Apr 2026 19:29:43 +0000
-Message-ID: <507697.patch.52e343c9ee70@nixpkgs.nixlore.dev>
-In-Reply-To: <507697@nixpkgs.nixlore.dev>
-References: <507697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] eli: 4.8.1 -> 4.9.4 and fix graphical tools
+Date: Tue, 07 Apr 2026 19:30:22 +0000
+Message-ID: <507698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507697/commits/52e343c9ee70773bccc62f78395ac18fe76d4fd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507698
+X-GitHub-Login: lordkekz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-authentication-azure/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-index 6804c2918072..49a63bcd50cb 100644
---- a/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-@@ -14,7 +14,7 @@
-   gitUpdater,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "microsoft-kiota-authentication-azure";
-   version = "1.10.1";
-   pyproject = true;
-@@ -22,11 +22,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
--    tag = "microsoft-kiota-authentication-azure-v${version}";
-+    tag = "microsoft-kiota-authentication-azure-v${finalAttrs.version}";
-     hash = "sha256-KBCjVNZDPMh0wxWm8UVLsrfl2AYp3rKMjAT5c8F7+64=";
-   };
- 
--  sourceRoot = "${src.name}/packages/authentication/azure/";
-+  sourceRoot = "${finalAttrs.src.name}/packages/authentication/azure/";
- 
-   build-system = [ poetry-core ];
- 
-@@ -53,8 +53,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Kiota Azure authentication provider";
-     homepage = "https://github.com/microsoft/kiota-python/tree/main/packages/authentication/azure";
--    changelog = "https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-authentication-azure-${src.tag}";
-+    changelog = "https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-authentication-azure-${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Eli is a compiler construction framework which can be used to generate compilers from declarative specifications. Its current version in nixpkgs is 4.8.1, released in 2013 according to the [project's source forge page](https://sourceforge.net/projects/eli-project/files/Eli/). The current latest Eli version is 4.9.4 (released may of 2025). This newer version also no longer requires the patch added by #475959 to build. Thus, this PR updates Eli to the latest version.
+
+Both on the old version and the latest version, not all tools that are part of the Eli project actually work in the package. I am also trying to fix those issues to that Eli becomes fully usable in nixpkgs; there are TODOs under "Tested basic functionality" below.
+
+Finally, I would like to step up as a maintainer of the package.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] GORTO starts (`:gorto` target)
+  - [x] A tiny compiler can be built (`:exe` target)
+  - [ ] Noosa (`:mon` target) fails because packages in ODIN cache are readonly (linked to Nix store)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507698
+base-commit: dea6e3cfa7147a2ac9f0e4c50764006553851661
