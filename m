@@ -1,308 +1,364 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] switch-to-configuration-ng: parameterise unit handling over UnitScope
-Date: Tue, 07 Apr 2026 12:28:56 +0000
-Message-ID: <507588.patch.5e22ad20daa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] switch-to-configuration-ng: restart changed user units on switch
+Date: Tue, 07 Apr 2026 12:28:57 +0000
+Message-ID: <507588.patch.2ff37e40e076@nixpkgs.nixlore.dev>
 In-Reply-To: <507588@nixpkgs.nixlore.dev>
 References: <507588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/5e22ad20daa527c0592d8f458102e42f2cc3365e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/2ff37e40e07672518f0e13c6be3ff0c0a74ea736
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce a UnitScope enum that abstracts the differences between
-/etc/systemd/system and /etc/systemd/user (unit directory, persisted
-action-list location) and thread it through handle_modified_unit() and
-collect_unit_changes(). The system path is unchanged: all callers pass
-UnitScope::System and the resulting unit directory and list-file paths
-are identical to the previous constants.
+Previously the per-user child only reexecuted the user systemd instance
+and restarted nixos-activation.service, leaving NixOS-managed user units
+in /etc/systemd/user running stale binaries until the next login. Options
+like systemd.user.services.<name>.restartTriggers were ineffective.
 
-Preparation to reuse the diff logic for user units.
+The user-scope child now:
+
+  1. collects changes by comparing the pre-switch old_toplevel (captured
+     before activation and passed via OLD_TOPLEVEL env) against the new
+     toplevel
+  2. stops obsolete units
+  3. reexecutes + reloads the user systemd
+  4. reloads/restarts/starts changed units
+  5. runs nixos-activation.service (home-manager etc.)
+
+Units are filtered by FragmentPath so those shadowed by
+~/.config/systemd/user are left to home-manager to handle.
+
+Resume-after-interrupt persistence uses $XDG_RUNTIME_DIR/nixos for the
+user scope, mirroring /run/nixos for system.
+
+Fixes #246611
 ---
- .../sw/switch-to-configuration-ng/src/main.rs | 121 ++++++++++++++----
- 1 file changed, 96 insertions(+), 25 deletions(-)
+ .../sw/switch-to-configuration-ng/src/main.rs | 235 +++++++++++++++++-
+ 1 file changed, 223 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-index 0418d11f98f8..8711734e1ea3 100644
+index 8711734e1ea3..277db89d25bd 100644
 --- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
 +++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-@@ -142,6 +142,49 @@ impl From<&Action> for &'static str {
-     }
+@@ -148,6 +148,7 @@ impl From<&Action> for &'static str {
+ #[derive(Debug, Clone, Copy, PartialEq)]
+ enum UnitScope {
+     System,
++    User,
  }
  
-+/// Scope of systemd unit management. System units live in /etc/systemd/system and
-+/// are managed via the system bus; user units live in /etc/systemd/user and are
-+/// managed via each logged-in user's session bus.
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+enum UnitScope {
-+    System,
-+}
+ impl UnitScope {
+@@ -156,6 +157,7 @@ impl UnitScope {
+     fn etc_dir(&self) -> &'static str {
+         match self {
+             UnitScope::System => "etc/systemd/system",
++            UnitScope::User => "etc/systemd/user",
+         }
+     }
+ 
+@@ -163,14 +165,25 @@ impl UnitScope {
+     fn current_dir(&self) -> &'static Path {
+         Path::new(match self {
+             UnitScope::System => "/etc/systemd/system",
++            UnitScope::User => "/etc/systemd/user",
+         })
+     }
+ 
+     /// Directory where unit action lists are persisted for
+-    /// resume-after-interrupt.
++    /// resume-after-interrupt. The user scope uses XDG_RUNTIME_DIR so the
++    /// unprivileged child can write to it.
+     fn list_dir(&self) -> PathBuf {
+         match self {
+             UnitScope::System => PathBuf::from("/run/nixos"),
++            UnitScope::User => {
++                // The parent always sets XDG_RUNTIME_DIR when spawning the
++                // user-scope child.
++                let runtime_dir = std::env::var("XDG_RUNTIME_DIR")
++                    .ok()
++                    .filter(|d| !d.is_empty())
++                    .expect("XDG_RUNTIME_DIR must be set and non-empty for the user scope");
++                PathBuf::from(runtime_dir).join("nixos")
++            }
+         }
+     }
+ 
+@@ -1167,10 +1180,37 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+         die();
+     }
+ 
++    let toplevel = PathBuf::from(required_env("TOPLEVEL")?);
++    let old_toplevel = PathBuf::from(required_env("OLD_TOPLEVEL")?);
++    let action = Action::from_str(&required_env("NIXOS_ACTION")?)?;
++    let action = ACTION.get_or_init(|| action);
++    let dry_run = *action == Action::DryActivate;
 +
-+impl UnitScope {
-+    /// Path relative to a toplevel (or to /) where this scope's NixOS-managed
-+    /// unit files live.
-+    fn etc_dir(&self) -> &'static str {
-+        match self {
-+            UnitScope::System => "etc/systemd/system",
-+        }
-+    }
-+
-+    /// Absolute path to the currently-active unit directory for this scope.
-+    fn current_dir(&self) -> &'static Path {
-+        Path::new(match self {
-+            UnitScope::System => "/etc/systemd/system",
-+        })
-+    }
-+
-+    /// Directory where unit action lists are persisted for
-+    /// resume-after-interrupt.
-+    fn list_dir(&self) -> PathBuf {
-+        match self {
-+            UnitScope::System => PathBuf::from("/run/nixos"),
-+        }
-+    }
-+
-+    fn start_list_file(&self) -> PathBuf {
-+        self.list_dir().join("start-list")
-+    }
-+    fn restart_list_file(&self) -> PathBuf {
-+        self.list_dir().join("restart-list")
-+    }
-+    fn reload_list_file(&self) -> PathBuf {
-+        self.list_dir().join("reload-list")
-+    }
-+}
-+
- // Allow for this switch-to-configuration to remain consistent with the perl implementation.
- // Perl's "die" uses errno to set the exit code: https://perldoc.perl.org/perlvar#%24%21
- fn die() -> ! {
-@@ -572,6 +615,7 @@ fn compare_units(current_unit: &UnitInfo, new_unit: &UnitInfo) -> UnitComparison
- // figures out of what units are to be stopped, restarted, reloaded, started, and skipped.
- fn handle_modified_unit(
-     toplevel: &Path,
-+    scope: UnitScope,
-     unit: &str,
-     base_name: &str,
-     new_unit_file: &Path,
-@@ -584,6 +628,9 @@ fn handle_modified_unit(
-     units_to_restart: &mut HashMap<String, ()>,
-     units_to_skip: &mut HashMap<String, ()>,
- ) -> Result<()> {
++    let scope = UnitScope::User;
++    let list_dir = scope.list_dir();
++    std::fs::create_dir_all(&list_dir)
++        .with_context(|| format!("Failed to create {}", list_dir.display()))?;
++    let perms = std::fs::Permissions::from_mode(0o700);
++    std::fs::set_permissions(&list_dir, perms)
++        .with_context(|| format!("Failed to set permissions on {}", list_dir.display()))?;
 +    let start_list = scope.start_list_file();
 +    let restart_list = scope.restart_list_file();
 +    let reload_list = scope.reload_list_file();
-     let use_restart_as_stop_and_start = new_unit_info.is_none();
++
+     let dbus_conn = LocalConnection::new_session().context("Failed to open dbus connection")?;
+     let systemd = systemd1_proxy(&dbus_conn);
  
-     if matches!(
-@@ -604,10 +651,10 @@ fn handle_modified_unit(
-         // crashing it.
-         if unit == "-.mount" || unit == "nix.mount" {
-             units_to_reload.insert(unit.to_string(), ());
--            record_unit(RELOAD_LIST_FILE, unit);
-+            record_unit(&reload_list, unit);
-         } else {
-             units_to_restart.insert(unit.to_string(), ());
--            record_unit(RESTART_LIST_FILE, unit);
-+            record_unit(&restart_list, unit);
-         }
-     } else if unit.ends_with(".socket") {
-         // FIXME: do something?
-@@ -631,7 +678,7 @@ fn handle_modified_unit(
-             })
-         {
-             units_to_reload.insert(unit.to_string(), ());
--            record_unit(RELOAD_LIST_FILE, unit);
-+            record_unit(&reload_list, unit);
-         } else if !parse_systemd_bool(new_unit_info, "Service", "X-RestartIfChanged", true)
-             || parse_systemd_bool(new_unit_info, "Unit", "RefuseManualStop", false)
-             || parse_systemd_bool(new_unit_info, "Unit", "X-OnlyManualStart", false)
-@@ -645,11 +692,11 @@ fn handle_modified_unit(
-             {
-                 // This unit should be restarted instead of stopped and started.
-                 units_to_restart.insert(unit.to_string(), ());
--                record_unit(RESTART_LIST_FILE, unit);
-+                record_unit(&restart_list, unit);
-                 // Remove from units to reload so we don't restart and reload
-                 if units_to_reload.contains_key(unit) {
-                     units_to_reload.remove(unit);
--                    unrecord_unit(RELOAD_LIST_FILE, unit);
-+                    unrecord_unit(&reload_list, unit);
++    systemd
++        .subscribe()
++        .context("Failed to subscribe to systemd dbus messages")?;
++
++    let submitted_jobs = Rc::new(RefCell::new(HashMap::new()));
++    let finished_jobs: Rc<RefCell<HashMap<dbus::Path, (String, Job, String)>>> =
++        Rc::new(RefCell::new(HashMap::new()));
+     let nixos_activation_done = Rc::new(RefCell::new(false));
++
++    let _submitted_jobs = submitted_jobs.clone();
++    let _finished_jobs = finished_jobs.clone();
+     let _nixos_activation_done = nixos_activation_done.clone();
+     let jobs_token = systemd
+         .match_signal(
+@@ -1180,32 +1220,190 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+                 if signal.unit.as_str() == "nixos-activation.service" {
+                     *_nixos_activation_done.borrow_mut() = true;
                  }
-             } else {
-                 // If this unit is socket-activated, then stop the socket unit(s) as well, and
-@@ -686,13 +733,13 @@ fn handle_modified_unit(
-                             }
+-
++                if let Some(old) = _submitted_jobs.borrow_mut().remove(&signal.job) {
++                    _finished_jobs
++                        .borrow_mut()
++                        .insert(signal.job, (signal.unit, old, signal.result));
++                }
+                 true
+             },
+         )
+         .context("Failed to add signal match for systemd removed jobs")?;
  
-                             // Only restart sockets that actually exist in new configuration:
--                            if toplevel.join("etc/systemd/system").join(socket).exists() {
-+                            if toplevel.join(scope.etc_dir()).join(socket).exists() {
-                                 if use_restart_as_stop_and_start {
-                                     units_to_restart.insert(socket.to_string(), ());
--                                    record_unit(RESTART_LIST_FILE, socket);
-+                                    record_unit(&restart_list, socket);
-                                 } else {
-                                     units_to_start.insert(socket.to_string(), ());
--                                    record_unit(START_LIST_FILE, socket);
-+                                    record_unit(&start_list, socket);
-                                 }
++    // Plan the user unit changes before touching anything. By the time this
++    // child runs, /etc (and /run/current-system) have already been switched to
++    // the new configuration. The parent captured the old toplevel path before
++    // activation and passed it to us so we can still compare old vs new.
++    let mut units_to_stop = HashMap::new();
++    let mut units_to_skip = HashMap::new();
++    let mut units_to_filter = HashMap::new();
++
++    // Seed from any previous interrupted run so that we continue where we left
++    // off, like the system scope does.
++    let mut units_to_start = map_from_list_file(&start_list);
++    let mut units_to_restart = map_from_list_file(&restart_list);
++    let mut units_to_reload = map_from_list_file(&reload_list);
++
++    let current_active_units = get_active_units(&systemd)?;
++
++    collect_unit_changes(
++        &toplevel,
++        scope,
++        &old_toplevel.join(scope.etc_dir()),
++        &toplevel.join(scope.etc_dir()),
++        &current_active_units,
++        &mut units_to_stop,
++        &mut units_to_start,
++        &mut units_to_reload,
++        &mut units_to_restart,
++        &mut units_to_skip,
++        &mut units_to_filter,
++    )?;
++
++    let print_units = |verb: &str, units: &HashMap<String, ()>| {
++        if units.is_empty() {
++            return;
++        }
++        let mut names: Vec<&str> = units.keys().map(String::as_str).collect();
++        names.sort_by_key(|n| n.to_lowercase());
++        eprintln!("{verb} the following user units: {}", names.join(", "));
++    };
++
++    if dry_run {
++        print_units("would stop", &units_to_stop);
++        if !units_to_skip.is_empty() {
++            print_units("would NOT restart", &units_to_skip);
++        }
++        print_units("would reload", &units_to_reload);
++        print_units("would restart", &units_to_restart);
++        print_units(
++            "would start",
++            &filter_units(&units_to_filter, &units_to_start),
++        );
++        return Ok(());
++    }
++
++    let mut exit_code = 0;
++
++    // Stop units before reexec so that ExecStop runs with the old definition.
++    print_units("stopping", &units_to_stop);
++    for unit in units_to_stop.keys() {
++        if let Ok(job_path) = systemd.stop_unit(unit, "replace") {
++            submitted_jobs.borrow_mut().insert(job_path, Job::Stop);
++        }
++    }
++    block_on_jobs(&dbus_conn, &submitted_jobs);
++
++    if !units_to_skip.is_empty() {
++        print_units("NOT restarting", &units_to_skip);
++    }
++
+     // The systemd user session seems to not send a Reloaded signal, so we don't have anything to
+     // wait on here.
+     _ = systemd.reexecute();
  
-                                 socket_activated = true;
-@@ -701,7 +748,7 @@ fn handle_modified_unit(
-                             // Remove from units to reload so we don't restart and reload
-                             if units_to_reload.contains_key(unit) {
-                                 units_to_reload.remove(unit);
--                                unrecord_unit(RELOAD_LIST_FILE, unit);
-+                                unrecord_unit(&reload_list, unit);
-                             }
-                         }
-                     }
-@@ -719,10 +766,10 @@ fn handle_modified_unit(
-                 if !socket_activated {
-                     if use_restart_as_stop_and_start {
-                         units_to_restart.insert(unit.to_string(), ());
--                        record_unit(RESTART_LIST_FILE, unit);
-+                        record_unit(&restart_list, unit);
-                     } else {
-                         units_to_start.insert(unit.to_string(), ());
--                        record_unit(START_LIST_FILE, unit);
-+                        record_unit(&start_list, unit);
-                     }
-                 }
+-    systemd
+-        .restart_unit("nixos-activation.service", "replace")
+-        .context("Failed to restart nixos-activation.service")?;
++    // Reset failed and reload so that subsequent starts use the new unit files.
++    _ = systemd.reset_failed();
++    _ = systemd.reload();
  
-@@ -734,7 +781,7 @@ fn handle_modified_unit(
-                 // Remove from units to reload so we don't restart and reload
-                 if units_to_reload.contains_key(unit) {
-                     units_to_reload.remove(unit);
--                    unrecord_unit(RELOAD_LIST_FILE, unit);
-+                    unrecord_unit(&reload_list, unit);
-                 }
-             }
-         }
-@@ -938,14 +985,24 @@ fn remove_file_if_exists(p: impl AsRef<Path>) -> std::io::Result<()> {
+-    log::debug!("waiting for nixos activation to finish");
+-    while !*nixos_activation_done.borrow() {
+-        _ = dbus_conn
+-            .process(DBUS_PROCESS_TIME)
+-            .context("Failed to process dbus messages")?;
++    print_units("reloading", &units_to_reload);
++    for unit in units_to_reload.keys() {
++        match systemd.reload_unit(unit, "replace") {
++            Ok(job_path) => {
++                submitted_jobs.borrow_mut().insert(job_path, Job::Reload);
++            }
++            Err(err) => {
++                eprintln!("Failed to reload user unit {unit}: {err}");
++                exit_code = 4;
++            }
++        }
++    }
++    block_on_jobs(&dbus_conn, &submitted_jobs);
++    remove_file_if_exists(&reload_list)
++        .with_context(|| format!("Failed to remove {}", reload_list.display()))?;
++
++    print_units("restarting", &units_to_restart);
++    for unit in units_to_restart.keys() {
++        match systemd.restart_unit(unit, "replace") {
++            Ok(job_path) => {
++                submitted_jobs.borrow_mut().insert(job_path, Job::Restart);
++            }
++            Err(err) => {
++                eprintln!("Failed to restart user unit {unit}: {err}");
++                exit_code = 4;
++            }
++        }
++    }
++    block_on_jobs(&dbus_conn, &submitted_jobs);
++    remove_file_if_exists(&restart_list)
++        .with_context(|| format!("Failed to remove {}", restart_list.display()))?;
++
++    let start_filtered = filter_units(&units_to_filter, &units_to_start);
++    print_units("starting", &start_filtered);
++    for unit in units_to_start.keys() {
++        match systemd.start_unit(unit, "replace") {
++            Ok(job_path) => {
++                submitted_jobs.borrow_mut().insert(job_path, Job::Start);
++            }
++            Err(err) => {
++                eprintln!("Failed to start user unit {unit}: {err}");
++                exit_code = 4;
++            }
++        }
++    }
++    block_on_jobs(&dbus_conn, &submitted_jobs);
++    remove_file_if_exists(&start_list)
++        .with_context(|| format!("Failed to remove {}", start_list.display()))?;
++
++    // Run per-user activation (home-manager etc.) after NixOS-level user units
++    // have been brought up to date. This matches the system → user layering.
++    // Toplevels with system.activatable = false do not ship this unit; mirror
++    // the system scope's tolerance for a missing activate script.
++    if toplevel
++        .join(scope.etc_dir())
++        .join("nixos-activation.service")
++        .exists()
++    {
++        match systemd.restart_unit("nixos-activation.service", "replace") {
++            Ok(_) => {
++                log::debug!("waiting for nixos activation to finish");
++                while !*nixos_activation_done.borrow() {
++                    _ = dbus_conn
++                        .process(DBUS_PROCESS_TIME)
++                        .context("Failed to process dbus messages")?;
++                }
++            }
++            Err(err) => {
++                eprintln!("Failed to restart nixos-activation.service: {err}");
++                exit_code = 4;
++            }
++        }
++    }
++
++    let finished = finished_jobs.borrow();
++    let mut failed_units = Vec::new();
++    for (unit, job, result) in finished.values() {
++        if matches!(result.as_str(), "timeout" | "failed" | "dependency") {
++            eprintln!("Failed to {job} user unit {unit}");
++            failed_units.push(unit.as_str());
++            exit_code = 4;
++        }
++    }
++    if !failed_units.is_empty() {
++        failed_units.sort_by_key(|name| name.to_lowercase());
++        eprintln!(
++            "warning: the following user units failed: {}\n\
++             See `systemctl --user status {}` for details.",
++            failed_units.join(", "),
++            failed_units.join(" "),
++        );
      }
+ 
+     dbus_conn
+         .remove_match(jobs_token)
+         .context("Failed to remove jobs token")?;
+ 
+-    Ok(())
++    std::process::exit(exit_code);
  }
  
--/// Iterate over currently active units, compare each unit's file in
--/// /etc/systemd/system against the one in the new toplevel, and populate the
-+/// Iterate over currently active units in the given scope, compare the unit
-+/// file in `old_unit_dir` against the one in `new_unit_dir`, and populate the
- /// action maps accordingly.
- ///
--/// Units whose FragmentPath does not live under /etc/systemd/system are
--/// skipped; this avoids touching generator output in /run/systemd/generator*.
-+/// Units whose FragmentPath does not live under the scope's NixOS-managed
-+/// directory (`scope.current_dir()`) are skipped; this avoids touching
-+/// generated units and, for the user scope, units that are shadowed by files
-+/// in the user's home directory (e.g. those managed by home-manager).
-+///
-+/// `old_unit_dir` and `new_unit_dir` are taken explicitly rather than derived
-+/// from the scope because by the time the user-scope child runs, /etc has
-+/// already been switched to the new configuration, so the caller must supply
-+/// a captured reference to the pre-switch unit directory.
- fn collect_unit_changes(
-     toplevel: &Path,
-+    scope: UnitScope,
-+    old_unit_dir: &Path,
-+    new_unit_dir: &Path,
-     current_active_units: &HashMap<String, UnitState>,
-     units_to_stop: &mut HashMap<String, ()>,
-     units_to_start: &mut HashMap<String, ()>,
-@@ -954,20 +1011,28 @@ fn collect_unit_changes(
-     units_to_skip: &mut HashMap<String, ()>,
-     units_to_filter: &mut HashMap<String, ()>,
- ) -> Result<()> {
-+    let fragment_prefix = scope
-+        .current_dir()
-+        .to_str()
-+        .expect("scope dir is valid UTF-8");
-+    let start_list = scope.start_list_file();
-+    let reload_list = scope.reload_list_file();
-+
-     for (unit, unit_state) in current_active_units {
--        // Don't touch units not explicitly written by NixOS (e.g. units created by generators in
--        // /run/systemd/generator*)
-+        // Don't touch units that are not loaded from the NixOS-managed
-+        // directory. For system scope this skips generator output; for user
-+        // scope it additionally skips units shadowed by ~/.config/systemd/user.
-         if !unit_state
-             .proxy
-             .get("org.freedesktop.systemd1.Unit", "FragmentPath")
--            .map(|fragment_path: String| fragment_path.starts_with("/etc/systemd/system"))
-+            .map(|fragment_path: String| fragment_path.starts_with(fragment_prefix))
-             .unwrap_or_default()
-         {
-             continue;
-         }
+ fn usage(argv0: &str) -> ! {
+@@ -1227,6 +1425,12 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
  
--        let current_unit_file = Path::new("/etc/systemd/system").join(unit);
--        let new_unit_file = toplevel.join("etc/systemd/system").join(unit);
-+        let current_unit_file = old_unit_dir.join(unit);
-+        let new_unit_file = new_unit_dir.join(unit);
+     let out = PathBuf::from(required_env("OUT")?);
+     let toplevel = PathBuf::from(required_env("TOPLEVEL")?);
++    // Capture the old toplevel before the activation script updates
++    // /run/current-system. We pass this to the per-user switch child so it can
++    // compare old vs new user unit files after /etc has already been switched.
++    let old_toplevel = Path::new("/run/current-system")
++        .canonicalize()
++        .unwrap_or_else(|_| PathBuf::from("/run/current-system"));
+     let distro_id = required_env("DISTRO_ID")?;
+     let pre_switch_check = required_env("PRE_SWITCH_CHECK")?;
+     let install_bootloader = required_env("INSTALL_BOOTLOADER")?;
+@@ -1870,16 +2074,23 @@ won't take effect until you reboot the system.
+                     .context("Failed to get full path to /proc/self/exe")?;
  
-         let mut base_unit = unit.clone();
-         let mut current_base_unit_file = current_unit_file.clone();
-@@ -984,8 +1049,8 @@ fn collect_unit_changes(
-         {
-             if !current_unit_file.exists() && !new_unit_file.exists() {
-                 base_unit = format!("{template_name}@.{template_instance}");
--                current_base_unit_file = Path::new("/etc/systemd/system").join(&base_unit);
--                new_base_unit_file = toplevel.join("etc/systemd/system").join(&base_unit);
-+                current_base_unit_file = old_unit_dir.join(&base_unit);
-+                new_base_unit_file = new_unit_dir.join(&base_unit);
+                 log::debug!("Performing user switch for {name}");
+-                std::process::Command::new(&myself)
++                let status = std::process::Command::new(&myself)
+                     .uid(uid)
+                     .gid(gid)
+                     .env_clear()
+                     .env("XDG_RUNTIME_DIR", runtime_path)
+                     .env("__NIXOS_SWITCH_TO_CONFIGURATION_PARENT_EXE", &myself)
++                    .env("TOPLEVEL", &toplevel)
++                    .env("OLD_TOPLEVEL", &old_toplevel)
++                    .env("NIXOS_ACTION", Into::<&'static str>::into(action))
+                     .spawn()
+                     .with_context(|| format!("Failed to spawn user activation for {name}"))?
+                     .wait()
+                     .with_context(|| format!("Failed to run user activation for {name}"))?;
++                if !status.success() {
++                    eprintln!("warning: user activation for {name} failed");
++                    exit_code = 4;
++                }
              }
          }
- 
-@@ -1031,7 +1096,7 @@ fn collect_unit_changes(
-                     false,
-                 )) {
-                     units_to_start.insert(unit.to_string(), ());
--                    record_unit(START_LIST_FILE, unit);
-+                    record_unit(&start_list, unit);
-                     // Don't spam the user with target units that always get started.
-                     if std::env::var("STC_DISPLAY_ALL_UNITS").as_deref() != Ok("1") {
-                         units_to_filter.insert(unit.to_string(), ());
-@@ -1061,6 +1126,7 @@ fn collect_unit_changes(
-                     UnitComparison::UnequalNeedsRestart => {
-                         handle_modified_unit(
-                             toplevel,
-+                            scope,
-                             unit,
-                             base_name,
-                             &new_unit_file,
-@@ -1076,7 +1142,7 @@ fn collect_unit_changes(
-                     }
-                     UnitComparison::UnequalNeedsReload if !units_to_restart.contains_key(unit) => {
-                         units_to_reload.insert(unit.clone(), ());
--                        record_unit(RELOAD_LIST_FILE, unit);
-+                        record_unit(&reload_list, unit);
-                     }
-                     _ => {}
-                 }
-@@ -1337,6 +1403,9 @@ won't take effect until you reboot the system.
- 
-     collect_unit_changes(
-         &toplevel,
-+        UnitScope::System,
-+        UnitScope::System.current_dir(),
-+        &toplevel.join(UnitScope::System.etc_dir()),
-         &current_active_units,
-         &mut units_to_stop,
-         &mut units_to_start,
-@@ -1514,6 +1583,7 @@ won't take effect until you reboot the system.
- 
-             handle_modified_unit(
-                 &toplevel,
-+                UnitScope::System,
-                 unit,
-                 base_name,
-                 &new_unit_file,
-@@ -1685,6 +1755,7 @@ won't take effect until you reboot the system.
- 
-         handle_modified_unit(
-             &toplevel,
-+            UnitScope::System,
-             unit,
-             base_name,
-             &new_unit_file,
+     }
