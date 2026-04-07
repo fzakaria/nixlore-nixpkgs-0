@@ -1,36 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: 15.2 -> 15.3
-Date: Tue, 07 Apr 2026 09:51:02 +0000
-Message-ID: <507554.patch.1372584ef63c@nixpkgs.nixlore.dev>
-In-Reply-To: <507554@nixpkgs.nixlore.dev>
-References: <507554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jpmml-evaluator: init at 1.7.7
+Date: Tue, 07 Apr 2026 09:51:05 +0000
+Message-ID: <507555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507554/commits/1372584ef63cd5927cd2507422cd358006df0114
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507555
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openttd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds the Java Evaluator API for Predictive Model Markup Language (PMML).
 
-diff --git a/pkgs/by-name/op/openttd/package.nix b/pkgs/by-name/op/openttd/package.nix
-index 3463dd86989c..7162b41ee827 100644
---- a/pkgs/by-name/op/openttd/package.nix
-+++ b/pkgs/by-name/op/openttd/package.nix
-@@ -68,11 +68,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openttd";
--  version = "15.2";
-+  version = "15.3";
- 
-   src = fetchzip {
-     url = "https://cdn.openttd.org/openttd-releases/${finalAttrs.version}/openttd-${finalAttrs.version}-source.tar.xz";
--    hash = "sha256-aoeG0mAmARzYPCzMAw2BeDbvuLYXJf8nIF+eEKkE7bc=";
-+    hash = "sha256-xDpDEeWdAWMyA/I+ioQR98vwrL9WXYd5AjswJ4NuVMY=";
-   };
- 
-   nativeBuildInputs = [
+Release: https://github.com/jpmml/jpmml-evaluator/releases/tag/1.7.7
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507555
+base-commit: dfa1e6982e80e1b6a887a4e8d9f45dc9c98ede4d
