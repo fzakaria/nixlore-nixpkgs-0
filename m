@@ -1,15 +1,35 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.11.0 -> 0.11.1
-Date: Tue, 07 Apr 2026 10:57:34 +0000
-Message-ID: <507462.c4198465735@nixpkgs.nixlore.dev>
-In-Reply-To: <507462@nixpkgs.nixlore.dev>
-References: <507462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.afdko: remove ~65 MB of unnecessary tests, cache and source code
+Date: Tue, 07 Apr 2026 11:04:26 +0000
+Message-ID: <507473.c4198500415@nixpkgs.nixlore.dev>
+In-Reply-To: <507473@nixpkgs.nixlore.dev>
+References: <507473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507462#issuecomment-4198465735
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507473#issuecomment-4198500415
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+We should also remove
+```
+cmake
+CMakeLists.txt
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+CPPLINT.cfg
+docs
+LICENSE.md
+MANIFEST.in
+NEWS.md
+pyproject.toml
+README.md
+renovate.json
+requirements-dev.txt
+requirements.txt
+setup.cfg
+setup.py
+```
+
+What's going on with there installPhase?
