@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchexec: 2.5.0 -> 2.5.1
-Date: Tue, 07 Apr 2026 14:16:25 +0000
-Message-ID: <507623.patch.91b757451249@nixpkgs.nixlore.dev>
-In-Reply-To: <507623@nixpkgs.nixlore.dev>
-References: <507623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-03-04 -> 2026-04-07
+Date: Tue, 07 Apr 2026 14:18:36 +0000
+Message-ID: <507606.c4199654198@nixpkgs.nixlore.dev>
+In-Reply-To: <507606@nixpkgs.nixlore.dev>
+References: <507606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507623/commits/91b757451249afac721ab57ca8e9b1d015ba9bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507606#issuecomment-4199654198
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/watchexec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/watchexec/package.nix b/pkgs/by-name/wa/watchexec/package.nix
-index 12f1d4311b61..880a3be99572 100644
---- a/pkgs/by-name/wa/watchexec/package.nix
-+++ b/pkgs/by-name/wa/watchexec/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "watchexec";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "watchexec";
-     repo = "watchexec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QXoqRJl4eLBE2rmOBvAhlBRE4OavvEWpGMKlBrxwbaU=";
-+    hash = "sha256-Dobb+l24nL01od+KET3PGgDzFaYr1LPhkPrbpA3G6y4=";
-   };
- 
--  cargoHash = "sha256-svDmGwI7YYbGdI5/TMJGPo0wVgBF6aDec9C3fYsHxYQ=";
-+  cargoHash = "sha256-ZwF5nNI2ESwgaH129MhcJPlhtmxqwhhQ9W49u9bilRk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507606`
+Commit: `dab1f30049d8b8bd44ec0506914a7f1e16b5f84e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
