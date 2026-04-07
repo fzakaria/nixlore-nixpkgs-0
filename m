@@ -1,175 +1,69 @@
 From: "Kiran Shila" <me@kiranshila.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] casacpp: init at 6.7.5.18
-Date: Tue, 07 Apr 2026 17:51:25 +0000
-Message-ID: <507670.patch.51cf4a812553@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.casaconfig: init at 1.5.0
+Date: Tue, 07 Apr 2026 17:51:26 +0000
+Message-ID: <507670.patch.fc8c57ea28ab@nixpkgs.nixlore.dev>
 In-Reply-To: <507670@nixpkgs.nixlore.dev>
 References: <507670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670/commits/51cf4a81255301948f324cf450f55e800c325b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670/commits/fc8c57ea28ab8ccfaf0c924eb6bd477bf79641d7
 X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ca/casacpp/casacpp-pkgconfig.patch        |  22 ++++
- pkgs/by-name/ca/casacpp/package.nix           | 120 ++++++++++++++++++
- 2 files changed, 142 insertions(+)
- create mode 100644 pkgs/by-name/ca/casacpp/casacpp-pkgconfig.patch
- create mode 100644 pkgs/by-name/ca/casacpp/package.nix
+ .../python-modules/casaconfig/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/casaconfig/default.nix
 
-diff --git a/pkgs/by-name/ca/casacpp/casacpp-pkgconfig.patch b/pkgs/by-name/ca/casacpp/casacpp-pkgconfig.patch
+diff --git a/pkgs/development/python-modules/casaconfig/default.nix b/pkgs/development/python-modules/casaconfig/default.nix
 new file mode 100644
-index 000000000000..5856af18c55b
+index 000000000000..5b0040af4b1a
 --- /dev/null
-+++ b/pkgs/by-name/ca/casacpp/casacpp-pkgconfig.patch
-@@ -0,0 +1,22 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4d3cae2326..7954107f8f 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -195,6 +195,7 @@ foreach(_component IN LISTS casacpp_all_components)
-+ endforeach()
-+ 
-+ # Install pkg-config support file
-++set(pc_req_public "casacore cfitsio libxml-2.0 gsl protobuf grpc++ fftw3 libsakura")
-+ CONFIGURE_FILE("casacpp.pc.in" "casacpp.pc" @ONLY)
-+ set(CASACPP_PKGCONFIG_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig")
-+ INSTALL(FILES "${CMAKE_CURRENT_BINARY_DIR}/casacpp.pc" DESTINATION "${CASACPP_PKGCONFIG_INSTALL_PREFIX}")
-+diff --git a/casacpp.pc.in b/casacpp.pc.in
-+index 08a996b2c3..699cfb7319 100644
-+--- a/casacpp.pc.in
-++++ b/casacpp.pc.in
-+@@ -9,4 +9,4 @@ Version: @PROJECT_VERSION@
-+ Requires: @pc_req_public@
-+ Requires.private: @pc_req_private@
-+ Libs: -L${libdir} @PRIVATE_LIBS@
-+-Cflags: -DWITHOUT_ACS -DWITHOUT_BOOST -I${includedir}/casacpp -I${includedir}/casacpp/protobuf_generated -I@CASACORE_INCLUDE_DIRS@ -I@CFITSIO_INCLUDE_DIRS@ -I@LibXML_INCLUDE_DIRS@ -I@GSL_INCLUDE_DIRS@
-++Cflags: -DWITHOUT_ACS -DWITHOUT_BOOST -I${includedir}/casacpp -I${includedir}/casacpp/protobuf_generated
-diff --git a/pkgs/by-name/ca/casacpp/package.nix b/pkgs/by-name/ca/casacpp/package.nix
-new file mode 100644
-index 000000000000..f495ec40a467
---- /dev/null
-+++ b/pkgs/by-name/ca/casacpp/package.nix
-@@ -0,0 +1,120 @@
++++ b/pkgs/development/python-modules/casaconfig/default.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchgit,
-+  cmake,
-+  common-updater-scripts,
-+  curl,
-+  gnugrep,
-+  writeShellScript,
-+  pkg-config,
-+  flex,
-+  bison,
-+  gfortran,
-+  casacore,
-+  libsakura,
-+  grpc,
-+  protobuf,
-+  gsl,
-+  libxml2,
-+  libxslt,
-+  fftw,
-+  fftwFloat,
-+  sqlite,
-+  openssl,
-+  mpi,
-+  mpiSupport ? false,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  certifi,
 +}:
-+let
-+  casacppPackages = {
-+    fftw = fftw.override {
-+      inherit mpi;
-+      enableMpi = mpiSupport;
-+    };
-+    fftwFloat = fftwFloat.override {
-+      inherit mpi;
-+      enableMpi = mpiSupport;
-+    };
-+    casacore = casacore.override {
-+      inherit mpi mpiSupport;
-+    };
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "casacpp";
-+  version = "6.7.5.18";
++buildPythonPackage (finalAttrs: {
++  pname = "casaconfig";
++  version = "1.5.0";
 +
-+  src = fetchgit {
-+    url = "https://open-bitbucket.nrao.edu/scm/casa/casa6.git";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-75oIlaNAyu70KWSjz38LoYAvV7RJgzH/X9uBnGpriF4=";
-+    fetchSubmodules = false;
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-/O0rzef1Yqn+ezjTWfe1oRIh6FyU1W3Ev9tuXldukys=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/casatools/src/code";
++  build-system = [ setuptools ];
 +
-+  patches = [
-+    # Fix the generated .pc file: set Requires from a variable instead of
-+    # leaving it empty, and remove hardcoded absolute cmake build paths from
-+    # Cflags (which would embed /nix/store paths from the build environment).
-+    ./casacpp-pkgconfig.patch
-+  ];
-+
-+  postPatch = ''
-+    sed -i '/execute_process(COMMAND/,/OUTPUT_VARIABLE CASACPP_VERSION)/c\set(CASACPP_VERSION "${finalAttrs.version}")' CMakeLists.txt
-+    sed -i 's/string(REGEX MATCH.*CASACPP_VERSION)//' CMakeLists.txt
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        'find_package(gRPC QUIET)' \
-+        'set(gRPC_FOUND 0)'
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    flex
-+    bison
-+    gfortran
-+    grpc # for grpc_cpp_plugin
-+  ]
-+  ++ lib.optional mpiSupport mpi;
-+
-+  buildInputs = [
-+    libxslt
-+    sqlite
-+    openssl
-+  ];
-+
-+  propagatedBuildInputs = [
-+    casacppPackages.casacore
-+    protobuf
-+    grpc
-+    casacppPackages.fftw
-+    casacppPackages.fftwFloat
-+    libsakura
-+    gsl
-+    libxml2
-+  ];
-+
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-ffp-contract=off")
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  passthru.updateScript = writeShellScript "update-casacpp" ''
-+    version=$(${lib.getExe curl} -s https://pypi.org/pypi/casatasks/json | ${lib.getExe gnugrep} -oP '"version"\s*:\s*"\K[^"]+' | head -1)
-+    ${lib.getExe' common-updater-scripts "update-source-version"} casacpp "$version"
-+  '';
++  dependencies = [ certifi ];
 +
 +  meta = {
-+    description = "C++ core libraries for radio interferometry data reduction";
++    description = "Reference data and converters for CASA operation";
 +    homepage = "https://casa.nrao.edu/";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.unix;
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kiranshila ];
++    platforms = lib.platforms.all;
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 106da0d63b21..eb69ca3cf792 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2500,6 +2500,8 @@ self: super: with self; {
+ 
+   casa-formats-io = callPackage ../development/python-modules/casa-formats-io { };
+ 
++  casaconfig = callPackage ../development/python-modules/casaconfig { };
++
+   casadi = toPythonModule (
+     pkgs.casadi.override {
+       pythonSupport = true;
