@@ -1,29 +1,29 @@
 From: "Kiran Shila" <me@kiranshila.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.casatools: init at 6.7.5.18
-Date: Tue, 07 Apr 2026 17:51:27 +0000
-Message-ID: <507670.patch.d7c9debef77e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.casatasks: init at 6.7.5.18
+Date: Tue, 07 Apr 2026 17:51:28 +0000
+Message-ID: <507670.patch.2c57d93813ca@nixpkgs.nixlore.dev>
 In-Reply-To: <507670@nixpkgs.nixlore.dev>
 References: <507670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670/commits/d7c9debef77e9ad32da38f774156c7e32b582222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670/commits/2c57d93813ca69530bb938d349e6b742a6b097d3
 X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/casatools/default.nix      | 113 ++++++++++++++++++
+ .../python-modules/casatasks/default.nix      | 106 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 115 insertions(+)
- create mode 100644 pkgs/development/python-modules/casatools/default.nix
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/python-modules/casatasks/default.nix
 
-diff --git a/pkgs/development/python-modules/casatools/default.nix b/pkgs/development/python-modules/casatools/default.nix
+diff --git a/pkgs/development/python-modules/casatasks/default.nix b/pkgs/development/python-modules/casatasks/default.nix
 new file mode 100644
-index 000000000000..868891e5dc4a
+index 000000000000..f778b3340490
 --- /dev/null
-+++ b/pkgs/development/python-modules/casatools/default.nix
-@@ -0,0 +1,113 @@
++++ b/pkgs/development/python-modules/casatasks/default.nix
+@@ -0,0 +1,106 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,25 +34,19 @@ index 000000000000..868891e5dc4a
 +  gnugrep,
 +  gnused,
 +  writeShellScript,
-+  cmake,
-+  pkg-config,
-+  swig,
-+  flex,
-+  bison,
-+  gfortran,
 +  jdk,
-+  setuptools,
 +  wheel,
-+  build,
-+  numpy,
++  casatools,
 +  casaconfig,
-+  casacpp,
-+  xercesc,
-+  grpc,
-+  readline,
++  matplotlib,
++  scipy,
++  certifi,
++  pyerfa,
++  setuptools,
++  pipInstallHook,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "casatools";
++  pname = "casatasks";
 +  version = "6.7.5.18";
 +
 +  src = fetchgit {
@@ -62,35 +56,24 @@ index 000000000000..868891e5dc4a
 +    fetchSubmodules = false;
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/casatools";
++  sourceRoot = "${finalAttrs.src.name}/casatasks";
 +
-+  format = "pyproject";
++  format = "other";
 +
 +  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    swig
-+    flex
-+    bison
-+    gfortran
 +    jdk
-+    grpc
-+    setuptools
 +    wheel
-+    build
-+  ];
-+
-+  dontConfigure = true;
-+
-+  buildInputs = [
-+    casacpp
-+    xercesc
-+    readline
++    setuptools
++    pipInstallHook
 +  ];
 +
 +  propagatedBuildInputs = [
-+    numpy
++    casatools
 +    casaconfig
++    matplotlib
++    scipy
++    certifi
++    pyerfa
 +  ];
 +
 +  jarName = "xml-casa-assembly-1.88.jar";
@@ -101,19 +84,29 @@ index 000000000000..868891e5dc4a
 +  };
 +
 +  postPatch = ''
-+    mkdir -p scripts/java
-+    cp ${finalAttrs.xml_jar} scripts/java/${finalAttrs.jarName}
-+    echo "${finalAttrs.version} ${finalAttrs.version}" > version.txt
-+    sed -i 's/def compute_version():/def compute_version():\n    return "${finalAttrs.version}"\ndef _compute_version_orig():/' setup.py
++    mkdir -p java
++    cp ${finalAttrs.xml_jar} java/${finalAttrs.jarName}
++  '';
++
++  buildPhase = ''
++      runHook preBuild
++      export HOME=$(mktemp -d)
++      mkdir -p $HOME/.casa/data
++      cat > $HOME/.casa/config.py <<EOF
++    measures_auto_update=False
++    data_auto_update=False
++    EOF
++      python setup.py bdist_wheel --version ${finalAttrs.version}
++      runHook postBuild
 +  '';
 +
 +  # Tests require a full CASA data directory and network access
 +  doCheck = false;
 +
-+  passthru.updateScript = writeShellScript "update-casatools" ''
++  passthru.updateScript = writeShellScript "update-casatasks" ''
 +    set -euo pipefail
-+    version=$(${lib.getExe curl} -s https://pypi.org/pypi/casatools/json | ${lib.getExe gnugrep} -oP '"version"\s*:\s*"\K[^"]+' | head -1)
-+    ${lib.getExe' common-updater-scripts "update-source-version"} python3Packages.casatools "$version"
++    version=$(${lib.getExe curl} -s https://pypi.org/pypi/casatasks/json | ${lib.getExe gnugrep} -oP '"version"\s*:\s*"\K[^"]+' | head -1)
++    ${lib.getExe' common-updater-scripts "update-source-version"} python3Packages.casatasks "$version"
 +
 +    # Extract the jar filename from the xml-casa script at the new tag
 +    jar_name=$(${lib.getExe curl} -s \
@@ -122,7 +115,7 @@ index 000000000000..868891e5dc4a
 +    jar_url="http://casa.nrao.edu/download/devel/xml-casa/java/$jar_name"
 +    jar_sri=$(nix-prefetch-url --type sha256 "$jar_url" | xargs nix hash convert --hash-algo sha256 --to sri)
 +
-+    nix_file=pkgs/development/python-modules/casatools/default.nix
++    nix_file=pkgs/development/python-modules/casatasks/default.nix
 +    ${lib.getExe gnused} -i \
 +      -e "s|xml-casa-assembly-[^ \"]*\.jar|$jar_name|" \
 +      -e "s|hash = \"sha256-.*\"; # xml-jar|hash = \"$jar_sri\"; # xml-jar|" \
@@ -130,23 +123,23 @@ index 000000000000..868891e5dc4a
 +  '';
 +
 +  meta = {
-+    description = "Python interface to core radio astronomy data processing routines";
++    description = "High-level Python tasks for radio astronomy data reduction";
 +    homepage = "https://casa.nrao.edu/";
-+    license = lib.licenses.gpl2Only;
++    license = lib.licenses.lgpl2Only;
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ kiranshila ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb69ca3cf792..18de7e99c268 100644
+index 18de7e99c268..6c9c2813b518 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -2509,6 +2509,8 @@ self: super: with self; {
      }
    );
  
-+  casatools = callPackage ../development/python-modules/casatools { };
++  casatasks = callPackage ../development/python-modules/casatasks { };
 +
-   case-converter = callPackage ../development/python-modules/case-converter { };
+   casatools = callPackage ../development/python-modules/casatools { };
  
-   cashaddress = callPackage ../development/python-modules/cashaddress { };
+   case-converter = callPackage ../development/python-modules/case-converter { };
