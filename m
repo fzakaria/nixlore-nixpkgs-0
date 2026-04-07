@@ -1,17 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: $out/share/pixmaps isn't in line with freedesktop specification
-Date: Tue, 07 Apr 2026 19:47:13 +0000
-Message-ID: <428824.c4201772625@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 19:52:46 +0000
+Message-ID: <428824.c4201800651@nixpkgs.nixlore.dev>
 In-Reply-To: <428824@nixpkgs.nixlore.dev>
 References: <428824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428824#issuecomment-4201772625
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428824#issuecomment-4201800651
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should either fix `hicolor-icon-theme` first, or scale the icons down to 512x512. Simply copying the icons into an unusable `hicolor/1024x1024` directory doesn't justify the claim of 'complying with the specification'—it is just pure breakage.
+@ccicnce113424 If you want to report an actual issue, this is not the proper way to do it. You comment seems rude to me
 
-You can continue preparing fixes for things like `fuzzel` this way, if your goal is to make the icons completely unusable across all environments first.
+I will be happy to discuss with you if you can keep it constructive and give proper explanation on the matter.
