@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] nixos/profiles/minimal/bootable: init
-Date: Tue, 07 Apr 2026 21:48:18 +0000
-Message-ID: <507740.r4071468929@nixpkgs.nixlore.dev>
-In-Reply-To: <507740@nixpkgs.nixlore.dev>
-References: <507740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] motioneye: init at 0.43.1
+Date: Tue, 07 Apr 2026 21:49:48 +0000
+Message-ID: <507719.r4071474799@nixpkgs.nixlore.dev>
+In-Reply-To: <507719@nixpkgs.nixlore.dev>
+References: <507719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740#pullrequestreview-4071468929
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507719#pullrequestreview-4071474799
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Approved.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
