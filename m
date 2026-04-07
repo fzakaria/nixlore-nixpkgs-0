@@ -1,19 +1,27 @@
-From: "hlad" <hlad@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gajim: no Jingle detected (no voip calls)
-Date: Tue, 07 Apr 2026 12:34:58 +0000
-Message-ID: <507343.c4198978191@nixpkgs.nixlore.dev>
-In-Reply-To: <507343@nixpkgs.nixlore.dev>
-References: <507343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: 1.2.2 -> 1.2.3
+Date: Tue, 07 Apr 2026 12:56:20 +0000
+Message-ID: <507440.c4199098855@nixpkgs.nixlore.dev>
+In-Reply-To: <507440@nixpkgs.nixlore.dev>
+References: <507440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507343#issuecomment-4198978191
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507440#issuecomment-4199098855
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jingle A/V calls where dropped in 2.0.0:
+## `nixpkgs-review` result
 
-> Both Gajim’s Jingle File Transfer (direct peer-to-peer file transfers) and audio/video call implementations haven’t seen a maintainer for a long time. This lack of maintenance lead to what is called “bit-rot” in tech jargon, meaning these features stopped working properly over time. We decided to hide and disable both features until they have been reimplemented properly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://gajim.org/posts/2025-02-28-gajim-2.0.0-released/
+Command: `nixpkgs-review pr 507440`
+Commit: `183d109cea8c6d9dfcdf18a56c604f46b58ab80b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qbz
