@@ -1,15 +1,16 @@
-From: "dbeley" <dbeley@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.20.01 -> 0.21.00
-Date: Tue, 07 Apr 2026 08:25:06 +0000
-Message-ID: <505786.c4197592398@nixpkgs.nixlore.dev>
-In-Reply-To: <505786@nixpkgs.nixlore.dev>
-References: <505786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
+Date: Tue, 07 Apr 2026 09:27:35 +0000
+Message-ID: <505715.c4197939586@nixpkgs.nixlore.dev>
+In-Reply-To: <505715@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505786#issuecomment-4197592398
-X-GitHub-Login: dbeley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4197939586
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@yzx9 same problem that surfaced here https://github.com/NixOS/nixpkgs/pull/500850#pullrequestreview-4025798008
+I can finally reproduce it, but I'm very confused why it happens and how to stop it. I'm going to look into it this week, but if you're interested in digging, feel free.
