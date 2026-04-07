@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: retroshare
-Date: Tue, 07 Apr 2026 20:07:45 +0000
-Message-ID: <507584.closed.1775592465@nixpkgs.nixlore.dev>
-In-Reply-To: <507584@nixpkgs.nixlore.dev>
-References: <507584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.19 -> 0.2.20
+Date: Tue, 07 Apr 2026 20:08:07 +0000
+Message-ID: <507582.merged.1775592487@nixpkgs.nixlore.dev>
+In-Reply-To: <507582@nixpkgs.nixlore.dev>
+References: <507582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507584
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507582
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as df9c7a5d765058fc2095213a1a1c4af26f90d9fe.
