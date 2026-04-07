@@ -1,44 +1,30 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] armagetronad: fix build failure for armagetronad."0.4"
-Date: Tue, 07 Apr 2026 16:13:51 +0000
-Message-ID: <507645.patch.422503a67b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.armagetronad: use virtio-gpu for client VMs
+Date: Tue, 07 Apr 2026 16:13:52 +0000
+Message-ID: <507645.patch.14c100ffb498@nixpkgs.nixlore.dev>
 In-Reply-To: <507645@nixpkgs.nixlore.dev>
 References: <507645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507645/commits/422503a67b7c8048568afc89fca6f72a2eb02523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507645/commits/14c100ffb498d7dfe082d4fd6bce7bc1e1e258cf
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/armagetronad/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/tests/armagetronad.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ar/armagetronad/package.nix b/pkgs/by-name/ar/armagetronad/package.nix
-index fdbd59665d68..1b54395c93b2 100644
---- a/pkgs/by-name/ar/armagetronad/package.nix
-+++ b/pkgs/by-name/ar/armagetronad/package.nix
-@@ -93,6 +93,12 @@ let
-             SDL2_mixer
-           ];
-           extraNativeBuildInputs = [ bison ];
-+          # `label()` was removed in protobuf 34
-+          # <https://github.com/protocolbuffers/protobuf/commit/b76faa921fdd244f374c7be0bddd4050fc42c292>
-+          postPatch = ''
-+            substituteInPlace src/network/nProtoBuf.cpp \
-+              --replace-fail 'field->label() == FieldDescriptor::LABEL_REPEATED' 'field->is_repeated()'
-+          '';
-         };
- 
-       # https://gitlab.com/armagetronad/armagetronad/-/commits/hack-0.2.8-sty+ct+ap/?ref_type=heads
-@@ -145,6 +151,8 @@ let
-       pname = mainProgram;
-       inherit (resolvedParams) version src;
- 
-+      postPatch = resolvedParams.postPatch or "";
-+
-       # Build works fine; install has a race.
-       enableParallelBuilding = true;
-       enableParallelInstalling = false;
+diff --git a/nixos/tests/armagetronad.nix b/nixos/tests/armagetronad.nix
+index 4e7833b3520b..13d4c11511a1 100644
+--- a/nixos/tests/armagetronad.nix
++++ b/nixos/tests/armagetronad.nix
+@@ -16,6 +16,7 @@ let
+       ];
+       hardware.graphics.enable = true;
+       virtualisation.memorySize = 384;
++      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+       environment = {
+         systemPackages = [ pkgs.armagetronad ];
+         variables.XAUTHORITY = "/home/${user}/.Xauthority";
