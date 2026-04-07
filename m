@@ -1,31 +1,22 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutterPackages: refactor
-Date: Tue, 07 Apr 2026 20:52:04 +0000
-Message-ID: <500309.rc3047801054@nixpkgs.nixlore.dev>
-In-Reply-To: <500309.patch.fe90d5a666a4@nixpkgs.nixlore.dev>
-References: <500309@nixpkgs.nixlore.dev> <500309.patch.fe90d5a666a4@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 21:28:02 +0000
+Message-ID: <500309.c4202307674@nixpkgs.nixlore.dev>
+In-Reply-To: <500309@nixpkgs.nixlore.dev>
+References: <500309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500309#discussion_r3047801054
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500309#issuecomment-4202307674
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/scope.nix b/pkgs/development/compilers/flutter/scope.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  self:
-> +  versionData
-> +  // {
-> +    inherit supportedTargetFlutterPlatforms;
-> +
-> +    constants = self.callPackage ./constants.nix { };
-> +
-> +    depot_tools = fetchgit {
+> Here are two more issues related to this refactor:
+> 
+> * [flutter335: `flutter create ...` crashes with an error #507700](https://github.com/NixOS/nixpkgs/issues/507700)
+> * [flutter{,338,332,329}: `flutter create ...` uses severely outdated Gradle Wrapper #507712](https://github.com/NixOS/nixpkgs/issues/507712)
+> 
+> I'll try to fix them, but if you want to fix them yourselves, go ahead!
 
-Considering that this has many python scripts and even a `pyproject.toml`, why isn't `depot_tools` packaged as a python application?
-
-Also, I think it would be more appropriate for it to go to ~~`pkgs/by-name` under its own package~~ the dart scope. ~~The flutter team could be its maintainers.~~ My reasoning is that this is also used by `dart`, which makes the `flutter` scope a dependency of `dart`, which is odd-looking because `flutter` depends on `dart`.
-
-EDIT: cipd also seems to be needed by dart, so it could be moved to that scope as well imo
+Thank you for your help. I have a general understanding of these two issues. I won't open a PR for this; you can create a fix PR for it.
