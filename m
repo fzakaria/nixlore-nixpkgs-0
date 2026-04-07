@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.12 -> 2.7.13
-Date: Tue, 07 Apr 2026 12:09:33 +0000
-Message-ID: <507567.merged.1775563773@nixpkgs.nixlore.dev>
-In-Reply-To: <507567@nixpkgs.nixlore.dev>
-References: <507567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.62 -> 0.1.67
+Date: Tue, 07 Apr 2026 12:09:46 +0000
+Message-ID: <507568.merged.1775563786@nixpkgs.nixlore.dev>
+In-Reply-To: <507568@nixpkgs.nixlore.dev>
+References: <507568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507567
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 41be82731b837b517ea1ab40c23611fbaa2b9673.
+Merged into master as 1084af1aeb7562a8d9ad2332f84ef024fd531f1c.
