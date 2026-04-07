@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tea: 0.12.0 -> 0.13.0
-Date: Tue, 07 Apr 2026 14:29:17 +0000
-Message-ID: <507605.c4199725811@nixpkgs.nixlore.dev>
-In-Reply-To: <507605@nixpkgs.nixlore.dev>
-References: <507605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 4.35.0 -> 4.36.1
+Date: Tue, 07 Apr 2026 14:29:18 +0000
+Message-ID: <507620.c4199725933@nixpkgs.nixlore.dev>
+In-Reply-To: <507620@nixpkgs.nixlore.dev>
+References: <507620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507605#issuecomment-4199725811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507620#issuecomment-4199725933
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
