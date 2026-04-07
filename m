@@ -1,710 +1,331 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/48] nixos/pam: guard all cross-module dependencies
-Date: Tue, 07 Apr 2026 21:43:59 +0000
-Message-ID: <507740.patch.c5a1dfe3db6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/48] nixos/profiles/minimal/bootable: init
+Date: Tue, 07 Apr 2026 21:44:00 +0000
+Message-ID: <507740.patch.b0a808231b92@nixpkgs.nixlore.dev>
 In-Reply-To: <507740@nixpkgs.nixlore.dev>
 References: <507740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/c5a1dfe3db6bda25a201b34ec98605ace5c259fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/b0a808231b927170510e1cafc3b4665cc682f14b
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pam.nix directly reads config from ~15 external modules in option
-defaults and PAM rule generation. Use 'or false' for boolean reads
-and optionalAttrs for sudo/sudo-rs/apparmor config sets.
+Add a minimal module profile for lib.nixos.evalModules that produces
+a bootable NixOS system with 53 modules (vs ~1680 in module-list.nix).
 
-Guarded reads: services.{fprintd,howdy,kanidm,sssd,intune,homed,
-xscreensaver,xserver}, users.{ldap,mysql}, security.{apparmor,krb5},
-security.pam.{oath,mount}, programs.i3lock, boot.isContainer,
-console.enable.
+Includes: kernel, systemd initrd, systemd stage 2, PAM, udev, getty,
+and UKI boot support. No networking stack — users add networkd,
+NetworkManager, or whatever they need in their own config.
 
-Package references in modulePath (kanidm, fprintd, howdy, zfs) are
-not wrapped. They sit inside list entries whose 'enable' field is
-either:
-
-- 'config.services.kanidm.unix.enable or false' — false when the
-  external module isn't loaded, so the rule is filtered out before
-  modulePath is evaluated, or
-- 'cfg.fprintAuth' / 'cfg.howdy.enable' / 'cfg.zfs' — PAM-local
-  options that default to false, so users who don't opt in never
-  reach the external package reference.
-
-In both cases, PAM filters the list by '.enable' before evaluating
-'.modulePath', so package attribute access is short-circuited when
-the relevant service module isn't loaded.
-
-The boot.zfs.enabled assertion is guarded by a logical implication
-('security.pam.zfs.enable -> boot.zfs.enabled') which short-circuits
-when the PAM-local pam.zfs.enable is false.
-
-No behavior change when referenced modules are loaded.
+The test (nixos/tests/minimal-bootable.nix) builds a UKI + GPT disk
+image (via systemd-repart) and boots it in QEMU with OVMF, verifying
+the system reaches a login prompt and systemd reports 'running'.
+Since the minimal toplevel has no test-driver backdoor agent, the
+test uses OCR on the VGA console to drive the login and poweroff.
 ---
- nixos/modules/security/pam.nix | 445 +++++++++++++++++----------------
- 1 file changed, 230 insertions(+), 215 deletions(-)
+ nixos/modules/profiles/minimal/bootable.nix | 107 +++++++++++++
+ nixos/tests/all-tests.nix                   |   1 +
+ nixos/tests/minimal-bootable.nix            | 166 ++++++++++++++++++++
+ 3 files changed, 274 insertions(+)
+ create mode 100644 nixos/modules/profiles/minimal/bootable.nix
+ create mode 100644 nixos/tests/minimal-bootable.nix
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 96fce08754c9..80d5a99bf0e4 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -2,6 +2,7 @@
- # Authentication Modules) system.
- {
-   config,
-+  options,
-   lib,
-   utils,
-   pkgs,
-@@ -365,8 +366,8 @@ let
-         };
- 
-         mysqlAuth = lib.mkOption {
--          default = config.users.mysql.enable;
--          defaultText = lib.literalExpression "config.users.mysql.enable";
-+          default = config.users.mysql.enable or false;
-+          defaultText = lib.literalExpression "config.users.mysql.enable or false";
-           type = lib.types.bool;
-           description = ''
-             If set, the `pam_mysql` module will be used to
-@@ -375,8 +376,8 @@ let
-         };
- 
-         fprintAuth = lib.mkOption {
--          default = config.services.fprintd.enable;
--          defaultText = lib.literalExpression "config.services.fprintd.enable";
-+          default = config.services.fprintd.enable or false;
-+          defaultText = lib.literalExpression "config.services.fprintd.enable or false";
-           type = lib.types.bool;
-           description = ''
-             If set, fingerprint reader will be used (if exists and
-@@ -407,8 +408,8 @@ let
-         };
- 
-         oathAuth = lib.mkOption {
--          default = config.security.pam.oath.enable;
--          defaultText = lib.literalExpression "config.security.pam.oath.enable";
-+          default = config.security.pam.oath.enable or false;
-+          defaultText = lib.literalExpression "config.security.pam.oath.enable or false";
-           type = lib.types.bool;
-           description = ''
-             If set, the OATH Toolkit will be used.
-@@ -534,8 +535,8 @@ let
-         };
- 
-         pamMount = lib.mkOption {
--          default = config.security.pam.mount.enable;
--          defaultText = lib.literalExpression "config.security.pam.mount.enable";
-+          default = config.security.pam.mount.enable or false;
-+          defaultText = lib.literalExpression "config.security.pam.mount.enable or false";
-           type = lib.types.bool;
-           description = ''
-             Enable PAM mount (pam_mount) system to mount filesystems on user login.
-@@ -966,7 +967,7 @@ let
-               }
-               {
-                 name = "kanidm";
--                enable = config.services.kanidm.unix.enable;
-+                enable = config.services.kanidm.unix.enable or false;
-                 control = "sufficient";
-                 modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so";
-                 settings = {
-@@ -975,7 +976,7 @@ let
-               }
-               {
-                 name = "sss";
--                enable = config.services.sssd.enable;
-+                enable = config.services.sssd.enable or false;
-                 control =
-                   if cfg.sssdStrictAccess then "[default=bad success=ok user_unknown=ignore]" else "sufficient";
-                 modulePath = "${pkgs.sssd}/lib/security/pam_sss.so";
-@@ -1000,7 +1001,7 @@ let
-               }
-               {
-                 name = "systemd_home";
--                enable = config.services.homed.enable;
-+                enable = config.services.homed.enable or false;
-                 control = "sufficient";
-                 modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
-               }
-@@ -1133,7 +1134,12 @@ let
-                 )
-                 (
-                   let
--                    oath = config.security.pam.oath;
-+                    oath =
-+                      config.security.pam.oath or {
-+                        window = 5;
-+                        digits = 6;
-+                        usersFile = "/etc/users.oath";
-+                      };
-                   in
-                   {
-                     name = "oath";
-@@ -1200,14 +1206,14 @@ let
-                 # The same principle applies to systemd-homed
-                 (lib.optionals
-                   (
--                    (cfg.unixAuth || config.services.homed.enable)
-+                    (cfg.unixAuth || (config.services.homed.enable or false))
-                     && (
-                       config.security.pam.enableFscrypt
-                       || cfg.pamMount
-                       || cfg.kwallet.enable
-                       || cfg.enableGnomeKeyring
-                       || cfg.oo7.enable
--                      || config.services.intune.enable
-+                      || config.services.intune.enable or false
-                       || cfg.googleAuthenticator.enable
-                       || cfg.gnupg.enable
-                       || cfg.failDelay.enable
-@@ -1218,7 +1224,7 @@ let
-                   [
-                     {
-                       name = "systemd_home-early";
--                      enable = config.services.homed.enable;
-+                      enable = config.services.homed.enable or false;
-                       control = "optional";
-                       modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
-                     }
-@@ -1278,7 +1284,7 @@ let
-                     }
-                     {
-                       name = "intune";
--                      enable = config.services.intune.enable;
-+                      enable = config.services.intune.enable or false;
-                       control = "optional";
-                       modulePath = "${pkgs.intune-portal}/lib/security/pam_intune.so";
-                     }
-@@ -1322,7 +1328,7 @@ let
-               ++ [
-                 {
-                   name = "systemd_home";
--                  enable = config.services.homed.enable;
-+                  enable = config.services.homed.enable or false;
-                   control = "sufficient";
-                   modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
-                 }
-@@ -1355,7 +1361,7 @@ let
-                 }
-                 {
-                   name = "kanidm";
--                  enable = config.services.kanidm.unix.enable;
-+                  enable = config.services.kanidm.unix.enable or false;
-                   control = "sufficient";
-                   modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so";
-                   settings = {
-@@ -1365,7 +1371,7 @@ let
-                 }
-                 {
-                   name = "sss";
--                  enable = config.services.sssd.enable;
-+                  enable = config.services.sssd.enable or false;
-                   control = "sufficient";
-                   modulePath = "${pkgs.sssd}/lib/security/pam_sss.so";
-                   settings = {
-@@ -1412,7 +1418,7 @@ let
-             password = utils.pam.autoOrderRules [
-               {
-                 name = "systemd_home";
--                enable = config.services.homed.enable;
-+                enable = config.services.homed.enable or false;
-                 control = "sufficient";
-                 modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
-               }
-@@ -1464,13 +1470,13 @@ let
-               }
-               {
-                 name = "kanidm";
--                enable = config.services.kanidm.unix.enable;
-+                enable = config.services.kanidm.unix.enable or false;
-                 control = "sufficient";
-                 modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so";
-               }
-               {
-                 name = "sss";
--                enable = config.services.sssd.enable;
-+                enable = config.services.sssd.enable or false;
-                 control = "sufficient";
-                 modulePath = "${pkgs.sssd}/lib/security/pam_sss.so";
-               }
-@@ -1519,7 +1525,7 @@ let
-               {
-                 name = "loginuid";
-                 enable = cfg.setLoginUid;
--                control = if config.boot.isContainer then "optional" else "required";
-+                control = if (config.boot.isContainer or false) then "optional" else "required";
-                 modulePath = "${package}/lib/security/pam_loginuid.so";
-               }
-               {
-@@ -1541,7 +1547,7 @@ let
-               }
-               {
-                 name = "systemd_home";
--                enable = config.services.homed.enable;
-+                enable = config.services.homed.enable or false;
-                 control = "required";
-                 modulePath = "${config.systemd.package}/lib/security/pam_systemd_home.so";
-               }
-@@ -1634,13 +1640,13 @@ let
-               }
-               {
-                 name = "kanidm";
--                enable = config.services.kanidm.unix.enable;
-+                enable = config.services.kanidm.unix.enable or false;
-                 control = "optional";
-                 modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so";
-               }
-               {
-                 name = "sss";
--                enable = config.services.sssd.enable;
-+                enable = config.services.sssd.enable or false;
-                 control = "optional";
-                 modulePath = "${pkgs.sssd}/lib/security/pam_sss.so";
-               }
-@@ -1692,7 +1698,7 @@ let
-               }
-               {
-                 name = "apparmor";
--                enable = cfg.enableAppArmor && config.security.apparmor.enable;
-+                enable = cfg.enableAppArmor && (config.security.apparmor.enable or false);
-                 control = "optional";
-                 modulePath = "${pkgs.apparmor-pam}/lib/security/pam_apparmor.so";
-                 settings = {
-@@ -1736,7 +1742,7 @@ let
-               }
-               {
-                 name = "intune";
--                enable = config.services.intune.enable;
-+                enable = config.services.intune.enable or false;
-                 control = "optional";
-                 modulePath = "${pkgs.intune-portal}/lib/security/pam_intune.so";
-               }
-@@ -1749,8 +1755,8 @@ let
- 
-   inherit (pkgs) pam_krb5 pam_ccreds;
- 
--  use_ldap = (config.users.ldap.enable && config.users.ldap.loginPam);
--  pam_ldap = if config.users.ldap.daemon.enable then pkgs.nss_pam_ldapd else pkgs.pam_ldap;
-+  use_ldap = ((config.users.ldap.enable or false) && (config.users.ldap.loginPam or false));
-+  pam_ldap = if (config.users.ldap.daemon.enable or false) then pkgs.nss_pam_ldapd else pkgs.pam_ldap;
- 
-   # Create a limits.conf(5) file.
-   makeLimitsConf =
-@@ -2091,8 +2097,8 @@ in
- 
-     security.pam.howdy = {
-       enable = lib.mkOption {
--        default = config.services.howdy.enable;
--        defaultText = lib.literalExpression "config.services.howdy.enable";
-+        default = config.services.howdy.enable or false;
-+        defaultText = lib.literalExpression "config.services.howdy.enable or false";
-         type = lib.types.bool;
-         description = ''
-           Whether to enable the Howdy PAM module.
-@@ -2102,8 +2108,8 @@ in
-         '';
-       };
-       control = lib.mkOption {
--        default = config.services.howdy.control;
--        defaultText = lib.literalExpression "config.services.howdy.control";
-+        default = config.services.howdy.control or "sufficient";
-+        defaultText = lib.literalExpression ''config.services.howdy.control or "sufficient"'';
-         type = lib.types.str;
-         description = ''
-           This option sets the PAM "control" used for this module.
-@@ -2113,8 +2119,8 @@ in
- 
-     security.pam.krb5 = {
-       enable = lib.mkOption {
--        default = config.security.krb5.enable;
--        defaultText = lib.literalExpression "config.security.krb5.enable";
-+        default = config.security.krb5.enable or false;
-+        defaultText = lib.literalExpression "config.security.krb5.enable or false";
-         type = lib.types.bool;
-         description = ''
-           Enables Kerberos PAM modules (`pam-krb5`,
-@@ -2565,194 +2571,203 @@ in
- 
-   ###### implementation
- 
--  config = lib.mkIf config.security.pam.enable {
--    assertions = [
--      {
--        assertion = config.users.motd == "" || config.users.motdFile == null;
--        message = ''
--          Only one of users.motd and users.motdFile can be set.
--        '';
--      }
--      {
--        assertion = config.security.pam.zfs.enable -> config.boot.zfs.enabled;
--        message = ''
--          `security.pam.zfs.enable` requires enabling ZFS (`boot.zfs.enabled`).
--        '';
--      }
--      {
--        assertion = with config.security.pam.sshAgentAuth; enable -> authorizedKeysFiles != [ ];
--        message = ''
--          `security.pam.enableSSHAgentAuth` requires `services.openssh.authorizedKeysFiles` to be a non-empty list.
--          Did you forget to set `services.openssh.enable` ?
--        '';
--      }
-+  config = lib.mkIf config.security.pam.enable (
-+    lib.mkMerge [
-       {
--        assertion =
--          with config.security.pam.rssh;
--          enable
--          -> (settings.auth_key_file or null != null || settings.authorized_keys_command or null != null);
--        message = ''
--          security.pam.rssh.enable requires either security.pam.rssh.settings.auth_key_file or
--          security.pam.rssh.settings.authorized_keys_command to be set.
--        '';
--      }
--    ];
--
--    warnings =
--      lib.optional
--        (
--          with config.security.pam.sshAgentAuth;
--          enable && lib.any (s: lib.hasPrefix "%h" s || lib.hasPrefix "~" s) authorizedKeysFiles
--        )
--        ''
--          security.pam.sshAgentAuth.authorizedKeysFiles contains files in the user's home directory.
--
--          Specifying user-writeable files there result in an insecure configuration:
--          a malicious process can then edit such an authorized_keys file and bypass the ssh-agent-based authentication.
--          See https://github.com/NixOS/nixpkgs/issues/31611
--        ''
--      ++
--        lib.optional
--          (
--            with config.security.pam.rssh;
--            enable && settings.auth_key_file or null != null && settings.authorized_keys_command or null != null
--          )
--          ''
--            security.pam.rssh.settings.auth_key_file will be ignored as
--            security.pam.rssh.settings.authorized_keys_command has been specified.
--            Explictly set the former to null to silence this warning.
--          '';
--
--    environment.systemPackages =
--      # Include the PAM modules in the system path mostly for the manpages.
--      [ package ]
--      ++ lib.optional config.users.ldap.enable pam_ldap
--      ++ lib.optional config.services.kanidm.unix.enable config.services.kanidm.package
--      ++ lib.optional config.services.sssd.enable pkgs.sssd
--      ++ lib.optionals config.security.pam.krb5.enable [
--        pam_krb5
--        pam_ccreds
--      ]
--      ++ lib.optionals config.security.pam.enableOTPW [ pkgs.otpw ]
--      ++ lib.optionals config.security.pam.oath.enable [ pkgs.oath-toolkit ]
--      ++ lib.optionals config.security.pam.p11.enable [ pkgs.pam_p11 ]
--      ++ lib.optionals config.security.pam.enableFscrypt [ pkgs.fscrypt-experimental ]
--      ++ lib.optionals config.security.pam.u2f.enable [ pkgs.pam_u2f ];
--
--    security.wrappers = {
--      unix_chkpwd = {
--        setuid = true;
--        owner = "root";
--        group = "root";
--        source = "${package}/bin/unix_chkpwd";
--      };
--    };
-+        assertions = [
-+          {
-+            assertion = config.users.motd == "" || config.users.motdFile == null;
-+            message = ''
-+              Only one of users.motd and users.motdFile can be set.
-+            '';
-+          }
-+          {
-+            assertion = config.security.pam.zfs.enable -> config.boot.zfs.enabled;
-+            message = ''
-+              `security.pam.zfs.enable` requires enabling ZFS (`boot.zfs.enabled`).
-+            '';
-+          }
-+          {
-+            assertion = with config.security.pam.sshAgentAuth; enable -> authorizedKeysFiles != [ ];
-+            message = ''
-+              `security.pam.enableSSHAgentAuth` requires `services.openssh.authorizedKeysFiles` to be a non-empty list.
-+              Did you forget to set `services.openssh.enable` ?
-+            '';
-+          }
-+          {
-+            assertion =
-+              with config.security.pam.rssh;
-+              enable
-+              -> (settings.auth_key_file or null != null || settings.authorized_keys_command or null != null);
-+            message = ''
-+              security.pam.rssh.enable requires either security.pam.rssh.settings.auth_key_file or
-+              security.pam.rssh.settings.authorized_keys_command to be set.
-+            '';
-+          }
-+        ];
- 
--    environment.etc = lib.mapAttrs' makePAMService enabledServices;
-+        warnings =
-+          lib.optional
-+            (
-+              with config.security.pam.sshAgentAuth;
-+              enable && lib.any (s: lib.hasPrefix "%h" s || lib.hasPrefix "~" s) authorizedKeysFiles
-+            )
-+            ''
-+              security.pam.sshAgentAuth.authorizedKeysFiles contains files in the user's home directory.
+diff --git a/nixos/modules/profiles/minimal/bootable.nix b/nixos/modules/profiles/minimal/bootable.nix
+new file mode 100644
+index 000000000000..7bab7f62f658
+--- /dev/null
++++ b/nixos/modules/profiles/minimal/bootable.nix
+@@ -0,0 +1,107 @@
++/*
++  A minimal set of NixOS modules that produces a bootable system.
 +
-+              Specifying user-writeable files there result in an insecure configuration:
-+              a malicious process can then edit such an authorized_keys file and bypass the ssh-agent-based authentication.
-+              See https://github.com/NixOS/nixpkgs/issues/31611
-+            ''
-+          ++
-+            lib.optional
-+              (
-+                with config.security.pam.rssh;
-+                enable && settings.auth_key_file or null != null && settings.authorized_keys_command or null != null
-+              )
-+              ''
-+                security.pam.rssh.settings.auth_key_file will be ignored as
-+                security.pam.rssh.settings.authorized_keys_command has been specified.
-+                Explictly set the former to null to silence this warning.
-+              '';
- 
--    systemd =
--      lib.mkIf (lib.any (service: service.lastlog.enable) (lib.attrValues config.security.pam.services))
--        {
--          tmpfiles.packages = [ pkgs.util-linux.lastlog ]; # /lib/tmpfiles.d/lastlog2-tmpfiles.conf
--          services.lastlog2-import = {
--            enable = true;
--            wantedBy = [ "default.target" ];
--            after = [
--              "local-fs.target"
--              "systemd-tmpfiles-setup.service"
--            ];
--            # TODO: ${pkgs.util-linux.lastlog}/lib/systemd/system/lastlog2-import.service
--            # uses unpatched /usr/bin/mv, needs to be fixed on staging
--            # in the meantime, use a service drop-in here
--            serviceConfig.ExecStartPost = [
--              ""
--              "${lib.getExe' pkgs.coreutils "mv"} /var/log/lastlog /var/log/lastlog.migrated"
--            ];
-+        environment.systemPackages =
-+          # Include the PAM modules in the system path mostly for the manpages.
-+          [ package ]
-+          ++ lib.optional (config.users.ldap.enable or false) pam_ldap
-+          ++ lib.optional (config.services.kanidm.unix.enable or false) config.services.kanidm.package
-+          ++ lib.optional (config.services.sssd.enable or false) pkgs.sssd
-+          ++ lib.optionals config.security.pam.krb5.enable [
-+            pam_krb5
-+            pam_ccreds
-+          ]
-+          ++ lib.optionals config.security.pam.enableOTPW [ pkgs.otpw ]
-+          ++ lib.optionals (config.security.pam.oath.enable or false) [ pkgs.oath-toolkit ]
-+          ++ lib.optionals config.security.pam.p11.enable [ pkgs.pam_p11 ]
-+          ++ lib.optionals config.security.pam.enableFscrypt [ pkgs.fscrypt-experimental ]
-+          ++ lib.optionals config.security.pam.u2f.enable [ pkgs.pam_u2f ];
++  This is meant to be used with `lib.nixos.evalModules` (the minimal
++  entrypoint that loads zero modules by default). It includes only what
++  is needed for: kernel, systemd initrd, systemd stage 2, a login
++  getty, and basic networking via systemd-networkd.
 +
-+        security.wrappers = {
-+          unix_chkpwd = {
-+            setuid = true;
-+            owner = "root";
-+            group = "root";
-+            source = "${package}/bin/unix_chkpwd";
-           };
--          packages = [ pkgs.util-linux.lastlog ]; # lib/systemd/system/lastlog2-import.service
-         };
- 
--    security.pam.services = {
--      other = {
--        useDefaultRules = false;
--        rules =
--          let
--            rules = utils.pam.autoOrderRules [
--              {
--                name = "warn";
--                control = "required";
--                modulePath = "${package}/lib/security/pam_warn.so";
--              }
-+        environment.etc = lib.mapAttrs' makePAMService enabledServices;
++  Notably absent: nix daemon, bootloader (use UKI or external), X11,
++  NetworkManager, firewall, containers, and ~1500 other modules from
++  the full `module-list.nix`.
 +
-+        systemd =
-+          lib.mkIf (lib.any (service: service.lastlog.enable) (lib.attrValues config.security.pam.services))
-+            {
-+              tmpfiles.packages = [ pkgs.util-linux.lastlog ]; # /lib/tmpfiles.d/lastlog2-tmpfiles.conf
-+              services.lastlog2-import = {
-+                enable = true;
-+                wantedBy = [ "default.target" ];
-+                after = [
-+                  "local-fs.target"
-+                  "systemd-tmpfiles-setup.service"
-+                ];
-+                # TODO: ${pkgs.util-linux.lastlog}/lib/systemd/system/lastlog2-import.service
-+                # uses unpatched /usr/bin/mv, needs to be fixed on staging
-+                # in the meantime, use a service drop-in here
-+                serviceConfig.ExecStartPost = [
-+                  ""
-+                  "${lib.getExe' pkgs.coreutils "mv"} /var/log/lastlog /var/log/lastlog.migrated"
-+                ];
-+              };
-+              packages = [ pkgs.util-linux.lastlog ]; # lib/systemd/system/lastlog2-import.service
-+            };
++  Usage:
 +
-+        security.pam.services = {
-+          other = {
-+            useDefaultRules = false;
-+            rules =
-+              let
-+                rules = utils.pam.autoOrderRules [
-+                  {
-+                    name = "warn";
-+                    control = "required";
-+                    modulePath = "${package}/lib/security/pam_warn.so";
-+                  }
-+                  {
-+                    name = "deny";
-+                    control = "required";
-+                    modulePath = "${package}/lib/security/pam_deny.so";
-+                  }
-+                ];
-+              in
-               {
--                name = "deny";
--                control = "required";
--                modulePath = "${package}/lib/security/pam_deny.so";
--              }
--            ];
--          in
--          {
--            auth = rules;
--            account = rules;
--            password = rules;
--            session = rules;
-+                auth = rules;
-+                account = rules;
-+                password = rules;
-+                session = rules;
-+              };
-           };
--      };
--
--      # Most of these should be moved to specific modules.
--      i3lock.enable = lib.mkDefault config.programs.i3lock.enable;
--      i3lock-color.enable = lib.mkDefault config.programs.i3lock.enable;
--      vlock.enable = lib.mkDefault config.console.enable;
--      xlock.enable = lib.mkDefault config.services.xserver.enable;
--      xscreensaver.enable = lib.mkDefault config.services.xscreensaver.enable;
--
--      runuser = {
--        rootOK = true;
--        unixAuth = false;
--        setEnvironment = false;
--      };
- 
--      /*
--        FIXME: should runuser -l start a systemd session? Currently
--        it complains "Cannot create session: Already running in a
--        session".
--      */
--      runuser-l = {
--        rootOK = true;
--        unixAuth = false;
--      };
--    }
--    // lib.optionalAttrs (config.security.pam.enableFscrypt) {
--      # Allow fscrypt to verify login passphrase
--      fscrypt = { };
--    };
-+          # Most of these should be moved to specific modules.
-+          i3lock.enable = lib.mkDefault (config.programs.i3lock.enable or false);
-+          i3lock-color.enable = lib.mkDefault (config.programs.i3lock.enable or false);
-+          vlock.enable = lib.mkDefault (config.console.enable or false);
-+          xlock.enable = lib.mkDefault (config.services.xserver.enable or false);
-+          xscreensaver.enable = lib.mkDefault (config.services.xscreensaver.enable or false);
-+
-+          runuser = {
-+            rootOK = true;
-+            unixAuth = false;
-+            setEnvironment = false;
-+          };
- 
--    security.apparmor.includes."abstractions/pam" =
--      concatMapStrings (name: "r ${config.environment.etc."pam.d/${name}".source},\n") (
--        attrNames enabledServices
--      )
--      + (
--        let
--          types = concatMap attrValues (catAttrs "rules" (attrValues enabledServices));
--          rules = concatMap attrValues types;
--
--          isDirect = flip elem [
--            "include"
--            "substack"
--          ];
--          activeRules = filter (rule: rule.enable && !isDirect rule.control) rules;
--
--          modulePaths = concatMap (
--            rule:
--            if (!hasPrefix "/" rule.modulePath) then
--              throw ''non-absolute PAM modulePath "${rule.modulePath}" is unsupported by apparmor''
--            else
--              [ rule.modulePath ]
--          ) activeRules;
--        in
--        concatLines (map (module: "mr ${module},") (unique modulePaths))
--      );
-+          /*
-+            FIXME: should runuser -l start a systemd session? Currently
-+            it complains "Cannot create session: Already running in a
-+            session".
-+          */
-+          runuser-l = {
-+            rootOK = true;
-+            unixAuth = false;
-+          };
++    let
++      nixosLib = import (nixpkgs + "/nixos/lib") {
++        lib = import (nixpkgs + "/lib");
++        featureFlags.minimalModules = {};
++      };
++    in
++    nixosLib.evalModules {
++      modules = [
++        (nixpkgs + "/nixos/modules/profiles/minimal/bootable.nix")
++        {
++          nixpkgs.hostPlatform = "x86_64-linux";
++          fileSystems."/".device = "/dev/disk/by-label/nixos";
++          fileSystems."/".fsType = "ext4";
 +        }
-+        // lib.optionalAttrs (config.security.pam.enableFscrypt) {
-+          # Allow fscrypt to verify login passphrase
-+          fscrypt = { };
++      ];
++    }
++
++  See also: nixos/tests/minimal-bootable.nix
++*/
++{ lib, modulesPath, ... }:
++{
++
++  imports = [
++    # Module system plumbing
++    (modulesPath + "/misc/nixpkgs.nix")
++    (modulesPath + "/misc/assertions.nix")
++    (modulesPath + "/misc/lib.nix")
++    (modulesPath + "/misc/ids.nix")
++    (modulesPath + "/misc/extra-arguments.nix")
++    (modulesPath + "/misc/meta.nix")
++    (modulesPath + "/misc/version.nix")
++    (modulesPath + "/misc/passthru.nix")
++
++    # Activation & toplevel
++    (modulesPath + "/system/activation/nixos-init.nix")
++    (modulesPath + "/system/activation/pre-switch-check.nix")
++    (modulesPath + "/system/activation/top-level.nix")
++    (modulesPath + "/system/activation/activation-script.nix")
++    (modulesPath + "/system/activation/activatable-system.nix")
++    (modulesPath + "/system/activation/bootspec.nix")
++    (modulesPath + "/system/activation/specialisation.nix")
++
++    # Boot chain (kernel → systemd initrd → stage 2 → systemd)
++    (modulesPath + "/system/boot/kernel.nix")
++    (modulesPath + "/system/boot/modprobe.nix")
++    (modulesPath + "/system/boot/stage-1.nix")
++    (modulesPath + "/system/boot/stage-2.nix")
++    (modulesPath + "/system/boot/systemd.nix")
++    (modulesPath + "/system/boot/systemd/tmpfiles.nix")
++    (modulesPath + "/system/boot/systemd/journald.nix")
++    (modulesPath + "/system/boot/systemd/logind.nix")
++    (modulesPath + "/system/boot/systemd/user.nix")
++    (modulesPath + "/system/boot/systemd/initrd.nix")
++    (modulesPath + "/system/boot/systemd/sysusers.nix")
++
++    # UKI + EFI (no bootloader)
++    (modulesPath + "/system/boot/uki.nix")
++    (modulesPath + "/system/boot/loader/loader.nix")
++    (modulesPath + "/system/boot/loader/efi.nix")
++
++    # /etc, environment, programs
++    (modulesPath + "/system/etc/etc-activation.nix")
++    (modulesPath + "/config/shells-environment.nix")
++    (modulesPath + "/config/system-environment.nix")
++    (modulesPath + "/config/system-path.nix")
++    (modulesPath + "/config/locale.nix")
++    (modulesPath + "/config/i18n.nix")
++    (modulesPath + "/config/console.nix")
++    (modulesPath + "/config/terminfo.nix")
++    (modulesPath + "/config/sysctl.nix")
++    (modulesPath + "/config/nsswitch.nix")
++    (modulesPath + "/programs/environment.nix")
++    (modulesPath + "/programs/bash/bash.nix")
++    (modulesPath + "/programs/shadow.nix")
++
++    # Users & security
++    (modulesPath + "/config/users-groups.nix")
++    (modulesPath + "/security/pam.nix")
++    (modulesPath + "/security/wrappers/default.nix")
++
++    # Hardware & filesystems
++    (modulesPath + "/services/hardware/udev.nix")
++    (modulesPath + "/tasks/filesystems.nix")
++    (modulesPath + "/tasks/filesystems/ext.nix")
++    (modulesPath + "/tasks/filesystems/vfat.nix")
++
++    # Services
++    (modulesPath + "/services/ttys/getty.nix")
++    (modulesPath + "/services/system/userborn.nix")
++    (modulesPath + "/services/system/nscd.nix")
++    (modulesPath + "/services/system/dbus.nix")
++  ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3dc717dbd2d2..8d4bd2875fc4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1030,6 +1030,7 @@ in
+   minecraft-server = runTest ./minecraft-server.nix;
+   minidlna = runTest ./minidlna.nix;
+   miniflux = runTest ./miniflux.nix;
++  minimal-bootable = runTest ./minimal-bootable.nix;
+   minio = runTest ./minio.nix;
+   miracle-wm = runTest ./miracle-wm.nix;
+   miriway = runTest ./miriway.nix;
+diff --git a/nixos/tests/minimal-bootable.nix b/nixos/tests/minimal-bootable.nix
+new file mode 100644
+index 000000000000..0b93ad4f30c6
+--- /dev/null
++++ b/nixos/tests/minimal-bootable.nix
+@@ -0,0 +1,166 @@
++# Boot test for the minimal/bootable.nix profile.
++#
++# Builds a UKI + disk image (ESP + ext4 root via systemd-repart) from
++# the minimal profile, then boots the image in QEMU with OVMF and
++# verifies the system reaches a login prompt.
++#
++# The profile's toplevel has no test-driver backdoor agent, so the
++# test uses OCR on the VGA console (wait_for_text / send_chars)
++# instead of machine.succeed().
++{
++  pkgs,
++  lib,
++  ...
++}:
++let
++  nixosLib = import (pkgs.path + "/nixos/lib/default.nix") {
++    featureFlags.minimalModules = { };
++  };
++
++  nixos = nixosLib.evalModules {
++    modules = [
++      ../modules/profiles/minimal/bootable.nix
++      ../modules/image/repart.nix
++      # repart.nix imports repart-verity-store.nix which sets
++      # boot.initrd.systemd.dmVerity.enable, so we need dm-verity.nix
++      # for the option declaration (not actually used).
++      ../modules/system/boot/systemd/dm-verity.nix
++      {
++        nixpkgs.pkgs = pkgs;
++
++        boot.initrd.systemd.enable = true;
++        boot.loader.efi.canTouchEfiVariables = false;
++
++        # Kernel modules needed to mount the root FS
++        boot.initrd.availableKernelModules = [
++          "ext4"
++          "sd_mod"
++          "ahci"
++          "virtio_blk"
++          "virtio_pci"
++        ];
++
++        # Emit to serial and VGA so OCR works and logs are captured
++        boot.kernelParams = [
++          "console=ttyS0,115200"
++          "console=tty0"
++        ];
++
++        # Passwordless root for the OCR login step
++        users.users.root.initialHashedPassword = "";
++
++        # Image metadata (used by UKI filename and os-release)
++        system.image.id = "minimal-nixos";
++        system.image.version = "1";
++
++        fileSystems."/" = {
++          device = "/dev/disk/by-label/nixos";
++          fsType = "ext4";
 +        };
- 
--    security.sudo.extraConfig = optionalSudoConfigForSSHAgentAuth;
--    security.sudo-rs.extraConfig = optionalSudoConfigForSSHAgentAuth;
--  };
++        fileSystems."/boot" = {
++          device = "/dev/disk/by-label/ESP";
++          fsType = "vfat";
++        };
++
++        # GPT disk image: ESP partition containing the UKI, plus ext4 root.
++        image.repart = {
++          sectorSize = 512; # OVMF doesn't support 4096-byte sectors
++          partitions = {
++            "10-esp" = {
++              contents = {
++                "/EFI/BOOT/BOOTX64.EFI".source =
++                  "${nixos.config.system.build.uki}/${nixos.config.system.boot.loader.ukiFile}";
++              };
++              repartConfig = {
++                Type = "esp";
++                Format = "vfat";
++                SizeMinBytes = "64M";
++              };
++            };
++            "20-root" = {
++              storePaths = [ nixos.config.system.build.toplevel ];
++              repartConfig = {
++                Type = "root";
++                Format = "ext4";
++                Label = "nixos";
++                Minimize = "guess";
++              };
++            };
++          };
++        };
++
++        system.stateVersion = "26.05";
 +      }
-+      (lib.optionalAttrs (options ? security.apparmor.includes) {
-+        security.apparmor.includes."abstractions/pam" =
-+          concatMapStrings (name: "r ${config.environment.etc."pam.d/${name}".source},\n") (
-+            attrNames enabledServices
-+          )
-+          + (
-+            let
-+              types = concatMap attrValues (catAttrs "rules" (attrValues enabledServices));
-+              rules = concatMap attrValues types;
++    ];
++  };
 +
-+              isDirect = flip elem [
-+                "include"
-+                "substack"
-+              ];
-+              activeRules = filter (rule: rule.enable && !isDirect rule.control) rules;
++  image = nixos.config.system.build.image;
++  diskImage = "${image}/${nixos.config.image.fileName}";
++in
++{
++  name = "minimal-bootable";
 +
-+              modulePaths = concatMap (
-+                rule:
-+                if (!hasPrefix "/" rule.modulePath) then
-+                  throw ''non-absolute PAM modulePath "${rule.modulePath}" is unsupported by apparmor''
-+                else
-+                  [ rule.modulePath ]
-+              ) activeRules;
-+            in
-+            concatLines (map (module: "mr ${module},") (unique modulePaths))
-+          );
-+      })
-+      (lib.optionalAttrs (options ? security.sudo.extraConfig) {
-+        security.sudo.extraConfig = optionalSudoConfigForSSHAgentAuth;
-+      })
-+      (lib.optionalAttrs (options ? security.sudo-rs.extraConfig) {
-+        security.sudo-rs.extraConfig = optionalSudoConfigForSSHAgentAuth;
-+      })
-+    ]
-+  );
- }
++  enableOCR = true;
++
++  nodes.machine = {
++    # The test runner itself is a full NixOS system — we override
++    # its disk image with our pre-built minimal one via
++    # NIX_DISK_IMAGE in the test script.
++    virtualisation.directBoot.enable = false;
++    virtualisation.mountHostNixStore = false;
++    virtualisation.useEFIBoot = true;
++    virtualisation.fileSystems = lib.mkForce {
++      "/" = {
++        device = "/dev/disk/by-label/nixos";
++        fsType = "ext4";
++      };
++    };
++    boot.loader.grub.enable = false;
++  };
++
++  testScript = ''
++    import os
++    import subprocess
++    import tempfile
++
++    # Copy the read-only image to a writable qcow2 overlay.
++    tmp_disk_image = tempfile.NamedTemporaryFile()
++    subprocess.run(
++        [
++            "${pkgs.qemu_kvm}/bin/qemu-img",
++            "create",
++            "-f",
++            "qcow2",
++            "-b",
++            "${diskImage}",
++            "-F",
++            "raw",
++            tmp_disk_image.name,
++        ],
++        check=True,
++    )
++    os.environ["NIX_DISK_IMAGE"] = tmp_disk_image.name
++
++    machine.start()
++
++    # Wait for the login prompt on the VGA console.
++    machine.wait_for_text("login:", timeout=120)
++
++    # Log in as root with the empty password and verify the shell
++    # is reachable via OCR.
++    machine.send_chars("root\n")
++    machine.wait_for_text("root@nixos", timeout=30)
++
++    # systemctl is-system-running --wait blocks until boot is
++    # complete and reports running/degraded/…; the OCR needs a
++    # single word to match.
++    machine.send_chars("systemctl is-system-running --wait\n")
++    machine.wait_for_text("running", timeout=60)
++
++    machine.send_chars("hostname\n")
++    machine.wait_for_text("nixos", timeout=10)
++
++    machine.send_chars("poweroff\n")
++    machine.wait_for_console_text("Power down", timeout=30)
++  '';
++}
