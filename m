@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] buttplug-lite: init at 2.5.5
-Date: Tue, 07 Apr 2026 15:42:21 +0000
-Message-ID: <507456.c4200297921@nixpkgs.nixlore.dev>
-In-Reply-To: <507456@nixpkgs.nixlore.dev>
-References: <507456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: 1.2.2 -> 1.2.3
+Date: Tue, 07 Apr 2026 15:46:00 +0000
+Message-ID: <507440.merged.1775576760@nixpkgs.nixlore.dev>
+In-Reply-To: <507440@nixpkgs.nixlore.dev>
+References: <507440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507456#issuecomment-4200297921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2928
+Merged into master as e37f3c604a76ef81484487a6c243117fd375dca5.
