@@ -1,32 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.1.62 -> 0.1.67
-Date: Tue, 07 Apr 2026 12:04:25 +0000
-Message-ID: <507568.c4198808743@nixpkgs.nixlore.dev>
-In-Reply-To: <507568@nixpkgs.nixlore.dev>
-References: <507568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.{better-diagnostic-virtual-text,garbage-day-nvim,runner-nvim}: init
+Date: Tue, 07 Apr 2026 12:05:10 +0000
+Message-ID: <507562.c4198812725@nixpkgs.nixlore.dev>
+In-Reply-To: <507562@nixpkgs.nixlore.dev>
+References: <507562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507568#issuecomment-4198808743
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507562#issuecomment-4198812725
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 507562 --package vimPlugins.garbage-day-nvim --package vimPlugins.runner-nvim --package vimPlugins.better-diagnostic-virtual-text`
+Commit: `b57eae8b862d7bcec9cb636ab218812161f55ace`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.better-diagnostic-virtual-text
+- vimPlugins.garbage-day-nvim
+- vimPlugins.runner-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.better-diagnostic-virtual-text
+- vimPlugins.garbage-day-nvim
+- vimPlugins.runner-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.better-diagnostic-virtual-text
+- vimPlugins.garbage-day-nvim
+- vimPlugins.runner-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vimPlugins.better-diagnostic-virtual-text
+- vimPlugins.garbage-day-nvim
+- vimPlugins.runner-nvim
