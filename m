@@ -1,55 +1,106 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] navidrome: 0.60.3 -> 0.61.1
-Date: Tue, 07 Apr 2026 14:43:20 +0000
-Message-ID: <507628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.60.3 -> 0.61.1
+Date: Tue, 07 Apr 2026 14:43:21 +0000
+Message-ID: <507628.patch.0cc75810a1b5@nixpkgs.nixlore.dev>
+In-Reply-To: <507628@nixpkgs.nixlore.dev>
+References: <507628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507628/commits/0cc75810a1b5585fa2fa193ae4aaa4b9cf15f45e
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #505529
-
-changelog: https://github.com/navidrome/navidrome/releases/tag/v0.61.0
-changelog: https://github.com/navidrome/navidrome/releases/tag/v0.61.1
-
-Includes breaking change and 3 security fixes, including CVE-2026-33809.
-
-package-lock.json is broken, PR https://github.com/navidrome/navidrome/pull/5276 proposed, using .patch from commit diff to apply changes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 88faa7ae8e08f2d08eeef515d325014ab3da831d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507628
-base-commit: beecd39cd6992ff37e68beb0a456b5e17a676c8b
+ doc/release-notes/rl-2511.section.md  |  2 ++
+ pkgs/by-name/na/navidrome/package.nix | 29 +++++++++++++++++++--------
+ 2 files changed, 23 insertions(+), 8 deletions(-)
+
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 0e9e8050da2d..10613484396b 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -443,6 +443,8 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
+ 
+ - `haskell.lib.addOptparseApplicativeCompletionScripts` has been removed, use `haskellPackages.generateOptparseApplicativeCompletions` instead.
+ 
++- `navidrome` has removed the built-in Spotify integration https://github.com/navidrome/navidrome/releases/tag/v0.61.0 has details on optional replacements
++
+ - `lib.attrsets.cartesianProductOfSets` has been removed, following its deprecation in NixOS 24.11. Use `lib.attrsets.cartesianProduct` instead.
+ 
+ - `lib.attrsets.zipWithNames` has been removed, following its deprecation in 2009. Use `lib.attrsets.zipAttrsWithNames` instead.
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index ed97690bac4e..c8267ea640d0 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -3,6 +3,7 @@
+   buildPackages,
+   fetchFromGitHub,
+   fetchNpmDeps,
++  fetchpatch,
+   lib,
+   nodejs_24,
+   npmHooks,
+@@ -19,23 +20,37 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "navidrome";
+-  version = "0.60.3";
++  version = "0.61.1";
+ 
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DwVmNJKjwEhTKIVPYFqaUR9SD4HpACkK4XJoFfQVRus=";
++    hash = "sha256-BRMJCBQl38AqsCI2UYQ9X36U57pg9uuiHsx8sHpVBKE=";
+   };
+ 
+-  vendorHash = "sha256-StI4CfWN/OnbYFktRriTJWMHTuJkCinpYk9qgsxMGG8=";
++  patches = [
++    # https://github.com/navidrome/navidrome/pull/5276 (waiting on release)
++    (fetchpatch {
++      name = "regenerate-package-lock-json";
++      url = "https://github.com/navidrome/navidrome/compare/v0.61.1...33a05ef662760fd9feb0a3ae43c7fe149eda610b.patch";
++      hash = "sha256-IQ0wJ7vsSaLjBZS/fKIApNM8UV8oj6L2taCQIPhHvwg=";
++    })
++  ];
++
++  vendorHash = "sha256-iVXJPP41rIpC6Tu1P/jWcePYCQ2Z9lEoTOrDLN26kTU=";
+ 
+   npmRoot = "ui";
+ 
+   npmDeps = fetchNpmDeps {
+-    inherit (finalAttrs) src;
++    inherit (finalAttrs) src patches;
++    # Remove after https://github.com/navidrome/navidrome/pull/5276 is released
++    # patches are applied after we run npmDeps without inheriting patches here
++    # so we have to get out of the sourceRoot to apply it then get back in to it
++    prePatch = "cd ..";
++    postPatch = "cd ui";
+     sourceRoot = "${finalAttrs.src.name}/ui";
+-    hash = "sha256-EA2WM7xaqP7rS0pjx+yXwpjdauaduvDefmFH73eByxI=";
++    hash = "sha256-iXey2XmDwsTR1/bIrBLzm6uvVGzPgQFcDLUtNy8robI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -66,9 +81,6 @@ buildGoModule (finalAttrs: {
+ 
+   env = lib.optionalAttrs stdenv.cc.isGNU {
+     CGO_CFLAGS = toString [ "-Wno-return-local-addr" ];
+-    # Workaround for https://github.com/golang/go/issues/77387
+-    # Remove when go1.25.8 has been merged
+-    CGO_CFLAGS_ALLOW = "--define-prefix";
+   };
+ 
+   postPatch = ''
+@@ -81,6 +93,7 @@ buildGoModule (finalAttrs: {
+ 
+   tags = [
+     "netgo"
++    "sqlite_fts5"
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
