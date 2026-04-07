@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] opensc: 0.26.1 -> 0.27.1
-Date: Tue, 07 Apr 2026 08:04:58 +0000
-Message-ID: <507503.r4066618859@nixpkgs.nixlore.dev>
-In-Reply-To: <507503@nixpkgs.nixlore.dev>
-References: <507503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1774699422-ga16517 -> 0.0.1775463997-ga80857
+Date: Tue, 07 Apr 2026 08:07:48 +0000
+Message-ID: <507214.merged.1775549268@nixpkgs.nixlore.dev>
+In-Reply-To: <507214@nixpkgs.nixlore.dev>
+References: <507214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507503#pullrequestreview-4066618859
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into master as 0e1528650d70e023897f9ba5ab12dde83be24fb3.
