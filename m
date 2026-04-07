@@ -1,15 +1,32 @@
-From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listmonk: 6.0.0 -> 6.1.0
-Date: Tue, 07 Apr 2026 10:21:37 +0000
-Message-ID: <506772.c4198275007@nixpkgs.nixlore.dev>
-In-Reply-To: <506772@nixpkgs.nixlore.dev>
-References: <506772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rocmPackages.rocprofiler-sdk: init at 7.2.1
+Date: Tue, 07 Apr 2026 10:57:46 +0000
+Message-ID: <506820.rc3044529812@nixpkgs.nixlore.dev>
+In-Reply-To: <506820.patch.a735cae56797@nixpkgs.nixlore.dev>
+References: <506820@nixpkgs.nixlore.dev> <506820.patch.a735cae56797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506772#issuecomment-4198275007
-X-GitHub-Login: lukas-mertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506820#discussion_r3044529812
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should also get the security label, as it includes security fixes.
+> diff --git a/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix b/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +  doCheck = false; # Requires GPU
+> +
+> +  postFixup = ''
+> +    patchelf $out/lib/*.so \
+> +      --add-rpath ${aqlprofile}/lib \
+> +      --add-needed libhsa-amd-aqlprofile64.so
+> +  '';
+> +
+
+For `-attv` to work, I needed to add rocprof-trace-decoder:
+```
+    for f in $out/bin/*; do
+      wrapProgram "$f" --add-flags "--att-library-path ${lib.makeLibraryPath [ rocprof-trace-decoder ]}"
+    done
+```
