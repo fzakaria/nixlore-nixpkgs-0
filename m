@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intiface-central: 3.0.0 -> 3.0.4+40
-Date: Tue, 07 Apr 2026 00:44:30 +0000
-Message-ID: <506589.merged.1775522670@nixpkgs.nixlore.dev>
-In-Reply-To: <506589@nixpkgs.nixlore.dev>
-References: <506589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix aarch64-linux build failure
+Date: Tue, 07 Apr 2026 00:59:52 +0000
+Message-ID: <506893.merged.1775523592@nixpkgs.nixlore.dev>
+In-Reply-To: <506893@nixpkgs.nixlore.dev>
+References: <506893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506589
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506893
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8498580f6c9ba14da4ee9d7278075f3722a3abf3.
+Merged into master as 0af1dea2a23157f9296062b6e16a5c95e2bad8bc.
