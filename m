@@ -1,58 +1,33 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] nixos/initrd: use hasAttrByPath for legacy option assertions
-Date: Tue, 07 Apr 2026 18:19:40 +0000
-Message-ID: <507676.patch.d201a33bbf57@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] nixos/getty: use 'or false' for boot.isContainer read
+Date: Tue, 07 Apr 2026 18:19:41 +0000
+Message-ID: <507676.patch.93f9592c2c5b@nixpkgs.nixlore.dev>
 In-Reply-To: <507676@nixpkgs.nixlore.dev>
 References: <507676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676/commits/d201a33bbf57a054a1ccd21f1f69c43e34a0ec8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676/commits/93f9592c2c5bb9aca8c32d42e6657db31bddc20a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In initrd.nix, legacy option assertions used map with throw "impossible"
-as the attrByPath default, failing when the option path doesn't exist.
-Replace map with concatMap + lib.optional (lib.hasAttrByPath ...) to
-skip the assertion entirely for absent options — if the option isn't
-defined, it can't be non-empty.
+boot.isContainer is defined in virtualisation/nixos-containers.nix.
+Guard reads so this module works without the containers module loaded.
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 24 ++++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ nixos/modules/services/ttys/getty.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 311bf9cc9aa1..debb6397bffa 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -471,16 +471,20 @@ in
-       let
-         obsoleteOpt =
-           opts: msgFn:
--          lib.flip map opts (opt: {
--            assertion = lib.attrByPath opt (throw "impossible") config.boot.initrd == "";
--            message = ''
--              ${msgFn (lib.concatStringsSep "." opt)}
--                  Definitions:
--              ${lib.concatMapStringsSep "\n" ({ file, ... }: "    - ${file}")
--                (lib.attrByPath opt (throw "impossible") options.boot.initrd).definitionsWithLocations
--              }
--            '';
--          });
-+          lib.flip lib.concatMap opts (
-+            opt:
-+            # Only assert if the option actually exists (it may not with minimal modules)
-+            lib.optional (lib.hasAttrByPath opt config.boot.initrd) {
-+              assertion = lib.attrByPath opt "" config.boot.initrd == "";
-+              message = ''
-+                ${msgFn (lib.concatStringsSep "." opt)}
-+                    Definitions:
-+                ${lib.concatMapStringsSep "\n" ({ file, ... }: "    - ${file}")
-+                  (lib.attrByPath opt (throw "impossible") options.boot.initrd).definitionsWithLocations
-+                }
-+              '';
-+            }
-+          );
-       in
-       [
-         {
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index 693716e738d7..7f6313936369 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -211,7 +211,7 @@ in
+       ];
+       serviceConfig.Restart = "always";
+       restartIfChanged = false;
+-      enable = mkDefault config.boot.isContainer;
++      enable = mkDefault (config.boot.isContainer or false);
+     };
+ 
+     environment.etc.issue = mkDefault {
