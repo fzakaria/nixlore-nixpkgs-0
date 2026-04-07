@@ -1,68 +1,65 @@
-From: "state plumber" <273540141+state-plumber@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pass: use git, gpg from runtime $PATH
-Date: Tue, 07 Apr 2026 09:29:29 +0000
-Message-ID: <507547.patch.f195e55daba0@nixpkgs.nixlore.dev>
-In-Reply-To: <507547@nixpkgs.nixlore.dev>
-References: <507547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: 4.4.2 -> 4.5.2
+Date: Tue, 07 Apr 2026 09:29:57 +0000
+Message-ID: <507118.c4197952933@nixpkgs.nixlore.dev>
+In-Reply-To: <507118@nixpkgs.nixlore.dev>
+References: <507118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547/commits/f195e55daba05e71f2a34b1b9cf556a6c9691f43
-X-GitHub-Login: state-plumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507118#issuecomment-4197952933
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 962bbbf1fc17..9efc93c89390 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -108,14 +108,12 @@ stdenv.mkDerivation rec {
-     cp "contrib/dmenu/passmenu" "$out/bin/"
-   '';
- 
--  wrapperPath = lib.makeBinPath (
-+  wrapperPathPrefix = lib.makeBinPath (
-     [
-       coreutils
-       findutils
-       getopt
--      git
-       gnugrep
--      gnupg
-       gnused
-       tree
-       which
-@@ -136,6 +134,11 @@ stdenv.mkDerivation rec {
-     ]
-   );
- 
-+  wrapperPathSuffix = lib.makeBinPath [
-+    git
-+    gnupg
-+  ];
-+
-   postFixup = ''
-     # Fix program name in --help
-     substituteInPlace $out/bin/pass \
-@@ -143,13 +146,15 @@ stdenv.mkDerivation rec {
- 
-     # Ensure all dependencies are in PATH
-     wrapProgram $out/bin/pass \
--      --prefix PATH : "${wrapperPath}"
-+      --prefix PATH : "${wrapperPathPrefix}" \
-+      --suffix PATH : "${wrapperPathSuffix}"
-   ''
-   + lib.optionalString dmenuSupport ''
-     # We just wrap passmenu with the same PATH as pass. It doesn't
-     # need all the tools in there but it doesn't hurt either.
-     wrapProgram $out/bin/passmenu \
--      --prefix PATH : "$out/bin:${wrapperPath}"
-+      --prefix PATH : "$out/bin:${wrapperPathPrefix}" \
-+      --suffix PATH : "${wrapperPathSuffix}"
-   '';
- 
-   # Turn "check" into "installcheck", since we want to test our pass,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507118 -a zipline.tests`
+Commit: [`f16ece0769d4c40910d6dd86285b2c47ed868b35`](https://github.com/NixOS/nixpkgs/commit/f16ece0769d4c40910d6dd86285b2c47ed868b35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f16ece0769d4c40910d6dd86285b2c47ed868b35..pull/507118/head))
+Merge: [`9a81a9565fbab83bc2367d8f72163f67140c1dbe`](https://github.com/NixOS/nixpkgs/commit/9a81a9565fbab83bc2367d8f72163f67140c1dbe)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/24074121898
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-507118-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/n09pm0xiykq6if75gdfpf979pm9dcdzg-zipline-4.5.2 \
+  /nix/store/w37d0bgnb5jkgkqz76gxxpxk4zmlm0z8-vm-test-run-zipline
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-507118-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/hvx3vdl6qan2v2f57c84dlaxc0gkb3w2-zipline-4.5.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zipline
+- zipline.tests.zipline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+  :grey_question: 1 package not supported by the current system:
+
+- zipline.tests.zipline
