@@ -1,27 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.grug-far-nvim: prevent screenshot tests from failing (2)
-Date: Tue, 07 Apr 2026 13:26:24 +0000
-Message-ID: <507612.c4199294295@nixpkgs.nixlore.dev>
-In-Reply-To: <507612@nixpkgs.nixlore.dev>
-References: <507612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] calibre-web: fix build by relaxing wand dependency
+Date: Tue, 07 Apr 2026 13:31:50 +0000
+Message-ID: <507614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507612#issuecomment-4199294295
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #503253.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 507612 --package vimPlugins.grug-far-nvim`
-Commit: `dc3e0601fb1c0877a425d6d15a1d38281edaf38f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.grug-far-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/507614
+base-commit: beecd39cd6992ff37e68beb0a456b5e17a676c8b
