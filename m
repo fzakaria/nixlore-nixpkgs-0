@@ -1,45 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] migrate-to-uv: 0.11.0 -> 0.11.1
-Date: Tue, 07 Apr 2026 02:52:11 +0000
-Message-ID: <507462.patch.bdf3f34f5066@nixpkgs.nixlore.dev>
-In-Reply-To: <507462@nixpkgs.nixlore.dev>
-References: <507462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovito: add wrapGAppsHook3 to nativeBuildInputs
+Date: Tue, 07 Apr 2026 02:52:26 +0000
+Message-ID: <507382.c4196175372@nixpkgs.nixlore.dev>
+In-Reply-To: <507382@nixpkgs.nixlore.dev>
+References: <507382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507462/commits/bdf3f34f50665ed6edeced1c778f7dbb5067569f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507382#issuecomment-4196175372
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/migrate-to-uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks @ginsanches. This looks pretty good to me with @chillcicada suggestion for the recommend way to handle double wrapped apps. I guess the one outstanding question would be the very recent work in #507455 that would appear to make this not required any more.
 
-diff --git a/pkgs/by-name/mi/migrate-to-uv/package.nix b/pkgs/by-name/mi/migrate-to-uv/package.nix
-index c88ed0353b30..d976530655b5 100644
---- a/pkgs/by-name/mi/migrate-to-uv/package.nix
-+++ b/pkgs/by-name/mi/migrate-to-uv/package.nix
-@@ -11,19 +11,19 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "migrate-to-uv";
--  version = "0.11.0";
-+  version = "0.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkniewallner";
-     repo = "migrate-to-uv";
-     tag = finalAttrs.version;
--    hash = "sha256-lmkSFCgp/JIRxa7LgkRXWZYVxVC2STcfoiIepMrQbcM=";
-+    hash = "sha256-gKiLGuHlUtSFdZCZZIxK7V6apvHMJ7sBZZo0auK4w2s=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-zRXOYJfMW8ocv92J05QpBlCbiCDHolEYhKlbyZLDp+w=";
-+    hash = "sha256-CZEZ1zLXAerUPgKRmzkN4Q3v/tNDI438V0yfYYZK+pQ=";
-   };
- 
-   build-system = [
+@ilkecan, what are you thought on this. Do you think we should hold back on this one as #507455 is likely to be merged in the very near future, or would it make sense to go ahead with this for now and then undo it later once/if #507455 is merged (where it was suggested that such a follow up should take place after merger)?
+
+Thanks!
