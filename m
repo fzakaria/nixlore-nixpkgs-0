@@ -1,33 +1,51 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keto: run upstream test suite
-Date: Tue, 07 Apr 2026 04:00:19 +0000
-Message-ID: <502025.rc3042787664@nixpkgs.nixlore.dev>
-In-Reply-To: <502025.rc3016679780@nixpkgs.nixlore.dev>
-References: <502025@nixpkgs.nixlore.dev> <502025.rc3016679780@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 04:24:18 +0000
+Message-ID: <502025.c4196439952@nixpkgs.nixlore.dev>
+In-Reply-To: <502025@nixpkgs.nixlore.dev>
+References: <502025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502025#discussion_r3042787664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502025#issuecomment-4196439952
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keto/package.nix b/pkgs/by-name/ke/keto/package.nix
-> @@ -32,10 +33,29 @@ buildGoModule {
-> [...]
->      "-w"
-> -    "-X github.com/ory/keto/internal/driver/config.Version=${version}"
-> +    "-X github.com/ory/keto/internal/driver/config.Version=v${version}"
->      "-X github.com/ory/keto/internal/driver/config.Commit=${commit}"
->    ];
->  
-> +  # 2026-03-30: tests for this package use dynamic port assignment
-> +  # which causes failure in sandbox on darwin systems only
+## `nixpkgs-review` result
 
-looking back at this, going to leave comment as follows:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
-# tests use dynamic port assignment via port `0`
-```
+Command: `nixpkgs-review pr 502025`
+Commit: [`bd4d52954e6543b3877f05d94aa8720639964464`](https://github.com/NixOS/nixpkgs/commit/bd4d52954e6543b3877f05d94aa8720639964464) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd4d52954e6543b3877f05d94aa8720639964464..pull/502025/head))
+Merge: [`0a6eed31b584162a7b5ca186a8893d87172e7a3e`](https://github.com/NixOS/nixpkgs/commit/0a6eed31b584162a7b5ca186a8893d87172e7a3e)
 
-as a note to myself
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/24063906938
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keto
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keto
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- keto
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- keto
