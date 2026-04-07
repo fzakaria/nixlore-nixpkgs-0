@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-dns: 0.36.0 -> 0.36.1
-Date: Tue, 07 Apr 2026 03:26:40 +0000
-Message-ID: <507469.patch.e188d172d203@nixpkgs.nixlore.dev>
-In-Reply-To: <507469@nixpkgs.nixlore.dev>
-References: <507469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshot-qt: 3.3.0 -> 3.5.0
+Date: Tue, 07 Apr 2026 03:34:36 +0000
+Message-ID: <507466.c4196296780@nixpkgs.nixlore.dev>
+In-Reply-To: <507466@nixpkgs.nixlore.dev>
+References: <507466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507469/commits/e188d172d203dfe422f110cacaa3cdb7f0ded776
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507466#issuecomment-4196296780
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-dns/default.nix b/pkgs/development/python-modules/google-cloud-dns/default.nix
-index 2d72c0712d58..b94f421edd06 100644
---- a/pkgs/development/python-modules/google-cloud-dns/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dns/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dns";
--  version = "0.36.0";
-+  version = "0.36.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_dns";
-     inherit version;
--    hash = "sha256-SwpOx2wnOQHUixtzEyw/3NMYdIUMpkJM115tYxrjcR4=";
-+    hash = "sha256-Uf4riBDfgTadviwIe6KUSypgIZBeMQSOTe6cmP8fEkk=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507466`
+Commit: [`d03249bc858479a34ff22608fe063fa9bf014fc3`](https://github.com/NixOS/nixpkgs/commit/d03249bc858479a34ff22608fe063fa9bf014fc3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d03249bc858479a34ff22608fe063fa9bf014fc3..pull/507466/head))
+Merge: [`2de6f369ba19efb1fcc77b6491b54b9399232fd4`](https://github.com/NixOS/nixpkgs/commit/2de6f369ba19efb1fcc77b6491b54b9399232fd4)
+
+Logs: https://github.com/tree-sapii/nixpkgs-review-gha/actions/runs/24062570017
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openshot-qt
+- openshot-qt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openshot-qt
+- openshot-qt.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- openshot-qt
+- openshot-qt.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- openshot-qt
+- openshot-qt.dist
