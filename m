@@ -1,22 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: don't use hardcoded /sbin/resolvconf in udhcpc default.script
-Date: Tue, 07 Apr 2026 23:51:05 +0000
-Message-ID: <507760.r4072000466@nixpkgs.nixlore.dev>
-In-Reply-To: <507760@nixpkgs.nixlore.dev>
-References: <507760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.26.0 -> 1.28.0
+Date: Tue, 07 Apr 2026 23:57:42 +0000
+Message-ID: <507674.c4202892301@nixpkgs.nixlore.dev>
+In-Reply-To: <507674@nixpkgs.nixlore.dev>
+References: <507674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760#pullrequestreview-4072000466
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507674#issuecomment-4202892301
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 151 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 3afd2c065472f87a4f4e7e9851d656e01f001f6e 1d9f3aa960403a16cdfc17a523b89f7ec4e48bbb
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507674`
+Commit: [`162ee0fca40eb03d59fbd87144ea81fdfc921310`](https://github.com/NixOS/nixpkgs/commit/162ee0fca40eb03d59fbd87144ea81fdfc921310) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/162ee0fca40eb03d59fbd87144ea81fdfc921310..pull/507674/head))
+Merge: [`687af4a25954c9e5a8c2d073b059eb7862fbab61`](https://github.com/NixOS/nixpkgs/commit/687af4a25954c9e5a8c2d073b059eb7862fbab61)
+
+Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/24110075011
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
