@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.251.0 -> 2.252.0
-Date: Tue, 07 Apr 2026 07:32:29 +0000
-Message-ID: <507329.merged.1775547149@nixpkgs.nixlore.dev>
-In-Reply-To: <507329@nixpkgs.nixlore.dev>
-References: <507329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.stanza: 1.11.0 -> 1.11.1; python3Packages.udtools: init at 0.2.7; python3Packages.udapi: init at 0.5.2
+Date: Tue, 07 Apr 2026 07:33:04 +0000
+Message-ID: <507478.r4066445326@nixpkgs.nixlore.dev>
+In-Reply-To: <507478@nixpkgs.nixlore.dev>
+References: <507478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507329
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507478#pullrequestreview-4066445326
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d13509c6e00130246f5c482a18fa2a6179237e6.
+Approved.
+
+> Was a bit irritated by multiple inits in one commit,
+
+Ah meant PRs not commits, but nevermind. LGTM, thanks for this! 🙏
+
+Reviewed-by: lennartmueh <lennartmueh@users.noreply.github.com>
