@@ -1,72 +1,81 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mnamer: fix build for requests-cache 1.3.1
-Date: Tue, 07 Apr 2026 12:20:14 +0000
-Message-ID: <507585.patch.7c577fa670dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] open-web-calendar: 1.49 -> 1.51
+Date: Tue, 07 Apr 2026 12:20:15 +0000
+Message-ID: <507585.patch.d6244a712933@nixpkgs.nixlore.dev>
 In-Reply-To: <507585@nixpkgs.nixlore.dev>
 References: <507585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507585/commits/7c577fa670dc9e612907218e84f07c08aef23e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507585/commits/d6244a71293353e87b7f0bec371b9e2bad5e018c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://open-web-calendar.quelltext.eu/changelog/#v151
 ---
- .../fix-requests-cache-version-check.patch    | 33 +++++++++++++++++++
- pkgs/by-name/mn/mnamer/package.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/mn/mnamer/fix-requests-cache-version-check.patch
+ pkgs/by-name/op/open-web-calendar/package.nix         | 11 +++++++----
+ .../python-modules/requests-cache/default.nix         |  2 +-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/mn/mnamer/fix-requests-cache-version-check.patch b/pkgs/by-name/mn/mnamer/fix-requests-cache-version-check.patch
-new file mode 100644
-index 000000000000..2a29976187d0
---- /dev/null
-+++ b/pkgs/by-name/mn/mnamer/fix-requests-cache-version-check.patch
-@@ -0,0 +1,33 @@
-+From 634d56361e967adcd81c3cb839458d3aea99e5db Mon Sep 17 00:00:00 2001
-+From: Skid <26208369+skid9000@users.noreply.github.com>
-+Date: Sun, 22 Feb 2026 20:28:03 +0100
-+Subject: [PATCH] Fix requests_cache version check for 1.3.0
-+
-+Using the same method provided here : https://github.com/requests-cache/requests-cache/commit/61fae61e07222777eb26a6fb670c4ee6a9cdddb7
-+---
-+ mnamer/const.py | 5 +++--
-+ 1 file changed, 3 insertions(+), 2 deletions(-)
-+
-+diff --git a/mnamer/const.py b/mnamer/const.py
-+index 66510ebf..bf321f41 100644
-+--- a/mnamer/const.py
-++++ b/mnamer/const.py
-+@@ -4,6 +4,7 @@
-+ from pathlib import Path
-+ from platform import platform, python_version
-+ from sys import argv, gettrace, version_info
-++from importlib.metadata import version as pkg_version, PackageNotFoundError
-+ 
-+ VERSION: str
-+ 
-+@@ -37,8 +38,8 @@
-+     requests_version = "N/A"
-+ 
-+ try:
-+-    from requests_cache import __version__ as requests_cache_version
-+-except ModuleNotFoundError:
-++    requests_cache_version = pkg_version('requests_cache')
-++except PackageNotFoundError:
-+     requests_cache_version = "N/A"
-+ 
-+ try:
-diff --git a/pkgs/by-name/mn/mnamer/package.nix b/pkgs/by-name/mn/mnamer/package.nix
-index d80ae16df58e..e4196ee96fbb 100644
---- a/pkgs/by-name/mn/mnamer/package.nix
-+++ b/pkgs/by-name/mn/mnamer/package.nix
-@@ -35,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   patches = [
-     # https://github.com/jkwill87/mnamer/pull/291
-     ./cached_session_error.patch
-+    # https://github.com/jkwill87/mnamer/pull/333
-+    ./fix-requests-cache-version-check.patch
-   ];
+diff --git a/pkgs/by-name/op/open-web-calendar/package.nix b/pkgs/by-name/op/open-web-calendar/package.nix
+index 7ea2c1781495..b63ad48acbd2 100644
+--- a/pkgs/by-name/op/open-web-calendar/package.nix
++++ b/pkgs/by-name/op/open-web-calendar/package.nix
+@@ -12,13 +12,13 @@ let
+ in
+ python.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "open-web-calendar";
+-  version = "1.49";
++  version = "1.51";
+   pyproject = true;
  
-   nativeCheckInputs = [ python3Packages.pytestCheckHook ];
+   src = fetchPypi {
+     inherit (finalAttrs) version;
+     pname = "open_web_calendar";
+-    hash = "sha256-vtmIqiF85zn8CiMUWsCKJUzfiiK/j+xlZIyuIMGxR4I=";
++    hash = "sha256-r+7ZKdNOhjnjE1MBNAkni4Rrpx4DMRhUaP1Mmk5wzOo=";
+   };
+ 
+   # The Pypi tarball doesn't contain open_web_calendars/features
+@@ -39,7 +39,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+   dependencies =
+     with python.pkgs;
+     [
+-      flask-caching
+       flask-allowed-hosts
+       flask
+       icalendar
+@@ -48,6 +47,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       bcrypt
+       caldav
+       requests
++      requests-cache
+       pyyaml
+       recurring-ical-events
+       gunicorn
+@@ -59,7 +59,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     ]
+     ++ requests.optional-dependencies.socks;
+ 
+-  nativeCheckInputs = with python.pkgs; [ pytestCheckHook ];
++  nativeCheckInputs = with python.pkgs; [
++    pytestCheckHook
++    pytest-responses
++  ];
+ 
+   enabledTestPaths = [ "open_web_calendar/test" ];
+ 
+diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
+index d3308e715747..92d46c37db03 100644
+--- a/pkgs/development/python-modules/requests-cache/default.nix
++++ b/pkgs/development/python-modules/requests-cache/default.nix
+@@ -64,7 +64,7 @@ buildPythonPackage (finalAttrs: {
+       orjson
+       ujson
+     ]
+-    ++ (with finalAttrs.optional-dependencies; dynamodb ++ mongodb ++ redis ++ security ++ yaml);
++    ++ lib.concatAttrValues (lib.removeAttrs finalAttrs.optional-dependencies [ "all" ]);
+   };
+ 
+   nativeCheckInputs = [
