@@ -1,20 +1,27 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound-ce: 8.3.1 -> 8.4.1
-Date: Sun, 05 Apr 2026 04:26:48 +0000
-Message-ID: <468937.r4059085512@nixpkgs.nixlore.dev>
-In-Reply-To: <468937@nixpkgs.nixlore.dev>
-References: <468937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitex: init at 0.2.6
+Date: Tue, 07 Apr 2026 01:32:59 +0000
+Message-ID: <469016.rc3042445706@nixpkgs.nixlore.dev>
+In-Reply-To: <469016.patch.e596fae0a6b1@nixpkgs.nixlore.dev>
+References: <469016@nixpkgs.nixlore.dev> <469016.patch.e596fae0a6b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468937#pullrequestreview-4059085512
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469016#discussion_r3042445706
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mi/mitex/package.nix b/pkgs/by-name/mi/mitex/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-AKQrIehctDlG06R21Ia14IC7Yj2/mq/VKPOyIdDBS2g=";
+> +
+> +  nativeBuildInputs = [ typst ];
+> +
+> +  cargoBuildFlags = [
+> +    "-p mitex-cli"
 
-Here's version bump, and changes to make update script work
-
-[missing-hashes.json](https://github.com/user-attachments/files/26486063/missing-hashes.json)
-[update.sh](https://github.com/user-attachments/files/26486062/update.sh)
+Looks like upstream repo is a cargo workspace.  Is it possible to use `buildAndTestSubdir` instead?
