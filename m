@@ -1,20 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.332.0 -> 2.333.1
-Date: Tue, 07 Apr 2026 09:16:03 +0000
-Message-ID: <506237.c4197871530@nixpkgs.nixlore.dev>
-In-Reply-To: <506237@nixpkgs.nixlore.dev>
-References: <506237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Tue, 07 Apr 2026 09:16:09 +0000
+Message-ID: <506150.rc3044011735@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506237#issuecomment-4197871530
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3044011735
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding darwin: Yes but no:
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      ];
+> +      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +      mainProgram = "mpm";
+> +    };
+> +  };
+> +
+> +  finalPackage =
+> +    if system == "x86_64-linux" then
 
-With `sandbox = relaxed` in the nix.conf, tests fail indeed. But with the (still default) `sandbox = false`, the tests pass.
-
-IIRC, Hydra also builds the darwin packages without sandbox.
-I can offer to add a `__noChroot = true` to the derivation as a guidance for relaxed-sandbox systems as a short-term workaround.
+Did you see my review?
