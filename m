@@ -1,17 +1,15 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
-Date: Tue, 07 Apr 2026 11:14:37 +0000
-Message-ID: <506489.c4198552465@nixpkgs.nixlore.dev>
-In-Reply-To: <506489@nixpkgs.nixlore.dev>
-References: <506489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.6.2 -> 3.6.3
+Date: Tue, 07 Apr 2026 11:31:27 +0000
+Message-ID: <506304.c4198635126@nixpkgs.nixlore.dev>
+In-Reply-To: <506304@nixpkgs.nixlore.dev>
+References: <506304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4198552465
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506304#issuecomment-4198635126
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` for darwin seems to work, but linux seems to fail due to github actions error: https://github.com/Ai-Ya-Ya/nixpkgs-review-gha/actions/runs/24010731520
-
-The ofborg eval for linux passes, so I take that as a `nixpkgs-review` success.
+@NixOS/nixpkgs-merge-bot merge
