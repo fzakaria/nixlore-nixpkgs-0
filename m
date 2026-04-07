@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_22/44]_nixos:_convert_boot.postBootCommands_that_load_th?= =?utf-8?q?e_nix_DB_to_systemd_=E2=80=A6?=
-Date: Tue, 07 Apr 2026 21:00:19 +0000
-Message-ID: <507729.patch.67808a39d63c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/44] nixos/modules: import intel-npu module
+Date: Tue, 07 Apr 2026 21:00:20 +0000
+Message-ID: <507729.patch.e6fbe2b798b3@nixpkgs.nixlore.dev>
 In-Reply-To: <507729@nixpkgs.nixlore.dev>
 References: <507729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/67808a39d63ce39164faadbe207c87f9c00f2ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/e6fbe2b798b3711e4fedbd7c3c6293aa6aac1270
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 67808a39d63ce39164faadbe207c87f9c00f2ae1 is a merge and has no patch of its own.]
+This was missed twice during review.
+---
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 10d04094dd74..ee38f638dfcf 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -61,6 +61,7 @@
+   ./hardware/cpu/amd-ryzen-smu.nix
+   ./hardware/cpu/amd-sev.nix
+   ./hardware/cpu/intel-microcode.nix
++  ./hardware/cpu/intel-npu.nix
+   ./hardware/cpu/intel-sgx.nix
+   ./hardware/cpu/x86-msr.nix
+   ./hardware/decklink.nix
