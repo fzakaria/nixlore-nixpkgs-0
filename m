@@ -1,23 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-web-calendar: 1.49 -> 1.51
-Date: Tue, 07 Apr 2026 21:15:19 +0000
-Message-ID: <507585.rc3047907347@nixpkgs.nixlore.dev>
-In-Reply-To: <507585.rc3047701279@nixpkgs.nixlore.dev>
-References: <507585@nixpkgs.nixlore.dev> <507585.rc3047701279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rocmPackages.miopen: fix bnorm and dropout kernels
+Date: Tue, 07 Apr 2026 21:17:52 +0000
+Message-ID: <507733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507585#discussion_r3047907347
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mn/mnamer/package.nix b/pkgs/by-name/mn/mnamer/package.nix
-> @@ -35,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
->    patches = [
->      # https://github.com/jkwill87/mnamer/pull/291
->      ./cached_session_error.patch
-> +    # https://github.com/jkwill87/mnamer/pull/333
-> +    ./fix-requests-cache-version-check.patch
+Fixes #498893
 
-Unmerged PRs should be vendored: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507733
+base-commit: ce657ac8a02003528e4ea4bb59d58e1c634b790c
