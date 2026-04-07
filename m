@@ -1,15 +1,19 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tango-database: 5.28 -> 5.29
-Date: Tue, 07 Apr 2026 15:03:47 +0000
-Message-ID: <507600.c4199999085@nixpkgs.nixlore.dev>
-In-Reply-To: <507600@nixpkgs.nixlore.dev>
-References: <507600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-user-chroot: move env variable into env for structuredAttrs
+Date: Tue, 07 Apr 2026 15:09:02 +0000
+Message-ID: <507592.r4069181829@nixpkgs.nixlore.dev>
+In-Reply-To: <507592@nixpkgs.nixlore.dev>
+References: <507592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507600#issuecomment-4199999085
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507592#pullrequestreview-4069181829
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
