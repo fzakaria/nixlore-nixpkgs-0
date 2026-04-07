@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/43] Merge master into staging-nixos
-Date: Tue, 07 Apr 2026 21:01:22 +0000
-Message-ID: <507730.patch.a3016de2f043@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/43] Merge master into staging-nixos
+Date: Tue, 07 Apr 2026 21:01:23 +0000
+Message-ID: <507730.patch.0e028439dc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <507730@nixpkgs.nixlore.dev>
 References: <507730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507730/commits/a3016de2f04344b7c3f738c9e23fe33ecec7f610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507730/commits/0e028439dc6eb05a72ff653a7bfd9669b341fbdd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a3016de2f04344b7c3f738c9e23fe33ecec7f610 is a merge and has no patch of its own.]
+[nixlore: commit 0e028439dc6eb05a72ff653a7bfd9669b341fbdd is a merge and has no patch of its own.]
