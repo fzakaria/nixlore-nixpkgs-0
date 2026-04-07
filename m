@@ -1,27 +1,27 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: 2.9.0 -> 3.0.0
-Date: Tue, 07 Apr 2026 13:30:03 +0000
-Message-ID: <507550.rc3045318771@nixpkgs.nixlore.dev>
-In-Reply-To: <507550.patch.1b61c5b3b9ed@nixpkgs.nixlore.dev>
-References: <507550@nixpkgs.nixlore.dev> <507550.patch.1b61c5b3b9ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.equals: hardcode function attr names
+Date: Tue, 07 Apr 2026 13:31:11 +0000
+Message-ID: <507394.rc3045325510@nixpkgs.nixlore.dev>
+In-Reply-To: <507394.patch.a15227f45e27@nixpkgs.nixlore.dev>
+References: <507394@nixpkgs.nixlore.dev> <507394.patch.a15227f45e27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507550#discussion_r3045318771
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507394#discussion_r3045325510
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -2,67 +2,52 @@
+> diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+> @@ -254,6 +254,27 @@ lib.runTests (
 > [...]
-> -  '';
-> +    echo "${finalAttrs.version}-nix" > apps/draupnir/version.txt
->  
-> -  postBuild = ''
-> -    yarn --offline run copy-assets
-> +    # we already set the version
-> +    substituteInPlace apps/draupnir/package.json \
-> +      --replace-fail " && npm run describe-version && npm run describe-branch" ""
+> +        actual = lib.filter (n: builtins.isFunction sys.${n}) (builtins.attrNames sys);
+> +        expected = lib.sort lib.lessThan [
+> +          "canExecute"
+> +          "emulator"
+> +          "emulatorAvailable"
+> +          "isCompatible"
+> +          "staticEmulatorAvailable"
+> +        ];
 
-Draupnir now expects a branch.txt, in addition to version.txt, it's fine to echo `main` into it from discussion with maintainers though.
+It's not obvious that these were intentionally duplicated, yet the correctness of them depends on them being equal.
