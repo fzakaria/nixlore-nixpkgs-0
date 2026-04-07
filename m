@@ -1,19 +1,29 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deviceTree: apply_overlays: Use libufdt instead of libfdt
-Date: Tue, 07 Apr 2026 18:24:12 +0000
-Message-ID: <506429.c4201299422@nixpkgs.nixlore.dev>
-In-Reply-To: <506429@nixpkgs.nixlore.dev>
-References: <506429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: add section on renaming packages
+Date: Tue, 07 Apr 2026 18:37:14 +0000
+Message-ID: <506335.rc3047127179@nixpkgs.nixlore.dev>
+In-Reply-To: <506335.rc3044403906@nixpkgs.nixlore.dev>
+References: <506335@nixpkgs.nixlore.dev> <506335.rc3044403906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506429#issuecomment-4201299422
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506335#discussion_r3047127179
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tentative nack until I review this in detail and am reasonably certain the Android libfdt is actually feature complete.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -728,6 +728,56 @@ We use jbidwatcher as an example for a discontinued project here.
+> [...]
+> +  the older versions is the default version without a versioned reference (so `foo` is foo version
+> +  1 and `foo_1` is not defined). We can't just make one of the newer versions the default version to
+> +  not break compatibility, so we have to rename `foo` to `foo_1` first to warn people before we make
+> +  `foo = foo_2`
+> +- a package was packaged twice under different names -> drop one package and alias it to the other
+> +- the package name doesn't fit current contributing guidelines e.g. by not being lowercase
+> +
+> +To rename a package you need to make 2 PRs, one to `master` (or `staging`) and one to the current
 
-Happy to help answer any questions and help provide pointers to relevant places! Google's intro is here: https://source.android.com/docs/core/architecture/dto/optimize#libufdt
-
-libufdt is used in production Android devices during boot, so I'm reasonably confident it's feature complete. It primarily differs from libfdt in that it creates an actual tree structure for the devicetree. This doesn't necessarily enable it to get better diagnostics; there's some infra/structural changes that enable the better logging: libfdt tries to be libc-less and relies on the caller to provide services (see the the `-FDT_ERR_NOSPACE` loop we had previously). libufdt has [stubs](https://android.googlesource.com/platform/system/libufdt/+/refs/heads/main-kernel/sysdeps/libufdt_sysdeps_posix.c) that need to be implemented based on the system platform: POSIX is provided out of the box and leaves it to vendor/OEM to implement the stubs for UEFI as applicable.
+they do, when you change the pname too e.g.
+- https://github.com/NixOS/nixpkgs/pull/488291
+- https://github.com/NixOS/nixpkgs/pull/489737
