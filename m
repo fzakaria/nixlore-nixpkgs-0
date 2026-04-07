@@ -1,15 +1,27 @@
-From: "volkland" <volkland@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nono: 0.5.0 -> 0.34.0
-Date: Tue, 07 Apr 2026 14:05:08 +0000
-Message-ID: <496179.c4199561582@nixpkgs.nixlore.dev>
-In-Reply-To: <496179@nixpkgs.nixlore.dev>
-References: <496179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
+Date: Tue, 07 Apr 2026 14:22:38 +0000
+Message-ID: <496325.rc3045661627@nixpkgs.nixlore.dev>
+In-Reply-To: <496325.rc2943200057@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev> <496325.rc2943200057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496179#issuecomment-4199561582
-X-GitHub-Login: volkland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r3045661627
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be superseeded by: https://github.com/NixOS/nixpkgs/pull/503601
+> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+> @@ -0,0 +1,299 @@
+> [...]
+> +
+> +            environment = optionalAttrs wantsPodman {
+> +              DOCKER_HOST = "unix:///run/podman/podman.sock";
+> +            };
+> +
+> +            path = [ pkgs.coreutils ] ++ lib.optionals wantsHost instance.hostPackages;
+> +
+> +            serviceConfig = {
+
+Added ExecPaths and a test case for it.
