@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_4: 4.2.29 -> 4.2.30
+Subject: Re: [PATCH 00/48] nixos/profiles/minimal/bootable: init
 Date: Tue, 07 Apr 2026 21:48:18 +0000
-Message-ID: <507736.merged.1775598498@nixpkgs.nixlore.dev>
-In-Reply-To: <507736@nixpkgs.nixlore.dev>
-References: <507736@nixpkgs.nixlore.dev>
+Message-ID: <507740.r4071468929@nixpkgs.nixlore.dev>
+In-Reply-To: <507740@nixpkgs.nixlore.dev>
+References: <507740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740#pullrequestreview-4071468929
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 717f0e17e24d5b8b03d9c0a1c035d09846f559ca.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
