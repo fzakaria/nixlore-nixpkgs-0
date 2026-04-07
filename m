@@ -1,27 +1,24 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: 340-unstable-2025-05-05 -> 350
-Date: Tue, 07 Apr 2026 22:31:48 +0000
-Message-ID: <507546.rc3048216150@nixpkgs.nixlore.dev>
-In-Reply-To: <507546.rc3047584938@nixpkgs.nixlore.dev>
-References: <507546@nixpkgs.nixlore.dev> <507546.rc3047584938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Tue, 07 Apr 2026 22:32:27 +0000
+Message-ID: <507362.rc3048218099@nixpkgs.nixlore.dev>
+In-Reply-To: <507362.patch.a0ee4e7cc019@nixpkgs.nixlore.dev>
+References: <507362@nixpkgs.nixlore.dev> <507362.patch.a0ee4e7cc019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507546#discussion_r3048216150
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507362#discussion_r3048218099
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eigenmath/package.nix b/pkgs/by-name/ei/eigenmath/package.nix
-> @@ -23,14 +23,14 @@ stdenv.mkDerivation {
-> [...]
->      ''
->        runHook preCheck
-> -
-> -      for testcase in selftest1 selftest2; do
-> -        ${emulator} ./eigenmath "test/$testcase"
-> -      done
-> -
-> +      echo -e "clear\nstatus\nexit" >> test/selftest
+> diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+> @@ -64,6 +65,7 @@
+>        "ankhers": 750786,
+>        "gleber": 33185,
+>        "minijackson": 1200507,
+> +      "savtrip": 42227195,
 
-Yeah. Combined with the lack of exit command in test file I think it's really intended for development, not for automatic testing.
+This line was removed in https://github.com/NixOS/nixpkgs/pull/501972, @infinisil could you remove them from the team?
+
+cc @savtrip @happysalada
