@@ -1,48 +1,37 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mariadb: 10.6.27, 10.11.18, 11.4.12, 11.8.8
-Date: Tue, 07 Apr 2026 05:55:51 +0000
-Message-ID: <507491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mariadb_106: 10.6.24 -> 10.6.27
+Date: Tue, 07 Apr 2026 05:55:52 +0000
+Message-ID: <507491.patch.9ce3ec1b92c7@nixpkgs.nixlore.dev>
+In-Reply-To: <507491@nixpkgs.nixlore.dev>
+References: <507491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507491/commits/9ce3ec1b92c7922f57fbecc673c07c3de28df792
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #533963
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.25
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.26
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.27
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507491
-base-commit: 8986399b360ac0a1b336c107e0aa5fb4293ea086
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 4f44473df795..d68105b9857d 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -382,8 +382,8 @@ self: {
+   # see https://mariadb.org/about/#maintenance-policy for EOLs
+   mariadb_106 = self.callPackage generic {
+     # Supported until 2026-07-06
+-    version = "10.6.24";
+-    hash = "sha256-SeK63GdFcMhg48t6LAFhJKpmKMlfMBMwMEEeXImqFy8=";
++    version = "10.6.27";
++    hash = "sha256-jrdq07Gz0UxWYRzMkQQoFB/lYWAEOBnmR0FgOF9pZl4=";
+   };
+   mariadb_1011 = self.callPackage generic {
+     # Supported until 2028-02-16
