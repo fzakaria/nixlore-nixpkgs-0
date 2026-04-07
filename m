@@ -1,40 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino: 2026.0.0 -> 2026.1.0
-Date: Tue, 07 Apr 2026 19:46:19 +0000
-Message-ID: <507705.patch.23117eed7884@nixpkgs.nixlore.dev>
-In-Reply-To: <507705@nixpkgs.nixlore.dev>
-References: <507705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_26: 1.26.1 -> 1.26.2
+Date: Tue, 07 Apr 2026 19:46:53 +0000
+Message-ID: <507704.r4070854766@nixpkgs.nixlore.dev>
+In-Reply-To: <507704@nixpkgs.nixlore.dev>
+References: <507704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507705/commits/23117eed7884ebc2dee86742ce74eb59878710ea
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507704#pullrequestreview-4070854766
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2026.1.0
----
- pkgs/by-name/op/openvino/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 92e6639ecf6e..8c3c86e8ac37 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -55,14 +55,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino";
--  version = "2026.0.0";
-+  version = "2026.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "openvinotoolkit";
-     repo = "openvino";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-CGlcFqv2KZKZD35BIOCRntDaDoT6Nv4VmPXE8mTeiDg=";
-+    hash = "sha256-ss6U4D1QyJM9hbauRBgNIrU09k6xMX0SUeleOXIDU6U=";
-   };
- 
-   outputs = [
+The PR's base branch is set to `master`, but this PR causes 18965 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
