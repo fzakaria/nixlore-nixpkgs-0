@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ord: 0.27.0 -> 0.27.1
-Date: Tue, 07 Apr 2026 10:46:26 +0000
-Message-ID: <507549.merged.1775558786@nixpkgs.nixlore.dev>
-In-Reply-To: <507549@nixpkgs.nixlore.dev>
-References: <507549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: add missing hash for x86_64-linux GPU
+Date: Tue, 07 Apr 2026 10:50:01 +0000
+Message-ID: <507520.merged.1775559001@nixpkgs.nixlore.dev>
+In-Reply-To: <507520@nixpkgs.nixlore.dev>
+References: <507520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507549
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507520
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cbf154c24f7ea2dc5fc19034d7714e83a41e5a0.
+Merged into master as 47eec4c404a452b59fd959da32111d5c95af657e.
