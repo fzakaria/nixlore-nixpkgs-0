@@ -1,15 +1,15 @@
-From: "so-lar-is" <so-lar-is@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: init at 6.0
-Date: Tue, 07 Apr 2026 14:02:33 +0000
-Message-ID: <498922.closed.1775570553@nixpkgs.nixlore.dev>
-In-Reply-To: <498922@nixpkgs.nixlore.dev>
-References: <498922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.amd-aiter: init at 0.1.11-post1
+Date: Tue, 07 Apr 2026 17:56:32 +0000
+Message-ID: <499014.c4201142544@nixpkgs.nixlore.dev>
+In-Reply-To: <499014@nixpkgs.nixlore.dev>
+References: <499014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498922
-X-GitHub-Login: so-lar-is
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499014#issuecomment-4201142544
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think we wouldn't need hipcc/ninja/other stuff at runtime if we do prebuild
