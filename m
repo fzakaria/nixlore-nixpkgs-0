@@ -1,34 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] me3: init at 0.11.0
-Date: Mon, 06 Apr 2026 16:32:37 +0000
-Message-ID: <498117.rc3040472024@nixpkgs.nixlore.dev>
-In-Reply-To: <498117.patch.a5019cfe3318@nixpkgs.nixlore.dev>
-References: <498117@nixpkgs.nixlore.dev> <498117.patch.a5019cfe3318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: init at 1.2.2
+Date: Tue, 07 Apr 2026 03:44:56 +0000
+Message-ID: <498106.rc3042751051@nixpkgs.nixlore.dev>
+In-Reply-To: <498106.rc2973212407@nixpkgs.nixlore.dev>
+References: <498106@nixpkgs.nixlore.dev> <498106.rc2973212407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498117#discussion_r3040472024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498106#discussion_r3042751051
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/me3/package.nix b/pkgs/by-name/me/me3/package.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
 > +
-> +    postInstall = ''
-> +      install -Dm644 ${final.src}/distribution/linux/me3-launch.desktop \
-> +        $out/share/applications/me3-launch.desktop
-> +      install -Dm644 ${final.src}/distribution/linux/me3.xml \
-> +        $out/share/mime/packages/me3.xml
-> +      install -Dm644 ${final.src}/distribution/assets/me3.png \
-> +        $out/share/icons/hicolor/128x128/apps/me3.png
+> +  nativeBuildInputs = [
+> +    cargo-tauri.hook
+> +    clang
+> +    makeWrapper
+> +    nodejs
+> +    npmHooks.npmConfigHook
+> +    pkg-config
 
-```suggestion
-      install -Dm644 distribution/linux/me3-launch.desktop \
-        $out/share/applications/me3-launch.desktop
-      install -Dm644 distribution/linux/me3.xml \
-        $out/share/mime/packages/me3.xml
-      install -Dm644 distribution/assets/me3.png \
-        $out/share/icons/hicolor/128x128/apps/me3.png
-```
+~~Shouldnt `glib` go in `buildInputs`?~~
+
+nvm was missing context
