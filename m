@@ -1,24 +1,28 @@
-From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set cap_sys_nice capability
-Date: Tue, 07 Apr 2026 08:29:58 +0000
-Message-ID: <507419.rc3043774496@nixpkgs.nixlore.dev>
-In-Reply-To: <507419.rc3042916391@nixpkgs.nixlore.dev>
-References: <507419@nixpkgs.nixlore.dev> <507419.rc3042916391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 146.0.3856.84 -> 146.0.3856.97
+Date: Tue, 07 Apr 2026 08:30:45 +0000
+Message-ID: <507523.c4197625545@nixpkgs.nixlore.dev>
+In-Reply-To: <507523@nixpkgs.nixlore.dev>
+References: <507523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507419#discussion_r3043774496
-X-GitHub-Login: ErrorNoInternet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507523#issuecomment-4197625545
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -83,6 +83,13 @@ in
->        {
->          environment.systemPackages = [ cfg.package ];
->  
-> +        security.wrappers.Hyprland = {
-> +          owner = "root";
-> +          group = "root";
+## `nixpkgs-review` result
 
-Nope, it just makes the wrapper program owned by root. Running `Hyprland` as a user still makes it run under that user.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507523`
+Commit: `95930041941892584d5a95f82dee457bdda7db24`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
