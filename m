@@ -1,167 +1,117 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] nixos/terminfo: optionalAttrs for sudo/sudo-rs config sets
-Date: Tue, 07 Apr 2026 19:24:19 +0000
-Message-ID: <507695.patch.41e553a37fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] nixos/dm-verity: guard boot.initrd.services.lvm.enable with optionalAttrs
+Date: Tue, 07 Apr 2026 19:24:20 +0000
+Message-ID: <507695.patch.395797c6ac8b@nixpkgs.nixlore.dev>
 In-Reply-To: <507695@nixpkgs.nixlore.dev>
 References: <507695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/41e553a37fc46d93378c03686e18ef70ff0b9695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507695/commits/395797c6ac8b253d7c89868cb05d6a312f763a27
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-terminfo.nix sets security.sudo.extraConfig and security.sudo-rs.extraConfig,
-defined in security/sudo.nix and security/sudo-rs.nix.
----
- nixos/modules/config/terminfo.nix | 116 +++++++++++++++---------------
- 1 file changed, 60 insertions(+), 56 deletions(-)
+dm-verity.nix sets boot.initrd.services.lvm.enable for device-mapper
+udev rules, but the option is defined in tasks/lvm.nix which may not
+be loaded. Use optionalAttrs via mkMerge to omit when lvm.nix is absent.
 
-diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-index 15f6ffb423b0..9c3c6e13eb86 100644
---- a/nixos/modules/config/terminfo.nix
-+++ b/nixos/modules/config/terminfo.nix
-@@ -3,6 +3,7 @@
- {
-   config,
-   lib,
+When lvm.nix IS loaded, behavior is unchanged.
+---
+ .../modules/system/boot/systemd/dm-verity.nix | 75 +++++++++++--------
+ 1 file changed, 43 insertions(+), 32 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/dm-verity.nix b/nixos/modules/system/boot/systemd/dm-verity.nix
+index d80077755801..314a289f8d28 100644
+--- a/nixos/modules/system/boot/systemd/dm-verity.nix
++++ b/nixos/modules/system/boot/systemd/dm-verity.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, ... }:
++{
++  config,
++  lib,
 +  options,
-   pkgs,
-   ...
- }:
-@@ -27,66 +28,68 @@
++  ...
++}:
+ 
+ let
+   cfg = config.boot.initrd.systemd.dmVerity;
+@@ -17,41 +22,47 @@ in
      };
    };
  
--  config = {
-+  config = lib.mkMerge [
-+    {
- 
--    # This should not contain packages that are broken or can't build, since it
--    # will break this expression
--    #
--    # can be generated with:
--    # lib.attrNames (lib.filterAttrs
--    #  (_: drv: (builtins.tryEval (lib.isDerivation drv && drv ? terminfo)).value)
--    #  pkgs)
--    environment.systemPackages = lib.mkIf config.environment.enableAllTerminfo (
--      map (x: x.terminfo) (
--        with pkgs.pkgsBuildBuild;
--        [
--          alacritty
--          contour
--          foot
--          ghostty
--          kitty
--          mtm
--          rio
--          rxvt-unicode-unwrapped
--          rxvt-unicode-unwrapped-emoji
--          st
--          tmux
--          wezterm
--          yaft
--        ]
--      )
--    );
-+      # This should not contain packages that are broken or can't build, since it
-+      # will break this expression
-+      #
-+      # can be generated with:
-+      # lib.attrNames (lib.filterAttrs
-+      #  (_: drv: (builtins.tryEval (lib.isDerivation drv && drv ? terminfo)).value)
-+      #  pkgs)
-+      environment.systemPackages = lib.mkIf config.environment.enableAllTerminfo (
-+        map (x: x.terminfo) (
-+          with pkgs.pkgsBuildBuild;
-+          [
-+            alacritty
-+            contour
-+            foot
-+            ghostty
-+            kitty
-+            mtm
-+            rio
-+            rxvt-unicode-unwrapped
-+            rxvt-unicode-unwrapped-emoji
-+            st
-+            tmux
-+            wezterm
-+            yaft
-+          ]
-+        )
-+      );
- 
--    environment.pathsToLink = [
--      "/share/terminfo"
+-  config = lib.mkIf cfg.enable {
+-    assertions = [
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
+       {
+-        assertion = config.boot.initrd.systemd.enable;
+-        message = ''
+-          'boot.initrd.systemd.dmVerity.enable' requires 'boot.initrd.systemd.enable' to be enabled.
+-        '';
+-      }
 -    ];
-+      environment.pathsToLink = [
-+        "/share/terminfo"
-+      ];
++        assertions = [
++          {
++            assertion = config.boot.initrd.systemd.enable;
++            message = ''
++              'boot.initrd.systemd.dmVerity.enable' requires 'boot.initrd.systemd.enable' to be enabled.
++            '';
++          }
++        ];
  
--    environment.etc.terminfo = {
--      source = "${config.system.path}/share/terminfo";
--    };
-+      environment.etc.terminfo = {
-+        source = "${config.system.path}/share/terminfo";
-+      };
+-    boot.initrd = {
+-      availableKernelModules = [
+-        "dm_mod"
+-        "dm_verity"
+-      ];
++        boot.initrd = {
++          availableKernelModules = [
++            "dm_mod"
++            "dm_verity"
++          ];
  
--    boot.initrd.systemd.contents = lib.listToAttrs (
--      lib.map
--        (ti: lib.nameValuePair "/etc/terminfo/${ti}" { source = "${pkgs.ncurses}/share/terminfo/${ti}"; })
--        [
--          "l/linux"
--          "v/vt100"
--          "v/vt102"
--          "v/vt220"
--        ]
--    );
-+      boot.initrd.systemd.contents = lib.listToAttrs (
-+        lib.map
-+          (ti: lib.nameValuePair "/etc/terminfo/${ti}" { source = "${pkgs.ncurses}/share/terminfo/${ti}"; })
-+          [
-+            "l/linux"
-+            "v/vt100"
-+            "v/vt102"
-+            "v/vt220"
-+          ]
-+      );
+-      # dm-verity needs additional udev rules from LVM to work.
+-      services.lvm.enable = true;
+-
+-      # The additional targets and store paths allow users to integrate verity-protected devices
+-      # through the systemd tooling.
+-      systemd = {
+-        additionalUpstreamUnits = [
+-          "veritysetup-pre.target"
+-          "veritysetup.target"
+-          "remote-veritysetup.target"
+-        ];
++          # The additional targets and store paths allow users to integrate verity-protected devices
++          # through the systemd tooling.
++          systemd = {
++            additionalUpstreamUnits = [
++              "veritysetup-pre.target"
++              "veritysetup.target"
++              "remote-veritysetup.target"
++            ];
  
--    environment.profileRelativeSessionVariables = {
--      TERMINFO_DIRS = [ "/share/terminfo" ];
--    };
-+      environment.profileRelativeSessionVariables = {
-+        TERMINFO_DIRS = [ "/share/terminfo" ];
-+      };
- 
--    environment.extraInit = ''
-+      environment.extraInit = ''
- 
--      # reset TERM with new TERMINFO available (if any)
--      export TERM=$TERM
--    '';
-+        # reset TERM with new TERMINFO available (if any)
-+        export TERM=$TERM
-+      '';
- 
--    security =
-+    }
-+    (lib.optionalAttrs (options ? security.sudo.extraConfig) (
-       let
-         extraConfig = ''
- 
-@@ -96,8 +99,9 @@
-         '';
-       in
-       lib.mkIf config.security.sudo.keepTerminfo {
--        sudo = { inherit extraConfig; };
--        sudo-rs = { inherit extraConfig; };
+-        storePaths = [
+-          "${config.boot.initrd.systemd.package}/lib/systemd/systemd-veritysetup"
+-          "${config.boot.initrd.systemd.package}/lib/systemd/system-generators/systemd-veritysetup-generator"
+-        ];
 -      };
+-    };
 -  };
-+        security.sudo = { inherit extraConfig; };
-+        security.sudo-rs = { inherit extraConfig; };
++            storePaths = [
++              "${config.boot.initrd.systemd.package}/lib/systemd/systemd-veritysetup"
++              "${config.boot.initrd.systemd.package}/lib/systemd/system-generators/systemd-veritysetup-generator"
++            ];
++          };
++        };
 +      }
-+    ))
-+  ];
- }
++
++      # dm-verity needs additional udev rules from LVM to work.
++      (lib.optionalAttrs (options ? boot.initrd.services.lvm) {
++        boot.initrd.services.lvm.enable = true;
++      })
++    ]
++  );
+ 
+   meta.maintainers = with lib.maintainers; [
+     msanft
