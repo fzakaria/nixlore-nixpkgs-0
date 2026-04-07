@@ -1,43 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohttp: 3.13.3 -> 3.13.4
-Date: Tue, 07 Apr 2026 23:36:11 +0000
-Message-ID: <507758.patch.96cf2753e26a@nixpkgs.nixlore.dev>
-In-Reply-To: <507758@nixpkgs.nixlore.dev>
-References: <507758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jabcode-{reader,writer}: fix build
+Date: Tue, 07 Apr 2026 23:36:19 +0000
+Message-ID: <507759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507758/commits/96cf2753e26a07047ae1111d9ddfea6820acca3c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507759
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.3...v3.13.4
+- https://hydra.nixos.org/build/322332983
+- https://hydra.nixos.org/build/322332984
+- #471369
 
-Changelog: https://docs.aiohttp.org/en/v3.13.4/changes.html
-(cherry picked from commit 7f37355e7c0c5df5892c51b5e4d700c07f9c4f16)
+Avoid hardcoding gcc. Hope this works on darwin.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index a3beffd1a863..35d70f919847 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -51,14 +51,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.13.3";
-+  version = "3.13.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-V+digrfigdA3hwd2xW47BACh3r07j6pGE8WFAGivZnA=";
-+    hash = "sha256-/MpN8Lvdm6ZN18eLip0YXHEFzJqRsWWyx1HHfqTmjqA=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/507759
+base-commit: 7dfd1fc38cf58f06388d83d5f7348eab76b4326f
