@@ -1,24 +1,45 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: print helpful error message
-Date: Tue, 07 Apr 2026 11:40:06 +0000
-Message-ID: <507565.rc3044725944@nixpkgs.nixlore.dev>
-In-Reply-To: <507565.rc3044677235@nixpkgs.nixlore.dev>
-References: <507565@nixpkgs.nixlore.dev> <507565.rc3044677235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.62 -> 0.1.67
+Date: Tue, 07 Apr 2026 11:41:03 +0000
+Message-ID: <507568.r4067773503@nixpkgs.nixlore.dev>
+In-Reply-To: <507568@nixpkgs.nixlore.dev>
+References: <507568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507565#discussion_r3044725944
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507568#pullrequestreview-4067773503
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1476,8 +1476,8 @@ mapAliases {
->    nixStable = throw "'nixStable' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2025-10-27
->    nm-tray = throw "'nm-tray' has been removed, as it only works with Plasma 5"; # Added 2025-08-30
->    node2nix = throw "node2nix has been removed because it was only used to maintain the now-removed nodePackages set. Use the newer builders in nixpkgs instead, such as buildNpmPackage"; # Added 2026-03-03
-> -  nodePackages = throw "nodePackages has been removed because it was unmaintainable within nixpkgs"; # Added 2026-03-03
-> -  nodePackages_latest = throw "nodePackages has been removed because it was unmaintainable within nixpkgs"; # Added 2026-03-03
-> +  nodePackages = throw "nodePackages has been removed. Please use the top-level package instead. (i.e `pkgs.package-name` instead of `pkgs.nodePackages.package-name`)."; # Added 2026-03-03
+Approved.
 
-:+1:  updated the message
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507568`
+Commit: `b8f679a983bf4dfc9cf46917ba3073ebf5899113`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
