@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "username-generic" <username-generic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2026-03-27 -> 24.06.3-unstable-2026-03-30
-Date: Tue, 07 Apr 2026 20:43:17 +0000
-Message-ID: <506822.r4071179441@nixpkgs.nixlore.dev>
-In-Reply-To: <506822@nixpkgs.nixlore.dev>
-References: <506822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Tue, 07 Apr 2026 21:01:39 +0000
+Message-ID: <506992.c4202182969@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506822#pullrequestreview-4071179441
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4202182969
+X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see that one of the automated checks was cancelled due to a vulnerable package error, but no such thing comes up with my local builds. I can't find `glob` anywhere in the project, so it might just be some deep-rooted dependency.
 
-Changes look good to me. I can't merge this so it would be great if one of the maintainers can do this.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+I'm guessing it would be a good idea to ask upstream to bump their dependencies before getting this package merged, so I'll draft the PR for now, and go do that.
