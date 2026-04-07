@@ -1,15 +1,51 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] util-linux: 2.41.3 -> 2.41.4
-Date: Tue, 07 Apr 2026 03:37:10 +0000
-Message-ID: <507199.r4065599372@nixpkgs.nixlore.dev>
-In-Reply-To: <507199@nixpkgs.nixlore.dev>
-References: <507199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: build fff-nvim with zlob
+Date: Tue, 07 Apr 2026 03:38:53 +0000
+Message-ID: <507465.c4196308267@nixpkgs.nixlore.dev>
+In-Reply-To: <507465@nixpkgs.nixlore.dev>
+References: <507465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507199#pullrequestreview-4065599372
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507465#issuecomment-4196308267
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am running passthru test on this pr. The diff looks good to me, just waiting on tests to pass.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507465`
+Commit: [`65af929891e95dd1fb957385f80230ccaa6325f9`](https://github.com/NixOS/nixpkgs/commit/65af929891e95dd1fb957385f80230ccaa6325f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65af929891e95dd1fb957385f80230ccaa6325f9..pull/507465/head))
+Merge: [`481fcbb28ca15590455243fd4ca3f4bb4ed1de36`](https://github.com/NixOS/nixpkgs/commit/481fcbb28ca15590455243fd4ca3f4bb4ed1de36)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/24062460076
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
