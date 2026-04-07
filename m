@@ -1,72 +1,24 @@
-From: "Samuel Bozeman" <sbozeman@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wordreaper: init at 2.3.1
-Date: Tue, 07 Apr 2026 16:38:25 +0000
-Message-ID: <507653.patch.56c0ca3eb4e1@nixpkgs.nixlore.dev>
-In-Reply-To: <507653@nixpkgs.nixlore.dev>
-References: <507653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.7.3 -> 12.8.2
+Date: Tue, 07 Apr 2026 16:39:04 +0000
+Message-ID: <507654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507653/commits/56c0ca3eb4e1d6723a4f6299a46f172d8bfcbc12
-X-GitHub-Login: SamuelBozeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wordreaper/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/wo/wordreaper/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #507649.
 
-diff --git a/pkgs/by-name/wo/wordreaper/package.nix b/pkgs/by-name/wo/wordreaper/package.nix
-new file mode 100644
-index 000000000000..e745d842e07c
---- /dev/null
-+++ b/pkgs/by-name/wo/wordreaper/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonPackage (finalAttrs: {
-+  pname = "wordreaper";
-+  version = "2.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Nemorous";
-+    repo = "wordreaper";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-pZpKL2FHnbuYCMkaVYqo3SuIUvbepgE39byYHcbPo3M=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    colorama
-+    beautifulsoup4
-+    requests
-+    tqdm
-+    psutil
-+    wordninja
-+  ];
-+
-+  doCheck = false; # upstream has no tests
-+
-+  postInstall = ''
-+    chmod +x $out/${python3Packages.python.sitePackages}/word_reaper/bin/*.bin
-+  '';
-+
-+  meta = {
-+    description = "Scrape targeted wordlists for password cracking using CSS selectors";
-+    homepage = "https://github.com/Nemorous/wordreaper";
-+    changelog = "https://github.com/Nemorous/wordreaper/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.SamuelBozeman ];
-+    mainProgram = "wordreaper";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507654
+base-commit: b62426f57f9200f2af566998f1fdd9b23cccb185
