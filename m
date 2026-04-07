@@ -1,15 +1,28 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.15.0 -> 2.15.2
-Date: Tue, 07 Apr 2026 22:31:32 +0000
-Message-ID: <507722.c4202594750@nixpkgs.nixlore.dev>
-In-Reply-To: <507722@nixpkgs.nixlore.dev>
-References: <507722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells-environment: escape environment.variables values
+Date: Tue, 07 Apr 2026 22:32:39 +0000
+Message-ID: <507648.rc3048218796@nixpkgs.nixlore.dev>
+In-Reply-To: <507648.rc3046576836@nixpkgs.nixlore.dev>
+References: <507648@nixpkgs.nixlore.dev> <507648.rc3046576836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507722#issuecomment-4202594750
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507648#discussion_r3048218796
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -26,7 +26,23 @@ let
+>        ];
+>  
+>        exportVariables = lib.mapAttrsToList (
+> -        n: v: ''export ${n}="${lib.concatStringsSep ":" v}"''
+> +        n: v:
+> +        ''export ${n}="${
+> +          lib.concatStringsSep ":" (
+
+(Luckily, it's not my call)
+
+Ooh, I didn't realise even nixpkgs would rely on this.
+I could imagine changing the interface (mostly backwards-compatibly) to escape by default, and requiring a value of `{ value = "..."; shellEscape = false; }` to disable that explicitly. Still, that makes this a larger change, with more bikeshed potential. :/
