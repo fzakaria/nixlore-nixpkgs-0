@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "StevenACoffman" <StevenACoffman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp: master-537-545fac4 -> master-558-8afbeb6
-Date: Tue, 07 Apr 2026 15:45:44 +0000
-Message-ID: <496539.merged.1775576744@nixpkgs.nixlore.dev>
-In-Reply-To: <496539@nixpkgs.nixlore.dev>
-References: <496539@nixpkgs.nixlore.dev>
+Subject: Re: cue: ldflags version injection is now a no-op
+Date: Tue, 07 Apr 2026 17:55:40 +0000
+Message-ID: <496528.c4201136958@nixpkgs.nixlore.dev>
+In-Reply-To: <496528@nixpkgs.nixlore.dev>
+References: <496528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496528#issuecomment-4201136958
+X-GitHub-Login: StevenACoffman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0595a19fd40a5f95902da4a69f8d10a79e8f4c75.
+@mvdan You may be interested in how @stapelberg uses go-vcs-stamping: https://github.com/stapelberg/nix/blob/main/go-vcs-stamping.nix which is described in detail here:
+https://michael.stapelberg.ch/posts/2026-04-05-stamp-it-all-programs-must-report-their-version/
