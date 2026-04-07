@@ -1,27 +1,15 @@
-From: "Yus314" <Yus314@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
-Date: Mon, 06 Apr 2026 23:08:54 +0000
-Message-ID: <504588.rc3042119562@nixpkgs.nixlore.dev>
-In-Reply-To: <504588.rc3005797388@nixpkgs.nixlore.dev>
-References: <504588@nixpkgs.nixlore.dev> <504588.rc3005797388@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 07 Apr 2026 05:13:48 +0000
+Message-ID: <504935.c4196687219@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3042119562
-X-GitHub-Login: Yus314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4196687219
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +    description = "Alternative frontend for the Kakoune text editor";
-> +    homepage = "https://github.com/Yus314/kasane";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
-> +    changelog = "https://github.com/Yus314/kasane/releases/tag/v${finalAttrs.version}";
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-
-Removed in a6bf2d5. `buildRustPackage` intersects `meta.platforms` with `rustc.targetPlatforms` by default, so the explicit list was redundant.
+Nothing controversial going on in the lisp group 👍  no blockers.
