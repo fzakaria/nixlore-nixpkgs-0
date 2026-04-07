@@ -1,169 +1,158 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] switch-to-configuration-ng: handle user units migrating to NixOS
-Date: Tue, 07 Apr 2026 12:28:59 +0000
-Message-ID: <507588.patch.5cc82c4922f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/switch-test: cover user-unit migration to NixOS
+Date: Tue, 07 Apr 2026 12:29:00 +0000
+Message-ID: <507588.patch.17773e7fa71a@nixpkgs.nixlore.dev>
 In-Reply-To: <507588@nixpkgs.nixlore.dev>
 References: <507588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/5cc82c4922f8da8223f88ae6d15c85b69ab85bd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/17773e7fa71a0f37209b7b6953013a9a5143ca79
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a unit moves from ~/.config/systemd/user (e.g. home-manager) to
-/etc/systemd/user, the first pass skips it because its FragmentPath
-still points at the home directory. The per-user activation
-(nixos-activation.service -> home-manager) then removes the home copy
-and stops the unit, leaving the now-unmasked NixOS definition inactive
-until the next login.
-
-Record such units up front and run a second pass after
-nixos-activation.service: daemon-reload, then find units that were
-shadowed but now aren't anymore, start/restart them as needed, and
-re-start active targets so any other newly-unmasked dependencies are
-pulled in.
-Units that remain shadowed by ~/.config are left alone.
-
-The opposite direction (NixOS -> home-manager) already works: the first
-pass stops the removed /etc unit and home-manager starts the new home copy.
+Simulate a home-manager-style unit in ~/.config/systemd/user and verify
+switch-to-configuration takes it over after the per-user activation
+drops it (both stopped and left-running variants), and leaves it alone
+while still shadowed.
 ---
- .../sw/switch-to-configuration-ng/src/main.rs | 106 +++++++++++++++++-
- 1 file changed, 100 insertions(+), 6 deletions(-)
+ nixos/tests/switch-test.nix | 112 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-index 277db89d25bd..22b340895f56 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-@@ -1246,11 +1246,35 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 639107f027ef..6ed13f960fc1 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -695,6 +695,50 @@ in
+             systemd.user.services.usertest.serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/false";
+           };
  
-     let current_active_units = get_active_units(&systemd)?;
++          # A unit that NixOS defines while a copy already exists in
++          # ~/.config/systemd/user (e.g. home-manager). The home copy shadows
++          # /etc, so switch-to-configuration must leave it alone.
++          userServiceMigratedShadowed.configuration = {
++            systemd.user.services.migrated = {
++              wantedBy = [ "default.target" ];
++              serviceConfig = {
++                Type = "oneshot";
++                RemainAfterExit = true;
++                ExecStart = "${pkgs.runtimeShell} -c 'echo nixos > %t/migrated-owner'";
++              };
++            };
++          };
++
++          # As above, but the per-user activation removes the home copy and
++          # stops the unit (mimicking home-manager/sd-switch dropping it).
++          # switch-to-configuration must then start the now-unmasked
++          # /etc/systemd/user copy in a second pass.
++          userServiceMigratedToNixos.configuration = {
++            imports = [ userServiceMigratedShadowed.configuration ];
++            system.userActivationScripts.fakeSdSwitch = ''
++              if [ -e "$HOME/.config/systemd/user/migrated.service" ]; then
++                rm -f "$HOME/.config/systemd/user/migrated.service"
++                rm -f "$HOME/.config/systemd/user/default.target.wants/migrated.service"
++                ${pkgs.systemd}/bin/systemctl --user daemon-reload
++                ${pkgs.systemd}/bin/systemctl --user stop migrated.service || true
++              fi
++            '';
++          };
++
++          # As above, but the previous manager leaves the unit running instead
++          # of stopping it. switch-to-configuration must restart it so the
++          # /etc definition takes effect.
++          userServiceMigratedToNixosNoStop.configuration = {
++            imports = [ userServiceMigratedShadowed.configuration ];
++            system.userActivationScripts.fakeSdSwitch = ''
++              if [ -e "$HOME/.config/systemd/user/migrated.service" ]; then
++                rm -f "$HOME/.config/systemd/user/migrated.service"
++                rm -f "$HOME/.config/systemd/user/default.target.wants/migrated.service"
++                ${pkgs.systemd}/bin/systemctl --user daemon-reload
++              fi
++            '';
++          };
++
+           no_inhibitors.configuration.system.switch.inhibitors = lib.mkForce { };
  
-+    let new_unit_dir = toplevel.join(scope.etc_dir());
-+    let fragment_prefix = scope
-+        .current_dir()
-+        .to_str()
-+        .expect("scope dir is valid UTF-8");
-+
-+    // Units that are currently running from a non-/etc location (typically
-+    // ~/.config/systemd/user, i.e. home-manager) but that the new NixOS
-+    // configuration also defines. Pass 1 will skip these because of the
-+    // FragmentPath filter; if the per-user activation (sd-switch) later drops
-+    // its copy, we need a second pass to bring the NixOS-owned definition up.
-+    let migration_candidates: Vec<String> = current_active_units
-+        .iter()
-+        .filter(|(unit, _)| new_unit_dir.join(unit).exists())
-+        .filter(|(_, unit_state)| {
-+            !unit_state
-+                .proxy
-+                .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-+                .map(|p: String| p.starts_with(fragment_prefix))
-+                .unwrap_or(false)
-+        })
-+        .map(|(unit, _)| unit.clone())
-+        .collect();
-+
-     collect_unit_changes(
-         &toplevel,
-         scope,
-         &old_toplevel.join(scope.etc_dir()),
--        &toplevel.join(scope.etc_dir()),
-+        &new_unit_dir,
-         &current_active_units,
-         &mut units_to_stop,
-         &mut units_to_start,
-@@ -1359,11 +1383,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
-     // have been brought up to date. This matches the system → user layering.
-     // Toplevels with system.activatable = false do not ship this unit; mirror
-     // the system scope's tolerance for a missing activate script.
--    if toplevel
--        .join(scope.etc_dir())
--        .join("nixos-activation.service")
--        .exists()
--    {
-+    if new_unit_dir.join("nixos-activation.service").exists() {
-         match systemd.restart_unit("nixos-activation.service", "replace") {
-             Ok(_) => {
-                 log::debug!("waiting for nixos activation to finish");
-@@ -1380,6 +1400,80 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+           inhibitors.configuration.system.switch.inhibitors = lib.mkForce {
+@@ -757,6 +801,15 @@ in
+           "broker" = "dbus-broker.service";
          }
-     }
- 
-+    // Second pass: handle units that migrated from another manager to NixOS.
-+    // The per-user activation may have removed ~/.config/systemd/user/<unit>
-+    // and stopped it (sd-switch); now that the /etc copy is no longer
-+    // shadowed, take ownership.
-+    if !migration_candidates.is_empty() {
-+        // Ensure systemd's view reflects any unit-file removals done by the
-+        // per-user activation, in case it did not daemon-reload itself.
-+        _ = systemd.reload();
+         .${nodes.machine.services.dbus.implementation};
 +
-+        let active_after = get_active_units(&systemd)?;
++      # Unit file placed in ~/.config/systemd/user to simulate a unit managed
++      # by home-manager (see the userServiceMigrated* specialisations).
++      homeMigratedUnit = pkgs.writeText "migrated.service" ''
++        [Service]
++        Type=oneshot
++        RemainAfterExit=true
++        ExecStart=${pkgs.runtimeShell} -c 'echo home > %t/migrated-owner'
++      '';
+     in
+     # python
+     ''
+@@ -1718,5 +1771,64 @@ in
+           out = switch_to_specialisation("${machine}", "")
+           assert_contains(out, "stopping the following user units: usertest.service")
+           machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active usertest.service")
 +
-+        let mut to_restart = HashMap::new();
-+        let mut to_start = HashMap::new();
++          # Migration from a home-directory manager to NixOS: pre-seed a unit
++          # in ~/.config/systemd/user and start it, then switch to a config
++          # that defines the same unit in /etc/systemd/user and whose user
++          # activation removes the ~/.config copy (mimicking sd-switch).
++          def seed_home_unit():
++              machine.succeed(
++                  "sudo -u usertest mkdir -p ~usertest/.config/systemd/user/default.target.wants",
++                  "sudo -u usertest cp ${homeMigratedUnit} ~usertest/.config/systemd/user/migrated.service",
++                  "sudo -u usertest ln -sfn ../migrated.service ~usertest/.config/systemd/user/default.target.wants/migrated.service",
++              )
++              user_systemctl("daemon-reload")
++              user_systemctl("start migrated.service")
++              user_systemctl("is-active migrated.service")
++              out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
++              assert_contains(out, "home")
++              out = user_systemctl("show -p FragmentPath migrated.service")
++              assert_contains(out, "/.config/systemd/user/migrated.service")
 +
-+        for unit in &migration_candidates {
-+            match active_after.get(unit) {
-+                Some(unit_state) => {
-+                    let now_etc = unit_state
-+                        .proxy
-+                        .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-+                        .map(|p: String| p.starts_with(fragment_prefix))
-+                        .unwrap_or(false);
-+                    if now_etc {
-+                        // Still running with the previous manager's binary;
-+                        // restart so the /etc definition takes effect.
-+                        to_restart.insert(unit.clone(), ());
-+                    }
-+                    // else: still shadowed by ~/.config, leave it alone.
-+                }
-+                None => {
-+                    // Stopped by the previous manager; start the /etc copy.
-+                    to_start.insert(unit.clone(), ());
-+                }
-+            }
-+        }
++          seed_home_unit()
++          out = switch_to_specialisation("${machine}", "userServiceMigratedToNixos")
++          # Pass 1 must not touch it (still owned by ~/.config at that point)
++          assert_lacks(out, "stopping the following user units: migrated.service")
++          # Pass 2 starts the now-unmasked /etc copy after sd-switch stopped it
++          assert_contains(out, "starting (post-activation) the following user units: migrated.service")
++          user_systemctl("is-active migrated.service")
++          out = user_systemctl("show -p FragmentPath migrated.service")
++          assert_contains(out, "/etc/systemd/user/migrated.service")
++          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
++          assert_contains(out, "nixos")
 +
-+        // Re-start active targets so any other newly-unmasked dependencies are
-+        // pulled in as well.
-+        for unit in units_to_start.keys() {
-+            if unit.ends_with(".target") {
-+                to_start.insert(unit.clone(), ());
-+            }
-+        }
++          # Reset and test the variant where the previous manager leaves the
++          # unit running: pass 2 must restart it.
++          switch_to_specialisation("${machine}", "")
++          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active migrated.service")
++          seed_home_unit()
++          out = switch_to_specialisation("${machine}", "userServiceMigratedToNixosNoStop")
++          assert_contains(out, "restarting (post-activation) the following user units: migrated.service")
++          user_systemctl("is-active migrated.service")
++          out = user_systemctl("show -p FragmentPath migrated.service")
++          assert_contains(out, "/etc/systemd/user/migrated.service")
++          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
++          assert_contains(out, "nixos")
 +
-+        print_units("restarting (post-activation)", &to_restart);
-+        for unit in to_restart.keys() {
-+            match systemd.restart_unit(unit, "replace") {
-+                Ok(job_path) => {
-+                    submitted_jobs.borrow_mut().insert(job_path, Job::Restart);
-+                }
-+                Err(err) => {
-+                    eprintln!("Failed to restart user unit {unit}: {err}");
-+                    exit_code = 4;
-+                }
-+            }
-+        }
-+        block_on_jobs(&dbus_conn, &submitted_jobs);
-+
-+        let to_start_filtered = filter_units(&units_to_filter, &to_start);
-+        print_units("starting (post-activation)", &to_start_filtered);
-+        for unit in to_start.keys() {
-+            match systemd.start_unit(unit, "replace") {
-+                Ok(job_path) => {
-+                    submitted_jobs.borrow_mut().insert(job_path, Job::Start);
-+                }
-+                Err(err) => {
-+                    eprintln!("Failed to start user unit {unit}: {err}");
-+                    exit_code = 4;
-+                }
-+            }
-+        }
-+        block_on_jobs(&dbus_conn, &submitted_jobs);
-+    }
-+
-     let finished = finished_jobs.borrow();
-     let mut failed_units = Vec::new();
-     for (unit, job, result) in finished.values() {
++          # Units that remain shadowed by ~/.config must be left alone in both
++          # passes even though /etc now also defines them.
++          switch_to_specialisation("${machine}", "")
++          seed_home_unit()
++          out = switch_to_specialisation("${machine}", "userServiceMigratedShadowed")
++          assert_lacks(out, "migrated.service")
++          out = user_systemctl("show -p FragmentPath migrated.service")
++          assert_contains(out, "/.config/systemd/user/migrated.service")
++          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
++          assert_contains(out, "home")
++          # Clean up
++          machine.succeed("sudo -u usertest rm -rf ~usertest/.config/systemd")
++          user_systemctl("daemon-reload")
++          user_systemctl("stop migrated.service")
++          switch_to_specialisation("${machine}", "")
+     '';
+ }
