@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyannote-audio: 4.0.3 -> 4.0.4
-Date: Tue, 07 Apr 2026 19:51:22 +0000
-Message-ID: <507622.r4070884257@nixpkgs.nixlore.dev>
-In-Reply-To: <507622@nixpkgs.nixlore.dev>
-References: <507622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.5.0 -> 2.5.1
+Date: Tue, 07 Apr 2026 19:52:24 +0000
+Message-ID: <507623.r4070889037@nixpkgs.nixlore.dev>
+In-Reply-To: <507623@nixpkgs.nixlore.dev>
+References: <507623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507622#pullrequestreview-4070884257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507623#pullrequestreview-4070889037
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
