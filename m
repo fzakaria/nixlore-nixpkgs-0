@@ -1,83 +1,50 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] nixos/networkd: guard boot.initrd.network reads with options check
-Date: Tue, 07 Apr 2026 18:20:09 +0000
-Message-ID: <507676.patch.37bf7b1230f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] nixos/stage-2: guard networking.{resolvconf,useHostResolvConf} reads with options check
+Date: Tue, 07 Apr 2026 18:20:10 +0000
+Message-ID: <507676.patch.738027959b03@nixpkgs.nixlore.dev>
 In-Reply-To: <507676@nixpkgs.nixlore.dev>
 References: <507676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676/commits/37bf7b1230f0fb1eb9822e2cd4477932da2e58bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676/commits/738027959b0373a7fbd81cc62afc3397fd526cf7
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make networkd.nix evaluate when initrd-network.nix is not loaded.
+The useHostResolvConf helper reads options from resolvconf.nix and
+network-interfaces.nix, which may not be loaded in minimal profiles.
 
-The KeepConfiguration default and the systemd.network.enable propagation
-read the real declared defaults when the option exists. The legacy
-udhcpc assertion is conditionally included, instead of inventing a
-literal fallback.
+Guard with 'options ? networking.{resolvconf,useHostResolvConf}' so the
+real declared defaults (including the context-dependent
+'networking.resolvconf.enable' default) are evaluated when those modules
+are present, and the helper evaluates to false otherwise.
 ---
- nixos/modules/system/boot/networkd.nix | 27 ++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ nixos/modules/system/boot/stage-2.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 4a22d6585eb9..1890f659965e 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
+diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
+index 9b72391c20ac..9bc5c8db3155 100644
+--- a/nixos/modules/system/boot/stage-2.nix
++++ b/nixos/modules/system/boot/stage-2.nix
 @@ -1,6 +1,7 @@
  {
    config,
    lib,
 +  options,
-   utils,
+   pkgs,
    ...
  }:
-@@ -4281,7 +4282,7 @@ let
-         with types;
-         attrsOf (submodule {
-           # Default in initrd is dhcp-on-stop, which is correct if flushBeforeStage2 = false
--          config = mkIf config.boot.initrd.network.flushBeforeStage2 {
-+          config = mkIf (options ? boot.initrd.network && config.boot.initrd.network.flushBeforeStage2) {
-             networkConfig.KeepConfiguration = mkDefault false;
-           };
-         });
-@@ -4296,7 +4297,9 @@ let
-       (commonConfig config.boot.initrd)
+@@ -9,7 +10,11 @@ with lib;
  
-       {
--        systemd.network.enable = mkDefault config.boot.initrd.network.enable;
-+        systemd.network.enable = mkDefault (
-+          options ? boot.initrd.network && config.boot.initrd.network.enable
-+        );
-         systemd.contents = mkUnitFiles "/etc/" cfg;
+ let
  
-         # Networkd link files are used early by udev to set up interfaces early.
-@@ -4366,16 +4369,16 @@ in
-   config = mkMerge [
-     stage2Config
-     (mkIf config.boot.initrd.systemd.enable {
--      assertions = [
--        {
--          assertion =
--            !config.boot.initrd.network.udhcpc.enable && config.boot.initrd.network.udhcpc.extraArgs == [ ];
--          message = ''
--            systemd stage 1 networking does not support 'boot.initrd.network.udhcpc'. Configure
--            DHCP with 'networking.*' options or with 'boot.initrd.systemd.network' options.
--          '';
--        }
--      ];
-+      # Only assert against the legacy udhcpc options if initrd-network.nix is loaded;
-+      # they don't exist otherwise.
-+      assertions = lib.optional (options ? boot.initrd.network) {
-+        assertion =
-+          !config.boot.initrd.network.udhcpc.enable && config.boot.initrd.network.udhcpc.extraArgs == [ ];
-+        message = ''
-+          systemd stage 1 networking does not support 'boot.initrd.network.udhcpc'. Configure
-+          DHCP with 'networking.*' options or with 'boot.initrd.systemd.network' options.
-+        '';
-+      };
+-  useHostResolvConf = config.networking.resolvconf.enable && config.networking.useHostResolvConf;
++  useHostResolvConf =
++    options ? networking.resolvconf
++    && options ? networking.useHostResolvConf
++    && config.networking.resolvconf.enable
++    && config.networking.useHostResolvConf;
  
-       boot.initrd = stage1Config;
-     })
+   bootStage2 = pkgs.replaceVarsWith {
+     src = ./stage-2-init.sh;
