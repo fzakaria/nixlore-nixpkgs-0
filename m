@@ -1,15 +1,19 @@
-From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogre-next-2: init at 2.3.3
-Date: Tue, 07 Apr 2026 10:04:00 +0000
-Message-ID: <501287.c4198177973@nixpkgs.nixlore.dev>
-In-Reply-To: <501287@nixpkgs.nixlore.dev>
-References: <501287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appendOverlays: preserve splicing on empty overlay list
+Date: Tue, 07 Apr 2026 14:19:37 +0000
+Message-ID: <501313.r4068816823@nixpkgs.nixlore.dev>
+In-Reply-To: <501313@nixpkgs.nixlore.dev>
+References: <501313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501287#issuecomment-4198177973
-X-GitHub-Login: taylorhoward92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501313#pullrequestreview-4068816823
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin it might make sense for you to review this one as well if you have time. Thanks!
+Approved.
+
+tested independently, looks good 👍
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
