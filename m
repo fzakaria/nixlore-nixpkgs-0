@@ -1,27 +1,19 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frawk: fix build
-Date: Tue, 07 Apr 2026 00:03:34 +0000
-Message-ID: <507427.c4195661552@nixpkgs.nixlore.dev>
-In-Reply-To: <507427@nixpkgs.nixlore.dev>
-References: <507427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.smbprotocol: 1.16.0 -> 1.16.1
+Date: Tue, 07 Apr 2026 00:03:58 +0000
+Message-ID: <507409.r4065103545@nixpkgs.nixlore.dev>
+In-Reply-To: <507409@nixpkgs.nixlore.dev>
+References: <507409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507427#issuecomment-4195661552
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507409#pullrequestreview-4065103545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 507427`
-Commit: `2dfa67b58ace0ba7fb6fbe4dc0d5ee25d252694e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- frawk
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
