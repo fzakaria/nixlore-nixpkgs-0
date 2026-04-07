@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 2.5.0 -> 2.5.1
-Date: Tue, 07 Apr 2026 19:52:24 +0000
-Message-ID: <507623.r4070889037@nixpkgs.nixlore.dev>
-In-Reply-To: <507623@nixpkgs.nixlore.dev>
-References: <507623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 5.28.3 -> 5.28.4
+Date: Tue, 07 Apr 2026 19:53:04 +0000
+Message-ID: <507626.r4070892112@nixpkgs.nixlore.dev>
+In-Reply-To: <507626@nixpkgs.nixlore.dev>
+References: <507626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507623#pullrequestreview-4070889037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507626#pullrequestreview-4070892112
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
