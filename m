@@ -1,45 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdctl: 2.2.1 -> 2.2.2
-Date: Tue, 07 Apr 2026 09:29:15 +0000
-Message-ID: <507544.c4197948970@nixpkgs.nixlore.dev>
-In-Reply-To: <507544@nixpkgs.nixlore.dev>
-References: <507544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2026-02-14 -> 0-unstable-2026-04-04
+Date: Tue, 07 Apr 2026 09:29:18 +0000
+Message-ID: <507525.merged.1775554158@nixpkgs.nixlore.dev>
+In-Reply-To: <507525@nixpkgs.nixlore.dev>
+References: <507525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507544#issuecomment-4197948970
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507525
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 507544`
-Commit: [`4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679`](https://github.com/NixOS/nixpkgs/commit/4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4aa5d59bc6f3c84b4d81bb1c1cbf5d36d00f6679..pull/507544/head))
-Merge: [`80a847985beb7f97df564188d8d7f3cb13f98f85`](https://github.com/NixOS/nixpkgs/commit/80a847985beb7f97df564188d8d7f3cb13f98f85)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24074143257
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerdctl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerdctl
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Merged into release-25.11 as 9b8874acb228b4a0794e7ca47f8c85dd574a66c6.
