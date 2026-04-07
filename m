@@ -1,55 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mlx-lm: 0.31.1 -> 0.31.2; python3Packages.mlx-vlm: 0.4.2 -> 0.4.4
-Date: Tue, 07 Apr 2026 22:35:22 +0000
-Message-ID: <507750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mlx-lm: 0.31.1 -> 0.31.2
+Date: Tue, 07 Apr 2026 22:35:23 +0000
+Message-ID: <507750.patch.1f6c203c6eac@nixpkgs.nixlore.dev>
+In-Reply-To: <507750@nixpkgs.nixlore.dev>
+References: <507750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507750/commits/1f6c203c6eac0e0cc9aadf7227a55a6453bfcb6b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/ml-explore/mlx-lm/compare/v0.31.1...v0.31.2
 
-- `python3Packages.mlx-lm: 0.31.1 -> 0.31.2`
-  - Diff: https://github.com/ml-explore/mlx-lm/compare/v0.31.1...v0.31.2
-  - Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.31.2
-- `python3Packages.mlx-vlm: 0.4.2 -> 0.4.4`
-  - Diff: https://github.com/Blaizzy/mlx-vlm/compare/v0.4.2...v0.4.4
-  - https://github.com/Blaizzy/mlx-vlm/releases/tag/v0.4.4
-
+Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.31.2
 ---
+ pkgs/development/python-modules/mlx-lm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/507750
-base-commit: 263b89beaf8bda6078db2dbf9199a218cc755c27
+diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+index d86518623c1f..cff7c736fa53 100644
+--- a/pkgs/development/python-modules/mlx-lm/default.nix
++++ b/pkgs/development/python-modules/mlx-lm/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mlx-lm";
+-  version = "0.31.1";
++  version = "0.31.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ml-explore";
+     repo = "mlx-lm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5KGXLpzGEmyay6HvEM8qOe5zUmFRo1VbZKzOQvfr7Sk=";
++    hash = "sha256-Ujt0KMs4dzIlbg7cg72TudAvlwJ4uWEG5Lx7+5j8cOU=";
+   };
+ 
+   build-system = [
