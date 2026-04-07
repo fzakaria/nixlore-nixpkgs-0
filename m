@@ -1,26 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set cap_sys_nice capability
-Date: Tue, 07 Apr 2026 04:50:54 +0000
-Message-ID: <507419.rc3042916391@nixpkgs.nixlore.dev>
-In-Reply-To: <507419.patch.da13d40d003f@nixpkgs.nixlore.dev>
-References: <507419@nixpkgs.nixlore.dev> <507419.patch.da13d40d003f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-musicfox: 4.8.0 -> 4.8.1
+Date: Tue, 07 Apr 2026 04:53:19 +0000
+Message-ID: <507451.c4196535791@nixpkgs.nixlore.dev>
+In-Reply-To: <507451@nixpkgs.nixlore.dev>
+References: <507451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507419#discussion_r3042916391
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507451#issuecomment-4196535791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -83,6 +83,13 @@ in
->        {
->          environment.systemPackages = [ cfg.package ];
->  
-> +        security.wrappers.Hyprland = {
-> +          owner = "root";
-> +          group = "root";
+@Ruixi-rebirth wants to merge this PR.
 
-I do not know enough about security wrappers to review. Does this make PID/UID of Hyprland a member of root? If yes, this is undesirable as Hyprland is and should be run as a user service. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Ruixi-rebirth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ruixi-rebirth is a maintainer of all touched packages.
 
-CC @LeSuisse @mweinelt who might be familiar with this option.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
