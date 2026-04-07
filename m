@@ -1,15 +1,17 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sone: Init at `0.14.1`
-Date: Tue, 07 Apr 2026 16:36:27 +0000
-Message-ID: <505662.closed.1775579787@nixpkgs.nixlore.dev>
-In-Reply-To: <505662@nixpkgs.nixlore.dev>
-References: <505662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang_26, elixir_1_15, elixir_1_16: remove as EOL
+Date: Tue, 07 Apr 2026 16:37:44 +0000
+Message-ID: <505827.c4200678549@nixpkgs.nixlore.dev>
+In-Reply-To: <505827@nixpkgs.nixlore.dev>
+References: <505827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505662
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505827#issuecomment-4200678549
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> The pleroma build failure appears to be caused by `mochiweb`, which is pinned to version 2.18.0, released in 2018:
+
+Yeah, it's pretty out of date, but strangely this is building in pleroma's CI.
