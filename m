@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] github-runner: 2.332.0 -> 2.333.1
-Date: Tue, 07 Apr 2026 09:59:25 +0000
-Message-ID: <507557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] github-runner: 2.332.0 -> 2.333.1
+Date: Tue, 07 Apr 2026 09:59:26 +0000
+Message-ID: <507557.patch.68e3f5d74c25@nixpkgs.nixlore.dev>
+In-Reply-To: <507557@nixpkgs.nixlore.dev>
+References: <507557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507557/commits/68e3f5d74c25c1679f43684b134c723e128d1f68
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506237.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8fd3b75380c33cbf497f9ce39d66018ed39ff638)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507557
-base-commit: 83d310d36e9d6fd7cb1964fd9ca445e9a6f314f2
+ pkgs/by-name/gi/github-runner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
+index 4f500c02f918..64a57c2fda43 100644
+--- a/pkgs/by-name/gi/github-runner/package.nix
++++ b/pkgs/by-name/gi/github-runner/package.nix
+@@ -35,13 +35,13 @@ assert builtins.all (
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "github-runner";
+-  version = "2.332.0";
++  version = "2.333.1";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jxeuyomWBzynwYHvmNi5CcP9+z2odl7W3uXOGVgv2PY=";
++    hash = "sha256-5hSnveIebRQhvIHZc8sN9/8e9W1rlfITIB2uNMsQM6k=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git-revision
