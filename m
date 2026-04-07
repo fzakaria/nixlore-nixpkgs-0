@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-kyodialog: replace pypdf3 with pypdf
-Date: Tue, 07 Apr 2026 21:00:36 +0000
-Message-ID: <506381.r4071272124@nixpkgs.nixlore.dev>
-In-Reply-To: <506381@nixpkgs.nixlore.dev>
-References: <506381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
+Date: Tue, 07 Apr 2026 21:49:54 +0000
+Message-ID: <506168.c4202409093@nixpkgs.nixlore.dev>
+In-Reply-To: <506168@nixpkgs.nixlore.dev>
+References: <506168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506381#pullrequestreview-4071272124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#issuecomment-4202409093
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@peterhoeg would you want to review this PR?
