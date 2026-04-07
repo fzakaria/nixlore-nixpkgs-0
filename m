@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.25.2 -> 0.25.5
-Date: Tue, 07 Apr 2026 19:12:29 +0000
-Message-ID: <507611.c4201565664@nixpkgs.nixlore.dev>
-In-Reply-To: <507611@nixpkgs.nixlore.dev>
-References: <507611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells-environment: escape environment.variables values
+Date: Tue, 07 Apr 2026 19:15:25 +0000
+Message-ID: <507648.rc3047324583@nixpkgs.nixlore.dev>
+In-Reply-To: <507648.rc3046576836@nixpkgs.nixlore.dev>
+References: <507648@nixpkgs.nixlore.dev> <507648.rc3046576836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507611#issuecomment-4201565664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507648#discussion_r3047324583
+X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -26,7 +26,23 @@ let
+>        ];
+>  
+>        exportVariables = lib.mapAttrsToList (
+> -        n: v: ''export ${n}="${lib.concatStringsSep ":" v}"''
+> +        n: v:
+> +        ''export ${n}="${
+> +          lib.concatStringsSep ":" (
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
+thats fair - i mean i usually have some weird usecase and hope people understand 😅
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+im down with doing `escapeShellArg` and properly documenting it so that its not ambiguous anymore but scanning through nixpkgs i noticed some nasties here
+
+https://github.com/NixOS/nixpkgs/blob/b0c04488ce5f08796d169940e1223af822cee902/nixos/modules/services/x11/urxvtd.nix#L44
+https://github.com/NixOS/nixpkgs/blob/b0c04488ce5f08796d169940e1223af822cee902/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix#L34
+
+and im not even sure if thats the end of it
+so idk - ur call really - i could try and do some ast grepping to find more and fix them with `extraInit` + add `escapeShellArg` here or close this - im down for both either way
