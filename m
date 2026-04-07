@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prunkles" <Prunkles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.freeintv: 0-unstable-2026-02-24 -> 0-unstable-2026-03-31
-Date: Tue, 07 Apr 2026 07:40:42 +0000
-Message-ID: <507511.patch.cffa81975f33@nixpkgs.nixlore.dev>
-In-Reply-To: <507511@nixpkgs.nixlore.dev>
-References: <507511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vault agent fixes
+Date: Tue, 07 Apr 2026 07:42:35 +0000
+Message-ID: <507512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507511/commits/cffa81975f3326538c5ed2fc934eab73e812fc9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507512
+X-GitHub-Login: Prunkles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/freeintv.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added the instance name to `RuntimeDirectory`, because previously different instances used the same `RuntimeDirectory`, and if one instance is stopped, it will delete every other instance `RuntimeDirectory` as well.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/freeintv.nix b/pkgs/applications/emulators/libretro/cores/freeintv.nix
-index ad091224dae7..6a71fc1581a6 100644
---- a/pkgs/applications/emulators/libretro/cores/freeintv.nix
-+++ b/pkgs/applications/emulators/libretro/cores/freeintv.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "freeintv";
--  version = "0-unstable-2026-02-24";
-+  version = "0-unstable-2026-03-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "freeintv";
--    rev = "0e0e58503386304c5e7ac860c135583bc52e2e49";
--    hash = "sha256-uRkLF3LSiAMV/k8R8PuE0QZUnc1YEYe0rmccQz6H43A=";
-+    rev = "9b66d2b3c3406659b2fdfaade7a80f3e62772815";
-+    hash = "sha256-rJatbYyrS9vkGT8+jty80rPkcGGCV9enW5L40NeFwlE=";
-   };
- 
-   makefile = "Makefile";
+Also added `serviceName` (as it is done in `services.oci-containers.containers`) for more convenient overriding, such as doing
+```nix
+{ config, ... }:
+{
+  services.vault-agent.instances.myvaultagent = { … };
+  systemd.services.${config.services.vault-agent.instances.myvaultagent.serviceName} = {
+    serviceConfig.RuntimeDirectoryMode = "0700";
+  };
+}
+```## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507512
+base-commit: 9a01fad67a57e44e1b3e1d905c6881bcfb209e8a
