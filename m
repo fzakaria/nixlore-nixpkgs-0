@@ -1,15 +1,15 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] guestfs-tools: 1.52.3 -> 1.54.0, add nix+9p based variant
-Date: Tue, 07 Apr 2026 08:33:44 +0000
-Message-ID: <507367.c4197641794@nixpkgs.nixlore.dev>
-In-Reply-To: <507367@nixpkgs.nixlore.dev>
-References: <507367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 3.0.5 -> 3.0.6
+Date: Tue, 07 Apr 2026 08:34:59 +0000
+Message-ID: <507439.c4197648305@nixpkgs.nixlore.dev>
+In-Reply-To: <507439@nixpkgs.nixlore.dev>
+References: <507439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507367#issuecomment-4197641794
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507439#issuecomment-4197648305
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will review this PR later this week. But I would like to keep the version bumps in separate PR https://github.com/NixOS/nixpkgs/pull/506530 .
+Fixes GHSA-w6c6-c85g-mmv6
