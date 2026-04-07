@@ -1,15 +1,27 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
-Date: Tue, 07 Apr 2026 21:49:54 +0000
-Message-ID: <506168.c4202409093@nixpkgs.nixlore.dev>
-In-Reply-To: <506168@nixpkgs.nixlore.dev>
-References: <506168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Tue, 07 Apr 2026 23:22:59 +0000
+Message-ID: <506150.rc3048378921@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.rc3044011735@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.rc3044011735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#issuecomment-4202409093
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3048378921
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg would you want to review this PR?
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      ];
+> +      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +      mainProgram = "mpm";
+> +    };
+> +  };
+> +
+> +  finalPackage =
+> +    if system == "x86_64-linux" then
+
+Anyway, I agree with you now. I changed the check, and added an optional parameter `build_as_for_nixos` to control how the package is built for other linux distros. For them, FHS wrapping is not necessary
