@@ -1,41 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.60.0 -> 0.61.0
-Date: Tue, 07 Apr 2026 03:58:45 +0000
-Message-ID: <507391.c4196362405@nixpkgs.nixlore.dev>
-In-Reply-To: <507391@nixpkgs.nixlore.dev>
-References: <507391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2026.01.16 -> 2026.03.18
+Date: Tue, 07 Apr 2026 04:00:31 +0000
+Message-ID: <507064.merged.1775534431@nixpkgs.nixlore.dev>
+In-Reply-To: <507064@nixpkgs.nixlore.dev>
+References: <507064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507391#issuecomment-4196362405
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507064
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507391`
-Commit: `ac5883b951369e34981373608d8db9a7f6d8a225`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
+Merged into master as 76bac6fca13c731213250375014dc927efdfbfb8.
