@@ -1,16 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: init at 2.2.6
-Date: Tue, 07 Apr 2026 10:13:11 +0000
-Message-ID: <492692.c4198228426@nixpkgs.nixlore.dev>
-In-Reply-To: <492692@nixpkgs.nixlore.dev>
-References: <492692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flower: init at 0.0.1
+Date: Tue, 07 Apr 2026 23:33:42 +0000
+Message-ID: <492868.c4202817174@nixpkgs.nixlore.dev>
+In-Reply-To: <492868@nixpkgs.nixlore.dev>
+References: <492868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492692#issuecomment-4198228426
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492868#issuecomment-4202817174
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also switched to draft for now, this is because the newest version seems to be broken right now (some black screen issues) even on appimage.
-Once upstream fixes this and I update this accordingly, I'll open this once again.
+Following up @jyn514 @marcin-serwin
