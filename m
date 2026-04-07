@@ -1,18 +1,17 @@
-From: "depeo" <depeo@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sony-headphones-client: switch to maintained fork
-Date: Tue, 07 Apr 2026 16:45:39 +0000
-Message-ID: <507395.c4200726450@nixpkgs.nixlore.dev>
-In-Reply-To: <507395@nixpkgs.nixlore.dev>
-References: <507395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.stanza: 1.11.0 -> 1.11.1; python3Packages.udtools: init at 0.2.7; python3Packages.udapi: init at 0.5.2
+Date: Tue, 07 Apr 2026 16:47:57 +0000
+Message-ID: <507478.c4200740203@nixpkgs.nixlore.dev>
+In-Reply-To: <507478@nixpkgs.nixlore.dev>
+References: <507478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507395#issuecomment-4200726450
-X-GitHub-Login: depeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507478#issuecomment-4200740203
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was happy to see that there is an app for my Sony headphones, and I tried to getting a local derivation working, but I wasn't able to, it seems like the upstream has pinned an old version of imgui, I kept getting errors like this:
+> Was a bit irritated by multiple inits in one commit, but by just briefly skimming older PRs apparently that's common now?
 
-/build/source/client/Client.cpp:1392:61: error: 'struct ImGuiStyle' has no member named 'FontSizeBase'
-It would be great to see a working derivation in nixpkgs.
+I'm happy to split it into multiple PRs if that works better, but the new packages aren't really independently useful.
