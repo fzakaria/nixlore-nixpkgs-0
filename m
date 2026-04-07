@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] icu78: 78.1 -> 78.2
-Date: Tue, 07 Apr 2026 08:33:07 +0000
-Message-ID: <507306.merged.1775550787@nixpkgs.nixlore.dev>
-In-Reply-To: <507306@nixpkgs.nixlore.dev>
-References: <507306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guestfs-tools: 1.52.3 -> 1.54.0, add nix+9p based variant
+Date: Tue, 07 Apr 2026 08:33:44 +0000
+Message-ID: <507367.c4197641794@nixpkgs.nixlore.dev>
+In-Reply-To: <507367@nixpkgs.nixlore.dev>
+References: <507367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507306
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507367#issuecomment-4197641794
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f818bb0ca66d720b094de79807f6085198316200.
+I will review this PR later this week. But I would like to keep the version bumps in separate PR https://github.com/NixOS/nixpkgs/pull/506530 .
