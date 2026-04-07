@@ -1,19 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urxvt-tabbedex: update to latest 26.15 version
-Date: Tue, 07 Apr 2026 19:32:16 +0000
-Message-ID: <507650.r4070770577@nixpkgs.nixlore.dev>
-In-Reply-To: <507650@nixpkgs.nixlore.dev>
-References: <507650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Nix: bump to latest stable releases
+Date: Tue, 07 Apr 2026 19:33:10 +0000
+Message-ID: <507699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507650#pullrequestreview-4070770577
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507699
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+~2.32 is still missing.~ actually not part of unstable
 
-Please follow our [commit conventions](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions). 
-
-In this case it should be `urxvt-tabbedex: 22.32 -> 26.15`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507699
+base-commit: 17ebd034170a137b9c25245629dbcc8339989277
