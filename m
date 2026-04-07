@@ -1,40 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kuma{,-experimental,ctl,-cp,-dp}: migrate to by-name, preserve override behavior
-Date: Tue, 07 Apr 2026 20:05:53 +0000
-Message-ID: <507629.c4201870887@nixpkgs.nixlore.dev>
-In-Reply-To: <507629@nixpkgs.nixlore.dev>
-References: <507629@nixpkgs.nixlore.dev>
+Subject: CUPS vulnerabilities CVE-2026-34980 and CVE-2026-34990
+Date: Tue, 07 Apr 2026 20:06:35 +0000
+Message-ID: <507710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507629#issuecomment-4201870887
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507710
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[This](https://www.theregister.com/2026/04/06/ai_agents_cups_server_rce/) article, published yesterday, describes vulnerabilities in CUPS that might also affect nixpkgs. Since I did not find any issue, PR, or commit related to this, I just wanted to make sure that this is addressed.
+I'm publishing this as a regular issue because the vulnerability is public and has been reported on already. Feel free to ignore for strategic reasons. :)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The article says that
+> there are public commits with fixes to both issues
 
-Command: `nixpkgs-review pr 507629`
-Commit: [`583c85bebbfc280fc2aa612f680aa85e582c9b3f`](https://github.com/NixOS/nixpkgs/commit/583c85bebbfc280fc2aa612f680aa85e582c9b3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/583c85bebbfc280fc2aa612f680aa85e582c9b3f..pull/507629/head))
-Merge: [`c51b5b207fe3dd9b5a526f7cce4b330630603101`](https://github.com/NixOS/nixpkgs/commit/c51b5b207fe3dd9b5a526f7cce4b330630603101)
+so fixing it – if applicable – is hopefully easy.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24101662007
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+@matthewbauer
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/507710
