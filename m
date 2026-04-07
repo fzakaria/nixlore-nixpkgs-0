@@ -1,43 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-core: 23.2.7.0 -> 23.2.9.0
-Date: Tue, 07 Apr 2026 01:14:12 +0000
-Message-ID: <507235.c4195875019@nixpkgs.nixlore.dev>
-In-Reply-To: <507235@nixpkgs.nixlore.dev>
-References: <507235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
+Date: Tue, 07 Apr 2026 01:15:42 +0000
+Message-ID: <507139.c4195879381@nixpkgs.nixlore.dev>
+In-Reply-To: <507139@nixpkgs.nixlore.dev>
+References: <507139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507235#issuecomment-4195875019
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#issuecomment-4195879381
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507235`
-Commit: `8db363dbda33cf12df73d08e930fd566ed8abe7e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- basicswap
-- basicswap.dist
-- particl-core
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- particl-core
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- particl-core
+@SuperSandro2000 Thanks for the feedback! I unfortunately *don't have a way* of testing any of those changes. @rcambrj could I ask you for a huuuuuge favor to test those changes?
