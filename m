@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: guard all cross-module dependencies
-Date: Tue, 07 Apr 2026 21:06:09 +0000
-Message-ID: <507727.reopened.1775595969@nixpkgs.nixlore.dev>
-In-Reply-To: <507727@nixpkgs.nixlore.dev>
-References: <507727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [release-25.11] nix: apply patches for GHSA-g3g9-5vj6-r3gj
+Date: Tue, 07 Apr 2026 21:06:26 +0000
+Message-ID: <507681.c4202207931@nixpkgs.nixlore.dev>
+In-Reply-To: <507681@nixpkgs.nixlore.dev>
+References: <507681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507727
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507681#issuecomment-4202207931
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+bypassing CI to bypass branch check.
