@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: 340-unstable-2025-05-05 -> 350
-Date: Tue, 07 Apr 2026 22:44:46 +0000
-Message-ID: <507546.merged.1775601886@nixpkgs.nixlore.dev>
-In-Reply-To: <507546@nixpkgs.nixlore.dev>
-References: <507546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fix new "37.0" packages with API version ranges
+Date: Tue, 07 Apr 2026 22:49:53 +0000
+Message-ID: <507124.merged.1775602193@nixpkgs.nixlore.dev>
+In-Reply-To: <507124@nixpkgs.nixlore.dev>
+References: <507124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507546
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507124
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5fa38c6a641ab3b17b1a805a889d65ef53462a3.
+Merged into master as 1d9f3aa960403a16cdfc17a523b89f7ec4e48bbb.
