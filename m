@@ -1,40 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 14.7 -> 14.8
-Date: Tue, 07 Apr 2026 11:05:30 +0000
-Message-ID: <507543.c4198506164@nixpkgs.nixlore.dev>
-In-Reply-To: <507543@nixpkgs.nixlore.dev>
-References: <507543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.11.0 -> 0.11.1
+Date: Tue, 07 Apr 2026 11:10:19 +0000
+Message-ID: <507462.c4198530298@nixpkgs.nixlore.dev>
+In-Reply-To: <507462@nixpkgs.nixlore.dev>
+References: <507462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507543#issuecomment-4198506164
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507462#issuecomment-4198530298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@malikwirin wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: malikwirin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: malikwirin is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 507543`
-Commit: `ea7c7defe170f48e0b0e316bde7c4d0524eda292`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- haskell.package-list
-- haskellPackages.postgrest
-- postgrest (haskellPackages.postgrest.bin, postgrest.bin, postgrest.doc)
-- haskellPackages.postgrest.doc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- haskell.package-list
-- haskellPackages.postgrest
-- postgrest (haskellPackages.postgrest.bin, postgrest.bin, postgrest.doc)
-- haskellPackages.postgrest.doc
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
