@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twinejs: init at 2.11.1
-Date: Tue, 07 Apr 2026 17:15:38 +0000
-Message-ID: <507480.c4200904798@nixpkgs.nixlore.dev>
-In-Reply-To: <507480@nixpkgs.nixlore.dev>
-References: <507480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] buttplug-lite: init at 2.5.5
+Date: Tue, 07 Apr 2026 17:58:39 +0000
+Message-ID: <507456.merged.1775584719@nixpkgs.nixlore.dev>
+In-Reply-To: <507456@nixpkgs.nixlore.dev>
+References: <507456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507480#issuecomment-4200904798
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Xfce I can move a story to trash without problem and it appears in my trash directory. Could you test this PR on your desktop environment?
-
-I did not notice that someone has already packaged it, but it seems to me that this PR supersedes #478865 because this PR builds from source.
+Merged into release-25.11 as 0fad47a6d70ca5a855b45f7c74798ca1987fb521.
