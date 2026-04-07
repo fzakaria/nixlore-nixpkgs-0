@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: fix build
-Date: Tue, 07 Apr 2026 19:26:11 +0000
-Message-ID: <507458.merged.1775589971@nixpkgs.nixlore.dev>
-In-Reply-To: <507458@nixpkgs.nixlore.dev>
-References: <507458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: 0.2.2 -> 0.2.3
+Date: Tue, 07 Apr 2026 19:26:51 +0000
+Message-ID: <507405.r4070736591@nixpkgs.nixlore.dev>
+In-Reply-To: <507405@nixpkgs.nixlore.dev>
+References: <507405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507405#pullrequestreview-4070736591
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f337ff5a051ecaf2ed312afc797ba816c5b0043.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
