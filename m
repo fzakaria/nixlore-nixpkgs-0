@@ -1,24 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.habanero: adding missing dependencies
-Date: Tue, 07 Apr 2026 00:37:44 +0000
-Message-ID: <497160.rc3042329708@nixpkgs.nixlore.dev>
-In-Reply-To: <497160.patch.a053f0a80a3d@nixpkgs.nixlore.dev>
-References: <497160@nixpkgs.nixlore.dev> <497160.patch.a053f0a80a3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glitchtip: 5.2.1 -> 6.0.9 -> 6.1.4
+Date: Tue, 07 Apr 2026 17:19:45 +0000
+Message-ID: <497264.c4200926510@nixpkgs.nixlore.dev>
+In-Reply-To: <497264@nixpkgs.nixlore.dev>
+References: <497264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497160#discussion_r3042329708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497264#issuecomment-4200926510
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
-> @@ -6,6 +6,8 @@
->    httpx,
->    tqdm,
->    urllib3,
-> +  packaging,
-> +  pyyaml,
+Based on https://gitlab.com/glitchtip/glitchtip-backend/-/compare/v6.0.9...v6.1.4?from_project_id=15450933
 
-```suggestion
-```
+I did not change touch anything related to tuning malloc in the bin directory.
