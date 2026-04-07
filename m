@@ -1,15 +1,19 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Tue, 07 Apr 2026 09:27:15 +0000
-Message-ID: <489526.c4197937759@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mermaid-rs-renderer: init at 0.3.1
+Date: Tue, 07 Apr 2026 16:38:44 +0000
+Message-ID: <489092.r4069782600@nixpkgs.nixlore.dev>
+In-Reply-To: <489092@nixpkgs.nixlore.dev>
+References: <489092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4197937759
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489092#pullrequestreview-4069782600
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac @ofalvai I kindly ask again for you two to ~~shed a view~~ take a look at this, even though you both have reviewed it already. There are new changes, and I think we can finally merge it as-is.
+Approved.
+
+Should update the pr title, but otherwise good to go in my eyes
+
+Reviewed-by: ysndr <ysndr@users.noreply.github.com>
