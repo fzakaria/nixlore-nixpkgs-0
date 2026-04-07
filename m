@@ -1,31 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/43] nixos/modules: import intel-npu module
-Date: Tue, 07 Apr 2026 21:01:17 +0000
-Message-ID: <507730.patch.e6fbe2b798b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/43] nixos/nixos-generate-config: drop intel-npu import
+Date: Tue, 07 Apr 2026 21:01:18 +0000
+Message-ID: <507730.patch.44cdcdf7aa52@nixpkgs.nixlore.dev>
 In-Reply-To: <507730@nixpkgs.nixlore.dev>
 References: <507730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507730/commits/e6fbe2b798b3711e4fedbd7c3c6293aa6aac1270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507730/commits/44cdcdf7aa52a4a71eaaae0bc215a71a4f297e18
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was missed twice during review.
+Loading modules at config gen time is wrong. This should only happen for
+profiles and the options should be available all the time instead.
 ---
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/installer/tools/nixos-generate-config.pl | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 10d04094dd74..ee38f638dfcf 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -61,6 +61,7 @@
-   ./hardware/cpu/amd-ryzen-smu.nix
-   ./hardware/cpu/amd-sev.nix
-   ./hardware/cpu/intel-microcode.nix
-+  ./hardware/cpu/intel-npu.nix
-   ./hardware/cpu/intel-sgx.nix
-   ./hardware/cpu/x86-msr.nix
-   ./hardware/decklink.nix
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 1586a09aee5f..3d0f4a9f7d86 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -211,7 +211,6 @@ sub pciCheck {
+         ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
+          $device eq "0x643e" || $device eq "0xb03e"))
+     {
+-        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
+         push @attrs, "hardware.cpu.intel.npu.enable = true;";
+     }
+ 
