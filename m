@@ -1,15 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ord: 0.27.0 -> 0.27.1
-Date: Tue, 07 Apr 2026 10:25:49 +0000
-Message-ID: <507549.c4198297700@nixpkgs.nixlore.dev>
-In-Reply-To: <507549@nixpkgs.nixlore.dev>
-References: <507549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty{-graphics}: 0.16.1 -> 0.17.0
+Date: Tue, 07 Apr 2026 10:38:54 +0000
+Message-ID: <507399.r4067461609@nixpkgs.nixlore.dev>
+In-Reply-To: <507399@nixpkgs.nixlore.dev>
+References: <507399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507549#issuecomment-4198297700
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507399#pullrequestreview-4067461609
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Thanks, for this @ddogfoodd 👍
+
+Reviewed-by: afh <afh@users.noreply.github.com>
