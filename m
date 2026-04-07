@@ -1,22 +1,51 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: unbreak on darwin
-Date: Tue, 07 Apr 2026 19:44:24 +0000
-Message-ID: <506652.rc3047472987@nixpkgs.nixlore.dev>
-In-Reply-To: <506652.rc3035678529@nixpkgs.nixlore.dev>
-References: <506652@nixpkgs.nixlore.dev> <506652.rc3035678529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2026-03-27 -> 24.06.3-unstable-2026-03-30
+Date: Tue, 07 Apr 2026 20:41:19 +0000
+Message-ID: <506822.c4202078843@nixpkgs.nixlore.dev>
+In-Reply-To: <506822@nixpkgs.nixlore.dev>
+References: <506822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506652#discussion_r3047472987
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506822#issuecomment-4202078843
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -45,9 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
->      (yarn-berry.yarnBerryConfigHook.override { inherit nodejs; })
->      (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
->      makeWrapper
-> +    patchelf
+## `nixpkgs-review` result for [#506822](https://github.com/NixOS/nixpkgs/pull/506822)
 
-So should I keep patchelf or remove it?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506822`
+Commit: [`1b37cdb689d223398a94aeb529f305a67ca82564`](https://github.com/NixOS/nixpkgs/commit/1b37cdb689d223398a94aeb529f305a67ca82564) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b37cdb689d223398a94aeb529f305a67ca82564..pull/506822/head))
+Merge: [`dd884816dfe68a3bdce02bf97d8833b3ca02f304`](https://github.com/NixOS/nixpkgs/commit/dd884816dfe68a3bdce02bf97d8833b3ca02f304)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/24102857799
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.fsrs4anki-helper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.fsrs4anki-helper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.fsrs4anki-helper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ankiAddons.fsrs4anki-helper
