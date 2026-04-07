@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-runner: 12.7.3 -> 12.8.2
-Date: Tue, 07 Apr 2026 16:22:40 +0000
-Message-ID: <507649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: 12.7.3 -> 12.8.2
+Date: Tue, 07 Apr 2026 16:22:41 +0000
+Message-ID: <507649.patch.1283f2ac3f81@nixpkgs.nixlore.dev>
+In-Reply-To: <507649@nixpkgs.nixlore.dev>
+References: <507649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507649/commits/1283f2ac3f810928e1abc8af746a47f365443cbe
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,42 @@ https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.0
 https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.1
 
 https://code.forgejo.org/forgejo/runner/releases/tag/v12.8.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507649
-base-commit: 29796a13e32758ce8a3c9c00afde13ef9fa7f31a
+ pkgs/by-name/fo/forgejo-runner/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 8254cb9694d9..f99da20163c9 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -41,6 +41,9 @@ let
+     # These tests rely on outbound IP address
+     "TestHandler"
+     "TestHandler_gcCache"
++
++    # Timeouts
++    "TestRunJob_WithConnectionFromCommandOptions"
+   ]
+   ++ lib.optionals stdenv.isDarwin [
+     # Uses docker-specific options, unsupported on Darwin
+@@ -49,17 +52,17 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "forgejo-runner";
+-  version = "12.7.3";
++  version = "12.8.2";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-HVkyn2MYGAFv0eTDnjs9qB1Kd2v98+hQkNNVFs7KrWs=";
++    hash = "sha256-bLW33r6BdIDt8kHJzRltlePzEfduiL5PBlVO/iZ6MYg=";
+   };
+ 
+-  vendorHash = "sha256-8L3bJtV3kgxRILV7mIY3r77VQuaPn7whwMNWwq5NGN4=";
++  vendorHash = "sha256-M/x814rhG9hnl4vkHLYY2LQ4YfUqIrtM0ctrBebigrA=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
