@@ -1,17 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-03-28 -> 0-unstable-2026-04-03
-Date: Tue, 07 Apr 2026 06:59:10 +0000
-Message-ID: <507500.r4066274816@nixpkgs.nixlore.dev>
-In-Reply-To: <507500@nixpkgs.nixlore.dev>
-References: <507500@nixpkgs.nixlore.dev>
+Subject: Upstream SELinux support plan for Nix installer and runtime
+Date: Tue, 07 Apr 2026 07:00:08 +0000
+Message-ID: <507501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507500#pullrequestreview-4066274816
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507501
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello NixOS Contributors👋
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+The legacy Nix shell installer intentionally aborts on enforcing SELinux systems, while the experimental installer path already claims SELinux support. I want to help upstream and harden SELinux support end-to-end.
+
+My scope:
+- verify installer behavior on Fedora/RHEL-family systems with SELinux enforcing
+- document expected labels and policy requirements for /nix and daemon-related paths
+- add regression tests for daemon startup and post-install store/profile labeling
+- identify follow-up runtime gaps where contexts are not preserved after store/profile mutations
+- audit critical nixpkgs packages currently built with SELinux support disabled
+
+initial deliverables:
+1. CI/test matrix for SELinux-enabled distros
+2. documented file-context strategy for /nix
+3. follow-up PRs for installer labeling/policy integration
+4. runtime investigation for restorecon or libselinux integration
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/507501
