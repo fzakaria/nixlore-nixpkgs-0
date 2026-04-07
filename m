@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] groff: 1.23.0 -> 1.24.1
-Date: Tue, 07 Apr 2026 19:32:09 +0000
-Message-ID: <481765.c4201685229@nixpkgs.nixlore.dev>
-In-Reply-To: <481765@nixpkgs.nixlore.dev>
-References: <481765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.20.0
+Date: Tue, 07 Apr 2026 21:50:38 +0000
+Message-ID: <482034.c4202411849@nixpkgs.nixlore.dev>
+In-Reply-To: <482034@nixpkgs.nixlore.dev>
+References: <482034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481765#issuecomment-4201685229
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482034#issuecomment-4202411849
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's failing on Hydra is `nix build -f. groff` (or equivalents).
+This should be superseded by #483728 ?
