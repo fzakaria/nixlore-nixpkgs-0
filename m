@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 146.0.7680.177 -> 147.0.7727.55
-Date: Tue, 07 Apr 2026 23:29:38 +0000
-Message-ID: <507752.c4202799971@nixpkgs.nixlore.dev>
-In-Reply-To: <507752@nixpkgs.nixlore.dev>
-References: <507752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam26Packages.erlang: 26.2.5.18 -> 26.2.5.19
+Date: Tue, 07 Apr 2026 23:32:30 +0000
+Message-ID: <507594.closed.1775604750@nixpkgs.nixlore.dev>
+In-Reply-To: <507594@nixpkgs.nixlore.dev>
+References: <507594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507752#issuecomment-4202799971
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507594
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507756
+Closed without merging.
