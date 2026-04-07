@@ -1,152 +1,169 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/tests/switch-test: cover user-unit restart on switch
-Date: Tue, 07 Apr 2026 12:28:58 +0000
-Message-ID: <507588.patch.106c49d2e442@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] switch-to-configuration-ng: handle user units migrating to NixOS
+Date: Tue, 07 Apr 2026 12:28:59 +0000
+Message-ID: <507588.patch.5cc82c4922f8@nixpkgs.nixlore.dev>
 In-Reply-To: <507588@nixpkgs.nixlore.dev>
 References: <507588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/106c49d2e442ddb3b1fb164daa00a5f722a01e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507588/commits/5cc82c4922f8da8223f88ae6d15c85b69ab85bd0
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a lingering test user plus specialisations covering stop-start,
-stopIfChanged=false, reloadIfChanged, reloadTriggers, and removal for
-systemd.user.services so the new user-scope diff/restart path in
-switch-to-configuration-ng is exercised.
----
- nixos/tests/switch-test.nix | 106 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 106 insertions(+)
+When a unit moves from ~/.config/systemd/user (e.g. home-manager) to
+/etc/systemd/user, the first pass skips it because its FragmentPath
+still points at the home directory. The per-user activation
+(nixos-activation.service -> home-manager) then removes the home copy
+and stops the unit, leaving the now-unmasked NixOS definition inactive
+until the next login.
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 595f069202e3..639107f027ef 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -60,6 +60,14 @@ in
-         environment.systemPackages = [ pkgs.socat ]; # for the socket activation stuff
-         users.mutableUsers = false;
+Record such units up front and run a second pass after
+nixos-activation.service: daemon-reload, then find units that were
+shadowed but now aren't anymore, start/restart them as needed, and
+re-start active targets so any other newly-unmasked dependencies are
+pulled in.
+Units that remain shadowed by ~/.config are left alone.
+
+The opposite direction (NixOS -> home-manager) already works: the first
+pass stops the removed /etc unit and home-manager starts the new home copy.
+---
+ .../sw/switch-to-configuration-ng/src/main.rs | 106 +++++++++++++++++-
+ 1 file changed, 100 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+index 277db89d25bd..22b340895f56 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+@@ -1246,11 +1246,35 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
  
-+        # A lingering user so the user systemd instance is running and
-+        # switch-to-configuration can exercise the user-unit path.
-+        users.users.usertest = {
-+          isNormalUser = true;
-+          uid = 1001;
-+          linger = true;
-+        };
-+
-         # Test that no boot loader still switches, e.g. in the ISO
-         boot.loader.grub.enable = false;
+     let current_active_units = get_active_units(&systemd)?;
  
-@@ -647,6 +655,46 @@ in
-               '';
-             };
++    let new_unit_dir = toplevel.join(scope.etc_dir());
++    let fragment_prefix = scope
++        .current_dir()
++        .to_str()
++        .expect("scope dir is valid UTF-8");
++
++    // Units that are currently running from a non-/etc location (typically
++    // ~/.config/systemd/user, i.e. home-manager) but that the new NixOS
++    // configuration also defines. Pass 1 will skip these because of the
++    // FragmentPath filter; if the per-user activation (sd-switch) later drops
++    // its copy, we need a second pass to bring the NixOS-owned definition up.
++    let migration_candidates: Vec<String> = current_active_units
++        .iter()
++        .filter(|(unit, _)| new_unit_dir.join(unit).exists())
++        .filter(|(_, unit_state)| {
++            !unit_state
++                .proxy
++                .get("org.freedesktop.systemd1.Unit", "FragmentPath")
++                .map(|p: String| p.starts_with(fragment_prefix))
++                .unwrap_or(false)
++        })
++        .map(|(unit, _)| unit.clone())
++        .collect();
++
+     collect_unit_changes(
+         &toplevel,
+         scope,
+         &old_toplevel.join(scope.etc_dir()),
+-        &toplevel.join(scope.etc_dir()),
++        &new_unit_dir,
+         &current_active_units,
+         &mut units_to_stop,
+         &mut units_to_start,
+@@ -1359,11 +1383,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+     // have been brought up to date. This matches the system → user layering.
+     // Toplevels with system.activatable = false do not ship this unit; mirror
+     // the system scope's tolerance for a missing activate script.
+-    if toplevel
+-        .join(scope.etc_dir())
+-        .join("nixos-activation.service")
+-        .exists()
+-    {
++    if new_unit_dir.join("nixos-activation.service").exists() {
+         match systemd.restart_unit("nixos-activation.service", "replace") {
+             Ok(_) => {
+                 log::debug!("waiting for nixos activation to finish");
+@@ -1380,6 +1400,80 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+         }
+     }
  
-+          simpleUserService.configuration = {
-+            systemd.user.services.usertest = {
-+              wantedBy = [ "default.target" ];
-+              serviceConfig = {
-+                Type = "oneshot";
-+                RemainAfterExit = true;
-+                ExecStart = "${pkgs.coreutils}/bin/true";
-+                ExecReload = "${pkgs.coreutils}/bin/true";
-+              };
-+            };
-+          };
++    // Second pass: handle units that migrated from another manager to NixOS.
++    // The per-user activation may have removed ~/.config/systemd/user/<unit>
++    // and stopped it (sd-switch); now that the /etc copy is no longer
++    // shadowed, take ownership.
++    if !migration_candidates.is_empty() {
++        // Ensure systemd's view reflects any unit-file removals done by the
++        // per-user activation, in case it did not daemon-reload itself.
++        _ = systemd.reload();
 +
-+          simpleUserServiceModified.configuration = {
-+            imports = [ simpleUserService.configuration ];
-+            systemd.user.services.usertest.serviceConfig.X-Test = "1";
-+          };
++        let active_after = get_active_units(&systemd)?;
 +
-+          simpleUserServiceNostop.configuration = {
-+            imports = [ simpleUserService.configuration ];
-+            systemd.user.services.usertest.stopIfChanged = false;
-+          };
++        let mut to_restart = HashMap::new();
++        let mut to_start = HashMap::new();
 +
-+          simpleUserServiceReload.configuration = {
-+            imports = [ simpleUserService.configuration ];
-+            systemd.user.services.usertest = {
-+              reloadIfChanged = true;
-+              serviceConfig.X-Test = "1";
-+            };
-+          };
++        for unit in &migration_candidates {
++            match active_after.get(unit) {
++                Some(unit_state) => {
++                    let now_etc = unit_state
++                        .proxy
++                        .get("org.freedesktop.systemd1.Unit", "FragmentPath")
++                        .map(|p: String| p.starts_with(fragment_prefix))
++                        .unwrap_or(false);
++                    if now_etc {
++                        // Still running with the previous manager's binary;
++                        // restart so the /etc definition takes effect.
++                        to_restart.insert(unit.clone(), ());
++                    }
++                    // else: still shadowed by ~/.config, leave it alone.
++                }
++                None => {
++                    // Stopped by the previous manager; start the /etc copy.
++                    to_start.insert(unit.clone(), ());
++                }
++            }
++        }
 +
-+          simpleUserServiceReloadTrigger.configuration = {
-+            imports = [ simpleUserService.configuration ];
-+            systemd.user.services.usertest.reloadTriggers = [ "/dev/null" ];
-+          };
++        // Re-start active targets so any other newly-unmasked dependencies are
++        // pulled in as well.
++        for unit in units_to_start.keys() {
++            if unit.ends_with(".target") {
++                to_start.insert(unit.clone(), ());
++            }
++        }
 +
-+          simpleUserServiceFailing.configuration = {
-+            imports = [ simpleUserService.configuration ];
-+            systemd.user.services.usertest.serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/false";
-+          };
++        print_units("restarting (post-activation)", &to_restart);
++        for unit in to_restart.keys() {
++            match systemd.restart_unit(unit, "replace") {
++                Ok(job_path) => {
++                    submitted_jobs.borrow_mut().insert(job_path, Job::Restart);
++                }
++                Err(err) => {
++                    eprintln!("Failed to restart user unit {unit}: {err}");
++                    exit_code = 4;
++                }
++            }
++        }
++        block_on_jobs(&dbus_conn, &submitted_jobs);
 +
-           no_inhibitors.configuration.system.switch.inhibitors = lib.mkForce { };
- 
-           inhibitors.configuration.system.switch.inhibitors = lib.mkForce {
-@@ -1612,5 +1660,63 @@ in
-           out = switch_to_specialisation("${machine}", "")
-           # Assert switching to a different generation doesn't touch units created by generators
-           machine.succeed("systemctl is-active simple-generated.service")
++        let to_start_filtered = filter_units(&units_to_filter, &to_start);
++        print_units("starting (post-activation)", &to_start_filtered);
++        for unit in to_start.keys() {
++            match systemd.start_unit(unit, "replace") {
++                Ok(job_path) => {
++                    submitted_jobs.borrow_mut().insert(job_path, Job::Start);
++                }
++                Err(err) => {
++                    eprintln!("Failed to start user unit {unit}: {err}");
++                    exit_code = 4;
++                }
++            }
++        }
++        block_on_jobs(&dbus_conn, &submitted_jobs);
++    }
 +
-+      with subtest("user services"):
-+          machine.wait_for_unit("user@1001.service")
-+          user_env = "XDG_RUNTIME_DIR=/run/user/1001"
-+
-+          def user_systemctl(args):
-+              return machine.succeed(f"sudo -u usertest {user_env} systemctl --user {args}")
-+
-+          # Add a user service — starting default.target should pull it in via
-+          # the WantedBy dependency.
-+          out = switch_to_specialisation("${machine}", "simpleUserService")
-+          user_systemctl("is-active usertest.service")
-+
-+          # No-op switch does nothing
-+          out = switch_to_specialisation("${machine}", "simpleUserService")
-+          assert_lacks(out, "user units:")
-+
-+          # Modifying the unit stop-starts it (default stopIfChanged=true)
-+          out = switch_to_specialisation("${machine}", "simpleUserServiceModified")
-+          assert_contains(out, "stopping the following user units: usertest.service")
-+          assert_contains(out, "starting the following user units: usertest.service")
-+          user_systemctl("is-active usertest.service")
-+
-+          # stopIfChanged=false restarts instead
-+          out = switch_to_specialisation("${machine}", "simpleUserServiceNostop")
-+          assert_lacks(out, "stopping the following user units:")
-+          assert_contains(out, "restarting the following user units: usertest.service")
-+          user_systemctl("is-active usertest.service")
-+
-+          # reloadIfChanged=true reloads instead
-+          out = switch_to_specialisation("${machine}", "simpleUserServiceReload")
-+          assert_lacks(out, "stopping the following user units:")
-+          assert_lacks(out, "restarting the following user units:")
-+          assert_contains(out, "reloading the following user units: usertest.service")
-+          user_systemctl("is-active usertest.service")
-+
-+          # reloadTriggers change triggers a reload
-+          switch_to_specialisation("${machine}", "simpleUserService")
-+          user_systemctl("is-active usertest.service")
-+          out = switch_to_specialisation("${machine}", "simpleUserServiceReloadTrigger")
-+          assert_contains(out, "reloading the following user units: usertest.service")
-+          user_systemctl("is-active usertest.service")
-+
-+          # A failing user unit propagates a non-zero exit to the parent so
-+          # the overall switch reports failure.
-+          out = switch_to_specialisation("${machine}", "simpleUserServiceFailing", fail=True)
-+          assert_contains(out, "stopping the following user units: usertest.service")
-+          assert_contains(out, "Failed to start user unit usertest.service")
-+          assert_contains(out, "warning: the following user units failed: usertest.service")
-+          assert_contains(out, "warning: user activation for usertest failed")
-+          # Recover for the removal assertion below.
-+          switch_to_specialisation("${machine}", "simpleUserService")
-+          user_systemctl("is-active usertest.service")
-+
-+          # Removing the unit stops it
-+          out = switch_to_specialisation("${machine}", "")
-+          assert_contains(out, "stopping the following user units: usertest.service")
-+          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active usertest.service")
-     '';
- }
+     let finished = finished_jobs.borrow();
+     let mut failed_units = Vec::new();
+     for (unit, job, result) in finished.values() {
