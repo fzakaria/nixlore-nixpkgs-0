@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.4 -> 1.29.6
-Date: Tue, 07 Apr 2026 09:17:24 +0000
-Message-ID: <507530.merged.1775553444@nixpkgs.nixlore.dev>
-In-Reply-To: <507530@nixpkgs.nixlore.dev>
-References: <507530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-code-runner: 0.3.2 -> 0.4.2
+Date: Tue, 07 Apr 2026 09:19:17 +0000
+Message-ID: <507534.merged.1775553557@nixpkgs.nixlore.dev>
+In-Reply-To: <507534@nixpkgs.nixlore.dev>
+References: <507534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507534
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d6f36af8b9c25c237b55268e0c5525e8018778c0.
+Merged into master as 11e0d2beb460b4c80454c2a38f3c06e713f27955.
