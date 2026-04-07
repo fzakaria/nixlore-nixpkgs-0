@@ -1,43 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixVersions.nix_2_33: 2.33.3 -> 2.33.4
-Date: Tue, 07 Apr 2026 18:32:49 +0000
-Message-ID: <507681.patch.3e8a5c15f438@nixpkgs.nixlore.dev>
-In-Reply-To: <507681@nixpkgs.nixlore.dev>
-References: <507681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armagetronad, nixosTests.armagetronad: fix build failures
+Date: Tue, 07 Apr 2026 18:32:54 +0000
+Message-ID: <507645.c4201346623@nixpkgs.nixlore.dev>
+In-Reply-To: <507645@nixpkgs.nixlore.dev>
+References: <507645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507681/commits/3e8a5c15f438c166ee8ae171a9119b9afea859d1
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507645#issuecomment-4201346623
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picks up the upstream fix for GHSA-g3g9-5vj6-r3gj and the landlock
-abstract socket hardening.
 
-Not-cherry-picked-because: security-release
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507645 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.armagetronad`
+Commit: `14c100ffb498d7dfe082d4fd6bce7bc1e1e258cf`
+
 ---
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index cd86eb35687c..933ccf18422d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -209,14 +209,14 @@ lib.makeExtensible (
- 
-       nixComponents_2_33 =
-         (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.33.3";
-+          version = "2.33.4";
-           inherit (self.nix_2_32.meta) maintainers teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_2_33";
-           src = fetchFromGitHub {
-             owner = "NixOS";
-             repo = "nix";
-             tag = version;
--            hash = "sha256-2Mga4e9ZtOPLwYqF4+hcjdsTImcA7TKUvDDfaF7jqEo=";
-+            hash = "sha256-ScR67n9ivSYFkaJ8H42n9LA4KCNiWPfKCDlwzjKZ0TA=";
-           };
-         }).appendPatches
-           patches_common;
+  :white_check_mark: 1 test built:
+
+- nixosTests.armagetronad
+
+  :white_check_mark: 3 packages built:
+
+- armagetronad
+- armagetronad-dedicated
+- nixpkgs-manual
