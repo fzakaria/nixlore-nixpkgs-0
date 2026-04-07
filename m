@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.3 -> 0.61.1
-Date: Tue, 07 Apr 2026 13:14:41 +0000
-Message-ID: <505529.c4199219684@nixpkgs.nixlore.dev>
-In-Reply-To: <505529@nixpkgs.nixlore.dev>
-References: <505529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arnis: init at 2.6.0
+Date: Tue, 07 Apr 2026 13:20:17 +0000
+Message-ID: <505157.rc3045257362@nixpkgs.nixlore.dev>
+In-Reply-To: <505157.rc3017221104@nixpkgs.nixlore.dev>
+References: <505157@nixpkgs.nixlore.dev> <505157.rc3017221104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505529#issuecomment-4199219684
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505157#discussion_r3045257362
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  buildInputs = lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
+> +
+> +  # Fail to run in sandbox environment
+> +  checkFlags = [
+> +    "--skip=map_transformation::translate::translator::tests::test_translate_by_vector"
+> +  ];
+> +
+> +  # Fails on darwin: "...bin/arnis was not found, or is not an executable"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-505529-to-release-25.11 origin/release-25.11
-cd .worktree/backport-505529-to-release-25.11
-git switch --create backport-505529-to-release-25.11
-git cherry-pick -x 88faa7ae8e08f2d08eeef515d325014ab3da831d
 ```
+arnis> versionCheckHook: /nix/store/3wx3i1mxq9g1a323kjqlb2aggs3g0jv1-arnis-2.6.0/bin/arnis was not found, or is not an executable
+```
+
+https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/24080393218/job/70239204847#step:6:2513
