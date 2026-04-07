@@ -1,31 +1,34 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arnis: init at 2.6.0
-Date: Tue, 07 Apr 2026 13:20:17 +0000
-Message-ID: <505157.rc3045257362@nixpkgs.nixlore.dev>
-In-Reply-To: <505157.rc3017221104@nixpkgs.nixlore.dev>
-References: <505157@nixpkgs.nixlore.dev> <505157.rc3017221104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.options.renderOptionValue: show multi-line strings as plain code blocks
+Date: Tue, 07 Apr 2026 13:21:44 +0000
+Message-ID: <505254.rc3045266207@nixpkgs.nixlore.dev>
+In-Reply-To: <505254.patch.c89e8c4986b2@nixpkgs.nixlore.dev>
+References: <505254@nixpkgs.nixlore.dev> <505254.patch.c89e8c4986b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505157#discussion_r3045257362
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505254#discussion_r3045266207
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -664,12 +664,23 @@ rec {
 > [...]
-> +  buildInputs = lib.optional stdenv.hostPlatform.isLinux webkitgtk_4_1;
-> +
-> +  # Fail to run in sandbox environment
-> +  checkFlags = [
-> +    "--skip=map_transformation::translate::translator::tests::test_translate_by_vector"
-> +  ];
-> +
-> +  # Fails on darwin: "...bin/arnis was not found, or is not an executable"
+> +        displayLines = if isString v && last lines == "" then take (length lines - 1) lines else lines;
+> +        # Multi-line strings would be wrapped in `''...''` by `toPretty`,
+> +        # which adds escape sequences (`''` → `'''`, `${` → `''${`) we don't want in docs.
+> +        # Show all multi-line strings as plain Nix code blocks instead.
+> +        useRawBlock = isString v && length lines > 1;
+> +      in
+> +      if useRawBlock then
+> +        literalMD ("```nix\n" + concatStringsSep "\n" displayLines + "\n```")
 
-```
-arnis> versionCheckHook: /nix/store/3wx3i1mxq9g1a323kjqlb2aggs3g0jv1-arnis-2.6.0/bin/arnis was not found, or is not an executable
-```
+This code does not render a Nix *value* to its equivalent `literalExpression`.
 
-https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/24080393218/job/70239204847#step:6:2513
+The decision tree for users is simple:
+- If you want to put a *data* value, just put the value.j
+- If you want to put *any behavior whatsoever*, use `literalExpression`.
+
+What this code tries to achieve is the latter use case using the representation, which is asking for trouble.
+Indeed any divergence from the existing decision tree would be breaking, complicated, and confusing.
