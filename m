@@ -1,21 +1,48 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ankiAddons.anki-contanki: init at 1.0
-Date: Tue, 07 Apr 2026 05:21:04 +0000
-Message-ID: <507286.c4196719256@nixpkgs.nixlore.dev>
-In-Reply-To: <507286@nixpkgs.nixlore.dev>
-References: <507286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.stanza: 1.11.0 -> 1.11.1; python3Packages.udtools: init at 0.2.7; python3Packages.udapi: init at 0.5.2
+Date: Tue, 07 Apr 2026 05:23:57 +0000
+Message-ID: <507478.c4196733881@nixpkgs.nixlore.dev>
+In-Reply-To: <507478@nixpkgs.nixlore.dev>
+References: <507478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286#issuecomment-4196719256
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507478#issuecomment-4196733881
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though personally, I feel that I would still be quite bothersome to have to rebuild Anki to change a config, especially iterating on the config to set keybinds that feel good (setting a new keybind and trying it out for a few cards).
+## `nixpkgs-review` result
 
-This is a general problem with configuring stuff with Nix.  Not one to be solved here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Is there any way that user_files could be set to be separate from the nix store as a configurable option, as I feel that unlike `config.json`, stuff in `user_files` is more state information, like how programs installed in NixOS still modify `/var/lib` or `~/.local/share`
+Command: `nixpkgs-review pr 507478`
+Commit: `89ea8d7829e4e5f5724781e3f02b9cd31ee0a8b2`
 
-Right now only add-ons that can support declarative `user_files` (which is most of them) are supported. Mixing in imperative stuff isn't trivial.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.udapi
+- python313Packages.udapi.dist
+- python313Packages.udtools
+- python313Packages.udtools.dist
+- python314Packages.stanza
+- python314Packages.stanza.dist
+- python314Packages.udapi
+- python314Packages.udapi.dist
+- python314Packages.udtools
+- python314Packages.udtools.dist
