@@ -1,33 +1,34 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/48] nixos/resolvconf: use 'or false' for services.nscd.enable read
-Date: Tue, 07 Apr 2026 21:43:31 +0000
-Message-ID: <507740.patch.3bd1cc432c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/48] nixos/systemd: use 'or false' for security.polkit.enable read
+Date: Tue, 07 Apr 2026 21:43:32 +0000
+Message-ID: <507740.patch.a08db1a1c31a@nixpkgs.nixlore.dev>
 In-Reply-To: <507740@nixpkgs.nixlore.dev>
 References: <507740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/3bd1cc432c11405733b3df0b5399292366f824c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740/commits/a08db1a1c31a6b8acc728a032f9c515da4409903
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-config.services.nscd.enable is defined in services/system/nscd.nix.
-Guard the read that decides whether to add an nscd-restart trigger.
+config.security.polkit.enable is defined in security/polkit.nix.
+Guard the read in security.pam.services.systemd-run0 so systemd.nix
+works without polkit.nix loaded.
 ---
- nixos/modules/config/resolvconf.nix | 2 +-
+ nixos/modules/system/boot/systemd.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
-index 6b8a34f1a029..cbffc83e9e1d 100644
---- a/nixos/modules/config/resolvconf.nix
-+++ b/nixos/modules/config/resolvconf.nix
-@@ -21,7 +21,7 @@ let
-     # variable with the same name exported by dhcpcd.
-     interface_order='lo lo[0-9]*'
-   ''
--  + lib.optionalString config.services.nscd.enable ''
-+  + lib.optionalString (config.services.nscd.enable or false) ''
-     # Invalidate the nscd cache whenever resolv.conf is
-     # regenerated.
-     libc_restart='/run/current-system/systemd/bin/systemctl try-restart --no-block nscd.service 2> /dev/null'
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 1c33d9143e5e..9b10b6e70ac6 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -888,7 +888,7 @@ in
+     # permission to run the command. This next part is only enabled if polkit is enabled because the
+     # error that we’re trying to avoid can’t possibly happen if polkit isn’t enabled. When polkit isn’t
+     # enabled, run0 will fail before it even tries to run the command.
+-    security.pam.services = mkIf config.security.polkit.enable {
++    security.pam.services = mkIf (config.security.polkit.enable or false) {
+       systemd-run0 = {
+         # Upstream config: https://github.com/systemd/systemd/blob/main/src/run/systemd-run0.in
+         setLoginUid = true;
