@@ -1,38 +1,48 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.grug-far-nvim: prevent screenshot tests from failing (2)
-Date: Tue, 07 Apr 2026 13:24:03 +0000
-Message-ID: <507612.patch.dc3e0601fb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <507612@nixpkgs.nixlore.dev>
-References: <507612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kanidm: remove TemporaryFileSystem masking /
+Date: Tue, 07 Apr 2026 13:24:29 +0000
+Message-ID: <507613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507612/commits/dc3e0601fb1c0877a425d6d15a1d38281edaf38f
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507613
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/overrides.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+This has caused problems before, and again recently https://github.com/kanidm/kanidm/issues/4209. Instead of continuing to fix edge cases from this non-standard hardening, remove it.
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index be5a0eed1001..e1d551282b46 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -240,10 +240,11 @@ in
-       # feel free to disable/adjust the tests
-       rm \
-         tests/base/test_apply.lua \
--        tests/base/test_vimscript_interpreter.lua \
--        # screenshot tests are brittle, as they are meant to be run against very
--        # specific Neovim/ripgrep/ast-grep versions.
--        tests/screenshot/*
-+        tests/base/test_vimscript_interpreter.lua
-+
-+      # screenshot tests are brittle, as they are meant to be run against very
-+      # specific Neovim/ripgrep/ast-grep versions.
-+      rm -rf tests/screenshots/*
- 
-       # Dependencies needed in special location
-       mkdir -p deps/{ripgrep,astgrep}
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507613
+base-commit: 0155efca2c946eca74a4cadcd9a5378ec3ab2d86
