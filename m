@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Tue, 07 Apr 2026 01:00:27 +0000
-Message-ID: <498415.rc3042377210@nixpkgs.nixlore.dev>
-In-Reply-To: <498415.patch.4362d838ed02@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev> <498415.patch.4362d838ed02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-schema-catalog-rs: use toFile instead of passAsFile
+Date: Tue, 07 Apr 2026 15:03:14 +0000
+Message-ID: <498508.r4069143043@nixpkgs.nixlore.dev>
+In-Reply-To: <498508@nixpkgs.nixlore.dev>
+References: <498508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r3042377210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498508#pullrequestreview-4069143043
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shinestacker/package.nix b/pkgs/by-name/sh/shinestacker/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  ];
-> +
-> +  optional-dependencies = with python3.pkgs; {
-> +    dev = [
-> +      pytest
-> +    ];
-> +  };
-> +
+Approved.
 
-Please run the tests with pytestCheckHook
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
