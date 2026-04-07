@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-discovery: 2.0.15 -> 2.1.1
-Date: Tue, 07 Apr 2026 19:41:24 +0000
-Message-ID: <507703.patch.05311cc86198@nixpkgs.nixlore.dev>
-In-Reply-To: <507703@nixpkgs.nixlore.dev>
-References: <507703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.davey package init 0.1.5
+Date: Tue, 07 Apr 2026 19:41:39 +0000
+Message-ID: <507646.rc3047459963@nixpkgs.nixlore.dev>
+In-Reply-To: <507646.patch.004b9fc66349@nixpkgs.nixlore.dev>
+References: <507646@nixpkgs.nixlore.dev> <507646.patch.004b9fc66349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507703/commits/05311cc86198a84cb2c278b94212793c55432d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507646#discussion_r3047459963
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/davey/default.nix b/pkgs/development/python-modules/davey/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  maturin,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
-index de32f29866a9..569c731f516d 100644
---- a/pkgs/by-name/sy/syncthing/package.nix
-+++ b/pkgs/by-name/sy/syncthing/package.nix
-@@ -22,16 +22,16 @@ assert builtins.elem target [
- 
- buildGoModule (finalAttrs: {
-   pname = "syncthing";
--  version = "2.0.15";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v77ovjV+UoCRA1GteP+HDqC8dsRvtOhFX/IkSgSIf8Y=";
-+    hash = "sha256-OwR1OiwtlJSRnFXFEyyHcL3q6NdDUQd4JEy0YSQ18fg=";
-   };
- 
--  vendorHash = "sha256-boYTLgvH+iWlh3y3Z0LPvSVGEget3X94AthtJKphhCw=";
-+  vendorHash = "sha256-gfGuXBvGdQr+o8zV4MM1FYnOy2fpytIIEdQ9waGNSW4=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Recent versions of macOS seem to require binaries to be signed when
+```suggestion
+buildPythonPackage ( finalAttrs: {
+```
