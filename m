@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.28.1 -> 0.29.0
-Date: Tue, 07 Apr 2026 08:07:14 +0000
-Message-ID: <506457.merged.1775549234@nixpkgs.nixlore.dev>
-In-Reply-To: <506457@nixpkgs.nixlore.dev>
-References: <506457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: add section on renaming packages
+Date: Tue, 07 Apr 2026 08:26:41 +0000
+Message-ID: <506335.c4197603192@nixpkgs.nixlore.dev>
+In-Reply-To: <506335@nixpkgs.nixlore.dev>
+References: <506335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506335#issuecomment-4197603192
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a71b707a28e56193bbd6770df0dcf992b71542f9.
+(sorry, no capacity to review / discuss this)
