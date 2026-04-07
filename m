@@ -1,15 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-code-runner: 0.3.2 -> 0.4.2
-Date: Tue, 07 Apr 2026 09:19:17 +0000
-Message-ID: <507534.merged.1775553557@nixpkgs.nixlore.dev>
-In-Reply-To: <507534@nixpkgs.nixlore.dev>
-References: <507534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgrest: 14.7 -> 14.8
+Date: Tue, 07 Apr 2026 09:21:22 +0000
+Message-ID: <507543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507534
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e0d2beb460b4c80454c2a38f3c06e713f27955.
+Release Notes:
+https://github.com/PostgREST/postgrest/releases/tag/v14.8
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux (pkgsStatic)
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507543
+base-commit: 11e0d2beb460b4c80454c2a38f3c06e713f27955
