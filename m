@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.6.1 -> 3.6.3
-Date: Tue, 07 Apr 2026 00:57:20 +0000
-Message-ID: <507364.c4195826858@nixpkgs.nixlore.dev>
-In-Reply-To: <507364@nixpkgs.nixlore.dev>
-References: <507364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
+Date: Tue, 07 Apr 2026 01:01:44 +0000
+Message-ID: <507139.rc3042379901@nixpkgs.nixlore.dev>
+In-Reply-To: <507139.patch.62a495430046@nixpkgs.nixlore.dev>
+References: <507139@nixpkgs.nixlore.dev> <507139.patch.62a495430046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507364#issuecomment-4195826858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#discussion_r3042379901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ccicnce113424 wants to merge this PR.
+> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+> @@ -39,7 +39,37 @@ stdenv.mkDerivation {
+>      substituteInPlace "$indexJs" --replace-quiet "'/Applications'" "'/'"
+>  
+>      # Re-sign the app bundle after patching, otherwise macOS reports it as damaged
+> -    codesign --force --deep --sign - "$out/Applications/LM Studio.app"
+> +    # This fix here is adapted from work by @rcambrj suggested here:
+> +    # https://github.com/NixOS/nixpkgs/issues/503315#issuecomment-4189079613
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ccicnce113424 is a maintainer of all touched packages.
+```suggestion
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
