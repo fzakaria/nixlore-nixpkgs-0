@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tink-tinkey: init at 1.14.1
-Date: Mon, 06 Apr 2026 22:26:23 +0000
-Message-ID: <502320.rc3041999069@nixpkgs.nixlore.dev>
-In-Reply-To: <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
-References: <502320@nixpkgs.nixlore.dev> <502320.patch.09ed0ff73ac6@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 04:37:27 +0000
+Message-ID: <502320.rc3042877816@nixpkgs.nixlore.dev>
+In-Reply-To: <502320.rc3041999069@nixpkgs.nixlore.dev>
+References: <502320@nixpkgs.nixlore.dev> <502320.rc3041999069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#discussion_r3041999069
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502320#discussion_r3042877816
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "aarch64-linux"
 > +    ];
 
-Shouldn't this be cross platform?
+It does not compile on nix on darwin because it expects the native libtool. I wanted to look into this later when this is merged.
