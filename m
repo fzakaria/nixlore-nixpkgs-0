@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 2.29.0 -> 2.31.0
-Date: Tue, 07 Apr 2026 21:14:01 +0000
-Message-ID: <507732.patch.803801194737@nixpkgs.nixlore.dev>
-In-Reply-To: <507732@nixpkgs.nixlore.dev>
-References: <507732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-web-calendar: 1.49 -> 1.51
+Date: Tue, 07 Apr 2026 21:15:19 +0000
+Message-ID: <507585.rc3047907347@nixpkgs.nixlore.dev>
+In-Reply-To: <507585.rc3047701279@nixpkgs.nixlore.dev>
+References: <507585@nixpkgs.nixlore.dev> <507585.rc3047701279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507732/commits/803801194737ff7494e7aee70c318e688a970609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507585#discussion_r3047907347
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mn/mnamer/package.nix b/pkgs/by-name/mn/mnamer/package.nix
+> @@ -35,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>    patches = [
+>      # https://github.com/jkwill87/mnamer/pull/291
+>      ./cached_session_error.patch
+> +    # https://github.com/jkwill87/mnamer/pull/333
+> +    ./fix-requests-cache-version-check.patch
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index 8b61f42fba52..c52b836e9961 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "2.29.0";
-+  version = "2.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-46NUvbXb+0hxQ0NCwZtfrhFG69Rn8HAPQb9XGcsP/9Q=";
-+    hash = "sha256-/GOHWjIP8DsyLxxnIh0Lbh6qogFFe4+2QpF+uWhXBMU=";
-   };
- 
--  cargoHash = "sha256-9sIEjGoowT54YEQPYCt7KBXiTlsGtnanN+t3WVPWWKE=";
-+  cargoHash = "sha256-eaWmchae+HLI/oox1tgHZoRjrTt00XgQCIi9RVfTs4I=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Unmerged PRs should be vendored: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#fetching-patches
