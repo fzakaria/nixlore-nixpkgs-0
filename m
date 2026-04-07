@@ -1,27 +1,34 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Tue, 07 Apr 2026 05:47:35 +0000
-Message-ID: <503451.rc3043084935@nixpkgs.nixlore.dev>
-In-Reply-To: <503451.rc3042993587@nixpkgs.nixlore.dev>
-References: <503451@nixpkgs.nixlore.dev> <503451.rc3042993587@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 06:25:48 +0000
+Message-ID: <503451.c4196973912@nixpkgs.nixlore.dev>
+In-Reply-To: <503451@nixpkgs.nixlore.dev>
+References: <503451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3043084935
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#issuecomment-4196973912
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwig-studio6/package.nix b/pkgs/by-name/bi/bitwig-studio6/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +  wrapGAppsHook3,
-> +  writeShellScript,
-> +  xcb-imdkit,
-> +  zlib,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "bitwig-studio6";
+## `nixpkgs-review` result
 
-I do believe it's reflecting that now, unless I'm missing something
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503451`
+Commit: [`26c079a21eaad5f892fd4051da060b8f8c0da3c4`](https://github.com/NixOS/nixpkgs/commit/26c079a21eaad5f892fd4051da060b8f8c0da3c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26c079a21eaad5f892fd4051da060b8f8c0da3c4..pull/503451/head))
+Merge: [`7c8b84805696768cf546703c86d52a41b77d4459`](https://github.com/NixOS/nixpkgs/commit/7c8b84805696768cf546703c86d52a41b77d4459)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24067546569
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwig-studio (bitwig-studio6)
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
