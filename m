@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solarus: 2.0.3 -> 2.0.4
-Date: Tue, 07 Apr 2026 17:11:09 +0000
-Message-ID: <507662.patch.dcc5b8f7d3d8@nixpkgs.nixlore.dev>
-In-Reply-To: <507662@nixpkgs.nixlore.dev>
-References: <507662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.0.2 -> 16.2.0
+Date: Tue, 07 Apr 2026 17:11:47 +0000
+Message-ID: <507636.c4200883673@nixpkgs.nixlore.dev>
+In-Reply-To: <507636@nixpkgs.nixlore.dev>
+References: <507636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507662/commits/dcc5b8f7d3d883d01854fa15d00c58b8e7b81b47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507636#issuecomment-4200883673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solarus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@wrbbz wants to merge this PR.
 
-diff --git a/pkgs/by-name/so/solarus/package.nix b/pkgs/by-name/so/solarus/package.nix
-index e6f4d1b9f9af..c5cf0d1e851b 100644
---- a/pkgs/by-name/so/solarus/package.nix
-+++ b/pkgs/by-name/so/solarus/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "solarus";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitLab {
-     owner = "solarus-games";
-     repo = "solarus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gfKf4ERdZd2g+aiMAM/16/W04G1rNDLaSO3QbhatRxU=";
-+    hash = "sha256-dgsRxP0tZQjwlQhgEd8RwPtO/oU62xyy8WrHECBRMjQ=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrbbz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
