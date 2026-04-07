@@ -1,58 +1,64 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] nixos/qemu-vm: replace postBootCommands by a systemd service
-Date: Tue, 07 Apr 2026 20:59:59 +0000
-Message-ID: <507729.patch.7508a0338e13@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/44] nixos/channel: convert postBootCommands to a systemd service
+Date: Tue, 07 Apr 2026 21:00:00 +0000
+Message-ID: <507729.patch.d292d475265f@nixpkgs.nixlore.dev>
 In-Reply-To: <507729@nixpkgs.nixlore.dev>
 References: <507729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/7508a0338e13e9068e70df45b31f104ef9fdfb6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507729/commits/d292d475265fa54d56a69408a23b6f27535f9af1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reapply the systemd service approach for registering nix store paths
-in QEMU VMs that was introduced in #490967, fixing the ordering issue
-that caused it to be reverted in #496623.
+Replace boot.postBootCommands with a nix-channel-init systemd
+service. This is needed because the nix store DB registration in
+QEMU VMs now happens in a systemd service (register-nix-paths)
+rather than in postBootCommands, so the channel init must also be
+a systemd service to express the ordering dependency.
 
-The service previously ran in multi-user.target with
-After=nix-daemon, racing with the test backdoor and other services.
-nix-store --load-db writes directly to the SQLite DB without needing
-the daemon, so move the service to sysinit.target with
-DefaultDependencies=false. This ensures the store DB is populated
-before any regular service starts.
-
-Requires the accompanying channel.nix change to also convert the
-channel init from boot.postBootCommands to a systemd service,
-since postBootCommands runs before systemd and can no longer rely
-on the store DB being loaded at that point.
+The service runs in sysinit.target, after local-fs.target and
+(when present) register-nix-paths.service, but before
+nix-daemon.socket. Since nix-env is invoked as root before the
+daemon socket exists, it accesses the store directly.
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 37 ++++++++++++++++++++----
- 1 file changed, 32 insertions(+), 5 deletions(-)
+ nixos/modules/installer/cd-dvd/channel.nix | 58 ++++++++++++++++------
+ 1 file changed, 44 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 5f001e05aa47..f0ff6fb1d475 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -1236,11 +1236,38 @@ in
-     # allow `system.build.toplevel' to be included.  (If we had a direct
-     # reference to ${regInfo} here, then we would get a cyclic
-     # dependency.)
--    boot.postBootCommands = lib.mkIf config.nix.enable ''
--      if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
--        ${config.nix.package.out}/bin/nix-store --load-db < ''${BASH_REMATCH[1]}
+diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
+index e5fa5db420be..ef8606bfc977 100644
+--- a/nixos/modules/installer/cd-dvd/channel.nix
++++ b/nixos/modules/installer/cd-dvd/channel.nix
+@@ -54,19 +54,49 @@ in
+     };
+ 
+     # Provide the NixOS/Nixpkgs sources in /etc/nixos.  This is required
+-    # for nixos-install.
+-    boot.postBootCommands = lib.mkAfter ''
+-      if ! [ -e /var/lib/nixos/did-channel-init ]; then
+-        echo "unpacking the NixOS/Nixpkgs sources..."
+-        mkdir -p /nix/var/nix/profiles/per-user/root
+-        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/per-user/root/channels \
+-          -i ${channelSources} --quiet --option build-use-substitutes false \
+-          ${lib.optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
+-        mkdir -m 0700 -p /root/.nix-defexpr
+-        ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
+-        mkdir -m 0755 -p /var/lib/nixos
+-        touch /var/lib/nixos/did-channel-init
 -      fi
 -    '';
-+    systemd.services.register-nix-paths = lib.mkIf config.nix.enable {
-+      # Run early during boot so the nix store DB is populated before any
-+      # service (or test backdoor) tries to use nix commands.
-+      # nix-store --load-db writes to the SQLite DB directly, so it does not
-+      # need the nix-daemon.
++    # for nixos-install.  We use a systemd service rather than
++    # boot.postBootCommands so that ordering relative to other
++    # early-boot services (e.g. register-nix-paths in QEMU VMs) is
++    # explicit.
++    systemd.services.nix-channel-init = {
++      description = "Initialize NixOS Channel";
++      # Run early so the channel is available before regular services.
++      # nix-env is invoked before nix-daemon.socket is up, so it
++      # accesses the store directly (we are root).
 +      unitConfig.DefaultDependencies = false;
-+      wantedBy = [
-+        "sysinit.target"
-+      ];
++      wantedBy = [ "sysinit.target" ];
 +      before = [
 +        "sysinit.target"
 +        "shutdown.target"
@@ -61,21 +67,30 @@ index 5f001e05aa47..f0ff6fb1d475 100644
 +      ];
 +      after = [
 +        "local-fs.target"
++        # In QEMU VMs the store DB is populated by register-nix-paths.
++        # On real hardware this unit does not exist and the dependency
++        # is silently ignored by systemd.
++        "register-nix-paths.service"
 +      ];
-+      conflicts = [
-+        "shutdown.target"
-+      ];
++      conflicts = [ "shutdown.target" ];
 +      restartIfChanged = false;
 +      serviceConfig = {
 +        Type = "oneshot";
 +        RemainAfterExit = true;
 +      };
 +      script = ''
-+        if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
-+          ${lib.getExe' config.nix.package.out "nix-store"} --load-db < "''${BASH_REMATCH[1]}"
++        if ! [ -e /var/lib/nixos/did-channel-init ]; then
++          echo "unpacking the NixOS/Nixpkgs sources..."
++          mkdir -p /nix/var/nix/profiles/per-user/root
++          ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/per-user/root/channels \
++            -i ${channelSources} --quiet --option build-use-substitutes false \
++            ${lib.optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
++          mkdir -m 0700 -p /root/.nix-defexpr
++          ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
++          mkdir -m 0755 -p /var/lib/nixos
++          touch /var/lib/nixos/did-channel-init
 +        fi
 +      '';
 +    };
- 
-     boot.initrd.availableKernelModules =
-       optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
+   };
+ }
