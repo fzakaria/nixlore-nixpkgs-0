@@ -1,18 +1,20 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "viserctul" <viserctul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rocmPackages.miopen: fix bnorm and dropout kernels
+Subject: [PATCH 0/1] wrapQtAppsHook: dont inherit NIXPKGS_QT6_QML_IMPORT_PATH
 Date: Tue, 07 Apr 2026 21:17:52 +0000
-Message-ID: <507733@nixpkgs.nixlore.dev>
+Message-ID: <507734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507734
+X-GitHub-Login: viserctul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #498893
-
 ## Things done
+Fixes https://github.com/NixOS/nixpkgs/issues/503520, https://github.com/AvengeMedia/DankMaterialShell/issues/2039
+Doesn't seem to break anything, should prevent similar problems
+Not sure if this is the right aproach, please review/advise
+@nickcao
 
 - Built on platform:
   - [x] x86_64-linux
@@ -21,7 +23,7 @@ Fixes #498893
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
@@ -44,5 +46,5 @@ Fixes #498893
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507733
-base-commit: ce657ac8a02003528e4ea4bb59d58e1c634b790c
+GitHub: https://github.com/NixOS/nixpkgs/pull/507734
+base-commit: 33d37b339dba37885ea13a77f01576af358791fb
