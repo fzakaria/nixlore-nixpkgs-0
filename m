@@ -1,13 +1,13 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwig-studio6: init at 6.0
-Date: Tue, 07 Apr 2026 05:28:17 +0000
-Message-ID: <503451.rc3043027547@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2026 05:30:32 +0000
+Message-ID: <503451.rc3043033891@nixpkgs.nixlore.dev>
 In-Reply-To: <503451.rc3042993587@nixpkgs.nixlore.dev>
 References: <503451@nixpkgs.nixlore.dev> <503451.rc3042993587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3043027547
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503451#discussion_r3043033891
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation (finalAttrs: {
 > +  pname = "bitwig-studio6";
 
-It should be `bitwig-studio6` to reflect the package and directory name, right?
+Yes.
