@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.equinix_equinix: 4.13.0 -> 4.15.0
-Date: Tue, 07 Apr 2026 14:41:16 +0000
-Message-ID: <507627.patch.28e0df470e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <507627@nixpkgs.nixlore.dev>
-References: <507627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] navidrome: 0.60.3 -> 0.61.1
+Date: Tue, 07 Apr 2026 14:43:20 +0000
+Message-ID: <507628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507627/commits/28e0df470e7bd1adac1be3e1d40334a0789312e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507628
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #505529
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 02802e48448f..a1f86d5b624c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -373,11 +373,11 @@
-     "vendorHash": "sha256-/kTRJnHbr9crrzdKsDz0q7svYTmiuDbSW/6kBfGgyZY="
-   },
-   "equinix_equinix": {
--    "hash": "sha256-92GuIkgzCbH3A/oRsjblE7Efk95FBjEaTaIBBm2BZdg=",
-+    "hash": "sha256-Tn8CnLx2ibkj7qlzpYCX7Cm+yoTcZujVELMJSbG+/ec=",
-     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
-     "owner": "equinix",
-     "repo": "terraform-provider-equinix",
--    "rev": "v4.13.0",
-+    "rev": "v4.15.0",
-     "spdx": "MIT",
-     "vendorHash": "sha256-WFlKj1IO9ylXn5frdnLcctQawjUXBTqcoMhQUQTU06A="
-   },
+changelog: https://github.com/navidrome/navidrome/releases/tag/v0.61.0
+changelog: https://github.com/navidrome/navidrome/releases/tag/v0.61.1
+
+Includes breaking change and 3 security fixes, including CVE-2026-33809.
+
+package-lock.json is broken, PR https://github.com/navidrome/navidrome/pull/5276 proposed, using .patch from commit diff to apply changes.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507628
+base-commit: beecd39cd6992ff37e68beb0a456b5e17a676c8b
