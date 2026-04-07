@@ -1,31 +1,48 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imapgoose: install zsh completion
-Date: Tue, 07 Apr 2026 08:12:50 +0000
-Message-ID: <507519.patch.6371df1a2f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <507519@nixpkgs.nixlore.dev>
-References: <507519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tensorflow: add missing hash for x86_64-linux GPU
+Date: Tue, 07 Apr 2026 08:15:30 +0000
+Message-ID: <507520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507519/commits/6371df1a2f4a9e5c22d2dd3b0447178b9fdf1cd0
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507520
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imapgoose/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/im/imapgoose/package.nix b/pkgs/by-name/im/imapgoose/package.nix
-index 5598ebd4f351..f789d0884398 100644
---- a/pkgs/by-name/im/imapgoose/package.nix
-+++ b/pkgs/by-name/im/imapgoose/package.nix
-@@ -27,6 +27,8 @@ buildGoModule rec {
-   postInstall = ''
-     installManPage imapgoose.1
-     installManPage imapgoose.conf.5
-+
-+    installShellCompletion --zsh contrib/_imapgoose
-   '';
- 
-   meta = {
+Add missing `x86_64-linux`+GPU hash for tensorflow.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507520
+base-commit: a3db02183b5da6fbf728203492a5d1b9d109b7f9
