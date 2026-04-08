@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] erlang_26: 26.2.5.18 -> 26.2.5.19
-Date: Wed, 08 Apr 2026 13:43:31 +0000
-Message-ID: <507790.merged.1775655811@nixpkgs.nixlore.dev>
-In-Reply-To: <507790@nixpkgs.nixlore.dev>
-References: <507790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmpfiles: fix layer inversion
+Date: Wed, 08 Apr 2026 13:45:27 +0000
+Message-ID: <507873.rc3051752961@nixpkgs.nixlore.dev>
+In-Reply-To: <507873.rc3051326268@nixpkgs.nixlore.dev>
+References: <507873@nixpkgs.nixlore.dev> <507873.rc3051326268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507790
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507873#discussion_r3051752961
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0518b7ae3091cb24d6011f80c12187fa3b5b0b1c.
+> diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
+> @@ -297,94 +297,105 @@ in
+> [...]
+>  
+> -  config = lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
+> -    environment.systemPackages = [
+> -      nixPackage
+> -      pkgs.nix-info
+> -    ]
+> -    ++ lib.optional (config.programs.bash.completion.enable) pkgs.nix-bash-completions;
+> +  config = lib.mkMerge [
+
+There seems to be significant duplication between definitions in lix and nix-daemon.nix, but I'd much prefer to make incremental small refactors. E.g. lix reviewers shouldn't have to worry about the correctness of this first commit when they review a follow-up PR that addresses the duplication.
