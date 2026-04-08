@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Tandoor_Recipes_=E2=80=94_CustomIsShared_permits_DELETE/PUT?= =?utf-8?q?_on_RecipeBook_by_shared_(read-only)_users?=
-Date: Wed, 08 Apr 2026 11:53:26 +0000
-Message-ID: <507876.closed.1775649206@nixpkgs.nixlore.dev>
-In-Reply-To: <507876@nixpkgs.nixlore.dev>
-References: <507876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 11:54:54 +0000
+Message-ID: <507676.rc3051133386@nixpkgs.nixlore.dev>
+In-Reply-To: <507676.patch.7222e2bf6867@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev> <507676.patch.7222e2bf6867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507876
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051133386
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+
+These assertions are not about etc activation and could be moved.
