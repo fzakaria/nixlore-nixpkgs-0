@@ -1,27 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Enable systemd stage 1 by default
-Date: Wed, 08 Apr 2026 01:50:29 +0000
-Message-ID: <435781.rc3048779191@nixpkgs.nixlore.dev>
-In-Reply-To: <435781.rc3048724310@nixpkgs.nixlore.dev>
-References: <435781@nixpkgs.nixlore.dev> <435781.rc3048724310@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 03:29:09 +0000
+Message-ID: <435781.r4072590872@nixpkgs.nixlore.dev>
+In-Reply-To: <435781@nixpkgs.nixlore.dev>
+References: <435781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#discussion_r3048779191
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#pullrequestreview-4072590872
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
-> @@ -1,41 +1,61 @@
-> [...]
-> +  :::
-> +
->  `boot.debug1mounts`
->  
->  : Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](#opt-fileSystems._name_.neededForBoot) on a file system.
->  
-> +  ::: {.note}
-> +  systemd stage 1 alternative: `rd.systemd.break=pre-switch-root`
+Approved.
 
-oh, yes, thank you
+It's been rock solid for me, for a long time, across a variety of environments. Would recommend.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
