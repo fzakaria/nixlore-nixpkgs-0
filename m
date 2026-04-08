@@ -1,29 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogcli: 0.11.0 -> 0.12.0
-Date: Wed, 08 Apr 2026 16:41:13 +0000
-Message-ID: <506056.rc3052825186@nixpkgs.nixlore.dev>
-In-Reply-To: <506056.rc3051747609@nixpkgs.nixlore.dev>
-References: <506056@nixpkgs.nixlore.dev> <506056.rc3051747609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
+Date: Wed, 08 Apr 2026 16:44:50 +0000
+Message-ID: <506489.c4207910568@nixpkgs.nixlore.dev>
+In-Reply-To: <506489@nixpkgs.nixlore.dev>
+References: <506489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506056#discussion_r3052825186
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4207910568
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gogcli/package.nix b/pkgs/by-name/go/gogcli/package.nix
-> @@ -7,25 +7,28 @@
-> [...]
-> -  vendorHash = "sha256-WGRlv3UsK3SVBQySD7uZ8+FiRl03p0rzjBm9Se1iITs=";
-> +  vendorHash = "sha256-8RKzJq4nlg7ljPw+9mtiv0is6MeVtkMEiM2UUdKPP3U=";
->  
->    subPackages = [ "cmd/gog" ];
->  
-> +  # Committer date of tag v${version} (fixed per release for reproducible builds; update when bumping).
-> +  gitCommitDate = "2026-03-09T05:52:34Z";
-> +
+> take care of the beam mess later if at all possible.
 
-Actually, a lot of packages in Nixpkgs do exactly that. I would prefer keeping the placeholder.
+Does reverting to 1.4 count as taking care of the mess? If so I can branch the `duckdb` off separately and keep the Haskell changes together. 
 
-Other than this, lgtm!
+I'm a little worried splitting the Haskell commits up just because they all synced to an underlying version of duckdb-ffi.
