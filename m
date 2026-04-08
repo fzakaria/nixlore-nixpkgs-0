@@ -1,15 +1,23 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
-Date: Wed, 08 Apr 2026 19:33:07 +0000
-Message-ID: <506172.c4209060705@nixpkgs.nixlore.dev>
-In-Reply-To: <506172@nixpkgs.nixlore.dev>
-References: <506172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2026-04-03
+Date: Wed, 08 Apr 2026 21:13:49 +0000
+Message-ID: <506413.rc3054205792@nixpkgs.nixlore.dev>
+In-Reply-To: <506413.rc3036343403@nixpkgs.nixlore.dev>
+References: <506413@nixpkgs.nixlore.dev> <506413.rc3036343403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4209060705
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506413#discussion_r3054205792
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Afaik, I've tried to build it via Nix, but the sound didn't come up. But let's wait the next stable release in Nix, I'll recheck again
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -3221,13 +3221,13 @@ final: prev: {
+>        knownRockspec =
+>          (fetchurl {
+>            url = "mirror://luarocks/lualine.nvim-scm-1.rockspec";
+> -          sha256 = "01cqa4nvpq0z4230szwbcwqb0kd8cz2dycrd764r0z5c6vivgfzs";
+> +          sha256 = "06cm86prf92fiqc30r0lsas70fzp7fli2p758gy5sd133ncqxliz";
+
+Should be fixed now: https://luarocks.org/modules/neorocks/lualine.nvim
