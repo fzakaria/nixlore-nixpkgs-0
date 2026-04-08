@@ -1,44 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Addressable has a Regular Expression Denial of Service in Addressable templates
-Date: Wed, 08 Apr 2026 12:21:41 +0000
-Message-ID: <507909@nixpkgs.nixlore.dev>
+Subject: Out-of-bounds Write in Firecracker virtio-pci Transport
+Date: Wed, 08 Apr 2026 12:21:44 +0000
+Message-ID: <507910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507910
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35611](https://nvd.nist.gov/vuln/detail/CVE-2026-35611)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0989)
+- [CVE-2026-5747](https://nvd.nist.gov/vuln/detail/CVE-2026-5747)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0990)
+- affected package maintainers: cc @qjoly, @usertam, @thoughtpolice, @techknowlogick
 
 ## Description
 
-Addressable is an alternative implementation to the URI implementation that is part of Ruby's standard library. From 2.3.0 to before 2.9.0, within the URI template implementation in Addressable, two classes of URI template generate regular expressions vulnerable to catastrophic backtracking. Templates using the * (explode) modifier with any expansion operator (e.g., {foo*}, {+var*}, {#var*}, {/var*}, {.var*}, {;var*}, {?var*}, {&var*}) generate patterns with nested unbounded quantifiers that are O(2^n) when matched against a maliciously crafted URI. Templates using multiple variables with the + or # operators (e.g., {+v1,v2,v3}) generate patterns with O(n^k) complexity due to the comma separator being within the matched character class, causing ambiguous backtracking across k variables. When matched against a maliciously crafted URI, this can result in catastrophic backtracking and uncontrolled resource consumption, leading to denial of service. This vulnerability is fixed in 2.9.0.
+An out-of-bounds write issue in the virtio PCI transport in Amazon Firecracker 1.13.0 through 1.14.3 and 1.15.0 on x86_64 and aarch64 might allow a local guest user with root privileges to crash the Firecracker VMM process or potentially execute arbitrary code on the host via modification of virtio queue configuration registers after device activation. Achieving code execution on the host requires additional preconditions, such as the use of a custom guest kernel or specific snapshot configurations.
+
+To remediate this, users should upgrade to Firecracker 1.14.4 or 1.15.1 and later.
 
 ## References
 
-- [https://github.com/sporkmonger/addressable/security/advisories/GHSA-h27x-rffw-24p4](https://github.com/sporkmonger/addressable/security/advisories/GHSA-h27x-rffw-24p4) (`x_refsource_CONFIRM`)
+- https://github.com/firecracker-microvm/firecracker/releases/tag/v1.15.1 (`patch`)
+- https://github.com/firecracker-microvm/firecracker/releases/tag/v1.14.4 (`patch`)
+- https://github.com/firecracker-microvm/firecracker/security/advisories/GHSA-776c-mpj7-jm3r (`third-party-advisory`)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**7.5 HIGH** | CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
 - Availability (A): High (H)
 
 Affected packages
-- `rubyPackages.addressable` (2.8.7@nixos-25.11, 2.8.7@nixos-unstable)
-- `rubyPackages_3_1.addressable`
-- `rubyPackages_3_2.addressable`
-- `rubyPackages_3_3.addressable` (2.8.7@nixos-25.11, 2.8.7@nixos-unstable)
-- `rubyPackages_3_4.addressable` (2.8.7@nixos-25.11, 2.8.7@nixos-unstable)
-- `rubyPackages_4_0.addressable` (2.8.7@nixos-25.11, 2.8.7@nixos-unstable)
+- `firecracker` (1.13.2@nixos-25.11, 1.14.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507909
+GitHub: https://github.com/NixOS/nixpkgs/issues/507910
