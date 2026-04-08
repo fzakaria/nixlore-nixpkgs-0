@@ -1,33 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rack::Session::Cookie secrets: decrypt failure fallback enables secretless session forgery and Marshal deserialization
-Date: Wed, 08 Apr 2026 12:22:18 +0000
-Message-ID: <507921@nixpkgs.nixlore.dev>
+Subject: Cockpit: cockpit: unauthenticated remote code execution due to ssh command-line argument injection
+Date: Wed, 08 Apr 2026 12:22:20 +0000
+Message-ID: <507922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507922
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-39324](https://nvd.nist.gov/vuln/detail/CVE-2026-39324)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1000)
+- [CVE-2026-4631](https://nvd.nist.gov/vuln/detail/CVE-2026-4631)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1001)
+- affected package maintainers: cc @lucasew
 
 ## Description
 
-Rack::Session is a session management implementation for Rack. From 2.0.0 to before 2.1.2, Rack::Session::Cookie incorrectly handles decryption failures when configured with secrets:. If cookie decryption fails, the implementation falls back to a default decoder instead of rejecting the cookie. This allows an unauthenticated attacker to supply a crafted session cookie that is accepted as valid session data without knowledge of any configured secret. Because this mechanism is used to load session state, an attacker can manipulate session contents and potentially gain unauthorized access. This vulnerability is fixed in 2.1.2.
+Cockpit's remote login feature passes user-supplied hostnames and usernames from the web interface to the SSH client without validation or sanitization. An attacker with network access to the Cockpit web service can craft a single HTTP request to the login endpoint that injects malicious SSH options or shell commands, achieving code execution on the Cockpit host without valid credentials. The injection occurs during the authentication flow before any credential verification takes place, meaning no login is required to exploit the vulnerability.
 
 ## References
 
-- [https://github.com/rack/rack-session/security/advisories/GHSA-33qg-7wpp-89cq](https://github.com/rack/rack-session/security/advisories/GHSA-33qg-7wpp-89cq) (`x_refsource_CONFIRM`)
+- [RHBZ#2450246](https://bugzilla.redhat.com/show_bug.cgi?id=2450246) (`issue-tracking`, `x_refsource_REDHAT`)
+
+**9.8 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `rubyPackages.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
-- `rubyPackages_3_1.rack-session`
-- `rubyPackages_3_2.rack-session`
-- `rubyPackages_3_3.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
-- `rubyPackages_3_4.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
-- `rubyPackages_4_0.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
+- `cockpit` (351@nixos-25.11, 359@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507921
+GitHub: https://github.com/NixOS/nixpkgs/issues/507922
