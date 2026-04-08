@@ -1,33 +1,40 @@
-From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] peco: modernize fetchFromGitHub attrs (rev->tag, sha256->hash)
-Date: Wed, 08 Apr 2026 12:21:58 +0000
-Message-ID: <507914.patch.606195baa7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <507914@nixpkgs.nixlore.dev>
-References: <507914@nixpkgs.nixlore.dev>
+Subject: Pi-hole FTL: CLI API sessions can import Teleporter archives and modify configuration
+Date: Wed, 08 Apr 2026 12:22:04 +0000
+Message-ID: <507915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507914/commits/606195baa7e650c19e05d73c9d6440de61a79e07
-X-GitHub-Login: kataokatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507915
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peco/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-35491](https://nvd.nist.gov/vuln/detail/CVE-2026-35491)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0994)
+- affected package maintainers: cc @averyvigolo
 
-diff --git a/pkgs/by-name/pe/peco/package.nix b/pkgs/by-name/pe/peco/package.nix
-index 45c2904c194d..837925628d92 100644
---- a/pkgs/by-name/pe/peco/package.nix
-+++ b/pkgs/by-name/pe/peco/package.nix
-@@ -14,8 +14,8 @@ buildGoModule (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "peco";
-     repo = "peco";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-jvjqk1t2mTxkcGFWpynf3/J5VR3G1lhOBpIFqh6OoS0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jvjqk1t2mTxkcGFWpynf3/J5VR3G1lhOBpIFqh6OoS0=";
-   };
- 
-   vendorHash = "sha256-EvLi1v3c1Myx9GVvenXiZb2V5foloQzPc35VVjVLuiU=";
+## Description
+
+FTLDNS (pihole-FTL) provides an interactive API and also generates statistics for Pi-hole's Web interface. From 6.0 to before 6.6, Pi-hole FTL supports a CLI password feature (webserver.api.cli_pw) that creates “CLI” API sessions intended to be read-only for configuration changes. While /api/config correctly blocks CLI sessions from mutating configuration, /api/teleporter allowed Teleporter imports for CLI sessions, enabling a CLI-scoped session to overwrite configuration via a Teleporter archive (authorization bypass). This vulnerability is fixed in 6.6.
+
+## References
+
+- [https://github.com/pi-hole/FTL/security/advisories/GHSA-r7g8-3fj7-m5qq](https://github.com/pi-hole/FTL/security/advisories/GHSA-r7g8-3fj7-m5qq) (`x_refsource_CONFIRM`)
+
+**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
+
+Affected packages
+- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/507915
