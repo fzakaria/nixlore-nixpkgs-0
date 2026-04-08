@@ -1,31 +1,24 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop: Fix static build
-Date: Wed, 08 Apr 2026 08:32:05 +0000
-Message-ID: <507820.patch.67e6de7939e2@nixpkgs.nixlore.dev>
-In-Reply-To: <507820@nixpkgs.nixlore.dev>
-References: <507820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pocket-casts: 0.12.0 -> 0.12.1
+Date: Wed, 08 Apr 2026 08:32:08 +0000
+Message-ID: <507821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507820/commits/67e6de7939e27b92a7b87fbfc58aea135936c5cf
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #507803.
 
-diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-index 55a8c08f49be..c0f3deb92df4 100644
---- a/pkgs/by-name/ht/htop/package.nix
-+++ b/pkgs/by-name/ht/htop/package.nix
-@@ -8,7 +8,7 @@
-   ncurses,
-   libcap,
-   libnl,
--  sensorsSupport ? stdenv.hostPlatform.isLinux,
-+  sensorsSupport ? (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic),
-   lm_sensors,
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-   systemdLibs,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507821
+base-commit: 448f88c33c3de07fa4b87b0f0357f26f0afc0c87
