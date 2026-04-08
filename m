@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atuin: add system-wide atuin program option
-Date: Wed, 08 Apr 2026 14:03:16 +0000
-Message-ID: <498887.c4206830944@nixpkgs.nixlore.dev>
-In-Reply-To: <498887@nixpkgs.nixlore.dev>
-References: <498887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anthy-unicode: init at 1.0.0.20260213 and replace anthy
+Date: Wed, 08 Apr 2026 18:47:15 +0000
+Message-ID: <498882.c4208725071@nixpkgs.nixlore.dev>
+In-Reply-To: <498882@nixpkgs.nixlore.dev>
+References: <498882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#issuecomment-4206830944
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498882#issuecomment-4208725071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, without https://github.com/NixOS/nixpkgs/pull/507588 your atuin daemon will not get restarted when you switch to a generation with a different version. And atuin does not support mixing versions between client and daemon.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6706
