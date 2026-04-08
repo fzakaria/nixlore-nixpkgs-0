@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server: does not include hlint plugin
-Date: Wed, 08 Apr 2026 14:15:40 +0000
-Message-ID: <504690.closed.1775657740@nixpkgs.nixlore.dev>
-In-Reply-To: <504690@nixpkgs.nixlore.dev>
-References: <504690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
+Date: Wed, 08 Apr 2026 14:39:56 +0000
+Message-ID: <504949.rc3052101494@nixpkgs.nixlore.dev>
+In-Reply-To: <504949.rc3046788182@nixpkgs.nixlore.dev>
+References: <504949@nixpkgs.nixlore.dev> <504949.rc3046788182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504690
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#discussion_r3052101494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/gn/gnome-plots/package.nix b/pkgs/by-name/gn/gnome-plots/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    gobject-introspection
+> +    wrapGAppsHook3
+> +  ];
+> +
+> +  buildInputs = [
+> +    libadwaita
+> +  ];
+> +
+
+Ah, this should be build-system, not build-inputs
