@@ -1,260 +1,249 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] vertcoin: migrate to by-name
-Date: Wed, 08 Apr 2026 20:36:40 +0000
-Message-ID: <508064.patch.4a89526adbee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] optimism: migrate to by-name
+Date: Wed, 08 Apr 2026 20:36:41 +0000
+Message-ID: <508064.patch.22ac73b6310e@nixpkgs.nixlore.dev>
 In-Reply-To: <508064@nixpkgs.nixlore.dev>
 References: <508064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/4a89526adbee34e27b876075707e36b80e112654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/22ac73b6310e53b332d16fb63a6befc2cbf17354
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/vertcoin/default.nix          |  89 -------------
- pkgs/by-name/ve/vertcoin/package.nix          | 121 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   5 +-
- 3 files changed, 122 insertions(+), 93 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/vertcoin/default.nix
- create mode 100644 pkgs/by-name/ve/vertcoin/package.nix
+ .../blockchains/optimism/default.nix          | 44 -----------------
+ .../blockchains/optimism/geth.nix             | 49 -------------------
+ pkgs/by-name/op/optimism/geth.nix             | 49 +++++++++++++++++++
+ pkgs/by-name/op/optimism/package.nix          | 44 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 93 insertions(+), 95 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/optimism/default.nix
+ delete mode 100644 pkgs/applications/blockchains/optimism/geth.nix
+ create mode 100644 pkgs/by-name/op/optimism/geth.nix
+ create mode 100644 pkgs/by-name/op/optimism/package.nix
 
-diff --git a/pkgs/applications/blockchains/vertcoin/default.nix b/pkgs/applications/blockchains/vertcoin/default.nix
+diff --git a/pkgs/applications/blockchains/optimism/default.nix b/pkgs/applications/blockchains/optimism/default.nix
 deleted file mode 100644
-index cee10b73be0e..000000000000
---- a/pkgs/applications/blockchains/vertcoin/default.nix
+index a1b7f3ec2d04..000000000000
+--- a/pkgs/applications/blockchains/optimism/default.nix
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,44 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  buildGoModule,
 -  fetchFromGitHub,
--  fetchpatch,
--  openssl,
--  boost,
--  libevent,
--  autoreconfHook,
--  db4,
--  pkg-config,
--  protobuf,
--  hexdump,
--  zeromq,
--  gmp,
--  withGui,
--  qtbase ? null,
--  qttools ? null,
--  wrapQtAppsHook ? null,
+-  libpcap,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "vertcoin";
--  version = "0.18.0";
--
--  name = finalAttrs.pname + toString (lib.optional (!withGui) "d") + "-" + finalAttrs.version;
+-buildGoModule (finalAttrs: {
+-  pname = "optimism";
+-  version = "1.9.4";
 -
 -  src = fetchFromGitHub {
--    owner = "vertcoin-project";
--    repo = "vertcoin-core";
--    rev = "2bd6dba7a822400581d5a6014afd671fb7e61f36";
--    sha256 = "ua9xXA+UQHGVpCZL0srX58DDUgpfNa+AAIKsxZbhvMk=";
+-    owner = "ethereum-optimism";
+-    repo = "optimism";
+-    rev = "op-node/v${finalAttrs.version}";
+-    hash = "sha256-pAmstWA6up0CvHEQW5RnDYumdwKP0i6fpz59EYTBsmU=";
+-    fetchSubmodules = true;
 -  };
 -
--  patches = [
--    # Fix build on gcc-13 due to missing <stdexcept> headers
--    (fetchpatch {
--      name = "gcc-13-p1.patch";
--      url = "https://github.com/vertcoin-project/vertcoin-core/commit/398768769f85cc1b6ff212ed931646b59fa1acd6.patch";
--      hash = "sha256-4nnE4W0Z5HzVaJ6tB8QmyohXmt6UHUGgDH+s9bQaxhg=";
--    })
--    (fetchpatch {
--      name = "gcc-13-p2.patch";
--      url = "https://github.com/vertcoin-project/vertcoin-core/commit/af862661654966d5de614755ab9bd1b5913e0959.patch";
--      hash = "sha256-4hcJIje3VAdEEpn2tetgvgZ8nVft+A64bfWLspQtbVw=";
--    })
+-  subPackages = [
+-    "op-node/cmd"
+-    "op-proposer/cmd"
+-    "op-batcher/cmd"
 -  ];
 -
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    hexdump
--  ]
--  ++ lib.optionals withGui [
--    wrapQtAppsHook
--  ];
+-  vendorHash = "sha256-Sr9OECXbRa4SPe3owMto2EbnAIygeIEmZv73hvA6iww=";
 -
 -  buildInputs = [
--    openssl
--    boost
--    libevent
--    db4
--    zeromq
--    gmp
--  ]
--  ++ lib.optionals withGui [
--    qtbase
--    qttools
--    protobuf
+-    libpcap
 -  ];
 -
--  enableParallelBuilding = true;
--
--  configureFlags = [
--    "--with-boost-libdir=${boost.out}/lib"
--  ]
--  ++ lib.optionals withGui [
--    "--with-gui=qt5"
--    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-  ldflags = [
+-    "-s"
+-    "-w"
 -  ];
 -
 -  meta = {
--    description = "Digital currency with mining decentralisation and ASIC resistance as a key focus";
--    homepage = "https://vertcoin.org/";
+-    description = "Optimism is Ethereum, scaled";
+-    homepage = "https://github.com/ethereum-optimism/optimism";
 -    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.mmahut ];
--    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ happysalada ];
+-    mainProgram = "cmd";
 -  };
 -})
-diff --git a/pkgs/by-name/ve/vertcoin/package.nix b/pkgs/by-name/ve/vertcoin/package.nix
+diff --git a/pkgs/applications/blockchains/optimism/geth.nix b/pkgs/applications/blockchains/optimism/geth.nix
+deleted file mode 100644
+index 8c6d98e5e21b..000000000000
+--- a/pkgs/applications/blockchains/optimism/geth.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule (finalAttrs: {
+-  pname = "op-geth";
+-  version = "1.101305.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "ethereum-optimism";
+-    repo = "op-geth";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-AKVwwvt77FZlm7089EeayYVRYLo7c3v6LFVpsQN68Zk=";
+-    fetchSubmodules = true;
+-  };
+-
+-  subPackages = [
+-    "cmd/abidump"
+-    "cmd/abigen"
+-    "cmd/bootnode"
+-    "cmd/clef"
+-    "cmd/devp2p"
+-    "cmd/ethkey"
+-    "cmd/evm"
+-    "cmd/faucet"
+-    "cmd/geth"
+-    "cmd/p2psim"
+-    "cmd/rlpdump"
+-    "cmd/utils"
+-  ];
+-
+-  vendorHash = "sha256-pcIydpKWZt3vwShwzGlPKGq+disdxYFOB8gxHou3mVU=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  meta = {
+-    # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
+-    broken = true;
+-    description = "";
+-    homepage = "https://github.com/ethereum-optimism/op-geth";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ happysalada ];
+-  };
+-})
+diff --git a/pkgs/by-name/op/optimism/geth.nix b/pkgs/by-name/op/optimism/geth.nix
 new file mode 100644
-index 000000000000..11356ba59ac7
+index 000000000000..8c6d98e5e21b
 --- /dev/null
-+++ b/pkgs/by-name/ve/vertcoin/package.nix
-@@ -0,0 +1,121 @@
++++ b/pkgs/by-name/op/optimism/geth.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  stdenv,
++  buildGoModule,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  openssl,
-+  boost,
-+  libevent,
-+  autoreconfHook,
-+  db4,
-+  pkg-config,
-+  protobuf,
-+  hexdump,
-+  zeromq,
-+  gmp,
-+  withGui ? true,
-+  qt5,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vertcoin";
-+  version = "0.18.0";
-+
-+  name = finalAttrs.pname + toString (lib.optional (!withGui) "d") + "-" + finalAttrs.version;
++buildGoModule (finalAttrs: {
++  pname = "op-geth";
++  version = "1.101305.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "vertcoin-project";
-+    repo = "vertcoin-core";
-+    rev = "2bd6dba7a822400581d5a6014afd671fb7e61f36";
-+    sha256 = "ua9xXA+UQHGVpCZL0srX58DDUgpfNa+AAIKsxZbhvMk=";
++    owner = "ethereum-optimism";
++    repo = "op-geth";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-AKVwwvt77FZlm7089EeayYVRYLo7c3v6LFVpsQN68Zk=";
++    fetchSubmodules = true;
 +  };
 +
-+  postPatch = ''
-+    # Dynamically patch missing standard library headers for modern GCC
-+    sed -i '1i #include <cstdint>' src/chainparamsbase.h
-+    sed -i '1i #include <cstdint>' src/zmq/zmqabstractnotifier.h
-+    sed -i '1i #include <cstdint>' src/zmq/zmqpublishnotifier.h
-+
-+    # Fix Boost 1.74+ filesystem API change (copy_option -> copy_options)
-+    sed -i 's/fs::copy_option::overwrite_if_exists/fs::copy_options::overwrite_existing/g' src/wallet/bdb.cpp
-+
-+    # Fix Boost 1.85+ recursive_directory_iterator API changes
-+    sed -i 's/\.no_push()/.disable_recursion_pending()/g' src/wallet/walletutil.cpp
-+    sed -i 's/\.level()/.depth()/g' src/wallet/walletutil.cpp
-+
-+    # Lobotomize the Boost macros.
-+    # Convert all fatal AC_MSG_ERRORs regarding Boost into AC_MSG_WARNs.
-+    # We will manually pass the missing variables to configureFlags instead.
-+    for m4file in $(find . -name "ax_boost_*.m4"); do
-+      sed -i 's/AC_MSG_ERROR/AC_MSG_WARN/g' "$m4file"
-+    done
-+  '';
-+
-+  patches = [
-+    # Fix build on gcc-13 due to missing <stdexcept> headers
-+    (fetchpatch {
-+      name = "gcc-13-p1.patch";
-+      url = "https://github.com/vertcoin-project/vertcoin-core/commit/398768769f85cc1b6ff212ed931646b59fa1acd6.patch";
-+      hash = "sha256-4nnE4W0Z5HzVaJ6tB8QmyohXmt6UHUGgDH+s9bQaxhg=";
-+    })
-+    (fetchpatch {
-+      name = "gcc-13-p2.patch";
-+      url = "https://github.com/vertcoin-project/vertcoin-core/commit/af862661654966d5de614755ab9bd1b5913e0959.patch";
-+      hash = "sha256-4hcJIje3VAdEEpn2tetgvgZ8nVft+A64bfWLspQtbVw=";
-+    })
++  subPackages = [
++    "cmd/abidump"
++    "cmd/abigen"
++    "cmd/bootnode"
++    "cmd/clef"
++    "cmd/devp2p"
++    "cmd/ethkey"
++    "cmd/evm"
++    "cmd/faucet"
++    "cmd/geth"
++    "cmd/p2psim"
++    "cmd/rlpdump"
++    "cmd/utils"
 +  ];
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    hexdump
-+  ]
-+  ++ lib.optionals withGui [
-+    qt5.wrapQtAppsHook
-+  ];
++  vendorHash = "sha256-pcIydpKWZt3vwShwzGlPKGq+disdxYFOB8gxHou3mVU=";
 +
-+  buildInputs = [
-+    openssl
-+    boost
-+    libevent
-+    db4
-+    zeromq
-+    gmp
-+  ]
-+  ++ lib.optionals withGui [
-+    qt5.qtbase
-+    qt5.qttools
-+    protobuf
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  CXXFLAGS = "-Wno-error -std=c++17";
-+
-+  configureFlags = [
-+    "--with-boost=${boost.dev}"
-+    "--with-boost-libdir=${boost.out}/lib"
-+    # Manually populate the variables the macros failed to set
-+    "BOOST_SYSTEM_LIB=" # <-- CHANGED: Empty string, do not link!
-+    "BOOST_FILESYSTEM_LIB=-lboost_filesystem"
-+    "BOOST_PROGRAM_OPTIONS_LIB=-lboost_program_options"
-+    "BOOST_THREAD_LIB=-lboost_thread"
-+    "BOOST_CHRONO_LIB=-lboost_chrono"
-+    "--disable-werror"
-+    "--disable-tests"
-+    "--disable-gui-tests"
-+    "--disable-bench"
-+  ]
-+  ++ lib.optionals withGui [
-+    "--with-gui=qt5"
-+    "--with-qt-bindir=${qt5.qtbase.dev}/bin:${qt5.qttools.dev}/bin"
++  ldflags = [
++    "-s"
++    "-w"
 +  ];
 +
 +  meta = {
-+    description = "Digital currency with mining decentralisation and ASIC resistance as a key focus";
-+    homepage = "https://vertcoin.org/";
++    # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
++    broken = true;
++    description = "";
++    homepage = "https://github.com/ethereum-optimism/op-geth";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ happysalada ];
++  };
++})
+diff --git a/pkgs/by-name/op/optimism/package.nix b/pkgs/by-name/op/optimism/package.nix
+new file mode 100644
+index 000000000000..a1b7f3ec2d04
+--- /dev/null
++++ b/pkgs/by-name/op/optimism/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  libpcap,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "optimism";
++  version = "1.9.4";
++
++  src = fetchFromGitHub {
++    owner = "ethereum-optimism";
++    repo = "optimism";
++    rev = "op-node/v${finalAttrs.version}";
++    hash = "sha256-pAmstWA6up0CvHEQW5RnDYumdwKP0i6fpz59EYTBsmU=";
++    fetchSubmodules = true;
++  };
++
++  subPackages = [
++    "op-node/cmd"
++    "op-proposer/cmd"
++    "op-batcher/cmd"
++  ];
++
++  vendorHash = "sha256-Sr9OECXbRa4SPe3owMto2EbnAIygeIEmZv73hvA6iww=";
++
++  buildInputs = [
++    libpcap
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Optimism is Ethereum, scaled";
++    homepage = "https://github.com/ethereum-optimism/optimism";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.mmahut ];
-+    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ happysalada ];
++    mainProgram = "cmd";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a9dbe8e2cd0..1148646066e8 100644
+index 1148646066e8..63083f67d9f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10474,10 +10474,7 @@ with pkgs;
-     teos-watchtower-plugin
-     ;
+@@ -2875,8 +2875,6 @@ with pkgs;
  
--  vertcoin = libsForQt5.callPackage ../applications/blockchains/vertcoin {
--    withGui = true;
--  };
--  vertcoind = callPackage ../applications/blockchains/vertcoin {
-+  vertcoind = vertcoin.override {
-     withGui = false;
-   };
+   op-geth = callPackage ../applications/blockchains/optimism/geth.nix { };
  
+-  optimism = callPackage ../applications/blockchains/optimism { };
+-
+   pandoc-acro = python3Packages.callPackage ../tools/misc/pandoc-acro { };
+ 
+   pandoc-imagine = python3Packages.callPackage ../tools/misc/pandoc-imagine { };
