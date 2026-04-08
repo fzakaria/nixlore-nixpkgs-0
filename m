@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.httpcats:_0.2.0_=E2=86=92_0.2.1?=
-Date: Wed, 08 Apr 2026 05:15:59 +0000
-Message-ID: <507694.merged.1775625359@nixpkgs.nixlore.dev>
-In-Reply-To: <507694@nixpkgs.nixlore.dev>
-References: <507694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.12.1 -> 4.13.0
+Date: Wed, 08 Apr 2026 05:27:29 +0000
+Message-ID: <507621.c4204037618@nixpkgs.nixlore.dev>
+In-Reply-To: <507621@nixpkgs.nixlore.dev>
+References: <507621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507694
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507621#issuecomment-4204037618
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7cd205126720a577135a4771e24982991e67dcf.
+You should be able to approve/merge as well. Are you  in the NixOS org? That is the only reason I can think of...
