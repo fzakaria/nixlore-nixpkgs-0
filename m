@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
-Date: Wed, 08 Apr 2026 15:01:50 +0000
-Message-ID: <507676.c4207230660@nixpkgs.nixlore.dev>
-In-Reply-To: <507676@nixpkgs.nixlore.dev>
-References: <507676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.94.1 -> 3.94.2
+Date: Wed, 08 Apr 2026 15:03:35 +0000
+Message-ID: <507854.c4207247178@nixpkgs.nixlore.dev>
+In-Reply-To: <507854@nixpkgs.nixlore.dev>
+References: <507854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#issuecomment-4207230660
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507854#issuecomment-4207247178
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's also the distinct possibility of making a third module responsible for the integration/interaction of a and b.
+## `nixpkgs-review` result
 
-i would love to hear more of your thoughts on that @roberth. it is an idea i have given a small amount of thought to for `finix` but not enough to have plans i am happy with yet. maybe your ideas would be useful to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507854`
+Commit: `1d13f8506bbbcd1a5576f1569504863c9eeb032a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
