@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.util-linuxMinimal: fix build
-Date: Wed, 08 Apr 2026 06:55:38 +0000
-Message-ID: <507581.c4204387112@nixpkgs.nixlore.dev>
-In-Reply-To: <507581@nixpkgs.nixlore.dev>
-References: <507581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordreaper: init at 2.3.1
+Date: Wed, 08 Apr 2026 06:56:49 +0000
+Message-ID: <507653.rc3049663639@nixpkgs.nixlore.dev>
+In-Reply-To: <507653.patch.ca61d6ab1983@nixpkgs.nixlore.dev>
+References: <507653@nixpkgs.nixlore.dev> <507653.patch.ca61d6ab1983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507581#issuecomment-4204387112
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507653#discussion_r3049663639
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebuild: linux 58758
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-That was unnecessary in current `staging-next`, so I'll delay applying the patch on non-musl to the `staging` branch.
+This commit should be before the init commit.
