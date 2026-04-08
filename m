@@ -1,51 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pylutron-caseta: migrate to finalAttrs
-Date: Wed, 08 Apr 2026 20:03:28 +0000
-Message-ID: <508053.patch.fe1f35992748@nixpkgs.nixlore.dev>
-In-Reply-To: <508053@nixpkgs.nixlore.dev>
-References: <508053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-jump: init at 0-unstable-2026-04-08
+Date: Wed, 08 Apr 2026 20:03:42 +0000
+Message-ID: <508050.c4209241488@nixpkgs.nixlore.dev>
+In-Reply-To: <508050@nixpkgs.nixlore.dev>
+References: <508050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508053/commits/fe1f35992748181faa8f4ceae534c30ef06b7112
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508050#issuecomment-4209241488
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pylutron-caseta/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
-index 0100510e5761..2736f2587fd3 100644
---- a/pkgs/development/python-modules/pylutron-caseta/default.nix
-+++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
-@@ -13,7 +13,7 @@
-   zeroconf,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pylutron-caseta";
-   version = "0.28.0";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "gurumitts";
-     repo = "pylutron-caseta";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-0HH+tEZoMTmvD3z67nJWauQfxoQ/IK1Bxlu1XbWGqI4=";
-   };
- 
-@@ -53,8 +53,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to control Lutron Caseta devices";
-     homepage = "https://github.com/gurumitts/pylutron-caseta";
--    changelog = "https://github.com/gurumitts/pylutron-caseta/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/gurumitts/pylutron-caseta/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508050`
+Commit: [`12be73268caacd2e3bf9d7eac3ebcbba24cf604b`](https://github.com/NixOS/nixpkgs/commit/12be73268caacd2e3bf9d7eac3ebcbba24cf604b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12be73268caacd2e3bf9d7eac3ebcbba24cf604b..pull/508050/head))
+Merge: [`188cf1487372ab57de3aad250b1b29d4085ad4de`](https://github.com/NixOS/nixpkgs/commit/188cf1487372ab57de3aad250b1b29d4085ad4de)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/24155496731
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
