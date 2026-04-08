@@ -1,12 +1,12 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openssl_3_5: 3.5.5 -> 3.5.6
-Date: Wed, 08 Apr 2026 15:35:23 +0000
-Message-ID: <507974.patch.50e302513acc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openssl_3_6: 3.6.1 -> 3.6.2
+Date: Wed, 08 Apr 2026 15:35:24 +0000
+Message-ID: <507974.patch.8390a9a13760@nixpkgs.nixlore.dev>
 In-Reply-To: <507974@nixpkgs.nixlore.dev>
 References: <507974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507974/commits/50e302513acc6ad4c2777f9ef7f6e49455710615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507974/commits/8390a9a137608411c0e3921235f12af37c9819ec
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 108c5400b7da..c843c28e47c5 100644
+index c843c28e47c5..efdb8caa1c97 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -464,8 +464,8 @@ in
+@@ -500,8 +500,8 @@ in
    };
  
-   openssl_3_5 = common {
--    version = "3.5.5";
--    hash = "sha256-soyRUyqLZaH5g7TCi3SIF05KAQCOKc6Oab14nyi8Kok=";
-+    version = "3.5.6";
-+    hash = "sha256-3q58gMupnEtPlA7K2zwzOLE8t3QYQJI45X1/MfKjtzY=";
+   openssl_3_6 = common {
+-    version = "3.6.1";
+-    hash = "sha256-sb/tzVson/Iq7ofJ1gD1FXZ+v0X3cWjLbWTyMfUYqC4=";
++    version = "3.6.2";
++    hash = "sha256-qvUaH+BkOE+BHa6utOxNznNA7IvYkwJ+7mdq8x6DoE8=";
  
      patches = [
        # Support for NIX_SSL_CERT_FILE, motivation:
