@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-cli: 0.5.6 -> 0.5.7
-Date: Wed, 08 Apr 2026 23:19:21 +0000
-Message-ID: <508107.patch.43ec484cac55@nixpkgs.nixlore.dev>
-In-Reply-To: <508107@nixpkgs.nixlore.dev>
-References: <508107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pi-coding-agent_0.64.0_=E2=86=92_0.66.1?=
+Date: Wed, 08 Apr 2026 23:19:58 +0000
+Message-ID: <508108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508107/commits/43ec484cac55a60dc938a390b3f1298dcd2331e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508108
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
-index c0f0ad00bfcb..b8477e7a735b 100644
---- a/pkgs/development/python-modules/llama-index-cli/default.nix
-+++ b/pkgs/development/python-modules/llama-index-cli/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-cli";
--  version = "0.5.6";
-+  version = "0.5.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-ThTQcv6/Ym0F+CHQSoWN6N2cx8mDdmWKCrmEifWmvPc=";
-+    hash = "sha256-n80Z69VhWsaQ0cK+RzOqRhBlBGQsF7CcaSh0CDezkZk=";
-   };
- 
-   build-system = [ hatchling ];
+- Unstable (26.05)
+
+### Package name
+
+pi-coding-agent
+
+### Upstream version
+
+0.66.1
+
+### Nixpkgs version
+
+0.64.0
+
+### Changelog
+
+https://github.com/badlogic/pi-mono/releases/tag/v0.66.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Munksgaard 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508108
