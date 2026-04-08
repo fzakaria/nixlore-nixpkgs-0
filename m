@@ -1,30 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Wed, 08 Apr 2026 21:32:55 +0000
-Message-ID: <506700.rc3054306424@nixpkgs.nixlore.dev>
-In-Reply-To: <506700.rc3053267895@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev> <506700.rc3053267895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: allow empty settings
+Date: Wed, 08 Apr 2026 23:58:44 +0000
+Message-ID: <506939.c4210498421@nixpkgs.nixlore.dev>
+In-Reply-To: <506939@nixpkgs.nixlore.dev>
+References: <506939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#discussion_r3054306424
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506939#issuecomment-4210498421
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-
-> I left `withDocs`, `withSources` because they are not arguments.
-
-Let's place `withDocs` and `withSources` in the set pattern as well.
-
-Putting it inside the set pattern does not automatically add it to `args`, which is also why we need to `inherit` them. Keep them from the set pattern also does not prevent them from passing while passing the rest of the arguments. You need to use the `excludeDrvArgNames` of `lib.extendMkDerivation` or use the following `removeAttrs` pattern:
-
-```nix
-removeAttrs args [
-  # Argument names to exclude
-]
-// {
-  # Arguments to update
-}
-```
+How about allowing the user to specify an arbitrary configuration file instead?
+I think this would be the most general solution, where paths like `/etc/sing-box/config.json` or `${./files/someConfig.json}` are accepted. Your traditional case should still be covered (by replacing `/etc/sing-box/config.json` manually)
+`settings` module is a Nix-specific thing, people usually share `.json` configurations. Sometimes it's easier to keep config in a portable format.
