@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretix: 2026.3.0 -> 2026.3.1
-Date: Wed, 08 Apr 2026 22:25:57 +0000
-Message-ID: <508091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix: 2026.3.0 -> 2026.3.1
+Date: Wed, 08 Apr 2026 22:25:58 +0000
+Message-ID: <508091.patch.7368396e5325@nixpkgs.nixlore.dev>
+In-Reply-To: <508091@nixpkgs.nixlore.dev>
+References: <508091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508091/commits/7368396e53254f6dd78babf7272754b8741bc777
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 https://pretix.eu/about/en/blog/20260408-release-2026-3-1/
 https://github.com/pretix/pretix/compare/v2026.3.0...v2026.3.1
 
-Fixes: CVE-2026-5600 (nixos-25.11 is unaffected.)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-5600
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508091
-base-commit: 489f8b25e3bd76c75f2e3de5b362154ef5c31e53
+ pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index f9a700704847..0a8e407c0eb8 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -51,13 +51,13 @@ let
+   };
+ 
+   pname = "pretix";
+-  version = "2026.3.0";
++  version = "2026.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     tag = "v${version}";
+-    hash = "sha256-D8i8wRdPak1L0D451WP7upr3yn+8SzG/0wuWD/EsemM=";
++    hash = "sha256-E/WJRuugcfy/r6USS37G73PiHg8DuYRFSq0e19XIRJg=";
+   };
+ 
+   npmDeps = buildNpmPackage {
