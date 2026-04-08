@@ -1,15 +1,29 @@
-From: "chojs23" <chojs23@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ec: 0.2.0 -> 0.3.1
-Date: Wed, 08 Apr 2026 11:14:27 +0000
-Message-ID: <498703.c4205832673@nixpkgs.nixlore.dev>
-In-Reply-To: <498703@nixpkgs.nixlore.dev>
-References: <498703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add system-wide atuin program option
+Date: Wed, 08 Apr 2026 12:00:54 +0000
+Message-ID: <498887.rc3051162460@nixpkgs.nixlore.dev>
+In-Reply-To: <498887.patch.3770285fd9bd@nixpkgs.nixlore.dev>
+References: <498887@nixpkgs.nixlore.dev> <498887.patch.3770285fd9bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498703#issuecomment-4205832673
-X-GitHub-Login: chojs23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#discussion_r3051162460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird Thanks! I rebased it.
+> diff --git a/nixos/modules/programs/atuin.nix b/nixos/modules/programs/atuin.nix
+> @@ -0,0 +1,234 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  inherit (lib)
+
+```suggestion
+  inherit (lib)
+    escapeShellArgs
+```
