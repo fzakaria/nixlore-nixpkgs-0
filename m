@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snazy: 0.58.1 -> 0.59.0
-Date: Wed, 08 Apr 2026 09:12:37 +0000
-Message-ID: <507833.patch.cdad3f52c53f@nixpkgs.nixlore.dev>
-In-Reply-To: <507833@nixpkgs.nixlore.dev>
-References: <507833@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Feio:_0.5.1_=E2=86=92_0.6?=
+Date: Wed, 08 Apr 2026 09:13:46 +0000
+Message-ID: <507797.c4205147816@nixpkgs.nixlore.dev>
+In-Reply-To: <507797@nixpkgs.nixlore.dev>
+References: <507797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507833/commits/cdad3f52c53f7df0cee352550cf4ac8cbda0f9db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507797#issuecomment-4205147816
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snazy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snazy/package.nix b/pkgs/by-name/sn/snazy/package.nix
-index 966c23bf18af..348bfa587467 100644
---- a/pkgs/by-name/sn/snazy/package.nix
-+++ b/pkgs/by-name/sn/snazy/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snazy";
--  version = "0.58.1";
-+  version = "0.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "snazy";
-     rev = finalAttrs.version;
--    hash = "sha256-sm3FTQ3+cILoKkMe3qvZg2K+rspvJI3SXpDFD3YPXXk=";
-+    hash = "sha256-IFe7NodbeSwz931ja2SK3nhvJ9S1uRuKB61N6q+/F9M=";
-   };
- 
--  cargoHash = "sha256-uRX6qE7tlCvJlWuLtgvuL2DLnqf7+exHLZjAoF0F2PM=";
-+  cargoHash = "sha256-JV1xVRAiex3fx27atuy3MylsnogwG2JYWU5Rt7Gty5o=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507797`
+Commit: [`563249454d0a45ece81fb78a2f6f73ea4f7b206b`](https://github.com/NixOS/nixpkgs/commit/563249454d0a45ece81fb78a2f6f73ea4f7b206b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/563249454d0a45ece81fb78a2f6f73ea4f7b206b..pull/507797/head))
+Merge: [`8c407a6f18fd5ec2ac9e0713dc78bc92693085a7`](https://github.com/NixOS/nixpkgs/commit/8c407a6f18fd5ec2ac9e0713dc78bc92693085a7)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/24127479527
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.lwt_eio (ocamlPackages_latest.lwt_eio)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.lwt_eio (ocamlPackages_latest.lwt_eio)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.lwt_eio (ocamlPackages_latest.lwt_eio)
