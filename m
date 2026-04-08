@@ -1,36 +1,52 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.signalrcore: clean up meta
-Date: Wed, 08 Apr 2026 00:09:43 +0000
-Message-ID: <507764.patch.67c6c471d7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <507764@nixpkgs.nixlore.dev>
-References: <507764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi: 3.192.0 -> 3.228.0
+Date: Wed, 08 Apr 2026 00:14:59 +0000
+Message-ID: <507765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507764/commits/67c6c471d7dc5c6bad0c7145818d72e92f656719
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507765
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signalrcore/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/signalrcore/default.nix b/pkgs/development/python-modules/signalrcore/default.nix
-index 072b3f785e43..9cfe19726513 100644
---- a/pkgs/development/python-modules/signalrcore/default.nix
-+++ b/pkgs/development/python-modules/signalrcore/default.nix
-@@ -66,12 +66,10 @@ buildPythonPackage rec {
- 
-   meta = {
-     mainProgram = "signalrcore";
--
--    description = "A complete Python client for ASP.NET Core SignalR — supporting all transports, encodings, authentication, and reconnection strategies.";
-+    description = "Complete Python client for ASP.NET Core SignalR — supporting all transports, encodings, authentication, and reconnection strategies";
-     homepage = "https://mandrewcito.github.io/signalrcore";
-     changelog = "https://github.com/mandrewcito/signalrcore/releases/tag/${version}";
-     license = lib.licenses.mit;
--
-     maintainers = with lib.maintainers; [ vaisriv ];
-   };
- }
+## Things done
+
+- updated `pulumi` package version, source, and vendor hashes
+- updated `pulumi-go` package vendor hash
+- updated `pulumi-nodejs` package vendor hash
+- updated `pulumi-python` package vendor hash
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507765
+base-commit: 4369771332991f79652521e04aa68f09bee4c244
