@@ -1,24 +1,45 @@
-From: "pikeas" <pikeas@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uutils-coreutils: 0.8.0 package size 100x larger
-Date: Wed, 08 Apr 2026 14:53:48 +0000
-Message-ID: <507675.c4207177098@nixpkgs.nixlore.dev>
-In-Reply-To: <507675@nixpkgs.nixlore.dev>
-References: <507675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamin: 0.95.0 -> 0.98.9-unstable-2015-01-14
+Date: Wed, 08 Apr 2026 14:54:28 +0000
+Message-ID: <507959.c4207181593@nixpkgs.nixlore.dev>
+In-Reply-To: <507959@nixpkgs.nixlore.dev>
+References: <507959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507675#issuecomment-4207177098
-X-GitHub-Login: pikeas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507959#issuecomment-4207181593
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix build github:nixos/nixpkgs/nixpkgs-unstable#uutils-coreutils-noprefix ; ls -li result/bin | head -n 5
-total 1503360
-4632118 -r-xr-xr-x 1 root root 14253632 Jan  1  1970 [
-4632169 -r-xr-xr-x 1 root root 14253632 Jan  1  1970 arch
-4632195 -r-xr-xr-x 1 root root 14253632 Jan  1  1970 b2sum
-4632271 -r-xr-xr-x 1 root root 14253632 Jan  1  1970 base32
-```
+## `nixpkgs-review` result
 
-Different inodes. My system info is in the issue - is there any additional info I can provide to help us figure out why there's a discrepancy?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 507959`
+Commit: [`7ab95c37b1952321aa7febc0fcab4d0f7f1e4649`](https://github.com/NixOS/nixpkgs/commit/7ab95c37b1952321aa7febc0fcab4d0f7f1e4649) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ab95c37b1952321aa7febc0fcab4d0f7f1e4649..pull/507959/head))
+Merge: [`30f45fab9356f0f5885f59f2fc881873b7df87ed`](https://github.com/NixOS/nixpkgs/commit/30f45fab9356f0f5885f59f2fc881873b7df87ed)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24140703968
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jamin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jamin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
