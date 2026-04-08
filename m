@@ -1,19 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] emblem: 1.5.0 -> 1.6.0
-Date: Wed, 08 Apr 2026 13:40:03 +0000
-Message-ID: <499777.r4075521800@nixpkgs.nixlore.dev>
-In-Reply-To: <499777@nixpkgs.nixlore.dev>
-References: <499777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types: add types.option
+Date: Wed, 08 Apr 2026 13:46:49 +0000
+Message-ID: <499945.merged.1775656009@nixpkgs.nixlore.dev>
+In-Reply-To: <499945@nixpkgs.nixlore.dev>
+References: <499945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499777#pullrequestreview-4075521800
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499945
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
+Merged into master as 8d4e372952e80f3c987c353151da4b81d4bfd042.
