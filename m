@@ -1,32 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?An_integer_overflow_vulnerability_exists_in_the_deflate=5Fdng?= =?utf-8?q?=5Fload=5Fraw_functionality_of_=E2=80=A6?=
-Date: Wed, 08 Apr 2026 12:22:12 +0000
-Message-ID: <507919@nixpkgs.nixlore.dev>
+Subject: Pi-hole FTL affected by Remote Code Execution (RCE) via dhcp.hosts Newline Injection
+Date: Wed, 08 Apr 2026 12:22:15 +0000
+Message-ID: <507920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507920
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-20884](https://nvd.nist.gov/vuln/detail/CVE-2026-20884)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0998)
+- [CVE-2026-35521](https://nvd.nist.gov/vuln/detail/CVE-2026-35521)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0999)
+- affected package maintainers: cc @averyvigolo
 
 ## Description
 
-An integer overflow vulnerability exists in the deflate_dng_load_raw functionality of LibRaw Commit 8dc68e2. A specially crafted malicious file can lead to a heap buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
+FTLDNS (pihole-FTL) provides an interactive API and also generates statistics for Pi-hole's Web interface. From 6.0 to before 6.6, the Pi-hole FTL engine contains a Remote Code Execution (RCE) vulnerability in the DHCP hosts configuration parameter (dhcp.hosts). This vulnerability allows an authenticated attacker to inject arbitrary dnsmasq configuration directives through newline characters, ultimately achieving command execution on the underlying system. This vulnerability is fixed in 6.6.
 
 ## References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2364](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2364)
-- https://www.talosintelligence.com/vulnerability_reports/TALOS-2026-2364
+- [https://github.com/pi-hole/FTL/security/advisories/GHSA-vfmq-jrx3-wv3c](https://github.com/pi-hole/FTL/security/advisories/GHSA-vfmq-jrx3-wv3c) (`x_refsource_CONFIRM`)
 
-**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
@@ -34,12 +34,7 @@ An integer overflow vulnerability exists in the deflate_dng_load_raw functionali
 - Availability (A): High (H)
 
 Affected packages
-- `libraw` (0.21.4@nixos-25.11, 0.21.5b@nixos-unstable)
-
-## Additional comment
-```
-Upstream patch: https://github.com/LibRaw/LibRaw/commit/39873163faa29ed5dfc3bb5aab1b46ed807b210f
-```
+- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507919
+GitHub: https://github.com/NixOS/nixpkgs/issues/507920
