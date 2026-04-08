@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-fortran: 9.2.1 -> 9.3.0
-Date: Wed, 08 Apr 2026 12:36:56 +0000
-Message-ID: <507814.c4206268593@nixpkgs.nixlore.dev>
-In-Reply-To: <507814@nixpkgs.nixlore.dev>
-References: <507814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.3.17 -> 2026.4.6
+Date: Wed, 08 Apr 2026 12:37:31 +0000
+Message-ID: <507862.c4206271811@nixpkgs.nixlore.dev>
+In-Reply-To: <507862@nixpkgs.nixlore.dev>
+References: <507862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507814#issuecomment-4206268593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507862#issuecomment-4206271811
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheepforce wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sheepforce is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 507862`
+Commit: [`716d1202c91ee02d6b9f3a281491becf17a9bc46`](https://github.com/NixOS/nixpkgs/commit/716d1202c91ee02d6b9f3a281491becf17a9bc46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/716d1202c91ee02d6b9f3a281491becf17a9bc46..pull/507862/head))
+Merge: [`f9e79b194a24c0f7a2c461e1a97189ac597c3342`](https://github.com/NixOS/nixpkgs/commit/f9e79b194a24c0f7a2c461e1a97189ac597c3342)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/24133085012
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
