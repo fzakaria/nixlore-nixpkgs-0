@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build by relaxing wand dependency
-Date: Tue, 07 Apr 2026 13:31:52 +0000
-Message-ID: <503253.c4199330069@nixpkgs.nixlore.dev>
-In-Reply-To: <503253@nixpkgs.nixlore.dev>
-References: <503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beets-audible: 1.3.1 -> 1.4.0
+Date: Wed, 08 Apr 2026 07:03:24 +0000
+Message-ID: <503175.r4073312478@nixpkgs.nixlore.dev>
+In-Reply-To: <503175@nixpkgs.nixlore.dev>
+References: <503175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503253#issuecomment-4199330069
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503175#pullrequestreview-4073312478
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507614
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
