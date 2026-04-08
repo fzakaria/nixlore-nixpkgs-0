@@ -1,15 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: yourkit-java
-Date: Tue, 31 Mar 2026 01:53:50 +0000
-Message-ID: <472978.c4159272265@nixpkgs.nixlore.dev>
-In-Reply-To: <472978@nixpkgs.nixlore.dev>
-References: <472978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] implot: 0.16 -> 0.17
+Date: Wed, 08 Apr 2026 17:41:53 +0000
+Message-ID: <472954.c4208251593@nixpkgs.nixlore.dev>
+In-Reply-To: <472954@nixpkgs.nixlore.dev>
+References: <472954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472978#issuecomment-4159272265
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472954#issuecomment-4208251593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is an issue with how the upstream manages its URLs. On YourKit's [download page](https://www.yourkit.com/download/), only the latest URL is available, and the links to all older versions become stale quickly.
+This fails to apply the 0001-imgui-allow-installing-into-split-outputs.patch patch when rebase against master.
