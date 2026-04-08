@@ -1,41 +1,19 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flatpak: 1.16.3 -> 1.16.4
-Date: Wed, 08 Apr 2026 10:58:05 +0000
-Message-ID: <507859.patch.76e69c1b514c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] flatpak: 1.16.2 -> 1.16.4
+Date: Wed, 08 Apr 2026 10:58:26 +0000
+Message-ID: <507859.r4074607332@nixpkgs.nixlore.dev>
 In-Reply-To: <507859@nixpkgs.nixlore.dev>
 References: <507859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507859/commits/76e69c1b514c38be39260d95666e4088f45f1af1
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507859#pullrequestreview-4074607332
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8b310de38db43696a48c32d069aa15bbd2bf335)
----
- pkgs/by-name/fl/flatpak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-index 342fa5c19582..ddea60c08529 100644
---- a/pkgs/by-name/fl/flatpak/package.nix
-+++ b/pkgs/by-name/fl/flatpak/package.nix
-@@ -80,7 +80,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flatpak";
--  version = "1.16.3";
-+  version = "1.16.4";
- 
-   # TODO: split out lib once we figure out what to do with triggerdir
-   outputs = [
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
--    hash = "sha256-PWvT9fiUDoDAhyhso+QhgvxjDXgIlFNlEfzSz/wSz1s=";
-+    hash = "sha256-dh/zugDJmib5FMaZnpCxKlTKsZzqWIhBPxfkbuYY2P4=";
-   };
- 
-   patches = [
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `release-25.11` instead.
