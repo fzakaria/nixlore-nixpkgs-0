@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
-Date: Wed, 08 Apr 2026 13:48:42 +0000
-Message-ID: <507676.rc3051773193@nixpkgs.nixlore.dev>
-In-Reply-To: <507676.rc3051374779@nixpkgs.nixlore.dev>
-References: <507676@nixpkgs.nixlore.dev> <507676.rc3051374779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: Fix static build
+Date: Wed, 08 Apr 2026 13:49:12 +0000
+Message-ID: <507812.merged.1775656152@nixpkgs.nixlore.dev>
+In-Reply-To: <507812@nixpkgs.nixlore.dev>
+References: <507812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051773193
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507812
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -175,8 +175,10 @@ in
-> [...]
->        let
->          hostnames = # Note: The FQDN (canonical hostname) has to come first:
-> -          lib.optional (cfg.hostName != "" && cfg.domain != null) "${cfg.hostName}.${cfg.domain}"
-> -          ++ lib.optional (cfg.hostName != "") cfg.hostName; # Then the hostname (without the domain)
-> +          lib.optional (
-> +            (cfg.hostName or "") != "" && (cfg.domain or null) != null
-> +          ) "${cfg.hostName}.${cfg.domain}"
-> +          ++ lib.optional ((cfg.hostName or "") != "") cfg.hostName; # Then the hostname (without the domain)
-
-As another example, isn't a container network namespace configured by the container runtime?
+Merged into master as 11ba5520310be216529162f4b9239586d30bfe81.
