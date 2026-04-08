@@ -1,19 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.14.0 -> 0.14.3
-Date: Wed, 08 Apr 2026 11:16:52 +0000
-Message-ID: <507848.r4074698412@nixpkgs.nixlore.dev>
-In-Reply-To: <507848@nixpkgs.nixlore.dev>
-References: <507848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.3.13 -> 1.4.0
+Date: Wed, 08 Apr 2026 11:20:42 +0000
+Message-ID: <507779.c4205864303@nixpkgs.nixlore.dev>
+In-Reply-To: <507779@nixpkgs.nixlore.dev>
+References: <507779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507848#pullrequestreview-4074698412
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507779#issuecomment-4205864303
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> No change in `opencode-desktop`?
 
-LGTM
-
-Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
+It doesn't seem so, but still I think we should change the commit message and the PR title to `opencode{,-desktop}: ...` (the `opencode-desktop` version is inherited from `opencode`) - I forgot that.
