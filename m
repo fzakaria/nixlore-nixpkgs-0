@@ -1,48 +1,50 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.iserv-proxy: use in subprocess mode when doing cross
-Date: Wed, 08 Apr 2026 19:11:28 +0000
-Message-ID: <508035.patch.d2e8530be23b@nixpkgs.nixlore.dev>
-In-Reply-To: <508035@nixpkgs.nixlore.dev>
-References: <508035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mqtt-randompub: 0.4.0 -> 0.5.1
+Date: Wed, 08 Apr 2026 19:11:34 +0000
+Message-ID: <508036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508035/commits/d2e8530be23b2f54611e5c10312df882cb4f8901
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Diff: https://github.com/fabaff/mqtt-randompub/compare/0.4.0...0.5.1
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index e2c875508f01..7e7720dd9f82 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -46,14 +46,8 @@ let
-           in
-           buildPackages.writeShellScriptBin ("iserv-wrapper" + lib.optionalString enableProfiling "-prof") ''
-             set -euo pipefail
--            PORT=$((5000 + $RANDOM % 5000))
-             ${lib.optionalString stdenv.hostPlatform.isWindows "export WINEDEBUG=-all WINEPREFIX=$TMP"}
--            (>&2 echo "---> Starting interpreter on port $PORT")
--            ${emulator} ${hostProxy} tmp $PORT &
--            RISERV_PID="$!"
--            trap "kill $RISERV_PID" EXIT # Needs cleanup when building without sandbox
--            ${buildProxy} $@ 127.0.0.1 "$PORT"
--            (>&2 echo "---> killing interpreter...")
-+            ${buildProxy} $@ --pipe ${emulator} ${hostProxy} tmp --stdio
-           '';
- 
-         # GHC will add `-prof` to the external interpreter when doing a profiled build.
-@@ -262,8 +256,7 @@ in
-   __onlyPropagateKnownPkgConfigModules ? false,
-   enableExternalInterpreter ?
-     isCross && crossSupport.canProxyTH && crossSupport.needsExternalInterpreterSetup,
--  # iserv-proxy needs local network access
--  __darwinAllowLocalNetworking ? stdenv.hostPlatform.isDarwin && enableExternalInterpreter,
-+  __darwinAllowLocalNetworking ? false,
- }@args:
- 
- assert editedCabalFile != null -> revision != null;
+Changelog: https://github.com/fabaff/mqtt-randompub/blob/refs/tags/0.5.1/ChangeLog
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508036
+base-commit: d12a5a360abfa083bb6ae617e4d99f5aa726a28e
