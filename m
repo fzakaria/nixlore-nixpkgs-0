@@ -1,17 +1,22 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "i-do-cpp" <i-do-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Wed, 08 Apr 2026 08:55:25 +0000
-Message-ID: <506150.r4073893793@nixpkgs.nixlore.dev>
-In-Reply-To: <506150@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2025.3.3 -> 2026.1
+Date: Wed, 08 Apr 2026 08:56:29 +0000
+Message-ID: <506162.c4205043391@nixpkgs.nixlore.dev>
+In-Reply-To: <506162@nixpkgs.nixlore.dev>
+References: <506162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4073893793
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506162#issuecomment-4205043391
+X-GitHub-Login: i-do-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216, thanks for spotting all those things! With your help, I feel I'm gradually becoming better at writing cleaner Nix code.
+Tested manually on x86_64-linux, works fine, exactly as PyCharm 2025.3 :+1: 
 
-I wish there were advanced Nix linters like `clippy` or `clang-tidy`, as it would be a good addition to having an experienced pair of eyes like yours, since some of the principles (e.g., narrowing the scope of let bindings) can be defined formally and checked algorithmically.
+In case anyone wonders:
+The advertised [Automatic Wayland detection](https://blog.jetbrains.com/platform/2026/02/wayland-by-default-in-2026-1-eap/) does not work with the pycharm nixos package.  
+When running PyCharm 2026.1 from the upstream tarball with `steam-run` automatic wayland detection works.  
+I had to force `-Dawt.toolkit.name=WLToolkit` in the VM options for wayland support to be enabled.
+
+This should not be a blocker to merge this, as the 2026.1 package works just as well as 2025.3.
