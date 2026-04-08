@@ -1,29 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 665 -> 666
-Date: Wed, 08 Apr 2026 13:06:40 +0000
-Message-ID: <506900.c4206442742@nixpkgs.nixlore.dev>
-In-Reply-To: <506900@nixpkgs.nixlore.dev>
-References: <506900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: restore removing precompiled files
+Date: Wed, 08 Apr 2026 13:09:41 +0000
+Message-ID: <506952.c4206460895@nixpkgs.nixlore.dev>
+In-Reply-To: <506952@nixpkgs.nixlore.dev>
+References: <506952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506900#issuecomment-4206442742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506952#issuecomment-4206460895
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KunyaKud wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: KunyaKud is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: KunyaKud is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'd argue that it's the same as with any other NixOS package - we should prefer building from source if it's possible.
+Otherwise I guess you should mark it in `meta.sourceProvenance` as [obfuscatedCode](https://github.com/NixOS/nixpkgs/blob/c7e63010c7214f98fe1d666a2919220a72639285/lib/source-types.nix#L21) because it contains [minified js code](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/public/bundle.js). [The manual](https://nixos.org/manual/nixpkgs/unstable/#sec-meta-sourceProvenance) mentions this situation, though it doesn't clearly says what to do with minified js.
