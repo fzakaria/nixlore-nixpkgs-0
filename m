@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.util-linuxMinimal: fix build
-Date: Wed, 08 Apr 2026 07:05:36 +0000
-Message-ID: <507581.merged.1775631936@nixpkgs.nixlore.dev>
-In-Reply-To: <507581@nixpkgs.nixlore.dev>
-References: <507581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{stage-1,journald}: move option renames to defining modules
+Date: Wed, 08 Apr 2026 07:11:08 +0000
+Message-ID: <507667.r4073344900@nixpkgs.nixlore.dev>
+In-Reply-To: <507667@nixpkgs.nixlore.dev>
+References: <507667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507581
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507667#pullrequestreview-4073344900
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f803f1f494edfd2d59c1a87206c8807b0b068004.
+Approved.
+
+LGTM
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
