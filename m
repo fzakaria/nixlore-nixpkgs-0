@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylutron-caseta: 0.27.0 -> 0.28.0
-Date: Wed, 08 Apr 2026 20:03:27 +0000
-Message-ID: <508053.patch.faa8312c04e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pylutron-caseta: migrate to finalAttrs
+Date: Wed, 08 Apr 2026 20:03:28 +0000
+Message-ID: <508053.patch.fe1f35992748@nixpkgs.nixlore.dev>
 In-Reply-To: <508053@nixpkgs.nixlore.dev>
 References: <508053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508053/commits/faa8312c04e7b9c5fd7c101f0a42b2627d055323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508053/commits/fe1f35992748181faa8f4ceae534c30ef06b7112
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylutron-caseta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pylutron-caseta/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
-index 0e75b697746c..0100510e5761 100644
+index 0100510e5761..2736f2587fd3 100644
 --- a/pkgs/development/python-modules/pylutron-caseta/default.nix
 +++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
-@@ -15,14 +15,14 @@
+@@ -13,7 +13,7 @@
+   zeroconf,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pylutron-caseta";
--  version = "0.27.0";
-+  version = "0.28.0";
+   version = "0.28.0";
    pyproject = true;
- 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "gurumitts";
      repo = "pylutron-caseta";
-     tag = "v${version}";
--    hash = "sha256-GCLsFEPO4z5Jf8Bi/CChsVqmfZo12UcY1iG6Xbojomo=";
-+    hash = "sha256-0HH+tEZoMTmvD3z67nJWauQfxoQ/IK1Bxlu1XbWGqI4=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-0HH+tEZoMTmvD3z67nJWauQfxoQ/IK1Bxlu1XbWGqI4=";
    };
  
-   build-system = [ hatchling ];
+@@ -53,8 +53,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python module to control Lutron Caseta devices";
+     homepage = "https://github.com/gurumitts/pylutron-caseta";
+-    changelog = "https://github.com/gurumitts/pylutron-caseta/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/gurumitts/pylutron-caseta/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
