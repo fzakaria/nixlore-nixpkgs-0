@@ -1,51 +1,29 @@
-From: "VZstless" <i@vzstless.moe>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shtab: use finalAttrs
-Date: Wed, 08 Apr 2026 14:18:11 +0000
-Message-ID: <507958.patch.9ba76df33a57@nixpkgs.nixlore.dev>
-In-Reply-To: <507958@nixpkgs.nixlore.dev>
-References: <507958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 14:21:18 +0000
+Message-ID: <507676.rc3051980972@nixpkgs.nixlore.dev>
+In-Reply-To: <507676.rc3051374779@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev> <507676.rc3051374779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507958/commits/9ba76df33a579a6e742ab0a0afc616c24295e98b
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051980972
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shtab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+> @@ -175,8 +175,10 @@ in
+> [...]
+>        let
+>          hostnames = # Note: The FQDN (canonical hostname) has to come first:
+> -          lib.optional (cfg.hostName != "" && cfg.domain != null) "${cfg.hostName}.${cfg.domain}"
+> -          ++ lib.optional (cfg.hostName != "") cfg.hostName; # Then the hostname (without the domain)
+> +          lib.optional (
+> +            (cfg.hostName or "") != "" && (cfg.domain or null) != null
+> +          ) "${cfg.hostName}.${cfg.domain}"
+> +          ++ lib.optional ((cfg.hostName or "") != "") cfg.hostName; # Then the hostname (without the domain)
 
-diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
-index a86309e923d2..d239d5d40837 100644
---- a/pkgs/development/python-modules/shtab/default.nix
-+++ b/pkgs/development/python-modules/shtab/default.nix
-@@ -10,7 +10,7 @@
-   bashInteractive,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "shtab";
-   version = "1.8.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "iterative";
-     repo = "shtab";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-VK3+JLb9Lh+YHixMa1Hjm5bYJ9vSmMPIkN6c3DeHDo8=";
-   };
- 
-@@ -40,8 +40,8 @@ buildPythonPackage rec {
-     description = "Module for shell tab completion of Python CLI applications";
-     mainProgram = "shtab";
-     homepage = "https://docs.iterative.ai/shtab/";
--    changelog = "https://github.com/iterative/shtab/releases/tag/${src.tag}";
-+    changelog = "https://github.com/iterative/shtab/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+> At least when they are based on honest curiosity, technical arguments and measurable results.
+
+Hey, I'm trying to help here. I think the goal you're trying to achieve is valuable but I don't think the general approach is great, particularly because it increases the burden on other module maintainers. If you don't like my feedback just say it and I'll stop reviewing, there's no need to be passive-aggressive.
