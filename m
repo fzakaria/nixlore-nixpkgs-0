@@ -1,12 +1,12 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 146.0.7680.177 -> 147.0.7727.55
-Date: Wed, 08 Apr 2026 15:41:04 +0000
-Message-ID: <507977.patch.4beaa04ec4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 146.0.7680.177-1 -> 147.0.7727.55-1
+Date: Wed, 08 Apr 2026 15:41:05 +0000
+Message-ID: <507977.patch.0e1c5489b51e@nixpkgs.nixlore.dev>
 In-Reply-To: <507977@nixpkgs.nixlore.dev>
 References: <507977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507977/commits/4beaa04ec4ef2b200031c4d8a76e9941287a337c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507977/commits/0e1c5489b51e92aba6f370ce1dd55ec0caefcce9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,44 +18,19 @@ https://developer.chrome.com/release-notes/147
 
 https://chromereleases.googleblog.com/2026/04/stable-channel-update-for-desktop.html
 ---
- .../networking/browsers/chromium/common.nix   |   4 +
- .../networking/browsers/chromium/info.json    | 275 +++++++++---------
- .../patches/chromium-147-llvm-22.patch        |  13 +
- 3 files changed, 157 insertions(+), 135 deletions(-)
- create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-147-llvm-22.patch
+ .../networking/browsers/chromium/info.json    | 273 +++++++++---------
+ 1 file changed, 139 insertions(+), 134 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index d917fb15d124..f879a7e052f7 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -622,6 +622,10 @@ let
-         decode = "base64 -d";
-         hash = "sha256-iDhDdVscy0tinQCRKXOghrn4ZRwlc8YjPZ0xPv0UMEU=";
-       })
-+    ]
-+    ++ lib.optionals (chromiumVersionAtLeast "147" && lib.versionOlder llvmVersion "23") [
-+      # clang++: error: unknown argument: '-fno-lifetime-dse'
-+      ./patches/chromium-147-llvm-22.patch
-     ];
- 
-     postPatch =
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 9fa56bb1fd20..97492ef2fe79 100644
+index 97492ef2fe79..3484d1ada914 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,28 +1,28 @@
- {
-   "chromium": {
+@@ -828,28 +828,28 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "146.0.7680.177",
 +    "version": "147.0.7727.55",
-     "chromedriver": {
--      "version": "146.0.7680.178",
--      "hash_darwin": "sha256-5AAo1FK6pXDSehPxhlmtt4XssfZLeE/cKhTkUlkUDhg=",
--      "hash_darwin_aarch64": "sha256-6u3EDl9LHsymh2TDmi4CdhsS0T9yJtUQl/Zuor8LOh4="
-+      "version": "147.0.7727.56",
-+      "hash_darwin": "sha256-AbHim5zUBLMqlSQgsx0PofidANxk8kSDmQfhLG5xjXM=",
-+      "hash_darwin_aarch64": "sha256-9cnKUiay2l5Ti6TC+u7eUKS4VwYNxI50qXfOJxhsxNI="
-     },
      "deps": {
        "depot_tools": {
 -        "rev": "42786f6e46c25c30dd58f69283ab6fcd0c959f58",
@@ -71,6 +46,12 @@ index 9fa56bb1fd20..97492ef2fe79 100644
 +        "rev": "d8c2f07d653520568da7cace755a87dad241b72d",
 +        "hash": "sha256-3AfExm7NL5GJXyC5JCPbGC70D59doRfIZIgpt6MLy9Y="
        },
+       "ungoogled-patches": {
+-        "rev": "146.0.7680.177-1",
+-        "hash": "sha256-OMGjomgLuwO0KkqwW3IxLmSbpHM7ZbVUVOiPkQs/N6s="
++        "rev": "147.0.7727.55-1",
++        "hash": "sha256-7Fs/dfAn+N7zpkUSzACf9SDRhgMJUsnVi8cAExwn21A="
+       },
        "npmHash": "sha256-ByB1Ea5tduIJZXyydeBWsoS8OPABOgwHe+dNXRssdvc="
      },
      "DEPS": {
@@ -83,7 +64,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -32,8 +32,8 @@
+@@ -859,8 +859,8 @@
        },
        "src/third_party/compiler-rt/src": {
          "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git",
@@ -94,7 +75,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/libc++/src": {
          "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git",
-@@ -47,13 +47,13 @@
+@@ -874,13 +874,13 @@
        },
        "src/third_party/libunwind/src": {
          "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git",
@@ -112,7 +93,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/chrome/test/data/perf/canvas_bench": {
          "url": "https://chromium.googlesource.com/chromium/canvas_bench.git",
-@@ -72,8 +72,8 @@
+@@ -899,8 +899,8 @@
        },
        "src/docs/website": {
          "url": "https://chromium.googlesource.com/website.git",
@@ -123,7 +104,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/media/cdm/api": {
          "url": "https://chromium.googlesource.com/chromium/cdm.git",
-@@ -82,8 +82,8 @@
+@@ -909,8 +909,8 @@
        },
        "src/net/third_party/quiche/src": {
          "url": "https://quiche.googlesource.com/quiche.git",
@@ -134,7 +115,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/testing/libfuzzer/fuzzers/wasm_corpus": {
          "url": "https://chromium.googlesource.com/v8/fuzzer_wasm_corpus.git",
-@@ -92,8 +92,8 @@
+@@ -919,8 +919,8 @@
        },
        "src/third_party/angle": {
          "url": "https://chromium.googlesource.com/angle/angle.git",
@@ -145,7 +126,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/angle/third_party/glmark2/src": {
          "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -107,8 +107,8 @@
+@@ -934,8 +934,8 @@
        },
        "src/third_party/angle/third_party/VK-GL-CTS/src": {
          "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/VK-GL-CTS",
@@ -156,7 +137,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/anonymous_tokens/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/anonymous-tokens.git",
-@@ -132,8 +132,8 @@
+@@ -959,8 +959,8 @@
        },
        "src/third_party/dawn": {
          "url": "https://dawn.googlesource.com/dawn.git",
@@ -167,7 +148,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/dawn/third_party/glfw": {
          "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -142,8 +142,8 @@
+@@ -969,8 +969,8 @@
        },
        "src/third_party/dawn/third_party/dxc": {
          "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectXShaderCompiler",
@@ -178,7 +159,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/dawn/third_party/dxheaders": {
          "url": "https://chromium.googlesource.com/external/github.com/microsoft/DirectX-Headers",
-@@ -162,13 +162,13 @@
+@@ -989,13 +989,13 @@
        },
        "src/third_party/dawn/third_party/webgpu-cts": {
          "url": "https://chromium.googlesource.com/external/github.com/gpuweb/cts",
@@ -196,7 +177,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/highway/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/highway.git",
-@@ -187,13 +187,13 @@
+@@ -1014,13 +1014,13 @@
        },
        "src/third_party/boringssl/src": {
          "url": "https://boringssl.googlesource.com/boringssl.git",
@@ -214,7 +195,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/cast_core/public/src": {
          "url": "https://chromium.googlesource.com/cast_core/public",
-@@ -202,8 +202,13 @@
+@@ -1029,8 +1029,13 @@
        },
        "src/third_party/catapult": {
          "url": "https://chromium.googlesource.com/catapult.git",
@@ -230,7 +211,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/ced/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git",
-@@ -227,8 +232,8 @@
+@@ -1054,8 +1059,8 @@
        },
        "src/third_party/cpuinfo/src": {
          "url": "https://chromium.googlesource.com/external/github.com/pytorch/cpuinfo.git",
@@ -241,7 +222,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/crc32c/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/crc32c.git",
-@@ -237,28 +242,28 @@
+@@ -1064,28 +1069,28 @@
        },
        "src/third_party/cros_system_api": {
          "url": "https://chromium.googlesource.com/chromiumos/platform2/system_api.git",
@@ -280,7 +261,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/dom_distiller_js/dist": {
          "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-@@ -272,8 +277,8 @@
+@@ -1099,8 +1104,8 @@
        },
        "src/third_party/eigen3/src": {
          "url": "https://chromium.googlesource.com/external/gitlab.com/libeigen/eigen.git",
@@ -291,7 +272,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/farmhash/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/farmhash.git",
-@@ -287,18 +292,18 @@
+@@ -1114,18 +1119,18 @@
        },
        "src/third_party/federated_compute/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google-parfait/federated-compute.git",
@@ -316,7 +297,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/flatbuffers/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/flatbuffers.git",
-@@ -322,8 +327,8 @@
+@@ -1149,8 +1154,8 @@
        },
        "src/third_party/freetype/src": {
          "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git",
@@ -327,7 +308,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/fxdiv/src": {
          "url": "https://chromium.googlesource.com/external/github.com/Maratyszcza/FXdiv.git",
-@@ -332,8 +337,8 @@
+@@ -1159,8 +1164,8 @@
        },
        "src/third_party/harfbuzz-ng/src": {
          "url": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git",
@@ -338,7 +319,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/ink/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/ink.git",
-@@ -342,8 +347,8 @@
+@@ -1169,8 +1174,8 @@
        },
        "src/third_party/ink_stroke_modeler/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/ink-stroke-modeler.git",
@@ -349,7 +330,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/instrumented_libs": {
          "url": "https://chromium.googlesource.com/chromium/third_party/instrumented_libraries.git",
-@@ -382,8 +387,8 @@
+@@ -1209,8 +1214,8 @@
        },
        "src/third_party/icu": {
          "url": "https://chromium.googlesource.com/chromium/deps/icu.git",
@@ -360,7 +341,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/nlohmann_json/src": {
          "url": "https://chromium.googlesource.com/external/github.com/nlohmann/json.git",
-@@ -407,8 +412,8 @@
+@@ -1234,8 +1239,8 @@
        },
        "src/third_party/fuzztest/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/fuzztest.git",
@@ -371,7 +352,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/domato/src": {
          "url": "https://chromium.googlesource.com/external/github.com/googleprojectzero/domato.git",
-@@ -422,13 +427,13 @@
+@@ -1249,13 +1254,13 @@
        },
        "src/third_party/libaom/source/libaom": {
          "url": "https://aomedia.googlesource.com/aom.git",
@@ -389,7 +370,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/nearby/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/nearby-connections.git",
-@@ -442,8 +447,8 @@
+@@ -1269,8 +1274,8 @@
        },
        "src/third_party/jetstream/main": {
          "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
@@ -400,7 +381,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/jetstream/v2.2": {
          "url": "https://chromium.googlesource.com/external/github.com/WebKit/JetStream.git",
-@@ -482,8 +487,8 @@
+@@ -1309,8 +1314,8 @@
        },
        "src/third_party/cros-components/src": {
          "url": "https://chromium.googlesource.com/external/google3/cros_components.git",
@@ -411,7 +392,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/libdrm/src": {
          "url": "https://chromium.googlesource.com/chromiumos/third_party/libdrm.git",
-@@ -502,8 +507,8 @@
+@@ -1329,8 +1334,8 @@
        },
        "src/third_party/libjpeg_turbo": {
          "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git",
@@ -422,7 +403,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/liblouis/src": {
          "url": "https://chromium.googlesource.com/external/liblouis-github.git",
-@@ -522,8 +527,8 @@
+@@ -1349,8 +1354,8 @@
        },
        "src/third_party/libsrtp": {
          "url": "https://chromium.googlesource.com/chromium/deps/libsrtp.git",
@@ -433,7 +414,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/libsync/src": {
          "url": "https://chromium.googlesource.com/aosp/platform/system/core/libsync.git",
-@@ -537,8 +542,8 @@
+@@ -1364,8 +1369,8 @@
        },
        "src/third_party/libvpx/source/libvpx": {
          "url": "https://chromium.googlesource.com/webm/libvpx.git",
@@ -444,7 +425,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/libwebm/source": {
          "url": "https://chromium.googlesource.com/webm/libwebm.git",
-@@ -552,8 +557,8 @@
+@@ -1379,8 +1384,8 @@
        },
        "src/third_party/libyuv": {
          "url": "https://chromium.googlesource.com/libyuv/libyuv.git",
@@ -455,7 +436,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/lss": {
          "url": "https://chromium.googlesource.com/linux-syscall-support.git",
-@@ -587,8 +592,8 @@
+@@ -1414,8 +1419,8 @@
        },
        "src/third_party/openscreen/src": {
          "url": "https://chromium.googlesource.com/openscreen",
@@ -466,7 +447,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/openscreen/src/buildtools": {
          "url": "https://chromium.googlesource.com/chromium/src/buildtools",
-@@ -602,13 +607,13 @@
+@@ -1429,13 +1434,13 @@
        },
        "src/third_party/pdfium": {
          "url": "https://pdfium.googlesource.com/pdfium.git",
@@ -484,7 +465,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/protobuf-javascript/src": {
          "url": "https://chromium.googlesource.com/external/github.com/protocolbuffers/protobuf-javascript",
-@@ -642,18 +647,18 @@
+@@ -1469,18 +1474,18 @@
        },
        "src/third_party/ruy/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/ruy.git",
@@ -509,7 +490,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/smhasher/src": {
          "url": "https://chromium.googlesource.com/external/smhasher.git",
-@@ -667,13 +672,13 @@
+@@ -1494,13 +1499,13 @@
        },
        "src/third_party/sqlite/src": {
          "url": "https://chromium.googlesource.com/chromium/deps/sqlite.git",
@@ -527,7 +508,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/text-fragments-polyfill/src": {
          "url": "https://chromium.googlesource.com/external/github.com/GoogleChromeLabs/text-fragments-polyfill.git",
-@@ -682,23 +687,23 @@
+@@ -1509,23 +1514,23 @@
        },
        "src/third_party/tflite/src": {
          "url": "https://chromium.googlesource.com/external/github.com/tensorflow/tensorflow.git",
@@ -559,7 +540,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/spirv-cross/src": {
          "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Cross",
-@@ -707,38 +712,38 @@
+@@ -1534,38 +1539,38 @@
        },
        "src/third_party/spirv-headers/src": {
          "url": "https://chromium.googlesource.com/external/github.com/KhronosGroup/SPIRV-Headers",
@@ -612,7 +593,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/vulkan_memory_allocator": {
          "url": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git",
-@@ -772,23 +777,23 @@
+@@ -1599,23 +1604,23 @@
        },
        "src/third_party/webgl/src": {
          "url": "https://chromium.googlesource.com/external/khronosgroup/webgl.git",
@@ -644,7 +625,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/wuffs/src": {
          "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
-@@ -807,8 +812,8 @@
+@@ -1634,8 +1639,8 @@
        },
        "src/third_party/xnnpack/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/XNNPACK.git",
@@ -655,7 +636,7 @@ index 9fa56bb1fd20..97492ef2fe79 100644
        },
        "src/third_party/zstd/src": {
          "url": "https://chromium.googlesource.com/external/github.com/facebook/zstd.git",
-@@ -817,8 +822,8 @@
+@@ -1644,8 +1649,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
@@ -665,23 +646,4 @@ index 9fa56bb1fd20..97492ef2fe79 100644
 +        "hash": "sha256-PKaDXkDkdUVBlcXRmlfWjd5tqvLTCywhC7KdP/xp5NM="
        }
      }
-   },
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-147-llvm-22.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-147-llvm-22.patch
-new file mode 100644
-index 000000000000..1d79abd77e10
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-147-llvm-22.patch
-@@ -0,0 +1,13 @@
-+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-+index c092446fa0715351f72913fd449c8dddb855a10f..83670b496575a85ecb02a4671c0287fd0e052c5a 100644
-+--- a/build/config/compiler/BUILD.gn
-++++ b/build/config/compiler/BUILD.gn
-+@@ -616,7 +616,7 @@ config("compiler") {
-+     # The performance improvement does not seem worth the risk. See
-+     # https://crbug.com/484082200 for background and https://crrev.com/c/7593035
-+     # for discussion.
-+-    if (!is_wasm) {
-++    if (false) {
-+       cflags += [ "-fno-lifetime-dse" ]
-+     }
-+ 
+   }
