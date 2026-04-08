@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-yubikey: 0.5.0-unstable-2024-11-02 -> 0.5.1
-Date: Wed, 08 Apr 2026 18:33:32 +0000
-Message-ID: <508013.merged.1775673212@nixpkgs.nixlore.dev>
-In-Reply-To: <508013@nixpkgs.nixlore.dev>
-References: <508013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.3 -> 0.11.4
+Date: Wed, 08 Apr 2026 18:36:02 +0000
+Message-ID: <508002.merged.1775673362@nixpkgs.nixlore.dev>
+In-Reply-To: <508002@nixpkgs.nixlore.dev>
+References: <508002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508013
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508002
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c682de245ff1cec15f13ccd432f7d2515f84996.
+Merged into master as 2b93ef142b00c78aa535176c1e65d940d6f772aa.
