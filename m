@@ -1,45 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?A_heap-based_buffer_overflow_vulnerability_exists_in_the_HuffTa?= =?utf-8?q?ble::initval_functionality_=E2=80=A6?=
-Date: Wed, 08 Apr 2026 12:21:00 +0000
-Message-ID: <507900@nixpkgs.nixlore.dev>
+Subject: Papra has a Blind Server-Side Request Forgery (SSRF) via Webhook URL
+Date: Wed, 08 Apr 2026 12:21:02 +0000
+Message-ID: <507901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507901
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-20911](https://nvd.nist.gov/vuln/detail/CVE-2026-20911)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0980)
+- [CVE-2026-35461](https://nvd.nist.gov/vuln/detail/CVE-2026-35461)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0981)
+- affected package maintainers: cc @wariuccio
 
 ## Description
 
-A heap-based buffer overflow vulnerability exists in the HuffTable::initval functionality of LibRaw Commit 0b56545 and Commit d20315b. A specially crafted malicious file can lead to a heap buffer overflow. An attacker can provide a malicious file to trigger this vulnerability.
+Papra is a minimalistic document management and archiving platform. Prior to 26.4.0, the Papra webhook system allows authenticated users to register arbitrary URLs as webhook endpoints with no validation of the destination address. The server makes outbound HTTP POST requests to registered URLs, including localhost, internal network ranges, and cloud provider metadata endpoints, on every document event. This vulnerability is fixed in 26.4.0.
 
 ## References
 
-- [https://talosintelligence.com/vulnerability_reports/TALOS-2026-2330](https://talosintelligence.com/vulnerability_reports/TALOS-2026-2330)
-- https://www.talosintelligence.com/vulnerability_reports/TALOS-2026-2330
+- [https://github.com/papra-hq/papra/security/advisories/GHSA-cjw7-qg95-58mq](https://github.com/papra-hq/papra/security/advisories/GHSA-cjw7-qg95-58mq) (`x_refsource_CONFIRM`)
 
-**9.8 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+**5.0 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `libraw` (0.21.4@nixos-25.11, 0.21.5b@nixos-unstable)
-
-## Additional comment
-```
-Upstream patch: https://github.com/LibRaw/LibRaw/commit/a6734e867b19d75367c05f872ac26322464e3995
-```
+- `papra`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507900
+GitHub: https://github.com/NixOS/nixpkgs/issues/507901
