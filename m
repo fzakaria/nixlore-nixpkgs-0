@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] check-meta.nix: Stop suggesting invalid possible CPE values
-Date: Wed, 08 Apr 2026 20:27:56 +0000
-Message-ID: <508061.patch.a353d89292ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] doc/meta: Drop incorrect `cpePatchVersionInUpdateWithVendor`
+Date: Wed, 08 Apr 2026 20:27:57 +0000
+Message-ID: <508061.patch.95584fa133c3@nixpkgs.nixlore.dev>
 In-Reply-To: <508061@nixpkgs.nixlore.dev>
 References: <508061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508061/commits/a353d89292eff8f07056ed37fb948812297b432d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508061/commits/95584fa133c347b887a6d0c9b45e43f5b8cc79e6
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,26 @@ See the previous commit for the explanation as to why this is an invalid
 value. See the follow-up commits for the complete removal of the
 helpers.
 ---
- pkgs/stdenv/generic/check-meta.nix | 2 --
- 1 file changed, 2 deletions(-)
+ doc/stdenv/meta.chapter.md | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 79f1bf5f1d09..fbf72005f92d 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -39,7 +39,6 @@ let
-   inherit (lib.meta)
-     availableOn
-     cpeFullVersionWithVendor
--    tryCPEPatchVersionInUpdateWithVendor
-     ;
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 3eb2b5e23772..1fac5244af66 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -317,14 +317,13 @@ It is up to the package author to make sure all parts are correct and match expe
+ Following functions help with filling out `version` and `update` fields:
  
-   inherit (lib.generators)
-@@ -491,7 +490,6 @@ let
-       success = true;
-       value = cpeFullVersionWithVendor vendor version;
-     })
--    tryCPEPatchVersionInUpdateWithVendor
-   ];
+ * [`lib.meta.cpeFullVersionWithVendor`](#function-library-lib.meta.cpeFullVersionWithVendor)
+-* [`lib.meta.cpePatchVersionInUpdateWithVendor`](#function-library-lib.meta.cpePatchVersionInUpdateWithVendor)
  
-   # The meta attribute is passed in the resulting attribute set,
+ For many packages to make CPE available it should be enough to specify only:
+ 
+ ```nix
+ {
+   # ...
+-  meta.identifiers.cpeParts = lib.meta.cpePatchVersionInUpdateWithVendor vendor version;
++  meta.identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor vendor version;
+ }
+ ```
+ 
