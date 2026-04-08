@@ -1,27 +1,26 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogcli: 0.11.0 -> 0.12.0
-Date: Wed, 08 Apr 2026 13:46:54 +0000
-Message-ID: <506056.rc3051762065@nixpkgs.nixlore.dev>
-In-Reply-To: <506056.rc3051747609@nixpkgs.nixlore.dev>
-References: <506056@nixpkgs.nixlore.dev> <506056.rc3051747609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
+Date: Wed, 08 Apr 2026 13:49:16 +0000
+Message-ID: <506489.rc3051776622@nixpkgs.nixlore.dev>
+In-Reply-To: <506489@nixpkgs.nixlore.dev>
+References: <506489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506056#discussion_r3051762065
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#discussion_r3051776622
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gogcli/package.nix b/pkgs/by-name/go/gogcli/package.nix
-> @@ -7,25 +7,28 @@
-> [...]
-> -  vendorHash = "sha256-WGRlv3UsK3SVBQySD7uZ8+FiRl03p0rzjBm9Se1iITs=";
-> +  vendorHash = "sha256-8RKzJq4nlg7ljPw+9mtiv0is6MeVtkMEiM2UUdKPP3U=";
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -2243,6 +2243,14 @@ builtins.intersectAttrs super {
+>          }
+>        );
 >  
->    subPackages = [ "cmd/gog" ];
->  
-> +  # Committer date of tag v${version} (fixed per release for reproducible builds; update when bumping).
-> +  gitCommitDate = "2026-03-09T05:52:34Z";
-> +
+> +  duckdb-ffi = overrideCabal (drv: {
+> +    librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.duckdb ];
+> +    configureFlags = (drv.configureFlags or [ ]) ++ [
+> +      "--extra-include-dirs=${lib.getDev pkgs.duckdb}/include"
+> +      "--extra-lib-dirs=${pkgs.duckdb}/lib"
 
-This is because r-ryantm does not know how to update those, and if the date is only cosmetic (like just showing in --version), using a placeholder is perfectly fine.
+I doubt these flags are actually necessary.
