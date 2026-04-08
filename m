@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 0.9.9 -> 0.9.11
-Date: Wed, 08 Apr 2026 22:58:33 +0000
-Message-ID: <507824.merged.1775689113@nixpkgs.nixlore.dev>
-In-Reply-To: <507824@nixpkgs.nixlore.dev>
-References: <507824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqtt-randompub: 0.4.0 -> 0.5.1
+Date: Wed, 08 Apr 2026 22:59:07 +0000
+Message-ID: <508036.merged.1775689147@nixpkgs.nixlore.dev>
+In-Reply-To: <508036@nixpkgs.nixlore.dev>
+References: <508036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507824
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce6d053e2b0828f9e81336077d7cd3408b97151.
+Merged into master as 14aaf26fa0981b40cf55f13a4d9c60e04dba96c5.
