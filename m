@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.71 -> 3.1.72
-Date: Wed, 08 Apr 2026 20:41:50 +0000
-Message-ID: <507846.merged.1775680910@nixpkgs.nixlore.dev>
-In-Reply-To: <507846@nixpkgs.nixlore.dev>
-References: <507846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] python3Packages.mypy-boto3-*: updates
+Date: Wed, 08 Apr 2026 20:42:25 +0000
+Message-ID: <507847.merged.1775680945@nixpkgs.nixlore.dev>
+In-Reply-To: <507847@nixpkgs.nixlore.dev>
+References: <507847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507847
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d473e94127c6ec2470b99d812edec6fc77da2573.
+Merged into master as bdac461add72212e2831b61278db082742de811c.
