@@ -1,15 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-fortran: 9.2.1 -> 9.3.0
-Date: Wed, 08 Apr 2026 12:31:59 +0000
-Message-ID: <507814.c4206240089@nixpkgs.nixlore.dev>
-In-Reply-To: <507814@nixpkgs.nixlore.dev>
-References: <507814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 2.6.3 -> 2.7.2
+Date: Wed, 08 Apr 2026 12:32:48 +0000
+Message-ID: <507772.r4075082776@nixpkgs.nixlore.dev>
+In-Reply-To: <507772@nixpkgs.nixlore.dev>
+References: <507772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507814#issuecomment-4206240089
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507772#pullrequestreview-4075082776
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
