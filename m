@@ -1,30 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: File Browser has a Command Injection via Hook Runner
-Date: Wed, 08 Apr 2026 12:20:52 +0000
-Message-ID: <507895@nixpkgs.nixlore.dev>
+Subject: pyLoad has an Incomplete Tar Path Traversal Fix in UnTar._safe_extractall via os.path.commonprefix Bypass
+Date: Wed, 08 Apr 2026 12:20:54 +0000
+Message-ID: <507896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507896
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35585](https://nvd.nist.gov/vuln/detail/CVE-2026-35585)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0975)
-- affected package maintainers: cc @HritwikSinghal
+- [CVE-2026-35592](https://nvd.nist.gov/vuln/detail/CVE-2026-35592)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0976)
+- affected package maintainers: cc @ruby0b
 
 ## Description
 
-File Browser is a file managing interface for uploading, deleting, previewing, renaming, and editing files within a specified directory. From 2.0.0 through 2.63.1, the hook system in File Browser — which executes administrator-defined shell commands on file events such as upload, rename, and delete — is vulnerable to OS command injection. Variable substitution for values like $FILE and $USERNAME is performed via os.Expand without sanitization. An attacker with file write permission can craft a malicious filename containing shell metacharacters, causing the server to execute arbitrary OS commands when the hook fires. This results in Remote Code Execution (RCE). This feature has been disabled by default for all installations from v2.33.8 onwards, including for existent installations.
+pyLoad is a free and open-source download manager written in Python. Prior to 0.5.0b3.dev97, the _safe_extractall() function in src/pyload/plugins/extractors/UnTar.py uses os.path.commonprefix() for its path traversal check, which performs character-level string comparison rather than path-level comparison. This allows a specially crafted tar archive to write files outside the intended extraction directory. The correct function os.path.commonpath() was added to the codebase in the CVE-2026-32808 fix (commit 5f4f0fa) but was never applied to _safe_extractall(), making this an incomplete fix. This vulnerability is fixed in 0.5.0b3.dev97.
 
 ## References
 
-- [https://github.com/filebrowser/filebrowser/security/advisories/GHSA-jvpw-637p-h3pw](https://github.com/filebrowser/filebrowser/security/advisories/GHSA-jvpw-637p-h3pw) (`x_refsource_CONFIRM`)
-- [https://github.com/filebrowser/filebrowser/issues/5199](https://github.com/filebrowser/filebrowser/issues/5199) (`x_refsource_MISC`)
+- [https://github.com/pyload/pyload/security/advisories/GHSA-mvwx-582f-56r7](https://github.com/pyload/pyload/security/advisories/GHSA-mvwx-582f-56r7) (`x_refsource_CONFIRM`)
+
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `filebrowser` (2.61.2@nixos-25.11, 2.61.2@nixos-unstable)
+- `pyload-ng` (0.5.0b3.dev88@nixos-25.11, 0.5.0b3.dev88@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507895
+GitHub: https://github.com/NixOS/nixpkgs/issues/507896
