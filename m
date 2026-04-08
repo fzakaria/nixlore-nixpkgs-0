@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.31.1 -> 0.31.2
-Date: Wed, 08 Apr 2026 20:30:00 +0000
-Message-ID: <507951.merged.1775680200@nixpkgs.nixlore.dev>
-In-Reply-To: <507951@nixpkgs.nixlore.dev>
-References: <507951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shtab: use finalAttrs
+Date: Wed, 08 Apr 2026 20:30:50 +0000
+Message-ID: <507958.merged.1775680250@nixpkgs.nixlore.dev>
+In-Reply-To: <507958@nixpkgs.nixlore.dev>
+References: <507958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507951
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507958
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a999ef8da96da9164353f248d09e437f4066de.
+Merged into master as b60bade745760066c801742d1a379be553a26171.
