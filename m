@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero-gui: 0.18.4.5 -> 0.18.4.7; monero-cli: 0.18.4.5 -> 0.18.4.6
-Date: Wed, 08 Apr 2026 07:35:08 +0000
-Message-ID: <507083.c4204580725@nixpkgs.nixlore.dev>
-In-Reply-To: <507083@nixpkgs.nixlore.dev>
-References: <507083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jellyfin{,-web}: 10.11.7 -> 10.11.8
+Date: Wed, 08 Apr 2026 07:58:25 +0000
+Message-ID: <507426.r4073590683@nixpkgs.nixlore.dev>
+In-Reply-To: <507426@nixpkgs.nixlore.dev>
+References: <507426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507083#issuecomment-4204580725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507426#pullrequestreview-4073590683
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #507806
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
