@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
-Date: Wed, 08 Apr 2026 19:15:04 +0000
-Message-ID: <506489.c4208959627@nixpkgs.nixlore.dev>
-In-Reply-To: <506489@nixpkgs.nixlore.dev>
-References: <506489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
+Date: Wed, 08 Apr 2026 19:33:07 +0000
+Message-ID: <506172.c4209060705@nixpkgs.nixlore.dev>
+In-Reply-To: <506172@nixpkgs.nixlore.dev>
+References: <506172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4208959627
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4209060705
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if we merge the duckdb update into master we have it in haskell-updates a day later at the latest.
+Afaik, I've tried to build it via Nix, but the sound didn't come up. But let's wait the next stable release in Nix, I'll recheck again
