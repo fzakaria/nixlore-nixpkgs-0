@@ -1,27 +1,15 @@
-From: "vaisriv" <vaisriv@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.signalrcore: init at 1.0.2
-Date: Wed, 08 Apr 2026 18:55:12 +0000
-Message-ID: <507764.rc3053526349@nixpkgs.nixlore.dev>
-In-Reply-To: <507764.rc3053460157@nixpkgs.nixlore.dev>
-References: <507764@nixpkgs.nixlore.dev> <507764.rc3053460157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] casacpp, libsakura, python3Packages.{casaconfig,casatools,casatasks}: init; casacore: update build inputs
+Date: Wed, 08 Apr 2026 18:58:41 +0000
+Message-ID: <507670.c4208840067@nixpkgs.nixlore.dev>
+In-Reply-To: <507670@nixpkgs.nixlore.dev>
+References: <507670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507764#discussion_r3053526349
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670#issuecomment-4208840067
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/signalrcore/default.nix b/pkgs/development/python-modules/signalrcore/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    "test/integration/streamming/*"
-> +    "test/integration/trace_test.py"
-> +    "test/integration/transport_test.py"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "signalrcore" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-why are we removing the update script? is it because this package is being used as a pinned dependency for the fastf1 package?
+@BirdeeHub thanks for the review! I replaced the last `rec` and also added a few comments according to the contribution guide to explain the patches and turning off tests
