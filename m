@@ -1,19 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeefPlugins.statusnotifier: 1.6 -> 1.7
-Date: Wed, 08 Apr 2026 09:30:40 +0000
-Message-ID: <507375.r4074147551@nixpkgs.nixlore.dev>
-In-Reply-To: <507375@nixpkgs.nixlore.dev>
-References: <507375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-openai: 0.7.2 -> 0.7.5
+Date: Wed, 08 Apr 2026 10:06:42 +0000
+Message-ID: <507344.merged.1775642802@nixpkgs.nixlore.dev>
+In-Reply-To: <507344@nixpkgs.nixlore.dev>
+References: <507344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507375#pullrequestreview-4074147551
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-New version works fine.
-
-Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
+Merged into master as d2e6096de744d2b3ad673d365c6b9da1a6fdc775.
