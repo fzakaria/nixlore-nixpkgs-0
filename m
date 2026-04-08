@@ -1,21 +1,58 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] util-linux: 2.41.3 -> 2.41.4
-Date: Wed, 08 Apr 2026 01:48:18 +0000
-Message-ID: <507199.r4072342030@nixpkgs.nixlore.dev>
-In-Reply-To: <507199@nixpkgs.nixlore.dev>
-References: <507199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
+Date: Wed, 08 Apr 2026 01:58:40 +0000
+Message-ID: <507407.c4203302112@nixpkgs.nixlore.dev>
+In-Reply-To: <507407@nixpkgs.nixlore.dev>
+References: <507407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507199#pullrequestreview-4072342030
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4203302112
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I am just going to approve this based on a successful build seperately. Running the test takes too long on my nixos machine... 😆 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-UPDATE: the test didn't build due to mbedtls, I can't seem due to a cmake issue.
+Command: `nixpkgs-review pr 507407`
+Commit: `ef4784154009cff3299d7babb88507485cc65ae8`
 
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- gccrs
+- gccrs.info
+- gccrs.man
+- gccrs14
+- gccrs14.info
+- gccrs14.man
+- gcobol
+- gcobol.info
+- gcobol.man
+- gcobol15
+- gcobol15.info
+- gcobol15.man
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- gccrs
+- gccrs.info
+- gccrs.man
+- gccrs14
+- gccrs14.info
+- gccrs14.man
+- gcobol
+- gcobol.info
+- gcobol.man
+- gcobol15
+- gcobol15.info
+- gcobol15.man
+- nixpkgs-manual
