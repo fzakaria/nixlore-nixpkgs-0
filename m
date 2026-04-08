@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyvest: 5.4.0 -> 5.4.1
-Date: Wed, 08 Apr 2026 23:24:37 +0000
-Message-ID: <508109.patch.05889e872510@nixpkgs.nixlore.dev>
-In-Reply-To: <508109@nixpkgs.nixlore.dev>
-References: <508109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylua: 2.4.0 -> 2.4.1
+Date: Wed, 08 Apr 2026 23:25:51 +0000
+Message-ID: <508099.c4210379024@nixpkgs.nixlore.dev>
+In-Reply-To: <508099@nixpkgs.nixlore.dev>
+References: <508099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508109/commits/05889e872510746343c47c333f661b87abba3a8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508099#issuecomment-4210379024
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cyvest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@figsoda wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cyvest/default.nix b/pkgs/development/python-modules/cyvest/default.nix
-index fd739f0700cc..148ee24377fc 100644
---- a/pkgs/development/python-modules/cyvest/default.nix
-+++ b/pkgs/development/python-modules/cyvest/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyvest";
--  version = "5.4.0";
-+  version = "5.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PakitoSec";
-     repo = "cyvest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ap4QsUw+WX6bFF4ggbt9h2U7qXUgYRi8XNB1k17vJsM=";
-+    hash = "sha256-FEi/0pWUHFE1ZwDtKt6u2MPFAUeiOqA8LYfoqDu3vzI=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: figsoda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: figsoda is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
