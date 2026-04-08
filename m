@@ -1,48 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.4.0 -> 0.4.1
-Date: Wed, 08 Apr 2026 16:59:28 +0000
-Message-ID: <507999.c4207992844@nixpkgs.nixlore.dev>
-In-Reply-To: <507999@nixpkgs.nixlore.dev>
-References: <507999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.11.3 -> 0.11.4
+Date: Wed, 08 Apr 2026 17:00:17 +0000
+Message-ID: <508002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507999#issuecomment-4207992844
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508002
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release: https://github.com/astral-sh/uv/releases/tag/0.11.4
+Diff: https://github.com/astral-sh/uv/compare/0.11.3...0.11.4
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 507999`
-Commit: `c422f2430c194a2fdcf7737e7db78088278cf56b`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
+GitHub: https://github.com/NixOS/nixpkgs/pull/508002
+base-commit: 2d4672af3da4241781d1e8f1483619450fa6155f
