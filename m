@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: add extraPackages to extend XDG_DATA_DIRS
-Date: Wed, 08 Apr 2026 18:05:42 +0000
-Message-ID: <507768.c4208402193@nixpkgs.nixlore.dev>
-In-Reply-To: <507768@nixpkgs.nixlore.dev>
-References: <507768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-cherry-pick: init at 1.2.0
+Date: Wed, 08 Apr 2026 18:05:46 +0000
+Message-ID: <508019.c4208402536@nixpkgs.nixlore.dev>
+In-Reply-To: <508019@nixpkgs.nixlore.dev>
+References: <508019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507768#issuecomment-4208402193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508019#issuecomment-4208402536
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-507768-to-release-25.11 origin/release-25.11
-cd .worktree/backport-507768-to-release-25.11
-git switch --create backport-507768-to-release-25.11
-git cherry-pick -x b0ae5a671eb0d14a288fde12137fc70a823397be
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508019`
+Commit: `a4a2d20aa1ab1721d9f2933a935787b8e74e2309`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gh-cherry-pick
+- gh-cherry-pick.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gh-cherry-pick
+- gh-cherry-pick.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gh-cherry-pick
+- gh-cherry-pick.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gh-cherry-pick
+- gh-cherry-pick.dist
