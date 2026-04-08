@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Wed, 08 Apr 2026 05:46:27 +0000
-Message-ID: <506150.rc3049410264@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 05:47:10 +0000
+Message-ID: <506150.rc3049412206@nixpkgs.nixlore.dev>
 In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3049410264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3049412206
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +15,33 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
 > @@ -0,0 +1,71 @@
 > [...]
-> +
-> +    src =
-> +      let
-> +        source = supported_platforms.${stdenvNoCC.hostPlatform.system};
-> +      in
-> +      fetchurl {
-> +        url = "https://ssd.mathworks.com/supportfiles/downloads/mpm/${finalPackage.version}/${source.mathworks_platform}/mpm";
-> +        inherit (source) hash;
+> +      }
+> +    else
+> +      deriv;
+> +in
+> +finalPackage.overrideAttrs {
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +}
 
 ```suggestion
-
-let
-  source =
-    {
-      "aarch64-darwin" = {
-        platform = "maca64";
-        hash = "sha256-ESqG7cmVvWfilKN/pM/f6bxPv5Vs8wJ5p2Ne8DD4dI8=";
-      };
-      "x86_64-linux" = {
-        platform = "glnxa64";
-        hash = "sha256-lsCa2xT0mXUGunNcs2PsE04ItOOybxlQhmNuKa/qs6M=";
-      };
+  });
+in
+(
+  if stdenvNoCC.hostPlatform.isLinux && build_as_for_nixos then
+    buildFHSEnv {
+      inherit (deriv) pname version meta;
+      targetPkgs = pkgs: [
+        pam
+        zlib
+      ];
+      runScript = lib.getExe deriv;
     }
-    .${stdenvNoCC.hostPlatform.system};
-
-  deriv = stdenvNoCC.mkDerivation (finalAttrs: {
-    pname = "mpm";
-    version = "2026.3";
-
-    src = fetchurl {
-      url = "https://ssd.mathworks.com/supportfiles/downloads/mpm/${finalAttrs.version}/${source.platform}/mpm";
-      inherit (source) hash;
-
+  else
+    deriv
+).overrideAttrs
+  {
+    doInstallCheck = true;
+    nativeInstallCheckInputs = [ versionCheckHook ];
+  }
 ```
