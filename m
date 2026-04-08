@@ -1,48 +1,56 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "Saad Nadeem" <saadndm.sn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-jump: init at 0-unstable-2026-04-08
-Date: Wed, 08 Apr 2026 19:54:09 +0000
-Message-ID: <508050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-jump: init at 0-unstable-2026-04-08
+Date: Wed, 08 Apr 2026 19:54:10 +0000
+Message-ID: <508050.patch.12be73268caa@nixpkgs.nixlore.dev>
+In-Reply-To: <508050@nixpkgs.nixlore.dev>
+References: <508050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508050/commits/12be73268caacd2e3bf9d7eac3ebcbba24cf604b
 X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added [nvim-jump](https://github.com/yorickpeterse/nvim-jump): A jump plugin similar to [pounce](https://github.com/rlane/pounce.nvim) and [flash](https://github.com/folke/flash.nvim), but with a severely reduced feature set and as a result a tiny fraction of the code (less than 200 lines of code).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/yorickpeterse/nvim-jump
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508050
-base-commit: 462690918a2adcbaad82caa82d8c301e4d47888a
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 17b58b91c787..3859c50b4e73 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11640,6 +11640,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nvim-jump = buildVimPlugin {
++    pname = "nvim-jump";
++    version = "0-unstable-2026-04-08";
++    src = fetchFromGitHub {
++      owner = "yorickpeterse";
++      repo = "nvim-jump";
++      rev = "79c91e5860b856c66187107d8d3c8d0950261f2c";
++      hash = "sha256-P6PU3nFc02i52mzJUDG136z1YD3DXU0UFqtunmgUhuc=";
++    };
++    meta.homepage = "https://github.com/yorickpeterse/nvim-jump/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nvim-k8s-crd = buildVimPlugin {
+     pname = "nvim-k8s-crd";
+     version = "0-unstable-2026-02-16";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e9c859169953..417b027b2b73 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -894,6 +894,7 @@ https://github.com/nvim-java/nvim-java-refactor/,HEAD,
+ https://github.com/nvim-java/nvim-java-test/,HEAD,
+ https://codeberg.org/mfussenegger/nvim-jdtls/,,
+ https://github.com/gennaro-tedesco/nvim-jqx/,,
++https://github.com/yorickpeterse/nvim-jump/,HEAD,
+ https://github.com/anasinnyk/nvim-k8s-crd/,HEAD,
+ https://github.com/ethanholz/nvim-lastplace/,HEAD,
+ https://github.com/kosayoda/nvim-lightbulb/,,
