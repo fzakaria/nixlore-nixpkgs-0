@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavelog: 2.4 -> 2.4.2
-Date: Wed, 08 Apr 2026 17:24:50 +0000
-Message-ID: <508009.patch.1fbb89002ab0@nixpkgs.nixlore.dev>
-In-Reply-To: <508009@nixpkgs.nixlore.dev>
-References: <508009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.reactivex: support python 3.14
+Date: Wed, 08 Apr 2026 17:25:50 +0000
+Message-ID: <508007.c4208144705@nixpkgs.nixlore.dev>
+In-Reply-To: <508007@nixpkgs.nixlore.dev>
+References: <508007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508009/commits/1fbb89002ab09ee2277f0c6fd2ce9304b9ac098e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508007#issuecomment-4208144705
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wavelog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
-index 964d42178027..1ddda41c5c86 100644
---- a/pkgs/by-name/wa/wavelog/package.nix
-+++ b/pkgs/by-name/wa/wavelog/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wavelog";
--  version = "2.4";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "wavelog";
-     repo = "wavelog";
-     tag = finalAttrs.version;
--    hash = "sha256-ELCLVZ0CiXcefxDKpE3AODDzDCgnljXY/ooy0U+ut54=";
-+    hash = "sha256-qEGqAPRDXxO33CUfoIG1PjigEDhhCRTAvilrKZ1bvfI=";
-   };
- 
-   installPhase = ''
+FWIW it looks like this was merged a few days after 4.10 was released and a few days before [https://github.com/ReactiveX/RxPY/releases/tag/v5.0.0a1](v5.0.0a1) (which mentions 314 in its release notes) and a fixup [https://github.com/ReactiveX/RxPY/releases/tag/v5.0.0a2](v5.0.0a2) later the same day . I suppose a patch is preferable to the alpha.
