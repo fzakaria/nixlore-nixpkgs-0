@@ -1,72 +1,43 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] batman-adv: 2026.0 -> 2026.1
-Date: Wed, 08 Apr 2026 19:27:18 +0000
-Message-ID: <508040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] batman-adv: 2026.0 -> 2026.1
+Date: Wed, 08 Apr 2026 19:27:19 +0000
+Message-ID: <508040.patch.f14229196519@nixpkgs.nixlore.dev>
+In-Reply-To: <508040@nixpkgs.nixlore.dev>
+References: <508040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508040/commits/f1422919651904ea83ab3299307b5c306498394c
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-### batman-adv
-
-  - support latest kernels (5.10 - 7.1)
-  - coding style cleanups and refactoring
-  - bugs squashed:
-    - reject oversized global TT response buffers
-    - avoid OGM aggregation when skb tailroom is insufficient
-    - prevent freed backbones when dumping BLA claims
-
-### batctl
-
-  - coding style cleanups and refactoring
-  - bugs squashed:
-    - tcpdump: Fix printing of usecs
-    - fix tbl preprocessing of manpage
-
-### alfred
-
- - coding style cleanups and refactoring
- - bugs squashed:
-   - fix printing of timespec
-
 Changelog: https://www.open-mesh.org/news/127
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508040
-base-commit: 8f443eb47dcb13c90c648fe8f8efd5718452a23b
+ pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
+index 606d6fea7846..e12da2673ae4 100644
+--- a/pkgs/os-specific/linux/batman-adv/version.nix
++++ b/pkgs/os-specific/linux/batman-adv/version.nix
+@@ -1,14 +1,14 @@
+ {
+-  version = "2026.0";
++  version = "2026.1";
+ 
+   # To get these, run:
+   #
+   # ```
+-  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.0/$tool-2026.0.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
++  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.1/$tool-2026.1.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
+   # ```
+   sha256 = {
+-    alfred = "sha256-35EVL+Mftjd6JM6TEwRFlzUQRpr5N35MycX10l4451E=";
+-    batctl = "sha256-tLcNrmIBBuRe492x9RL2kHVpKxI0PQUhJnQDyyEqSiY=";
+-    batman-adv = "sha256-lGHWE8T4OgojOp9wBq1tFed514nEm9NePMCNfiiG/Ko=";
++    alfred = "sha256-Rd+8uKfLuq7j4SYHpGYB3YbOUiUHJTXptJ2kC78CtIk=";
++    batctl = "sha256-hEQWhsHUTtV6Vg8qC+n4brksMQ8iqqSgCTPrbIk2CHo=";
++    batman-adv = "sha256-ZIfdO0rQ+FUQ3tu6M1/nexuHfQ53OTxR3coHp0Ubj0U=";
+   };
+ }
