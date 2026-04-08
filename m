@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beans: add shell completions
-Date: Wed, 08 Apr 2026 13:23:13 +0000
-Message-ID: <506621.merged.1775654593@nixpkgs.nixlore.dev>
-In-Reply-To: <506621@nixpkgs.nixlore.dev>
-References: <506621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: restore removing precompiled files
+Date: Wed, 08 Apr 2026 13:25:57 +0000
+Message-ID: <506952.rc3051626594@nixpkgs.nixlore.dev>
+In-Reply-To: <506952.rc3037156856@nixpkgs.nixlore.dev>
+References: <506952@nixpkgs.nixlore.dev> <506952.rc3037156856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506621
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506952#discussion_r3051626594
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82052a5f04d3486bfc4e9dc87174568cce9f3ae.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -99,6 +99,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>  
+>    patches = [ ];
+>  
+> +  postPatch = ''
+
+There were examples of exploits that were intentionally put in binary distributions on github when source code didn't have them. It reduces the surface of potential attacks, since those assets contain executable code.
