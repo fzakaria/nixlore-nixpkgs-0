@@ -1,17 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: add missing test dependency
-Date: Wed, 08 Apr 2026 07:38:15 +0000
-Message-ID: <507796.r4073481490@nixpkgs.nixlore.dev>
-In-Reply-To: <507796@nixpkgs.nixlore.dev>
-References: <507796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdist: 2.0.2 -> 2.0.3
+Date: Wed, 08 Apr 2026 07:40:37 +0000
+Message-ID: <507601.rc3049853820@nixpkgs.nixlore.dev>
+In-Reply-To: <507601.rc3048025457@nixpkgs.nixlore.dev>
+References: <507601@nixpkgs.nixlore.dev> <507601.rc3048025457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507796#pullrequestreview-4073481490
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507601#discussion_r3049853820
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dn/dnsdist/package.nix b/pkgs/by-name/dn/dnsdist/package.nix
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Hi, 
+yes thank have miss that.
+Sorry, I was super tired, I thought it was my line too.
+
+Best Regards
