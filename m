@@ -1,15 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incomplete privilege drop for com.system76.CosmicGreeter.GetUserData
-Date: Wed, 08 Apr 2026 09:02:19 +0000
-Message-ID: <505332.closed.1775638939@nixpkgs.nixlore.dev>
-In-Reply-To: <505332@nixpkgs.nixlore.dev>
-References: <505332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-qs: 0.0.10 -> 0.0.12
+Date: Wed, 08 Apr 2026 09:48:10 +0000
+Message-ID: <505125.r4074244417@nixpkgs.nixlore.dev>
+In-Reply-To: <505125@nixpkgs.nixlore.dev>
+References: <505125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505332
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505125#pullrequestreview-4074244417
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The PR's base branch is set to `master`, but this PR causes 2941 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
