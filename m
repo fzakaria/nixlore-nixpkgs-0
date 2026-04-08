@@ -1,74 +1,80 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] elements: migrate to by-name
-Date: Wed, 08 Apr 2026 20:36:38 +0000
-Message-ID: <508064.patch.c16650203990@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] groestlcoin: migrate to by-name
+Date: Wed, 08 Apr 2026 20:36:39 +0000
+Message-ID: <508064.patch.741ef6d2489d@nixpkgs.nixlore.dev>
 In-Reply-To: <508064@nixpkgs.nixlore.dev>
 References: <508064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/c166502039902b5f4f149937b863a4a38c4d03a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/741ef6d2489dfae6bac06d2d47a52acc098b30e7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/elements/default.nix          | 115 ------------------
- pkgs/by-name/el/elements/package.nix          | 112 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |   7 +-
- 3 files changed, 113 insertions(+), 121 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/elements/default.nix
- create mode 100644 pkgs/by-name/el/elements/package.nix
+ .../blockchains/groestlcoin/default.nix       | 137 ------------------
+ pkgs/by-name/gr/groestlcoin/package.nix       | 136 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   9 +-
+ 3 files changed, 138 insertions(+), 144 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/groestlcoin/default.nix
+ create mode 100644 pkgs/by-name/gr/groestlcoin/package.nix
 
-diff --git a/pkgs/applications/blockchains/elements/default.nix b/pkgs/applications/blockchains/elements/default.nix
+diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
 deleted file mode 100644
-index daa9ccd0e04a..000000000000
---- a/pkgs/applications/blockchains/elements/default.nix
+index 6a0f4fd9ef14..000000000000
+--- a/pkgs/applications/blockchains/groestlcoin/default.nix
 +++ /dev/null
-@@ -1,115 +0,0 @@
+@@ -1,137 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  fetchurl,
 -  fetchFromGitHub,
--  fetchpatch2,
--  autoreconfHook,
+-  cmake,
 -  pkg-config,
--  util-linux,
--  hexdump,
+-  installShellFiles,
 -  autoSignDarwinBinariesHook,
 -  wrapQtAppsHook ? null,
 -  boost,
 -  libevent,
--  miniupnpc,
 -  zeromq,
 -  zlib,
--  db48,
+-  db53,
 -  sqlite,
 -  qrencode,
+-  libsystemtap,
 -  qtbase ? null,
 -  qttools ? null,
 -  python3,
--  withGui,
+-  versionCheckHook,
+-  withGui ? false,
 -  withWallet ? true,
 -}:
 -
+-let
+-  desktop = fetchurl {
+-    # de45048 is the last commit when the debian/groestlcoin-qt.desktop file was changed
+-    url = "https://raw.githubusercontent.com/Groestlcoin/packaging/de4504844e47cf2c7604789650a5db4f3f7a48aa/debian/groestlcoin-qt.desktop";
+-    sha256 = "0mxwq4jvcip44a796iwz7n1ljkhl3a4p47z7qlsxcfxw3zmm0k0k";
+-  };
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = if withGui then "elements" else "elementsd";
--  version = "23.3.3";
+-  pname = if withGui then "groestlcoin" else "groestlcoind";
+-  version = "29.0";
 -
 -  src = fetchFromGitHub {
--    owner = "ElementsProject";
--    repo = "elements";
--    rev = "elements-${finalAttrs.version}";
--    sha256 = "sha256-u0/IVOr6ivN7SrM44NPNqs0yPBDqElD79pKcn+384B4=";
+-    owner = "Groestlcoin";
+-    repo = "groestlcoin";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "17b83jch717d91srw1yc93p8ndl894ld9gx916wyy6jis07px6xh";
 -  };
 -
 -  nativeBuildInputs = [
--    autoreconfHook
+-    cmake
 -    pkg-config
+-    installShellFiles
 -  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ hexdump ]
 -  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
 -    autoSignDarwinBinariesHook
 -  ]
@@ -77,12 +83,12 @@ index daa9ccd0e04a..000000000000
 -  buildInputs = [
 -    boost
 -    libevent
--    miniupnpc
 -    zeromq
 -    zlib
 -  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libsystemtap ]
 -  ++ lib.optionals withWallet [
--    db48
+-    db53
 -    sqlite
 -  ]
 -  ++ lib.optionals withGui [
@@ -91,102 +97,125 @@ index daa9ccd0e04a..000000000000
 -    qttools
 -  ];
 -
--  configureFlags = [
--    "--with-boost-libdir=${boost.out}/lib"
--    "--disable-bench"
--  ]
--  ++ lib.optionals (!finalAttrs.doCheck) [
--    "--disable-tests"
--    "--disable-gui-tests"
+-  postInstall = ''
+-      cd ..
+-      installShellCompletion --bash contrib/completions/bash/groestlcoin-cli.bash
+-      installShellCompletion --bash contrib/completions/bash/groestlcoind.bash
+-      installShellCompletion --bash contrib/completions/bash/groestlcoin-tx.bash
+-
+-    for file in contrib/completions/fish/groestlcoin-*.fish; do
+-      installShellCompletion --fish $file
+-    done
+-  ''
+-  + lib.optionalString withGui ''
+-    installShellCompletion --fish contrib/completions/fish/groestlcoin-qt.fish
+-
+-    install -Dm644 ${desktop} $out/share/applications/groestlcoin-qt.desktop
+-    substituteInPlace $out/share/applications/groestlcoin-qt.desktop --replace "Icon=groestlcoin128" "Icon=groestlcoin"
+-    install -Dm644 share/pixmaps/groestlcoin256.png $out/share/icons/hicolor/256x256/apps/groestlcoin.png
+-  '';
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_BENCH" false)
+-    (lib.cmakeBool "WITH_ZMQ" true)
+-    (lib.cmakeBool "WITH_USDT" stdenv.hostPlatform.isLinux)
 -  ]
 -  ++ lib.optionals (!withWallet) [
--    "--disable-wallet"
+-    (lib.cmakeBool "ENABLE_WALLET" false)
 -  ]
 -  ++ lib.optionals withGui [
--    "--with-gui=qt5"
--    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
--  ];
--
--  # fix "Killed: 9  test/test_bitcoin"
--  # https://github.com/NixOS/nixpkgs/issues/179474
--  hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
--    "fortify"
--    "stackprotector"
+-    (lib.cmakeBool "BUILD_GUI" true)
 -  ];
 -
 -  nativeCheckInputs = [ python3 ];
 -
--  doCheck = true;
--
 -  checkFlags = [
 -    "LC_ALL=en_US.UTF-8"
 -  ]
--  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Bitcoin's GUI.
+-  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
 -  # See also https://github.com/NixOS/nixpkgs/issues/24256
 -  ++ lib.optional withGui "QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}";
 -
 -  enableParallelBuilding = true;
 -
+-  __darwinAllowLocalNetworking = true;
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  versionCheckProgram = "${placeholder "out"}/bin/groestlcoin-cli";
+-  versionCheckProgramArg = "--version";
+-  doInstallCheck = true;
+-
 -  meta = {
--    description = "Open Source implementation of advanced blockchain features extending the Bitcoin protocol";
+-    description = "Peer-to-peer electronic cash system";
 -    longDescription = ''
--      The Elements blockchain platform is a collection of feature experiments and extensions to the
--      Bitcoin protocol. This platform enables anyone to build their own businesses or networks
--      pegged to Bitcoin as a sidechain or run as a standalone blockchain with arbitrary asset
--      tokens.
+-      Groestlcoin is a free open source peer-to-peer electronic cash system that is
+-      completely decentralized, without the need for a central server or trusted
+-      parties. Users hold the crypto keys to their own money and transact directly
+-      with each other, with the help of a P2P network to check for double-spending.
 -    '';
--    homepage = "https://www.github.com/ElementsProject/elements";
--    maintainers = with lib.maintainers; [ prusnak ];
+-    homepage = "https://groestlcoin.org/";
+-    downloadPage = "https://github.com/Groestlcoin/groestlcoin/releases/tag/v${finalAttrs.version}/";
+-    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/${finalAttrs.version}.0/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
+-    maintainers = with lib.maintainers; [ gruve-p ];
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/by-name/el/elements/package.nix b/pkgs/by-name/el/elements/package.nix
+diff --git a/pkgs/by-name/gr/groestlcoin/package.nix b/pkgs/by-name/gr/groestlcoin/package.nix
 new file mode 100644
-index 000000000000..2bdac00f7537
+index 000000000000..c5d4818514a8
 --- /dev/null
-+++ b/pkgs/by-name/el/elements/package.nix
-@@ -0,0 +1,112 @@
++++ b/pkgs/by-name/gr/groestlcoin/package.nix
+@@ -0,0 +1,136 @@
 +{
 +  lib,
 +  stdenv,
++  fetchurl,
 +  fetchFromGitHub,
-+  autoreconfHook,
++  cmake,
 +  pkg-config,
-+  util-linux,
-+  hexdump,
++  installShellFiles,
 +  darwin,
 +  boost,
 +  libevent,
-+  miniupnpc,
 +  zeromq,
 +  zlib,
-+  db48,
++  db53,
 +  sqlite,
 +  qrencode,
++  libsystemtap,
 +  qt5,
 +  python3,
++  versionCheckHook,
 +  withGui ? true,
 +  withWallet ? true,
 +}:
 +
++let
++  desktop = fetchurl {
++    # de45048 is the last commit when the debian/groestlcoin-qt.desktop file was changed
++    url = "https://raw.githubusercontent.com/Groestlcoin/packaging/de4504844e47cf2c7604789650a5db4f3f7a48aa/debian/groestlcoin-qt.desktop";
++    sha256 = "0mxwq4jvcip44a796iwz7n1ljkhl3a4p47z7qlsxcfxw3zmm0k0k";
++  };
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = if withGui then "elements" else "elementsd";
-+  version = "23.3.3";
++  pname = if withGui then "groestlcoin" else "groestlcoind";
++  version = "29.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "ElementsProject";
-+    repo = "elements";
-+    rev = "elements-${finalAttrs.version}";
-+    sha256 = "sha256-u0/IVOr6ivN7SrM44NPNqs0yPBDqElD79pKcn+384B4=";
++    owner = "Groestlcoin";
++    repo = "groestlcoin";
++    rev = "v${finalAttrs.version}";
++    sha256 = "17b83jch717d91srw1yc93p8ndl894ld9gx916wyy6jis07px6xh";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
++    cmake
 +    pkg-config
++    installShellFiles
 +  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ hexdump ]
 +  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
 +    darwin.autoSignDarwinBinariesHook
 +  ]
@@ -195,12 +224,12 @@ index 000000000000..2bdac00f7537
 +  buildInputs = [
 +    boost
 +    libevent
-+    miniupnpc
 +    zeromq
 +    zlib
 +  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libsystemtap ]
 +  ++ lib.optionals withWallet [
-+    db48
++    db53
 +    sqlite
 +  ]
 +  ++ lib.optionals withGui [
@@ -209,72 +238,90 @@ index 000000000000..2bdac00f7537
 +    qt5.qttools
 +  ];
 +
-+  configureFlags = [
-+    "--with-boost-libdir=${boost.out}/lib"
-+    "--disable-bench"
-+  ]
-+  ++ lib.optionals (!finalAttrs.doCheck) [
-+    "--disable-tests"
-+    "--disable-gui-tests"
++  postInstall = ''
++      cd ..
++      installShellCompletion --bash contrib/completions/bash/groestlcoin-cli.bash
++      installShellCompletion --bash contrib/completions/bash/groestlcoind.bash
++      installShellCompletion --bash contrib/completions/bash/groestlcoin-tx.bash
++
++    for file in contrib/completions/fish/groestlcoin-*.fish; do
++      installShellCompletion --fish $file
++    done
++  ''
++  + lib.optionalString withGui ''
++    installShellCompletion --fish contrib/completions/fish/groestlcoin-qt.fish
++
++    install -Dm644 ${desktop} $out/share/applications/groestlcoin-qt.desktop
++    substituteInPlace $out/share/applications/groestlcoin-qt.desktop --replace "Icon=groestlcoin128" "Icon=groestlcoin"
++    install -Dm644 share/pixmaps/groestlcoin256.png $out/share/icons/hicolor/256x256/apps/groestlcoin.png
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_BENCH" false)
++    (lib.cmakeBool "WITH_ZMQ" true)
++    (lib.cmakeBool "WITH_USDT" stdenv.hostPlatform.isLinux)
 +  ]
 +  ++ lib.optionals (!withWallet) [
-+    "--disable-wallet"
++    (lib.cmakeBool "ENABLE_WALLET" false)
 +  ]
 +  ++ lib.optionals withGui [
-+    "--with-gui=qt5"
-+    "--with-qt-bindir=${qt5.qtbase.dev}/bin:${qt5.qttools.dev}/bin"
-+  ];
-+
-+  # fix "Killed: 9  test/test_bitcoin"
-+  # https://github.com/NixOS/nixpkgs/issues/179474
-+  hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
-+    "fortify"
-+    "stackprotector"
++    (lib.cmakeBool "BUILD_GUI" true)
++    (lib.cmakeBool "WITH_QRENCODE" true) # Fixes the headless QR encode crash!
 +  ];
 +
 +  nativeCheckInputs = [ python3 ];
 +
-+  doCheck = true;
-+
 +  checkFlags = [
 +    "LC_ALL=en_US.UTF-8"
 +  ]
-+  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Bitcoin's GUI.
++  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
 +  # See also https://github.com/NixOS/nixpkgs/issues/24256
 +  ++ lib.optional withGui "QT_PLUGIN_PATH=${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}";
 +
 +  enableParallelBuilding = true;
 +
++  __darwinAllowLocalNetworking = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/groestlcoin-cli";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
 +  meta = {
-+    description = "Open Source implementation of advanced blockchain features extending the Bitcoin protocol";
++    description = "Peer-to-peer electronic cash system";
 +    longDescription = ''
-+      The Elements blockchain platform is a collection of feature experiments and extensions to the
-+      Bitcoin protocol. This platform enables anyone to build their own businesses or networks
-+      pegged to Bitcoin as a sidechain or run as a standalone blockchain with arbitrary asset
-+      tokens.
++      Groestlcoin is a free open source peer-to-peer electronic cash system that is
++      completely decentralized, without the need for a central server or trusted
++      parties. Users hold the crypto keys to their own money and transact directly
++      with each other, with the help of a P2P network to check for double-spending.
 +    '';
-+    homepage = "https://www.github.com/ElementsProject/elements";
-+    maintainers = with lib.maintainers; [ prusnak ];
++    homepage = "https://groestlcoin.org/";
++    downloadPage = "https://github.com/Groestlcoin/groestlcoin/releases/tag/v${finalAttrs.version}/";
++    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/${finalAttrs.version}.0/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
++    maintainers = with lib.maintainers; [ gruve-p ];
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b99f6b6a4de6..db44e9a216d5 100644
+index db44e9a216d5..5a9dbe8e2cd0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10453,13 +10453,8 @@ with pkgs;
-     withGui = false;
-   };
+@@ -10459,13 +10459,8 @@ with pkgs;
  
--  elements = libsForQt5.callPackage ../applications/blockchains/elements {
+   gridcoin-researchd = gridcoin-research.override { withGui = false; };
+ 
+-  groestlcoin = libsForQt5.callPackage ../applications/blockchains/groestlcoin {
 -    withGui = true;
 -    inherit (darwin) autoSignDarwinBinariesHook;
 -  };
--  elementsd = callPackage ../applications/blockchains/elements {
-+  elementsd = elements.override {
-     withGui = false;
+-
+-  groestlcoind = callPackage ../applications/blockchains/groestlcoin {
 -    inherit (darwin) autoSignDarwinBinariesHook;
++  groestlcoind = groestlcoin.override {
++    withGui = false;
    };
  
-   gridcoin-researchd = gridcoin-research.override { withGui = false; };
+   ledger-agent = with python3Packages; toPythonApplication ledger-agent;
