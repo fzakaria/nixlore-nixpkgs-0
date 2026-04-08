@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Wed, 08 Apr 2026 20:51:29 +0000
-Message-ID: <501943.rc3054101884@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3053704499@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3053704499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.python-ldap: fix build
+Date: Wed, 08 Apr 2026 22:31:01 +0000
+Message-ID: <501919.merged.1775687461@nixpkgs.nixlore.dev>
+In-Reply-To: <501919@nixpkgs.nixlore.dev>
+References: <501919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3054101884
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
-> @@ -88,25 +144,26 @@ in
-> [...]
-> -        ```
-> +        one service and one nodes by inserting them into the database manually, e.g.
-> +        by running the equivalent SQL for your database backend.
->  
->          {option}`${opt.singleNode.enable}` does this automatically when enabled
->        '';
->  
->        package = lib.mkPackageOption pkgs "syncstorage-rs" { };
-
-Preference to leave as is and use overrides in the module.
+Merged into master as 5f0cb4cbcfb535a4b63335c39c48c7985723e689.
