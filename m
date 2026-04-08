@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {,ungoogled-}chromium,chromedriver: 146.0.7680.177 -> 147.0.7727.55
+Subject: Re: [PATCH 0/1] cockpit: 359 -> 360
 Date: Wed, 08 Apr 2026 20:18:27 +0000
-Message-ID: <507977.c4209329431@nixpkgs.nixlore.dev>
-In-Reply-To: <507977@nixpkgs.nixlore.dev>
-References: <507977@nixpkgs.nixlore.dev>
+Message-ID: <508054.r4077990465@nixpkgs.nixlore.dev>
+In-Reply-To: <508054@nixpkgs.nixlore.dev>
+References: <508054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507977#issuecomment-4209329431
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508054#pullrequestreview-4077990465
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the archive tarballs download without issues for the last 2 or so hours. Let's hope it stays this way.
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
