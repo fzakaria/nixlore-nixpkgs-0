@@ -1,70 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal: 1.20.3 -> 1.20.4
-Date: Wed, 08 Apr 2026 16:15:13 +0000
-Message-ID: <507985.patch.ca08ede44d3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.3 -> 1.20.4
+Date: Wed, 08 Apr 2026 16:15:39 +0000
+Message-ID: <507985.c4207743205@nixpkgs.nixlore.dev>
 In-Reply-To: <507985@nixpkgs.nixlore.dev>
 References: <507985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507985/commits/ca08ede44d3e712d720448126aef3161191660de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507985#issuecomment-4207743205
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/xdg-desktop-portal/default.nix   | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 0adeef13b04f..31c4fa4a8685 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchFromGitLab,
-   flatpak,
-   fuse3,
-   bubblewrap,
-@@ -32,9 +33,19 @@
-   enableSystemd ? true,
- }:
- 
-+let
-+  # Update this revision when updating this package, found in https://github.com/flatpak/xdg-desktop-portal/blob/master/subprojects/libglnx.wrap
-+  libglnxSrc = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "libglnx";
-+    rev = "ccea836b799256420788c463a638ded0636b1632";
-+    hash = "sha256-H8Bg9QCSkt/aBOaHLyHYC2ei6OU7UpcLq8zLurkYOuA=";
-+  };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal";
--  version = "1.20.3";
-+  version = "1.20.4";
- 
-   outputs = [
-     "out"
-@@ -46,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "flatpak";
-     repo = "xdg-desktop-portal";
-     tag = finalAttrs.version;
--    hash = "sha256-ntTGEsk8GlXkp3i9RtF+T7jqnNdL2GVbu05d68WVTYc=";
-+    hash = "sha256-wLQgJsVicOb8G7M5Qwd+t90UgNYTD04bZ5Ki85Alr1w=";
-   };
- 
-   patches = [
-@@ -145,6 +156,9 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   postPatch = ''
-+    mkdir -p subprojects/libglnx
-+    cp -r ${libglnxSrc}/* subprojects/libglnx/
-+
-     # until/unless bubblewrap ships a pkg-config file, meson has no way to find it when cross-compiling.
-     substituteInPlace meson.build \
-       --replace-fail "find_program('bwrap'"  "find_program('${lib.getExe bubblewrap}'"
+Related to #507860 and #507753
