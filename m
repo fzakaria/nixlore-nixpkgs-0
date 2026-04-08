@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cockpit: cockpit: unauthenticated remote code execution due to ssh command-line argument injection
-Date: Wed, 08 Apr 2026 13:27:12 +0000
-Message-ID: <507922.c4206575391@nixpkgs.nixlore.dev>
-In-Reply-To: <507922@nixpkgs.nixlore.dev>
-References: <507922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amberol: 2025.1 -> 2026.1
+Date: Wed, 08 Apr 2026 13:28:27 +0000
+Message-ID: <507615.r4075433860@nixpkgs.nixlore.dev>
+In-Reply-To: <507615@nixpkgs.nixlore.dev>
+References: <507615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507922#issuecomment-4206575391
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507615#pullrequestreview-4075433860
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the plan initially is wait for upstream to release a fix, merge and backport.
+Approved.
 
-Any additional suggestions?
+Tested on x86_64-linux
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
