@@ -1,41 +1,23 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "puneetmatharu" <puneetmatharu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwhois: fix build with gcc15
-Date: Wed, 08 Apr 2026 17:56:30 +0000
-Message-ID: <508021.patch.63e81d508c89@nixpkgs.nixlore.dev>
-In-Reply-To: <508021@nixpkgs.nixlore.dev>
-References: <508021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmakefmt: init at 0.3.0
+Date: Wed, 08 Apr 2026 17:56:34 +0000
+Message-ID: <507994.c4208349759@nixpkgs.nixlore.dev>
+In-Reply-To: <507994@nixpkgs.nixlore.dev>
+References: <507994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508021/commits/63e81d508c8924004b9312b304d69cfb0d5ccefe
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507994#issuecomment-4208349759
+X-GitHub-Login: puneetmatharu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jw/jwhois/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks for the review. I understand the concern about early-stage projects...
 
-diff --git a/pkgs/by-name/jw/jwhois/package.nix b/pkgs/by-name/jw/jwhois/package.nix
-index a4f0de644ef2..c5f3730375c7 100644
---- a/pkgs/by-name/jw/jwhois/package.nix
-+++ b/pkgs/by-name/jw/jwhois/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   lynx,
- }:
- 
-@@ -17,6 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./connect.patch
-     ./service-name.patch
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/jwhois/raw/422e2326397c7a48df61acb8ef649864a874272b/f/jwhois-4.0-gcc15-fix.patch";
-+      hash = "sha256-bBZk2GUu8Y66u4u+zJxY/fxzzc2y17ECEJO6uNz9ngw=";
-+    })
-   ];
- 
-   postPatch = ''
+Some context on the user base: `cmakefmt` is a drop-in replacement for `cmake-format`, which has ~1.3k stars and is widely used in CMake projects.
+
+`cmake-format` is already in `nixpkgs`. `cmakefmt` addresses real limitations of that tool (it's faster, written in Rust, actively maintained, and supports the same config format with full conversion). 
+
+`cmakefmt` is already distributed through `crates.io`, `Homebrew`, the VS Code Marketplace, and has a pending `winget` submission. A `nixpkgs` user specifically requested `conda-forge` packaging in our discussions, and `treefmt-nix` integration is a natural next step once the package is in `nixpkgs`.
+
+I'm committed to maintaining the package long-term. Happy to address any other concerns you might have.
