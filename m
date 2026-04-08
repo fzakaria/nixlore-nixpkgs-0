@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.volkszaehler: 0.5.2 -> 0.6.0
-Date: Wed, 08 Apr 2026 10:06:42 +0000
-Message-ID: <507561.merged.1775642802@nixpkgs.nixlore.dev>
-In-Reply-To: <507561@nixpkgs.nixlore.dev>
-References: <507561@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Feio:_0.5.1_=E2=86=92_0.6?=
+Date: Wed, 08 Apr 2026 10:09:23 +0000
+Message-ID: <507797.r4074360736@nixpkgs.nixlore.dev>
+In-Reply-To: <507797@nixpkgs.nixlore.dev>
+References: <507797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507797#pullrequestreview-4074360736
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42576ea3435e9b6a765e8c5e67f833baaffac817.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
