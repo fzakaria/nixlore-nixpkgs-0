@@ -1,23 +1,15 @@
-From: "puneetmatharu" <puneetmatharu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmakefmt: init at 0.3.0
-Date: Wed, 08 Apr 2026 17:56:34 +0000
-Message-ID: <507994.c4208349759@nixpkgs.nixlore.dev>
-In-Reply-To: <507994@nixpkgs.nixlore.dev>
-References: <507994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig-mo: 6.26.0-mo1 -> 6.26.0-mo2
+Date: Wed, 08 Apr 2026 17:56:41 +0000
+Message-ID: <507839.merged.1775671001@nixpkgs.nixlore.dev>
+In-Reply-To: <507839@nixpkgs.nixlore.dev>
+References: <507839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507994#issuecomment-4208349759
-X-GitHub-Login: puneetmatharu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I understand the concern about early-stage projects...
-
-Some context on the user base: `cmakefmt` is a drop-in replacement for `cmake-format`, which has ~1.3k stars and is widely used in CMake projects.
-
-`cmake-format` is already in `nixpkgs`. `cmakefmt` addresses real limitations of that tool (it's faster, written in Rust, actively maintained, and supports the same config format with full conversion). 
-
-`cmakefmt` is already distributed through `crates.io`, `Homebrew`, the VS Code Marketplace, and has a pending `winget` submission. A `nixpkgs` user specifically requested `conda-forge` packaging in our discussions, and `treefmt-nix` integration is a natural next step once the package is in `nixpkgs`.
-
-I'm committed to maintaining the package long-term. Happy to address any other concerns you might have.
+Merged into master as 4c3ffb6bf93604c11f76f9defac6ee0ac299ab72.
