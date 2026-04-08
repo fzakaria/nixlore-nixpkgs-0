@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Papra has an HTML Injection in Transactional Emails via Unescaped User Display Name
-Date: Wed, 08 Apr 2026 12:20:56 +0000
-Message-ID: <507897@nixpkgs.nixlore.dev>
+Subject: Pi-hole FTL affected by Remote Code Execution (RCE) via dhcp.leaseTime Newline Injection
+Date: Wed, 08 Apr 2026 12:20:57 +0000
+Message-ID: <507898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507898
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35460](https://nvd.nist.gov/vuln/detail/CVE-2026-35460)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0977)
-- affected package maintainers: cc @wariuccio
+- [CVE-2026-35520](https://nvd.nist.gov/vuln/detail/CVE-2026-35520)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0978)
+- affected package maintainers: cc @averyvigolo
 
 ## Description
 
-Papra is a minimalistic document management and archiving platform. Prior to 26.4.0, transactional email templates in Papra interpolate user.name directly into HTML without escaping or sanitization. An attacker who registers with a display name containing HTML tags will have those tags injected into the verification and password reset email bodies. Since emails are sent from the legitimate domain (e.g: auth@mail.papra.app), this enables convincing phishing attacks that appear to originate from official Papra notifications. This vulnerability is fixed in 26.4.0.
+FTLDNS (pihole-FTL) provides an interactive API and also generates statistics for Pi-hole's Web interface. From 6.0 to before 6.6, the Pi-hole FTL engine contains a Remote Code Execution (RCE) vulnerability in the DHCP lease time configuration parameter (dhcp.leaseTime). This vulnerability allows an authenticated attacker to inject arbitrary dnsmasq configuration directives through newline characters, ultimately achieving command execution on the underlying system. This vulnerability is fixed in 6.6.
 
 ## References
 
-- [https://github.com/papra-hq/papra/security/advisories/GHSA-6f8x-2rc9-vgh4](https://github.com/papra-hq/papra/security/advisories/GHSA-6f8x-2rc9-vgh4) (`x_refsource_CONFIRM`)
-- https://github.com/papra-hq/papra/security/advisories/GHSA-6f8x-2rc9-vgh4 (`exploit`)
+- [https://github.com/pi-hole/FTL/security/advisories/GHSA-fqv2-qhfh-ghcj](https://github.com/pi-hole/FTL/security/advisories/GHSA-fqv2-qhfh-ghcj) (`x_refsource_CONFIRM`)
 
-**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N
+**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `papra`
+- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507897
+GitHub: https://github.com/NixOS/nixpkgs/issues/507898
