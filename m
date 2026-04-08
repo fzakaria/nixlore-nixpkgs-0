@@ -1,77 +1,51 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/beszel.agent: only allow /dev/zfs for zfs monitoring
-Date: Wed, 08 Apr 2026 22:23:42 +0000
-Message-ID: <508090.patch.fdc339634978@nixpkgs.nixlore.dev>
-In-Reply-To: <508090@nixpkgs.nixlore.dev>
-References: <508090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix: 2026.3.0 -> 2026.3.1
+Date: Wed, 08 Apr 2026 22:25:57 +0000
+Message-ID: <508091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090/commits/fdc3396349781c0dc2b495b6a320f62918bd63f6
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508091
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zfs commands only need the control device, so list it in
-DeviceAllow instead of disabling PrivateDevices, as syncoid does.
-PrivateUsers still has to go: zfs commands fail inside a user
-namespace since zfs 2.2.
----
- nixos/modules/services/monitoring/beszel-agent.nix |  5 +++--
- nixos/tests/beszel.nix                             | 12 ++++++++++++
- 2 files changed, 15 insertions(+), 2 deletions(-)
+https://pretix.eu/about/en/blog/20260408-release-2026-3-1/
+https://github.com/pretix/pretix/compare/v2026.3.0...v2026.3.1
 
-diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-index 2196bd26353a..dda4e96306c1 100644
---- a/nixos/modules/services/monitoring/beszel-agent.nix
-+++ b/nixos/modules/services/monitoring/beszel-agent.nix
-@@ -67,7 +67,7 @@ let
-       map (device: "${device} r") cfg.smartmon.deviceAllow
-     )
-     ++ lib.optionals (!cfg.smartmon.enable || cfg.smartmon.deviceAllow != [ ]) (
--      collectorAttrs "deviceAllow"
-+      collectorAttrs "deviceAllow" ++ lib.optionals config.boot.zfs.enabled [ "/dev/zfs rw" ]
-     );
- 
-   serviceCapabilities =
-@@ -282,8 +282,9 @@ in
- 
-         LockPersonality = true;
-         NoNewPrivileges = !cfg.smartmon.enable;
--        PrivateDevices = !cfg.smartmon.enable && !config.boot.zfs.enabled && !gpuNeedsDevices;
-+        PrivateDevices = !cfg.smartmon.enable && !gpuNeedsDevices;
-         PrivateTmp = true;
-+        # zfs commands fail inside a user namespace since zfs 2.2, see syncoid.nix
-         PrivateUsers =
-           !cfg.smartmon.enable
-           && !config.boot.zfs.enabled
-diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
-index 8fd9fc79dd5a..d39c5c6042a8 100644
---- a/nixos/tests/beszel.nix
-+++ b/nixos/tests/beszel.nix
-@@ -88,6 +88,12 @@
-           };
-         };
- 
-+        specialisation."zfs".configuration = {
-+          networking.hostId = "8425e349";
-+          boot.supportedFilesystems = [ "zfs" ];
-+          services.beszel.agent.enable = true;
-+        };
-+
-         specialisation."gpu-skipped".configuration = {
-           services.beszel.agent = {
-             enable = true;
-@@ -186,6 +192,12 @@
-         assert "DeviceAllow=/dev/nvme0 r" in smartmon, smartmon
-         assert "DeviceAllow=char-drm rw" in smartmon, smartmon
- 
-+        # zfs only gets /dev/zfs, but needs the host user namespace
-+        zfs = agentHost.succeed("cat ${gpuUnit "zfs"}")
-+        assert "PrivateDevices=true" in zfs, zfs
-+        assert "DeviceAllow=/dev/zfs rw" in zfs, zfs
-+        assert "PrivateUsers=false" in zfs, zfs
-+
-         # SKIP_GPU wins over an explicitly configured collector
-         skipped = agentHost.succeed("cat ${gpuUnit "gpu-skipped"}")
-         assert "PrivateDevices=true" in skipped, skipped
+Fixes: CVE-2026-5600 (nixos-25.11 is unaffected.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508091
+base-commit: 489f8b25e3bd76c75f2e3de5b362154ef5c31e53
