@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] immich: 2.6.3 -> 2.7.2
-Date: Wed, 08 Apr 2026 19:52:31 +0000
-Message-ID: <508048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] immich: 2.6.3 -> 2.7.2
+Date: Wed, 08 Apr 2026 19:52:32 +0000
+Message-ID: <508048.patch.d9f87a708fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <508048@nixpkgs.nixlore.dev>
+References: <508048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508048/commits/d9f87a708fa4484c9a9448ff373700dfc6829c93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507772.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ebdb55213c41f76c4cda3337abf412681cd82ead)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508048
-base-commit: eeb1f6bee781648e87eebc661ba7c6fa89e34cf9
+ pkgs/by-name/im/immich/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 7ecd9e641130..d3ec3560d7d0 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -115,20 +115,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "2.6.3";
++  version = "2.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7N11eqKxrSO7+KRvwbYG7VaMrcDNru12DXJHe+G6gj8=";
++    hash = "sha256-I3+pmG6tO01tT9H/WyEVB+FRT+78yllIJfVT+fEIo2c=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-Tsb1sdKeyP1Bhw2l+L0jDQF6AaWqTEgrOOvTsAyt9dQ=";
++    hash = "sha256-Xyhsxyk7ZZD9KgqYAAiJPtgEC6SqqT4dIjthInFkO+Q=";
+   };
+ 
+   postPatch = ''
