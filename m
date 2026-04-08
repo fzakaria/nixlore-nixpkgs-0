@@ -1,22 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uutils-coreutils: 0.8.0 package size 100x larger
-Date: Wed, 08 Apr 2026 05:34:05 +0000
-Message-ID: <507675.c4204060854@nixpkgs.nixlore.dev>
-In-Reply-To: <507675@nixpkgs.nixlore.dev>
-References: <507675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.26.0 -> 1.28.0
+Date: Wed, 08 Apr 2026 05:35:40 +0000
+Message-ID: <507674.rc3049377781@nixpkgs.nixlore.dev>
+In-Reply-To: <507674.rc3047382971@nixpkgs.nixlore.dev>
+References: <507674@nixpkgs.nixlore.dev> <507674.rc3047382971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507675#issuecomment-4204060854
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507674#discussion_r3049377781
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our builds also pull from cache.nixos.org.
-Can you try to run one of the commands we ran?
+> diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
+> @@ -11,13 +11,13 @@
+> [...]
+>      owner = "bootdotdev";
+>      repo = "bootdev";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-hr8mqnX4mv6P8WpXCpP678lLUaanUu6X4jL5GJeBdzo=";
+> +    hash = "sha256-sBPId1wEsIG1E+sf+pbqfz0xW0+PHVAoRYTkFLXpWOU=";
+>    };
+>  
+>    vendorHash = "sha256-ZDioEU5uPCkd+kC83cLlpgzyOsnpj2S7N+lQgsQb8uY=";
 
-E.G.:
-
-```
-nix build github:nixos/nixpkgs/nixpkgs-unstable#uutils-coreutils-nonprefix ; ls -li result/bin | head -n 5
-```
+Oh sry, I mean the `vendorHash`. I just checked it and it seems to not changed, so you're good!
