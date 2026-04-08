@@ -1,48 +1,64 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "Jocelyn Thode" <jocelyn@thode.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] score-{compose,k8s}: init
-Date: Wed, 08 Apr 2026 11:21:45 +0000
-Message-ID: <507863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] score-k8s: Init at 0.10.4
+Date: Wed, 08 Apr 2026 11:21:46 +0000
+Message-ID: <507863.patch.add2c97ba081@nixpkgs.nixlore.dev>
+In-Reply-To: <507863@nixpkgs.nixlore.dev>
+References: <507863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507863/commits/add2c97ba08161a40258372880e22fc3d3b4d9b5
 X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add score reference cli generator implementation for https://www.cncf.io/projects/score/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507863
-base-commit: 5328032d5d4bc155c0dc2a574710a9c556d0a3cf
+ pkgs/by-name/sc/score-k8s/package.nix | 39 +++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/sc/score-k8s/package.nix
+
+diff --git a/pkgs/by-name/sc/score-k8s/package.nix b/pkgs/by-name/sc/score-k8s/package.nix
+new file mode 100644
+index 000000000000..8d895b9c3c66
+--- /dev/null
++++ b/pkgs/by-name/sc/score-k8s/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildGo126Module,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGo126Module (finalAttrs: {
++  pname = "score-k8s";
++  version = "0.10.4";
++
++  src = fetchFromGitHub {
++    owner = "score-spec";
++    repo = "score-k8s";
++    tag = finalAttrs.version;
++    hash = "sha256-6kMJMRrnzChApigwM7OkxRZR1I2tZ6Fo7ePwH+JHUzE=";
++  };
++
++  vendorHash = "sha256-boqD3OhqdGe1QSGg0oKdgcQPZyI5Ec4Iq2xEbpw8SqI=";
++
++  subPackages = [ "cmd/score-k8s" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/score-spec/score-k8s/internal/version.Version=${finalAttrs.version}"
++  ];
++
++  meta = {
++    description = "CLI to generate Kubernetes manifests from Score specs";
++    homepage = "https://github.com/score-spec/score-k8s";
++    changelog = "https://github.com/score-spec/score-k8s/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "score-k8s";
++    maintainers = with lib.maintainers; [ jocelynthode ];
++  };
++
++  passthru.updateScript = nix-update-script { };
++})
