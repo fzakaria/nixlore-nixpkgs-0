@@ -1,47 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma_7, prisma-engines_7: 7.6.0 -> 7.7.0
-Date: Wed, 08 Apr 2026 23:22:20 +0000
-Message-ID: <508049.c4210347900@nixpkgs.nixlore.dev>
-In-Reply-To: <508049@nixpkgs.nixlore.dev>
-References: <508049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylutron-caseta: 0.27.0 -> 0.28.0
+Date: Wed, 08 Apr 2026 23:24:18 +0000
+Message-ID: <508053.merged.1775690658@nixpkgs.nixlore.dev>
+In-Reply-To: <508053@nixpkgs.nixlore.dev>
+References: <508053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508049#issuecomment-4210347900
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 508049`
-Commit: [`6fd18655ac93a596def2fc68181480895f2982f5`](https://github.com/NixOS/nixpkgs/commit/6fd18655ac93a596def2fc68181480895f2982f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fd18655ac93a596def2fc68181480895f2982f5..pull/508049/head))
-Merge: [`7c8d252277a0eee7941d7446173d1b04d6ef6365`](https://github.com/NixOS/nixpkgs/commit/7c8d252277a0eee7941d7446173d1b04d6ef6365)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/24163088317
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- prisma-engines_7
-- prisma_7
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- prisma-engines_7
-- prisma_7
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- prisma-engines_7
-- prisma_7
+Merged into master as 8922992fdaac357f1ee1d303eb8bf00222013530.
