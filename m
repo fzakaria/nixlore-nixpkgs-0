@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
-Date: Wed, 08 Apr 2026 17:22:01 +0000
-Message-ID: <507972.rc3053037565@nixpkgs.nixlore.dev>
-In-Reply-To: <507972.rc3052481225@nixpkgs.nixlore.dev>
-References: <507972@nixpkgs.nixlore.dev> <507972.rc3052481225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] vim: 9.1.2148 -> 9.2.0272
+Date: Wed, 08 Apr 2026 17:23:11 +0000
+Message-ID: <507980.c4208130371@nixpkgs.nixlore.dev>
+In-Reply-To: <507980@nixpkgs.nixlore.dev>
+References: <507980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972#discussion_r3053037565
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507980#issuecomment-4208130371
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -82,6 +82,9 @@ buildPythonPackage rec {
->        cudaPackages.cuda_cudart
->      ];
->  
-> +  # build fails otherwise
-> +  env.NVCC_APPEND_FLAGS = lib.optionalString cudaSupport "-std=c++14";
-
-The `effectiveStdenv` hack seems to deal with picking up the correct `libstdc++` and such, for example `xgboost` only wants to have this until this becomes unnecessary.
-
-But in our case, we don't have something like this, probably the build system uses nvcc explicitly. And adding in the cuda stdenv doesn't fix having to tell nvcc to use stdc++14.
-
-I'm not really a fan of adding things that don't fix anything actually.
+I think we're safe to dismiss the review?
