@@ -1,17 +1,30 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: allow enabling individual optional features
-Date: Wed, 08 Apr 2026 09:25:22 +0000
-Message-ID: <474850.c4205215996@nixpkgs.nixlore.dev>
-In-Reply-To: <474850@nixpkgs.nixlore.dev>
-References: <474850@nixpkgs.nixlore.dev>
+Subject: Re: texlivePackages.tree-dvips:broken derivation, missing 'out' directory structure for texlive.combine
+Date: Wed, 08 Apr 2026 16:07:51 +0000
+Message-ID: <474987.c4207694728@nixpkgs.nixlore.dev>
+In-Reply-To: <474987@nixpkgs.nixlore.dev>
+References: <474987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474850#issuecomment-4205215996
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474987#issuecomment-4207694728
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pborzenkov, as the maintainer of this package, could you please take a look? We are now in 2026 and Kobo support is still broken by default in nixpkgs due to the missing jsonschema and pycryptodome dependencies.
-
-I'm no longer using `calibre-web` and don't really have any capacity to maintain it in `nixpkgs`. I've filed a PR to orphan the package - https://github.com/NixOS/nixpkgs/pull/507835
+Latex packages that don't include binaries aren't intended to have "out" outputs. The following shell.nix works fine for me:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+  pkgs.mkShell {
+    nativeBuildInputs = with pkgs; [
+    (texlive.withPackages (
+      ps: with ps; [
+        scheme-small
+        tree-dvips
+        kpathsea
+      ]
+    ))
+  ];
+}
+```
+and then running: ``nix-shell --command "kpsewhich lingmacros.sty"`` returns ``/nix/store/j33w33d7dgfx8f5pmddjr9gf1a1x1gcg-texlive-2025-r77567-env/tex/latex/tree-dvips/lingmacros.sty``
