@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octodns-providers.gandi: 1.1.0 -> 1.2.0
-Date: Wed, 08 Apr 2026 06:05:03 +0000
-Message-ID: <506572.merged.1775628303@nixpkgs.nixlore.dev>
-In-Reply-To: <506572@nixpkgs.nixlore.dev>
-References: <506572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] protonmail-export: 1.0.5 -> 1.0.6
+Date: Wed, 08 Apr 2026 07:55:40 +0000
+Message-ID: <506937.c4204686824@nixpkgs.nixlore.dev>
+In-Reply-To: <506937@nixpkgs.nixlore.dev>
+References: <506937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506572
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506937#issuecomment-4204686824
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d83c818aea5e339a71744e01e15fe54af93aa0da.
+@NixOS/nixpkgs-merge-bot merge
