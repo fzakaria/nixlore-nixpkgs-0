@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "puneetmatharu" <puneetmatharu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fceumm: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
-Date: Wed, 08 Apr 2026 16:34:38 +0000
-Message-ID: <507993.patch.ecdca85f47b3@nixpkgs.nixlore.dev>
-In-Reply-To: <507993@nixpkgs.nixlore.dev>
-References: <507993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cmakefmt: init at 0.3.0
+Date: Wed, 08 Apr 2026 16:36:21 +0000
+Message-ID: <507994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507993/commits/ecdca85f47b3004f5aabe1547dc5bdd26832f451
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507994
+X-GitHub-Login: puneetmatharu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fceumm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fceumm.nix b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-index 6fa3f34743a3..43600cf59fca 100644
---- a/pkgs/applications/emulators/libretro/cores/fceumm.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fceumm";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-fceumm";
--    rev = "dbf1f2eb83ebde54a32fbe4f906b5ad89a863c0b";
--    hash = "sha256-UGssF6x/H5met7f2hC6str2urvCZRj/Oqp2R0rv2RUw=";
-+    rev = "448a231618186b2af0bb9d6e37aeca05467e112f";
-+    hash = "sha256-Kr3DEAk8dsFnUT73pOp5qwkCbcDItQwrRMI8hobrCuI=";
-   };
- 
-   meta = {
+Add [cmakefmt](https://cmakefmt.dev), a fast, correct, configurable CMake formatter written in Rust. It is a native-binary drop-in replacement for cmake-format with full legacy config conversion support.
+
+- Homepage: https://cmakefmt.dev
+- Source: https://github.com/cmakefmt/cmakefmt
+- License: MIT OR Apache-2.0
+
+The package uses pre-built binaries for four platforms:
+- `x86_64-linux` (musl, static)
+- `aarch64-linux` (glibc)
+- `x86_64-darwin`
+- `aarch64-darwin`
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Correct `meta.maintainers` set (added in separate commit)
+- [x] `meta.sourceProvenance` set to `binaryNativeCode`
+- [x] `meta.license` matches upstream (`MIT OR Apache-2.0`)
+- [x] Package placed in `pkgs/by-name/cm/cmakefmt/package.nix`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507994
+base-commit: f5576381268d3aa93a4dbabf9bbd7b83c3151ac6
