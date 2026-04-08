@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.rainbow-delimiters-nvim: 0.11.0 -> 0.12.0
-Date: Wed, 08 Apr 2026 15:43:58 +0000
-Message-ID: <507968.merged.1775663038@nixpkgs.nixlore.dev>
-In-Reply-To: <507968@nixpkgs.nixlore.dev>
-References: <507968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vim: 9.2.0106 -> 9.2.0272
+Date: Wed, 08 Apr 2026 15:49:38 +0000
+Message-ID: <507975.c4207572743@nixpkgs.nixlore.dev>
+In-Reply-To: <507975@nixpkgs.nixlore.dev>
+References: <507975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507968
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507975#issuecomment-4207572743
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f4f96717a6f85d8ac88f1db262d6f60019902a7.
+oh yeah i forgot about the vim packages that need to be rebuilt lol,
