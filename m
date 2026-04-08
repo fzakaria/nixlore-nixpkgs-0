@@ -1,15 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: init at 0.8.3
-Date: Wed, 08 Apr 2026 16:17:14 +0000
-Message-ID: <507754.c4207752802@nixpkgs.nixlore.dev>
-In-Reply-To: <507754@nixpkgs.nixlore.dev>
-References: <507754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.3 -> 1.20.4
+Date: Wed, 08 Apr 2026 16:17:30 +0000
+Message-ID: <507985.rc3052700601@nixpkgs.nixlore.dev>
+In-Reply-To: <507985.rc3052693617@nixpkgs.nixlore.dev>
+References: <507985@nixpkgs.nixlore.dev> <507985.rc3052693617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4207752802
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507985#discussion_r3052700601
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you contribute the platform-specific bun fix please? Just PR on my branch and I'll merge it -- not something I've done before and not super confident about it. @xilec
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+> @@ -32,9 +33,20 @@
+> [...]
+> +  # Update this revision when updating this package, found in https://github.com/flatpak/xdg-desktop-portal/blob/master/subprojects/libglnx.wrap
+> +  libglnxSrc = fetchFromGitLab {
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "libglnx";
+> +    rev = "ccea836b799256420788c463a638ded0636b1632";
+> +    hash = "sha256-H8Bg9QCSkt/aBOaHLyHYC2ei6OU7UpcLq8zLurkYOuA=";
+> +    fetchSubmodules = false;
+
+Applied suggested formatting change.
