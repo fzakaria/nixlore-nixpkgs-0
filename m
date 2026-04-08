@@ -1,74 +1,27 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] COSMIC stable 1.0.9
-Date: Wed, 08 Apr 2026 17:21:53 +0000
-Message-ID: <507804.c4208122376@nixpkgs.nixlore.dev>
-In-Reply-To: <507804@nixpkgs.nixlore.dev>
-References: <507804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
+Date: Wed, 08 Apr 2026 17:22:01 +0000
+Message-ID: <507972.rc3053037565@nixpkgs.nixlore.dev>
+In-Reply-To: <507972.rc3052481225@nixpkgs.nixlore.dev>
+References: <507972@nixpkgs.nixlore.dev> <507972.rc3052481225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507804#issuecomment-4208122376
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972#discussion_r3053037565
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
+> @@ -82,6 +82,9 @@ buildPythonPackage rec {
+>        cudaPackages.cuda_cudart
+>      ];
+>  
+> +  # build fails otherwise
+> +  env.NVCC_APPEND_FLAGS = lib.optionalString cudaSupport "-std=c++14";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The `effectiveStdenv` hack seems to deal with picking up the correct `libstdc++` and such, for example `xgboost` only wants to have this until this becomes unnecessary.
 
-Command: `nixpkgs-review pr 507804`
-Commit: `3040a3c3f8c98d0cde7d4e3dfdfca759d713cb1d`
+But in our case, we don't have something like this, probably the build system uses nvcc explicitly. And adding in the cuda stdenv doesn't fix having to tell nvcc to use stdc++14.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 46 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- nixpkgs-manual
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
-
-Tested about ~10 packages manually.
+I'm not really a fan of adding things that don't fix anything actually.
