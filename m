@@ -1,17 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.3.13 -> 1.4.0
-Date: Wed, 08 Apr 2026 13:58:47 +0000
-Message-ID: <507779.r4075652026@nixpkgs.nixlore.dev>
-In-Reply-To: <507779@nixpkgs.nixlore.dev>
-References: <507779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 13:59:43 +0000
+Message-ID: <507676.rc3051843026@nixpkgs.nixlore.dev>
+In-Reply-To: <507676.rc3051266276@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev> <507676.rc3051266276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507779#pullrequestreview-4075652026
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051843026
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+> @@ -136,7 +136,7 @@ in
+>      # nixos.label would not rebuild manual pages
+>      services.getty.greetingLine = mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
+>      services.getty.helpLine = mkIf (
+> -      config.documentation.nixos.enable && config.documentation.doc.enable
+> +      (config.documentation.nixos.enable or false) && (config.documentation.doc.enable or false)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+> also like to build documentation for future nixos systems that can be build without getty?
+
+It should be optional, as is the documentation.
