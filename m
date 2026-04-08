@@ -1,15 +1,17 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snip: 0.8.1 -> 0.9.0
-Date: Wed, 08 Apr 2026 09:21:58 +0000
-Message-ID: <507832.c4205194291@nixpkgs.nixlore.dev>
-In-Reply-To: <507832@nixpkgs.nixlore.dev>
-References: <507832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: orphan
+Date: Wed, 08 Apr 2026 09:23:26 +0000
+Message-ID: <507835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507832#issuecomment-4205194291
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507835
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'm no longer using calibre-web and don't have capacity to maintain it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507835
+base-commit: 456e8a9468b9d46bd8c9524425026c00745bc4d2
