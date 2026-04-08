@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig-mo: 6.26.0-mo1 -> 6.26.0-mo2
-Date: Wed, 08 Apr 2026 09:45:34 +0000
-Message-ID: <507839.patch.377ba6e4cf7a@nixpkgs.nixlore.dev>
-In-Reply-To: <507839@nixpkgs.nixlore.dev>
-References: <507839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.30 -> 2.16.46
+Date: Wed, 08 Apr 2026 09:48:54 +0000
+Message-ID: <507826.c4205358327@nixpkgs.nixlore.dev>
+In-Reply-To: <507826@nixpkgs.nixlore.dev>
+References: <507826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507839/commits/377ba6e4cf7a72d9677178667e274c415b5e452a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507826#issuecomment-4205358327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmrig-mo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/xm/xmrig-mo/package.nix b/pkgs/by-name/xm/xmrig-mo/package.nix
-index e7b8e5e28128..974df7f52e4a 100644
---- a/pkgs/by-name/xm/xmrig-mo/package.nix
-+++ b/pkgs/by-name/xm/xmrig-mo/package.nix
-@@ -6,13 +6,13 @@
- 
- xmrig.overrideAttrs (oldAttrs: rec {
-   pname = "xmrig-mo";
--  version = "6.26.0-mo1";
-+  version = "6.26.0-mo2";
- 
-   src = fetchFromGitHub {
-     owner = "MoneroOcean";
-     repo = "xmrig";
-     rev = "v${version}";
--    hash = "sha256-7Jo7q1GAq8GEw7oM32I6rHFhMsZsp3Z75s7p4ox3wS0=";
-+    hash = "sha256-3WYHkxPcGcA+Y9VhEGYfLs1iUKfLhkgzsRgyS8gWXPA=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
