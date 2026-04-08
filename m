@@ -1,24 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "johnbenjaminlewis" <johnbenjaminlewis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.332.0 -> 2.333.1
-Date: Wed, 08 Apr 2026 16:17:12 +0000
-Message-ID: <506237.rc3052699154@nixpkgs.nixlore.dev>
-In-Reply-To: <506237.patch.012d0dcd6eaa@nixpkgs.nixlore.dev>
-References: <506237@nixpkgs.nixlore.dev> <506237.patch.012d0dcd6eaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: 0.11.0 -> 0.12.0
+Date: Wed, 08 Apr 2026 16:37:14 +0000
+Message-ID: <506056.rc3052804718@nixpkgs.nixlore.dev>
+In-Reply-To: <506056.rc3051747609@nixpkgs.nixlore.dev>
+References: <506056@nixpkgs.nixlore.dev> <506056.rc3051747609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506237#discussion_r3052699154
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506056#discussion_r3052804718
+X-GitHub-Login: johnbenjaminlewis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-> @@ -157,7 +157,9 @@ buildDotnetModule (finalAttrs: {
+> diff --git a/pkgs/by-name/go/gogcli/package.nix b/pkgs/by-name/go/gogcli/package.nix
+> @@ -7,25 +7,28 @@
+> [...]
+> -  vendorHash = "sha256-WGRlv3UsK3SVBQySD7uZ8+FiRl03p0rzjBm9Se1iITs=";
+> +  vendorHash = "sha256-8RKzJq4nlg7ljPw+9mtiv0is6MeVtkMEiM2UUdKPP3U=";
 >  
->    doCheck = true;
+>    subPackages = [ "cmd/gog" ];
 >  
-> +  # tests fail with sandboxing under darwin
->    __darwinAllowLocalNetworking = true;
-> +  __noChroot = true;
+> +  # Committer date of tag v${version} (fixed per release for reproducible builds; update when bumping).
+> +  gitCommitDate = "2026-03-09T05:52:34Z";
+> +
 
-This must be conditional on `isDarwin` and right now affects linux.
+Thanks for the feedback on my first contribution!
+
+I added the specific date to keep the --version output accurate, but I understand the concern regarding r-ryantm. Would you prefer I change it to the 1970 placeholder to make future automated updates easier?
