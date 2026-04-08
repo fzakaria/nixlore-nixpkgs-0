@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-required-mounts: support deep symlinks; refactor & test
-Date: Wed, 08 Apr 2026 13:15:17 +0000
-Message-ID: <500971.c4206499823@nixpkgs.nixlore.dev>
-In-Reply-To: <500971@nixpkgs.nixlore.dev>
-References: <500971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: skip flaky test on macOS
+Date: Wed, 08 Apr 2026 15:54:25 +0000
+Message-ID: <500926.c4207604007@nixpkgs.nixlore.dev>
+In-Reply-To: <500926@nixpkgs.nixlore.dev>
+References: <500926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500971#issuecomment-4206499823
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500926#issuecomment-4207604007
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @tfc, @kmein, @jfly! I know this has taken quite a bit longer and more friction than you aimed for... That said, I liked and learned a lot from all the discussions, and appreciate the thought you've put into this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2935
