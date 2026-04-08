@@ -1,43 +1,45 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] cosmic-edit: 1.0.8 -> 1.0.9
-Date: Wed, 08 Apr 2026 07:04:05 +0000
-Message-ID: <507804.patch.80fb82837c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] cosmic-files: drop upstream patch to bump version to 1.0.9
+Date: Wed, 08 Apr 2026 07:04:06 +0000
+Message-ID: <507804.patch.cfcb7bf07ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <507804@nixpkgs.nixlore.dev>
 References: <507804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507804/commits/80fb82837c392e7150bec852623ab2ac0ceddec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507804/commits/cfcb7bf07ff9cd6de3f72efd11e55454cecae777
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-edit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-files/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index a337eb75ac62..029c2c21300a 100644
---- a/pkgs/by-name/co/cosmic-edit/package.nix
-+++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -16,17 +16,17 @@
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index 5d8af40db99e..c631ef9c1e5e 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   rustPlatform,
+   just,
+   libcosmicAppHook,
+@@ -25,14 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-edit";
--  version = "1.0.8";
-+  version = "1.0.9";
+   cargoHash = "sha256-HMHS6HrOUVnrWbyGi9wadl9++onBNNCRw4r4nohvQzI=";
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-edit";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-qmzVc09VFZBS5S/C5JL0OzPnCX5jERXPE8iFycDUj/A=";
-+    hash = "sha256-iIMz+dpL6y6PLgPK6bVFiKt4GcAjuOJlWBwJxUh17NU=";
-   };
- 
--  cargoHash = "sha256-VEPahTeBPMx+xoZWRFgmbLLEw8l2QXqr/Sk06gW2Mds=";
-+  cargoHash = "sha256-Mz+rtjLCgxf0wIMU6M2lGlHdN/DDblk1F5I0+GrXTbY=";
- 
-   postPatch = ''
-     substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
+-  patches = [
+-    (fetchpatch {
+-      # patch for fixing build error introduced in `epoch-1.0.7`
+-      url = "https://github.com/pop-os/cosmic-files/commit/49e3d95e7a5e02c279f2be1f1f4dfdba2fb532dc.patch";
+-      hash = "sha256-Ohf3K+ehFvIurPOReFDML+wfBvdxCi7Ef3eCoSLnXFM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     just
+     libcosmicAppHook
