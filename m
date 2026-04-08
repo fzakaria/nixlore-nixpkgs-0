@@ -1,29 +1,17 @@
 From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Wed, 08 Apr 2026 08:51:12 +0000
-Message-ID: <506150.rc3050217814@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 08:55:25 +0000
+Message-ID: <506150.r4073893793@nixpkgs.nixlore.dev>
+In-Reply-To: <506150@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3050217814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#pullrequestreview-4073893793
 X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      };
-> +    };
-> +in
-> +(
-> +  if stdenvNoCC.hostPlatform.isLinux && build_as_for_nixos then
-> +    buildFHSEnv {
-> +      inherit (deriv) pname version meta;
-> +      targetPkgs = _: [
+@yzhou216, thanks for spotting all those things! With your help, I feel I'm gradually becoming better at writing cleaner Nix code.
 
-removed unused variable.
-
-For contex: I also use linters like `statix` and `deadnix`, and the latter complains when there is `targetPkgs = pkgs: [`
+I wish there were advanced Nix linters like `clippy` or `clang-tidy`, as it would be a good addition to having an experienced pair of eyes like yours, since some of the principles (e.g., narrowing the scope of let bindings) can be defined formally and checked algorithmically.
