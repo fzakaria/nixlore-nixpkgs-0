@@ -1,15 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud: 5.2.0 -> 6.0.0
-Date: Wed, 08 Apr 2026 12:40:19 +0000
-Message-ID: <506372.closed.1775652019@nixpkgs.nixlore.dev>
-In-Reply-To: <506372@nixpkgs.nixlore.dev>
-References: <506372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] contracts: init
+Date: Wed, 08 Apr 2026 13:00:45 +0000
+Message-ID: <506343.c4206407479@nixpkgs.nixlore.dev>
+In-Reply-To: <506343@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506372
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4206407479
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6705
