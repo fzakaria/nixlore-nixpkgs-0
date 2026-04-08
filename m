@@ -1,27 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyLoad has Improper Neutralization of Special Elements used in an OS Command
-Date: Wed, 08 Apr 2026 12:22:52 +0000
-Message-ID: <507934@nixpkgs.nixlore.dev>
+Subject: Pi-hole FTL affected by Remote Code Execution (RCE) via dns.hostRecord Newline Injection
+Date: Wed, 08 Apr 2026 12:22:54 +0000
+Message-ID: <507935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507935
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35463](https://nvd.nist.gov/vuln/detail/CVE-2026-35463)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1013)
-- affected package maintainers: cc @ruby0b
+- [CVE-2026-35519](https://nvd.nist.gov/vuln/detail/CVE-2026-35519)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1014)
+- affected package maintainers: cc @averyvigolo
 
 ## Description
 
-pyLoad is a free and open-source download manager written in Python. In 0.5.0b3.dev96 and earlier, the ADMIN_ONLY_OPTIONS protection mechanism restricts security-critical configuration values (reconnect scripts, SSL certs, proxy credentials) to admin-only access. However, this protection is only applied to core config options, not to plugin config options. The AntiVirus plugin stores an executable path (avfile) in its config, which is passed directly to subprocess.Popen(). A non-admin user with SETTINGS permission can change this path to achieve remote code execution.
+FTLDNS (pihole-FTL) provides an interactive API and also generates statistics for Pi-hole's Web interface. From 6.0 to before 6.6, the Pi-hole FTL engine contains a Remote Code Execution (RCE) vulnerability in the DNS host record configuration parameter (dns.hostRecord). This vulnerability allows an authenticated attacker to inject arbitrary dnsmasq configuration directives through newline characters, ultimately achieving command execution on the underlying system. This vulnerability is fixed in 6.6.
 
 ## References
 
-- [https://github.com/pyload/pyload/security/advisories/GHSA-w48f-wwwf-f5fr](https://github.com/pyload/pyload/security/advisories/GHSA-w48f-wwwf-f5fr) (`x_refsource_CONFIRM`)
-- [https://github.com/pyload/pyload/commit/c4cf995a2803bdbe388addfc2b0f323277efc0e1](https://github.com/pyload/pyload/commit/c4cf995a2803bdbe388addfc2b0f323277efc0e1) (`x_refsource_MISC`)
+- [https://github.com/pi-hole/FTL/security/advisories/GHSA-wxhv-w77q-6qwp](https://github.com/pi-hole/FTL/security/advisories/GHSA-wxhv-w77q-6qwp) (`x_refsource_CONFIRM`)
 
 **8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
@@ -35,7 +34,7 @@ pyLoad is a free and open-source download manager written in Python. In 0.5.0b3.
 - Availability (A): High (H)
 
 Affected packages
-- `pyload-ng` (0.5.0b3.dev88@nixos-25.11, 0.5.0b3.dev88@nixos-unstable)
+- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507934
+GitHub: https://github.com/NixOS/nixpkgs/issues/507935
