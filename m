@@ -1,27 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensmtpd: patch another usage of PATH_LIBEXEC
-Date: Wed, 08 Apr 2026 18:47:00 +0000
-Message-ID: <503259.rc3053478623@nixpkgs.nixlore.dev>
-In-Reply-To: <503259.rc3053095626@nixpkgs.nixlore.dev>
-References: <503259@nixpkgs.nixlore.dev> <503259.rc3053095626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.11.1 -> 0.18.0
+Date: Wed, 08 Apr 2026 19:05:35 +0000
+Message-ID: <503067.merged.1775675135@nixpkgs.nixlore.dev>
+In-Reply-To: <503067@nixpkgs.nixlore.dev>
+References: <503067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503259#discussion_r3053478623
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensmtpd/proc_path.diff b/pkgs/by-name/op/opensmtpd/proc_path.diff
-> @@ -24,20 +24,41 @@ index e049f07c..a1bd03a0 100644
-> [...]
-> + 	if (command[0] == '/')
-> + 		execr = snprintf(exec, sizeof(exec), "exec %s", command);
-> + 	else
-> ++		proc_path = getenv("OPENSMTPD_PROC_PATH");
-> ++		if (proc_path == NULL) {
-> ++			proc_path = PATH_LIBEXEC;
-> ++		}
-> + 		execr = snprintf(exec, sizeof(exec), "exec %s/%s",
-
-https://github.com/NixOS/nixpkgs/pull/508031
+Merged into master as 8824e6332f11659bf923204a25340df5eaeee14c.
