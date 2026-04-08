@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: fix hash
-Date: Wed, 08 Apr 2026 20:12:00 +0000
-Message-ID: <507990.c4209286436@nixpkgs.nixlore.dev>
-In-Reply-To: <507990@nixpkgs.nixlore.dev>
-References: <507990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.leanprover.lean4: 0.0.226 -> 0.0.229
+Date: Wed, 08 Apr 2026 20:12:37 +0000
+Message-ID: <507965.merged.1775679157@nixpkgs.nixlore.dev>
+In-Reply-To: <507965@nixpkgs.nixlore.dev>
+References: <507965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507990#issuecomment-4209286436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507965
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why the `python313Packages.torchrl` rebuild, and only 313?
+Merged into master as 92889d424f69134941a44e169604f62639dce2e3.
