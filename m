@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-sso: 0.27.6 -> 0.27.7
-Date: Wed, 08 Apr 2026 13:45:58 +0000
-Message-ID: <507953.patch.78b37a61b5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <507953@nixpkgs.nixlore.dev>
-References: <507953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 13:48:26 +0000
+Message-ID: <507676.rc3051771404@nixpkgs.nixlore.dev>
+In-Reply-To: <507676.rc3051266276@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev> <507676.rc3051266276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507953/commits/78b37a61b5cb6dcb8b799d6f8ef6b9cdb062ee3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051771404
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/nginx-sso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+> @@ -136,7 +136,7 @@ in
+>      # nixos.label would not rebuild manual pages
+>      services.getty.greetingLine = mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
+>      services.getty.helpLine = mkIf (
+> -      config.documentation.nixos.enable && config.documentation.doc.enable
+> +      (config.documentation.nixos.enable or false) && (config.documentation.doc.enable or false)
 
-diff --git a/pkgs/by-name/ng/nginx-sso/package.nix b/pkgs/by-name/ng/nginx-sso/package.nix
-index ed1ac88d638c..81aaa337aeda 100644
---- a/pkgs/by-name/ng/nginx-sso/package.nix
-+++ b/pkgs/by-name/ng/nginx-sso/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nginx-sso";
--  version = "0.27.6";
-+  version = "0.27.7";
- 
-   src = fetchFromGitHub {
-     owner = "Luzifer";
-     repo = "nginx-sso";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nYqk1VK6R9HH67NLQDUifW3AjIW5pjD1Jmf+cYH3SQo=";
-+    hash = "sha256-vGap7FjBISlvJeu+n70Rhqugi07uAnqHFKCV9cprpBA=";
-   };
- 
--  vendorHash = "sha256-KflzlrjOOTDZQq2yP0zQsDgULrbnoeRRxOVHxKINsYw=";
-+  vendorHash = "sha256-1gP5arImDp9pjPMc5kdW/Fba4IjbHJBLi3FZlHcHe2s=";
- 
-   postInstall = ''
-     mkdir -p $out/share
+If its about the dependency inversion: We would probably also like to build documentation for future nixos systems that can be build without getty? Or maybe not? It's at least not obvious how one depends on the other, hence: loosen the coupling.
