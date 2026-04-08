@@ -1,13 +1,13 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Enable systemd stage 1 by default
-Date: Wed, 08 Apr 2026 01:26:59 +0000
-Message-ID: <435781.rc3048724310@nixpkgs.nixlore.dev>
-In-Reply-To: <435781.patch.5620d245adf0@nixpkgs.nixlore.dev>
-References: <435781@nixpkgs.nixlore.dev> <435781.patch.5620d245adf0@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 01:50:29 +0000
+Message-ID: <435781.rc3048779191@nixpkgs.nixlore.dev>
+In-Reply-To: <435781.rc3048724310@nixpkgs.nixlore.dev>
+References: <435781@nixpkgs.nixlore.dev> <435781.rc3048724310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#discussion_r3048724310
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#discussion_r3048779191
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ::: {.note}
 > +  systemd stage 1 alternative: `rd.systemd.break=pre-switch-root`
 
-Should the following services be included in the default upstreamUnits?
-```
-breakpoint-pre-udev.service
-breakpoint-pre-basic.service
-breakpoint-pre-mount.service
-breakpoint-pre-switch-root.service
-```
+oh, yes, thank you
