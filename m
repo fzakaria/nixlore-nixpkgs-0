@@ -1,28 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emilua: 0.11.7 -> 0.12.1
-Date: Wed, 08 Apr 2026 07:58:20 +0000
-Message-ID: <500410.c4204700719@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 07:58:32 +0000
+Message-ID: <500410.r4073591454@nixpkgs.nixlore.dev>
 In-Reply-To: <500410@nixpkgs.nixlore.dev>
 References: <500410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500410#issuecomment-4204700719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500410#pullrequestreview-4073591454
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 500410 --package emilua --package emilua.tests`
-Commit: `284c8d6b2ce6656e6490e9218f2f64bfe34b7442`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- emilua
-- emilua.tests.with-io-uring
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
