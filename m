@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt: 3.1.16 -> 3.2.0
-Date: Wed, 08 Apr 2026 16:00:47 +0000
-Message-ID: <507981.patch.8c5d8cf89460@nixpkgs.nixlore.dev>
-In-Reply-To: <507981@nixpkgs.nixlore.dev>
-References: <507981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
+Date: Wed, 08 Apr 2026 16:03:35 +0000
+Message-ID: <507972.rc3052626224@nixpkgs.nixlore.dev>
+In-Reply-To: <507972.rc3052481225@nixpkgs.nixlore.dev>
+References: <507972@nixpkgs.nixlore.dev> <507972.rc3052481225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507981/commits/8c5d8cf89460a92843a0d06edb323d8143d0b339
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972#discussion_r3052626224
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
+> @@ -82,6 +82,9 @@ buildPythonPackage rec {
+>        cudaPackages.cuda_cudart
+>      ];
+>  
+> +  # build fails otherwise
+> +  env.NVCC_APPEND_FLAGS = lib.optionalString cudaSupport "-std=c++14";
 
-diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
-index ae4989a3342c..0f37c7e9c5a4 100644
---- a/pkgs/by-name/ap/apt/package.nix
-+++ b/pkgs/by-name/ap/apt/package.nix
-@@ -35,14 +35,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apt";
--  version = "3.1.16";
-+  version = "3.2.0";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "apt-team";
-     repo = "apt";
-     rev = finalAttrs.version;
--    hash = "sha256-4n7QocfpAlDtJGpswV0LtwzWV1xtr7dLuLvAF5kBbAk=";
-+    hash = "sha256-ATNwI3MAxXIJpnKJvzO3Sfmd18GXSeoMvIxJYro1VWE=";
-   };
- 
-   # cycle detection; lib can't be split
+Ok thanks. I think that we should still override the `stdenv` though.
