@@ -1,19 +1,19 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Wed, 08 Apr 2026 19:50:27 +0000
-Message-ID: <506700.rc3053804244@nixpkgs.nixlore.dev>
-In-Reply-To: <506700.rc3053135009@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev> <506700.rc3053135009@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 20:01:41 +0000
+Message-ID: <506700.c4209230754@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#discussion_r3053804244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4209230754
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+> Thank you for descending into the rabbit hole of `textlive` packages!
+> 
+> Considering the complexity, could we also add some evaluation tests to ensure that the arguments can be overridden as expected?
 
-Ah, that would be nice (if I understand it correctly!). Still, I suggest we postpone refactors to the removal of `texlive.combine`, which is the main cause of a lot of pain and the combinatorial explosion of things to test. If we change evaluation now, I don't feel like I'd trust the results. I'd rather limp along with the current minimal changes until we can scrap the messy parts.
-
-I'd also have to understand how it interacts with the very special, and intentionally hidden override that we use to build the formats. I guess the `lib.fix` would stay as it is now?
+Not exactly what you asked, but I modified the texdoc test to use `.overrideAttrs { withDocs = true; }`, so it will fail if the override does not work as intended. I have also removed the extra `ps.luatex` *without checking*, there's a small chance that the new test will fail because of that (I don't remember any more, but I think `ps.luatex` was added before we had all shebangs dutifully patched, and it should not be required now).
