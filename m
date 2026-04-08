@@ -1,28 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] nixos/profiles/minimal/bootable: init
-Date: Wed, 08 Apr 2026 09:15:30 +0000
-Message-ID: <507740.rc3050346990@nixpkgs.nixlore.dev>
-In-Reply-To: <507740.rc3049823695@nixpkgs.nixlore.dev>
-References: <507740@nixpkgs.nixlore.dev> <507740.rc3049823695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 14.8 -> 14.9
+Date: Wed, 08 Apr 2026 09:16:03 +0000
+Message-ID: <507616.c4205160950@nixpkgs.nixlore.dev>
+In-Reply-To: <507616@nixpkgs.nixlore.dev>
+References: <507616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740#discussion_r3050346990
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507616#issuecomment-4205160950
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/locale.nix b/nixos/modules/config/locale.nix
-> @@ -81,8 +82,6 @@ in
->  
->      environment.sessionVariables.TZDIR = "/etc/zoneinfo";
->  
-> -    services.geoclue2.enable = lib.mkIf (lcfg.provider == "geoclue2") true;
+## `nixpkgs-review` result
 
-> Well, yes, but it's really a kludge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I am sorry, but this sounds more like a personal preference of you and less than a practical argument? If you want to convince me to change, I'd prefer if you could engage with my argument.
+Command: `nixpkgs-review pr 507616 --package freefilesync`
+Commit: `669ad0887eeb8882865fa304acb928c787518888`
 
-> Ok.
+---
+### `x86_64-linux`
 
-I am sure it's not intentional, but acknowledging a comment like that and then proceeding to ignore it can come of as a bit impolite :)
+  :white_check_mark: 1 package built:
+
+- freefilesync
