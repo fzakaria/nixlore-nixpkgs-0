@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 5.11.0 -> 5.12.0
-Date: Wed, 08 Apr 2026 09:49:28 +0000
-Message-ID: <507840.patch.0eab01e739ae@nixpkgs.nixlore.dev>
-In-Reply-To: <507840@nixpkgs.nixlore.dev>
-References: <507840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 09:50:05 +0000
+Message-ID: <507676.c4205365204@nixpkgs.nixlore.dev>
+In-Reply-To: <507676@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507840/commits/0eab01e739aeba5111d092c39f26dcfd747a8697
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#issuecomment-4205365204
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Continuing from https://github.com/NixOS/nixpkgs/pull/507740
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 11e039d77695..83be910ee169 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "myks";
--  version = "5.11.0";
-+  version = "5.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5uQiTv+UxCPCetkXvG8fBHL+WsUatNJKv2AUbnqE/Do=";
-+    hash = "sha256-n53f2ZdMTyStzMlNMKSYkwCv2KGqKCDnBV8cVjcHMY0=";
-   };
- 
--  vendorHash = "sha256-z1vUeKf22MjGwheDSu/jYCKpJRclrhgKOEN8A9onrAM=";
-+  vendorHash = "sha256-7PUuVHBt2Ki/Jm0DvRsYrRcKpFe8A2oRQO5KT2Cr0zo=";
- 
-   subPackages = ".";
- 
+>>> So the approach here is to keep mass-changes as mechanical and boring as possible in order to enable wide-reaching changes. Moving it could still be discussed separately, but doing all of the required changes in the same form streamlines reviews and such.
+
+>> Well, yes, but it's really a kludge.
+
+> I am sorry, but this sounds more like a personal preference of you and less than a practical argument? If you want to convince me to change, I'd prefer if you could engage with my argument.
+
+It's not personal preference: sprinkling `or true`, `or null` everywhere across dozens of modules is really unpractical (it kind of reminds me of NixOS before it had the module system). It's error prone and there's also quite a bit of arbitrariness, like here, for example:
+```
+  ${lib.optionalString (cfg.enableIPv6 or true) "::1 localhost"}
+```
+if `networking.enableIPv6` is not defined can you really just assume IPv6 is configured?
