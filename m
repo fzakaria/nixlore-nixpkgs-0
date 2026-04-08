@@ -1,17 +1,15 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewall: disable refused connections logging
-Date: Wed, 08 Apr 2026 04:45:01 +0000
-Message-ID: <507761.r4072834949@nixpkgs.nixlore.dev>
-In-Reply-To: <507761@nixpkgs.nixlore.dev>
-References: <507761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.12.1 -> 4.13.0
+Date: Wed, 08 Apr 2026 04:56:34 +0000
+Message-ID: <507621.c4203933932@nixpkgs.nixlore.dev>
+In-Reply-To: <507621@nixpkgs.nixlore.dev>
+References: <507621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507761#pullrequestreview-4072834949
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507621#issuecomment-4203933932
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MagicRB <MagicRB@users.noreply.github.com>
+Oh I hadn't looked at the diff, cheers
