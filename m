@@ -1,19 +1,15 @@
-From: "llehouerou" <llehouerou@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waves: 0.1.42 -> 0.1.44
-Date: Wed, 08 Apr 2026 09:20:27 +0000
-Message-ID: <506713.r4074082597@nixpkgs.nixlore.dev>
-In-Reply-To: <506713@nixpkgs.nixlore.dev>
-References: <506713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: restore removing precompiled files
+Date: Wed, 08 Apr 2026 12:27:15 +0000
+Message-ID: <506952.c4206213974@nixpkgs.nixlore.dev>
+In-Reply-To: <506952@nixpkgs.nixlore.dev>
+References: <506952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506713#pullrequestreview-4074082597
-X-GitHub-Login: llehouerou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506952#issuecomment-4206213974
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM — Linux builds pass, Darwin runners are just backlogged. Supersedes #503117.
-
-Reviewed-by: llehouerou <llehouerou@users.noreply.github.com>
+Unless there are any new comments in a few days, I'm going to close this.
