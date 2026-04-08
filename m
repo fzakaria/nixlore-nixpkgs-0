@@ -1,15 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phonopy: 3.2.1 -> 3.4.0
-Date: Wed, 08 Apr 2026 07:33:21 +0000
-Message-ID: <453207.merged.1775633601@nixpkgs.nixlore.dev>
-In-Reply-To: <453207@nixpkgs.nixlore.dev>
-References: <453207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lens-desktop: 2024.11.261604 -> 2026.3.251250, add update script
+Date: Wed, 08 Apr 2026 08:47:21 +0000
+Message-ID: <453474.c4204992092@nixpkgs.nixlore.dev>
+In-Reply-To: <453474@nixpkgs.nixlore.dev>
+References: <453474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453207
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453474#issuecomment-4204992092
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9e7b38e01bb81eb44b43c735e911fefc3dfc20.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453474`
+Commit: `349304b0ca3e2541e91b02156549b8420cacb92c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lens
