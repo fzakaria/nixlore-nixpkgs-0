@@ -1,44 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-04-08
-Date: Wed, 08 Apr 2026 21:48:59 +0000
-Message-ID: <508077.c4209894167@nixpkgs.nixlore.dev>
-In-Reply-To: <508077@nixpkgs.nixlore.dev>
-References: <508077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cockpit: disable LoginTo by default
+Date: Wed, 08 Apr 2026 21:53:45 +0000
+Message-ID: <508083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508077#issuecomment-4209894167
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508083
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Mitigation for CVE-2026-4631, see also #507922.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. `LoginTo` (the option that allows connecting to remote hosts) disabled by default
+2. If `LoginTo` is enabled and the package is a version that is not patched, a warning is shown
 
-Command: `nixpkgs-review pr 508077`
-Commit: `088bee87ed9ad82027c1ffcd0eb1cd6380b2b10a`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.restore
-- yaziPlugins.wl-clipboard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.restore
-- yaziPlugins.wl-clipboard
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.restore
-- yaziPlugins.wl-clipboard
+GitHub: https://github.com/NixOS/nixpkgs/pull/508083
+base-commit: f8faeac103e462c7f49716f3daf8841a7b2f24f5
