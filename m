@@ -1,37 +1,26 @@
-From: "jappeace-sloth" <sloth@jappie.me>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv.ndk-bundle: use jdk_headless instead of jdk
-Date: Wed, 08 Apr 2026 14:03:09 +0000
-Message-ID: <507955.patch.b050c15a4a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <507955@nixpkgs.nixlore.dev>
-References: <507955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 14:09:24 +0000
+Message-ID: <507676.c4206871997@nixpkgs.nixlore.dev>
+In-Reply-To: <507676@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507955/commits/b050c15a4a2b815bdd1aa7dee3c37a2a2e0ea9b9
-X-GitHub-Login: jappeace-sloth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#issuecomment-4206871997
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ndk-build only needs java/javac, not GUI capabilities.
-Switching to jdk_headless drops ~257 MB of unnecessary
-desktop dependencies (GTK+3, icu4c, harfbuzz, cups, systemd)
-from the closure.
+> I think the underlying architectural problem here is layer inversions, at least for some of them.
+> It may not always be clear whether modules are in an "a uses b" relation or opposite, but for some of them, it's pretty clear.
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
----
- pkgs/development/mobile/androidenv/ndk-bundle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Agreed, that's exactly the problem here!
 
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-index e9cd377af2d8..a9ea5548a199 100644
---- a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-+++ b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-@@ -24,7 +24,7 @@ let
-         gawk
-         gnugrep
-         gnused
--        jdk
-+        jdk_headless
-         python3
-         which
-       ]
+The main question for me is: Is there a significant drawback to make the coupling of modules more loose in this, admittedly brut-ish way first?
+
+It has the advantage of being relatively simple to implement and (hopefully) straight forward to verify in an almost mechanic manner.
+
+Untangling the layer inversion between modules can be a more complicated discussion that at times requires domain specific knowledge (e.g. "does a always use b, or is there a component of b that might also use a"?)
+
+And the incentives to work on that are not very high, as long as you have to eval with all of modules-list.nix anyway. Untangling them brute-ish could enable us to reap the benefits and then fix the layering as we iterate on minimal profiles (and presumably on tree-like import structures between the upper layers or such very soon). All while already having a few tests around that already then.
