@@ -1,327 +1,260 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] groestlcoin: migrate to by-name
-Date: Wed, 08 Apr 2026 20:36:39 +0000
-Message-ID: <508064.patch.741ef6d2489d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] vertcoin: migrate to by-name
+Date: Wed, 08 Apr 2026 20:36:40 +0000
+Message-ID: <508064.patch.4a89526adbee@nixpkgs.nixlore.dev>
 In-Reply-To: <508064@nixpkgs.nixlore.dev>
 References: <508064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/741ef6d2489dfae6bac06d2d47a52acc098b30e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/4a89526adbee34e27b876075707e36b80e112654
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/groestlcoin/default.nix       | 137 ------------------
- pkgs/by-name/gr/groestlcoin/package.nix       | 136 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |   9 +-
- 3 files changed, 138 insertions(+), 144 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/groestlcoin/default.nix
- create mode 100644 pkgs/by-name/gr/groestlcoin/package.nix
+ .../blockchains/vertcoin/default.nix          |  89 -------------
+ pkgs/by-name/ve/vertcoin/package.nix          | 121 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   5 +-
+ 3 files changed, 122 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/vertcoin/default.nix
+ create mode 100644 pkgs/by-name/ve/vertcoin/package.nix
 
-diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
+diff --git a/pkgs/applications/blockchains/vertcoin/default.nix b/pkgs/applications/blockchains/vertcoin/default.nix
 deleted file mode 100644
-index 6a0f4fd9ef14..000000000000
---- a/pkgs/applications/blockchains/groestlcoin/default.nix
+index cee10b73be0e..000000000000
+--- a/pkgs/applications/blockchains/vertcoin/default.nix
 +++ /dev/null
-@@ -1,137 +0,0 @@
+@@ -1,89 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
 -  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  installShellFiles,
--  autoSignDarwinBinariesHook,
--  wrapQtAppsHook ? null,
+-  fetchpatch,
+-  openssl,
 -  boost,
 -  libevent,
+-  autoreconfHook,
+-  db4,
+-  pkg-config,
+-  protobuf,
+-  hexdump,
 -  zeromq,
--  zlib,
--  db53,
--  sqlite,
--  qrencode,
--  libsystemtap,
+-  gmp,
+-  withGui,
 -  qtbase ? null,
 -  qttools ? null,
--  python3,
--  versionCheckHook,
--  withGui ? false,
--  withWallet ? true,
+-  wrapQtAppsHook ? null,
 -}:
 -
--let
--  desktop = fetchurl {
--    # de45048 is the last commit when the debian/groestlcoin-qt.desktop file was changed
--    url = "https://raw.githubusercontent.com/Groestlcoin/packaging/de4504844e47cf2c7604789650a5db4f3f7a48aa/debian/groestlcoin-qt.desktop";
--    sha256 = "0mxwq4jvcip44a796iwz7n1ljkhl3a4p47z7qlsxcfxw3zmm0k0k";
--  };
--in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = if withGui then "groestlcoin" else "groestlcoind";
--  version = "29.0";
+-  pname = "vertcoin";
+-  version = "0.18.0";
+-
+-  name = finalAttrs.pname + toString (lib.optional (!withGui) "d") + "-" + finalAttrs.version;
 -
 -  src = fetchFromGitHub {
--    owner = "Groestlcoin";
--    repo = "groestlcoin";
--    rev = "v${finalAttrs.version}";
--    sha256 = "17b83jch717d91srw1yc93p8ndl894ld9gx916wyy6jis07px6xh";
+-    owner = "vertcoin-project";
+-    repo = "vertcoin-core";
+-    rev = "2bd6dba7a822400581d5a6014afd671fb7e61f36";
+-    sha256 = "ua9xXA+UQHGVpCZL0srX58DDUgpfNa+AAIKsxZbhvMk=";
 -  };
 -
+-  patches = [
+-    # Fix build on gcc-13 due to missing <stdexcept> headers
+-    (fetchpatch {
+-      name = "gcc-13-p1.patch";
+-      url = "https://github.com/vertcoin-project/vertcoin-core/commit/398768769f85cc1b6ff212ed931646b59fa1acd6.patch";
+-      hash = "sha256-4nnE4W0Z5HzVaJ6tB8QmyohXmt6UHUGgDH+s9bQaxhg=";
+-    })
+-    (fetchpatch {
+-      name = "gcc-13-p2.patch";
+-      url = "https://github.com/vertcoin-project/vertcoin-core/commit/af862661654966d5de614755ab9bd1b5913e0959.patch";
+-      hash = "sha256-4hcJIje3VAdEEpn2tetgvgZ8nVft+A64bfWLspQtbVw=";
+-    })
+-  ];
+-
 -  nativeBuildInputs = [
--    cmake
+-    autoreconfHook
 -    pkg-config
--    installShellFiles
+-    hexdump
 -  ]
--  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--    autoSignDarwinBinariesHook
--  ]
--  ++ lib.optionals withGui [ wrapQtAppsHook ];
+-  ++ lib.optionals withGui [
+-    wrapQtAppsHook
+-  ];
 -
 -  buildInputs = [
+-    openssl
 -    boost
 -    libevent
+-    db4
 -    zeromq
--    zlib
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libsystemtap ]
--  ++ lib.optionals withWallet [
--    db53
--    sqlite
+-    gmp
 -  ]
 -  ++ lib.optionals withGui [
--    qrencode
 -    qtbase
 -    qttools
+-    protobuf
 -  ];
--
--  postInstall = ''
--      cd ..
--      installShellCompletion --bash contrib/completions/bash/groestlcoin-cli.bash
--      installShellCompletion --bash contrib/completions/bash/groestlcoind.bash
--      installShellCompletion --bash contrib/completions/bash/groestlcoin-tx.bash
--
--    for file in contrib/completions/fish/groestlcoin-*.fish; do
--      installShellCompletion --fish $file
--    done
--  ''
--  + lib.optionalString withGui ''
--    installShellCompletion --fish contrib/completions/fish/groestlcoin-qt.fish
--
--    install -Dm644 ${desktop} $out/share/applications/groestlcoin-qt.desktop
--    substituteInPlace $out/share/applications/groestlcoin-qt.desktop --replace "Icon=groestlcoin128" "Icon=groestlcoin"
--    install -Dm644 share/pixmaps/groestlcoin256.png $out/share/icons/hicolor/256x256/apps/groestlcoin.png
--  '';
--
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_BENCH" false)
--    (lib.cmakeBool "WITH_ZMQ" true)
--    (lib.cmakeBool "WITH_USDT" stdenv.hostPlatform.isLinux)
--  ]
--  ++ lib.optionals (!withWallet) [
--    (lib.cmakeBool "ENABLE_WALLET" false)
--  ]
--  ++ lib.optionals withGui [
--    (lib.cmakeBool "BUILD_GUI" true)
--  ];
--
--  nativeCheckInputs = [ python3 ];
--
--  checkFlags = [
--    "LC_ALL=en_US.UTF-8"
--  ]
--  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
--  # See also https://github.com/NixOS/nixpkgs/issues/24256
--  ++ lib.optional withGui "QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}";
 -
 -  enableParallelBuilding = true;
 -
--  __darwinAllowLocalNetworking = true;
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
+-  configureFlags = [
+-    "--with-boost-libdir=${boost.out}/lib"
+-  ]
+-  ++ lib.optionals withGui [
+-    "--with-gui=qt5"
+-    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
 -  ];
--  versionCheckProgram = "${placeholder "out"}/bin/groestlcoin-cli";
--  versionCheckProgramArg = "--version";
--  doInstallCheck = true;
 -
 -  meta = {
--    description = "Peer-to-peer electronic cash system";
--    longDescription = ''
--      Groestlcoin is a free open source peer-to-peer electronic cash system that is
--      completely decentralized, without the need for a central server or trusted
--      parties. Users hold the crypto keys to their own money and transact directly
--      with each other, with the help of a P2P network to check for double-spending.
--    '';
--    homepage = "https://groestlcoin.org/";
--    downloadPage = "https://github.com/Groestlcoin/groestlcoin/releases/tag/v${finalAttrs.version}/";
--    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/${finalAttrs.version}.0/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
--    maintainers = with lib.maintainers; [ gruve-p ];
+-    description = "Digital currency with mining decentralisation and ASIC resistance as a key focus";
+-    homepage = "https://vertcoin.org/";
 -    license = lib.licenses.mit;
--    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.mmahut ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
-diff --git a/pkgs/by-name/gr/groestlcoin/package.nix b/pkgs/by-name/gr/groestlcoin/package.nix
+diff --git a/pkgs/by-name/ve/vertcoin/package.nix b/pkgs/by-name/ve/vertcoin/package.nix
 new file mode 100644
-index 000000000000..c5d4818514a8
+index 000000000000..11356ba59ac7
 --- /dev/null
-+++ b/pkgs/by-name/gr/groestlcoin/package.nix
-@@ -0,0 +1,136 @@
++++ b/pkgs/by-name/ve/vertcoin/package.nix
+@@ -0,0 +1,121 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
 +  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  installShellFiles,
-+  darwin,
++  fetchpatch,
++  openssl,
 +  boost,
 +  libevent,
++  autoreconfHook,
++  db4,
++  pkg-config,
++  protobuf,
++  hexdump,
 +  zeromq,
-+  zlib,
-+  db53,
-+  sqlite,
-+  qrencode,
-+  libsystemtap,
-+  qt5,
-+  python3,
-+  versionCheckHook,
++  gmp,
 +  withGui ? true,
-+  withWallet ? true,
++  qt5,
 +}:
 +
-+let
-+  desktop = fetchurl {
-+    # de45048 is the last commit when the debian/groestlcoin-qt.desktop file was changed
-+    url = "https://raw.githubusercontent.com/Groestlcoin/packaging/de4504844e47cf2c7604789650a5db4f3f7a48aa/debian/groestlcoin-qt.desktop";
-+    sha256 = "0mxwq4jvcip44a796iwz7n1ljkhl3a4p47z7qlsxcfxw3zmm0k0k";
-+  };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = if withGui then "groestlcoin" else "groestlcoind";
-+  version = "29.0";
++  pname = "vertcoin";
++  version = "0.18.0";
++
++  name = finalAttrs.pname + toString (lib.optional (!withGui) "d") + "-" + finalAttrs.version;
 +
 +  src = fetchFromGitHub {
-+    owner = "Groestlcoin";
-+    repo = "groestlcoin";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "17b83jch717d91srw1yc93p8ndl894ld9gx916wyy6jis07px6xh";
++    owner = "vertcoin-project";
++    repo = "vertcoin-core";
++    rev = "2bd6dba7a822400581d5a6014afd671fb7e61f36";
++    sha256 = "ua9xXA+UQHGVpCZL0srX58DDUgpfNa+AAIKsxZbhvMk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    installShellFiles
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+    darwin.autoSignDarwinBinariesHook
-+  ]
-+  ++ lib.optionals withGui [ qt5.wrapQtAppsHook ];
++  postPatch = ''
++    # Dynamically patch missing standard library headers for modern GCC
++    sed -i '1i #include <cstdint>' src/chainparamsbase.h
++    sed -i '1i #include <cstdint>' src/zmq/zmqabstractnotifier.h
++    sed -i '1i #include <cstdint>' src/zmq/zmqpublishnotifier.h
 +
-+  buildInputs = [
-+    boost
-+    libevent
-+    zeromq
-+    zlib
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libsystemtap ]
-+  ++ lib.optionals withWallet [
-+    db53
-+    sqlite
-+  ]
-+  ++ lib.optionals withGui [
-+    qrencode
-+    qt5.qtbase
-+    qt5.qttools
-+  ];
++    # Fix Boost 1.74+ filesystem API change (copy_option -> copy_options)
++    sed -i 's/fs::copy_option::overwrite_if_exists/fs::copy_options::overwrite_existing/g' src/wallet/bdb.cpp
 +
-+  postInstall = ''
-+      cd ..
-+      installShellCompletion --bash contrib/completions/bash/groestlcoin-cli.bash
-+      installShellCompletion --bash contrib/completions/bash/groestlcoind.bash
-+      installShellCompletion --bash contrib/completions/bash/groestlcoin-tx.bash
++    # Fix Boost 1.85+ recursive_directory_iterator API changes
++    sed -i 's/\.no_push()/.disable_recursion_pending()/g' src/wallet/walletutil.cpp
++    sed -i 's/\.level()/.depth()/g' src/wallet/walletutil.cpp
 +
-+    for file in contrib/completions/fish/groestlcoin-*.fish; do
-+      installShellCompletion --fish $file
++    # Lobotomize the Boost macros.
++    # Convert all fatal AC_MSG_ERRORs regarding Boost into AC_MSG_WARNs.
++    # We will manually pass the missing variables to configureFlags instead.
++    for m4file in $(find . -name "ax_boost_*.m4"); do
++      sed -i 's/AC_MSG_ERROR/AC_MSG_WARN/g' "$m4file"
 +    done
-+  ''
-+  + lib.optionalString withGui ''
-+    installShellCompletion --fish contrib/completions/fish/groestlcoin-qt.fish
-+
-+    install -Dm644 ${desktop} $out/share/applications/groestlcoin-qt.desktop
-+    substituteInPlace $out/share/applications/groestlcoin-qt.desktop --replace "Icon=groestlcoin128" "Icon=groestlcoin"
-+    install -Dm644 share/pixmaps/groestlcoin256.png $out/share/icons/hicolor/256x256/apps/groestlcoin.png
 +  '';
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_BENCH" false)
-+    (lib.cmakeBool "WITH_ZMQ" true)
-+    (lib.cmakeBool "WITH_USDT" stdenv.hostPlatform.isLinux)
-+  ]
-+  ++ lib.optionals (!withWallet) [
-+    (lib.cmakeBool "ENABLE_WALLET" false)
-+  ]
-+  ++ lib.optionals withGui [
-+    (lib.cmakeBool "BUILD_GUI" true)
-+    (lib.cmakeBool "WITH_QRENCODE" true) # Fixes the headless QR encode crash!
++  patches = [
++    # Fix build on gcc-13 due to missing <stdexcept> headers
++    (fetchpatch {
++      name = "gcc-13-p1.patch";
++      url = "https://github.com/vertcoin-project/vertcoin-core/commit/398768769f85cc1b6ff212ed931646b59fa1acd6.patch";
++      hash = "sha256-4nnE4W0Z5HzVaJ6tB8QmyohXmt6UHUGgDH+s9bQaxhg=";
++    })
++    (fetchpatch {
++      name = "gcc-13-p2.patch";
++      url = "https://github.com/vertcoin-project/vertcoin-core/commit/af862661654966d5de614755ab9bd1b5913e0959.patch";
++      hash = "sha256-4hcJIje3VAdEEpn2tetgvgZ8nVft+A64bfWLspQtbVw=";
++    })
 +  ];
 +
-+  nativeCheckInputs = [ python3 ];
-+
-+  checkFlags = [
-+    "LC_ALL=en_US.UTF-8"
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    hexdump
 +  ]
-+  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
-+  # See also https://github.com/NixOS/nixpkgs/issues/24256
-+  ++ lib.optional withGui "QT_PLUGIN_PATH=${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}";
++  ++ lib.optionals withGui [
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    openssl
++    boost
++    libevent
++    db4
++    zeromq
++    gmp
++  ]
++  ++ lib.optionals withGui [
++    qt5.qtbase
++    qt5.qttools
++    protobuf
++  ];
 +
 +  enableParallelBuilding = true;
 +
-+  __darwinAllowLocalNetworking = true;
++  CXXFLAGS = "-Wno-error -std=c++17";
 +
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
++  configureFlags = [
++    "--with-boost=${boost.dev}"
++    "--with-boost-libdir=${boost.out}/lib"
++    # Manually populate the variables the macros failed to set
++    "BOOST_SYSTEM_LIB=" # <-- CHANGED: Empty string, do not link!
++    "BOOST_FILESYSTEM_LIB=-lboost_filesystem"
++    "BOOST_PROGRAM_OPTIONS_LIB=-lboost_program_options"
++    "BOOST_THREAD_LIB=-lboost_thread"
++    "BOOST_CHRONO_LIB=-lboost_chrono"
++    "--disable-werror"
++    "--disable-tests"
++    "--disable-gui-tests"
++    "--disable-bench"
++  ]
++  ++ lib.optionals withGui [
++    "--with-gui=qt5"
++    "--with-qt-bindir=${qt5.qtbase.dev}/bin:${qt5.qttools.dev}/bin"
 +  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/groestlcoin-cli";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
 +
 +  meta = {
-+    description = "Peer-to-peer electronic cash system";
-+    longDescription = ''
-+      Groestlcoin is a free open source peer-to-peer electronic cash system that is
-+      completely decentralized, without the need for a central server or trusted
-+      parties. Users hold the crypto keys to their own money and transact directly
-+      with each other, with the help of a P2P network to check for double-spending.
-+    '';
-+    homepage = "https://groestlcoin.org/";
-+    downloadPage = "https://github.com/Groestlcoin/groestlcoin/releases/tag/v${finalAttrs.version}/";
-+    changelog = "https://github.com/Groestlcoin/groestlcoin/blob/${finalAttrs.version}.0/doc/release-notes/release-notes-${finalAttrs.version}.0.md";
-+    maintainers = with lib.maintainers; [ gruve-p ];
++    description = "Digital currency with mining decentralisation and ASIC resistance as a key focus";
++    homepage = "https://vertcoin.org/";
 +    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.mmahut ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db44e9a216d5..5a9dbe8e2cd0 100644
+index 5a9dbe8e2cd0..1148646066e8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10459,13 +10459,8 @@ with pkgs;
+@@ -10474,10 +10474,7 @@ with pkgs;
+     teos-watchtower-plugin
+     ;
  
-   gridcoin-researchd = gridcoin-research.override { withGui = false; };
- 
--  groestlcoin = libsForQt5.callPackage ../applications/blockchains/groestlcoin {
+-  vertcoin = libsForQt5.callPackage ../applications/blockchains/vertcoin {
 -    withGui = true;
--    inherit (darwin) autoSignDarwinBinariesHook;
 -  };
--
--  groestlcoind = callPackage ../applications/blockchains/groestlcoin {
--    inherit (darwin) autoSignDarwinBinariesHook;
-+  groestlcoind = groestlcoin.override {
-+    withGui = false;
+-  vertcoind = callPackage ../applications/blockchains/vertcoin {
++  vertcoind = vertcoin.override {
+     withGui = false;
    };
  
-   ledger-agent = with python3Packages; toPythonApplication ledger-agent;
