@@ -1,37 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mbednarek360" <mbednarek360@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmldiff: 2.6.3 -> 3.0b1
-Date: Wed, 08 Apr 2026 22:27:55 +0000
-Message-ID: <508092.patch.e92e7c137e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <508092@nixpkgs.nixlore.dev>
-References: <508092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_llama-cpp_8667_=E2=86=92_8709?=
+Date: Wed, 08 Apr 2026 22:31:53 +0000
+Message-ID: <508093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508092/commits/e92e7c137e4d6c22bf3d21dca0c386dc2ed48847
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508093
+X-GitHub-Login: mbednarek360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmldiff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xm/xmldiff/package.nix b/pkgs/by-name/xm/xmldiff/package.nix
-index 4eccca0ffc50..776fe37868fd 100644
---- a/pkgs/by-name/xm/xmldiff/package.nix
-+++ b/pkgs/by-name/xm/xmldiff/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "2.6.3";
-+  version = "3.0b1";
-   src = fetchFromGitHub {
-     owner = "Shoobx";
-     repo = "xmldiff";
-     rev = version;
--    hash = "sha256-qn8gGultTSNKPUro6Ap4xJGcbpxV+lKgZFpKvyPdhtc=";
-+    hash = "sha256-Kaogc76VC0XnWkc883IMK37v4SO76dnnqy+FQ1vymVw=";
-   };
- in
- python3.pkgs.buildPythonApplication {
+- Unstable (26.05)
+
+### Package name
+
+llama-cpp
+
+### Upstream version
+
+8709
+
+### Nixpkgs version
+
+8667
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@booxter @dit7ya @philiptaron @xddxdd @yuannan
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508093
