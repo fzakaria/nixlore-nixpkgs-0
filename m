@@ -1,31 +1,22 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.ghc: fix attr pointing to package set sometimes
-Date: Wed, 08 Apr 2026 16:42:12 +0000
-Message-ID: <507998.patch.3e5a8d1a8c56@nixpkgs.nixlore.dev>
-In-Reply-To: <507998@nixpkgs.nixlore.dev>
-References: <507998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
+Date: Wed, 08 Apr 2026 16:42:19 +0000
+Message-ID: <507836.rc3052830806@nixpkgs.nixlore.dev>
+In-Reply-To: <507836.patch.0150e1894f23@nixpkgs.nixlore.dev>
+References: <507836@nixpkgs.nixlore.dev> <507836.patch.0150e1894f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507998/commits/3e5a8d1a8c56395e362febf1d6b4c5e1146b572c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#discussion_r3052830806
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
+> @@ -77,23 +82,23 @@ bash.runCommand "${pname}-${version}"
+>        src/misc/wordexp.c
+>  
+>      # Configure
+> +    export CC="${binutilsTargetPrefix}gcc -B${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version} -Wl,-rpath,${libgcc}/lib/gcc/${hostPlatform.config}/${libgcc.version}"
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d494812635f2..b960bde7ed80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4259,7 +4259,7 @@ with pkgs;
-       # Prefer native-bignum to avoid linking issues with gmp;
-       # GHC 9.10 doesn't work too well with iserv-proxy.
-       if stdenv.hostPlatform.isStatic then
--        haskell.packages.native-bignum.ghc912
-+        haskell.compiler.native-bignum.ghc912
-       # JS backend can't use GMP
-       else if stdenv.targetPlatform.isGhcjs then
-         haskell.compiler.native-bignum.ghc910
+Should this use the wrapper?
