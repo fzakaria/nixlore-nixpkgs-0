@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.12.1 -> 4.13.0
-Date: Wed, 08 Apr 2026 01:53:35 +0000
-Message-ID: <507621.c4203285063@nixpkgs.nixlore.dev>
-In-Reply-To: <507621@nixpkgs.nixlore.dev>
-References: <507621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic-{graph,ai-slim}: 1.75.0 -> 1.77.0
+Date: Wed, 08 Apr 2026 01:55:20 +0000
+Message-ID: <507775.merged.1775613320@nixpkgs.nixlore.dev>
+In-Reply-To: <507775@nixpkgs.nixlore.dev>
+References: <507775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507621#issuecomment-4203285063
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507775
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8cbc8f33d66feaccc78a759d6ce93af522316a8f.
