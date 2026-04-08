@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.71 -> 3.1.72
-Date: Wed, 08 Apr 2026 10:26:13 +0000
-Message-ID: <507846.c4205571669@nixpkgs.nixlore.dev>
-In-Reply-To: <507846@nixpkgs.nixlore.dev>
-References: <507846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo18: switch to pypdf
+Date: Wed, 08 Apr 2026 10:26:24 +0000
+Message-ID: <507834.c4205572705@nixpkgs.nixlore.dev>
+In-Reply-To: <507834@nixpkgs.nixlore.dev>
+References: <507834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507846#issuecomment-4205571669
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507834#issuecomment-4205572705
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 507846`
-Commit: `89eb496163afae288c21a8ad73814ec3e06e0b21`
+Command: `nixpkgs-review pr 507834`
+Commit: `24c6ca86187114ffbb9ccc1327b0592fb48ccdf7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
-- python314Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python.dist
+- odoo18
+- odoo18.dist
