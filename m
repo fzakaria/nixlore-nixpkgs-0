@@ -1,15 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: restore removing precompiled files
-Date: Wed, 08 Apr 2026 13:42:40 +0000
-Message-ID: <506952.c4206681212@nixpkgs.nixlore.dev>
-In-Reply-To: <506952@nixpkgs.nixlore.dev>
-References: <506952@nixpkgs.nixlore.dev>
+Subject: Re: music-assistant: generated systemd unit leads to seccomp violation coredump
+Date: Wed, 08 Apr 2026 13:43:39 +0000
+Message-ID: <506696.c4206688948@nixpkgs.nixlore.dev>
+In-Reply-To: <506696@nixpkgs.nixlore.dev>
+References: <506696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506952#issuecomment-4206681212
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506696#issuecomment-4206688948
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, looks like so. There are also [some checks](https://github.com/ggml-org/llama.cpp/blob/3ba12fed0a50af94bd9cfdea6f0b59e5aba8ed4a/tools/server/webui/vite.config.ts#L72-L78) that might skip copying it. Not sure if it ever happens though.
+You could use `disabledModules` and import the unstable module. That would work, but using them separately is risky.
