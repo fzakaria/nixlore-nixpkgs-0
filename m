@@ -1,59 +1,77 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: 0.6.7 -> 0.7.1
-Date: Wed, 08 Apr 2026 22:13:55 +0000
-Message-ID: <508081.c4210038742@nixpkgs.nixlore.dev>
-In-Reply-To: <508081@nixpkgs.nixlore.dev>
-References: <508081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2026-04-08
+Date: Wed, 08 Apr 2026 22:17:41 +0000
+Message-ID: <508074.c4210055319@nixpkgs.nixlore.dev>
+In-Reply-To: <508074@nixpkgs.nixlore.dev>
+References: <508074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508081#issuecomment-4210038742
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508074#issuecomment-4210055319
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 508081`
-Commit: [`1612f56899daa634a75cf4508b1e92e57e1e16ac`](https://github.com/NixOS/nixpkgs/commit/1612f56899daa634a75cf4508b1e92e57e1e16ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1612f56899daa634a75cf4508b1e92e57e1e16ac..pull/508081/head))
-Merge: [`00cf14aaf062ecffa992ed9f4aa754b668f68811`](https://github.com/NixOS/nixpkgs/commit/00cf14aaf062ecffa992ed9f4aa754b668f68811)
-
-Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/24160514337
+Command: `nixpkgs-review pr 508074`
+Commit: `d9aa992ed94fc520f2c4c2b7d152c47f0dcba442`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 51 packages built:
 
-- phira
-- phira-free
-- phira-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- phira
-- phira-free
-- phira-unwrapped
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- phira
-- phira-free
-- phira-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- phira
-- phira-free
-- phira-unwrapped
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.luasnip
+- lua51Packages.neorg-interim-ls
+- lua51Packages.rustaceanvim
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.luasnip (lua52Packages.luasnip)
+- luaPackages.neorg-interim-ls (lua52Packages.neorg-interim-ls)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.luasnip
+- lua53Packages.neorg-interim-ls
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.luasnip
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- lua55Packages.haskell-tools-nvim
+- lua55Packages.lualine-nvim
+- lua55Packages.luasnip
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.luasnip
+- luajitPackages.neorg-interim-ls
+- luajitPackages.rustaceanvim
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.neorg-interim-ls
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
