@@ -1,121 +1,77 @@
 From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/beszel: check sandboxing and GPU collector wiring
-Date: Wed, 08 Apr 2026 22:23:41 +0000
-Message-ID: <508090.patch.511fbd206efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/beszel.agent: only allow /dev/zfs for zfs monitoring
+Date: Wed, 08 Apr 2026 22:23:42 +0000
+Message-ID: <508090.patch.fdc339634978@nixpkgs.nixlore.dev>
 In-Reply-To: <508090@nixpkgs.nixlore.dev>
 References: <508090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090/commits/511fbd206efd8ac7b49cc8476a27d642a6bc5e55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090/commits/fdc3396349781c0dc2b495b6a320f62918bd63f6
 X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test VM has no GPU, but the effect of the collectors on the
-generated unit can still be checked: add specialisations that are only
-inspected, never activated, and assert the sandbox settings, device
-access and capabilities they produce.
+The zfs commands only need the control device, so list it in
+DeviceAllow instead of disabling PrivateDevices, as syncoid does.
+PrivateUsers still has to go: zfs commands fail inside a user
+namespace since zfs 2.2.
 ---
- nixos/tests/beszel.nix | 75 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+ nixos/modules/services/monitoring/beszel-agent.nix |  5 +++--
+ nixos/tests/beszel.nix                             | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+index 2196bd26353a..dda4e96306c1 100644
+--- a/nixos/modules/services/monitoring/beszel-agent.nix
++++ b/nixos/modules/services/monitoring/beszel-agent.nix
+@@ -67,7 +67,7 @@ let
+       map (device: "${device} r") cfg.smartmon.deviceAllow
+     )
+     ++ lib.optionals (!cfg.smartmon.enable || cfg.smartmon.deviceAllow != [ ]) (
+-      collectorAttrs "deviceAllow"
++      collectorAttrs "deviceAllow" ++ lib.optionals config.boot.zfs.enabled [ "/dev/zfs rw" ]
+     );
+ 
+   serviceCapabilities =
+@@ -282,8 +282,9 @@ in
+ 
+         LockPersonality = true;
+         NoNewPrivileges = !cfg.smartmon.enable;
+-        PrivateDevices = !cfg.smartmon.enable && !config.boot.zfs.enabled && !gpuNeedsDevices;
++        PrivateDevices = !cfg.smartmon.enable && !gpuNeedsDevices;
+         PrivateTmp = true;
++        # zfs commands fail inside a user namespace since zfs 2.2, see syncoid.nix
+         PrivateUsers =
+           !cfg.smartmon.enable
+           && !config.boot.zfs.enabled
 diff --git a/nixos/tests/beszel.nix b/nixos/tests/beszel.nix
-index fbc6418c985a..8fd9fc79dd5a 100644
+index 8fd9fc79dd5a..d39c5c6042a8 100644
 --- a/nixos/tests/beszel.nix
 +++ b/nixos/tests/beszel.nix
-@@ -59,6 +59,44 @@
-             openFirewall = true;
+@@ -88,6 +88,12 @@
            };
          };
-+
-+        # Only inspected by the test script, never activated: the VM has no GPU,
-+        # but the generated units can still be checked.
-+        specialisation."gpu-sysfs".configuration = {
-+          services.beszel.agent = {
-+            enable = true;
-+            environment.GPU_COLLECTOR = [ "amd_sysfs" ];
-+          };
-+        };
-+
-+        specialisation."gpu-devices".configuration = {
-+          services.beszel.agent = {
-+            enable = true;
-+            environment.GPU_COLLECTOR = [ "intel_gpu_top" ];
-+          };
-+        };
-+
-+        specialisation."gpu-smartmon".configuration = {
-+          services.beszel.agent = {
-+            enable = true;
-+            # upstream's comma-separated form is accepted as well
-+            environment.GPU_COLLECTOR = "intel_gpu_top";
-+            smartmon = {
-+              enable = true;
-+              deviceAllow = [ "/dev/nvme0" ];
-+            };
-+          };
-+        };
-+
-+        specialisation."gpu-skipped".configuration = {
-+          services.beszel.agent = {
-+            enable = true;
-+            environment = {
-+              SKIP_GPU = true;
-+              GPU_COLLECTOR = [ "intel_gpu_top" ];
-+            };
-+          };
-+        };
-       };
-   };
  
-@@ -67,6 +105,13 @@
-     let
-       hubCfg = nodes.hubHost.services.beszel.hub;
-       agentCfg = nodes.agentHost.specialisation."agent".configuration.services.beszel.agent;
-+      # /run/current-system points at the "agent" specialisation after the switch,
-+      # so the units are read from the store directly.
-+      gpuUnit =
-+        name:
-+        "${
-+          nodes.agentHost.specialisation.${name}.configuration.system.build.toplevel
-+        }/etc/systemd/system/beszel-agent.service";
-     in
-     ''
-       import json
-@@ -115,5 +160,35 @@
-         agentHost.wait_for_unit("beszel-agent.service")
-         agentHost.wait_until_succeeds("journalctl -eu beszel-agent --grep 'SSH connection established'")
-         agentHost.wait_until_succeeds(f'curl -H \'Authorization: {user["token"]}\' -f ${agentCfg.environment.HUB_URL}/api/collections/systems/records | jq -e \'.items[].status == "up"\' ')
++        specialisation."zfs".configuration = {
++          networking.hostId = "8425e349";
++          boot.supportedFilesystems = [ "zfs" ];
++          services.beszel.agent.enable = true;
++        };
 +
-+      with subtest("Agent stays sandboxed without a GPU"):
-+        agentHost.succeed("systemctl show beszel-agent -p PrivateDevices --value | grep -qx yes")
-+        agentHost.succeed("systemctl show beszel-agent -p PrivateUsers --value | grep -qx yes")
+         specialisation."gpu-skipped".configuration = {
+           services.beszel.agent = {
+             enable = true;
+@@ -186,6 +192,12 @@
+         assert "DeviceAllow=/dev/nvme0 r" in smartmon, smartmon
+         assert "DeviceAllow=char-drm rw" in smartmon, smartmon
+ 
++        # zfs only gets /dev/zfs, but needs the host user namespace
++        zfs = agentHost.succeed("cat ${gpuUnit "zfs"}")
++        assert "PrivateDevices=true" in zfs, zfs
++        assert "DeviceAllow=/dev/zfs rw" in zfs, zfs
++        assert "PrivateUsers=false" in zfs, zfs
 +
-+      with subtest("GPU collectors shape the unit"):
-+        # sysfs-only collector keeps the sandbox
-+        sysfs = agentHost.succeed("cat ${gpuUnit "gpu-sysfs"}")
-+        assert "PrivateDevices=true" in sysfs, sysfs
-+        assert "PrivateUsers=true" in sysfs, sysfs
-+        assert "intel-gpu-tools" not in sysfs, sysfs
-+
-+        # device-based collector gets its devices as an allow-list, and
-+        # CAP_PERFMON/perf_event_open with the user namespace disabled
-+        devices = agentHost.succeed("cat ${gpuUnit "gpu-devices"}")
-+        assert "PrivateDevices=false" in devices, devices
-+        assert "PrivateUsers=false" in devices, devices
-+        assert "DeviceAllow=char-drm rw" in devices, devices
-+        assert "CAP_PERFMON" in devices, devices
-+        assert "perf_event_open" in devices, devices
-+
-+        # GPU devices must survive smartmon's DeviceAllow list
-+        smartmon = agentHost.succeed("cat ${gpuUnit "gpu-smartmon"}")
-+        assert "DeviceAllow=/dev/nvme0 r" in smartmon, smartmon
-+        assert "DeviceAllow=char-drm rw" in smartmon, smartmon
-+
-+        # SKIP_GPU wins over an explicitly configured collector
-+        skipped = agentHost.succeed("cat ${gpuUnit "gpu-skipped"}")
-+        assert "PrivateDevices=true" in skipped, skipped
-+        assert "intel-gpu-tools" not in skipped, skipped
-     '';
- }
+         # SKIP_GPU wins over an explicitly configured collector
+         skipped = agentHost.succeed("cat ${gpuUnit "gpu-skipped"}")
+         assert "PrivateDevices=true" in skipped, skipped
