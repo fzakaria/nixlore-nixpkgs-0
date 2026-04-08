@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "14NGiestas" <14NGiestas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brltty: 6.9 -> 6.9.1
-Date: Wed, 08 Apr 2026 02:28:16 +0000
-Message-ID: <507778.patch.517e574a6e60@nixpkgs.nixlore.dev>
-In-Reply-To: <507778@nixpkgs.nixlore.dev>
-References: <507778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode{,-desktop}: 1.3.13 -> 1.4.0
+Date: Wed, 08 Apr 2026 02:31:20 +0000
+Message-ID: <507779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507778/commits/517e574a6e606a2731f8d2a7a5ed2eaff0c1c682
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507779
+X-GitHub-Login: 14NGiestas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brltty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release v1.4.0 - https://github.com/anomalyco/opencode/releases/tag/v1.4.0
 
-diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
-index 2eea370f19b7..5555b279bc15 100644
---- a/pkgs/by-name/br/brltty/package.nix
-+++ b/pkgs/by-name/br/brltty/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "brltty";
--  version = "6.9";
-+  version = "6.9.1";
- 
-   src = fetchurl {
-     url = "https://brltty.app/archive/brltty-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-KiWymWeI5RqRq++m23SJKnZYowqIbdBSrmffZ59FDaQ=";
-+    sha256 = "sha256-gi3iyHtECf3wLWFU0bRoVsNTnT6onGWu80MPJ3Nnf3Y=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+### Breaking Changes
+- Diffs in metadata now only contain patch field (removed to/from fields)
+- UserMessage.variant moved to userMessage.model.variant
+
+### Highlights
+- Alibaba provider rate-limit retry
+- OTLP observability export
+- Full HTTP proxy support
+- TypeScript LSP memory fix
+
+Built on x86_64-linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507779
+base-commit: 77bbd72922d6b9f52151cea2d0dcbbf9f2581b69
