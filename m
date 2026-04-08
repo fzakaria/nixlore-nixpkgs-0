@@ -1,50 +1,54 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] groff: remove unused patch
-Date: Wed, 08 Apr 2026 01:08:15 +0000
-Message-ID: <507771.patch.339a64a75054@nixpkgs.nixlore.dev>
-In-Reply-To: <507771@nixpkgs.nixlore.dev>
-References: <507771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] immich: 2.6.3 -> 2.7.2
+Date: Wed, 08 Apr 2026 01:10:28 +0000
+Message-ID: <507772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507771/commits/339a64a7505492bf6fa495a7c324d377366fa20c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507772
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was missed in 50fca07b8e98d987eab929212651a9e004e959e7.
----
- .../fix-underspecified-getenv-prototype.patch | 24 -------------------
- 1 file changed, 24 deletions(-)
- delete mode 100644 pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
+https://github.com/immich-app/immich/releases/tag/v2.7.0
+https://github.com/immich-app/immich/releases/tag/v2.7.2
+https://github.com/immich-app/immich/security/advisories/GHSA-9qx4-67jm-cc66
 
-diff --git a/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch b/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
-deleted file mode 100644
-index 663f81f41c93..000000000000
---- a/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--commit e49b934b77a76443005f92a737dae7370b50e5f7
--Author: G. Branden Robinson <g.branden.robinson@gmail.com>
--Date:   Tue Jan 23 19:39:03 2024 -0600
--
--    [libgroff]: Fix underspecified getenv() prototype.
--
--    * src/libs/libgroff/getopt.c: Do it.  Seen when building groff on a
--      non-glibc-based system (clang 17 complains).
--
-----
--Link: https://lists.libreplanet.org/archive/html/groff-commit/2024-01/msg00103.html
--diff --git a/src/libs/libgroff/getopt.c b/src/libs/libgroff/getopt.c
--index 6d4ee5b3a..77f8da1ed 100644
----- a/src/libs/libgroff/getopt.c
--+++ b/src/libs/libgroff/getopt.c
--@@ -124,7 +124,7 @@ static struct _getopt_data getopt_data;
--    whose names are inconsistent.  */
-- 
-- #ifndef getenv
---extern char *getenv ();
--+extern char *getenv (const char *);
-- #endif
-- 
-- #endif /* not __GNU_LIBRARY__ */
+Closes #507746
+
+Took the liberty to update geodata as well, since it hasn't been updated in a while.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/507772
+base-commit: 9a01fad67a57e44e1b3e1d905c6881bcfb209e8a
