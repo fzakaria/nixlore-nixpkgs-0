@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: 1.4.22 -> 1.5.7
-Date: Wed, 08 Apr 2026 15:07:42 +0000
-Message-ID: <503924.merged.1775660862@nixpkgs.nixlore.dev>
-In-Reply-To: <503924@nixpkgs.nixlore.dev>
-References: <503924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
+Date: Wed, 08 Apr 2026 15:21:15 +0000
+Message-ID: <503933.rc3052373329@nixpkgs.nixlore.dev>
+In-Reply-To: <503933.rc3034100851@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev> <503933.rc3034100851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503924
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3052373329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 961b8edfa6169a6efa188558b07f3d234d66f3a7.
+> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+> @@ -14,20 +14,12 @@ let
+> [...]
+> -        };
+> +      music-assistant-models = super.music-assistant-models.overridePythonAttrs (oldAttrs: {
+> +        version = "1.1.108";
+>  
+> -        postPatch = ''
+> -          substituteInPlace pyproject.toml \
+> -            --replace-fail "0.0.0" "${version}"
+> -        '';
+
+I just double checked and it is written correctly into the library.
+
+`/nix/store/licw509vry9g4im49dj3xfb7q8x9c7wj-python3.13-music-assistant-models-1.1.110/lib/python3.13/site-packages/music_assistant_models-1.1.110.dist-info/`
