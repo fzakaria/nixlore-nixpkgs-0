@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.3 -> 1.20.4
-Date: Wed, 08 Apr 2026 17:19:09 +0000
-Message-ID: <507985.merged.1775668749@nixpkgs.nixlore.dev>
-In-Reply-To: <507985@nixpkgs.nixlore.dev>
-References: <507985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xdg-desktop-portal: 1.20.3 -> 1.20.4
+Date: Wed, 08 Apr 2026 17:19:55 +0000
+Message-ID: <508008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507985
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a94bed2a5e8be89b799c963afe574ec6f2ca4a9f.
+Bot-based backport to `release-25.11`, triggered by a label in #507985.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508008
+base-commit: c622965c17f22f252d9d83c45309f9b0bfdbb9fb
