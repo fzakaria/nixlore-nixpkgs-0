@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-gren: 2.0.0-unstable-2025-05-03 -> 2.0.0-unstable-2026-03-31
-Date: Wed, 08 Apr 2026 17:10:50 +0000
-Message-ID: <508005.patch.271480316eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <508005@nixpkgs.nixlore.dev>
-References: <508005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.3 -> 1.20.4
+Date: Wed, 08 Apr 2026 17:13:41 +0000
+Message-ID: <507985.rc3052994189@nixpkgs.nixlore.dev>
+In-Reply-To: <507985.rc3052693617@nixpkgs.nixlore.dev>
+References: <507985@nixpkgs.nixlore.dev> <507985.rc3052693617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508005/commits/271480316eb3ecacfe96b43e86be9ff33a25863b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507985#discussion_r3052994189
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+> @@ -32,9 +33,20 @@
+> [...]
+> +  # Update this revision when updating this package, found in https://github.com/flatpak/xdg-desktop-portal/blob/master/subprojects/libglnx.wrap
+> +  libglnxSrc = fetchFromGitLab {
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "libglnx";
+> +    rev = "ccea836b799256420788c463a638ded0636b1632";
+> +    hash = "sha256-H8Bg9QCSkt/aBOaHLyHYC2ei6OU7UpcLq8zLurkYOuA=";
+> +    fetchSubmodules = false;
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index bf672fccf608..f50d8e64a4d6 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -1015,10 +1015,10 @@
-   };
- 
-   gren = {
--    version = "2.0.0-unstable-2025-05-03";
-+    version = "2.0.0-unstable-2026-03-31";
-     url = "github:MaeBrooks/tree-sitter-gren";
--    rev = "c36aac51a915fdfcaf178128ba1e9c2205b25930";
--    hash = "sha256-XtLP2ncpwAiubHug6k4sJCYRZo5f+Nu02tho/4tVD/k=";
-+    rev = "cecd8ce9b18f1803d37682f33b6224978fd04d31";
-+    hash = "sha256-E96GzFmQDEb3Uq6sEThxqpRwqEH+JwE/hJ0xM1r2VjI=";
-     meta = {
-       license = lib.licenses.mit;
-       maintainers = with lib.maintainers; [
+The semantics aren't identical anyway so I wouldn't worry about trying to 1:1 match.
