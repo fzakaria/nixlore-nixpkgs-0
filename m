@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] python3Packages.mypy-boto3-*: updates
-Date: Wed, 08 Apr 2026 20:28:24 +0000
-Message-ID: <507847.r4078045495@nixpkgs.nixlore.dev>
-In-Reply-To: <507847@nixpkgs.nixlore.dev>
-References: <507847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.31.1 -> 0.31.2
+Date: Wed, 08 Apr 2026 20:30:00 +0000
+Message-ID: <507951.merged.1775680200@nixpkgs.nixlore.dev>
+In-Reply-To: <507951@nixpkgs.nixlore.dev>
+References: <507951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507847#pullrequestreview-4078045495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507951
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f8a999ef8da96da9164353f248d09e437f4066de.
