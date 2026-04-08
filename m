@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "goblinkingdev" <goblinkingdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hyponcloud: 0.9.1 -> 0.9.3
-Date: Wed, 08 Apr 2026 11:26:02 +0000
-Message-ID: <507864.patch.0c1f67e5fcaa@nixpkgs.nixlore.dev>
-In-Reply-To: <507864@nixpkgs.nixlore.dev>
-References: <507864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trae: init at 2.3.17433
+Date: Wed, 08 Apr 2026 11:27:12 +0000
+Message-ID: <507709.c4205898207@nixpkgs.nixlore.dev>
+In-Reply-To: <507709@nixpkgs.nixlore.dev>
+References: <507709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507864/commits/0c1f67e5fcaa8ab5971c1ae1989a27c0528b602d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507709#issuecomment-4205898207
+X-GitHub-Login: goblinkingdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hyponcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hyponcloud/default.nix b/pkgs/development/python-modules/hyponcloud/default.nix
-index 63c64e1713b0..b70d52bbc488 100644
---- a/pkgs/development/python-modules/hyponcloud/default.nix
-+++ b/pkgs/development/python-modules/hyponcloud/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "hyponcloud";
--  version = "0.9.1";
-+  version = "0.9.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jcisio";
-     repo = "hyponcloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EfAML6n/dhvpRVjghJUoAV3deP4YcMFon01UCwhT7Oc=";
-+    hash = "sha256-qPELNzaVQtlQQ8u1IvJNkEzywuVHol79Tv3w9Sfaar0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507709`
+Commit: `f418548caf093deaef9f131eefb77126168f53bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trae
