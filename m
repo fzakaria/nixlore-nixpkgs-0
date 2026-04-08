@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Wed, 08 Apr 2026 20:51:11 +0000
-Message-ID: <501943.rc3054100330@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3053695282@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3053695282@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 20:51:29 +0000
+Message-ID: <501943.rc3054101884@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.rc3053704499@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.rc3053704499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3054100330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3054101884
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
-> @@ -13,7 +13,21 @@ let
+> @@ -88,25 +144,26 @@ in
 > [...]
-> +      "postgres://${cfg.database.user}@${cfg.database.host}/${cfg.database.name}${lib.optionalString dbIsLocal "?host=/run/postgresql"}";
-> +
-> +  # postgresql.target waits for postgresql-setup.service (which runs
-> +  # ensureDatabases / ensureUsers) to complete, avoiding race conditions
-> +  # where the syncserver starts before its database and role exist.
-> +  dbService = if dbIsMySQL then "mysql.service" else "postgresql.target";
-> +
-> +  syncserver = cfg.package.override { dbBackend = cfg.database.type; };
+> -        ```
+> +        one service and one nodes by inserting them into the database manually, e.g.
+> +        by running the equivalent SQL for your database backend.
+>  
+>          {option}`${opt.singleNode.enable}` does this automatically when enabled
+>        '';
+>  
+>        package = lib.mkPackageOption pkgs "syncstorage-rs" { };
 
-Preference for the original change that just does the override.
+Preference to leave as is and use overrides in the module.
