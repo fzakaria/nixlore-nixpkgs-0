@@ -1,51 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.4.1 -> 8.6.0
-Date: Wed, 08 Apr 2026 23:07:00 +0000
-Message-ID: <508096.c4210277829@nixpkgs.nixlore.dev>
-In-Reply-To: <508096@nixpkgs.nixlore.dev>
-References: <508096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uim: remove null from inputs
+Date: Wed, 08 Apr 2026 23:07:12 +0000
+Message-ID: <508105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508096#issuecomment-4210277829
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Those packages are never undefined and if they would, that would be a bug, hence we can remove that outdated pattern.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 508096`
-Commit: [`3d12e576b39a22ac70cb5bf37509d091a0fb7949`](https://github.com/NixOS/nixpkgs/commit/3d12e576b39a22ac70cb5bf37509d091a0fb7949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d12e576b39a22ac70cb5bf37509d091a0fb7949..pull/508096/head))
-Merge: [`0d8386c5292a5e41f9e61dfa286bc19d5cabae50`](https://github.com/NixOS/nixpkgs/commit/0d8386c5292a5e41f9e61dfa286bc19d5cabae50)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24186724709
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/508105
+base-commit: 3e1eecf7e7d43c6ed4b70cb372e4d449db72675d
