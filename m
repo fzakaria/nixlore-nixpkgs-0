@@ -1,17 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 359 -> 360
-Date: Wed, 08 Apr 2026 20:20:39 +0000
-Message-ID: <508054.c4209342785@nixpkgs.nixlore.dev>
-In-Reply-To: <508054@nixpkgs.nixlore.dev>
-References: <508054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic: 0.11.1 -> 0.11.2
+Date: Wed, 08 Apr 2026 20:20:47 +0000
+Message-ID: <507948.r4078001532@nixpkgs.nixlore.dev>
+In-Reply-To: <507948@nixpkgs.nixlore.dev>
+References: <507948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508054#issuecomment-4209342785
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507948#pullrequestreview-4078001532
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running tests
+Approved.
 
-https://github.com/lucasew/nixcfg/actions/runs/24156650320
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
