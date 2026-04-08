@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dnsdist: 1.9.10 -> 1.9.12
-Date: Wed, 08 Apr 2026 11:06:10 +0000
-Message-ID: <507809.merged.1775646370@nixpkgs.nixlore.dev>
-In-Reply-To: <507809@nixpkgs.nixlore.dev>
-References: <507809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.94.1 -> 3.94.2
+Date: Wed, 08 Apr 2026 11:10:58 +0000
+Message-ID: <507854.c4205812619@nixpkgs.nixlore.dev>
+In-Reply-To: <507854@nixpkgs.nixlore.dev>
+References: <507854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507809
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507854#issuecomment-4205812619
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b5d476ea3060e8e5a804609137458c695a90fc0e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507854`
+Commit: `1d13f8506bbbcd1a5576f1569504863c9eeb032a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
