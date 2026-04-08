@@ -1,79 +1,15 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-cherry-pick: init at 1.2.0
-Date: Wed, 08 Apr 2026 17:54:22 +0000
-Message-ID: <508019.patch.a4a2d20aa1ab@nixpkgs.nixlore.dev>
-In-Reply-To: <508019@nixpkgs.nixlore.dev>
-References: <508019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xdg-desktop-portal: 1.20.3 -> 1.20.4
+Date: Wed, 08 Apr 2026 17:55:20 +0000
+Message-ID: <508008.merged.1775670920@nixpkgs.nixlore.dev>
+In-Reply-To: <508008@nixpkgs.nixlore.dev>
+References: <508008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508019/commits/a4a2d20aa1ab1721d9f2933a935787b8e74e2309
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508008
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-cherry-pick/package.nix | 54 ++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-cherry-pick/package.nix
-
-diff --git a/pkgs/by-name/gh/gh-cherry-pick/package.nix b/pkgs/by-name/gh/gh-cherry-pick/package.nix
-new file mode 100644
-index 000000000000..a85b93ce8d4e
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-cherry-pick/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "gh-cherry-pick";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "PerchunPak";
-+    repo = "gh-cherry-pick";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EiXWgiCV99k3810nCWA+AnlLjG8VKRCPnns9KtfGxqY=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "attrs"
-+    "trio"
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    attrs
-+    cyclopts
-+    httpx
-+    loguru
-+    trio
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    pytest
-+    pytest-cov-stub
-+    pytest-mock
-+    pytest-trio
-+  ];
-+
-+  pythonImportsCheck = [ "gh_cherry_pick" ];
-+
-+  meta = {
-+    description = "Cherry-pick commits across GitHub repositories using only the GitHub API";
-+    homepage = "https://github.com/PerchunPak/gh-cherry-pick";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.PerchunPak ];
-+    mainProgram = "gh-cherry-pick";
-+  };
-+})
+Merged into release-25.11 as 5518b5d5d01e19803653d8f4393d9ac2f2e304c0.
