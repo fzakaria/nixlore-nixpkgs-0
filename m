@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-fortran: 9.2.1 -> 9.3.0
-Date: Wed, 08 Apr 2026 12:42:12 +0000
-Message-ID: <507814.merged.1775652132@nixpkgs.nixlore.dev>
-In-Reply-To: <507814@nixpkgs.nixlore.dev>
-References: <507814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Wed, 08 Apr 2026 12:43:07 +0000
+Message-ID: <507754.c4206303453@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507814
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4206303453
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 230a85e3f1282a0924201c59717d91436ae25ff5.
+AH good catch with the nested target/ -- I'm just so used to Rust being at the root of things.
+
+Really helpful review, added you as a co-author on the relevant commits. Will you check the latest, to see if a rebase fixes the vulkan issues? It does seem to build in CI.
+
+I think the Swift patch could be mainlined, they're increasingly independent from Xcode.
+
+Will also note that somehow the generated binary on Darwin still.. does nothing -- on Linux the app actually works? The paths are not that different :( @xilec
