@@ -1,24 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.332.0 -> 2.333.1
-Date: Wed, 08 Apr 2026 17:27:05 +0000
-Message-ID: <506237.rc3053062181@nixpkgs.nixlore.dev>
-In-Reply-To: <506237.rc3052699154@nixpkgs.nixlore.dev>
-References: <506237@nixpkgs.nixlore.dev> <506237.rc3052699154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gzdoom: add missing cmakeFlags for darwin; use cmakeBool in cmakeFlags
+Date: Wed, 08 Apr 2026 17:32:33 +0000
+Message-ID: <506172.c4208182772@nixpkgs.nixlore.dev>
+In-Reply-To: <506172@nixpkgs.nixlore.dev>
+References: <506172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506237#discussion_r3053062181
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506172#issuecomment-4208182772
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-> @@ -157,7 +157,9 @@ buildDotnetModule (finalAttrs: {
->  
->    doCheck = true;
->  
-> +  # tests fail with sandboxing under darwin
->    __darwinAllowLocalNetworking = true;
-> +  __noChroot = true;
+Looks like they recently fixed the issue on `uzdoom`'s side (https://github.com/UZDoom/UZDoom/issues/641). As for `gzdoom`, it's development has been pretty stale since the fork and no commits have been pushed for 5 months now, hopefully a fix will eventually gets there too.
 
-Opened https://github.com/NixOS/nixpkgs/pull/508010
+I'm gonna close this PR, we will figure this out when `uzdoom` push a new release.
