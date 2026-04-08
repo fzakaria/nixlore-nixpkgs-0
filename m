@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Wed, 08 Apr 2026 12:02:12 +0000
-Message-ID: <505715.reopened.1775649732@nixpkgs.nixlore.dev>
-In-Reply-To: <505715@nixpkgs.nixlore.dev>
-References: <505715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] buffer: 0.10.2 -> 2026.1
+Date: Wed, 08 Apr 2026 13:43:50 +0000
+Message-ID: <505945.c4206690363@nixpkgs.nixlore.dev>
+In-Reply-To: <505945@nixpkgs.nixlore.dev>
+References: <505945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505945#issuecomment-4206690363
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
