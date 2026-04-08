@@ -1,48 +1,90 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uim: remove null from inputs
-Date: Wed, 08 Apr 2026 23:07:12 +0000
-Message-ID: <508105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uim: remove null from inputs
+Date: Wed, 08 Apr 2026 23:07:13 +0000
+Message-ID: <508105.patch.1c8f2099d886@nixpkgs.nixlore.dev>
+In-Reply-To: <508105@nixpkgs.nixlore.dev>
+References: <508105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508105/commits/1c8f2099d88650d5c322acc1972dc946d836f513
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those packages are never undefined and if they would, that would be a bug, hence we can remove that outdated pattern.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Those packages are never undefined and if they would, that would be a
+bug, hence we can remove that outdated pattern.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508105
-base-commit: 3e1eecf7e7d43c6ed4b70cb372e4d449db72675d
+ pkgs/by-name/ui/uim/package.nix | 36 ++++++++++-----------------------
+ 1 file changed, 11 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uim/package.nix b/pkgs/by-name/ui/uim/package.nix
+index 36e96c610829..897ae44d915e 100644
+--- a/pkgs/by-name/ui/uim/package.nix
++++ b/pkgs/by-name/ui/uim/package.nix
+@@ -16,46 +16,32 @@
+   m17n_db,
+   expat,
+   withAnthy ? true,
+-  anthy ? null,
++  anthy,
+   withGtk ? true,
+   withGtk2 ? withGtk,
+-  gtk2 ? null,
++  gtk2,
+   withGtk3 ? withGtk,
+-  gtk3 ? null,
++  gtk3,
+   # Was never enabled in the history of this package and is not needed by any
+   # dependent package, hence disabled to save up closure size.
+   withQt ? false,
+   withQt5 ? withQt,
+-  qt5 ? null,
++  qt5,
+   withLibnotify ? true,
+-  libnotify ? null,
++  libnotify,
+   withSqlite ? true,
+-  sqlite ? null,
++  sqlite,
+   withNetworking ? true,
+-  curl ? null,
+-  openssl ? null,
++  curl,
++  openssl,
+   withFFI ? true,
+-  libffi ? null,
++  libffi,
+ 
+   # Things that are clearly an overkill to be enabled by default
+   withMisc ? false,
+-  libeb ? null,
++  libeb,
+ }:
+ 
+-let
+-  automake = automake116x;
+-in
+-
+-assert withGtk2 -> gtk2 != null;
+-assert withGtk3 -> gtk3 != null;
+-
+-assert withAnthy -> anthy != null;
+-assert withLibnotify -> libnotify != null;
+-assert withSqlite -> sqlite != null;
+-assert withNetworking -> curl != null && openssl != null;
+-assert withFFI -> libffi != null;
+-assert withMisc -> libeb != null;
+-
+ stdenv.mkDerivation (finalAttrs: {
+   version = "1.9.6";
+   pname = "uim";
+@@ -70,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoconf
+-    automake
++    automake116x
+     intltool
+     libtool
+     pkg-config
