@@ -1,41 +1,48 @@
 From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] doc/meta: Reword *logical values* for CPEs
-Date: Wed, 08 Apr 2026 20:27:53 +0000
-Message-ID: <508061.patch.9ac62ecd610d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] doc/meta: Fix documentation for `edition` CPE field
+Date: Wed, 08 Apr 2026 20:27:54 +0000
+Message-ID: <508061.patch.e52e23f041e6@nixpkgs.nixlore.dev>
 In-Reply-To: <508061@nixpkgs.nixlore.dev>
 References: <508061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508061/commits/9ac62ecd610df82312d4c396de11b446f94ce249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508061/commits/e52e23f041e6802d5695258d61eb184428dab1cc
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original wording missed the *not meaningful* nuance, and adding an
-`or` clause within the sentence would have made it hard to understand.
+The field could have been simply removed from the list, as it is not
+used, but it should be present in that form at least for *some
+undefined* length of time to present as a correction for anyone using
+the `edition` field mistakenly.
 
-Instead, it is now split into a list, and ordered in the same order as
-found in `5.3.1` in NISTIR 7695.
+My claim comes from the literal source listed in the next paragraph
+(NISTIR 7695), the first few words of `5.3.3.6` are:
 
-The logical name used by the specification (ANY/NA) was also added.
+> The edition attribute is considered deprecated
+
+Thus we consider it deprecated.
+
+Furthermore the section documents that it should be using the value
+`ANY`. It could be considered debatable as `NA` should be used “when
+there is no legal or meaningful value for that attribute, or when
+that attribute is not used as part of the description”... But the spec
+states that `ANY` should be used, so we state `ANY` should be used.
 ---
- doc/stdenv/meta.chapter.md | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ doc/stdenv/meta.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 1e1e190b3eda..285211a401da 100644
+index 285211a401da..d1823717b4b8 100644
 --- a/doc/stdenv/meta.chapter.md
 +++ b/doc/stdenv/meta.chapter.md
-@@ -296,7 +296,10 @@ Some of them are as follows:
+@@ -292,7 +292,7 @@ Some of them are as follows:
+ * *product* - name of the package
+ * *version* - version of the package
+ * *update* - name of the latest update, can be a patch version for semantically versioned packages
+-* *edition* - any additional specification about the version
++* *edition* - deprecated and should be set to `*`
  
  You can find information about all of these attributes in the [official specification](https://csrc.nist.gov/projects/security-content-automation-protocol/specifications/cpe/naming) (heading 5.3.3, pages 11-13).
- 
--Any fields that don't have a value are set to either `-` if the value is not available or `*` when the field can match any value.
-+Any fields that don't have a value are set to either:
-+
-+* `*` (ANY) when the field can match any value
-+* `-` (NA) when the value is not meaningful or not used in the description
- 
- For example, for glibc 2.40.1 CPE would be `cpe:2.3:a:gnu:glibc:2.40:1:*:*:*:*:*:*`.
  
