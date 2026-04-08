@@ -1,201 +1,118 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] bitcoin-knots: migrate to by-name
-Date: Wed, 08 Apr 2026 20:36:37 +0000
-Message-ID: <508064.patch.32570dccba66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] elements: migrate to by-name
+Date: Wed, 08 Apr 2026 20:36:38 +0000
+Message-ID: <508064.patch.c16650203990@nixpkgs.nixlore.dev>
 In-Reply-To: <508064@nixpkgs.nixlore.dev>
 References: <508064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/32570dccba66022ce29a827e789fe6c547a94137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508064/commits/c166502039902b5f4f149937b863a4a38c4d03a5
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/bitcoin-knots/default.nix     | 204 ------------------
- pkgs/by-name/bi/bitcoin-knots/package.nix     | 202 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |   8 +-
- 3 files changed, 203 insertions(+), 211 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/bitcoin-knots/default.nix
- create mode 100644 pkgs/by-name/bi/bitcoin-knots/package.nix
+ .../blockchains/elements/default.nix          | 115 ------------------
+ pkgs/by-name/el/elements/package.nix          | 112 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   7 +-
+ 3 files changed, 113 insertions(+), 121 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/elements/default.nix
+ create mode 100644 pkgs/by-name/el/elements/package.nix
 
-diff --git a/pkgs/applications/blockchains/bitcoin-knots/default.nix b/pkgs/applications/blockchains/bitcoin-knots/default.nix
+diff --git a/pkgs/applications/blockchains/elements/default.nix b/pkgs/applications/blockchains/elements/default.nix
 deleted file mode 100644
-index b964f032a7e4..000000000000
---- a/pkgs/applications/blockchains/bitcoin-knots/default.nix
+index daa9ccd0e04a..000000000000
+--- a/pkgs/applications/blockchains/elements/default.nix
 +++ /dev/null
-@@ -1,204 +0,0 @@
+@@ -1,115 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
 -  fetchFromGitHub,
--  cmake,
+-  fetchpatch2,
+-  autoreconfHook,
 -  pkg-config,
--  installShellFiles,
+-  util-linux,
+-  hexdump,
 -  autoSignDarwinBinariesHook,
 -  wrapQtAppsHook ? null,
 -  boost,
 -  libevent,
--  libsodium,
+-  miniupnpc,
 -  zeromq,
 -  zlib,
 -  db48,
 -  sqlite,
 -  qrencode,
--  libsystemtap,
 -  qtbase ? null,
 -  qttools ? null,
 -  python3,
--  versionCheckHook,
 -  withGui,
 -  withWallet ? true,
--  enableTracing ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic,
--  gnupg,
--  imagemagick,
--  librsvg,
--  libicns,
--  # Signatures from the following GPG public keys checked during verification of the source code.
--  # The list can be found at https://github.com/bitcoinknots/guix.sigs/tree/knots/builder-keys
--  builderKeys ? [
--    "1A3E761F19D2CC7785C5502EA291A2C45D0C504A" # luke-jr.gpg
--    "DAED928C727D3E613EC46635F5073C4F4882FFFC" # leo-haf.gpg
--  ],
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = if withGui then "bitcoin-knots" else "bitcoind-knots";
--  version = "29.3.knots20260508";
+-  pname = if withGui then "elements" else "elementsd";
+-  version = "23.3.3";
 -
--  src = fetchurl {
--    url = "https://bitcoinknots.org/files/29.x/${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz";
--    # hash retrieved from signed SHA256SUMS
--    hash = "sha256-jjrr2sqzL29rZdkMmKGIlSVToSpXfgtY0TUlv9Wd1jA=";
+-  src = fetchFromGitHub {
+-    owner = "ElementsProject";
+-    repo = "elements";
+-    rev = "elements-${finalAttrs.version}";
+-    sha256 = "sha256-u0/IVOr6ivN7SrM44NPNqs0yPBDqElD79pKcn+384B4=";
 -  };
 -
 -  nativeBuildInputs = [
--    cmake
+-    autoreconfHook
 -    pkg-config
--    installShellFiles
--    gnupg
 -  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ hexdump ]
 -  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
 -    autoSignDarwinBinariesHook
 -  ]
--  ++ lib.optionals withGui [
--    imagemagick # for convert
--    librsvg # for rsvg-convert
--    wrapQtAppsHook
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isDarwin && withGui) [
--    libicns # for png2icns
--  ];
+-  ++ lib.optionals withGui [ wrapQtAppsHook ];
 -
 -  buildInputs = [
 -    boost
 -    libevent
--    libsodium
+-    miniupnpc
 -    zeromq
 -    zlib
 -  ]
--  ++ lib.optionals enableTracing [ libsystemtap ]
--  ++ lib.optionals withWallet [ sqlite ]
--  # building with db48 (for legacy descriptor wallet support) is broken on Darwin
--  ++ lib.optionals (withWallet && !stdenv.hostPlatform.isDarwin) [ db48 ]
+-  ++ lib.optionals withWallet [
+-    db48
+-    sqlite
+-  ]
 -  ++ lib.optionals withGui [
 -    qrencode
 -    qtbase
 -    qttools
 -  ];
 -
--  preUnpack =
--    let
--      majorVersion = lib.versions.major finalAttrs.version;
--
--      publicKeys = fetchFromGitHub {
--        owner = "bitcoinknots";
--        repo = "guix.sigs";
--        rev = "15113e2fe61b31354a6bcc3fddd17f759ce20c4a";
--        sha256 = "sha256-snbs2j88k9CBdv8+s3GaFoIXyJRVWlKoxiKA8R6ek9Y=";
--      };
--
--      checksums = fetchurl {
--        url = "https://bitcoinknots.org/files/${majorVersion}.x/${finalAttrs.version}/SHA256SUMS";
--        hash = "sha256-vFfeObwXowk143DSv9WZ++u+KA0fuHexFU1NizrCiV4=";
--      };
--
--      signatures = fetchurl {
--        url = "https://bitcoinknots.org/files/${majorVersion}.x/${finalAttrs.version}/SHA256SUMS.asc";
--        hash = "sha256-8pVhrITphjs7rnJZrmxAU92GVgkjVPlkA54ne9iwiIs=";
--      };
--
--      verifyBuilderKeys =
--        let
--          script = publicKey: ''
--            echo "Checking if public key ${publicKey} signed the checksum file..."
--            grep "^\[GNUPG:\] VALIDSIG .* ${publicKey}$" verify.log > /dev/null
--            echo "OK"
--          '';
--        in
--        builtins.concatStringsSep "\n" (map script builderKeys);
--    in
--    ''
--      pushd $(mktemp -d)
--      export GNUPGHOME=$PWD/gnupg
--      mkdir -m 700 -p $GNUPGHOME
--      gpg --no-autostart --batch --import ${publicKeys}/builder-keys/*
--      ln -s ${checksums} ./SHA256SUMS
--      ln -s ${signatures} ./SHA256SUMS.asc
--      ln -s $src ./bitcoin-${finalAttrs.version}.tar.gz
--      gpg --no-autostart --batch --verify --status-fd 1 SHA256SUMS.asc SHA256SUMS > verify.log
--      ${verifyBuilderKeys}
--      echo "Checking ${checksums} for bitcoin-${finalAttrs.version}.tar.gz..."
--      grep bitcoin-${finalAttrs.version}.tar.gz SHA256SUMS > SHA256SUMS.filtered
--      echo "Verifying the checksum of bitcoin-${finalAttrs.version}.tar.gz..."
--      sha256sum -c SHA256SUMS.filtered
--      popd
--    '';
--
--  postInstall = ''
--    cd ..
--    installShellCompletion --bash contrib/completions/bash/bitcoin-cli.bash
--    installShellCompletion --bash contrib/completions/bash/bitcoind.bash
--    installShellCompletion --bash contrib/completions/bash/bitcoin-tx.bash
--
--    installShellCompletion --fish contrib/completions/fish/bitcoin-cli.fish
--    installShellCompletion --fish contrib/completions/fish/bitcoind.fish
--    installShellCompletion --fish contrib/completions/fish/bitcoin-tx.fish
--    installShellCompletion --fish contrib/completions/fish/bitcoin-util.fish
--    installShellCompletion --fish contrib/completions/fish/bitcoin-wallet.fish
--  ''
--  + lib.optionalString withGui ''
--    installShellCompletion --fish contrib/completions/fish/bitcoin-qt.fish
--  '';
--
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_BENCH" false)
--    (lib.cmakeBool "WITH_ZMQ" true)
--    # building with db48 (for legacy wallet support) is broken on Darwin
--    (lib.cmakeBool "WITH_BDB" (withWallet && !stdenv.hostPlatform.isDarwin))
--    (lib.cmakeBool "WITH_USDT" enableTracing)
--    (lib.cmakeFeature "RDTS_CONSENT" "RUNTIME_WARN")
+-  configureFlags = [
+-    "--with-boost-libdir=${boost.out}/lib"
+-    "--disable-bench"
 -  ]
 -  ++ lib.optionals (!finalAttrs.doCheck) [
--    (lib.cmakeBool "BUILD_TESTS" false)
--    (lib.cmakeBool "BUILD_FUZZ_BINARY" false)
--    (lib.cmakeBool "BUILD_GUI_TESTS" false)
+-    "--disable-tests"
+-    "--disable-gui-tests"
 -  ]
 -  ++ lib.optionals (!withWallet) [
--    (lib.cmakeBool "ENABLE_WALLET" false)
+-    "--disable-wallet"
 -  ]
 -  ++ lib.optionals withGui [
--    (lib.cmakeBool "BUILD_GUI" true)
+-    "--with-gui=qt5"
+-    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
 -  ];
 -
--  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) {
--    NIX_LDFLAGS = "-levent_core";
--  };
+-  # fix "Killed: 9  test/test_bitcoin"
+-  # https://github.com/NixOS/nixpkgs/issues/179474
+-  hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
+-    "fortify"
+-    "stackprotector"
+-  ];
 -
 -  nativeCheckInputs = [ python3 ];
 -
@@ -210,200 +127,110 @@ index b964f032a7e4..000000000000
 -
 -  enableParallelBuilding = true;
 -
--  __darwinAllowLocalNetworking = true;
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgram = "${placeholder "out"}/bin/bitcoin-cli";
--  doInstallCheck = true;
--
 -  meta = {
--    description = "Derivative of Bitcoin Core";
--    homepage = "https://bitcoinknots.org/";
--    changelog = "https://github.com/bitcoinknots/bitcoin/blob/v${finalAttrs.version}/doc/release-notes.md";
--    maintainers = with lib.maintainers; [
--      prusnak
--      mmahut
--    ];
+-    description = "Open Source implementation of advanced blockchain features extending the Bitcoin protocol";
+-    longDescription = ''
+-      The Elements blockchain platform is a collection of feature experiments and extensions to the
+-      Bitcoin protocol. This platform enables anyone to build their own businesses or networks
+-      pegged to Bitcoin as a sidechain or run as a standalone blockchain with arbitrary asset
+-      tokens.
+-    '';
+-    homepage = "https://www.github.com/ElementsProject/elements";
+-    maintainers = with lib.maintainers; [ prusnak ];
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/by-name/bi/bitcoin-knots/package.nix b/pkgs/by-name/bi/bitcoin-knots/package.nix
+diff --git a/pkgs/by-name/el/elements/package.nix b/pkgs/by-name/el/elements/package.nix
 new file mode 100644
-index 000000000000..ee766f027c6e
+index 000000000000..2bdac00f7537
 --- /dev/null
-+++ b/pkgs/by-name/bi/bitcoin-knots/package.nix
-@@ -0,0 +1,202 @@
++++ b/pkgs/by-name/el/elements/package.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
 +  fetchFromGitHub,
-+  cmake,
++  autoreconfHook,
 +  pkg-config,
-+  installShellFiles,
++  util-linux,
++  hexdump,
 +  darwin,
 +  boost,
 +  libevent,
-+  libsodium,
++  miniupnpc,
 +  zeromq,
 +  zlib,
 +  db48,
-+  qt5,
 +  sqlite,
 +  qrencode,
-+  libsystemtap,
++  qt5,
 +  python3,
-+  versionCheckHook,
 +  withGui ? true,
 +  withWallet ? true,
-+  enableTracing ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic,
-+  gnupg,
-+  imagemagick,
-+  librsvg,
-+  libicns,
-+  # Signatures from the following GPG public keys checked during verification of the source code.
-+  # The list can be found at https://github.com/bitcoinknots/guix.sigs/tree/knots/builder-keys
-+  builderKeys ? [
-+    "1A3E761F19D2CC7785C5502EA291A2C45D0C504A" # luke-jr.gpg
-+    "DAED928C727D3E613EC46635F5073C4F4882FFFC" # leo-haf.gpg
-+  ],
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = if withGui then "bitcoin-knots" else "bitcoind-knots";
-+  version = "29.3.knots20260508";
++  pname = if withGui then "elements" else "elementsd";
++  version = "23.3.3";
 +
-+  src = fetchurl {
-+    url = "https://bitcoinknots.org/files/29.x/${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz";
-+    # hash retrieved from signed SHA256SUMS
-+    hash = "sha256-jjrr2sqzL29rZdkMmKGIlSVToSpXfgtY0TUlv9Wd1jA=";
++  src = fetchFromGitHub {
++    owner = "ElementsProject";
++    repo = "elements";
++    rev = "elements-${finalAttrs.version}";
++    sha256 = "sha256-u0/IVOr6ivN7SrM44NPNqs0yPBDqElD79pKcn+384B4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
++    autoreconfHook
 +    pkg-config
-+    installShellFiles
-+    gnupg
 +  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ hexdump ]
 +  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
 +    darwin.autoSignDarwinBinariesHook
 +  ]
-+  ++ lib.optionals withGui [
-+    imagemagick # for convert
-+    librsvg # for rsvg-convert
-+    qt5.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && withGui) [
-+    libicns # for png2icns
-+  ];
++  ++ lib.optionals withGui [ qt5.wrapQtAppsHook ];
 +
 +  buildInputs = [
 +    boost
 +    libevent
-+    libsodium
++    miniupnpc
 +    zeromq
 +    zlib
 +  ]
-+  ++ lib.optionals enableTracing [ libsystemtap ]
-+  ++ lib.optionals withWallet [ sqlite ]
-+  # building with db48 (for legacy descriptor wallet support) is broken on Darwin
-+  ++ lib.optionals (withWallet && !stdenv.hostPlatform.isDarwin) [ db48 ]
++  ++ lib.optionals withWallet [
++    db48
++    sqlite
++  ]
 +  ++ lib.optionals withGui [
 +    qrencode
 +    qt5.qtbase
 +    qt5.qttools
 +  ];
 +
-+  preUnpack =
-+    let
-+      majorVersion = lib.versions.major finalAttrs.version;
-+
-+      publicKeys = fetchFromGitHub {
-+        owner = "bitcoinknots";
-+        repo = "guix.sigs";
-+        rev = "15113e2fe61b31354a6bcc3fddd17f759ce20c4a";
-+        sha256 = "sha256-snbs2j88k9CBdv8+s3GaFoIXyJRVWlKoxiKA8R6ek9Y=";
-+      };
-+
-+      checksums = fetchurl {
-+        url = "https://bitcoinknots.org/files/${majorVersion}.x/${finalAttrs.version}/SHA256SUMS";
-+        hash = "sha256-vFfeObwXowk143DSv9WZ++u+KA0fuHexFU1NizrCiV4=";
-+      };
-+
-+      signatures = fetchurl {
-+        url = "https://bitcoinknots.org/files/${majorVersion}.x/${finalAttrs.version}/SHA256SUMS.asc";
-+        hash = "sha256-8pVhrITphjs7rnJZrmxAU92GVgkjVPlkA54ne9iwiIs=";
-+      };
-+
-+      verifyBuilderKeys =
-+        let
-+          script = publicKey: ''
-+            echo "Checking if public key ${publicKey} signed the checksum file..."
-+            grep "^\[GNUPG:\] VALIDSIG .* ${publicKey}$" verify.log > /dev/null
-+            echo "OK"
-+          '';
-+        in
-+        builtins.concatStringsSep "\n" (map script builderKeys);
-+    in
-+    ''
-+      pushd $(mktemp -d)
-+      export GNUPGHOME=$PWD/gnupg
-+      mkdir -m 700 -p $GNUPGHOME
-+      gpg --no-autostart --batch --import ${publicKeys}/builder-keys/*
-+      ln -s ${checksums} ./SHA256SUMS
-+      ln -s ${signatures} ./SHA256SUMS.asc
-+      ln -s $src ./bitcoin-${finalAttrs.version}.tar.gz
-+      gpg --no-autostart --batch --verify --status-fd 1 SHA256SUMS.asc SHA256SUMS > verify.log
-+      ${verifyBuilderKeys}
-+      echo "Checking ${checksums} for bitcoin-${finalAttrs.version}.tar.gz..."
-+      grep bitcoin-${finalAttrs.version}.tar.gz SHA256SUMS > SHA256SUMS.filtered
-+      echo "Verifying the checksum of bitcoin-${finalAttrs.version}.tar.gz..."
-+      sha256sum -c SHA256SUMS.filtered
-+      popd
-+    '';
-+
-+  postInstall = ''
-+    cd ..
-+    installShellCompletion --bash contrib/completions/bash/bitcoin-cli.bash
-+    installShellCompletion --bash contrib/completions/bash/bitcoind.bash
-+    installShellCompletion --bash contrib/completions/bash/bitcoin-tx.bash
-+
-+    installShellCompletion --fish contrib/completions/fish/bitcoin-cli.fish
-+    installShellCompletion --fish contrib/completions/fish/bitcoind.fish
-+    installShellCompletion --fish contrib/completions/fish/bitcoin-tx.fish
-+    installShellCompletion --fish contrib/completions/fish/bitcoin-util.fish
-+    installShellCompletion --fish contrib/completions/fish/bitcoin-wallet.fish
-+  ''
-+  + lib.optionalString withGui ''
-+    installShellCompletion --fish contrib/completions/fish/bitcoin-qt.fish
-+  '';
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_BENCH" false)
-+    (lib.cmakeBool "WITH_ZMQ" true)
-+    # building with db48 (for legacy wallet support) is broken on Darwin
-+    (lib.cmakeBool "WITH_BDB" (withWallet && !stdenv.hostPlatform.isDarwin))
-+    (lib.cmakeBool "WITH_USDT" enableTracing)
-+    (lib.cmakeFeature "RDTS_CONSENT" "RUNTIME_WARN")
++  configureFlags = [
++    "--with-boost-libdir=${boost.out}/lib"
++    "--disable-bench"
 +  ]
 +  ++ lib.optionals (!finalAttrs.doCheck) [
-+    (lib.cmakeBool "BUILD_TESTS" false)
-+    (lib.cmakeBool "BUILD_FUZZ_BINARY" false)
-+    (lib.cmakeBool "BUILD_GUI_TESTS" false)
++    "--disable-tests"
++    "--disable-gui-tests"
 +  ]
 +  ++ lib.optionals (!withWallet) [
-+    (lib.cmakeBool "ENABLE_WALLET" false)
++    "--disable-wallet"
 +  ]
 +  ++ lib.optionals withGui [
-+    (lib.cmakeBool "BUILD_GUI" true)
++    "--with-gui=qt5"
++    "--with-qt-bindir=${qt5.qtbase.dev}/bin:${qt5.qttools.dev}/bin"
 +  ];
 +
-+  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) {
-+    NIX_LDFLAGS = "-levent_core";
-+  };
++  # fix "Killed: 9  test/test_bitcoin"
++  # https://github.com/NixOS/nixpkgs/issues/179474
++  hardeningDisable = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
++    "fortify"
++    "stackprotector"
++  ];
 +
 +  nativeCheckInputs = [ python3 ];
 +
@@ -418,43 +245,36 @@ index 000000000000..ee766f027c6e
 +
 +  enableParallelBuilding = true;
 +
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/bitcoin-cli";
-+  doInstallCheck = true;
-+
 +  meta = {
-+    description = "Derivative of Bitcoin Core";
-+    homepage = "https://bitcoinknots.org/";
-+    changelog = "https://github.com/bitcoinknots/bitcoin/blob/v${finalAttrs.version}/doc/release-notes.md";
-+    maintainers = with lib.maintainers; [
-+      prusnak
-+      mmahut
-+    ];
++    description = "Open Source implementation of advanced blockchain features extending the Bitcoin protocol";
++    longDescription = ''
++      The Elements blockchain platform is a collection of feature experiments and extensions to the
++      Bitcoin protocol. This platform enables anyone to build their own businesses or networks
++      pegged to Bitcoin as a sidechain or run as a standalone blockchain with arbitrary asset
++      tokens.
++    '';
++    homepage = "https://www.github.com/ElementsProject/elements";
++    maintainers = with lib.maintainers; [ prusnak ];
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d0e11e21108..b99f6b6a4de6 100644
+index b99f6b6a4de6..db44e9a216d5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10449,14 +10449,8 @@ with pkgs;
+@@ -10453,13 +10453,8 @@ with pkgs;
      withGui = false;
    };
  
--  bitcoin-knots = libsForQt5.callPackage ../applications/blockchains/bitcoin-knots {
+-  elements = libsForQt5.callPackage ../applications/blockchains/elements {
 -    withGui = true;
 -    inherit (darwin) autoSignDarwinBinariesHook;
 -  };
--
--  bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots {
-+  bitcoind-knots = bitcoin-knots.override {
+-  elementsd = callPackage ../applications/blockchains/elements {
++  elementsd = elements.override {
      withGui = false;
 -    inherit (darwin) autoSignDarwinBinariesHook;
    };
  
-   elements = libsForQt5.callPackage ../applications/blockchains/elements {
+   gridcoin-researchd = gridcoin-research.override { withGui = false; };
