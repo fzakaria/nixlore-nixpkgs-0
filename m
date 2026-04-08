@@ -1,113 +1,35 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/etc: clear stale opaque markers from mutable overlay upperdir
-Date: Wed, 08 Apr 2026 14:41:55 +0000
-Message-ID: <507963.patch.1c7c4d2291cf@nixpkgs.nixlore.dev>
-In-Reply-To: <507963@nixpkgs.nixlore.dev>
-References: <507963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
+Date: Wed, 08 Apr 2026 14:42:52 +0000
+Message-ID: <507676.rc3052119751@nixpkgs.nixlore.dev>
+In-Reply-To: <507676.rc3051374779@nixpkgs.nixlore.dev>
+References: <507676@nixpkgs.nixlore.dev> <507676.rc3051374779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507963/commits/1c7c4d2291cfdace47c1b448aa19a396f99e7036
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3052119751
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix by walking the newly-mounted metadata layer before the overlay is
-(re)mounted and removing trusted.overlay.opaque from any upperdir
-directory that now has a counterpart in the lowerdir. This turns those
-directories back into merged views: user-placed files and individual
-whiteouts are preserved, only the blanket hiding of lowerdir content
-is undone.
+> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+> @@ -175,8 +175,10 @@ in
+> [...]
+>        let
+>          hostnames = # Note: The FQDN (canonical hostname) has to come first:
+> -          lib.optional (cfg.hostName != "" && cfg.domain != null) "${cfg.hostName}.${cfg.domain}"
+> -          ++ lib.optional (cfg.hostName != "") cfg.hostName; # Then the hostname (without the domain)
+> +          lib.optional (
+> +            (cfg.hostName or "") != "" && (cfg.domain or null) != null
+> +          ) "${cfg.hostName}.${cfg.domain}"
+> +          ++ lib.optional ((cfg.hostName or "") != "") cfg.hostName; # Then the hostname (without the domain)
 
-Applied in both the activation script (switch-to-configuration) and
-the initrd rw-etc service (boot), since the upperdir persists across
-reboots. Uses the new clear-etc-opaque entrypoint of nixos-init so the
-initrd stays bash-free.
+> but I don't think the general approach is great, particularly because it increases the burden on other module maintainers.
 
-Fixes #505475
----
- nixos/modules/system/etc/etc-activation.nix   | 19 ++++++++++++++-----
- nixos/modules/system/etc/etc.nix              |  7 +++++++
- .../tests/activation/etc-overlay-mutable.nix  |  4 ++++
- 3 files changed, 25 insertions(+), 5 deletions(-)
+How so? Could you elaborate on how this change increases the burden on other module maintainers more then other PRs that touch those modules?
 
-diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
-index 25c3ea7274a6..c294a3a6d436 100644
---- a/nixos/modules/system/etc/etc-activation.nix
-+++ b/nixos/modules/system/etc/etc-activation.nix
-@@ -1,7 +1,6 @@
- {
-   config,
-   lib,
--  pkgs,
-   ...
- }:
- 
-@@ -51,6 +50,9 @@
-       ];
- 
-       boot.initrd.systemd = {
-+        storePaths = lib.mkIf config.system.etc.overlay.mutable [
-+          "${config.system.nixos-init.package}/bin/clear-etc-opaque"
-+        ];
-         mounts = [
-           {
-             where = "/run/nixos-etc-metadata";
-@@ -131,13 +133,20 @@
-               before = [ "initrd-fs.target" ];
-               unitConfig = {
-                 DefaultDependencies = false;
--                RequiresMountsFor = "/sysroot";
-+                RequiresMountsFor = [
-+                  "/sysroot"
-+                  # Needed so we can clear stale opaque markers from the
-+                  # upperdir based on the contents of the new metadata layer
-+                  # before the overlay is mounted.
-+                  "/run/nixos-etc-metadata"
-+                ];
-               };
-               serviceConfig = {
-                 Type = "oneshot";
--                ExecStart = ''
--                  /bin/mkdir -p -m 0755 /sysroot/.rw-etc/upper /sysroot/.rw-etc/work
--                '';
-+                ExecStart = [
-+                  "/bin/mkdir -p -m 0755 /sysroot/.rw-etc/upper /sysroot/.rw-etc/work"
-+                  "${config.system.nixos-init.package}/bin/clear-etc-opaque /run/nixos-etc-metadata /sysroot/.rw-etc/upper"
-+                ];
-               };
-             };
-           })
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 65d3a5192c45..60f69a7d3a07 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -285,6 +285,13 @@ in
-             tmpMetadataMount=$(TMPDIR="/run" mktemp --directory -t nixos-etc-metadata.XXXXXXXXXX)
-             mount --type erofs --options ro,nodev,nosuid ${config.system.build.etcMetadataImage} "$tmpMetadataMount"
- 
-+            ${lib.optionalString config.system.etc.overlay.mutable ''
-+              # Clear stale opaque markers from the upperdir so that lowerdir
-+              # entries added by the new generation are not hidden.
-+              # See https://github.com/NixOS/nixpkgs/issues/505475
-+              ${config.system.nixos-init.package}/bin/clear-etc-opaque "$tmpMetadataMount" /.rw-etc/upper
-+            ''}
-+
-             # There was no previous /etc mounted. This happens when we're called
-             # directly without an initrd, like with nixos-enter.
-             if ! mountpoint -q /etc; then
-diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-index edf81151fd83..b30ca7b4fd89 100644
---- a/nixos/tests/activation/etc-overlay-mutable.nix
-+++ b/nixos/tests/activation/etc-overlay-mutable.nix
-@@ -122,6 +122,10 @@
-         machine.succeed("mkdir -p /.rw-etc/upper/pam.d")
-         machine.succeed("setfattr -h -n trusted.overlay.opaque -v y /.rw-etc/upper/pam.d")
-         machine.succeed("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
-+        # Also create a non-opaque upperdir directory that exists in the
-+        # metadata layer, to ensure clear-etc-opaque tolerates the
-+        # already-clear case.
-+        machine.succeed("mkdir -p /.rw-etc/upper/systemd")
- 
-         # Reboot and verify the initrd rw-etc service cleared the opaque marker.
-         machine.shutdown()
+> If you don't like my feedback just say it and I'll stop reviewing, there's no need to be passive-aggressive.
+
+I tried to communicate clear wishes and to ask you for clear technical feedback, I am sorry if that came across as passive-agressive. That was not my intention, as the sentence before the one you quoted selectively intended to highlight.
+
+I poured considerable amounts of my free-time into this and am happy to add quite a bit more to address all the valuable feedback I am getting. I assume good intent and hope the same goes the other way round. So I would like to ask you to verify your "guesses" before assuming I am just shipping completely broken stuff here. The VM test isn't very well hidden that PR ;)
