@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.10 -> 0.2.12
-Date: Wed, 08 Apr 2026 22:39:16 +0000
-Message-ID: <508095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tirith: 0.2.10 -> 0.2.12
+Date: Wed, 08 Apr 2026 22:39:17 +0000
+Message-ID: <508095.patch.dc34fce6aa19@nixpkgs.nixlore.dev>
+In-Reply-To: <508095@nixpkgs.nixlore.dev>
+References: <508095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508095/commits/dc34fce6aa19ec924b5dd137467097ed8899f88a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507979.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cf6a3f05579bfa6058abce05a2b6548d8d7e557f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508095
-base-commit: eeb1f6bee781648e87eebc661ba7c6fa89e34cf9
+ pkgs/by-name/ti/tirith/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
+index 19b0929b917a..728ffd343add 100644
+--- a/pkgs/by-name/ti/tirith/package.nix
++++ b/pkgs/by-name/ti/tirith/package.nix
+@@ -8,15 +8,15 @@
+ }:
+ rustPlatform.buildRustPackage (final: {
+   pname = "tirith";
+-  version = "0.2.10";
++  version = "0.2.12";
+   src = fetchFromGitHub {
+     owner = "sheeki03";
+     repo = "tirith";
+     tag = "v${final.version}";
+-    hash = "sha256-1i2cZt/12tSZAs4rXY2OoBZBShhsT8EMRCf76Zdb2OQ=";
++    hash = "sha256-O0IRWiNib7sc6y17NdHcFfxKW5M37l/87kBEAJiTMWs=";
+   };
+ 
+-  cargoHash = "sha256-ETJoYsG4CueIoj9wCq37TsEJjlUsDnOnc3/Hck/ngxU=";
++  cargoHash = "sha256-mIQ1zvAh+a7EyyNoYEZFdYUaQ9drIE2WfHmFHvgFUFM=";
+ 
+   cargoBuildFlags = [
+     "-p"
