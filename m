@@ -1,22 +1,33 @@
-From: "i-do-cpp" <i-do-cpp@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2025.3.3 -> 2026.1
-Date: Wed, 08 Apr 2026 08:56:29 +0000
-Message-ID: <506162.c4205043391@nixpkgs.nixlore.dev>
-In-Reply-To: <506162@nixpkgs.nixlore.dev>
-References: <506162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Wed, 08 Apr 2026 08:58:53 +0000
+Message-ID: <506150.rc3050258528@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506162#issuecomment-4205043391
-X-GitHub-Login: i-do-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3050258528
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested manually on x86_64-linux, works fine, exactly as PyCharm 2025.3 :+1: 
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +        mainProgram = "mpm";
+> +      };
+> +    };
+> +in
+> +(
+> +  if stdenvNoCC.hostPlatform.isLinux && build_as_for_nixos then
+> +    buildFHSEnv {
 
-In case anyone wonders:
-The advertised [Automatic Wayland detection](https://blog.jetbrains.com/platform/2026/02/wayland-by-default-in-2026-1-eap/) does not work with the pycharm nixos package.  
-When running PyCharm 2026.1 from the upstream tarball with `steam-run` automatic wayland detection works.  
-I had to force `-Dawt.toolkit.name=WLToolkit` in the VM options for wayland support to be enabled.
+And yes, this is where I use the optional `build_as_for_nixos`.
 
-This should not be a blocker to merge this, as the 2026.1 package works just as well as 2025.3.
+I imagine that someone may prefer something like this on Ubuntu or Arch, btw:
+
+```nix
+mpm = pkgs.callPackage pkgs.mpm { build_as_for_nixos = false; };
+```
