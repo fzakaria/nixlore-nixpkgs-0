@@ -1,23 +1,68 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos: allow core modules to be evaluated more independently.
-Date: Wed, 08 Apr 2026 12:34:37 +0000
-Message-ID: <507676.rc3051333302@nixpkgs.nixlore.dev>
-In-Reply-To: <507676.patch.f8c5177241ab@nixpkgs.nixlore.dev>
-References: <507676@nixpkgs.nixlore.dev> <507676.patch.f8c5177241ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql80: drop
+Date: Wed, 08 Apr 2026 12:34:50 +0000
+Message-ID: <507865.c4206256755@nixpkgs.nixlore.dev>
+In-Reply-To: <507865@nixpkgs.nixlore.dev>
+References: <507865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507676#discussion_r3051333302
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507865#issuecomment-4206256755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -231,7 +231,7 @@ let
->      "factory-reset.target.wants"
->    ];
->  
-> -  proxy_env = config.networking.proxy.envVars;
-> +  proxy_env = config.networking.proxy.envVars or { };
+## `nixpkgs-review` result
 
-networking.nix should probably just use `systemd.globalEnvironment` to set these for all units.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507865`
+Commit: `b6fe5a9ce2e0fa2a1faa56a55ef4bcaae90bf1d2`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- vep
+
+  :white_check_mark: 33 packages built:
+
+- exim
+- libmysqlconnectorcpp
+- longview
+- mylvmbackup
+- mysql-workbench
+- opendmarc
+- opendmarc.bin
+- opendmarc.dev
+- opendmarc.doc
+- percona-toolkit
+- percona-xtrabackup (percona-xtrabackup_8_4)
+- percona-xtrabackup_8_0
+- perlPackages.DBDmysql (perl5Packages.DBDmysql)
+- perlPackages.DBDmysql.devdoc (perl5Packages.DBDmysql.devdoc)
+- perlPackages.MinionBackendmysql (perl5Packages.MinionBackendmysql)
+- perlPackages.MinionBackendmysql.devdoc (perl5Packages.MinionBackendmysql.devdoc)
+- perlPackages.Mojomysql (perl5Packages.Mojomysql)
+- perlPackages.Mojomysql.devdoc (perl5Packages.Mojomysql.devdoc)
+- perlPackages.PerconaToolkit (perl5Packages.PerconaToolkit)
+- perlPackages.Testmysqld (perl5Packages.Testmysqld)
+- perlPackages.Testmysqld.devdoc (perl5Packages.Testmysqld.devdoc)
+- perlPackages.maatkit (perl5Packages.maatkit)
+- python313Packages.mysql-connector
+- python313Packages.mysql-connector.dist
+- python314Packages.mysql-connector
+- python314Packages.mysql-connector.dist
+- sqitchMysql
+- sqlit-tui
+- sqlit-tui.dist
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
+- sympa
+- zoneminder
