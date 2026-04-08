@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga: 1.13.1 -> 1.14.2
-Date: Wed, 08 Apr 2026 16:51:26 +0000
-Message-ID: <508001.patch.2d9613f844ae@nixpkgs.nixlore.dev>
-In-Reply-To: <508001@nixpkgs.nixlore.dev>
-References: <508001@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: PrivateDevices interferes with GPU monitoring
+Date: Wed, 08 Apr 2026 16:55:08 +0000
+Message-ID: <507976.c4207968281@nixpkgs.nixlore.dev>
+In-Reply-To: <507976@nixpkgs.nixlore.dev>
+References: <507976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508001/commits/2d9613f844ae856cc59730c10f8ba8d7a0b325bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507976#issuecomment-4207968281
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can confirm it! I had a `lib.mkForce false` in my config so I didn't notice the problem...
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
-index 0826a2c58aa3..4ec3cacd1cec 100644
---- a/pkgs/by-name/op/openfga/package.nix
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openfga";
--  version = "1.13.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "openfga";
-     repo = "openfga";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fmTb5mRAbJGDfE4lLSFtfHuQv2pQn4fQnX7fTjq7KKs=";
-+    hash = "sha256-nY5HRkZCKgjr1a5XxxRcUwCms9PCQs3IZiFgAEaD7To=";
-   };
- 
--  vendorHash = "sha256-sd1kDRicWb5ShEFDCJIjv4kk2dA5XwABH3Ii/P3uVvI=";
-+  vendorHash = "sha256-q5NZLPtdwFeHzLi+ZmRzGScxkl0OOxTVo/W6yUL1lO8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Regardin the new option: AFAIK custom ones should only be added only if we can't figure out a solution with existing ones. Looking through the [docs](https://beszel.dev/guide/gpu#environment-variables) I found two variables: `GPU_COLLECTOR` and `SKIP_GPU`.
+- A naive approach would be to document the `SKIP_GPU` variable under `services.beszel.agent.environment` and do something like `PrivateDevices = !cfg.smartmon.enable || cfg.environment.SKIP_GPU;` (hope I got the logic right). While it is simple and would get the job done, I am not sure if it is needed for AMD or Intel GPUs, or other tools besides `nvidia-smi`.
+- A tailored solution would be to check if `nvidia-smi` is inside the string of `services.beszel.agent.environment.GPU_COLLECTOR`. This assumes that only `nvidia-smi` needs this option (besides smartmon).
+
+Since GPUs have had more configuration options since the module was introduced, we could consider implementing a suboptions `services.beszel.agent.gpu.<option>` to manage them with sensible defaults.
