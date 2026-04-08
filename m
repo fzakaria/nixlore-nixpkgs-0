@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webrtc-noise-gain: fix build
-Date: Wed, 08 Apr 2026 12:14:40 +0000
-Message-ID: <507781.c4206145960@nixpkgs.nixlore.dev>
-In-Reply-To: <507781@nixpkgs.nixlore.dev>
-References: <507781@nixpkgs.nixlore.dev>
+Subject: Re: Dgraph Affected by Pre-Auth Database Overwrite + SSRF + File Read via restoreTenant Missing Authorization
+Date: Wed, 08 Apr 2026 12:14:51 +0000
+Message-ID: <507884.c4206146953@nixpkgs.nixlore.dev>
+In-Reply-To: <507884@nixpkgs.nixlore.dev>
+References: <507884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507781#issuecomment-4206145960
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507884#issuecomment-4206146953
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Unstable in https://github.com/NixOS/nixpkgs/pull/505872
 
-This package is unfortunately on the way out, since upstream archived it and its consumers.
+25.11 needs some manual backports
