@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 08 Apr 2026 00:42:13 +0000
-Message-ID: <504935.c4203068420@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix cross-compilation
+Date: Wed, 08 Apr 2026 02:23:26 +0000
+Message-ID: <504885.c4203386732@nixpkgs.nixlore.dev>
+In-Reply-To: <504885@nixpkgs.nixlore.dev>
+References: <504885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4203068420
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504885#issuecomment-4203386732
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done a lot of testing, and I think this is finally ready, and should be merged before freeze: https://github.com/NixOS/nixpkgs/pull/435781
+So I haven't touched this yet because I thought I was gonna spend more time understanding the problem, but evidently I don't know anything about onnxruntime so I'm having trouble understanding the impact of this.
+
+Granted, this shouldn't impact most users much, but I would still appreciate onnxruntime maintainers taking a look on whether it makes sense.
