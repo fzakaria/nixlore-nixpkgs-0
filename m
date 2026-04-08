@@ -1,40 +1,33 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pi-hole FTL affected by Remote Code Execution (RCE) via dhcp.hosts Newline Injection
-Date: Wed, 08 Apr 2026 12:22:15 +0000
-Message-ID: <507920@nixpkgs.nixlore.dev>
+Subject: Rack::Session::Cookie secrets: decrypt failure fallback enables secretless session forgery and Marshal deserialization
+Date: Wed, 08 Apr 2026 12:22:18 +0000
+Message-ID: <507921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507921
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35521](https://nvd.nist.gov/vuln/detail/CVE-2026-35521)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0999)
-- affected package maintainers: cc @averyvigolo
+- [CVE-2026-39324](https://nvd.nist.gov/vuln/detail/CVE-2026-39324)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1000)
 
 ## Description
 
-FTLDNS (pihole-FTL) provides an interactive API and also generates statistics for Pi-hole's Web interface. From 6.0 to before 6.6, the Pi-hole FTL engine contains a Remote Code Execution (RCE) vulnerability in the DHCP hosts configuration parameter (dhcp.hosts). This vulnerability allows an authenticated attacker to inject arbitrary dnsmasq configuration directives through newline characters, ultimately achieving command execution on the underlying system. This vulnerability is fixed in 6.6.
+Rack::Session is a session management implementation for Rack. From 2.0.0 to before 2.1.2, Rack::Session::Cookie incorrectly handles decryption failures when configured with secrets:. If cookie decryption fails, the implementation falls back to a default decoder instead of rejecting the cookie. This allows an unauthenticated attacker to supply a crafted session cookie that is accepted as valid session data without knowledge of any configured secret. Because this mechanism is used to load session state, an attacker can manipulate session contents and potentially gain unauthorized access. This vulnerability is fixed in 2.1.2.
 
 ## References
 
-- [https://github.com/pi-hole/FTL/security/advisories/GHSA-vfmq-jrx3-wv3c](https://github.com/pi-hole/FTL/security/advisories/GHSA-vfmq-jrx3-wv3c) (`x_refsource_CONFIRM`)
-
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- [https://github.com/rack/rack-session/security/advisories/GHSA-33qg-7wpp-89cq](https://github.com/rack/rack-session/security/advisories/GHSA-33qg-7wpp-89cq) (`x_refsource_CONFIRM`)
 
 Affected packages
-- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
+- `rubyPackages.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
+- `rubyPackages_3_1.rack-session`
+- `rubyPackages_3_2.rack-session`
+- `rubyPackages_3_3.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
+- `rubyPackages_3_4.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
+- `rubyPackages_4_0.rack-session` (2.1.1@nixos-25.11, 2.1.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/507920
+GitHub: https://github.com/NixOS/nixpkgs/issues/507921
