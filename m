@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.25.0 -> 7.27.0
-Date: Wed, 08 Apr 2026 22:36:14 +0000
-Message-ID: <508034.merged.1775687774@nixpkgs.nixlore.dev>
-In-Reply-To: <508034@nixpkgs.nixlore.dev>
-References: <508034@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: PrivateDevices interferes with GPU monitoring
+Date: Wed, 08 Apr 2026 22:37:30 +0000
+Message-ID: <507976.c4210150263@nixpkgs.nixlore.dev>
+In-Reply-To: <507976@nixpkgs.nixlore.dev>
+References: <507976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508034
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507976#issuecomment-4210150263
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 263b89beaf8bda6078db2dbf9199a218cc755c27.
+I created a simple PR to fix the issue for now.
+If further discussion is desired regarding how GPUs should be configured under beszel, we can open up a new issue!
