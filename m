@@ -1,15 +1,24 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 8.1.6 -> 8.1.8
-Date: Wed, 08 Apr 2026 17:20:10 +0000
-Message-ID: <506206.c4208110744@nixpkgs.nixlore.dev>
-In-Reply-To: <506206@nixpkgs.nixlore.dev>
-References: <506206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.332.0 -> 2.333.1
+Date: Wed, 08 Apr 2026 17:27:05 +0000
+Message-ID: <506237.rc3053062181@nixpkgs.nixlore.dev>
+In-Reply-To: <506237.rc3052699154@nixpkgs.nixlore.dev>
+References: <506237@nixpkgs.nixlore.dev> <506237.rc3052699154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506206#issuecomment-4208110744
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506237#discussion_r3053062181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
+> @@ -157,7 +157,9 @@ buildDotnetModule (finalAttrs: {
+>  
+>    doCheck = true;
+>  
+> +  # tests fail with sandboxing under darwin
+>    __darwinAllowLocalNetworking = true;
+> +  __noChroot = true;
+
+Opened https://github.com/NixOS/nixpkgs/pull/508010
