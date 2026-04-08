@@ -1,39 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] cosmic-session: 1.0.8 -> 1.0.9
-Date: Wed, 08 Apr 2026 07:04:20 +0000
-Message-ID: <507804.patch.19e90bf88aac@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] cosmic-settings: 1.0.8 -> 1.0.9
+Date: Wed, 08 Apr 2026 07:04:21 +0000
+Message-ID: <507804.patch.8ad0f895925d@nixpkgs.nixlore.dev>
 In-Reply-To: <507804@nixpkgs.nixlore.dev>
 References: <507804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507804/commits/19e90bf88aacd488a7f3b0ca2b798cdb8c49a6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507804/commits/8ad0f895925d59ab0a34ac20b5a51f2fc4cc6529
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-settings/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
-index e04e59c55019..b101b5e461a0 100644
---- a/pkgs/by-name/co/cosmic-session/package.nix
-+++ b/pkgs/by-name/co/cosmic-session/package.nix
-@@ -12,14 +12,14 @@
- 
+diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
+index c6a4429271dc..ecc7b1c15b62 100644
+--- a/pkgs/by-name/co/cosmic-settings/package.nix
++++ b/pkgs/by-name/co/cosmic-settings/package.nix
+@@ -27,17 +27,17 @@ let
+ in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-session";
+   pname = "cosmic-settings";
 -  version = "1.0.8";
 +  version = "1.0.9";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-session";
+     repo = "cosmic-settings";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-PJkr2etwcgzTELzsAVb2agof8tRZGEnDTKJ+1/9Q3bU=";
-+    hash = "sha256-iprN4TDMBlg4QqprlAT+6NrNe2WC3gVA8EPvduvyjAs=";
+-    hash = "sha256-bSguS+nrbKkxr8yGGmvRlPI9/b0uctLHKoV+y6Kc1Bw=";
++    hash = "sha256-nvnlgDiKa4Mreky/FGPW7Kfl5AHXOzkab6fWp8ce9kg=";
    };
  
-   cargoHash = "sha256-wFh9AYQRZB9qK0vCrhW9Zk61Yg+VY3VPAqJRD47NbK4=";
+-  cargoHash = "sha256-fUfj/defu74AYNTG/Wv3lxGbrPmRHZYSwN5ZZ98zwKw=";
++  cargoHash = "sha256-9pUupcke1LuE3CNoQynOnFEZ+vjWqZPNqYMX1y63Wqo=";
+ 
+   nativeBuildInputs = [
+     cmake
