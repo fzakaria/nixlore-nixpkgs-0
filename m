@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 359 -> 360
-Date: Wed, 08 Apr 2026 21:17:43 +0000
-Message-ID: <508054.c4209721414@nixpkgs.nixlore.dev>
-In-Reply-To: <508054@nixpkgs.nixlore.dev>
-References: <508054@nixpkgs.nixlore.dev>
+Subject: Re: renderdoc: Unable to launch certain SDL2 applications
+Date: Wed, 08 Apr 2026 21:19:13 +0000
+Message-ID: <507785.c4209732743@nixpkgs.nixlore.dev>
+In-Reply-To: <507785@nixpkgs.nixlore.dev>
+References: <507785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508054#issuecomment-4209721414
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507785#issuecomment-4209732743
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-508054-to-release-25.11 origin/release-25.11
-cd .worktree/backport-508054-to-release-25.11
-git switch --create backport-508054-to-release-25.11
-git cherry-pick -x d1f4975fce7cc116d4c5a52aaa15e3dc3f1d31f0
-```
+Can you do me a favor and install the vulkan layers from renderdoc (should be a button on the app launch page to do so) and then launch blender with `ENABLE_VULKAN_RENDERDOC_CAPTURE=1 blender`
