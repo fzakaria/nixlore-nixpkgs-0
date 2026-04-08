@@ -1,51 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 1.21.3 -> 1.21.4
-Date: Wed, 08 Apr 2026 07:47:59 +0000
-Message-ID: <507807.patch.a847e6cda9a3@nixpkgs.nixlore.dev>
-In-Reply-To: <507807@nixpkgs.nixlore.dev>
-References: <507807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] nixos/profiles/minimal/bootable: init
+Date: Wed, 08 Apr 2026 07:49:03 +0000
+Message-ID: <507740.rc3049894004@nixpkgs.nixlore.dev>
+In-Reply-To: <507740.rc3049823695@nixpkgs.nixlore.dev>
+References: <507740@nixpkgs.nixlore.dev> <507740.rc3049823695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507807/commits/a847e6cda9a3fb0ef9a19648d9b699d123038012
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740#discussion_r3049894004
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/config/locale.nix b/nixos/modules/config/locale.nix
+> @@ -81,8 +82,6 @@ in
+>  
+>      environment.sessionVariables.TZDIR = "/etc/zoneinfo";
+>  
+> -    services.geoclue2.enable = lib.mkIf (lcfg.provider == "geoclue2") true;
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index 43a86198db8a..4017f7634d60 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "1.21.3";
-+  version = "1.21.4";
- 
-   linux = appimageTools.wrapType2 rec {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-wJ08L5sWNgBhGyT5m9yVKWdZU8YGiCwhpJQ/3veMpsM=";
-+      hash = "sha256-0X2I2/WcAWCvGO2djUnh0d5dgETAy9KY60Z92WaNrkc=";
-     };
- 
-     appimageContents = appimageTools.extractType2 { inherit pname version src; };
-@@ -44,9 +44,9 @@ let
-       url = "https://download.mochi.cards/releases/Mochi-${version}${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm64"}.dmg";
-       hash =
-         if stdenv.hostPlatform.isAarch64 then
--          "sha256-BEMHe7MOHw2pj15GSYVXv99uNVpwH5zVRRF64Eh3glo="
-+          "sha256-/AwBELYzaBBJWs+/RIn1OmG4xaxrT47pa0aJZDP7zRw="
-         else
--          "sha256-Rup9V4YPoR/VuTTdg8lkLy/+gbHir1PwpC0FCBoJ7DQ=";
-+          "sha256-JixRl3hw117Hg/Xuje8djZYTu8xVwlz7LXvifIKbwWY=";
-     };
- 
-     sourceRoot = ".";
+I think it will help the discussion if we keep it in one place: The PR that would upstream said change. The commit you are commenting on is only included here, because the one commit that should eventually be merged in this PR would not make sense without all that context. So https://github.com/NixOS/nixpkgs/pull/507695 would be the best place IMO.
+
+To quickly answer: Yes, it *might* be ideal to move it. But that's a) a change that's orthogonal to the issue at hand and b) something that might carry more specific context per change than visible at first glance.
+
+So the approach here is to keep mass-changes as mechanical and boring as possible in order to enable wide-reaching changes. Moving it could still be discussed separately, but doing all of the required changes in the same form streamlines reviews and such.
