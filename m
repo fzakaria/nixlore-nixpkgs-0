@@ -1,15 +1,15 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxotron: 2024-09-23 -> 2024-09-23-unstable-2026-03-20
-Date: Wed, 08 Apr 2026 17:40:22 +0000
-Message-ID: <507234.reopened.1775670022@nixpkgs.nixlore.dev>
-In-Reply-To: <507234@nixpkgs.nixlore.dev>
-References: <507234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: fix modprobe
+Date: Wed, 08 Apr 2026 17:40:33 +0000
+Message-ID: <507397.merged.1775670033@nixpkgs.nixlore.dev>
+In-Reply-To: <507397@nixpkgs.nixlore.dev>
+References: <507397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507234
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507397
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging-nixos as 393cbd4189b29e212caa08b737fb6af15c7dfb78.
