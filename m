@@ -1,17 +1,29 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.util-linuxMinimal: fix build
-Date: Wed, 08 Apr 2026 07:41:48 +0000
-Message-ID: <507581.c4204615332@nixpkgs.nixlore.dev>
-In-Reply-To: <507581@nixpkgs.nixlore.dev>
-References: <507581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: 6.9 -> 6.9.1
+Date: Wed, 08 Apr 2026 07:42:47 +0000
+Message-ID: <507778.c4204620255@nixpkgs.nixlore.dev>
+In-Reply-To: <507778@nixpkgs.nixlore.dev>
+References: <507778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507581#issuecomment-4204615332
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507778#issuecomment-4204620255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's fixing a problem introduced in master..staging-next, I think.
+@bramd wants to merge this PR.
 
-That's correct. Sorry about the rebuilds, I didn't think to guard the patch with `lib.optionals`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bramd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bramd is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
