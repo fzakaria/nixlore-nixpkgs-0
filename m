@@ -1,32 +1,15 @@
-From: "stefan" <stefan.r.boca@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xgrammar: remove aarch64-linux from meta.badPlatforms
-Date: Wed, 08 Apr 2026 03:52:54 +0000
-Message-ID: <507786.patch.68e93a7622de@nixpkgs.nixlore.dev>
-In-Reply-To: <507786@nixpkgs.nixlore.dev>
-References: <507786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.16.3 -> 1.16.4
+Date: Wed, 08 Apr 2026 03:52:55 +0000
+Message-ID: <507753.merged.1775620375@nixpkgs.nixlore.dev>
+In-Reply-To: <507753@nixpkgs.nixlore.dev>
+References: <507753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507786/commits/68e93a7622de79278189673ea692f2dae4467f44
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507753
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xgrammar/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
-index adced646dc38..6504d72d1264 100644
---- a/pkgs/development/python-modules/xgrammar/default.nix
-+++ b/pkgs/development/python-modules/xgrammar/default.nix
-@@ -108,9 +108,5 @@ buildPythonPackage rec {
-     homepage = "https://xgrammar.mlc.ai";
-     changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
--    badPlatforms = [
--      # error: ‘operator delete’ called on unallocated object ‘result’ [-Werror=free-nonheap-object]
--      "aarch64-linux"
--    ];
-   };
- }
+Merged into master as 8526aa97ccad118e5b18b0720042e31e3d0d1328.
