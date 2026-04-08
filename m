@@ -1,39 +1,35 @@
-From: "puneetmatharu" <puneetmatharu@users.noreply.github.com>
+From: "Puneet Matharu" <puneet.matharu@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cmakefmt: init at 0.3.0
-Date: Wed, 08 Apr 2026 16:36:21 +0000
-Message-ID: <507994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add puneetmatharu
+Date: Wed, 08 Apr 2026 16:36:22 +0000
+Message-ID: <507994.patch.406df3574334@nixpkgs.nixlore.dev>
+In-Reply-To: <507994@nixpkgs.nixlore.dev>
+References: <507994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507994/commits/406df35743340fab51d58921d1a24ff6ca956d8f
 X-GitHub-Login: puneetmatharu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Add [cmakefmt](https://cmakefmt.dev), a fast, correct, configurable CMake formatter written in Rust. It is a native-binary drop-in replacement for cmake-format with full legacy config conversion support.
-
-- Homepage: https://cmakefmt.dev
-- Source: https://github.com/cmakefmt/cmakefmt
-- License: MIT OR Apache-2.0
-
-The package uses pre-built binaries for four platforms:
-- `x86_64-linux` (musl, static)
-- `aarch64-linux` (glibc)
-- `x86_64-darwin`
-- `aarch64-darwin`
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Correct `meta.maintainers` set (added in separate commit)
-- [x] `meta.sourceProvenance` set to `binaryNativeCode`
-- [x] `meta.license` matches upstream (`MIT OR Apache-2.0`)
-- [x] Package placed in `pkgs/by-name/cm/cmakefmt/package.nix`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/507994
-base-commit: f5576381268d3aa93a4dbabf9bbd7b83c3151ac6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 115c78f08cf3..ffa39ad2109c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22028,6 +22028,12 @@
+     github = "pulsation";
+     githubId = 1838397;
+   };
++  puneetmatharu = {
++    email = "puneet.matharu@hotmail.co.uk";
++    github = "puneetmatharu";
++    githubId = 25821489;
++    name = "Puneet Matharu";
++  };
+   purcell = {
+     email = "steve@sanityinc.com";
+     github = "purcell";
