@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ustreamer: 6.40 -> 6.55
-Date: Wed, 08 Apr 2026 12:36:30 +0000
-Message-ID: <507940.patch.8b73b657168b@nixpkgs.nixlore.dev>
-In-Reply-To: <507940@nixpkgs.nixlore.dev>
-References: <507940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.2.1 -> 9.3.0
+Date: Wed, 08 Apr 2026 12:36:56 +0000
+Message-ID: <507814.c4206268593@nixpkgs.nixlore.dev>
+In-Reply-To: <507814@nixpkgs.nixlore.dev>
+References: <507814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507940/commits/8b73b657168bf02fb48302348a6c8da2b596fe65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507814#issuecomment-4206268593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/ustreamer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sheepforce wants to merge this PR.
 
-diff --git a/pkgs/by-name/us/ustreamer/package.nix b/pkgs/by-name/us/ustreamer/package.nix
-index cad1b45a1505..50c350b1ff47 100644
---- a/pkgs/by-name/us/ustreamer/package.nix
-+++ b/pkgs/by-name/us/ustreamer/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ustreamer";
--  version = "6.40";
-+  version = "6.55";
- 
-   src = fetchFromGitHub {
-     owner = "pikvm";
-     repo = "ustreamer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jKltFQsx8Q9+TMTOg1p6nljII72CLEg6VYe60/KojUY=";
-+    hash = "sha256-xL35xlgKEpgiD3m6xoEs+CBmEx0Fpwo43EbzqCqDgvc=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sheepforce is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
