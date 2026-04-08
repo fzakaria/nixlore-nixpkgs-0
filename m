@@ -1,16 +1,17 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade firefox-syncserver to 0.22.1 and expose PostgreSQL support
-Date: Wed, 08 Apr 2026 19:41:11 +0000
-Message-ID: <507460.c4209107343@nixpkgs.nixlore.dev>
-In-Reply-To: <507460@nixpkgs.nixlore.dev>
-References: <507460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libre: 4.6.0 -> 4.7.0
+Date: Wed, 08 Apr 2026 19:41:47 +0000
+Message-ID: <507513.r4077791429@nixpkgs.nixlore.dev>
+In-Reply-To: <507513@nixpkgs.nixlore.dev>
+References: <507513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507460#issuecomment-4209107343
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507513#pullrequestreview-4077791429
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a review of their version and submitted comments there. I may have missed a thing or two, but most things that are better in mine than theirs should now also be in their review comments:
-https://github.com/NixOS/nixpkgs/pull/501943#pullrequestreview-4077568475
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
