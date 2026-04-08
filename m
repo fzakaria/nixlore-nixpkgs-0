@@ -1,15 +1,15 @@
-From: "rpmcruz" <rpmcruz@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
-Date: Tue, 07 Apr 2026 23:44:45 +0000
-Message-ID: <504949.c4202853699@nixpkgs.nixlore.dev>
-In-Reply-To: <504949@nixpkgs.nixlore.dev>
-References: <504949@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 08 Apr 2026 00:42:13 +0000
+Message-ID: <504935.c4203068420@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#issuecomment-4202853699
-X-GitHub-Login: rpmcruz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4203068420
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, I accepted your changes, but then I had to undo them because the package was broken after applying them. I am using NixOS 25.11. Should I test your changes in unstable? What system are you using?
+I've done a lot of testing, and I think this is finally ready, and should be merged before freeze: https://github.com/NixOS/nixpkgs/pull/435781
