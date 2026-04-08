@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shtab: use finalAttrs
-Date: Wed, 08 Apr 2026 20:30:50 +0000
-Message-ID: <507958.merged.1775680250@nixpkgs.nixlore.dev>
-In-Reply-To: <507958@nixpkgs.nixlore.dev>
-References: <507958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.17.1 -> 3.18.0
+Date: Wed, 08 Apr 2026 20:31:16 +0000
+Message-ID: <507952.merged.1775680276@nixpkgs.nixlore.dev>
+In-Reply-To: <507952@nixpkgs.nixlore.dev>
+References: <507952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507958
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507952
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b60bade745760066c801742d1a379be553a26171.
+Merged into master as f1d835085edfefde6dd88c28e8a78fcb1b919bf7.
