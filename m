@@ -1,16 +1,45 @@
-From: "23rd" <23rd@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 6.6.2 -> 6.7.5, _64gram: 1.1.94 -> 1.1.99
-Date: Wed, 08 Apr 2026 06:59:55 +0000
-Message-ID: <505783.c4204405733@nixpkgs.nixlore.dev>
-In-Reply-To: <505783@nixpkgs.nixlore.dev>
-References: <505783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
+Date: Wed, 08 Apr 2026 11:56:57 +0000
+Message-ID: <505715.c4206051525@nixpkgs.nixlore.dev>
+In-Reply-To: <505715@nixpkgs.nixlore.dev>
+References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505783#issuecomment-4204405733
-X-GitHub-Login: 23rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4206051525
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello.
-I did add a new `DESKTOP_APP_DISABLE_SWIFT6` for your purposes.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505715`
+Commit: [`ac70c803c6fd5a3e1b6c7b5fddc6803a4f287a16`](https://github.com/NixOS/nixpkgs/commit/ac70c803c6fd5a3e1b6c7b5fddc6803a4f287a16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac70c803c6fd5a3e1b6c7b5fddc6803a4f287a16..pull/505715/head))
+Merge: [`ac722b814ee3184b4c5e1171ac07130fc63ae2aa`](https://github.com/NixOS/nixpkgs/commit/ac722b814ee3184b4c5e1171ac07130fc63ae2aa)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/24133580640
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos
