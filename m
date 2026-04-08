@@ -1,28 +1,53 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] nixos/profiles/minimal/bootable: init
-Date: Wed, 08 Apr 2026 09:04:09 +0000
-Message-ID: <507740.rc3050286030@nixpkgs.nixlore.dev>
-In-Reply-To: <507740.rc3049823695@nixpkgs.nixlore.dev>
-References: <507740@nixpkgs.nixlore.dev> <507740.rc3049823695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.linol: 0.10 -> 0.11
+Date: Wed, 08 Apr 2026 09:04:45 +0000
+Message-ID: <507830.c4205091396@nixpkgs.nixlore.dev>
+In-Reply-To: <507830@nixpkgs.nixlore.dev>
+References: <507830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507740#discussion_r3050286030
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507830#issuecomment-4205091396
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/locale.nix b/nixos/modules/config/locale.nix
-> @@ -81,8 +82,6 @@ in
->  
->      environment.sessionVariables.TZDIR = "/etc/zoneinfo";
->  
-> -    services.geoclue2.enable = lib.mkIf (lcfg.provider == "geoclue2") true;
+## `nixpkgs-review` result
 
-> So https://github.com/NixOS/nixpkgs/pull/507695 would be the best place IMO.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Ok.
+Command: `nixpkgs-review pr 507830`
+Commit: [`8d012e30b6a570a6be36867f0f8a0377414435af`](https://github.com/NixOS/nixpkgs/commit/8d012e30b6a570a6be36867f0f8a0377414435af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d012e30b6a570a6be36867f0f8a0377414435af..pull/507830/head))
+Merge: [`2f63c024cacdfcccfdcc499f37bdc2efc943fe51`](https://github.com/NixOS/nixpkgs/commit/2f63c024cacdfcccfdcc499f37bdc2efc943fe51)
 
-> So the approach here is to keep mass-changes as mechanical and boring
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/24127002085
 
-Well, yes, but it's really a kludge.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ocamlPackages.dolmen_lsp (ocamlPackages_latest.dolmen_lsp)
+- ocamlPackages.linol (ocamlPackages_latest.linol)
+- ocamlPackages.linol-eio (ocamlPackages_latest.linol-eio)
+- ocamlPackages.linol-lwt (ocamlPackages_latest.linol-lwt)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ocamlPackages.dolmen_lsp (ocamlPackages_latest.dolmen_lsp)
+- ocamlPackages.linol (ocamlPackages_latest.linol)
+- ocamlPackages.linol-eio (ocamlPackages_latest.linol-eio)
+- ocamlPackages.linol-lwt (ocamlPackages_latest.linol-lwt)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- ocamlPackages.dolmen_lsp (ocamlPackages_latest.dolmen_lsp)
+- ocamlPackages.linol (ocamlPackages_latest.linol)
+- ocamlPackages.linol-eio (ocamlPackages_latest.linol-eio)
+- ocamlPackages.linol-lwt (ocamlPackages_latest.linol-lwt)
