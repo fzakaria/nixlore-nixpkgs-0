@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-kusto-data: 6.0.2 -> 6.0.3
+Subject: Re: [PATCH 0/1] python3Packages.aiohomeconnect: 0.33.0 -> 0.34.0
 Date: Wed, 08 Apr 2026 13:18:20 +0000
-Message-ID: <507837.merged.1775654300@nixpkgs.nixlore.dev>
-In-Reply-To: <507837@nixpkgs.nixlore.dev>
-References: <507837@nixpkgs.nixlore.dev>
+Message-ID: <507853.merged.1775654300@nixpkgs.nixlore.dev>
+In-Reply-To: <507853@nixpkgs.nixlore.dev>
+References: <507853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507853
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1dfb00974c092d6514ef11fce2115287a2ef354.
+Merged into master as 55d3b990b58f3c8e91d9ad5cc6ac1a97161b8e1e.
