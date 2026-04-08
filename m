@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-kusto-data: 6.0.2 -> 6.0.3
-Date: Wed, 08 Apr 2026 09:32:48 +0000
-Message-ID: <507837.patch.a50ef9831299@nixpkgs.nixlore.dev>
-In-Reply-To: <507837@nixpkgs.nixlore.dev>
-References: <507837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Feio:_0.5.1_=E2=86=92_0.6?=
+Date: Wed, 08 Apr 2026 09:34:41 +0000
+Message-ID: <507797.rc3050448803@nixpkgs.nixlore.dev>
+In-Reply-To: <507797.rc3050342737@nixpkgs.nixlore.dev>
+References: <507797@nixpkgs.nixlore.dev> <507797.rc3050342737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507837/commits/a50ef9831299ba843179b4090e9824cf32452275
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507797#discussion_r3050448803
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-kusto-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/lwt_eio/default.nix b/pkgs/development/ocaml-modules/lwt_eio/default.nix
+> @@ -2,35 +2,35 @@
+> [...]
+>    lwt,
+>  }:
+> -buildDunePackage rec {
+> +
+> +buildDunePackage (finalAttrs: {
+>    pname = "lwt_eio";
+> -  version = "0.5.1";
+> +  version = if lib.versionAtLeast lwt.version "6.0.0" then "0.6" else "0.5.1";
 
-diff --git a/pkgs/development/python-modules/azure-kusto-data/default.nix b/pkgs/development/python-modules/azure-kusto-data/default.nix
-index fb5cbf798ea8..f511f6357c61 100644
---- a/pkgs/development/python-modules/azure-kusto-data/default.nix
-+++ b/pkgs/development/python-modules/azure-kusto-data/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-kusto-data";
--  version = "6.0.2";
-+  version = "6.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-kusto-python";
-     tag = "v${version}";
--    hash = "sha256-jg8VueMohp7z45va5Z+cF0Hz+RMW4Vd5AchJX/wngLc=";
-+    hash = "sha256-n69KpWZpAVMjr7d1QRQ/J/SgeTLkadJUhCgD62F6O7w=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+I’ve been told that there is no good reason to do this as the “finalAttrs” pattern makes it straightforward to override the version. But you are right.
