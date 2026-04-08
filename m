@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentofu: 1.11.5 -> 1.11.6
-Date: Wed, 08 Apr 2026 22:45:22 +0000
-Message-ID: <508097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentofu: 1.11.5 -> 1.11.6
+Date: Wed, 08 Apr 2026 22:45:23 +0000
+Message-ID: <508097.patch.6cc4c210ad2b@nixpkgs.nixlore.dev>
+In-Reply-To: <508097@nixpkgs.nixlore.dev>
+References: <508097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508097/commits/6cc4c210ad2b5be399fdd26c3c39eda54bb699d9
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/opentofu/opentofu/compare/v1.11.5...v1.11.6
 
 Changelog: https://github.com/opentofu/opentofu/blob/v1.11.6/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508097
-base-commit: 263b89beaf8bda6078db2dbf9199a218cc755c27
+ pkgs/by-name/op/opentofu/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index d7ddf8d9b774..218ad44ab8f9 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -16,13 +16,13 @@
+ let
+   package = buildGoModule rec {
+     pname = "opentofu";
+-    version = "1.11.5";
++    version = "1.11.6";
+ 
+     src = fetchFromGitHub {
+       owner = "opentofu";
+       repo = "opentofu";
+       tag = "v${version}";
+-      hash = "sha256-XosT6Ccnp2qqrJyqeFawLx7ckpGAOhiMNLiw5LTLxg0=";
++      hash = "sha256-H+noiYY/Nv7DfUTWbvsCnKbjOc2494FVn7Fqos/3ThU=";
+     };
+ 
+     vendorHash = "sha256-WO5OtKwluks5nuSHJ4NO1+EKhtCrJE9MuMGmu5fYKM4=";
+@@ -33,10 +33,6 @@ let
+       "github.com/opentofu/opentofu/version.dev=no"
+     ];
+ 
+-    postPatch = ''
+-      substituteInPlace go.mod --replace-fail 'go 1.25.6' 'go 1.25.5'
+-    '';
+-
+     nativeBuildInputs = [ installShellFiles ];
+     patches = [ ./provider-path-0_15.patch ];
+ 
