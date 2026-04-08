@@ -1,15 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: init at 2.2.6
-Date: Wed, 08 Apr 2026 06:15:20 +0000
-Message-ID: <492692.c4204215407@nixpkgs.nixlore.dev>
-In-Reply-To: <492692@nixpkgs.nixlore.dev>
-References: <492692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_recyclarr_7.4.1_=E2=86=92_8.2.0?=
+Date: Wed, 08 Apr 2026 15:22:29 +0000
+Message-ID: <492983.closed.1775661749@nixpkgs.nixlore.dev>
+In-Reply-To: <492983@nixpkgs.nixlore.dev>
+References: <492983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492692#issuecomment-4204215407
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492983
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue was fixed upstream, should be all good now.
+Closed.
