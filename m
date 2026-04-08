@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/drupal: only append nixos settings if it hasn't been done yet
-Date: Wed, 08 Apr 2026 04:00:32 +0000
-Message-ID: <507078.merged.1775620832@nixpkgs.nixlore.dev>
-In-Reply-To: <507078@nixpkgs.nixlore.dev>
-References: <507078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Wed, 08 Apr 2026 05:28:36 +0000
+Message-ID: <507362.rc3049356902@nixpkgs.nixlore.dev>
+In-Reply-To: <507362.rc3048218099@nixpkgs.nixlore.dev>
+References: <507362@nixpkgs.nixlore.dev> <507362.rc3048218099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507078
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507362#discussion_r3049356902
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6e00c23f156ac9473bb5f85667b85f00fc5bba5.
+> diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+> @@ -64,6 +65,7 @@
+>        "ankhers": 750786,
+>        "gleber": 33185,
+>        "minijackson": 1200507,
+> +      "savtrip": 42227195,
+
+Hey @marcin-serwin I manually removed myself when I noticed yesterday I was still part of the beam github team. Not sure if I need to action anything else, let me know. Thanks mate.
