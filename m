@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
-Date: Wed, 08 Apr 2026 14:39:56 +0000
-Message-ID: <504949.rc3052101494@nixpkgs.nixlore.dev>
-In-Reply-To: <504949.rc3046788182@nixpkgs.nixlore.dev>
-References: <504949@nixpkgs.nixlore.dev> <504949.rc3046788182@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 14:40:56 +0000
+Message-ID: <504949.c4207090911@nixpkgs.nixlore.dev>
+In-Reply-To: <504949@nixpkgs.nixlore.dev>
+References: <504949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#discussion_r3052101494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#issuecomment-4207090911
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-plots/package.nix b/pkgs/by-name/gn/gnome-plots/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    gobject-introspection
-> +    wrapGAppsHook3
-> +  ];
-> +
-> +  buildInputs = [
-> +    libadwaita
-> +  ];
-> +
-
-Ah, this should be build-system, not build-inputs
+Those are just suggestions, I did not test them at all and it could be that they require minor adjustments. I found my typo and with that it should work. All the changes go to nixos-unstable, so they need to be tested with that. Best build it locally when the repo is checked out.
