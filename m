@@ -1,15 +1,17 @@
-From: "KaCii1" <KaCii1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Appears as "electron" After Launch
-Date: Wed, 08 Apr 2026 05:26:27 +0000
-Message-ID: <505078.c4204034246@nixpkgs.nixlore.dev>
-In-Reply-To: <505078@nixpkgs.nixlore.dev>
-References: <505078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.14.0 -> 9.14.1
+Date: Wed, 08 Apr 2026 07:06:43 +0000
+Message-ID: <505513.r4073326240@nixpkgs.nixlore.dev>
+In-Reply-To: <505513@nixpkgs.nixlore.dev>
+References: <505513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-4204034246
-X-GitHub-Login: KaCii1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505513#pullrequestreview-4073326240
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A [forum post](https://forum.obsidian.md/t/obsidian-reports-wayland-app-id-as-electron-instead-of-obsidian/113080/2) on this was made and it seems like this will not be fixed on Obsidian's end.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
