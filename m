@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
-Date: Thu, 09 Apr 2026 23:00:51 +0000
-Message-ID: <507972.c4218299879@nixpkgs.nixlore.dev>
-In-Reply-To: <507972@nixpkgs.nixlore.dev>
-References: <507972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snid: add modular service and test
+Date: Thu, 09 Apr 2026 23:03:16 +0000
+Message-ID: <507875.c4218320504@nixpkgs.nixlore.dev>
+In-Reply-To: <507875@nixpkgs.nixlore.dev>
+References: <507875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972#issuecomment-4218299879
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507875#issuecomment-4218320504
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I thought we need to add it to nixos/modules/misc/documentation/modular-services.nix as well, to not break the documentation?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't know.
 
-Command: `nixpkgs-review pr 507972`
-Commit: `23c177448c69887c8f8e3718a860ae6dcdb99528`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lightgbm
-- python313Packages.lightgbm.dist
-- python314Packages.lightgbm
-- python314Packages.lightgbm.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lightgbm
-- python313Packages.lightgbm.dist
-- python314Packages.lightgbm
-- python314Packages.lightgbm.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lightgbm
-- python313Packages.lightgbm.dist
-- python314Packages.lightgbm
-- python314Packages.lightgbm.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lightgbm
-- python313Packages.lightgbm.dist
-- python314Packages.lightgbm
-- python314Packages.lightgbm.dist
+Let me know and I'll fix it up, and update the docs to mention that: https://github.com/NixOS/nixpkgs/blob/79120203dfb8f509430e5b8e80a93b1d92014e9c/nixos/README-modular-services.md#reviewing-modular-services
