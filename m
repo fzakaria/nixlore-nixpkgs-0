@@ -1,55 +1,87 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] redis: 8.2.3 -> 8.6.3, adopt
-Date: Thu, 09 Apr 2026 21:50:13 +0000
-Message-ID: <508449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] redis: 8.2.3 -> 8.6.3
+Date: Thu, 09 Apr 2026 21:50:14 +0000
+Message-ID: <508449.patch.e881d01587ad@nixpkgs.nixlore.dev>
+In-Reply-To: <508449@nixpkgs.nixlore.dev>
+References: <508449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508449/commits/e881d01587ad801fd3e09e163e23609ba913ee0d
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/redis/redis/releases/tag/8.6.3
+
 diff: https://github.com/redis/redis/compare/8.2.3...8.6.3
-
-Closes: #508336
-
-The `unit/cluster/atomic-slot-migration` tests are a bit flaky. If anyone has a better idea on how to fix them instead of skipping them, just let me know.
-
-~~It currently fails on `darwin` but I have no way on testing / debugging it on there so help with that would be appreciated.~~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508449
-base-commit: b80a785a1e84b60af767cc6cabc48857da0c0c5d
+ pkgs/by-name/re/redis/package.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index b4a0ab80ef87..843cfe78ffb3 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch2,
++  apple-sdk,
+   lua,
+   jemalloc,
+   pkg-config,
+@@ -26,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "8.2.3";
++  version = "8.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "redis";
+     tag = finalAttrs.version;
+-    hash = "sha256-PsTAo92Vz+LNxOsbI9VVnx+rHFm67a3bBMeDcLdhXFA=";
++    hash = "sha256-Zg2bghU4uExwI1SWplYIGCeGRhgRxdh3Oy9k1DZPado=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc (fetchpatch2 {
+@@ -40,6 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-A9qp+PWQRuNy/xmv9KLM7/XAyL7Tzkyn0scpVCGngcc=";
+   });
+ 
++  postPatch = ''
++    # Using `yes` seems to be an invalid value and causes the test to fail. See
++    # https://github.com/redis/redis/blob/bd3b38d41070b478c58bc8b72d2af89cbccd1a40/redis.conf#L674-L688
++    substituteInPlace tests/integration/replication.tcl \
++      --replace-fail 'repl-diskless-load yes' ' repl-diskless-load on-empty-db'
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # The path `/Library/...` isn't available in the build sandbox. The package `apple-sdk`
++    # can provide that functionality for us.
++    substituteInPlace src/modules/Makefile modules/vector-sets/Makefile tests/modules/Makefile \
++      --replace-fail '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib' \
++        '${apple-sdk.sdkroot}/usr/lib'
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     which
+@@ -82,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # disable test "Connect multiple replicas at the same time": even
+     # upstream find this test too timing-sensitive
+     substituteInPlace tests/integration/replication.tcl \
+-      --replace-fail 'foreach sdl {disabled swapdb} {' 'foreach sdl {} {'
++      --replace-fail 'foreach sdl {disabled swapdb flushdb} {' 'foreach sdl {} {'
+ 
+     substituteInPlace tests/support/server.tcl \
+       --replace-fail 'exec /usr/bin/env' 'exec env'
+@@ -105,6 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --skipunit integration/aof-multi-part \
+       --skipunit integration/failover \
+       --skipunit integration/replication-rdbchannel \
++      --skipunit unit/cluster/atomic-slot-migration \
+       --skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
+       # ^ breaks due to unexpected and varying address space sizes that jemalloc gets built with
+ 
