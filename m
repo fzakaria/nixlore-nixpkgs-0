@@ -1,27 +1,32 @@
-From: "JorySeverijnse" <JorySeverijnse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustlock: init at 1.0
-Date: Thu, 09 Apr 2026 21:49:39 +0000
-Message-ID: <508408.rc3060850576@nixpkgs.nixlore.dev>
-In-Reply-To: <508408.rc3060501834@nixpkgs.nixlore.dev>
-References: <508408@nixpkgs.nixlore.dev> <508408.rc3060501834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.3.22 -> 26.4.9
+Date: Thu, 09 Apr 2026 21:50:00 +0000
+Message-ID: <508440.c4217804151@nixpkgs.nixlore.dev>
+In-Reply-To: <508440@nixpkgs.nixlore.dev>
+References: <508440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508408#discussion_r3060850576
-X-GitHub-Login: JorySeverijnse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508440#issuecomment-4217804151
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustlock/package.nix b/pkgs/by-name/ru/rustlock/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    libxkbcommon
-> +    dbus
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A high-performance Wayland screen locker written in Rust";
-> +    homepage = "https://github.com/JorySeverijnse/rustlock";
-> +    license = licenses.gpl3Only;
+@Parth wants to merge this PR.
 
-Later versions will have GPL license anyway so i'll leave this
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
