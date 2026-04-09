@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvlx: 0.2.32 -> 0.2.33
-Date: Thu, 09 Apr 2026 20:46:37 +0000
-Message-ID: <508383.merged.1775767597@nixpkgs.nixlore.dev>
-In-Reply-To: <508383@nixpkgs.nixlore.dev>
-References: <508383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-texttospeech: 2.35.0 -> 2.36.0
+Date: Thu, 09 Apr 2026 20:46:53 +0000
+Message-ID: <508111.merged.1775767613@nixpkgs.nixlore.dev>
+In-Reply-To: <508111@nixpkgs.nixlore.dev>
+References: <508111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508383
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508111
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 370b66b15d58a38ba11aae9e371e367b316c6db0.
+Merged into master as 0a5d298cb6bcdddc2b3bdb964ee53cda82dbd4ad.
