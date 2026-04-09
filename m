@@ -1,19 +1,15 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.23.2 -> 1.28.0
-Date: Thu, 09 Apr 2026 07:32:51 +0000
-Message-ID: <501677.r4080490057@nixpkgs.nixlore.dev>
-In-Reply-To: <501677@nixpkgs.nixlore.dev>
-References: <501677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] electron-{source,bin,chromedriver}: updates
+Date: Thu, 09 Apr 2026 09:03:02 +0000
+Message-ID: <501579.c4212936814@nixpkgs.nixlore.dev>
+In-Reply-To: <501579@nixpkgs.nixlore.dev>
+References: <501579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501677#pullrequestreview-4080490057
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501579#issuecomment-4212936814
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 💯
-
-Reviewed-by: caniko <caniko@users.noreply.github.com>
+Pushed a new round of updates, building on x86_64-linux.
