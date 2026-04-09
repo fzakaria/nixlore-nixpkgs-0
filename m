@@ -1,34 +1,51 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nfc-nci: Adjust pcscd system call hardening
-Date: Thu, 09 Apr 2026 12:52:42 +0000
-Message-ID: <508319.patch.d62b05d75b48@nixpkgs.nixlore.dev>
-In-Reply-To: <508319@nixpkgs.nixlore.dev>
-References: <508319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commitlint: 20.5.0 -> 20.5.1; adopt
+Date: Thu, 09 Apr 2026 12:53:36 +0000
+Message-ID: <508308.c4214364807@nixpkgs.nixlore.dev>
+In-Reply-To: <508308@nixpkgs.nixlore.dev>
+References: <508308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508319/commits/d62b05d75b4835711bab2f4fab3b4dc70b4bd08d
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508308#issuecomment-4214364807
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/nfc-nci.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/hardware/nfc-nci.nix b/nixos/modules/hardware/nfc-nci.nix
-index 34d69db2115c..21c2e859ad8d 100644
---- a/nixos/modules/hardware/nfc-nci.nix
-+++ b/nixos/modules/hardware/nfc-nci.nix
-@@ -185,6 +185,11 @@ in
-       "nxp-pn5xx"
-     ];
- 
-+    # libnfc-nci calls sched_setscheduler via pthread_setschedparam, which would be blocked by upstream SystemCallFilter=~@resources
-+    systemd.services.pcscd.serviceConfig.SystemCallFilter = lib.mkIf cfg.enableIFD [
-+      "sched_setscheduler"
-+    ];
-+
-     services.pcscd.readerConfigs = lib.mkIf cfg.enableIFD [
-       ''
-         FRIENDLYNAME "NFC NCI"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508308`
+Commit: [`ac7bd5c6c2336db9f9510b889845e498792b2707`](https://github.com/NixOS/nixpkgs/commit/ac7bd5c6c2336db9f9510b889845e498792b2707) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac7bd5c6c2336db9f9510b889845e498792b2707..pull/508308/head))
+Merge: [`a040acdea759e20cdcafdcb722f994a2124f53ca`](https://github.com/NixOS/nixpkgs/commit/a040acdea759e20cdcafdcb722f994a2124f53ca)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24189643684
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- commitlint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- commitlint
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- commitlint
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- commitlint
