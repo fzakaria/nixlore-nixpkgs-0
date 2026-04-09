@@ -1,21 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
-Date: Thu, 09 Apr 2026 20:22:15 +0000
-Message-ID: <507371.c4217250798@nixpkgs.nixlore.dev>
-In-Reply-To: <507371@nixpkgs.nixlore.dev>
-References: <507371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvdisaster: 0.79.10-pl5 -> 0.79.10-pl6
+Date: Thu, 09 Apr 2026 21:47:28 +0000
+Message-ID: <507377.r4085634038@nixpkgs.nixlore.dev>
+In-Reply-To: <507377@nixpkgs.nixlore.dev>
+References: <507377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4217250798
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507377#pullrequestreview-4085634038
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i would like to clarify that this is not about solving any specific issue i have. i have already overridden antlr and using it successfully with jdk25. this is about following the principle of least astonishment.
+Approved.
 
-Nix has its own way of doing things (which you used to solve your issue). Overriding is not a "hack", it's how the system works. One of nix's main selling points is that you get a predictable, reproducible environment for everybody using the same derivation. It eliminates "but it works on my machine".
+LGTM, tested locally
 
-Companies that adopt NixOS do so because they know they can distribute a specific development environment with everything at the required versions. (Financial institutions, for example, won't allow the use of a tool or library they haven't fully vetted.) That includes specifying a particular JRE for a project.
-
-I went through the same confusion as you when I started using NixOS. It's different from how Java (and Python, and nodejs, ...) usually do things and it can be hard to switch your thinking. If you think of "the principle of least astonishment", nix packages built the nix way deliver zero astonishment.
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
