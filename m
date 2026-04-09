@@ -1,44 +1,68 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batman-adv: 2026.0 -> 2026.1
-Date: Thu, 09 Apr 2026 00:28:14 +0000
-Message-ID: <508128.patch.3557c2c20b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <508128@nixpkgs.nixlore.dev>
-References: <508128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] {,ungoogled-}chromium,chromedriver: 146.0.7680.177 -> 147.0.7727.55
+Date: Thu, 09 Apr 2026 00:28:16 +0000
+Message-ID: <508063.r4079084265@nixpkgs.nixlore.dev>
+In-Reply-To: <508063@nixpkgs.nixlore.dev>
+References: <508063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508128/commits/3557c2c20b8e97a2c052de18cddd93ccd8141201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508063#pullrequestreview-4079084265
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/127
-(cherry picked from commit f1422919651904ea83ab3299307b5c306498394c)
----
- pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 606d6fea7846..e12da2673ae4 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,14 +1,14 @@
- {
--  version = "2026.0";
-+  version = "2026.1";
- 
-   # To get these, run:
-   #
-   # ```
--  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.0/$tool-2026.0.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-+  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.1/$tool-2026.1.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-   # ```
-   sha256 = {
--    alfred = "sha256-35EVL+Mftjd6JM6TEwRFlzUQRpr5N35MycX10l4451E=";
--    batctl = "sha256-tLcNrmIBBuRe492x9RL2kHVpKxI0PQUhJnQDyyEqSiY=";
--    batman-adv = "sha256-lGHWE8T4OgojOp9wBq1tFed514nEm9NePMCNfiiG/Ko=";
-+    alfred = "sha256-Rd+8uKfLuq7j4SYHpGYB3YbOUiUHJTXptJ2kC78CtIk=";
-+    batctl = "sha256-hEQWhsHUTtV6Vg8qC+n4brksMQ8iqqSgCTPrbIk2CHo=";
-+    batman-adv = "sha256-ZIfdO0rQ+FUQ3tu6M1/nexuHfQ53OTxR3coHp0Ubj0U=";
-   };
- }
+~~~shellSession
+$ nix-build -A chromedriver -A nixosTests.chromium --system aarch64-linux
+/nix/store/l3bi5bgnc8d0zn049scfzdbh2k4mmg5j-chromedriver-unwrapped-147.0.7727.55
+/nix/store/bmds0j3672kjbkagnzyrwrirxnxlzhp6-vm-test-run-chromium-stable
+
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix --system x86_64-linux
+/nix/store/716a0shwgrdygdlkk7a8fdqrs7cabmwn-vm-test-run-chromium-stable
+/nix/store/lpv3yvnn3lb41hiarg8zg8jkbx0bvby6-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508063 --skip-package sitespeed-io`
+Commit: `9baecd7e80a77f41c9c35f041158db4ca10d2510`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
