@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiness: 0.5.0 -> 1.0.0
-Date: Thu, 09 Apr 2026 09:45:49 +0000
-Message-ID: <508264.c4213190797@nixpkgs.nixlore.dev>
-In-Reply-To: <508264@nixpkgs.nixlore.dev>
-References: <508264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pybotvac: 0.0.28 -> 0.0.29
+Date: Thu, 09 Apr 2026 09:48:08 +0000
+Message-ID: <508258.c4213204488@nixpkgs.nixlore.dev>
+In-Reply-To: <508258@nixpkgs.nixlore.dev>
+References: <508258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508264#issuecomment-4213190797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508258#issuecomment-4213204488
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 508264`
-Commit: `be70f1f7f91f8edbdee0f81e6f8bf01dbcbf75ba`
+Command: `nixpkgs-review pr 508258`
+Commit: `c754250402a55147c1144116f4ed46c63fd9722a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 5 packages built:
 
-- audiness
-- audiness.dist
+- python313Packages.pybotvac
+- python313Packages.pybotvac.dist
+- python314Packages.pybotvac
+- python314Packages.pybotvac.dist
+- tests.home-assistant-component-tests.neato
