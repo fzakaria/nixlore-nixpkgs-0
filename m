@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asccli: 1.0.1 -> 1.1.1
-Date: Thu, 09 Apr 2026 07:33:59 +0000
-Message-ID: <507637.merged.1775720039@nixpkgs.nixlore.dev>
-In-Reply-To: <507637@nixpkgs.nixlore.dev>
-References: <507637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.just-playback: init at 0.1.8
+Date: Thu, 09 Apr 2026 07:36:10 +0000
+Message-ID: <507762.rc3056202597@nixpkgs.nixlore.dev>
+In-Reply-To: <507762.patch.87748dcf3def@nixpkgs.nixlore.dev>
+References: <507762@nixpkgs.nixlore.dev> <507762.patch.87748dcf3def@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507637
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507762#discussion_r3056202597
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 424861a3ed50408611c5a4d307c876f1130a0e65.
+> diff --git a/pkgs/development/python-modules/just-playback/default.nix b/pkgs/development/python-modules/just-playback/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://files.pythonhosted.org/packages/a4/2d/19ffa29233196f146dd98ffcfd3751b81e43efdd6274f5fac0bdd245038d/just_playback-0.1.8.tar.gz";
+> +    sha256 = "sha256-5ZdHSfEPque7drPx43eaE2knWrF52HWdrifp8ptBA1A=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools cffi ];
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+  dependencies = [
+```
