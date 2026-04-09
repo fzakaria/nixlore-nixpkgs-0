@@ -1,27 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-mixer: init at 3.2.0
-Date: Thu, 09 Apr 2026 17:24:09 +0000
-Message-ID: <506231.rc3059550627@nixpkgs.nixlore.dev>
-In-Reply-To: <506231.rc3038484142@nixpkgs.nixlore.dev>
-References: <506231@nixpkgs.nixlore.dev> <506231.rc3038484142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jetbrains.*-oss: 2025.3 -> 2026.1
+Date: Thu, 09 Apr 2026 17:29:02 +0000
+Message-ID: <506152.c4216192487@nixpkgs.nixlore.dev>
+In-Reply-To: <506152@nixpkgs.nixlore.dev>
+References: <506152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#discussion_r3059550627
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506152#issuecomment-4216192487
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    # Prefer system codec libraries over built-in single-header decoders.
-> +    (lib.cmakeBool "SDLMIXER_FLAC_LIBFLAC" true)
-> +    # Prefer libFLAC for feature parity with other distros and better diagnostics.
-> +    (lib.cmakeBool "SDLMIXER_FLAC_DRFLAC" false)
-> +    (lib.cmakeBool "SDLMIXER_MP3_MPG123" true)
-> +    # Prefer mpg123 to avoid using the built-in dr_mp3 decoder implementation.
-> +    (lib.cmakeBool "SDLMIXER_MP3_DRMP3" false)
-> +    (lib.cmakeBool "SDLMIXER_VORBIS_VORBISFILE" true)
-
-I meant that this line is not needed and should be deleted because upstream CMakeFile already sets it to true. Same for other comments in that vein, sorry for being unclear.
+looks like `platform/build-scripts/bazel/jps-to-bazel.cmd` also needs a patch, but after that there's still something going on
