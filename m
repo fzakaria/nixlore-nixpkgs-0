@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.8 -> 33.0.2
-Date: Thu, 09 Apr 2026 21:12:19 +0000
-Message-ID: <508389.c4217529684@nixpkgs.nixlore.dev>
-In-Reply-To: <508389@nixpkgs.nixlore.dev>
-References: <508389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalr-cli: 0.17.7 -> 0.17.8
+Date: Thu, 09 Apr 2026 21:12:54 +0000
+Message-ID: <508325.merged.1775769174@nixpkgs.nixlore.dev>
+In-Reply-To: <508325@nixpkgs.nixlore.dev>
+References: <508325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508389#issuecomment-4217529684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508325
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My nextcloud desktop does not open with this anymore. No logs are printed ...
+Merged into master as dcf487c4ad1b3e02556a08e223576f80f19e0321.
