@@ -1,31 +1,23 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Thu, 09 Apr 2026 12:48:28 +0000
-Message-ID: <494583.rc3057905517@nixpkgs.nixlore.dev>
-In-Reply-To: <494583.patch.36f54b568e33@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev> <494583.patch.36f54b568e33@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 14:09:28 +0000
+Message-ID: <494583.rc3058414740@nixpkgs.nixlore.dev>
+In-Reply-To: <494583.patch.d767cd1c72f8@nixpkgs.nixlore.dev>
+References: <494583@nixpkgs.nixlore.dev> <494583.patch.d767cd1c72f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3057905517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3058414740
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/ceph.nix b/pkgs/by-name/ce/ceph/ceph.nix
-> @@ -0,0 +1,406 @@
-> [...]
-> +  udev,
-> +  keyutils,
-> +  rdma-core,
-> +  rabbitmq-c,
-> +  libaio,
-> +  libxfs,
-> +  liburing,
-> +  zfs,
+> diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, pkgs }:
+> +
+> +lib.makeScope pkgs.newScope (self: {
 
-It seems that ZFS was a FileStore specific dependency and the ZFS specific code and CMake options were removed with Ceph 20:
+Please add an explanatory comment here why we have this and what it's good for.
 
-https://github.com/ceph/ceph/commit/52be40e256b1f52e2b7a87f1196f0892c49d367d
-
-But OK for me to do that removal in a separate PR to get Ceph 20 merged for NixOS 26.05.
+Ideally with some examples for the overriding that this enables.
