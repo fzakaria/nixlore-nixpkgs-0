@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
-Date: Thu, 09 Apr 2026 23:06:38 +0000
-Message-ID: <507972.merged.1775775998@nixpkgs.nixlore.dev>
-In-Reply-To: <507972@nixpkgs.nixlore.dev>
-References: <507972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.0.64 -> 0.0.67
+Date: Thu, 09 Apr 2026 23:58:36 +0000
+Message-ID: <508044.r4086215767@nixpkgs.nixlore.dev>
+In-Reply-To: <508044@nixpkgs.nixlore.dev>
+References: <508044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508044#pullrequestreview-4086215767
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cd5fa439f28be67b407c8547fce93d19bfb2533.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
