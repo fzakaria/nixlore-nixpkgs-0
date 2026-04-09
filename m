@@ -1,36 +1,51 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] minimal-bootstrap.xz-static: 5.8.2 -> 5.8.3
-Date: Thu, 09 Apr 2026 08:52:32 +0000
-Message-ID: <508255.patch.80e07c82a10b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] minimal-bootstrap.gnum4: 1.4.20 -> 1.4.21
+Date: Thu, 09 Apr 2026 08:52:33 +0000
+Message-ID: <508255.patch.75c9bbc4f5ea@nixpkgs.nixlore.dev>
 In-Reply-To: <508255@nixpkgs.nixlore.dev>
 References: <508255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508255/commits/80e07c82a10b9bdba887799afd84f2d7b4183020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508255/commits/75c9bbc4f5ea653fb1c627f11c6abc27365a97ff
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../os-specific/linux/minimal-bootstrap/gnum4/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-index d1655151722e..d7eec96dff2a 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
+index 2445452ecf03..71ff15627feb 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnum4/default.nix
+@@ -14,15 +14,16 @@
+   diffutils,
+   findutils,
+   gnutar,
++  linux-headers,
+   xz,
  }:
  let
-   pname = "xz";
--  version = "5.8.2";
-+  version = "5.8.3";
+   pname = "gnum4";
+-  version = "1.4.20";
++  version = "1.4.21";
  
    src = fetchurl {
-     url = "https://tukaani.org/xz/xz-${version}.tar.gz";
--    hash = "sha256-zgnFCllieGuD5do4nJDdLBXs0JgKJY3QH3D5585YqPE=";
-+    hash = "sha256-PToblzryGBFPT4ibuqL0wDfequDI6BXuw4HD1Ua5dKA=";
+     url = "mirror://gnu/m4/m4-${version}.tar.xz";
+-    hash = "sha256-4jbqOhzPX2wnCxxLtgcm83H6SUWajqrryQshazKNrys=";
++    hash = "sha256-8lxqtRVIpzp1VYdC+wMeBiXWSF/l+RVZSdZIaiQIq2Y=";
    };
  in
  bash.runCommand "${pname}-${version}"
+@@ -70,7 +71,8 @@ bash.runCommand "${pname}-${version}"
+       --build=${buildPlatform.config} \
+       --host=${hostPlatform.config} \
+       --disable-dependency-tracking \
+-      CC=musl-gcc
++      CC=musl-gcc \
++      CFLAGS=-I${linux-headers}/include
+ 
+     # Build
+     make -j $NIX_BUILD_CORES
