@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Vrashabh-Sontakke" <Vrashabh-Sontakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.11] fflogs: 8.17.101 -> 9.0.33
-Date: Thu, 09 Apr 2026 02:23:29 +0000
-Message-ID: <506620.r4079363182@nixpkgs.nixlore.dev>
-In-Reply-To: <506620@nixpkgs.nixlore.dev>
-References: <506620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-ui-cli: package init at 0.3.12
+Date: Thu, 09 Apr 2026 04:02:32 +0000
+Message-ID: <506881.c4211372399@nixpkgs.nixlore.dev>
+In-Reply-To: <506881@nixpkgs.nixlore.dev>
+References: <506881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506620#pullrequestreview-4079363182
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506881#issuecomment-4211372399
+X-GitHub-Login: Vrashabh-Sontakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> lgtm
 
-I'm happy to merge once someone runs nixpkgs-review.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+What are the next steps for a successful merge ?
