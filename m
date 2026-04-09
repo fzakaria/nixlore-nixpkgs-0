@@ -1,48 +1,105 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] littlesnitch: init at 1.0.0.1
-Date: Thu, 09 Apr 2026 00:35:54 +0000
-Message-ID: <508136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] littlesnitch: init at 1.0.0.1
+Date: Thu, 09 Apr 2026 00:35:55 +0000
+Message-ID: <508136.patch.56763775ef27@nixpkgs.nixlore.dev>
+In-Reply-To: <508136@nixpkgs.nixlore.dev>
+References: <508136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508136/commits/56763775ef272c6d43264bc61d6f9f5edf5ad843
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will likely add a module/test in a bit, but wanted to get this up now as opposed to ~days from now when I can do that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508136
-base-commit: fec435cb9b088a9a85034d4b6e59eaff5a3bb5ff
+ lib/licenses.nix                         |  7 +++
+ pkgs/by-name/li/littlesnitch/package.nix | 61 ++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/li/littlesnitch/package.nix
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 416891232e84..0d1b9e4bf356 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1172,6 +1172,13 @@ lib.mapAttrs mkLicense (
+       redistributable = true;
+     };
+ 
++    obdevProprietaryFreeware = {
++      fullName = "Little Snitch for Linux daemon and command line tool — Proprietary Freeware License";
++      url = "https://obdev.at/products/littlesnitch-linux/license.html";
++      free = false;
++      redistributable = true;
++    };
++
+     obsidian = {
+       fullName = "Obsidian End User Agreement";
+       url = "https://obsidian.md/eula";
+diff --git a/pkgs/by-name/li/littlesnitch/package.nix b/pkgs/by-name/li/littlesnitch/package.nix
+new file mode 100644
+index 000000000000..568b85344a8d
+--- /dev/null
++++ b/pkgs/by-name/li/littlesnitch/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  zstd,
++  autoPatchelfHook,
++  pam,
++  sqlite,
++}:
++
++let
++  hash =
++    {
++      x86_64-linux = "sha256-Emx87E14sNDXfDD46Fy5jscKBeoVGG6+aGlBvJiTx24=";
++      aarch64-linux = "sha256-wPwsROSrNyaFcANDEpLrlg+EUFTwMsHNo7XygL/oxAo=";
++    }
++    .${stdenv.hostPlatform.system} or (throw "unsupported system");
++in
++stdenv.mkDerivation {
++  pname = "littlesnitch";
++  version = "1.0.0.1";
++
++  src = fetchzip {
++    url = "https://obdev.at/downloads/littlesnitch-linux/littlesnitch-1.0.0-1-${
++      if stdenv.hostPlatform.isx86_64 then "x86_64" else "aarch64"
++    }.pkg.tar.zst";
++    nativeBuildInputs = [ zstd ];
++    stripRoot = false;
++    inherit hash;
++  };
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++  buildInputs = [
++    stdenv.cc.cc
++    pam
++    sqlite
++  ];
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir "$out"
++    mv usr/* "$out"
++    substituteInPlace "$out/lib/systemd/system/littlesnitch.service" --replace-fail "/usr/bin" "$out/bin"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Application firewall";
++    homepage = "https://obdev.at/products/littlesnitch-linux/index.html";
++    changelog = "https://obdev.at/products/littlesnitch-linux/download.html";
++    license = lib.licenses.obdevProprietaryFreeware;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++}
