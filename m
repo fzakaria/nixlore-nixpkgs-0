@@ -1,88 +1,109 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] vimPlugins.clangd_extensions-nvim: move back to generated.nix
-Date: Thu, 09 Apr 2026 13:00:47 +0000
-Message-ID: <508321.patch.92c4fa3b9559@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] vimPlugins.cmp-async-path: move back to generated.nix
+Date: Thu, 09 Apr 2026 13:00:48 +0000
+Message-ID: <508321.patch.07dcf163761c@nixpkgs.nixlore.dev>
 In-Reply-To: <508321@nixpkgs.nixlore.dev>
 References: <508321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/92c4fa3b95598fe9fea5046de730bbb7913518eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/07dcf163761c84c0724634f43aeb04f6cf5aa20d
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/generated.nix         | 12 +++++++++
- .../clangd_extensions-nvim/default.nix        | 26 -------------------
+ .../editors/vim/plugins/generated.nix         | 12 +++++++
+ .../non-generated/cmp-async-path/default.nix  | 31 -------------------
+ .../editors/vim/plugins/overrides.nix         |  4 +++
  .../editors/vim/plugins/vim-plugin-names      |  1 +
- 3 files changed, 13 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
+ 4 files changed, 17 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5bb6cacfa5ae..fd14f2ec7804 100644
+index fd14f2ec7804..4a85724bf730 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2258,6 +2258,18 @@ final: prev: {
+@@ -2439,6 +2439,18 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  clangd_extensions-nvim = buildVimPlugin {
-+    pname = "clangd_extensions.nvim";
-+    version = "0-unstable-2026-01-12";
++  cmp-async-path = buildVimPlugin {
++    pname = "cmp-async-path";
++    version = "0-unstable-2026-01-28";
 +    src = fetchgit {
-+      url = "https://git.sr.ht/~p00f/clangd_extensions.nvim";
-+      rev = "997d20e6bc83ea1a6223c08d2b9db76943abf56b";
-+      hash = "sha256-5XES8qyl3tdMmsT+mkVcJ1sC5AKJDpHI/elsoB8XE/8=";
++      url = "https://codeberg.org/FelipeLema/cmp-async-path/";
++      rev = "f8af3f726e07f2e9d37672eaa9102581aefce149";
++      hash = "sha256-ALMK7TnEB7/UZibVgOl4r6/gYsHCo6YAZcAR536VL4g=";
 +    };
-+    meta.homepage = "https://git.sr.ht/~p00f/clangd_extensions.nvim";
++    meta.homepage = "https://codeberg.org/FelipeLema/cmp-async-path/";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   claude-code-nvim = buildVimPlugin {
-     pname = "claude-code.nvim";
-     version = "0.4.3-unstable-2026-02-04";
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
+   cmp-beancount = buildVimPlugin {
+     pname = "cmp-beancount";
+     version = "0-unstable-2025-11-26";
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
 deleted file mode 100644
-index 5f998af8c27e..000000000000
---- a/pkgs/applications/editors/vim/plugins/non-generated/clangd_extensions-nvim/default.nix
+index 29ffe4e42c07..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
--  fetchFromSourcehut,
--  nix-update-script,
 -  vimUtils,
+-  fetchFromCodeberg,
+-  nix-update-script,
+-  vimPlugins,
 -}:
 -vimUtils.buildVimPlugin {
--  pname = "clangd_extensions.nvim";
--  version = "0-unstable-2025-01-27";
+-  pname = "cmp-async-path";
+-  version = "0-unstable-2026-01-28";
 -
--  src = fetchFromSourcehut {
--    owner = "~p00f";
--    repo = "clangd_extensions.nvim";
--    rev = "db28f29be928d18cbfb86fbfb9f83f584f658feb";
--    hash = "sha256-XdA638W0Zb85v5uAUNpvUiiQXGKOM2xykD2ClLk8Qpo=";
+-  src = fetchFromCodeberg {
+-    owner = "FelipeLema";
+-    repo = "cmp-async-path";
+-    rev = "f8af3f726e07f2e9d37672eaa9102581aefce149";
+-    hash = "sha256-ALMK7TnEB7/UZibVgOl4r6/gYsHCo6YAZcAR536VL4g=";
 -  };
 -
--  passthru.updateScript = nix-update-script { };
+-  checkInputs = [ vimPlugins.nvim-cmp ];
+-
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
+-  };
 -
 -  meta = {
--    description = "Clangd's off-spec features for neovim's LSP client";
--    homepage = "https://git.sr.ht/~p00f/clangd_extensions.nvim";
+-    description = "Nvim-cmp source for filesystem paths with async processing";
+-    homepage = "https://codeberg.org/FelipeLema/cmp-async-path/";
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.all;
 -  };
 -}
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 95a1c87e0d60..f3585b278533 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -510,6 +510,10 @@ assertNoAdditions {
+     ];
+   };
+ 
++  cmp-async-path = super.cmp-async-path.overrideAttrs {
++    checkInputs = [ self.nvim-cmp ];
++  };
++
+   cmp-beancount = super.cmp-beancount.overrideAttrs {
+     checkInputs = [ self.nvim-cmp ];
+   };
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index da5c2c3d2f9a..3ae0bae855bb 100644
+index 3ae0bae855bb..89fe2f079d2d 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -172,6 +172,7 @@ https://github.com/declancm/cinnamon.nvim/,HEAD,
- https://github.com/projekt0n/circles.nvim/,,
- https://github.com/zootedb0t/citruszest.nvim/,,
- https://github.com/xavierd/clang_complete/,,
-+https://git.sr.ht/~p00f/clangd_extensions.nvim,HEAD,
- https://github.com/greggh/claude-code.nvim/,HEAD,
- https://github.com/pittcat/claude-fzf-history.nvim/,HEAD,
- https://github.com/pittcat/claude-fzf.nvim/,HEAD,
+@@ -186,6 +186,7 @@ https://github.com/Civitasv/cmake-tools.nvim/,,
+ https://github.com/winston0410/cmd-parser.nvim/,,
+ https://github.com/vim-scripts/cmdalias.vim/,HEAD,
+ https://github.com/tzachar/cmp-ai/,HEAD,
++https://codeberg.org/FelipeLema/cmp-async-path/,HEAD,
+ https://github.com/crispgm/cmp-beancount/,HEAD,
+ https://github.com/hrsh7th/cmp-buffer/,,
+ https://github.com/hrsh7th/cmp-calc/,,
