@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.just-playback: init at 0.1.8
-Date: Thu, 09 Apr 2026 07:39:04 +0000
-Message-ID: <507762.r4080510596@nixpkgs.nixlore.dev>
-In-Reply-To: <507762@nixpkgs.nixlore.dev>
-References: <507762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.miopen: fix bnorm and dropout kernels
+Date: Thu, 09 Apr 2026 07:45:43 +0000
+Message-ID: <507733.r4080575606@nixpkgs.nixlore.dev>
+In-Reply-To: <507733@nixpkgs.nixlore.dev>
+References: <507733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507762#pullrequestreview-4080510596
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733#pullrequestreview-4080575606
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also use `finalAttrs`.
+Approved.
+
+Reviewed-by: krishnans2006 <krishnans2006@users.noreply.github.com>
