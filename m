@@ -1,15 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tango-cpp: 10.1.2 -> 10.3.0, add meta.changelog
-Date: Thu, 09 Apr 2026 08:39:22 +0000
-Message-ID: <507632.c4212801096@nixpkgs.nixlore.dev>
-In-Reply-To: <507632@nixpkgs.nixlore.dev>
-References: <507632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: fix stale patch url
+Date: Thu, 09 Apr 2026 08:43:36 +0000
+Message-ID: <507558.c4212824821@nixpkgs.nixlore.dev>
+In-Reply-To: <507558@nixpkgs.nixlore.dev>
+References: <507558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507632#issuecomment-4212801096
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507558#issuecomment-4212824821
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick merge!
+Same for me.
