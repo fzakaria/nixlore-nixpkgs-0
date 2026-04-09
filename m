@@ -1,24 +1,22 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "MaddyGuthridge" <MaddyGuthridge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] context7-mcp: 2.1.6 -> 2.1.7
-Date: Thu, 09 Apr 2026 11:41:18 +0000
-Message-ID: <507353.rc3057525199@nixpkgs.nixlore.dev>
-In-Reply-To: <507353.rc3055393746@nixpkgs.nixlore.dev>
-References: <507353@nixpkgs.nixlore.dev> <507353.rc3055393746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MakeMKV: add patch to fix application icon on Gnome
+Date: Thu, 09 Apr 2026 12:36:56 +0000
+Message-ID: <507224.rc3057835097@nixpkgs.nixlore.dev>
+In-Reply-To: <507224.rc3055392853@nixpkgs.nixlore.dev>
+References: <507224@nixpkgs.nixlore.dev> <507224.rc3055392853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507353#discussion_r3057525199
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507224#discussion_r3057835097
+X-GitHub-Login: MaddyGuthridge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/context7-mcp/package.nix b/pkgs/by-name/co/context7-mcp/package.nix
-> @@ -62,28 +63,14 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
->    doInstallCheck = true;
-> -  installCheckPhase = ''
+> diff --git a/pkgs/by-name/ma/makemkv/README.md b/pkgs/by-name/ma/makemkv/README.md
+> @@ -0,0 +1,4 @@
+> +# makemkv
+> +
+> +* `app-id.patch` is sourced from [nonguix](https://gitlab.com/nonguix/nonguix/-/blob/2d1f3691546f007c7cd96ae87e4e970fed789182/nongnu/packages/patches/makemkv-app-id.patch)
+> +and is available under the [GPLv3 License](https://gitlab.com/nonguix/nonguix/-/blob/2d1f3691546f007c7cd96ae87e4e970fed789182/COPYING).
 
-Done :)
+Oh neat, I didn't realise that patch files supported comments! Have fixed now :)
