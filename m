@@ -1,17 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-leptos: 0.3.5 -> 0.3.6
-Date: Thu, 09 Apr 2026 20:31:55 +0000
-Message-ID: <508144.r4085234422@nixpkgs.nixlore.dev>
-In-Reply-To: <508144@nixpkgs.nixlore.dev>
-References: <508144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustlock: init at 1.0
+Date: Thu, 09 Apr 2026 20:32:38 +0000
+Message-ID: <508408.rc3060493396@nixpkgs.nixlore.dev>
+In-Reply-To: <508408.patch.b6b3bd01a59c@nixpkgs.nixlore.dev>
+References: <508408@nixpkgs.nixlore.dev> <508408.patch.b6b3bd01a59c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508144#pullrequestreview-4085234422
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508408#discussion_r3060493396
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ru/rustlock/package.nix b/pkgs/by-name/ru/rustlock/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    gdk-pixbuf
+> +    librsvg
+> +    pango
+> +    libxkbcommon
+> +    dbus
+> +  ];
+> +
+> +  meta = with lib; {
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+  meta = {
+```
+A smaller scope is preferred; see #208242.
