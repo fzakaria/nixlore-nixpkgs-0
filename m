@@ -1,27 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qgis: 3.44.7 -> 4.0.0
-Date: Thu, 09 Apr 2026 09:53:04 +0000
-Message-ID: <505253.rc3056938964@nixpkgs.nixlore.dev>
-In-Reply-To: <505253.rc3031838940@nixpkgs.nixlore.dev>
-References: <505253@nixpkgs.nixlore.dev> <505253.rc3031838940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix mentions for nodejs.python
+Date: Thu, 09 Apr 2026 10:01:13 +0000
+Message-ID: <505334.c4213278734@nixpkgs.nixlore.dev>
+In-Reply-To: <505334@nixpkgs.nixlore.dev>
+References: <505334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505253#discussion_r3056938964
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505334#issuecomment-4213278734
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-> @@ -31,16 +31,33 @@ symlinkJoin {
-> [...]
->  
-> -  # extend to add to the python environment of QGIS without rebuilding QGIS application.
-> +  # Extend to add to the python environment of QGIS without rebuilding QGIS application.
->    pythonInputs = qgis-unwrapped.pythonBuildInputs ++ (extraPythonPackages qgis-unwrapped.py.pkgs);
->  
-> +  # When no QT_STYLE_OVERRIDE is set, QGIS fails with
-> +  # Warning: QApplication: invalid style override 'Breeze' passed, ignoring it.
-> +  # Job 1, './result/bin/qgis' terminated by signal SIGSEGV (Address boundary error)
-
-Still get the same crash with 4.0.1. This needs to be reported to upstream.
+I'm planning to land this later this week if there are no objections
