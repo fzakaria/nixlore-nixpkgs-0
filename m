@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sprite: 0.0.1-rc42 -> 0.0.1-rc43
-Date: Thu, 09 Apr 2026 18:48:44 +0000
-Message-ID: <508299.merged.1775760524@nixpkgs.nixlore.dev>
-In-Reply-To: <508299@nixpkgs.nixlore.dev>
-References: <508299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: use absolute uwsm paths in hyprland-uwsm.desktop
+Date: Thu, 09 Apr 2026 18:49:29 +0000
+Message-ID: <508309.r4084698590@nixpkgs.nixlore.dev>
+In-Reply-To: <508309@nixpkgs.nixlore.dev>
+References: <508309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508299
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508309#pullrequestreview-4084698590
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43906277af56787d281bf9ccf23939ff0656e308.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
