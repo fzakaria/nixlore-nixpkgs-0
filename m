@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snid: add modular service and test
-Date: Thu, 09 Apr 2026 23:03:16 +0000
-Message-ID: <507875.c4218320504@nixpkgs.nixlore.dev>
-In-Reply-To: <507875@nixpkgs.nixlore.dev>
-References: <507875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.lightgbm: fix builds
+Date: Thu, 09 Apr 2026 23:06:38 +0000
+Message-ID: <507972.merged.1775775998@nixpkgs.nixlore.dev>
+In-Reply-To: <507972@nixpkgs.nixlore.dev>
+References: <507972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507875#issuecomment-4218320504
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507972
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought we need to add it to nixos/modules/misc/documentation/modular-services.nix as well, to not break the documentation?
-
-I don't know.
-
-Let me know and I'll fix it up, and update the docs to mention that: https://github.com/NixOS/nixpkgs/blob/79120203dfb8f509430e5b8e80a93b1d92014e9c/nixos/README-modular-services.md#reviewing-modular-services
+Merged into master as 8cd5fa439f28be67b407c8547fce93d19bfb2533.
