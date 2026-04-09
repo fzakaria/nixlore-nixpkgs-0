@@ -1,15 +1,16 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.caldav: 2.2.6 -> 3.2.1
-Date: Wed, 08 Apr 2026 03:24:37 +0000
-Message-ID: <496405.c4203580677@nixpkgs.nixlore.dev>
-In-Reply-To: <496405@nixpkgs.nixlore.dev>
-References: <496405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy-cli: init at version 1.68.0
+Date: Thu, 09 Apr 2026 05:21:59 +0000
+Message-ID: <496404.c4211630586@nixpkgs.nixlore.dev>
+In-Reply-To: <496404@nixpkgs.nixlore.dev>
+References: <496404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496405#issuecomment-4203580677
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404#issuecomment-4211630586
+X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/pull/167460
+@Eveeifyeve / @commiterate
+Do either of you know who or where to poke to get this merged?
