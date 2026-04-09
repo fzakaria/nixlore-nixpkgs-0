@@ -1,15 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.caqti: 2.2.4 -> 2.3.1
-Date: Thu, 09 Apr 2026 16:33:22 +0000
-Message-ID: <508354.c4215841284@nixpkgs.nixlore.dev>
-In-Reply-To: <508354@nixpkgs.nixlore.dev>
-References: <508354@nixpkgs.nixlore.dev>
+Subject: Re: easyeffects: fails to launch on nixos stable and unstable (25.11); QIODevice::write (QLocalSocket): device not open
+Date: Thu, 09 Apr 2026 16:33:48 +0000
+Message-ID: <508185.c4215843986@nixpkgs.nixlore.dev>
+In-Reply-To: <508185@nixpkgs.nixlore.dev>
+References: <508185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508354#issuecomment-4215841284
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508185#issuecomment-4215843986
+X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocamlPackages.mariadb needs to be updated to 1.3.0 first.  I'm a little surprised this wasn't more explicitly caught by the build.
+I found a temporary solution here: https://github.com/wwmm/easyeffects/issues/4928#issuecomment-4215419212
