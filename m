@@ -1,15 +1,24 @@
-From: "wuyoli" <wuyoli@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 9.0.8 -> 10.0.0
-Date: Tue, 07 Apr 2026 08:44:27 +0000
-Message-ID: <502580.c4197699800@nixpkgs.nixlore.dev>
-In-Reply-To: <502580@nixpkgs.nixlore.dev>
-References: <502580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpg-tui: migrate to by-name, refactor
+Date: Thu, 09 Apr 2026 21:57:54 +0000
+Message-ID: <502645.rc3060883497@nixpkgs.nixlore.dev>
+In-Reply-To: <502645.patch.a54161acd31b@nixpkgs.nixlore.dev>
+References: <502645@nixpkgs.nixlore.dev> <502645.patch.a54161acd31b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502580#issuecomment-4197699800
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502645#discussion_r3060883497
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, i have this problem too, it seems there is a problem with the `KICAD10_**_DIR` variables?
+> diff --git a/pkgs/by-name/gp/gpg-tui/package.nix b/pkgs/by-name/gp/gpg-tui/package.nix
+> @@ -43,19 +42,19 @@ rustPlatform.buildRustPackage rec {
+>      libxkbcommon
+>    ]
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    libiconv
+> -    libresolv
+> +    darwin.libiconv
+
+The `libiconv` -> `darwin.libiconv` change looks unnecessary?
