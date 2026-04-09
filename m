@@ -1,15 +1,21 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.displaymanager.gdm: since a few days GDM uses the fourth layer of the de, neo keyboard layout
-Date: Thu, 09 Apr 2026 07:10:28 +0000
-Message-ID: <507961.closed.1775718628@nixpkgs.nixlore.dev>
-In-Reply-To: <507961@nixpkgs.nixlore.dev>
-References: <507961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asccli: 1.0.1 -> 1.1.1
+Date: Thu, 09 Apr 2026 07:18:28 +0000
+Message-ID: <507637.r4080406278@nixpkgs.nixlore.dev>
+In-Reply-To: <507637@nixpkgs.nixlore.dev>
+References: <507637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507961
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507637#pullrequestreview-4080406278
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Works well on `aarch64-darwin`
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
