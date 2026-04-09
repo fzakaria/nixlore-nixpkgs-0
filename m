@@ -1,50 +1,55 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "Nikita Pedorich" <pedorich.n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dashy-ui: 3.1.1-unstable-2025-09-12 -> 3.3.0
-Date: Thu, 09 Apr 2026 11:30:42 +0000
-Message-ID: <508296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dashy-ui: 3.1.1-unstable-2025-09-12 -> 3.3.0
+Date: Thu, 09 Apr 2026 11:30:43 +0000
+Message-ID: <508296.patch.065c5280d70a@nixpkgs.nixlore.dev>
+In-Reply-To: <508296@nixpkgs.nixlore.dev>
+References: <508296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508296/commits/065c5280d70a737fbb9c25ada606431229555fc6
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full changelog: https://github.com/Lissy93/dashy/compare/e70ade555fdccf4e723a90f8a2d46fcf83645c4f...3.3.0
-
-Also added the updater script.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508296
-base-commit: 5f007b7bd0c122a28aefb4ed80a3737a0b65afec
+ pkgs/by-name/da/dashy-ui/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
+index 7ff42949d6d0..be6ac75dc161 100644
+--- a/pkgs/by-name/da/dashy-ui/package.nix
++++ b/pkgs/by-name/da/dashy-ui/package.nix
+@@ -12,24 +12,26 @@
+   nodejs_20,
+   nodejs-slim_20,
+   remarshal_0_17,
++  nix-update-script,
+   settings ? { },
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dashy-ui";
+-  version = "3.1.1-unstable-2025-09-12";
++  version = "3.3.0";
+   src = fetchFromGitHub {
+     owner = "lissy93";
+     repo = "dashy";
+-    rev = "e70ade555fdccf4e723a90f8a2d46fcf83645c4f";
+-    hash = "sha256-edsGHc6Hi306aq+TA2g5FL/ZYNfExbcgHS5PWF9O0+0=";
++    tag = finalAttrs.version;
++    hash = "sha256-Xc6zwnR0J+0DuTKNW3eHyJRvUgJgEeL3jA26wzNTMN0=";
+   };
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-r36w3Cz/V7E/xPYYpvfQsdk2QXfCVDYE9OxiFNyKP2s=";
++    hash = "sha256-EMns5J8rM4qOfrACoX6lttOXh/RUtZjaKtd+BpsS6Xs=";
+   };
+ 
+-  passthru.tests = {
+-    dashy = nixosTests.dashy;
++  passthru = {
++    tests.dashy = nixosTests.dashy;
++    updateScript = nix-update-script { };
+   };
+ 
+   # - If no settings are passed, use the default config provided by upstream
