@@ -1,44 +1,50 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xan: 0.56.0 -> 0.57.0
-Date: Thu, 09 Apr 2026 18:55:14 +0000
-Message-ID: <508398.patch.13aeeaaebdb5@nixpkgs.nixlore.dev>
-In-Reply-To: <508398@nixpkgs.nixlore.dev>
-References: <508398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.19 -> 0.4.21
+Date: Thu, 09 Apr 2026 18:55:41 +0000
+Message-ID: <508399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508398/commits/13aeeaaebdb55e3cab2d93d4151d349880f94951
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508399
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/medialab/xan/releases/tag/0.57.0
-Diff: https://github.com/medialab/xan/compare/0.56.0...0.57.0
----
- pkgs/by-name/xa/xan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1. Version bump
+2. Added missing dependencies (just added per blame)
 
-diff --git a/pkgs/by-name/xa/xan/package.nix b/pkgs/by-name/xa/xan/package.nix
-index f43d71bcc40b..b05e9b2d99da 100644
---- a/pkgs/by-name/xa/xan/package.nix
-+++ b/pkgs/by-name/xa/xan/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xan";
--  version = "0.56.0";
-+  version = "0.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "medialab";
-     repo = "xan";
-     tag = finalAttrs.version;
--    hash = "sha256-eXzWquBFuX4DB9uOJFgWwp1cNxi02KcU4yZQ3PsPRRs=";
-+    hash = "sha256-54kLrWOSHnS26nogw/u3Prq6nfxsrT/VaDKEQr8kK48=";
-   };
- 
--  cargoHash = "sha256-Mck41QDRCyQvbKDIIjaoniHOk2U5FPbr4Oun2WuL800=";
-+  cargoHash = "sha256-3L6WMkCecyhYVWchcFcs5lesxax468pIZc+ZllLwbro=";
- 
-   # FIXME: tests fail and I do not have the time to investigate. Temporarily disable
-   # tests so that we can manually run and test the package for packaging purposes.
+Supersedes #507943
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508399
+base-commit: d32379cf0a16b633563ee54a7a5aa35305df953b
