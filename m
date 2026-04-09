@@ -1,33 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/frigate: set vod_hls_version
-Date: Thu, 09 Apr 2026 14:51:31 +0000
-Message-ID: <508344.patch.50271477c4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <508344@nixpkgs.nixlore.dev>
-References: <508344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] batman-adv: 2026.0 -> 2026.1
+Date: Thu, 09 Apr 2026 14:56:04 +0000
+Message-ID: <508128.c4215214647@nixpkgs.nixlore.dev>
+In-Reply-To: <508128@nixpkgs.nixlore.dev>
+References: <508128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508344/commits/50271477c4a5a9e6b69f0be0db0d8aa3e19c6af8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508128#issuecomment-4215214647
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx warned with the updated vod plugin:
+## `nixpkgs-review` result
 
-> "vod_hls_version" must be at least 6 when "vod_hls_container_format" is fmp4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508128 --additional-package nixosTests.systemd-networkd-batadv`
+Commit: `3557c2c20b8e97a2c052de18cddd93ccd8141201`
+
 ---
- nixos/modules/services/video/frigate.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index c21be4a189d2..5ecb88bfb8a2 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -640,6 +640,7 @@ in
-           listen 127.0.0.1:5000;
- 
-           # vod settings
-+          vod_hls_version 6;
-           vod_base_url "";
-           vod_segments_base_url "";
-           vod_mode mapped;
+  :white_check_mark: 1 test built:
+
+- nixosTests.systemd-networkd-batadv
+
+  :white_check_mark: 13 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_12.batman_adv)
+- linuxKernel.packages.linux_hardened.batman_adv (linuxKernel.packages.linux_6_12_hardened.batman_adv)
+- linuxKernel.packages.linux_6_18.batman_adv
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_19.batman_adv)
+- linuxKernel.packages.linux_6_6.batman_adv
+- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
+- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv, linuxPackages_xanmod_stable.batman_adv)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
