@@ -1,47 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdash: 0.6.2 -> 1.0.0
-Date: Thu, 09 Apr 2026 01:39:57 +0000
-Message-ID: <508150.patch.8c3f3ecded24@nixpkgs.nixlore.dev>
-In-Reply-To: <508150@nixpkgs.nixlore.dev>
-References: <508150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galculator: fix build with C23
+Date: Thu, 09 Apr 2026 01:43:46 +0000
+Message-ID: <508071.r4079267143@nixpkgs.nixlore.dev>
+In-Reply-To: <508071@nixpkgs.nixlore.dev>
+References: <508071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508150/commits/8c3f3ecded24dae6c6d95c3bfe796922b6a0d512
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508071#pullrequestreview-4079267143
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kdash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/kd/kdash/package.nix b/pkgs/by-name/kd/kdash/package.nix
-index f9cc5f64fa11..4a343d03851d 100644
---- a/pkgs/by-name/kd/kdash/package.nix
-+++ b/pkgs/by-name/kd/kdash/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kdash";
--  version = "0.6.2";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "kdash-rs";
-     repo = "kdash";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-fFpdWVoeWycnp/hRw2S+hYpnXYmCs+rLqcZdmSSMGwI=";
-+    sha256 = "sha256-1ZG0u4k95tm+k/cvLIzWD/pvVrdP3+ivTqtKr3Pniqw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Fix for build failure with gcc15
-   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
- 
--  cargoHash = "sha256-72DuM64wj8WW6soagodOFIeHvVn1CPpb1T3Y7GQYsbs=";
-+  cargoHash = "sha256-zcvlR7BDkeTcwhGi2Fyz2VdfZH4+JOMRTIjIXkTAHOU=";
- 
-   meta = {
-     description = "Simple and fast dashboard for Kubernetes";
+This is a rather large patch to inline. Why not use fetchDebianPatches?
+```patch
+diff --git a/pkgs/by-name/ga/galculator/package.nix b/pkgs/by-name/ga/galculator/package.nix
+index e7068f831c8c..89286e2e7a50 100644
+--- a/pkgs/by-name/ga/galculator/package.nix
++++ b/pkgs/by-name/ga/galculator/package.nix
+@@ -3,6 +3,7 @@
+   autoreconfHook,
+   fetchFromGitHub,
+   fetchpatch2,
++  fetchDebianPatch,
+   flex,
+   gtk3,
+   intltool,
+@@ -29,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/galculator/galculator/commit/501a9e3feeb2e56889c0ff98ab6d0ab20348ccd6.patch";
+       hash = "sha256-qVJHcfJTtl0hK8pzSp6MjhYAh1NbIIWr3rBDodIYBvk=";
+     })
++    (fetchDebianPatch {
++      inherit (finalAttrs) pname version;
++      patch = "0002-Declare-function-parameters-as-required-by-C23.patch";
++      debianRevision = "2.1";
++      hash = "sha256-kwRYYNOo3Z2SjFQzR6Mo+qBgW3LQfhxdE6mMpLGoE44=";
++    })
+     ./gettext-0.25.patch
+   ];
+```
