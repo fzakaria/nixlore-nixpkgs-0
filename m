@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.4.1 -> 8.6.0
-Date: Thu, 09 Apr 2026 08:17:22 +0000
-Message-ID: <508096.c4212676581@nixpkgs.nixlore.dev>
-In-Reply-To: <508096@nixpkgs.nixlore.dev>
-References: <508096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] route-graph: 0.3.0 -> 0.4.0
+Date: Thu, 09 Apr 2026 08:19:06 +0000
+Message-ID: <508240.merged.1775722746@nixpkgs.nixlore.dev>
+In-Reply-To: <508240@nixpkgs.nixlore.dev>
+References: <508240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508096#issuecomment-4212676581
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this. Could you bump to https://github.com/signalapp/Signal-Desktop/releases/tag/v8.6.0?
+Merged into master as e73a61d035ee91f95bb0a6b95ce0b9d2866bd332.
