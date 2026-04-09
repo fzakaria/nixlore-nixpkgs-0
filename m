@@ -1,23 +1,31 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commitlint: 20.5.0 -> 20.5.1; adopt
-Date: Thu, 09 Apr 2026 14:28:26 +0000
-Message-ID: <508308.rc3058538115@nixpkgs.nixlore.dev>
-In-Reply-To: <508308.rc3058337425@nixpkgs.nixlore.dev>
-References: <508308@nixpkgs.nixlore.dev> <508308.rc3058337425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-gemm: init at 2.1.1.post3
+Date: Thu, 09 Apr 2026 14:35:10 +0000
+Message-ID: <508313.c4215073446@nixpkgs.nixlore.dev>
+In-Reply-To: <508313@nixpkgs.nixlore.dev>
+References: <508313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508308#discussion_r3058538115
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508313#issuecomment-4215073446
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commitlint/package.nix b/pkgs/by-name/co/commitlint/package.nix
-> @@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeInstallCheckInputs = [
->      versionCheckHook
->    ];
-> -  doInstallCheck = true;
-> +  doInstallCheck = false; # v20.5.1's --version command does not return the correct value; it can be re-enabled in a future version bump.
+## `nixpkgs-review` result
 
-Good point, pushed the patch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508313 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `d1522d8d70c9001e3219741099cf40d5fc98f5f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- python313Packages.deep-gemm
+- python313Packages.deep-gemm.dist
+- python314Packages.deep-gemm
+- python314Packages.deep-gemm.dist
