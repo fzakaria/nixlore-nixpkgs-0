@@ -1,68 +1,50 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] {,ungoogled-}chromium,chromedriver: 146.0.7680.177 -> 147.0.7727.55
-Date: Thu, 09 Apr 2026 00:28:16 +0000
-Message-ID: <508063.r4079084265@nixpkgs.nixlore.dev>
-In-Reply-To: <508063@nixpkgs.nixlore.dev>
-References: <508063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.72 -> 3.1.73
+Date: Thu, 09 Apr 2026 00:29:08 +0000
+Message-ID: <508129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508063#pullrequestreview-4079084265
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.72...3.1.73
 
-~~~shellSession
-$ nix-build -A chromedriver -A nixosTests.chromium --system aarch64-linux
-/nix/store/l3bi5bgnc8d0zn049scfzdbh2k4mmg5j-chromedriver-unwrapped-147.0.7727.55
-/nix/store/bmds0j3672kjbkagnzyrwrirxnxlzhp6-vm-test-run-chromium-stable
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.73/CHANGELOG.md
 
-$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix --system x86_64-linux
-/nix/store/716a0shwgrdygdlkk7a8fdqrs7cabmwn-vm-test-run-chromium-stable
-/nix/store/lpv3yvnn3lb41hiarg8zg8jkbx0bvby6-vm-test-run-chromium-ungoogled
-~~~
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 508063 --skip-package sitespeed-io`
-Commit: `9baecd7e80a77f41c9c35f041158db4ca10d2510`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- undetected-chromedriver
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vhs
-- vscode-extensions.yzane.markdown-pdf
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/508129
+base-commit: fec435cb9b088a9a85034d4b6e59eaff5a3bb5ff
