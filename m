@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl: 3.0.19 -> 3.0.20, 3.5.5 -> 3.5.6, 3.6.1 -> 3.6.2
-Date: Thu, 09 Apr 2026 19:20:05 +0000
-Message-ID: <507974.c4216927498@nixpkgs.nixlore.dev>
-In-Reply-To: <507974@nixpkgs.nixlore.dev>
-References: <507974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.miopen: fix bnorm and dropout kernels
+Date: Thu, 09 Apr 2026 19:45:37 +0000
+Message-ID: <507733.c4217059565@nixpkgs.nixlore.dev>
+In-Reply-To: <507733@nixpkgs.nixlore.dev>
+References: <507733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507974#issuecomment-4216927498
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507733#issuecomment-4217059565
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stange, ive build all three versions locally but my branch was based on unstable. I will try to build it with the additional changes form staging.
+Landing this one now, can handle anything else missed in a followup.
