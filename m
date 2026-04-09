@@ -1,33 +1,25 @@
-From: "Antti Harju" <antti@harju.io>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] action-validator: fix cli --version output
-Date: Thu, 09 Apr 2026 20:08:21 +0000
-Message-ID: <508416.patch.ab47f5e91e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <508416@nixpkgs.nixlore.dev>
-References: <508416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bencode: drop
+Date: Thu, 09 Apr 2026 20:10:21 +0000
+Message-ID: <508406.r4085122099@nixpkgs.nixlore.dev>
+In-Reply-To: <508406@nixpkgs.nixlore.dev>
+References: <508406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508416/commits/ab47f5e91e7c92c6b18b90784ae0859bbe3f6526
-X-GitHub-Login: anttiharju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508406#pullrequestreview-4085122099
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/action-validator/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ac/action-validator/package.nix b/pkgs/by-name/ac/action-validator/package.nix
-index 562f8520b7a5..57801bf6d18b 100644
---- a/pkgs/by-name/ac/action-validator/package.nix
-+++ b/pkgs/by-name/ac/action-validator/package.nix
-@@ -23,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  postPatch = ''
-+    substituteInPlace Cargo.toml --replace-fail 'version = "0.0.0-git"' 'version = "${finalAttrs.version}"'
-+  '';
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   nativeCheckInputs = [ gitMinimal ];
+- Diff LGTM
+- Verified lack of upstream maintenance: https://github.com/fbdtemme/bencode
+- Verified that the package has been broken for a long time: https://hydra.nixos.org/build/324449108
+- Verified that bencode now fails to eval
+- Verified that `nix-env -qaP -f . --show-trace` still passes
+
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
