@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 9.0.27 -> 9.0.28
-Date: Thu, 09 Apr 2026 13:07:52 +0000
-Message-ID: <508323.patch.f15101597af2@nixpkgs.nixlore.dev>
-In-Reply-To: <508323@nixpkgs.nixlore.dev>
-References: <508323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] vimPlugins: move non-GitHub plugins back to generated.nix
+Date: Thu, 09 Apr 2026 13:08:58 +0000
+Message-ID: <508321.rc3058023529@nixpkgs.nixlore.dev>
+In-Reply-To: <508321.patch.653e37788f36@nixpkgs.nixlore.dev>
+References: <508321@nixpkgs.nixlore.dev> <508321.patch.653e37788f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508323/commits/f15101597af27d58cfdd623f83e9d76cb18ea176
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321#discussion_r3058023529
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
+> @@ -1,28 +0,0 @@
+> [...]
+> -    extraArgs = [ "--version=branch" ];
+> -  };
+> -
+> -  meta = {
+> -    homepage = "https://gitlab.com/schrieveslaach/sonarlint.nvim";
+> -    description = "Extensions for the built-in Language Server Protocol support in Neovim for sonarlint-language-server";
+> -    license = lib.licenses.gpl3;
+> -    maintainers = [ lib.maintainers.sinics ];
 
-diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index b0a26db33ff4..cdf64d4b29c6 100644
---- a/pkgs/by-name/li/libphonenumber/package.nix
-+++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.27";
-+  version = "9.0.28";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qcn7Ms2YizAJK5IPVW/NeCUkfH8bk5Mg0xjcMcsE5H8=";
-+    hash = "sha256-Mi+FpM8viPUWgzT8tp3zc9e5fsI9xhlsdsYYlaVRTNk=";
-   };
- 
-   patches = [
+Needs an override to add back maintainer if they are still interested
