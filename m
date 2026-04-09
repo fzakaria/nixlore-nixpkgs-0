@@ -1,15 +1,17 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: 9.2.0106 -> 9.2.0323
-Date: Thu, 09 Apr 2026 18:33:03 +0000
-Message-ID: <508392.closed.1775759583@nixpkgs.nixlore.dev>
-In-Reply-To: <508392@nixpkgs.nixlore.dev>
-References: <508392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.4.0 -> 3.4.2
+Date: Thu, 09 Apr 2026 18:34:10 +0000
+Message-ID: <508393.c4216558151@nixpkgs.nixlore.dev>
+In-Reply-To: <508393@nixpkgs.nixlore.dev>
+References: <508393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508392
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508393#issuecomment-4216558151
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+idk why the darwin PR stuff failed :c
+
+running nixpkgs-review currently on my laptop
