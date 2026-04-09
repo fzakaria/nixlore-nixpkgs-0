@@ -1,88 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vimPlugins: move non-GitHub plugins back to generated.nix
-Date: Thu, 09 Apr 2026 13:03:50 +0000
-Message-ID: <508321.c4214427644@nixpkgs.nixlore.dev>
-In-Reply-To: <508321@nixpkgs.nixlore.dev>
-References: <508321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect: force C standard to gnu17 for all compilers
+Date: Thu, 09 Apr 2026 13:03:55 +0000
+Message-ID: <508298.rc3057993669@nixpkgs.nixlore.dev>
+In-Reply-To: <508298.patch.f91d7d8520a5@nixpkgs.nixlore.dev>
+References: <508298@nixpkgs.nixlore.dev> <508298.patch.f91d7d8520a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321#issuecomment-4214427644
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298#discussion_r3057993669
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
+> @@ -51,8 +51,12 @@ tcl.mkTclDerivation rec {
+> [...]
+> -  env = lib.optionalAttrs stdenv.cc.isGNU {
+> -    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -std=gnu17";
+> +  env = {
+> +    NIX_CFLAGS_COMPILE =
+> +      # Autoconf 2.73 defaults to C23, but Expect uses K&R style function declarations.
+> +      "-std=gnu17"
+> +      # Needed to avoid errors when building with GCC 15.
+> +      + lib.optionalString stdenv.cc.isGNU "-Wno-error=incompatible-pointer-types";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508321 --package vimPlugins.gitlab-vim --package vimPlugins.rainbow-delimiters-nvim --package vimPlugins.clangd_extensions-nvim --package vimPlugins.hare-vim --package vimPlugins.nvim-julia-autotest --package vimPlugins.bitbake --package vimPlugins.lsp_lines-nvim --package vimPlugins.jsonfly-nvim --package vimPlugins.sonarlint-nvim --package vimPlugins.vim-stationeers-ic10-syntax --package vimPlugins.cmp-async-path`
-Commit: `835e371c17badae7511fd7ee63fc0b8b9a80d4ac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- vimPlugins.bitbake
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.jsonfly-nvim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.sonarlint-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- vimPlugins.bitbake
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.jsonfly-nvim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.sonarlint-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 11 packages built:
-
-- vimPlugins.bitbake
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.jsonfly-nvim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.sonarlint-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 11 packages built:
-
-- vimPlugins.bitbake
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.gitlab-vim
-- vimPlugins.hare-vim
-- vimPlugins.jsonfly-nvim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.nvim-julia-autotest
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.sonarlint-nvim
-- vimPlugins.vim-stationeers-ic10-syntax
+if `stdenv.cc.isGNU` this will evaluate to `"-std=gnu17-Wno-error=incompatible-pointer-types"`
