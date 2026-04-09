@@ -1,103 +1,111 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cuda_compat: incorrectly marked as unavailable on cuda 13.1 and 13.2
-Date: Thu, 09 Apr 2026 04:59:58 +0000
-Message-ID: <508182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus: 3.10.0 -> 3.11.1
+Date: Thu, 09 Apr 2026 05:04:18 +0000
+Message-ID: <508177.c4211569639@nixpkgs.nixlore.dev>
+In-Reply-To: <508177@nixpkgs.nixlore.dev>
+References: <508177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508182
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508177#issuecomment-4211569639
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 508177`
+Commit: [`e8fadeb6b6ac2b9b24684506993dd452d0750530`](https://github.com/NixOS/nixpkgs/commit/e8fadeb6b6ac2b9b24684506993dd452d0750530) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8fadeb6b6ac2b9b24684506993dd452d0750530..pull/508177/head))
+Merge: [`dab586e223b10d499fdb182366f6c3f3f854b51b`](https://github.com/NixOS/nixpkgs/commit/dab586e223b10d499fdb182366f6c3f3f854b51b)
 
-`cudaPackages_13_{1,2}.cuda_compat.meta.available` is false, despite the manifests containing entries for `linux-x86_64` and `linux-sbsa`.
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24172760974
 
-### Steps to reproduce
+---
+### `x86_64-linux`
 
-`nix eval --impure --expr '(import ./. {config.allowUnfree=true; system="x86_64-linux";}).cudaPackages_13_1.cuda_compat.meta.available'`
+  :x: 3 packages failed to build:
 
-### Expected behaviour
-
-cuda_compat is available with cuda 13.1 and 13.2
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
- The manifest specifies `cuda_variant` in a `major.minor` format, whereas nixpkgs [expects](https://github.com/NixOS/nixpkgs/blob/48d43384e7186873b459380388f983319194709a/pkgs/development/cuda-modules/_cuda/lib/cuda.nix#L103) `cuda_variant` to contain only the major version component.
-
-For now I've managed to work around the issue with this janky patch, but I'm sure there's a better way of handling this.
-```diff
---- a/pkgs/development/cuda-modules/buildRedist/default.nix
-+++ b/pkgs/development/cuda-modules/buildRedist/default.nix
-@@ -68,9 +68,6 @@
-     "output" + toUpper (substring 0 1 output) + substring 1 (stringLength output - 1) output;
- 
-   getSupportedReleases =
--    let
--      desiredCudaVariant = _mkCudaVariant cudaMajorVersion;
--    in
-     release:
-     # Always show preference to the "source", then "linux-all" redistSystem if they are available, as they are
-     # the most general.
-@@ -85,6 +82,11 @@
-     else
-       let
-         hasCudaVariants = release ? cuda_variant;
-+        desiredCudaVariant =
-+          if hasCudaVariants && (lib.hasInfix "." (lib.head release.cuda_variant)) then
-+            "cuda${lib.versions.majorMinor cudaMajorMinorVersion}"
-+          else
-+            _mkCudaVariant cudaMajorVersion;
-       in
-       foldlAttrs (
-         acc: name: value:
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.11, NixOS, 26.05 (Yarara), 26.05.20260405.68d8aa3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.4`
- - nixpkgs: `/nix/store/vw0ckvq56dxkyb8bgfkpigsbj957kami-source`
-
-### Notify maintainers
-
-@ConnorBaker @GaetanLepage @SomeoneSerge @YorikSar @samuela @prusnak
+- prometheus
+- prometheus.cli
+- prometheus.doc
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+prometheus
+<pre>ok  	github.com/prometheus/prometheus/util/annotations	0.004s
+ok  	github.com/prometheus/prometheus/util/compression	0.006s
+ok  	github.com/prometheus/prometheus/util/convertnhcb	0.004s
+ok  	github.com/prometheus/prometheus/util/fmtutil	0.004s
+ok  	github.com/prometheus/prometheus/util/fuzzing	0.112s
+ok  	github.com/prometheus/prometheus/util/httputil	0.010s
+ok  	github.com/prometheus/prometheus/util/junitxml	0.002s
+ok  	github.com/prometheus/prometheus/util/logging	0.206s
+ok  	github.com/prometheus/prometheus/util/namevalidationutil	0.004s
+ok  	github.com/prometheus/prometheus/util/netconnlimit	0.608s
+ok  	github.com/prometheus/prometheus/util/notifications	0.306s
+ok  	github.com/prometheus/prometheus/util/pool	0.003s
+--- FAIL: TestFsType (0.00s)
+    statfs_unix_test.go:35:
+        	Error Trace:	/build/source/util/runtime/statfs_unix_test.go:35
+        	Error:      	Expect &quot;9123683e&quot; to match &quot;^[A-Z][A-Z0-9_]*_MAGIC$&quot;
+        	Test:       	TestFsType
+FAIL
+FAIL	github.com/prometheus/prometheus/util/runtime	0.004s
+FAIL</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508182
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- prometheus
+- prometheus.cli
+- prometheus.doc
+
+---
+
+Error logs: `aarch64-linux`
+
+prometheus
+<pre>ok  	github.com/prometheus/prometheus/util/annotations	0.004s
+ok  	github.com/prometheus/prometheus/util/compression	0.005s
+ok  	github.com/prometheus/prometheus/util/convertnhcb	0.004s
+ok  	github.com/prometheus/prometheus/util/fmtutil	0.004s
+ok  	github.com/prometheus/prometheus/util/fuzzing	0.077s
+ok  	github.com/prometheus/prometheus/util/httputil	0.009s
+ok  	github.com/prometheus/prometheus/util/junitxml	0.002s
+ok  	github.com/prometheus/prometheus/util/logging	0.205s
+ok  	github.com/prometheus/prometheus/util/namevalidationutil	0.003s
+ok  	github.com/prometheus/prometheus/util/netconnlimit	0.608s
+ok  	github.com/prometheus/prometheus/util/notifications	0.306s
+ok  	github.com/prometheus/prometheus/util/pool	0.003s
+--- FAIL: TestFsType (0.00s)
+    statfs_unix_test.go:35:
+        	Error Trace:	/build/source/util/runtime/statfs_unix_test.go:35
+        	Error:      	Expect &quot;9123683e&quot; to match &quot;^[A-Z][A-Z0-9_]*_MAGIC$&quot;
+        	Test:       	TestFsType
+FAIL
+FAIL	github.com/prometheus/prometheus/util/runtime	0.003s
+FAIL</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- prometheus
+- prometheus.cli
+- prometheus.doc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- prometheus
+- prometheus.cli
+- prometheus.doc
