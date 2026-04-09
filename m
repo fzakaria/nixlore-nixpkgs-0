@@ -1,19 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-fsutil: 0.16.0 -> 0.16.1
-Date: Thu, 09 Apr 2026 18:00:24 +0000
-Message-ID: <508376.r4084422747@nixpkgs.nixlore.dev>
-In-Reply-To: <508376@nixpkgs.nixlore.dev>
-References: <508376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazelisk: fix version injection
+Date: Thu, 09 Apr 2026 18:00:29 +0000
+Message-ID: <508368.c4216373932@nixpkgs.nixlore.dev>
+In-Reply-To: <508368@nixpkgs.nixlore.dev>
+References: <508368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508376#pullrequestreview-4084422747
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508368#issuecomment-4216373932
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 508368`
+Commit: `426cac481879f68cf0aad67d43cba774974733d7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
