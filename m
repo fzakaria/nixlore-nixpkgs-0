@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: fix coturn TURN port for UDP
-Date: Thu, 09 Apr 2026 07:24:01 +0000
-Message-ID: <503897.merged.1775719441@nixpkgs.nixlore.dev>
-In-Reply-To: <503897@nixpkgs.nixlore.dev>
-References: <503897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
+Date: Thu, 09 Apr 2026 08:18:35 +0000
+Message-ID: <503933.r4080773494@nixpkgs.nixlore.dev>
+In-Reply-To: <503933@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503897
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#pullrequestreview-4080773494
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 638ab9c40021a5ec413409ef827777a54f59be89.
+Approved.
+
+Didn't test this, but diff LGTM.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
