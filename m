@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginxModules.vod: 1.33 -> 1.7.0; switch to fork
-Date: Thu, 09 Apr 2026 14:51:29 +0000
-Message-ID: <508344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginxModules.vod: 1.33 -> 1.7.0; switch to fork
+Date: Thu, 09 Apr 2026 14:51:30 +0000
+Message-ID: <508344.patch.7afb723621dc@nixpkgs.nixlore.dev>
+In-Reply-To: <508344@nixpkgs.nixlore.dev>
+References: <508344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508344/commits/7afb723621dc0d40e227920fe3ceb929bf18bc35
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,57 @@ Content-Transfer-Encoding: 8bit
 The kaltura upstream has not merged any PRs since 2024-05. In the
 meantime a well-maintained upstream has picked up open PRs and made 12
 releases since 2025-06.
-
-For Frigate we now need to set  `vod_hls_version = 6`, since it uses `fMP4`.
-
-> For maximum compatibility, set the version to the lowest value that allows the required features for playback. While this is not strictly spec-compliant, most clients are lenient and will ignore unknown or unsupported tags. However, advanced features (such as fMP4) may not be recognized or used by clients unless the version is set to the minimum required for those features.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508344
-base-commit: 006d5b41484b2a8c8259a13c34048ad030a49500
+ pkgs/servers/http/nginx/modules.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 87d9c905ee51..e4ba92fa0bf6 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -998,35 +998,35 @@ let
+       };
+     };
+ 
+-    vod = {
++    vod = rec {
+       name = "vod";
++      version = "1.7.0";
++
+       src = applyPatches {
+         name = "vod";
+         src = fetchFromGitHub {
+-          owner = "kaltura";
++          owner = "dio-az";
+           repo = "nginx-vod-module";
+-          tag = "1.33";
+-          hash = "sha256-hf4iprkdNP7lVlrm/7kMkrp/8440PuTZiL1hv/Icfm4=";
++          tag = "v${version}";
++          hash = "sha256-IcXbbmAs16F9qOEJWgH6XqP5sBMYszclGByVghj0eBM=";
+         };
++
+         postPatch = ''
+           substituteInPlace vod/media_set.h \
+             --replace-fail "MAX_CLIPS (128)" "MAX_CLIPS (1024)"
+-          substituteInPlace vod/subtitle/dfxp_format.c \
+-            --replace-fail '(!ctxt->wellFormed && !ctxt->recovery))' '!ctxt->wellFormed)'
+-          # https://github.com/kaltura/nginx-vod-module/pull/1593
+-          substituteInPlace ngx_http_vod_module.c \
+-            --replace-fail 'ngx_http_vod_exit_process()' 'ngx_http_vod_exit_process(ngx_cycle_t *cycle)'
+         '';
+       };
+ 
+       inputs = [
+-        ffmpeg_6-headless
++        ffmpeg-headless
+         fdk_aac
+         openssl
+         libxml2
+         libiconv
+       ];
+ 
++      passthru.tests = nixosTests.frigate;
++
+       meta = {
+         description = "VOD packager";
+         homepage = "https://github.com/kaltura/nginx-vod-module";
