@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: 0.0.107 -> 0.0.111
-Date: Thu, 09 Apr 2026 10:58:59 +0000
-Message-ID: <508201.c4213613324@nixpkgs.nixlore.dev>
-In-Reply-To: <508201@nixpkgs.nixlore.dev>
-References: <508201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] miniserve: 0.33.0 -> 0.35.0
+Date: Thu, 09 Apr 2026 11:00:42 +0000
+Message-ID: <508282.c4213622617@nixpkgs.nixlore.dev>
+In-Reply-To: <508282@nixpkgs.nixlore.dev>
+References: <508282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508201#issuecomment-4213613324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508282#issuecomment-4213622617
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haruki7049 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: haruki7049 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 508282`
+Commit: [`9a076aa3e4c2f536413859d54ef06635b2e7a42b`](https://github.com/NixOS/nixpkgs/commit/9a076aa3e4c2f536413859d54ef06635b2e7a42b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a076aa3e4c2f536413859d54ef06635b2e7a42b..pull/508282/head))
+Merge: [`717bfefae7986dd3ff09480ee834132774bd3b25`](https://github.com/NixOS/nixpkgs/commit/717bfefae7986dd3ff09480ee834132774bd3b25)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/24186067782
+
+---
+### `x86_64-linux`
+
+  :x: 1 package still failing to build (also failed on release-25.11):
+
+- miniserve
+
+---
+### `aarch64-linux`
+
+  :x: 1 package still failing to build (also failed on release-25.11):
+
+- miniserve
