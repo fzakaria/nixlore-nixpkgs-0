@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: migrate to by-name
-Date: Thu, 09 Apr 2026 21:56:12 +0000
-Message-ID: <506355.merged.1775771772@nixpkgs.nixlore.dev>
-In-Reply-To: <506355@nixpkgs.nixlore.dev>
-References: <506355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/intune: add package options for intune-portal and microsoft-identity-broker
+Date: Thu, 09 Apr 2026 22:46:56 +0000
+Message-ID: <506208.r4085927898@nixpkgs.nixlore.dev>
+In-Reply-To: <506208@nixpkgs.nixlore.dev>
+References: <506208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506355
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506208#pullrequestreview-4085927898
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 875fe66f938a17293e253fdc0a7d640f9a6416ec.
+Approved.
+
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
