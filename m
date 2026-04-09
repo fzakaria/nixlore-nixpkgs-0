@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.3.15 -> 0.3.16
-Date: Thu, 09 Apr 2026 21:13:48 +0000
-Message-ID: <508329.merged.1775769228@nixpkgs.nixlore.dev>
-In-Reply-To: <508329@nixpkgs.nixlore.dev>
-References: <508329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 2.0.8 -> 2.2.0
+Date: Thu, 09 Apr 2026 21:14:14 +0000
+Message-ID: <508271.r4085462164@nixpkgs.nixlore.dev>
+In-Reply-To: <508271@nixpkgs.nixlore.dev>
+References: <508271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508271#pullrequestreview-4085462164
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97836afca64a9481f468924155f30390bbecd337.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
