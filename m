@@ -1,35 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] adapta-backgrounds: modernize fetchFromGitHub usage
-Date: Thu, 09 Apr 2026 16:40:11 +0000
-Message-ID: <508358.patch.58b08bcd92fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] adapta-gtk-theme: update src parameters
+Date: Thu, 09 Apr 2026 16:40:12 +0000
+Message-ID: <508358.patch.f1af8bc0dd9e@nixpkgs.nixlore.dev>
 In-Reply-To: <508358@nixpkgs.nixlore.dev>
 References: <508358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508358/commits/58b08bcd92fa2cbe8ec2c9645bb919abf53bcc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508358/commits/f1af8bc0dd9e1ce825247b5887f6c0167cf17dce
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Replace `rev = version;` with `tag = version;`
-- Switch from `sha256` → `hash` attribute.
-
-Brings package in line with current Nixpkgs conventions.
 ---
- pkgs/by-name/ad/adapta-backgrounds/package.nix | 2 +-
+ pkgs/by-name/ad/adapta-gtk-theme/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ad/adapta-backgrounds/package.nix b/pkgs/by-name/ad/adapta-backgrounds/package.nix
-index fa4669c443d2..94d51ec71bdd 100644
---- a/pkgs/by-name/ad/adapta-backgrounds/package.nix
-+++ b/pkgs/by-name/ad/adapta-backgrounds/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ad/adapta-gtk-theme/package.nix b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
+index 670cff3ad815..4c75c0713229 100644
+--- a/pkgs/by-name/ad/adapta-gtk-theme/package.nix
++++ b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "adapta-project";
-     repo = "adapta-backgrounds";
+     repo = "adapta-gtk-theme";
      tag = finalAttrs.version;
--    sha256 = "04hmbmzf97rsii8gpwy3wkljy5xhxmlsl34d63s6hfy05knclydj";
-+    hash = "sha256-snnK7CzAO2j0MI0MqmntsBcv6eTD8/tQjDqf5H5dFRI=";
+-    sha256 = "19skrhp10xx07hbd0lr3d619vj2im35d8p9rmb4v4zacci804q04";
++    hash = "sha256-BGACUGRMfbLJqjld1MqoUcidgmkjU9AWPKB3EC7MU6c=";
    };
  
-   strictDeps = true;
+   preferLocalBuild = true;
