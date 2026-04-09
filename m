@@ -1,15 +1,19 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip3: Fix static build
-Date: Thu, 09 Apr 2026 16:17:20 +0000
-Message-ID: <507818.closed.1775751440@nixpkgs.nixlore.dev>
-In-Reply-To: <507818@nixpkgs.nixlore.dev>
-References: <507818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.6.1 -> 0.6.2
+Date: Thu, 09 Apr 2026 16:21:52 +0000
+Message-ID: <507743.r4083830696@nixpkgs.nixlore.dev>
+In-Reply-To: <507743@nixpkgs.nixlore.dev>
+References: <507743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507818
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507743#pullrequestreview-4083830696
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+tested basic usage
+
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
