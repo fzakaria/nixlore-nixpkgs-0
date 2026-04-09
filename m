@@ -1,18 +1,31 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/beszel.agent: fix GPU monitoring, expose SKIP_GPU and GPU_COLLECTOR
-Date: Thu, 09 Apr 2026 18:10:25 +0000
-Message-ID: <508090.c4216429231@nixpkgs.nixlore.dev>
-In-Reply-To: <508090@nixpkgs.nixlore.dev>
-References: <508090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvlx: 0.2.32 -> 0.2.33
+Date: Thu, 09 Apr 2026 18:11:33 +0000
+Message-ID: <508383.c4216435450@nixpkgs.nixlore.dev>
+In-Reply-To: <508383@nixpkgs.nixlore.dev>
+References: <508383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090#issuecomment-4216429231
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508383#issuecomment-4216435450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BonusPlay could you take another look at the changes from the new commit?
-I tried to make it as backwards compatible as possible and it should make it manage individual GPU monitoring tools much easier in the future.
+## `nixpkgs-review` result
 
-The new commit could be considered a draft and I could move it to a new PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508383`
+Commit: `d4e3f17cfb92c735a5ea572866abd65417f7bd2a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyvlx
+- python313Packages.pyvlx.dist
+- python314Packages.pyvlx
+- python314Packages.pyvlx.dist
+- tests.home-assistant-component-tests.velux
