@@ -1,17 +1,32 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
-Date: Thu, 09 Apr 2026 14:37:11 +0000
-Message-ID: <508301.c4215087299@nixpkgs.nixlore.dev>
-In-Reply-To: <508301@nixpkgs.nixlore.dev>
-References: <508301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.20.3 -> 0.20.4
+Date: Thu, 09 Apr 2026 14:40:08 +0000
+Message-ID: <508070.c4215106999@nixpkgs.nixlore.dev>
+In-Reply-To: <508070@nixpkgs.nixlore.dev>
+References: <508070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4215087299
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508070#issuecomment-4215106999
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm! iGPU monitoring works for me with `DeviceAllow` removed.
+## `nixpkgs-review` result
 
-Thanks for checking! Would be good to know what minimal working example would be in this case so we can tweak things. But it seems like intel needs more requirements compared to nvidia and amd...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508070`
+Commit: `82195b062b401acfb62f4e5af2c295c6741e98a3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-rocm
+- ollama-vulkan
