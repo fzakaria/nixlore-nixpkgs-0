@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sector1209" <sector1209@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.synchronicity: 0.12.1 -> 0.12.2
-Date: Thu, 09 Apr 2026 17:50:27 +0000
-Message-ID: <508382.patch.ed119b57cd53@nixpkgs.nixlore.dev>
-In-Reply-To: <508382@nixpkgs.nixlore.dev>
-References: <508382@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
+Date: Thu, 09 Apr 2026 17:51:22 +0000
+Message-ID: <508301.c4216321854@nixpkgs.nixlore.dev>
+In-Reply-To: <508301@nixpkgs.nixlore.dev>
+References: <508301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508382/commits/ed119b57cd535af21e5659218352dc892486567c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4216321854
+X-GitHub-Login: sector1209
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/synchronicity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
-index 45ff33aad211..27952183d50f 100644
---- a/pkgs/development/python-modules/synchronicity/default.nix
-+++ b/pkgs/development/python-modules/synchronicity/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "synchronicity";
--  version = "0.12.1";
-+  version = "0.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modal-labs";
-     repo = "synchronicity";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/yN7FrOIVB30MVUZxqy607uG+niF7flxOLh94DvIrhM=";
-+    hash = "sha256-RJyqQX1leo3Qx6dyp8lMGaWxaML7zFvKjG6fE13t8do=";
-   };
- 
-   build-system = [ hatchling ];
+I thought I'd tested removing each entry in the minimal configuration, but apparently I hadn't. Just tried it with `NoNewPrivileges` set to true and it totally still works.
