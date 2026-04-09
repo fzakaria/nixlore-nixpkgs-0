@@ -1,50 +1,41 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alvr: add patch to make alvr work with steam bubblewrap
-Date: Thu, 09 Apr 2026 19:33:13 +0000
-Message-ID: <508409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alvr: add patch to make alvr work with steam bubblewrap
+Date: Thu, 09 Apr 2026 19:33:14 +0000
+Message-ID: <508409.patch.68200e0a0c83@nixpkgs.nixlore.dev>
+In-Reply-To: <508409@nixpkgs.nixlore.dev>
+References: <508409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508409/commits/68200e0a0c83cd3d11a699788146b0a600024c3e
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-This fixes the underlying issue described here https://github.com/NixOS/nixpkgs/issues/469740 , where ALVR doesn't work on AMD GPUs. The VAAPI has nothing to do with it, and has been fixed in another PR.
-
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508409
-base-commit: 2bd66f331662b8889db85a57792e0f1da50f134c
+ pkgs/by-name/al/alvr/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
+index 6de02465903e..a09438ff79c0 100644
+--- a/pkgs/by-name/al/alvr/package.nix
++++ b/pkgs/by-name/al/alvr/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   replaceVars,
+   nix-update-script,
+   pkg-config,
+@@ -59,6 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ffmpeg = lib.getDev ffmpeg_7;
+       x264 = lib.getDev x264;
+     })
++    (fetchpatch {
++      url = "https://github.com/alvr-org/ALVR/commit/12a238b9ac9d63438163ff82cbd689733558a1e4.patch";
++      hash = "sha256-yvIGjopXIwGXajs5/RlAo+eqfVNnXlomKy/VO/dL+gc=";
++    })
+   ];
+ 
+   postPatch = ''
