@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: force C standard to gnu17 for all compilers
-Date: Thu, 09 Apr 2026 23:37:35 +0000
-Message-ID: <508298.rc3061239750@nixpkgs.nixlore.dev>
-In-Reply-To: <508298.rc3059513830@nixpkgs.nixlore.dev>
-References: <508298@nixpkgs.nixlore.dev> <508298.rc3059513830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.31 -> 26.4.8
+Date: Thu, 09 Apr 2026 23:40:29 +0000
+Message-ID: <508468.c4218557301@nixpkgs.nixlore.dev>
+In-Reply-To: <508468@nixpkgs.nixlore.dev>
+References: <508468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298#discussion_r3061239750
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508468#issuecomment-4218557301
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
-> @@ -51,8 +51,12 @@ tcl.mkTclDerivation rec {
-> [...]
-> -  env = lib.optionalAttrs stdenv.cc.isGNU {
-> -    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -std=gnu17";
-> +  env = {
-> +    NIX_CFLAGS_COMPILE =
-> +      # Autoconf 2.73 defaults to C23, but Expect uses K&R style function declarations.
-> +      "-std=gnu17"
-> +      # Needed to avoid errors when building with GCC 15.
-> +      + lib.optionalString stdenv.cc.isGNU " -Wno-error=incompatible-pointer-types";
+## `nixpkgs-review` result
 
-I switched the order. It shouldn’t cause rebuilds on Linux now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508468`
+Commit: `f6d001edce43f7b9b044ea0aaee921cf193631c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lockbook
