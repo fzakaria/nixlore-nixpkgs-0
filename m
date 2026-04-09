@@ -1,51 +1,39 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proton-vpn-cli: 0.1.9 -> 1.0.0, python3Packages.proton-vpn-api-core: 4.18.0 -> 4.19.1
-Date: Thu, 09 Apr 2026 12:44:49 +0000
-Message-ID: <508316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proton-vpn-cli: 0.1.9 -> 1.0.0
+Date: Thu, 09 Apr 2026 12:44:50 +0000
+Message-ID: <508316.patch.421fa93c4a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <508316@nixpkgs.nixlore.dev>
+References: <508316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508316/commits/421fa93c4a2d62602d318567f40c1e22c8211ee4
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-
-- https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/stable/versions.yml
-- https://github.com/ProtonVPN/proton-vpn-cli/blob/stable/versions.yml
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508316
-base-commit: fb3ee06cdb1346c78e529ec30848785354a5e163
+ pkgs/by-name/pr/proton-vpn-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-vpn-cli/package.nix b/pkgs/by-name/pr/proton-vpn-cli/package.nix
+index e0d8b57c46fd..f937c1a2f31c 100644
+--- a/pkgs/by-name/pr/proton-vpn-cli/package.nix
++++ b/pkgs/by-name/pr/proton-vpn-cli/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "proton-vpn-cli";
+-  version = "0.1.9";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "proton-vpn-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rve97cy4VwZmzZXXj3OiqITDNJgKp9XimtBQ0MFZ8Tk=";
++    hash = "sha256-TIS1vhiOaX0ADKD1WRiPv+WYj0LwHmUuqyctygpaBho=";
+   };
+ 
+   nativeBuildInputs = [
