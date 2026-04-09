@@ -1,53 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.unsloth-zoo: 2026.4.2 -> 2026.4.7
-Date: Thu, 09 Apr 2026 20:19:21 +0000
-Message-ID: <508419.patch.d8d77f85b17d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.unsloth: 2026.4.1 -> 2026.4.5
+Date: Thu, 09 Apr 2026 20:19:22 +0000
+Message-ID: <508419.patch.214251f348d5@nixpkgs.nixlore.dev>
 In-Reply-To: <508419@nixpkgs.nixlore.dev>
 References: <508419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508419/commits/d8d77f85b17d8bf57fa6ad87feee5e027058d447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508419/commits/214251f348d5ae951ec2c4e001445498f43f771c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/unslothai/unsloth/releases/tag/2026.4.5
 ---
- pkgs/development/python-modules/unsloth-zoo/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/unsloth/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-index 810628911f66..016b7b155ff3 100644
---- a/pkgs/development/python-modules/unsloth-zoo/default.nix
-+++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
-@@ -39,14 +39,14 @@
+diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+index 07447392d21f..3f107752bb84 100644
+--- a/pkgs/development/python-modules/unsloth/default.nix
++++ b/pkgs/development/python-modules/unsloth/default.nix
+@@ -54,14 +54,14 @@ in
  
  buildPythonPackage (finalAttrs: {
-   pname = "unsloth-zoo";
--  version = "2026.4.2";
-+  version = "2026.4.7";
+   pname = "unsloth";
+-  version = "2026.4.1";
++  version = "2026.4.5";
    pyproject = true;
  
-   # no tags on GitHub
+   # Tags on the GitHub repo don't match
    src = fetchPypi {
-     pname = "unsloth_zoo";
+     pname = "unsloth";
      inherit (finalAttrs) version;
--    hash = "sha256-l0OTaZjPrNnrxVYIfZcf6pYr1tJS9EGj+iguU6S+D28=";
-+    hash = "sha256-jJ58d2+5lEALEaASELZtQkY2YxNWaLrfLvOCUGnwrh4=";
+-    hash = "sha256-RGpVxrcFzKbHxV7o0/OYaADo/Pqxx/c+FaxcV05gHGU=";
++    hash = "sha256-35+IMV/WHVi0iGnOxtfSZNKo0+0ZlNVlbNtA5tXw9sE=";
    };
  
    postPatch = ''
-@@ -59,12 +59,10 @@ buildPythonPackage (finalAttrs: {
-         "setuptools-scm"
-   '';
- 
--  # Upstream constrains datasets/torch more tightly than the versions
--  # currently shipped in nixpkgs, but the package still builds and works with
--  # the newer dependency set here.
-   pythonRelaxDeps = [
-     "datasets"
-     "torch"
-+    "transformers"
-   ];
- 
-   patches = [
+@@ -178,7 +178,6 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Finetune Llama 3.3, DeepSeek-R1 & Reasoning LLMs 2x faster with 70% less memory";
+     homepage = "https://github.com/unslothai/unsloth";
+-    changelog = "https://github.com/unslothai/unsloth/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ hoh ];
+   };
