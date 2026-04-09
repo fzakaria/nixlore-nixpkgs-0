@@ -1,46 +1,66 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "parth" <parth@mehrotra.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lockbook-desktop: 26.1.31 -> 26.4.9
-Date: Thu, 09 Apr 2026 23:04:57 +0000
-Message-ID: <508461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook-desktop: 26.1.31 -> 26.4.9
+Date: Thu, 09 Apr 2026 23:04:58 +0000
+Message-ID: <508461.patch.a0a40400659b@nixpkgs.nixlore.dev>
+In-Reply-To: <508461@nixpkgs.nixlore.dev>
+References: <508461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508461/commits/a0a40400659b0fc7b8f4907e90ae4f29eed4ff4c
 X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: cherry failed, patch advanced
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508461
-base-commit: 11cda251ebadef1877a8adad04d175cc54fae7d3
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 19e2ec240c48..268e83f9e710 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -16,18 +16,18 @@
+ let
+   desc = "Private, polished note-taking platform";
+ in
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook-desktop";
+-  version = "26.1.31";
++  version = "26.4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+-    tag = version;
+-    hash = "sha256-Bx84e5/foF4XxRZJve0YhiikZJa3mqxOHuk9bsPxjag=";
++    tag = finalAttrs.version;
++    hash = "sha256-MQobOqixxWDuHMLVk7pfIquLSA3rZNYn4MaENAoIsuM=";
+   };
+ 
+-  cargoHash = "sha256-D4U58OssBiLnw8KIIaWzYLCS+VoeNk0CCFRFAIO6Ays=";
++  cargoHash = "sha256-sLfZ8c2cbXT2NXcopqKJaX1SMlsi3Zy9V+VDi6zarxs=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     mv $out/bin/lockbook-linux $out/bin/lockbook-desktop
+-    install -D public_site/favicon.svg $out/share/icons/hicolor/scalable/apps/lockbook.svg
++    install -D docs/graphics/logo.svg $out/share/icons/hicolor/scalable/apps/lockbook.svg
+   '';
+ 
+   meta = {
+@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://lockbook.net";
+     license = lib.licenses.unlicense;
+     platforms = lib.platforms.linux;
+-    changelog = "https://github.com/lockbook/lockbook/releases/tag/${version}";
++    changelog = "https://github.com/lockbook/lockbook/releases/tag/${finalAttrs.version}";
+     maintainers = [ lib.maintainers.parth ];
+   };
+-}
++})
