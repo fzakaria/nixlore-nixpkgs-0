@@ -1,19 +1,19 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: 15.2 -> 15.3
-Date: Thu, 09 Apr 2026 01:57:27 +0000
-Message-ID: <507554.r4079304791@nixpkgs.nixlore.dev>
-In-Reply-To: <507554@nixpkgs.nixlore.dev>
-References: <507554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovito: add wrapGAppsHook3 to nativeBuildInputs
+Date: Thu, 09 Apr 2026 02:33:53 +0000
+Message-ID: <507382.r4079385627@nixpkgs.nixlore.dev>
+In-Reply-To: <507382@nixpkgs.nixlore.dev>
+References: <507382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507554#pullrequestreview-4079304791
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507382#pullrequestreview-4079385627
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for doing this! LGTM.
+lgtm, can you squash the commits
 
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
