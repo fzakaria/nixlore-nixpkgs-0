@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiotractive: 1.0.1 -> 1.0.2
-Date: Thu, 09 Apr 2026 20:47:15 +0000
-Message-ID: <508384.merged.1775767635@nixpkgs.nixlore.dev>
-In-Reply-To: <508384@nixpkgs.nixlore.dev>
-References: <508384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.16.0 -> 0.16.1
+Date: Thu, 09 Apr 2026 20:47:20 +0000
+Message-ID: <508066.r4085317100@nixpkgs.nixlore.dev>
+In-Reply-To: <508066@nixpkgs.nixlore.dev>
+References: <508066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508066#pullrequestreview-4085317100
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac1f9fed1687ebeb8a8f61587f77b5f969bc4219.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
