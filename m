@@ -1,27 +1,29 @@
 From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/autobrr: use AUTOBRR__SESSION_SECRET_FILE
-Date: Thu, 09 Apr 2026 10:58:03 +0000
-Message-ID: <466312.c4213608400@nixpkgs.nixlore.dev>
-In-Reply-To: <466312@nixpkgs.nixlore.dev>
-References: <466312@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 11:05:43 +0000
+Message-ID: <466312.rc3057320444@nixpkgs.nixlore.dev>
+In-Reply-To: <466312.rc3057259770@nixpkgs.nixlore.dev>
+References: <466312@nixpkgs.nixlore.dev> <466312.rc3057259770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466312#issuecomment-4213608400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466312#discussion_r3057320444
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/autobrr.nix b/nixos/modules/services/misc/autobrr.nix
+> @@ -79,23 +78,35 @@ in
+> [...]
+> -      ];
+> -      wants = [ "network-online.target" ];
+> -      wantedBy = [ "multi-user.target" ];
+> +    systemd = {
+> +      tmpfiles.settings = {
+> +        "10-autobrr" = {
+> +          # DynamicUser uses /var/lib/private/
+> +          "/var/lib/private/autobrr/config.toml"."L+" = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I first set it up with `/var/lib/autobrr` but this created the following message: `(autobrr)[925]: autobrr.service: Found pre-existing public StateDirectory= directory /var/lib/autobrr, migrating to /var/lib/private/autobrr`. This caused me to change it.
 
-Command: `nixpkgs-review pr 466312 --package nixosTests.autobrr`
-Commit: `50d1876c2dcca1c1b9ec85f4063ce797628c6958`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.autobrr
+There are some references to `/var/lib/private` in nixpkgs but not with tmpfiles. As tmpfiles doesn't complain, and autobrr loads the config in the test, I believe this is fine.
