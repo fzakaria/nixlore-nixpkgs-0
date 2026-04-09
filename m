@@ -1,17 +1,15 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcrl2: fixed darwin build
-Date: Wed, 08 Apr 2026 15:45:10 +0000
-Message-ID: <499239.r4076395863@nixpkgs.nixlore.dev>
-In-Reply-To: <499239@nixpkgs.nixlore.dev>
-References: <499239@nixpkgs.nixlore.dev>
+Subject: Re: nixos/netbird: Coturn UDP entry using TLS port
+Date: Thu, 09 Apr 2026 07:24:03 +0000
+Message-ID: <499137.closed.1775719443@nixpkgs.nixlore.dev>
+In-Reply-To: <499137@nixpkgs.nixlore.dev>
+References: <499137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499239#pullrequestreview-4076395863
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499137
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moretea <moretea@users.noreply.github.com>
+Closed.
