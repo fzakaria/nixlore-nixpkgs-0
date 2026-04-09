@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.72 -> 3.16.74
-Date: Thu, 09 Apr 2026 01:30:25 +0000
-Message-ID: <508067.c4210832414@nixpkgs.nixlore.dev>
-In-Reply-To: <508067@nixpkgs.nixlore.dev>
-References: <508067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 26.3.22 -> 26.4.8
+Date: Thu, 09 Apr 2026 01:30:28 +0000
+Message-ID: <508141.c4210832585@nixpkgs.nixlore.dev>
+In-Reply-To: <508141@nixpkgs.nixlore.dev>
+References: <508141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508067#issuecomment-4210832414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508141#issuecomment-4210832585
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frontear wants to merge this PR.
+@Parth wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Frontear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Frontear is a maintainer of all touched packages.
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
