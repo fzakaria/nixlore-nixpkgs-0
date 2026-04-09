@@ -1,23 +1,21 @@
-From: "gkaganov" <gkaganov@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
-Date: Thu, 09 Apr 2026 20:03:27 +0000
-Message-ID: <507371.c4217153916@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 20:22:15 +0000
+Message-ID: <507371.c4217250798@nixpkgs.nixlore.dev>
 In-Reply-To: <507371@nixpkgs.nixlore.dev>
 References: <507371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4217153916
-X-GitHub-Login: gkaganov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4217250798
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > in jvm-based tooling, users expect binaries to respect the JAVA_HOME environment variable when locating the jdk/jre.
-> 
-> I asked you for the specific issue you were having and you reply with a lot of speculative "users expect...". That's not a valid basis for a PR.
-> 
-> If you are having a specific problem with a specific workflow, please share it in a new issue so we can help you find a solution. We don't do speculative PRs based on an author's idea of "how it should be" unless that person has an established track record and provides a sound technical argument.
-> 
-> Closing.
+> i would like to clarify that this is not about solving any specific issue i have. i have already overridden antlr and using it successfully with jdk25. this is about following the principle of least astonishment.
 
-as long as any arising problems can be fixed with nix hacks, a package should not be updated even if it does not follow established conventions? that's sad
+Nix has its own way of doing things (which you used to solve your issue). Overriding is not a "hack", it's how the system works. One of nix's main selling points is that you get a predictable, reproducible environment for everybody using the same derivation. It eliminates "but it works on my machine".
+
+Companies that adopt NixOS do so because they know they can distribute a specific development environment with everything at the required versions. (Financial institutions, for example, won't allow the use of a tool or library they haven't fully vetted.) That includes specifying a particular JRE for a project.
+
+I went through the same confusion as you when I started using NixOS. It's different from how Java (and Python, and nodejs, ...) usually do things and it can be hard to switch your thinking. If you think of "the principle of least astonishment", nix packages built the nix way deliver zero astonishment.
