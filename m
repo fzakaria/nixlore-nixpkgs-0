@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.mypy-boto3-medialive: 1.42.83 -> 1.42.86
-Date: Thu, 09 Apr 2026 07:04:01 +0000
-Message-ID: <508204.patch.7481a82896a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.mypy-boto3-outposts: 1.42.85 -> 1.42.86
+Date: Thu, 09 Apr 2026 07:04:02 +0000
+Message-ID: <508204.patch.e37f8fb47cce@nixpkgs.nixlore.dev>
 In-Reply-To: <508204@nixpkgs.nixlore.dev>
 References: <508204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508204/commits/7481a82896a7f259624e9849530f57c104fbcfa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508204/commits/e37f8fb47cce73523ce252ddd145a8ab38d21560
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e2627b46b014..524e89014333 100644
+index 524e89014333..8491a8795859 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -862,8 +862,8 @@ in
-       "sha256-+Dgo1XpVUPmmUntpzFlPDeym6xUxRiXZki1j5ieS3CU=";
+@@ -990,8 +990,8 @@ in
+       "sha256-+t1Mh2gV7wu5YAFzp0jABFUC6/8P/FHMnBCHilIFXac=";
  
-   mypy-boto3-medialive =
--    buildMypyBoto3Package "medialive" "1.42.83"
--      "sha256-FmfFTQiciHHNheumvBOAXoBYVNfMp8owUndvr7n1JHs=";
-+    buildMypyBoto3Package "medialive" "1.42.86"
-+      "sha256-udG3y+0adjMbsHjwb2rI84KzPH5FDDoJsIwcjXeTuPc=";
+   mypy-boto3-outposts =
+-    buildMypyBoto3Package "outposts" "1.42.85"
+-      "sha256-SB07dOhPo1fFcd+9N9al/tYG1GV8NQcwz8W4d61i65c=";
++    buildMypyBoto3Package "outposts" "1.42.86"
++      "sha256-roB4+wKTlaxt7vX5x77mhQoJVn4AyziwaiVCxlG3BDI=";
  
-   mypy-boto3-mediapackage =
-     buildMypyBoto3Package "mediapackage" "1.42.3"
+   mypy-boto3-panorama =
+     buildMypyBoto3Package "panorama" "1.42.3"
