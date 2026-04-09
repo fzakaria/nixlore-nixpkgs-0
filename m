@@ -1,23 +1,23 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] electron-{source,bin,chromedriver}: updates
-Date: Thu, 09 Apr 2026 16:19:00 +0000
-Message-ID: <501579.c4215753918@nixpkgs.nixlore.dev>
-In-Reply-To: <501579@nixpkgs.nixlore.dev>
-References: <501579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins-slave: Pin Java version to 25
+Date: Thu, 09 Apr 2026 20:02:06 +0000
+Message-ID: <501724.rc3060352118@nixpkgs.nixlore.dev>
+In-Reply-To: <501724.rc2969715683@nixpkgs.nixlore.dev>
+References: <501724@nixpkgs.nixlore.dev> <501724.rc2969715683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501579#issuecomment-4215753918
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501724#discussion_r3060352118
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need to fix some patches...
-```
-       > applying patch /nix/store/qlgf43p6z2mwhab7w1xkma0nclph9bcz-41-skia-patchdir.patch
-       > patching file electron/patches/config.json
-       > Hunk #1 FAILED at 12.
-       > 1 out of 1 hunk FAILED -- saving rejects to file electron/patches/config.json.rej
-       For full logs, run:
-           nix log /nix/store/h7kd54ymvxyxvm9jp1vnvs69fhq5k58y-electron-unwrapped-41.2.0.drv
-```
+> diff --git a/nixos/modules/services/continuous-integration/jenkins/slave.nix b/nixos/modules/services/continuous-integration/jenkins/slave.nix
+> @@ -54,7 +54,7 @@ in
+>          '';
+>        };
+>  
+> -      javaPackage = lib.mkPackageOption pkgs "jdk" { };
+> +      javaPackage = lib.mkPackageOption pkgs "jdk25" { };
+
+Please implement this.
