@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tar2ext4: 0.14.0 -> 0.14.1
-Date: Thu, 09 Apr 2026 21:27:24 +0000
-Message-ID: <508174.merged.1775770044@nixpkgs.nixlore.dev>
-In-Reply-To: <508174@nixpkgs.nixlore.dev>
-References: <508174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hibpwned: init at 1.3.9
+Date: Thu, 09 Apr 2026 21:27:45 +0000
+Message-ID: <508429.merged.1775770065@nixpkgs.nixlore.dev>
+In-Reply-To: <508429@nixpkgs.nixlore.dev>
+References: <508429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508174
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6635a228bdd1f8f14bafaf845a38e009fa2b76d0.
+Merged into master as 1b168b930e14e5634e9a02c59019e2e4897d6cda.
