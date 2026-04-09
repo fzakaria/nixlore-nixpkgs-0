@@ -1,29 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Zammad has an origin validation error in SSO mechanism
-Date: Thu, 09 Apr 2026 07:44:22 +0000
-Message-ID: <508224@nixpkgs.nixlore.dev>
+Subject: Sleuth Kit tsk_recover Path Traversal
+Date: Thu, 09 Apr 2026 07:44:24 +0000
+Message-ID: <508225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508225
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-34720](https://nvd.nist.gov/vuln/detail/CVE-2026-34720)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1022)
-- affected package maintainers: cc @NetaliDev, @Radvendii
+- [CVE-2026-40024](https://nvd.nist.gov/vuln/detail/CVE-2026-40024)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1023)
+- affected package maintainers: cc @gfrascadorio, @7c6f434c
 
 ## Description
 
-Zammad is a web based open source helpdesk/customer support system. Prior to 7.0.1 and 6.5.4, the SSO mechanism in Zammad was not verifying the header originates from a trusted SSO proxy/gateway before applying further actions on it. This vulnerability is fixed in 7.0.1 and 6.5.4.
+The Sleuth Kit through 4.14.0 contains a path traversal vulnerability in tsk_recover that allows an attacker to write files to arbitrary locations outside the intended recovery directory via crafted filenames or directory paths with path traversal sequences in a filesystem image. An attacker can craft a malicious filesystem image with embedded /../ sequences in filenames that, when processed by tsk_recover, writes files outside the output directory, potentially achieving code execution by overwriting shell configuration or cron entries.
 
 ## References
 
-- [https://github.com/zammad/zammad/security/advisories/GHSA-hcv6-w4h9-p2p7](https://github.com/zammad/zammad/security/advisories/GHSA-hcv6-w4h9-p2p7) (`x_refsource_CONFIRM`)
+- [Patch Commit](https://github.com/sleuthkit/sleuthkit/commit/a3f96b3bc36a8bb1a00c297f77110d4a6e7dd31b) (`patch`)
+
+**7.1 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 
 Affected packages
-- `zammad` (6.5.2@nixos-25.11, 7.0.0@nixos-unstable)
+- `sleuthkit` (4.14.0@nixos-25.11, 4.14.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508224
+GitHub: https://github.com/NixOS/nixpkgs/issues/508225
