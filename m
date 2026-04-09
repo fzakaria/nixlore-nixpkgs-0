@@ -1,73 +1,56 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "anttiharju" <anttiharju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix icon by adding 512x512 image
-Date: Thu, 09 Apr 2026 20:03:31 +0000
-Message-ID: <508397.c4217154258@nixpkgs.nixlore.dev>
-In-Reply-To: <508397@nixpkgs.nixlore.dev>
-References: <508397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] action-validator: 0.8.0 -> 0.9.0
+Date: Thu, 09 Apr 2026 20:08:19 +0000
+Message-ID: <508416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508397#issuecomment-4217154258
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508416
+X-GitHub-Login: anttiharju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+action-validator received a new update in https://github.com/mpalmer/action-validator/releases/tag/v0.9.0. Full changes in https://github.com/mpalmer/action-validator/compare/v0.8.0...v0.9.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+nix-packaging wise the meaningful change is that action-validator now shells out to `git ls-files`. Therefore I have wrapped it with `gitMinimal`.
 
-Command: `nixpkgs-review pr 508397`
-Commit: [`0c8e45d593e621eb26758dcb10424a1ab8eab775`](https://github.com/NixOS/nixpkgs/commit/0c8e45d593e621eb26758dcb10424a1ab8eab775) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c8e45d593e621eb26758dcb10424a1ab8eab775..pull/508397/head))
-Merge: [`c22d8e754b5a1e6ea3825254c23b978aafef2fc3`](https://github.com/NixOS/nixpkgs/commit/c22d8e754b5a1e6ea3825254c23b978aafef2fc3)
+~~Since some of the tests now assume they are 1) run in a git repository 2) have access to git cli, it seems like `doCheck = false;` is the right approach. I seem to recall that for reproducibility reasons Nix does not provide a `.git` in the build/test environment. Happy to be corrected.~~
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24207589228
+Tried using `leaveDotGit`, but the tests would keep failing the same way. Searched other `package.nix` about it and found a `git init` pattern combined with `preCheck`/`postCheck`. With this tests pass consistently so I believe it's satisfactory.
 
----
-### `x86_64-linux`
+This PR also adds a postPatch so that `action-validator -V` correctly reports its version. This is similar how the source repository dynamically updates the version in its CI pipelines before compiling.
 
-  :white_check_mark: 36 packages built:
+## Things done
 
-- airgorah
-- alisthelper
-- alisthelper.debug
-- alisthelper.pubcache
-- azuredatastudio
-- badlion-client
-- blackvoxel
-- bluemail
-- bombsquad
-- cherry-studio
-- clockify
-- graphest
-- notable
-- qtbitcointrader
-- shipwright
-- show-midi
-- simple-live-app
-- simple-live-app.debug
-- simple-live-app.pubcache
-- snowemu
-- solidtime-desktop
-- termius
-- thorium-reader
-- tk-safe
-- tts-mod-vault
-- tts-mod-vault.debug
-- tts-mod-vault.pubcache
-- venera
-- venera.debug
-- venera.pubcache
-- volanta
-- winbox (winbox4)
-- windterm
-- wootility
-- wox
-- zoho-mail-desktop
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs. (this is difficult to do exhaustively, I have read them in the past exhaustively, have skimmed them now, and I believe this should fit the expected pattern -- first real PR in this repo)
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- qtbitcointrader
-- thorium-reader
+GitHub: https://github.com/NixOS/nixpkgs/pull/508416
+base-commit: 2ba6b19e1af037300b021d14a3107323d13e5690
