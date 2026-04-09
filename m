@@ -1,48 +1,39 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] minimal-bootstrap: Package updates
-Date: Thu, 09 Apr 2026 08:52:30 +0000
-Message-ID: <508255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] minimal-bootstrap.xz: 5.4.7 -> 5.8.3
+Date: Thu, 09 Apr 2026 08:52:31 +0000
+Message-ID: <508255.patch.ab55e053ce76@nixpkgs.nixlore.dev>
+In-Reply-To: <508255@nixpkgs.nixlore.dev>
+References: <508255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508255/commits/ab55e053ce7668ec4c26c58edec16d4fb27a7be6
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated xz, m4, python, zlib and coreutils to newest versions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508255
-base-commit: 4e05b4eea9b1f6da40daedc61f25d23ff9d778d4
+ pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+index f9ea575ebf0c..b82699af95db 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+@@ -14,14 +14,11 @@
+ }:
+ let
+   pname = "xz";
+-
+-  # At least versions 5.6.4 and 5.8.2 crash with spurious OoM when decompressing
+-  # certain tarballs, when compiled with tcc.
+-  version = "5.4.7";
++  version = "5.8.3";
+ 
+   src = fetchurl {
+     url = "https://tukaani.org/xz/xz-${version}.tar.gz";
+-    hash = "sha256-jbZmTEjKB5CLkrrtz+fzuiP0nvJHaGRRirXbZyODbnE=";
++    hash = "sha256-PToblzryGBFPT4ibuqL0wDfequDI6BXuw4HD1Ua5dKA=";
+   };
+ in
+ bash.runCommand "${pname}-${version}"
