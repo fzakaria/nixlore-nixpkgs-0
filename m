@@ -1,109 +1,44 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] birdfont: fix build failure; birdfont,xmlbird: adopt, modernize, move to by-name
-Date: Thu, 09 Apr 2026 22:14:00 +0000
-Message-ID: <508450.c4217972601@nixpkgs.nixlore.dev>
-In-Reply-To: <508450@nixpkgs.nixlore.dev>
-References: <508450@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
+Date: Thu, 09 Apr 2026 22:14:37 +0000
+Message-ID: <508301.c4217976742@nixpkgs.nixlore.dev>
+In-Reply-To: <508301@nixpkgs.nixlore.dev>
+References: <508301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508450#issuecomment-4217972601
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4217976742
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Small correction: `GPU_COLLECTOR = [ "intel_gpu_top" ];` (It has to be a list, but the resulting error would be clear enough to know what happened).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Merges can take a while, especially since I am waiting on feedback for my implementation! Some big changes were made and I would like everyone to give their comments on it.
 
-Command: `nixpkgs-review pr 508450`
-Commit: [`6c07744fcb1e38bff4d73a499d59fca4c61aa356`](https://github.com/NixOS/nixpkgs/commit/6c07744fcb1e38bff4d73a499d59fca4c61aa356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c07744fcb1e38bff4d73a499d59fca4c61aa356..pull/508450/head))
-Merge: [`155d9c096ad773f5f6c608eea256b28afaa69a4e`](https://github.com/NixOS/nixpkgs/commit/155d9c096ad773f5f6c608eea256b28afaa69a4e)
+Buut, if you want, just create a custom beszel agent module and run it yourself!
+To do so, you need to disable the provided one first. I am usually having one of those to test PRs and make my own changes on top of them to make them work!
+Create a file, for example `beszel/module.nix` with:
+```nix
+{...}:
+{
+  disabledModules = [ "services/monitoring/beszel-agent.nix" ];
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24215301051
+  # copy here the contents of https://github.com/arunoruto/nixpkgs/blob/b09294fb36f0623609f12c639c4a0c74c4e88370/nixos/modules/services/monitoring/beszel-agent.nix
+  # or whatever you like
+}
+```
 
----
-### `x86_64-linux`
+Then I typically have a `beszel/default.nix` file which imports the local `module.nix` file and configures beszel iteself...
+```nix
+{...}:
+{
+  imports = [ ./module.nix ];
 
-  :white_check_mark: 4 packages built:
+  services.beszel.agent = {
+    # ...
+  };
+}
+```
 
-- birdfont
-- openscap
-- scap-security-guide
-- xmlbird
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- birdfont
-- openscap
-- scap-security-guide
-- xmlbird
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- xmlbird
-
----
-
-Error logs: `x86_64-darwin`
-
-xmlbird
-<pre>
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-mkdir -p build/bin
-mkdir -p build/libxmlbird
-[ -e &quot;build/libxmlbird/placeholder&quot; ] || touch &quot;build/libxmlbird/placeholder&quot;
-valac        -C         --pkg posix         --vapidir=./         --basedir build/libxmlbird/                           --enable-experimental         --library libxmlbird         --vapi=./build/xmlbird.vapi         -H build/xmlbird/xmlbird.h         libxmlbird/*.vala
-libxmlbird/XmlString.vala:162.10-162.15: warning: `string.ndup&#x27; is deprecated. Use string.substring
-  162 | 		return s.ndup (length);
-      | 		       ^~~~~~
-libxmlbird/Tag.vala:471.7-471.9: warning: Local variable `end&#x27; declared but never used
-  471 | 		int end = index;
-      | 		    ^~~
-libxmlbird/Tag.vala:476.7-476.19: warning: Local variable `closing_slash&#x27; declared but never used
-  476 | 		int closing_slash = start;
-      | 		    ^~~~~~~~~~~~~
-Compilation succeeded - 3 warning(s)
-gcc              -c build/libxmlbird/Attribute.c             -I ./build/xmlbird             -fPIC             $(pkg-config --cflags glib-2.0)             -o build/libxmlbird/Attribute.o
-sh: line 1: gcc: command not found
-Error: sh -c &quot;gcc              -c build/libxmlbird/Attribute.c             -I ./build/xmlbird             -fPIC             $(pkg-config --cflags glib-2.0)             -o build/libxmlbird/Attribute.o&quot;</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- xmlbird
-
----
-
-Error logs: `aarch64-darwin`
-
-xmlbird
-<pre>
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-mkdir -p build/bin
-mkdir -p build/libxmlbird
-[ -e &quot;build/libxmlbird/placeholder&quot; ] || touch &quot;build/libxmlbird/placeholder&quot;
-valac        -C         --pkg posix         --vapidir=./         --basedir build/libxmlbird/                           --enable-experimental         --library libxmlbird         --vapi=./build/xmlbird.vapi         -H build/xmlbird/xmlbird.h         libxmlbird/*.vala
-libxmlbird/XmlString.vala:162.10-162.15: warning: `string.ndup&#x27; is deprecated. Use string.substring
-  162 | 		return s.ndup (length);
-      | 		       ^~~~~~
-libxmlbird/Tag.vala:471.7-471.9: warning: Local variable `end&#x27; declared but never used
-  471 | 		int end = index;
-      | 		    ^~~
-libxmlbird/Tag.vala:476.7-476.19: warning: Local variable `closing_slash&#x27; declared but never used
-  476 | 		int closing_slash = start;
-      | 		    ^~~~~~~~~~~~~
-Compilation succeeded - 3 warning(s)
-gcc              -c build/libxmlbird/Attribute.c             -I ./build/xmlbird             -fPIC             $(pkg-config --cflags glib-2.0)             -o build/libxmlbird/Attribute.o
-sh: line 1: gcc: command not found
-Error: sh -c &quot;gcc              -c build/libxmlbird/Attribute.c             -I ./build/xmlbird             -fPIC             $(pkg-config --cflags glib-2.0)             -o build/libxmlbird/Attribute.o&quot;</pre>
+There are probably better ways to try out PRs, but this is the way I am doing it. I like it especially since I can thinker with the PR myself then!
