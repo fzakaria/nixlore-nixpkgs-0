@@ -1,93 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.ignorant: init at 1.2
-Date: Thu, 09 Apr 2026 20:53:33 +0000
-Message-ID: <508432.patch.395de7e93d48@nixpkgs.nixlore.dev>
-In-Reply-To: <508432@nixpkgs.nixlore.dev>
-References: <508432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.10.1 -> 4.10.2
+Date: Thu, 09 Apr 2026 20:54:56 +0000
+Message-ID: <508391.c4217416887@nixpkgs.nixlore.dev>
+In-Reply-To: <508391@nixpkgs.nixlore.dev>
+References: <508391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508432/commits/395de7e93d48f890db8af8d32adeb2c2a8e7d2e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508391#issuecomment-4217416887
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to check if a phone number is use
+## `nixpkgs-review` result
 
-https://github.com/megadose/ignorant
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508391`
+Commit: `ea841c0ffeb2a0556559f68a4ac72b423967de29`
+
 ---
- .../python-modules/ignorant/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/ignorant/default.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/ignorant/default.nix b/pkgs/development/python-modules/ignorant/default.nix
-new file mode 100644
-index 000000000000..3a88e6d30826
---- /dev/null
-+++ b/pkgs/development/python-modules/ignorant/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  beautifulsoup4,
-+  buildPythonPackage,
-+  fetchPypi,
-+  httpx,
-+  setuptools,
-+  termcolor,
-+  tqdm,
-+  trio,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ignorant";
-+  version = "1.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-SLjED08uI+RjX+E0WHTQceReTEaY9WLPhXR3n0fP080=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    # https://github.com/megadose/ignorant/pull/37
-+    "argparse"
-+    # https://github.com/megadose/ignorant/pull/36
-+    "bs4"
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    httpx
-+    termcolor
-+    tqdm
-+    trio
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "ignorant" ];
-+
-+  meta = {
-+    description = "Module to check if a phone number is used on different sites";
-+    homepage = "https://pypi.org/project/ignorant/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8350b4d38e44..b277bf7f7814 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7390,6 +7390,8 @@ self: super: with self; {
- 
-   ignite = callPackage ../development/python-modules/ignite { };
- 
-+  ignorant = callPackage ../development/python-modules/ignorant { };
-+
-   igraph = callPackage ../development/python-modules/igraph { inherit (pkgs) igraph; };
- 
-   ihcsdk = callPackage ../development/python-modules/ihcsdk { };
+  :white_check_mark: 33 packages built:
+
+- ark-pixel-font
+- gh-cherry-pick
+- gh-cherry-pick.dist
+- ha-mcp
+- ha-mcp.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- past-time
+- past-time.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist
+- python313Packages.fast-simplification
+- python313Packages.fast-simplification.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.gstools
+- python313Packages.gstools.dist
+- python313Packages.pykrige
+- python313Packages.pykrige.dist
+- python313Packages.pyvista
+- python313Packages.pyvista.dist
+- python314Packages.cyclopts
+- python314Packages.cyclopts.dist
+- python314Packages.fast-simplification
+- python314Packages.fast-simplification.dist
+- python314Packages.gstools
+- python314Packages.gstools.dist
+- python314Packages.pykrige
+- python314Packages.pykrige.dist
+- python314Packages.pyvista
+- python314Packages.pyvista.dist
