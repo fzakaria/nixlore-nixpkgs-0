@@ -1,17 +1,35 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-ui-cli: package init at 0.3.12
-Date: Thu, 09 Apr 2026 05:54:23 +0000
-Message-ID: <506881.c4211760621@nixpkgs.nixlore.dev>
-In-Reply-To: <506881@nixpkgs.nixlore.dev>
-References: <506881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gelly: 1.0.0 -> 1.1.2
+Date: Thu, 09 Apr 2026 13:13:28 +0000
+Message-ID: <506659.r4082550101@nixpkgs.nixlore.dev>
+In-Reply-To: <506659@nixpkgs.nixlore.dev>
+References: <506659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506881#issuecomment-4211760621
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506659#pullrequestreview-4082550101
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you gotta wait for someone with merge access (who I'm not) to merge this. wait for at least a week, then, if no one comes, feel free to post at Discord/Matrix/Discourse[^1] review request threads
+Approved.
 
-[^1]: note that Discourse has two different threads for that purpose, one for unreviewed PR and one for reviewed
+Thanks a lot!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506659`
+Commit: `3adf10aec59459d975c5722c09addea0ff7f0b34`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gelly
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
