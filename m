@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn: 4.15.1 -> 4.15.2
-Date: Thu, 09 Apr 2026 12:49:20 +0000
-Message-ID: <508302.c4214339808@nixpkgs.nixlore.dev>
-In-Reply-To: <508302@nixpkgs.nixlore.dev>
-References: <508302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vim/plugins/overrides.nix: fix keep-sorted
+Date: Thu, 09 Apr 2026 12:49:50 +0000
+Message-ID: <508314.r4082397354@nixpkgs.nixlore.dev>
+In-Reply-To: <508314@nixpkgs.nixlore.dev>
+References: <508314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508302#issuecomment-4214339808
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508314#pullrequestreview-4082397354
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
