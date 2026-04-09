@@ -1,33 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.copilot-chat: 0.42.0 -> 0.42.3
-Date: Thu, 09 Apr 2026 01:53:03 +0000
-Message-ID: <508154.patch.10f9620f319f@nixpkgs.nixlore.dev>
-In-Reply-To: <508154@nixpkgs.nixlore.dev>
-References: <508154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galculator: fix build with C23
+Date: Thu, 09 Apr 2026 01:54:19 +0000
+Message-ID: <508071.c4210931761@nixpkgs.nixlore.dev>
+In-Reply-To: <508071@nixpkgs.nixlore.dev>
+References: <508071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508154/commits/10f9620f319f5456c0bc4ad8c6df2e17ce5e1bba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508071#issuecomment-4210931761
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/github.copilot-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is a rather large patch to inline. Why not use fetchDebianPatches?
+> ```patch
+> diff --git a/pkgs/by-name/ga/galculator/package.nix b/pkgs/by-name/ga/galculator/package.nix
+> index e7068f831c8c..89286e2e7a50 100644
+> --- a/pkgs/by-name/ga/galculator/package.nix
+> +++ b/pkgs/by-name/ga/galculator/package.nix
+> @@ -3,6 +3,7 @@
+>    autoreconfHook,
+>    fetchFromGitHub,
+>    fetchpatch2,
+> +  fetchDebianPatch,
+>    flex,
+>    gtk3,
+>    intltool,
+> @@ -29,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/galculator/galculator/commit/501a9e3feeb2e56889c0ff98ab6d0ab20348ccd6.patch";
+>        hash = "sha256-qVJHcfJTtl0hK8pzSp6MjhYAh1NbIIWr3rBDodIYBvk=";
+>      })
+> +    (fetchDebianPatch {
+> +      inherit (finalAttrs) pname version;
+> +      patch = "0002-Declare-function-parameters-as-required-by-C23.patch";
+> +      debianRevision = "2.1";
+> +      hash = "sha256-kwRYYNOo3Z2SjFQzR6Mo+qBgW3LQfhxdE6mMpLGoE44=";
+> +    })
+>      ./gettext-0.25.patch
+>    ];
+> ```
 
-diff --git a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-index 053a2a0973ff..3f0d86d8ad7d 100644
---- a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "github";
-     name = "copilot-chat";
--    version = "0.42.0";
--    hash = "sha256-iKDRDqQ8qJe2c4SQJBiJLCEtmVmcci6753+I7uH7YVk=";
-+    version = "0.42.3";
-+    hash = "sha256-bkVfwPFQSuTMcIEoEa/M91foSZC+0H4ESFXFwDDDhbc=";
-   };
- 
-   meta = {
+I didn't know that was a thing, thanks. Will change to that when I get the chance.
