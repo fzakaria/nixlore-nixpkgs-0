@@ -1,33 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: fix dashboard erroring with: No module named esphome
-Date: Thu, 09 Apr 2026 00:35:41 +0000
-Message-ID: <508135.patch.04752f7a59c4@nixpkgs.nixlore.dev>
-In-Reply-To: <508135@nixpkgs.nixlore.dev>
-References: <508135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] littlesnitch: init at 1.0.0.1
+Date: Thu, 09 Apr 2026 00:35:54 +0000
+Message-ID: <508136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508135/commits/04752f7a59c4eac25b20b42d69a73f74a0a9adc5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508136
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esphome/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Will likely add a module/test in a bit, but wanted to get this up now as opposed to ~days from now when I can do that.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 99dc2e99f781..1d7fb10189f6 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -117,7 +117,9 @@ python.pkgs.buildPythonApplication rec {
-         git
-       ]
-     }"
--    "--prefix PYTHONPATH : ${python.pkgs.makePythonPath dependencies}" # will show better error messages
-+    # The dashboard requires esphome to be importable
-+    # dependencies are added to show better error messages
-+    "--prefix PYTHONPATH : $out/${python.sitePackages}:${python.pkgs.makePythonPath dependencies}"
-     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc ]}"
-     "--set ESPHOME_USE_SUBPROCESS ''"
-     # https://github.com/NixOS/nixpkgs/issues/362193
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508136
+base-commit: fec435cb9b088a9a85034d4b6e59eaff5a3bb5ff
