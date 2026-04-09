@@ -1,28 +1,21 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
-Date: Thu, 09 Apr 2026 18:00:00 +0000
-Message-ID: <507531.c4216371122@nixpkgs.nixlore.dev>
-In-Reply-To: <507531@nixpkgs.nixlore.dev>
-References: <507531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
+Date: Thu, 09 Apr 2026 18:25:50 +0000
+Message-ID: <507371.c4216513621@nixpkgs.nixlore.dev>
+In-Reply-To: <507371@nixpkgs.nixlore.dev>
+References: <507371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4216371122
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4216513621
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cache.nixos.org is also serving a broken binary package currently:
+> i would like to add that making this change will not make antlr unusable for users of jdk 8 - they will simply have to override the jre or the install phase, just like jdk 25 users do right now. so for consistency i think this is still the overall better default.
 
-```bash
-# Resolve the fish output path from current nixpkgs-25.11-darwin
-$ fish=$(nix eval --raw 'github:nixos/nixpkgs/nixpkgs-25.11-darwin#fish.outPath')
-$ echo "$fish"
-/nix/store/gngn7y9mn510mf1hkmr0l69qbpvxfbfh-fish-4.2.1
+No. If you can override to solve your specific issue, then that's what you do. You don't force existing users to override just to preserve compatibility.
 
-# Download that binary from cache.nixos.org and verify its code signature
-$ nix store cat --store https://cache.nixos.org "$fish/bin/fish" > /tmp/fish-from-cache
-$ chmod +x /tmp/fish-from-cache
-$ codesign --verify /tmp/fish-from-cache
-/tmp/fish-from-cache: invalid signature (code or signature have been modified)
-```
+It sounds like you're using `grun` with a compiled parser that links with newer JAR files. If you're using it for its test framework, you can override `jre` in the derivation to run your code (or you can migrate to ordinary unit tests as recommended.) If you're debugging your grammar, you can use `antlr4-parse` which operates on the grammar itself and which shouldn't worry about foreign JAR files.
+
+Your analogy with Maven is flawed. Maven downloads and executes arbitrary JAR files. Antlr does not. If you need a later runtime to execute your tests via `grun`, you should override the JRE for your own use.
