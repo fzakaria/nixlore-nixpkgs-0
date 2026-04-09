@@ -1,49 +1,48 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.230.1 -> 0.231.1
-Date: Thu, 09 Apr 2026 10:44:06 +0000
-Message-ID: <508243.c4213521690@nixpkgs.nixlore.dev>
-In-Reply-To: <508243@nixpkgs.nixlore.dev>
-References: <508243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-functional-tests: move env variables into env for structuredAttrs
+Date: Thu, 09 Apr 2026 10:44:07 +0000
+Message-ID: <508281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508243#issuecomment-4213521690
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508281
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm seeing a test failure on `nix-functional-tests:json` with `structuredAttrsByDefault` enabled on staging without this PR - this doesn't fix it and I'm still looking into whether it's broken on staging in general, but this looks like a necessary improvement anyway.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 508243`
-Commit: [`7e821aee58a5db88d2a63522992ce12f88edfc1a`](https://github.com/NixOS/nixpkgs/commit/7e821aee58a5db88d2a63522992ce12f88edfc1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e821aee58a5db88d2a63522992ce12f88edfc1a..pull/508243/head))
-Merge: [`4714ab84a682c5b5c4b74ae07df9a626e79e30bc`](https://github.com/NixOS/nixpkgs/commit/4714ab84a682c5b5c4b74ae07df9a626e79e30bc)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24179794480
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+GitHub: https://github.com/NixOS/nixpkgs/pull/508281
+base-commit: 02f3fa0374fa13707d42d55d58ecc76b091f223c
