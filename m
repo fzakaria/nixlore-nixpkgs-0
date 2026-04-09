@@ -1,19 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.4.1 -> 8.6.0
-Date: Thu, 09 Apr 2026 16:32:42 +0000
-Message-ID: <508096.r4083893233@nixpkgs.nixlore.dev>
-In-Reply-To: <508096@nixpkgs.nixlore.dev>
-References: <508096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.caqti: 2.2.4 -> 2.3.1
+Date: Thu, 09 Apr 2026 16:33:22 +0000
+Message-ID: <508354.c4215841284@nixpkgs.nixlore.dev>
+In-Reply-To: <508354@nixpkgs.nixlore.dev>
+References: <508354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508096#pullrequestreview-4083893233
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508354#issuecomment-4215841284
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on aarch64-linux, thanks for taking care of this.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+ocamlPackages.mariadb needs to be updated to 1.3.0 first.  I'm a little surprised this wasn't more explicitly caught by the build.
