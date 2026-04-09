@@ -1,46 +1,40 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lixPackageSets.git.lix: 2.96.0-pre-20260318 -> 2.96.0-pre-20260408
-Date: Thu, 09 Apr 2026 15:57:43 +0000
-Message-ID: <508351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lixPackageSets.git.lix: 2.96.0-pre-20260318 -> 2.96.0-pre-20260408
+Date: Thu, 09 Apr 2026 15:57:44 +0000
+Message-ID: <508351.patch.5f7b8e1797fb@nixpkgs.nixlore.dev>
+In-Reply-To: <508351@nixpkgs.nixlore.dev>
+References: <508351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508351/commits/5f7b8e1797fb77241dba445ff934faec2b0040e3
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508351
-base-commit: 006d5b41484b2a8c8259a13c34048ad030a49500
+ pkgs/tools/package-management/lix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 8ebcd187f4a3..df1580115bd9 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -295,14 +295,14 @@ lib.makeExtensible (
+       attrName = "git";
+ 
+       lix-args = rec {
+-        version = "2.96.0-pre-20260318_${builtins.substring 0 12 src.rev}";
++        version = "2.96.0-pre-20260408_${builtins.substring 0 12 src.rev}";
+ 
+         src = fetchFromGitea {
+           domain = "git.lix.systems";
+           owner = "lix-project";
+           repo = "lix";
+-          rev = "8294cd534b2f01ee967b28aa73fcab1535d62b3d";
+-          hash = "sha256-BFijbNDCrfzpDdW+gNauP25QsTvEZ39dygWEI/RYeyY=";
++          rev = "bc9fb560ac2d36cd317a856ee96785ea2055fbff";
++          hash = "sha256-bONRPjhk5OZdnkQZexZNJzlvwIPg31Gy7fNiwGoX3BQ=";
+         };
+ 
+         cargoDeps = rustPlatform.fetchCargoVendor {
