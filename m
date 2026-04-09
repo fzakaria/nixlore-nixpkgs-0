@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn: 4.15.1 -> 4.15.2
-Date: Thu, 09 Apr 2026 13:15:49 +0000
-Message-ID: <508302.c4214501480@nixpkgs.nixlore.dev>
-In-Reply-To: <508302@nixpkgs.nixlore.dev>
-References: <508302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-tray-bridge: 0.1.0-unstable-2026-02-16 -> 0-unstable-2026-02-16
+Date: Thu, 09 Apr 2026 13:15:50 +0000
+Message-ID: <508312.c4214501585@nixpkgs.nixlore.dev>
+In-Reply-To: <508312@nixpkgs.nixlore.dev>
+References: <508312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508302#issuecomment-4214501480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508312#issuecomment-4214501585
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi wants to merge this PR.
+@uku3lig wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: delafthi is a maintainer of all touched packages.
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: uku3lig is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
