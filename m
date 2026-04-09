@@ -1,50 +1,46 @@
-From: "SystematicError" <SystematicError@users.noreply.github.com>
+From: "SystematicError" <systematicerror@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edwin: use installFonts
-Date: Thu, 09 Apr 2026 19:22:11 +0000
-Message-ID: <508405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edwin: use installFonts
+Date: Thu, 09 Apr 2026 19:22:12 +0000
+Message-ID: <508405.patch.2c8b0bdd2dea@nixpkgs.nixlore.dev>
+In-Reply-To: <508405@nixpkgs.nixlore.dev>
+References: <508405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508405/commits/2c8b0bdd2dea6ef0391460cb84e225b4d2516944
 X-GitHub-Login: SystematicError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-https://github.com/user-attachments/assets/38bb2412-59f8-4fed-b004-53fae3c1a3ae
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508405
-base-commit: 96e87bd250d5f4f3447b87ab7e94689ea19e0c2a
+ pkgs/by-name/ed/edwin/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edwin/package.nix b/pkgs/by-name/ed/edwin/package.nix
+index 506e8d5cd389..35d4e03c4e2e 100644
+--- a/pkgs/by-name/ed/edwin/package.nix
++++ b/pkgs/by-name/ed/edwin/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-F6BzwnrsaELegdo6Bdju1OG+RI9zKnn4tIASR3q6zYk=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/opentype
+-    install *.otf $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "Text font for musical scores";
