@@ -1,31 +1,33 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] clever-tools: migrate from rev to tag
-Date: Thu, 09 Apr 2026 16:40:18 +0000
-Message-ID: <508358.patch.26b919fae606@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] clipster: migrate from rev to tag and sha256 to hash
+Date: Thu, 09 Apr 2026 16:40:19 +0000
+Message-ID: <508358.patch.f0695ac3cd4b@nixpkgs.nixlore.dev>
 In-Reply-To: <508358@nixpkgs.nixlore.dev>
 References: <508358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508358/commits/26b919fae606c044e8039147cd2ada0fa574d3f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508358/commits/f0695ac3cd4b947fc1ab37f2010c5f43325af0ba
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clever-tools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cl/clipster/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-index 381a9baa1434..4cdd813b9b4e 100644
---- a/pkgs/by-name/cl/clever-tools/package.nix
-+++ b/pkgs/by-name/cl/clever-tools/package.nix
-@@ -18,7 +18,7 @@ buildNpmPackage rec {
+diff --git a/pkgs/by-name/cl/clipster/package.nix b/pkgs/by-name/cl/clipster/package.nix
+index 4c321e7b4bc9..5ef65113ffcd 100644
+--- a/pkgs/by-name/cl/clipster/package.nix
++++ b/pkgs/by-name/cl/clipster/package.nix
+@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "CleverCloud";
-     repo = "clever-tools";
+     owner = "mrichar1";
+     repo = "clipster";
 -    rev = version;
+-    sha256 = "sha256-MLLkFsBBQtb7RFQN+uoEmuCn5bnbkYsqoyWGZtTCI2U=";
 +    tag = version;
-     hash = "sha256-EgGjlZ6Awg7SEC3ljPqii3wpq2SlXN/gARUJBSFcX0k=";
++    hash = "sha256-MLLkFsBBQtb7RFQN+uoEmuCn5bnbkYsqoyWGZtTCI2U=";
    };
  
+   pythonEnv = python3.withPackages (ps: with ps; [ pygobject3 ]);
