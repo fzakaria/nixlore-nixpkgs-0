@@ -1,31 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-gemm: init at 2.1.1.post3
-Date: Thu, 09 Apr 2026 14:35:10 +0000
-Message-ID: <508313.c4215073446@nixpkgs.nixlore.dev>
-In-Reply-To: <508313@nixpkgs.nixlore.dev>
-References: <508313@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
+Date: Thu, 09 Apr 2026 14:37:11 +0000
+Message-ID: <508301.c4215087299@nixpkgs.nixlore.dev>
+In-Reply-To: <508301@nixpkgs.nixlore.dev>
+References: <508301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508313#issuecomment-4215073446
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4215087299
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Can confirm! iGPU monitoring works for me with `DeviceAllow` removed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508313 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `d1522d8d70c9001e3219741099cf40d5fc98f5f9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python313Packages.deep-gemm
-- python313Packages.deep-gemm.dist
-- python314Packages.deep-gemm
-- python314Packages.deep-gemm.dist
+Thanks for checking! Would be good to know what minimal working example would be in this case so we can tweak things. But it seems like intel needs more requirements compared to nvidia and amd...
