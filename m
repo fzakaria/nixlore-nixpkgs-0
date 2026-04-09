@@ -1,19 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "frostplexx" <frostplexx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgphoto2: fix bluetooth problem
-Date: Thu, 09 Apr 2026 01:56:43 +0000
-Message-ID: <499681.r4079303203@nixpkgs.nixlore.dev>
-In-Reply-To: <499681@nixpkgs.nixlore.dev>
-References: <499681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tidal: init at 2.41.3
+Date: Thu, 09 Apr 2026 09:23:04 +0000
+Message-ID: <499811.closed.1775726584@nixpkgs.nixlore.dev>
+In-Reply-To: <499811@nixpkgs.nixlore.dev>
+References: <499811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499681#pullrequestreview-4079303203
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499811
+X-GitHub-Login: frostplexx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for submitting this. LGTM!
-
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+Closed without merging.
