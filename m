@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gambatte: 0-unstable-2026-03-31 -> 0-unstable-2026-04-03
-Date: Thu, 09 Apr 2026 05:52:17 +0000
-Message-ID: <508191.patch.fa9a9172d673@nixpkgs.nixlore.dev>
-In-Reply-To: <508191@nixpkgs.nixlore.dev>
-References: <508191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.certbot: 5.4.0 -> 5.5.0
+Date: Thu, 09 Apr 2026 05:53:23 +0000
+Message-ID: <508192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508191/commits/fa9a9172d673f69cc40454b9e0c5c474c04bd6de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508192
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/gambatte.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://github.com/certbot/certbot/releases/tag/v5.5.0
+Diff: https://github.com/certbot/certbot/compare/v5.4.0...v5.5.0
 
-diff --git a/pkgs/applications/emulators/libretro/cores/gambatte.nix b/pkgs/applications/emulators/libretro/cores/gambatte.nix
-index 85d58a1129be..c7e77bc9a076 100644
---- a/pkgs/applications/emulators/libretro/cores/gambatte.nix
-+++ b/pkgs/applications/emulators/libretro/cores/gambatte.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "gambatte";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "gambatte-libretro";
--    rev = "9669d1f9266684e60ac1c5ed9b438bd2a02a3b4d";
--    hash = "sha256-/mxkjVG7fkjUZ1LHNtFYA0/7ZTyvAYtcF5xO8cxWkzc=";
-+    rev = "483a1f13f7e8a1c2b3076eb8bfc38e668e640c17";
-+    hash = "sha256-efpehssNF3FmSbJAqRS1PkYWTs1v0y0KTdBiRV8K/WY=";
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508192
+base-commit: 91daf0ddef94cc1925340f04341893eeedc1fd62
