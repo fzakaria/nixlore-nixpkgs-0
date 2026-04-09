@@ -1,58 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: build with nvshmem support
-Date: Thu, 09 Apr 2026 10:30:07 +0000
-Message-ID: <508278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch: build with nvshmem support
+Date: Thu, 09 Apr 2026 10:30:08 +0000
+Message-ID: <508278.patch.b8c3e9493364@nixpkgs.nixlore.dev>
+In-Reply-To: <508278@nixpkgs.nixlore.dev>
+References: <508278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508278/commits/b8c3e949336432a315c933d8213b43beb6e126f2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-PyTorch autodetects whether `nvshmem` is available in the environment and enables its support if found.
-
-This PR:
-- adds a `withNvshmem` argument for letting users disable `nvshmem` support
-- adds `cudaPackages.libnvshmem` to `buildInputs` (and set `env.USE_NVSHMEM` to `1`) if `withNvshmem` is true
-
-Questions:
-- Are the `withNvshmem` and `USE_NVSHMEM` really necessary? Should we provide `libnvshmem` unconditionally to `buildInputs`?
-- Regarding naming, I prefer the `withNvshmem` convention, but `nvshmemSupport` is more aligned with pytorch's other config args.
-
-cc @NixOS/cuda-maintainers
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508278
-base-commit: 660334e37af6b97b7b9b7aa175a66723297b4f80
+ pkgs/development/python-modules/torch/source/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index cfdb32bd9df5..4308a3711362 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -25,6 +25,7 @@
+   magma-cuda-static,
+   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
+   useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
++  withNvshmem ? (cudaSupport && cudaPackages.libnvshmem.meta.available),
+   MPISupport ? false,
+   mpi,
+   buildDocs ? false,
+@@ -469,6 +470,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+     USE_SYSTEM_NCCL = finalAttrs.env.USE_NCCL;
+     USE_STATIC_NCCL = finalAttrs.env.USE_NCCL;
+ 
++    USE_NVSHMEM = setBool withNvshmem;
++
+     # Set the correct Python library path, broken since
+     # https://github.com/pytorch/pytorch/commit/3d617333e
+     PYTHON_LIB_REL_PATH = "${placeholder "out"}/${python.sitePackages}";
+@@ -578,6 +581,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       (lib.getDev nccl) # Provides nccl.h
+       (lib.getOutput "static" nccl) # Provides static library
+     ]
++    ++ lists.optionals withNvshmem [
++      cudaPackages.libnvshmem
++    ]
+     ++ [
+       cuda_profiler_api # <cuda_profiler_api.h>
+     ]
