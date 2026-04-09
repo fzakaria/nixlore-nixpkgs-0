@@ -1,23 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2026-04-03
-Date: Wed, 08 Apr 2026 21:15:08 +0000
-Message-ID: <506413.rc3054212935@nixpkgs.nixlore.dev>
-In-Reply-To: <506413.rc3036343403@nixpkgs.nixlore.dev>
-References: <506413@nixpkgs.nixlore.dev> <506413.rc3036343403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: fixed for darwin
+Date: Thu, 09 Apr 2026 00:28:35 +0000
+Message-ID: <506214.c4210603522@nixpkgs.nixlore.dev>
+In-Reply-To: <506214@nixpkgs.nixlore.dev>
+References: <506214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506413#discussion_r3054212935
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506214#issuecomment-4210603522
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -3221,13 +3221,13 @@ final: prev: {
->        knownRockspec =
->          (fetchurl {
->            url = "mirror://luarocks/lualine.nvim-scm-1.rockspec";
-> -          sha256 = "01cqa4nvpq0z4230szwbcwqb0kd8cz2dycrd764r0z5c6vivgfzs";
-> +          sha256 = "06cm86prf92fiqc30r0lsas70fzp7fli2p758gy5sd133ncqxliz";
-
-Thanks marc!
+Sorry about the delay but are there any logs from the save error? Like running it through the command line or in the application log? I don't have darwin or I would test from what I found possibly a file system permission error? Like I said I am more racking ideas around the code so I won't be of much use there.
