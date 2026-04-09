@@ -1,19 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.4.2 -> 3.4.4
-Date: Thu, 09 Apr 2026 16:54:37 +0000
-Message-ID: <507280.r4084020629@nixpkgs.nixlore.dev>
-In-Reply-To: <507280@nixpkgs.nixlore.dev>
-References: <507280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: respect JAVA_HOME
+Date: Thu, 09 Apr 2026 17:43:24 +0000
+Message-ID: <507371.c4216277593@nixpkgs.nixlore.dev>
+In-Reply-To: <507371@nixpkgs.nixlore.dev>
+References: <507371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507280#pullrequestreview-4084020629
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507371#issuecomment-4216277593
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Let's take a step back here. What is failing in your workflow (and please be specific as if you're reporting a bug)?
 
-Changelog looks reasonable and `pygame-ce` tests pass, should be safe to stage.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+We need to be extra cautious as you're proposing a potential breaking change for all users.
