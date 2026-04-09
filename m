@@ -1,19 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imnodes: unstable-2024-03-12 -> unstable-2025-06-25
-Date: Thu, 09 Apr 2026 00:14:00 +0000
-Message-ID: <505138.c4210550103@nixpkgs.nixlore.dev>
-In-Reply-To: <505138@nixpkgs.nixlore.dev>
-References: <505138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-qs: 0.0.10 -> 0.0.12
+Date: Thu, 09 Apr 2026 00:17:40 +0000
+Message-ID: <505125.r4079059902@nixpkgs.nixlore.dev>
+In-Reply-To: <505125@nixpkgs.nixlore.dev>
+References: <505125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505138#issuecomment-4210550103
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505125#pullrequestreview-4079059902
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> actually, scratch that, nixpkgs-review is not happy because apparently https://github.com/NixOS/nixpkgs/pull/507064 broke imgui. the error is different of course, but you're right in some way
+Approved.
 
-I'd say, feel free to undraft if the no-rebase version works.
-The new errors can be solved separately.
-That we don't wait for imgui fixes when updating vcpkg is somewhat established: depending on vcpkg for cmake rules is somewhat unfortunate in itself.
+Reviewed-by: iynaix <iynaix@users.noreply.github.com>
