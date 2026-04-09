@@ -1,12 +1,12 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] vimPlugins.lsp_lines-nvim: move back to generated.nix
-Date: Thu, 09 Apr 2026 13:00:52 +0000
-Message-ID: <508321.patch.e4e2323de667@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] vimPlugins.nvim-julia-autotest: move back to generated.nix
+Date: Thu, 09 Apr 2026 13:00:53 +0000
+Message-ID: <508321.patch.a3b6dd2685c8@nixpkgs.nixlore.dev>
 In-Reply-To: <508321@nixpkgs.nixlore.dev>
 References: <508321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/e4e2323de667fb061f801321e09a2be48e5b45c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/a3b6dd2685c874f1328e49194d38fa348297e180
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,77 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../editors/vim/plugins/generated.nix         | 12 ++++++++
- .../non-generated/lsp_lines-nvim/default.nix  | 29 -------------------
+ .../nvim-julia-autotest/default.nix           | 28 -------------------
  .../editors/vim/plugins/vim-plugin-names      |  1 +
- 3 files changed, 13 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/lsp_lines-nvim/default.nix
+ 3 files changed, 13 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/nvim-julia-autotest/default.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b6318b3ee7b8..c5d825e3f9f8 100644
+index c5d825e3f9f8..8ea24bcace40 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -8346,6 +8346,18 @@ final: prev: {
+@@ -11725,6 +11725,18 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  lsp_lines-nvim = buildVimPlugin {
-+    pname = "lsp_lines.nvim";
-+    version = "3.0.0-unstable-2024-12-21";
++  nvim-julia-autotest = buildVimPlugin {
++    pname = "nvim-julia-autotest";
++    version = "0-unstable-2022-10-31";
 +    src = fetchgit {
-+      url = "https://git.sr.ht/~whynothugo/lsp_lines.nvim";
-+      rev = "a92c755f182b89ea91bd8a6a2227208026f27b4d";
-+      hash = "sha256-jHiIZemneQACTDYZXBJqX2/PRTBoxq403ILvt1Ej1ZM=";
++      url = "https://gitlab.com/usmcamp0811/nvim-julia-autotest";
++      rev = "b74e2f9c961e604cb56cc23f87188348bfa0f33f";
++      hash = "sha256-IaNsbBe5q7PB9Q/N/Z9nEnP6jlkQ6+xlkC0TCFnJpkk=";
 +    };
-+    meta.homepage = "https://git.sr.ht/~whynothugo/lsp_lines.nvim";
++    meta.homepage = "https://gitlab.com/usmcamp0811/nvim-julia-autotest";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   lsp_signature-nvim = buildVimPlugin {
-     pname = "lsp_signature.nvim";
-     version = "0.3.1-unstable-2026-04-07";
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/lsp_lines-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/lsp_lines-nvim/default.nix
+   nvim-jump = buildVimPlugin {
+     pname = "nvim-jump";
+     version = "0-unstable-2026-04-08";
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-julia-autotest/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-julia-autotest/default.nix
 deleted file mode 100644
-index 72d9495af2d2..000000000000
---- a/pkgs/applications/editors/vim/plugins/non-generated/lsp_lines-nvim/default.nix
+index 032705f8359b..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/nvim-julia-autotest/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
+@@ -1,28 +0,0 @@
 -{
 -  lib,
 -  vimUtils,
--  fetchFromSourcehut,
+-  fetchFromGitLab,
 -  nix-update-script,
 -}:
--let
--  version = "3.0.0";
--in
 -vimUtils.buildVimPlugin {
--  pname = "lsp_lines.nvim";
--  inherit version;
+-  pname = "nvim-julia-autotest";
+-  version = "0-unstable-2022-10-31";
 -
--  src = fetchFromSourcehut {
--    owner = "~whynothugo";
--    repo = "lsp_lines.nvim";
--    rev = "v${version}";
--    hash = "sha256-QsvmPOer7JgO7Y+N/iaNJD7Kmy69gnlV4CeyaQesNvA=";
+-  src = fetchFromGitLab {
+-    owner = "usmcamp0811";
+-    repo = "nvim-julia-autotest";
+-    rev = "b74e2f9c961e604cb56cc23f87188348bfa0f33f";
+-    hash = "sha256-IaNsbBe5q7PB9Q/N/Z9nEnP6jlkQ6+xlkC0TCFnJpkk=";
 -  };
 -
--  passthru.updateScript = nix-update-script { };
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
+-  };
 -
 -  meta = {
--    description = "Neovim diagnostics using virtual lines";
--    homepage = "https://git.sr.ht/~whynothugo/lsp_lines.nvim";
--    license = lib.licenses.mit;
+-    description = "Automatically run Julia tests when you save runtest.jl file";
+-    homepage = "https://gitlab.com/usmcamp0811/nvim-julia-autotest";
+-    license = lib.licenses.gpl3;
 -    platforms = lib.platforms.all;
 -  };
 -}
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f1b3a4e50be0..d3a1e41f0d58 100644
+index d3a1e41f0d58..047366ed2de2 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -641,6 +641,7 @@ https://github.com/ahmedkhalf/lsp-rooter.nvim/,,
- https://github.com/nvim-lua/lsp-status.nvim/,,
- https://github.com/VonHeikemen/lsp-zero.nvim/,v3.x,
- https://github.com/nvim-lua/lsp_extensions.nvim/,,
-+https://git.sr.ht/~whynothugo/lsp_lines.nvim,HEAD,
- https://github.com/ray-x/lsp_signature.nvim/,,
- https://github.com/lspcontainers/lspcontainers.nvim/,,
- https://github.com/deathbeam/lspecho.nvim/,HEAD,
+@@ -901,6 +901,7 @@ https://github.com/nvim-java/nvim-java-refactor/,HEAD,
+ https://github.com/nvim-java/nvim-java-test/,HEAD,
+ https://codeberg.org/mfussenegger/nvim-jdtls/,,
+ https://github.com/gennaro-tedesco/nvim-jqx/,,
++https://gitlab.com/usmcamp0811/nvim-julia-autotest,HEAD,
+ https://github.com/yorickpeterse/nvim-jump/,HEAD,
+ https://github.com/anasinnyk/nvim-k8s-crd/,HEAD,
+ https://github.com/ethanholz/nvim-lastplace/,HEAD,
