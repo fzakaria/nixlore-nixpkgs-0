@@ -1,42 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202604081 -> 0.1.202604091
-Date: Thu, 09 Apr 2026 07:10:45 +0000
-Message-ID: <508207.patch.0e3e7e5d6939@nixpkgs.nixlore.dev>
-In-Reply-To: <508207@nixpkgs.nixlore.dev>
-References: <508207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mypy-boto3-*: updates
+Date: Thu, 09 Apr 2026 07:10:47 +0000
+Message-ID: <508204.c4212224277@nixpkgs.nixlore.dev>
+In-Reply-To: <508204@nixpkgs.nixlore.dev>
+References: <508204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508207/commits/0e3e7e5d6939c2cc98e063de0e8f617cdc2678b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508204#issuecomment-4212224277
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202604081...v0.1.202604091
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202604091
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508204`
+Commit: `e8c59f09c07208d3267e478a74c901f6038e52d1`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 2de0bbc6916b..17bd2700fcc0 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202604081";
-+  version = "0.1.202604091";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hUFiO0yGRxlI3hex4ohhG/FyQI0zdcaHoMtZfISdiL4=";
-+    hash = "sha256-KcXJmV+5aeOhIxN3xvjZPFQSDTMxeFPYq/1IErnV1t0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  :white_check_mark: 30 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-backup
+- python313Packages.mypy-boto3-backup.dist
+- python313Packages.mypy-boto3-drs
+- python313Packages.mypy-boto3-drs.dist
+- python313Packages.mypy-boto3-ecr
+- python313Packages.mypy-boto3-ecr.dist
+- python313Packages.mypy-boto3-ivs-realtime
+- python313Packages.mypy-boto3-ivs-realtime.dist
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-medialive.dist
+- python313Packages.mypy-boto3-outposts
+- python313Packages.mypy-boto3-outposts.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.mypy-boto3-backup
+- python314Packages.mypy-boto3-backup.dist
+- python314Packages.mypy-boto3-drs
+- python314Packages.mypy-boto3-drs.dist
+- python314Packages.mypy-boto3-ecr
+- python314Packages.mypy-boto3-ecr.dist
+- python314Packages.mypy-boto3-ivs-realtime
+- python314Packages.mypy-boto3-ivs-realtime.dist
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-medialive.dist
+- python314Packages.mypy-boto3-outposts
+- python314Packages.mypy-boto3-outposts.dist
