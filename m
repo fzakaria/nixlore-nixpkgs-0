@@ -1,13 +1,13 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/atuin: add system-wide atuin program option
-Date: Thu, 09 Apr 2026 06:11:24 +0000
-Message-ID: <498887.rc3055783852@nixpkgs.nixlore.dev>
-In-Reply-To: <498887.patch.3770285fd9bd@nixpkgs.nixlore.dev>
-References: <498887@nixpkgs.nixlore.dev> <498887.patch.3770285fd9bd@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 07:48:59 +0000
+Message-ID: <498887.rc3056268335@nixpkgs.nixlore.dev>
+In-Reply-To: <498887.rc3055783852@nixpkgs.nixlore.dev>
+References: <498887@nixpkgs.nixlore.dev> <498887.rc3055783852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#discussion_r3055783852
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#discussion_r3056268335
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-@bittner excuse me for dropping in, but I'm trying to actually test it manually.
-What are the prerequisites for the eval to pass, given that the `force` sub-option doesn't exist on the `environment.etc` entries?
+Oh, you're right! This option only makes sense in a home-manager setup. I'll remove it.
