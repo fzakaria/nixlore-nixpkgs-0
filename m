@@ -1,50 +1,45 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio-chrootenv: add cmake, ninja, wheel, virtualenv
-Date: Thu, 09 Apr 2026 04:48:17 +0000
-Message-ID: <508179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio-chrootenv: add cmake, ninja, wheel, virtualenv
+Date: Thu, 09 Apr 2026 04:48:18 +0000
+Message-ID: <508179.patch.e01a584a0ff4@nixpkgs.nixlore.dev>
+In-Reply-To: <508179@nixpkgs.nixlore.dev>
+References: <508179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508179/commits/e01a584a0ff478d4353107588d3a7562d60025bf
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-esp-idf and Zephyr create their own Python venvs during builds. Without `pip`, `wheel`, and `virtualenv` in the FHS environment, this fails with `No module named pip`. They also need `cmake` and `ninja` for their build systems.
+esp-idf and Zephyr create Python venvs during builds and need these
+tools. Without them, framework builds fail with 'No module named pip'.
 
-Fixes #133185
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: https://github.com/NixOS/nixpkgs/issues/133185
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508179
-base-commit: 48d43384e7186873b459380388f983319194709a
+ pkgs/by-name/pl/platformio-chrootenv/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pl/platformio-chrootenv/package.nix b/pkgs/by-name/pl/platformio-chrootenv/package.nix
+index edec21cc2322..6e9b2710320c 100644
+--- a/pkgs/by-name/pl/platformio-chrootenv/package.nix
++++ b/pkgs/by-name/pl/platformio-chrootenv/package.nix
+@@ -17,11 +17,18 @@ let
+       xdg-user-dirs
+       ncurses
+       udev
++      # Required for esp-idf and other frameworks that manage their own
++      # Python virtual environments during the build process.
++      # See: https://github.com/NixOS/nixpkgs/issues/133185
++      cmake
++      ninja
+     ])
+     ++ (with python.pkgs; [
+       python
+       setuptools
+       pip
++      wheel
++      virtualenv
+       bottle
+     ]);
+ 
