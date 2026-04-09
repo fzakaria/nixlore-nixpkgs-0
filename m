@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/veilid: rename 'node_id' and remove old defaults
-Date: Thu, 09 Apr 2026 06:20:31 +0000
-Message-ID: <504262.merged.1775715631@nixpkgs.nixlore.dev>
-In-Reply-To: <504262@nixpkgs.nixlore.dev>
-References: <504262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ocamllex: init
+Date: Thu, 09 Apr 2026 10:21:58 +0000
+Message-ID: <504295.c4213398496@nixpkgs.nixlore.dev>
+In-Reply-To: <504295@nixpkgs.nixlore.dev>
+References: <504295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504262
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504295#issuecomment-4213398496
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f885e2a9cf3408c2a10f2b115c1f6d9d853a8331.
+> @leungbk, are you happy to be maintainer for this? This would be helpful because if/when this package auto-updates or has issues, it's useful to have someone who has some context on the package.
+
+OK, I have added myself as a maintainer.
