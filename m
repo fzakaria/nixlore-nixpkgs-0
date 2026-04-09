@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] route-graph: 0.3.0 -> 0.4.0
-Date: Thu, 09 Apr 2026 08:00:40 +0000
-Message-ID: <508240.c4212581334@nixpkgs.nixlore.dev>
-In-Reply-To: <508240@nixpkgs.nixlore.dev>
-References: <508240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbytes: 0.1.3 -> 0.1.4
+Date: Thu, 09 Apr 2026 08:04:50 +0000
+Message-ID: <508241.c4212604113@nixpkgs.nixlore.dev>
+In-Reply-To: <508241@nixpkgs.nixlore.dev>
+References: <508241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508240#issuecomment-4212581334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508241#issuecomment-4212604113
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 508240`
-Commit: `49cca1a3df3d068da374c676f39e53b54b0fc8ec`
+Command: `nixpkgs-review pr 508241`
+Commit: `b9df05e43525a8279a02f9c47559ab94ed92f530`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- route-graph
-- route-graph.dist
+- nbytes
