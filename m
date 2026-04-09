@@ -1,56 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mypy-boto3-*: updates
-Date: Thu, 09 Apr 2026 07:10:47 +0000
-Message-ID: <508204.c4212224277@nixpkgs.nixlore.dev>
-In-Reply-To: <508204@nixpkgs.nixlore.dev>
-References: <508204@nixpkgs.nixlore.dev>
+Subject: OpenClaw < 2026.3.31 - Unsafe Request Body Replay via fetchWithSsrFGuard Cross-Origin Redirects
+Date: Thu, 09 Apr 2026 07:14:15 +0000
+Message-ID: <508208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508204#issuecomment-4212224277
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508208
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-40037](https://nvd.nist.gov/vuln/detail/CVE-2026-40037)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1015)
+- affected package maintainers: cc @mkg20001, @chrisportela
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Description
 
-Command: `nixpkgs-review pr 508204`
-Commit: `e8c59f09c07208d3267e478a74c901f6038e52d1`
+OpenClaw before 2026.3.31 (patched in 2026.4.8) contains a request body replay vulnerability in fetchWithSsrFGuard that allows unsafe request bodies to be resent across cross-origin redirects. Attackers can exploit this by triggering redirects to exfiltrate sensitive request data or headers to unintended origins.
+
+## References
+
+- [GitHub Security Advisory (GHSA-qx8j-g322-qj6m)](https://github.com/openclaw/openclaw/security/advisories/GHSA-qx8j-g322-qj6m) (`third-party-advisory`)
+- [Patch Commit](https://github.com/openclaw/openclaw/commit/d7c3210cd6f5fdfdc1beff4c9541673e814354d5) (`patch`)
+
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `openclaw` (2026.4.2@nixos-unstable)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-backup
-- python313Packages.mypy-boto3-backup.dist
-- python313Packages.mypy-boto3-drs
-- python313Packages.mypy-boto3-drs.dist
-- python313Packages.mypy-boto3-ecr
-- python313Packages.mypy-boto3-ecr.dist
-- python313Packages.mypy-boto3-ivs-realtime
-- python313Packages.mypy-boto3-ivs-realtime.dist
-- python313Packages.mypy-boto3-medialive
-- python313Packages.mypy-boto3-medialive.dist
-- python313Packages.mypy-boto3-outposts
-- python313Packages.mypy-boto3-outposts.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-backup
-- python314Packages.mypy-boto3-backup.dist
-- python314Packages.mypy-boto3-drs
-- python314Packages.mypy-boto3-drs.dist
-- python314Packages.mypy-boto3-ecr
-- python314Packages.mypy-boto3-ecr.dist
-- python314Packages.mypy-boto3-ivs-realtime
-- python314Packages.mypy-boto3-ivs-realtime.dist
-- python314Packages.mypy-boto3-medialive
-- python314Packages.mypy-boto3-medialive.dist
-- python314Packages.mypy-boto3-outposts
-- python314Packages.mypy-boto3-outposts.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/508208
