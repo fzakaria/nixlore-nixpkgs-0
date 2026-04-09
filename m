@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 0.34.3 -> 0.35.0
-Date: Thu, 09 Apr 2026 10:53:24 +0000
-Message-ID: <508277.r4081676244@nixpkgs.nixlore.dev>
-In-Reply-To: <508277@nixpkgs.nixlore.dev>
-References: <508277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-functional-tests: move env variables into env for structuredAttrs
+Date: Thu, 09 Apr 2026 10:57:08 +0000
+Message-ID: <508281.r4081695828@nixpkgs.nixlore.dev>
+In-Reply-To: <508281@nixpkgs.nixlore.dev>
+References: <508281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508277#pullrequestreview-4081676244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508281#pullrequestreview-4081695828
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+This makes sense. I think the json.sh is caused by util-linux regression that @K900 worked around in https://github.com/NixOS/nixpkgs/commit/64d65a80f2c844edb3b22277c6ebe2a33c5cdf6d on staging-next.
+
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
