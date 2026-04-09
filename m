@@ -1,8 +1,8 @@
 From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proton-vpn-cli: 0.1.9 -> 1.0.0, python3Packages.proton-vpn-api-core: 4.18.0 -> 4.19.1
-Date: Thu, 09 Apr 2026 13:26:35 +0000
-Message-ID: <508316.closed.1775741195@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 13:26:38 +0000
+Message-ID: <508316.reopened.1775741198@nixpkgs.nixlore.dev>
 In-Reply-To: <508316@nixpkgs.nixlore.dev>
 References: <508316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
