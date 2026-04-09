@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: Fix CMake config for static build
-Date: Thu, 09 Apr 2026 16:09:35 +0000
-Message-ID: <507822.merged.1775750975@nixpkgs.nixlore.dev>
-In-Reply-To: <507822@nixpkgs.nixlore.dev>
-References: <507822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip3: Fix static build
+Date: Thu, 09 Apr 2026 16:17:20 +0000
+Message-ID: <507818.closed.1775751440@nixpkgs.nixlore.dev>
+In-Reply-To: <507818@nixpkgs.nixlore.dev>
+References: <507818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507822
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507818
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96dc3ba1573dbdb4a69090305cc23abf0ee3b992.
+Closed without merging.
