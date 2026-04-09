@@ -1,66 +1,67 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] avogadro2: 1.103.0 -> 2.0.0
-Date: Thu, 09 Apr 2026 12:50:35 +0000
-Message-ID: <508318.patch.b52cdd730f61@nixpkgs.nixlore.dev>
-In-Reply-To: <508318@nixpkgs.nixlore.dev>
-References: <508318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-vpn-cli: 0.1.9 -> 1.0.0, python3Packages.proton-vpn-api-core: 4.18.0 -> 4.19.1
+Date: Thu, 09 Apr 2026 12:51:16 +0000
+Message-ID: <508316.c4214350974@nixpkgs.nixlore.dev>
+In-Reply-To: <508316@nixpkgs.nixlore.dev>
+References: <508316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508318/commits/b52cdd730f61f322c91634bf54882a413bb692f8
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508316#issuecomment-4214350974
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/avogadro2/default.nix   | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
-index 26778014e84f..4ec271a6fe3a 100644
---- a/pkgs/applications/science/chemistry/avogadro2/default.nix
-+++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
-@@ -12,29 +12,29 @@
-   mesa,
- }:
- 
--let
--  avogadroI18N = fetchFromGitHub {
--    owner = "OpenChemistry";
--    repo = "avogadro-i18n";
--    tag = "1.103.0";
--    hash = "sha256-gdr0Ed0UWjQB0LQq+6RvlAb8ZNFQAjV9mrgFLePG+CM=";
--  };
--
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "avogadro2";
--  version = "1.103.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenChemistry";
-     repo = "avogadroapp";
-     rev = finalAttrs.version;
--    hash = "sha256-nmvK3R966Xv2Xs5wXDh/8itIZLIRqbXHFe8dffFiI+s=";
-+    hash = "sha256-+/NZwLRrbrfrQqxLqgiqZk6324BGoN+qRfOq7G+UIBE=";
-   };
- 
--  postUnpack = ''
--    cp -r ${avogadroI18N} avogadro-i18n
--  '';
-+  postUnpack =
-+    let
-+      avogadroI18N = fetchFromGitHub {
-+        owner = "OpenChemistry";
-+        repo = "avogadro-i18n";
-+        tag = finalAttrs.version;
-+        hash = "sha256-5eiOFJ5tbS+HFbnLbc6sjk62BvXDMQYpPsB4xFpVWXM=";
-+      };
-+    in
-+    ''
-+      cp -r ${avogadroI18N} avogadro-i18n
-+    '';
- 
-   nativeBuildInputs = [
-     cmake
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508316`
+Commit: [`e35dd95074b658b2bd300365f03e4de355b6ed99`](https://github.com/NixOS/nixpkgs/commit/e35dd95074b658b2bd300365f03e4de355b6ed99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e35dd95074b658b2bd300365f03e4de355b6ed99..pull/508316/head))
+Merge: [`be4a9e721f1be1bf13833766d9e4cda2050adbe9`](https://github.com/NixOS/nixpkgs/commit/be4a9e721f1be1bf13833766d9e4cda2050adbe9)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24190875367
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- proton-vpn
+- proton-vpn-cli
+- proton-vpn-cli.dist
+- proton-vpn.dist
+- python313Packages.proton-vpn-api-core
+- python313Packages.proton-vpn-api-core.dist
+- python313Packages.proton-vpn-daemon
+- python313Packages.proton-vpn-daemon.dist
+- python314Packages.proton-vpn-api-core
+- python314Packages.proton-vpn-api-core.dist
+- python314Packages.proton-vpn-daemon
+- python314Packages.proton-vpn-daemon.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- proton-vpn
+- proton-vpn-cli
+- proton-vpn-cli.dist
+- proton-vpn.dist
+- python313Packages.proton-vpn-api-core
+- python313Packages.proton-vpn-api-core.dist
+- python313Packages.proton-vpn-daemon
+- python313Packages.proton-vpn-daemon.dist
+- python314Packages.proton-vpn-api-core
+- python314Packages.proton-vpn-api-core.dist
+- python314Packages.proton-vpn-daemon
+- python314Packages.proton-vpn-daemon.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
