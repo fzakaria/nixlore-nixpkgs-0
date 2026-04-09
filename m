@@ -1,116 +1,110 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] vimPlugins.rainbow-delimiters-nvim: move back to generated.nix
-Date: Thu, 09 Apr 2026 13:00:54 +0000
-Message-ID: <508321.patch.18e85dca8b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] vimPlugins.sonarlint-nvim: move back to generated.nix
+Date: Thu, 09 Apr 2026 13:00:55 +0000
+Message-ID: <508321.patch.653e37788f36@nixpkgs.nixlore.dev>
 In-Reply-To: <508321@nixpkgs.nixlore.dev>
 References: <508321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/18e85dca8b49bbcc55565cb763f7f6b5a82d61d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/653e37788f360fa76bdbe87e65650a0e60c6db68
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/generated.nix         | 12 +++++++
- .../rainbow-delimiters-nvim/default.nix       | 33 -------------------
- .../editors/vim/plugins/overrides.nix         |  9 +++++
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++
+ .../non-generated/sonarlint-nvim/default.nix  | 28 -------------------
+ .../editors/vim/plugins/overrides.nix         |  8 ++++++
  .../editors/vim/plugins/vim-plugin-names      |  1 +
- 4 files changed, 22 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
+ 4 files changed, 21 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 8ea24bcace40..48bfe3bb0132 100644
+index 48bfe3bb0132..e76b26804d18 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -13910,6 +13910,18 @@ final: prev: {
+@@ -14821,6 +14821,18 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  rainbow-delimiters-nvim = buildVimPlugin {
-+    pname = "rainbow-delimiters.nvim";
-+    version = "0.12.0-unstable-2026-04-06";
++  sonarlint-nvim = buildVimPlugin {
++    pname = "sonarlint.nvim";
++    version = "0-unstable-2026-01-19";
 +    src = fetchgit {
-+      url = "https://gitlab.com/HiPhish/rainbow-delimiters.nvim";
-+      rev = "aab6caaffd79b8def22ec4320a5344f7c42f58d2";
-+      hash = "sha256-aQM0Ay5GZZwcTnZ2PV4iucyBmoik98EAeIPIIJSxuYk=";
++      url = "https://gitlab.com/schrieveslaach/sonarlint.nvim";
++      rev = "acd09b78969ddc965a7ddf59abb9d9eec5ecd94f";
++      hash = "sha256-71emILbp291AZmh9Rc0S92mbkcZ88zjCvPTaumEM7Qg=";
 +    };
-+    meta.homepage = "https://gitlab.com/HiPhish/rainbow-delimiters.nvim";
++    meta.homepage = "https://gitlab.com/schrieveslaach/sonarlint.nvim";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   rainbow_csv = buildVimPlugin {
-     pname = "rainbow_csv";
-     version = "4.3.0-unstable-2024-07-05";
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
+   sonarqube-nvim = buildVimPlugin {
+     pname = "sonarqube.nvim";
+     version = "0-unstable-2025-06-24";
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
 deleted file mode 100644
-index 436518afa33c..000000000000
---- a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
+index b38fd053f059..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,28 +0,0 @@
 -{
 -  lib,
 -  vimUtils,
 -  fetchFromGitLab,
 -  nix-update-script,
 -}:
--vimUtils.buildVimPlugin rec {
--  pname = "rainbow-delimiters.nvim";
--  version = "0.12.0";
+-vimUtils.buildVimPlugin {
+-  pname = "sonarlint.nvim";
+-  version = "0-unstable-2026-01-19";
 -
 -  src = fetchFromGitLab {
--    owner = "HiPhish";
--    repo = "rainbow-delimiters.nvim";
--    tag = "v${version}";
--    hash = "sha256-q4cBvF8d5h+BM1LTm5aq02OBVmwSUb9rC1smHlxbRzg=";
+-    owner = "schrieveslaach";
+-    repo = "sonarlint.nvim";
+-    rev = "acd09b78969ddc965a7ddf59abb9d9eec5ecd94f";
+-    hash = "sha256-71emILbp291AZmh9Rc0S92mbkcZ88zjCvPTaumEM7Qg=";
 -  };
 -
--  nvimSkipModules = [
--    # rainbow-delimiters.types.lua
--    "rainbow-delimiters.types"
--    # Test that requires an unpackaged dependency
--    "rainbow-delimiters._test.highlight"
--  ];
--
--  passthru.updateScript = nix-update-script { };
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
+-  };
 -
 -  meta = {
--    description = "Rainbow delimiters for Neovim with Tree-sitter";
--    homepage = "https://gitlab.com/HiPhish/rainbow-delimiters.nvim";
+-    homepage = "https://gitlab.com/schrieveslaach/sonarlint.nvim";
+-    description = "Extensions for the built-in Language Server Protocol support in Neovim for sonarlint-language-server";
 -    license = lib.licenses.gpl3;
--    platforms = lib.platforms.all;
+-    maintainers = [ lib.maintainers.sinics ];
 -  };
 -}
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a70b5a657271..bb02ee75cad2 100644
+index bb02ee75cad2..552ef22b39de 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3179,6 +3179,15 @@ assertNoAdditions {
+@@ -3387,6 +3387,14 @@ assertNoAdditions {
      ];
    };
  
-+  rainbow-delimiters-nvim = super.rainbow-delimiters-nvim.overrideAttrs {
-+    nvimSkipModules = [
-+      # rainbow-delimiters.types.lua
-+      "rainbow-delimiters.types"
-+      # Test that requires an unpackaged dependency
-+      "rainbow-delimiters._test.highlight"
-+    ];
-+  };
++  sonarlint-nvim = super.sonarlint-nvim.overrideAttrs (old: {
++    meta = old.meta // {
++      maintainers = old.meta.maintainers or [ ] ++ [
++        lib.maintainers.sinics
++      ];
++    };
++  });
 +
-   range-highlight-nvim = super.range-highlight-nvim.overrideAttrs {
-     dependencies = [ self.cmd-parser-nvim ];
-   };
+   spaceman-nvim = super.spaceman-nvim.overrideAttrs {
+     # Optional telescope integration
+     nvimSkipModules = "spaceman.adapters.telescope";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 047366ed2de2..173fa9445e4a 100644
+index 173fa9445e4a..a2ccfc26801e 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1069,6 +1069,7 @@ https://github.com/stefandtw/quickfix-reflector.vim/,,
- https://github.com/dannyob/quickfixstatus/,,
- https://github.com/jbyuki/quickmath.nvim/,HEAD,
- https://github.com/luochen1990/rainbow/,,
-+https://gitlab.com/HiPhish/rainbow-delimiters.nvim,HEAD,
- https://github.com/mechatroner/rainbow_csv/,HEAD,
- https://github.com/kien/rainbow_parentheses.vim/,,
- https://github.com/vim-scripts/random.vim/,,
+@@ -1139,6 +1139,7 @@ https://github.com/leath-dub/snipe.nvim/,HEAD,
+ https://github.com/norcalli/snippets.nvim/,,
+ https://github.com/craftzdog/solarized-osaka.nvim/,HEAD,
+ https://github.com/shaunsingh/solarized.nvim/,HEAD,
++https://gitlab.com/schrieveslaach/sonarlint.nvim,HEAD,
+ https://github.com/iamkarasik/sonarqube.nvim/,HEAD,
+ https://github.com/sainnhe/sonokai/,,
+ https://github.com/sQVe/sort.nvim/,HEAD,
