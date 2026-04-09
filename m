@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck-cli: 2.0.9 -> 2.0.10
-Date: Thu, 09 Apr 2026 21:13:14 +0000
-Message-ID: <508265.r4085455894@nixpkgs.nixlore.dev>
-In-Reply-To: <508265@nixpkgs.nixlore.dev>
-References: <508265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.3.15 -> 0.3.16
+Date: Thu, 09 Apr 2026 21:13:48 +0000
+Message-ID: <508329.merged.1775769228@nixpkgs.nixlore.dev>
+In-Reply-To: <508329@nixpkgs.nixlore.dev>
+References: <508329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508265#pullrequestreview-4085455894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508329
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 97836afca64a9481f468924155f30390bbecd337.
