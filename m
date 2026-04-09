@@ -1,26 +1,51 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.1.12 -> 3.6.6
-Date: Thu, 09 Apr 2026 15:11:53 +0000
-Message-ID: <508116.rc3058813774@nixpkgs.nixlore.dev>
-In-Reply-To: <508116.patch.ca0fd1f2e120@nixpkgs.nixlore.dev>
-References: <508116@nixpkgs.nixlore.dev> <508116.patch.ca0fd1f2e120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.23.3 -> 0.25.4
+Date: Thu, 09 Apr 2026 15:16:34 +0000
+Message-ID: <508341.c4215357000@nixpkgs.nixlore.dev>
+In-Reply-To: <508341@nixpkgs.nixlore.dev>
+References: <508341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508116#discussion_r3058813774
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508341#issuecomment-4215357000
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix b/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
-> @@ -54,10 +54,7 @@ stdenv.mkDerivation rec {
->      substituteInPlace application/src/main/java/nl/jixxed/eliteodysseymaterials/FXApplication.java \
->        --replace-fail 'versionPopup();' ""
->  
-> -    for f in build.gradle */build.gradle; do
-> -      substituteInPlace $f \
-> -        --replace-fail 'vendor = JvmVendorSpec.AZUL' ""
-> -    done
-> +    substituteAllInPlace build.gradle bootstrap/build.gradle application/build.gradle --replace-fail 'vendor = JvmVendorSpec.AZUL' ""
+## `nixpkgs-review` result
 
-`substituteAllInPlace` is for [`@varName@` substitution](https://nixos.org/manual/nixpkgs/unstable/#fun-substituteAll), we still need `substituteInPlace` here (it **does** replace all occurences)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508341`
+Commit: [`84c818e4f0436de3119f00f29f5bb7afab7020bd`](https://github.com/NixOS/nixpkgs/commit/84c818e4f0436de3119f00f29f5bb7afab7020bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84c818e4f0436de3119f00f29f5bb7afab7020bd..pull/508341/head))
+Merge: [`69317ba25dd63a41547af9748cbc92eb2eec4a57`](https://github.com/NixOS/nixpkgs/commit/69317ba25dd63a41547af9748cbc92eb2eec4a57)
+
+Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/24196698464
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- agent-browser
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- agent-browser
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- agent-browser
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- agent-browser
