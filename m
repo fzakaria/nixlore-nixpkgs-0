@@ -1,17 +1,27 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imnodes: unstable-2024-03-12 -> unstable-2025-06-25
-Date: Thu, 09 Apr 2026 08:31:48 +0000
-Message-ID: <505138.c4212758294@nixpkgs.nixlore.dev>
-In-Reply-To: <505138@nixpkgs.nixlore.dev>
-References: <505138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qgis: 3.44.7 -> 4.0.0
+Date: Thu, 09 Apr 2026 08:34:10 +0000
+Message-ID: <505253.rc3056505723@nixpkgs.nixlore.dev>
+In-Reply-To: <505253.rc3028049624@nixpkgs.nixlore.dev>
+References: <505253@nixpkgs.nixlore.dev> <505253.rc3028049624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505138#issuecomment-4212758294
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505253#discussion_r3056505723
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, agreed. I just wanted to look over things again to make sure I haven't missed anything
+> diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+> @@ -201,67 +209,140 @@ mkDerivation rec {
+> [...]
+> +              local qgis_libs=(core gui analysis 3d native app python)
+> +              for lib in "''${qgis_libs[@]}"; do
+> +                install_name_tool \
+> +                  -change "$out/lib/libqgis_$lib.${version}.dylib" \
+> +                          "$FRAMEWORKS/libqgis_$lib.${version}.dylib" \
+> +                  "$f" 2>/dev/null || true
+> +              done
+> +
 
-and thanks for going after the imgui fix :)
+@willcohen , thank you very much for patch. Applied now.
