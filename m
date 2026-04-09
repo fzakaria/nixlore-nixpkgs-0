@@ -1,28 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.10 -> 1.12.14
-Date: Thu, 09 Apr 2026 15:32:26 +0000
-Message-ID: <504814.c4215461634@nixpkgs.nixlore.dev>
-In-Reply-To: <504814@nixpkgs.nixlore.dev>
-References: <504814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xgrammar: 0.1.31 -> 0.1.33
+Date: Thu, 09 Apr 2026 15:33:10 +0000
+Message-ID: <504820.c4215466862@nixpkgs.nixlore.dev>
+In-Reply-To: <504820@nixpkgs.nixlore.dev>
+References: <504820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504814#issuecomment-4215461634
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504820#issuecomment-4215466862
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504814`
-Commit: `5d7966d3d48c6dd90a3ff78c7f997836b3337fe3`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
+@LeSuisse: maybe you should just merge similar changes yourself? (non-controversial security fixes)  After, say, a week of noone raising objections?  You [do seem](https://github.com/NixOS/nixpkgs-committers/blob/main/members/LeSuisse) to have the ability.
