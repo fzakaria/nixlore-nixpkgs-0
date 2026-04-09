@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: build with nvshmem support
-Date: Thu, 09 Apr 2026 10:34:50 +0000
-Message-ID: <508278.r4081567054@nixpkgs.nixlore.dev>
-In-Reply-To: <508278@nixpkgs.nixlore.dev>
-References: <508278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] zammad: 7.0.0 -> 7.0.1
+Date: Thu, 09 Apr 2026 10:34:53 +0000
+Message-ID: <508275.merged.1775730893@nixpkgs.nixlore.dev>
+In-Reply-To: <508275@nixpkgs.nixlore.dev>
+References: <508275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508278#pullrequestreview-4081567054
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508275
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 586 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into release-25.11 as 0d5a853f7004a5fc57b61a97ccb02832f8e7ed9d.
