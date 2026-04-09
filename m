@@ -1,13 +1,13 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] expect: force C standard to gnu17 for all compilers
-Date: Thu, 09 Apr 2026 17:16:53 +0000
-Message-ID: <508298.rc3059513830@nixpkgs.nixlore.dev>
-In-Reply-To: <508298.patch.f91d7d8520a5@nixpkgs.nixlore.dev>
-References: <508298@nixpkgs.nixlore.dev> <508298.patch.f91d7d8520a5@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 17:19:22 +0000
+Message-ID: <508298.rc3059526817@nixpkgs.nixlore.dev>
+In-Reply-To: <508298.rc3059513830@nixpkgs.nixlore.dev>
+References: <508298@nixpkgs.nixlore.dev> <508298.rc3059513830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298#discussion_r3059513830
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298#discussion_r3059526817
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Needed to avoid errors when building with GCC 15.
 > +      + lib.optionalString stdenv.cc.isGNU " -Wno-error=incompatible-pointer-types";
 
-Before, `--std` is being passed second, but with this patch it's being passed first. I think that difference is causing the Linux mass rebuild and probably they wouldn't be happening if you swapped the order.
+I’ll push an update with a fix later today. When I ran `nixpkgs-review`, it was nowhere near as many as what this got tagged. I’ll swap the order to eliminate the Linux rebuilds.
