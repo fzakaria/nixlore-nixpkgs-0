@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-scq30: 2.5.1 -> 2.6.2
-Date: Thu, 09 Apr 2026 21:24:19 +0000
-Message-ID: <508441.patch.6413987880e1@nixpkgs.nixlore.dev>
-In-Reply-To: <508441@nixpkgs.nixlore.dev>
-References: <508441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freac: add VZstless as maintainer
+Date: Thu, 09 Apr 2026 21:25:01 +0000
+Message-ID: <508159.c4217623091@nixpkgs.nixlore.dev>
+In-Reply-To: <508159@nixpkgs.nixlore.dev>
+References: <508159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508441/commits/6413987880e16da45934fe75d2e418e23010640e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508159#issuecomment-4217623091
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-scq30/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
-index c7534d1914a1..f420e38703e0 100644
---- a/pkgs/by-name/op/open-scq30/package.nix
-+++ b/pkgs/by-name/op/open-scq30/package.nix
-@@ -26,13 +26,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "open-scq30";
--  version = "2.5.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "Oppzippy";
-     repo = "OpenSCQ30";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XBK7KxuksQoYZs/uVkh6+8S20G05W9ftK9pviUFNJ8s=";
-+    hash = "sha256-4K/3kulUbUa21YbWh1nYXeeHAIVD/FX8VtWArpij0JQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxi
-   ];
- 
--  cargoHash = "sha256-P4r1MoFCkG80X0dJ1MpmjgedcpQ/HDTC3XikNUDKRaQ=";
-+  cargoHash = "sha256-1Ccbi/21jTyTPt9WqhnwpBFuD0f90PabwyVRwZI1l0k=";
- 
-   env.INSTALL_PREFIX = placeholder "out";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508159`
+Commit: [`cf7ad36410ab9bba1442037659508e1fdaf5336c`](https://github.com/NixOS/nixpkgs/commit/cf7ad36410ab9bba1442037659508e1fdaf5336c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf7ad36410ab9bba1442037659508e1fdaf5336c..pull/508159/head))
+Merge: [`62aa339a421ce84b7cc8ecffe572726b2d225a07`](https://github.com/NixOS/nixpkgs/commit/62aa339a421ce84b7cc8ecffe572726b2d225a07)
+
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/24213964544
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freac
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
