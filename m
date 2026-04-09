@@ -1,28 +1,27 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.10 -> 1.12.14
-Date: Thu, 09 Apr 2026 12:20:06 +0000
-Message-ID: <504814.c4214148305@nixpkgs.nixlore.dev>
-In-Reply-To: <504814@nixpkgs.nixlore.dev>
-References: <504814@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 12:20:56 +0000
+Message-ID: <504814.rc3057747846@nixpkgs.nixlore.dev>
+In-Reply-To: <504814.patch.5d7966d3d48c@nixpkgs.nixlore.dev>
+References: <504814@nixpkgs.nixlore.dev> <504814.patch.5d7966d3d48c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504814#issuecomment-4214148305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504814#discussion_r3057747846
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
+> @@ -1,74 +1,54 @@
+> [...]
+> +
+> +    mkdir -p "$out"
+> +    mv "index."{node,js} "$out"
+> +
+>      runHook postInstall
+>    '';
+>  
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 504814`
-Commit: `633506a05a1b4f504c7ab808a9ff208d255da9f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
+I tested with `doCheck = true;` and it worked fine, why disable tests here?
