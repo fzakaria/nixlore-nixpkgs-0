@@ -1,51 +1,48 @@
-From: "sector1209" <sector1209@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
-Date: Thu, 09 Apr 2026 15:36:10 +0000
-Message-ID: <508301.c4215486738@nixpkgs.nixlore.dev>
-In-Reply-To: <508301@nixpkgs.nixlore.dev>
-References: <508301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages: preserve meta attrs in override
+Date: Thu, 09 Apr 2026 15:36:58 +0000
+Message-ID: <508347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4215486738
-X-GitHub-Login: sector1209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508347
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me this was the minimal configuration, taking anything out broke it:
-```nix
-{
-  lib,
-  pkgs,
-  ...
-}:
+Discovered in https://github.com/nix-community/nixvim/pull/4196
 
-  services.beszel.agent = {
-    environment = {
-      GPU_COLLECTOR = "intel_gpu_top";
-    };
-    extraPath = [
-      # Not needed if using services.xserver.videoDrivers
-      pkgs.intel-gpu-tools
-    ];
-  };
+## Things done
 
-  systemd.services.beszel-agent.serviceConfig = {
-    AmbientCapabilities = [ "CAP_PERFMON" ];
-    PrivateUsers = lib.mkForce false;
-    PrivateDevices = lib.mkForce false;
-    SystemCallFilter = lib.mkForce [
-      "@system-service"
-      "perf_event_open"
-    ];
-  };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-}
-```
-I should note I'm running this inside a privileged Proxmox LXC container, although I don't think that should change things.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-As for Intel's requirements, in my (very limited) understanding, `intel_gpu_top` calls the `perf_events` kernel tool to get its data (which I guess other tools don't?). To do this as an [unprivileged user](https://www.kernel.org/doc/html/latest/admin-guide/perf-security.html#perf-events-access-control) on systems with `kernel.perf_event_paranoid <= 2` (I think 2 is a common default) the systemd service needs the `CAP_PERFMON` ambient capability and the `perf_event_open` system call filter. `NoNewPrivilages=false` is needed to pass `CAP_PERFMON` to the child process (which I guess is running `intel_gpu_top`?).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Apologies if this is obvious and I'm over-explaining, a lot of this is new to me and I'm trying to wrap my head around it!
-
-EDIT: Removed `NoNewPrivilages = false` as unnecessary.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508347
+base-commit: 006d5b41484b2a8c8259a13c34048ad030a49500
