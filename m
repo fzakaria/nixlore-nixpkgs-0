@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.36.4 -> 0.37.0
-Date: Thu, 09 Apr 2026 21:58:41 +0000
-Message-ID: <508453.patch.c82b5546d25f@nixpkgs.nixlore.dev>
-In-Reply-To: <508453@nixpkgs.nixlore.dev>
-References: <508453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.19 -> 0.4.21
+Date: Thu, 09 Apr 2026 22:00:05 +0000
+Message-ID: <508399.c4217875672@nixpkgs.nixlore.dev>
+In-Reply-To: <508399@nixpkgs.nixlore.dev>
+References: <508399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508453/commits/c82b5546d25f81ab75369aa1a674c3a409b37c05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508399#issuecomment-4217875672
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tanka/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#508399](https://github.com/NixOS/nixpkgs/pull/508399)
 
-diff --git a/pkgs/by-name/ta/tanka/package.nix b/pkgs/by-name/ta/tanka/package.nix
-index 6bfcd6120daa..aa05ebcd9bee 100644
---- a/pkgs/by-name/ta/tanka/package.nix
-+++ b/pkgs/by-name/ta/tanka/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tanka";
--  version = "0.36.4";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tanka";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-t40sGSXKb7Q0WvMl4D7J59FurbkGRX8PHA34WM2Hnwk=";
-+    sha256 = "sha256-HhDwnpP6xM2i0fCOymDZeUQjrn5l+/UcWKYENIl2n7I=";
-   };
- 
--  vendorHash = "sha256-4Ojuu4Jv++yh/wbJATdd/uozFb9gDVv3nD64Iy5EjQQ=";
-+  vendorHash = "sha256-z877U8bnCKED7mOqF8X8VyNzGUULuWCopyHd7aFinxQ=";
- 
-   doCheck = false;
-   # Required for versions >= 0.28 as they introduce a gowork.sum file. This is only used for tests so we can safely disable GOWORK
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508399`
+Commit: [`aab7dd7a6853fddec9d9e3bc13f099df30343063`](https://github.com/NixOS/nixpkgs/commit/aab7dd7a6853fddec9d9e3bc13f099df30343063) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aab7dd7a6853fddec9d9e3bc13f099df30343063..pull/508399/head))
+Merge: [`67047f41d67f82906e3d53c4af57ef1f9d3ade4d`](https://github.com/NixOS/nixpkgs/commit/67047f41d67f82906e3d53c4af57ef1f9d3ade4d)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/24212016144
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
