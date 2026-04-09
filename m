@@ -1,53 +1,40 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] expect: force C standard to gnu17 for all compilers
-Date: Thu, 09 Apr 2026 11:53:54 +0000
-Message-ID: <508298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expect: force C standard to gnu17 for all compilers
+Date: Thu, 09 Apr 2026 11:53:55 +0000
+Message-ID: <508298.patch.f91d7d8520a5@nixpkgs.nixlore.dev>
+In-Reply-To: <508298@nixpkgs.nixlore.dev>
+References: <508298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508298/commits/f91d7d8520a5d2fb73f355bbbac2a94f4696513e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Autoconf 2.73 changes the default to C23, but Expect uses K&R-style function declarations, which were removed in C23.
-
-Fixes expect build failure on Darwin on staging-next https://github.com/NixOS/nixpkgs/pull/507470.
-
-* https://hydra.nixos.org/build/325903407
-* https://hydra.nixos.org/build/325903409
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Autoconf 2.73 changes the default to C23, but Expect uses K&R-style
+function declarations, which were removed in C23.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508298
-base-commit: 433e853a47f67f549449677f09aaebe51099b416
+ .../tcl-modules/by-name/ex/expect/package.nix            | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
+index 868a64cdfd3e..fcb23f407da7 100644
+--- a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
++++ b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
+@@ -51,8 +51,13 @@ tcl.mkTclDerivation rec {
+ 
+   strictDeps = true;
+ 
+-  env = lib.optionalAttrs stdenv.cc.isGNU {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -std=gnu17";
++  env = {
++    NIX_CFLAGS_COMPILE = toString (
++      # Needed to avoid errors when building with GCC 15.
++      lib.optionals stdenv.cc.isGNU [ "-Wno-error=incompatible-pointer-types" ]
++      # Autoconf 2.73 defaults to C23, but Expect uses K&R style function declarations.
++      ++ [ "-std=gnu17" ]
++    );
+   };
+ 
+   hardeningDisable = [ "format" ];
