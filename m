@@ -1,8 +1,8 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3-image: 3.4.0 -> 3.4.2
-Date: Thu, 09 Apr 2026 19:33:00 +0000
-Message-ID: <508393.closed.1775763180@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 19:33:02 +0000
+Message-ID: <508393.reopened.1775763182@nixpkgs.nixlore.dev>
 In-Reply-To: <508393@nixpkgs.nixlore.dev>
 References: <508393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
