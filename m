@@ -1,76 +1,129 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] simgear: darwin support
-Date: Thu, 09 Apr 2026 09:45:33 +0000
-Message-ID: <508268.patch.51261e3310e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flightgear: darwin support
+Date: Thu, 09 Apr 2026 09:45:34 +0000
+Message-ID: <508268.patch.d51714f72b47@nixpkgs.nixlore.dev>
 In-Reply-To: <508268@nixpkgs.nixlore.dev>
 References: <508268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508268/commits/51261e3310e51375970894e819f03034fc162af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508268/commits/d51714f72b47c3fa097ec0efaa223556538a3441
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simgear/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../flightgear/openscenegraph-flightgear.nix  |  5 +-
+ pkgs/by-name/fl/flightgear/package.nix        | 47 +++++++++++++------
+ 2 files changed, 36 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/si/simgear/package.nix b/pkgs/by-name/si/simgear/package.nix
-index e70558ddbea6..c7c0682e52fb 100644
---- a/pkgs/by-name/si/simgear/package.nix
-+++ b/pkgs/by-name/si/simgear/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix b/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
+index 858d1f0907d7..7cbbb965b2de 100644
+--- a/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
++++ b/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
+@@ -78,7 +78,10 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  cmakeFlags = [ "-DBUILD_OSG_APPLICATIONS=OFF" ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_OSG_APPLICATIONS" false)
++  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin (lib.cmakeFeature "OSG_WINDOWING_SYSTEM" "Cocoa");
+ 
+   meta = {
+     description = "3D graphics toolkit";
+diff --git a/pkgs/by-name/fl/flightgear/package.nix b/pkgs/by-name/fl/flightgear/package.nix
+index 8ab1960ae548..514705cf3d3a 100644
+--- a/pkgs/by-name/fl/flightgear/package.nix
++++ b/pkgs/by-name/fl/flightgear/package.nix
+@@ -20,6 +20,7 @@
    libxmu,
-   libGLU,
-   libGL,
--  boost179,
-+  boost,
+   libxt,
+   simgear,
++  xz,
    zlib,
-   libjpeg,
-   freealut,
-@@ -44,6 +44,18 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
+   boost,
+   cmake,
+@@ -72,28 +73,14 @@ stdenv.mkDerivation rec {
+     qt5.wrapQtAppsHook
+   ];
    buildInputs = [
+-    libglut
+     freealut
+-    libGLU
+-    libGL
+-    libice
+     libjpeg
+     openal
+-    openscenegraph
      plib
-+    boost
-+    zlib
-+    libjpeg
-+    freealut
+-    libsm
+-    libunwind
+-    libx11
+-    xorgproto
+-    libxext
+-    libxi
+-    libxmu
+-    libxt
+     (simgear.override { openscenegraph = openscenegraph; })
+     zlib
+     boost
+     libpng
+-    udev
+     fltk_1_3
+     apr
+     qt5.qtbase
+@@ -101,13 +88,43 @@ stdenv.mkDerivation rec {
+     glew
+     qt5.qtdeclarative
+     curl
 +    openscenegraph
-+    openal
-+    expat
-+    apr
-+    curl
 +    xz
 +  ]
 +  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     libglut
-     xorgproto
-     libx11
-@@ -55,16 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxmu
-     libGLU
-     libGL
--    boost179
--    zlib
--    libjpeg
--    freealut
--    openscenegraph
--    openal
--    expat
--    apr
--    curl
--    xz
++    libglut
++    libGLU
++    libGL
++    libice
++    libsm
++    libunwind
++    libx11
++    xorgproto
++    libxext
++    libxi
++    libxmu
++    libxt
++    udev
    ];
  
-   propagatedBuildInputs = [ c-ares ];
-@@ -73,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Simulation construction toolkit";
-     homepage = "https://wiki.flightgear.org/SimGear";
-     maintainers = with lib.maintainers; [ raskin ];
++  cmakeFlags = lib.optional stdenv.hostPlatform.isDarwin (
++    lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" "11.0"
++  );
++
+   qtWrapperArgs = [ "--set FG_ROOT ${data}/share/FlightGear" ];
+ 
+   postInstall = ''
+     # Remove redundant AppImage artifacts
+     rm -rf "$out/appdir"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # The bundle copies OSG dylib dangling symlinks
++    rm -rf "$out/FlightGear.app/Contents/Frameworks"
++    # Place app bundle where macOS expects it
++    mkdir -p "$out/Applications"
++    mv "$out/FlightGear.app" "$out/Applications/"
++    # Provide fgfs in bin/ for CLI use, pointing into the bundle
++    ln -s "$out/Applications/FlightGear.app/Contents/MacOS/FlightGear" "$out/bin/fgfs"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -118,7 +135,7 @@ stdenv.mkDerivation rec {
+       raskin
+       kirillrdy
+     ];
 -    platforms = lib.platforms.linux;
 +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     license = lib.licenses.lgpl2;
-   };
- })
+     hydraPlatforms = [ ]; # disabled from hydra because it's so big
+     license = lib.licenses.gpl2Plus;
+     mainProgram = "fgfs";
