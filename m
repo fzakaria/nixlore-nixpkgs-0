@@ -1,55 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: 1.15.0 -> 1.16.1
-Date: Thu, 09 Apr 2026 07:50:21 +0000
-Message-ID: <508238.patch.66412c7548ed@nixpkgs.nixlore.dev>
-In-Reply-To: <508238@nixpkgs.nixlore.dev>
-References: <508238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] oxidized: 0.35.0 -> 0.36.0
+Date: Thu, 09 Apr 2026 07:54:56 +0000
+Message-ID: <508239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508238/commits/66412c7548ed0e402edc321d0302edf37434bd9d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #505571.
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index fe06be4bb593..b7d475e5da1d 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -14,12 +14,12 @@
- }:
- buildGo126Module (finalAttrs: {
-   pname = "qui";
--  version = "1.15.0";
-+  version = "1.16.1";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "qui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TdZNccViu+YArjziohnAHJ5js97iMD8qA5iGUPBbwDU=";
-+    hash = "sha256-yqk5qOSXXL710VjwLlIdnHcp6TGqiN1G7r+g2jLrcdk=";
-   };
- 
-   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-@@ -44,7 +44,7 @@ buildGo126Module (finalAttrs: {
-         ;
-       pnpm = pnpm_9;
-       fetcherVersion = 3;
--      hash = "sha256-9ZPtkxRWzYm9SIYj/ncaKXo/xkyAamdcdFwvfbseb20=";
-+      hash = "sha256-CgkIKLlckf5fhvZuBrTr+fI7CDyvuXQoqfyC2jQ3dnk=";
-     };
- 
-     postBuild = ''
-@@ -56,7 +56,7 @@ buildGo126Module (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-eex2smQRfArp1+aWNh+yBV4AtHNSEEPRsyZVkDDOt5w=";
-+  vendorHash = "sha256-FJWJgvX5SDp70kPaZAnTWzcKKrLOjkAVf6OFTBmyLos=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.qui-web}/* web/dist
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508239
+base-commit: c3c25cbe51e14132b9f825e2a82e64c75ad204b0
