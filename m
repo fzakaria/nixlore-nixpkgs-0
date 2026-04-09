@@ -1,162 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-functional-tests: nix fmt
-Date: Thu, 09 Apr 2026 10:44:09 +0000
-Message-ID: <508281.patch.d691a9929e18@nixpkgs.nixlore.dev>
-In-Reply-To: <508281@nixpkgs.nixlore.dev>
-References: <508281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] miniserve: 0.33.0 -> 0.35.0
+Date: Thu, 09 Apr 2026 10:44:10 +0000
+Message-ID: <508282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508281/commits/d691a9929e1810e30d9a350c76433830d227d63d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix/modular/tests/functional/package.nix  | 133 +++++++++---------
- 1 file changed, 65 insertions(+), 68 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #508175.
 
-diff --git a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
-index 67de37a05de1..e1afd7fa0133 100644
---- a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
-+++ b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
-@@ -28,74 +28,71 @@
-   test-daemon ? null,
- }:
- 
--mkMesonDerivation (
--  finalAttrs:
--  {
--    inherit pname version;
--
--    workDir = ./.;
--
--    nativeBuildInputs = [
--      meson
--      ninja
--      pkg-config
--
--      jq
--      git
--      mercurial
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      # For various sandboxing tests that needs a statically-linked shell,
--      # etc.
--      busybox-sandbox-shell
--      # For Overlay FS tests need `mount`, `umount`, and `unshare`.
--      # For `script` command (ensuring a TTY)
--      # TODO use `unixtools` to be precise over which executables instead?
--      util-linux
--    ]
--    ++ [
--      nix-cli
--    ];
--
--    buildInputs = [
--      nix-store
--      nix-expr
--    ];
--
--    env = lib.optionalAttrs (test-daemon != null) {
--      NIX_DAEMON_PACKAGE = test-daemon;
--      _NIX_TEST_CLIENT_VERSION = nix-cli.version;
--    };
--
--    preConfigure =
--      # TEMP hack for Meson before make is gone, where
--      # `src/nix-functional-tests` is during the transition a symlink and
--      # not the actual directory directory.
--      ''
--        cd $(readlink -e $PWD)
--        echo $PWD | grep tests/functional
--      '';
--
--    # `toml11` upgrade causes these to fail in 2.32+: https://github.com/NixOS/nixpkgs/pull/442682
--    # Remove when that PR lands in master.
--    ${if lib.versionAtLeast (lib.versions.majorMinor version) "2.32" then "preCheck" else null} =
--      lib.optionalString (lib.versionOlder toml11.version "4.0") ''
--        rm -f ../lang/eval-fail-fromTOML-{over,under}flow*
--      '';
--
--    mesonCheckFlags = [
--      "--print-errorlogs"
--    ];
--
--    doCheck = true;
--
--    installPhase = ''
--      mkdir $out
-+mkMesonDerivation (finalAttrs: {
-+  inherit pname version;
-+
-+  workDir = ./.;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+
-+    jq
-+    git
-+    mercurial
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # For various sandboxing tests that needs a statically-linked shell,
-+    # etc.
-+    busybox-sandbox-shell
-+    # For Overlay FS tests need `mount`, `umount`, and `unshare`.
-+    # For `script` command (ensuring a TTY)
-+    # TODO use `unixtools` to be precise over which executables instead?
-+    util-linux
-+  ]
-+  ++ [
-+    nix-cli
-+  ];
-+
-+  buildInputs = [
-+    nix-store
-+    nix-expr
-+  ];
-+
-+  env = lib.optionalAttrs (test-daemon != null) {
-+    NIX_DAEMON_PACKAGE = test-daemon;
-+    _NIX_TEST_CLIENT_VERSION = nix-cli.version;
-+  };
-+
-+  preConfigure =
-+    # TEMP hack for Meson before make is gone, where
-+    # `src/nix-functional-tests` is during the transition a symlink and
-+    # not the actual directory directory.
-+    ''
-+      cd $(readlink -e $PWD)
-+      echo $PWD | grep tests/functional
-     '';
- 
--    meta = {
--      platforms = lib.platforms.unix;
--    };
-+  # `toml11` upgrade causes these to fail in 2.32+: https://github.com/NixOS/nixpkgs/pull/442682
-+  # Remove when that PR lands in master.
-+  ${if lib.versionAtLeast (lib.versions.majorMinor version) "2.32" then "preCheck" else null} =
-+    lib.optionalString (lib.versionOlder toml11.version "4.0") ''
-+      rm -f ../lang/eval-fail-fromTOML-{over,under}flow*
-+    '';
-+
-+  mesonCheckFlags = [
-+    "--print-errorlogs"
-+  ];
-+
-+  doCheck = true;
-+
-+  installPhase = ''
-+    mkdir $out
-+  '';
-+
-+  meta = {
-+    platforms = lib.platforms.unix;
-+  };
- 
--  }
--)
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508282
+base-commit: 0d5a853f7004a5fc57b61a97ccb02832f8e7ed9d
