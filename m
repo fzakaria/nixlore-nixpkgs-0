@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.zig-vim: 0-unstable-2026-02-27 -> 0-unstable-2026-03-09
-Date: Thu, 09 Apr 2026 08:29:30 +0000
-Message-ID: <508245.patch.2eb18a122d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <508245@nixpkgs.nixlore.dev>
-References: <508245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gh-cherry-pick: init at 1.2.0
+Date: Thu, 09 Apr 2026 08:34:54 +0000
+Message-ID: <508246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508245/commits/2eb18a122d3d6b306c38b1cbf5f3a6154d0184d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/zig-vim/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #508019.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-index 2c6fe14639c1..0b704e2f828a 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-@@ -6,13 +6,13 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "zig.vim";
--  version = "0-unstable-2026-02-27";
-+  version = "0-unstable-2026-03-09";
- 
-   src = fetchFromCodeberg {
-     owner = "ziglang";
-     repo = "zig.vim";
--    rev = "366ef4855d22fd1377b81c382542466475b73a01";
--    hash = "sha256-bo6/lvDx8JCttwTVw1eAImF/b5Aa0ekDN5H6WI0TAdo=";
-+    rev = "9e76c2843f6292dc9c804996d78244fe1028891a";
-+    hash = "sha256-eWQqr/LopjzFJhZC3mHdUrWVDcLPHDHkxcuhrJMaY3w=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508246
+base-commit: ba005e7fb54f635a5507fcc197210b0da20de5ab
