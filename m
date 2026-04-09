@@ -1,19 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.15 -> 3.44.8
-Date: Thu, 09 Apr 2026 16:01:16 +0000
-Message-ID: <500274.r4083711583@nixpkgs.nixlore.dev>
-In-Reply-To: <500274@nixpkgs.nixlore.dev>
-References: <500274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: expand excludedPackages for structuredAttrs
+Date: Thu, 09 Apr 2026 16:55:28 +0000
+Message-ID: <500251.r4084024990@nixpkgs.nixlore.dev>
+In-Reply-To: <500251@nixpkgs.nixlore.dev>
+References: <500251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500274#pullrequestreview-4083711583
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500251#pullrequestreview-4084024990
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested (build and run), looks good!
+Looks straightforward and seems to follow the pattern used in other places
 
-Reviewed-by: autra <autra@users.noreply.github.com>
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
