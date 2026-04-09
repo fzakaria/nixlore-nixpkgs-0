@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix mentions for nodejs.python
-Date: Thu, 09 Apr 2026 10:01:13 +0000
-Message-ID: <505334.c4213278734@nixpkgs.nixlore.dev>
-In-Reply-To: <505334@nixpkgs.nixlore.dev>
-References: <505334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: 0.0.42 -> 0.1.0
+Date: Thu, 09 Apr 2026 11:38:12 +0000
+Message-ID: <505399.c4213864409@nixpkgs.nixlore.dev>
+In-Reply-To: <505399@nixpkgs.nixlore.dev>
+References: <505399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505334#issuecomment-4213278734
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505399#issuecomment-4213864409
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm planning to land this later this week if there are no objections
+I digged a bit deeper and think that this error is some ABI incompatibility. solidtime-desktop uses electron 38 which is EOL. Might be releated. I openend a ticket at solidtime-desktop about the electron update (https://github.com/solidtime-io/solidtime-desktop/issues/100).
