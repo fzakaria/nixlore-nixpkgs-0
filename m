@@ -1,16 +1,29 @@
-From: "pyclicker" <pyclicker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: different git provider
-Date: Thu, 09 Apr 2026 06:07:03 +0000
-Message-ID: <508196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdash: 0.6.2 -> 1.0.0
+Date: Thu, 09 Apr 2026 06:11:18 +0000
+Message-ID: <508150.c4211833347@nixpkgs.nixlore.dev>
+In-Reply-To: <508150@nixpkgs.nixlore.dev>
+References: <508150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508196
-X-GitHub-Login: pyclicker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508150#issuecomment-4211833347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will nixpkgs switch to a different Git provider, like gitlab or codeberg?
+@matthiasbeyer wants to merge this PR.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/508196
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
