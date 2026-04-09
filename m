@@ -1,48 +1,56 @@
-From: "fuzy112" <fuzy112@users.noreply.github.com>
+From: "Zhengyi Fu" <i@fuzy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.liberime: add build step to compile dynamic module
-Date: Thu, 09 Apr 2026 15:41:22 +0000
-Message-ID: <508348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.liberime: add build step to compile dynamic module
+Date: Thu, 09 Apr 2026 15:41:23 +0000
+Message-ID: <508348.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
+In-Reply-To: <508348@nixpkgs.nixlore.dev>
+References: <508348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348/commits/a7f0de025c7d9cd84e47016d2318cfe24acbaf51
 X-GitHub-Login: fuzy112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package contains a dynamic module (a shared library) that needs to be built.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508348
-base-commit: cbaaaab31f153c796d170fef9d26d42ee0377690
+ .../emacs/elisp-packages/melpa-packages.nix   | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 2bc41cb0536b..ebb4ea03ae4f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -1401,6 +1401,33 @@ let
+ 
+           leaf-defaults = ignoreCompilationError super.leaf-defaults; # elisp error
+ 
++          liberime = super.liberime.overrideAttrs (
++            let
++              libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
++            in
++            prevAttrs: {
++              buildInputs = prevAttrs.buildInputs ++ [
++                pkgs.librime
++              ];
++              nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [
++                pkgs.which
++              ];
++              postBuild =
++                prevAttrs.postBuild or ""
++                + "\n"
++                + ''
++                  make CC=$CC SUFFIX=${libExt}
++                '';
++              postInstall =
++                prevAttrs.postInstall or ""
++                + "\n"
++                + ''
++                  rm -rv $out/share/emacs/site-lisp/elpa/liberime-*/{src,emacs-module,Makefile}
++                  install src/liberime-core${libExt} $out/share/emacs/site-lisp/elpa/liberime-*
++                '';
++            }
++          );
++
+           # https://github.com/abo-abo/lispy/pull/683
+           # missing optional dependencies
+           lispy = addPackageRequires (mkHome super.lispy) [ self.indium ];
