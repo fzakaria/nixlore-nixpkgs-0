@@ -1,40 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sleuth Kit tsk_recover Path Traversal
-Date: Thu, 09 Apr 2026 07:44:24 +0000
-Message-ID: <508225@nixpkgs.nixlore.dev>
+Subject: Zammad has a Server-side request forgery (SSRF) via webhooks
+Date: Thu, 09 Apr 2026 07:44:26 +0000
+Message-ID: <508226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508226
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40024](https://nvd.nist.gov/vuln/detail/CVE-2026-40024)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1023)
-- affected package maintainers: cc @gfrascadorio, @7c6f434c
+- [CVE-2026-34719](https://nvd.nist.gov/vuln/detail/CVE-2026-34719)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1024)
+- affected package maintainers: cc @NetaliDev, @Radvendii
 
 ## Description
 
-The Sleuth Kit through 4.14.0 contains a path traversal vulnerability in tsk_recover that allows an attacker to write files to arbitrary locations outside the intended recovery directory via crafted filenames or directory paths with path traversal sequences in a filesystem image. An attacker can craft a malicious filesystem image with embedded /../ sequences in filenames that, when processed by tsk_recover, writes files outside the output directory, potentially achieving code execution by overwriting shell configuration or cron entries.
+Zammad is a web based open source helpdesk/customer support system. Prior to 7.0.1 and 6.5.4, the webhook model was missing a proper validation for loop back addresses, or link-local addresses — only the URL scheme (HTTP/HTTPS) as well as the hostname was checked. This could end up in retrieving confidential metadata of cloud/hosting providers. The existing check is now extended and is applied when configuring webhooks as well as triggering webhook jobs. This vulnerability is fixed in 7.0.1 and 6.5.4.
 
 ## References
 
-- [Patch Commit](https://github.com/sleuthkit/sleuthkit/commit/a3f96b3bc36a8bb1a00c297f77110d4a6e7dd31b) (`patch`)
-
-**7.1 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- [https://github.com/zammad/zammad/security/advisories/GHSA-2vgc-vfh2-rw75](https://github.com/zammad/zammad/security/advisories/GHSA-2vgc-vfh2-rw75) (`x_refsource_CONFIRM`)
 
 Affected packages
-- `sleuthkit` (4.14.0@nixos-25.11, 4.14.0@nixos-unstable)
+- `zammad` (6.5.2@nixos-25.11, 7.0.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508225
+GitHub: https://github.com/NixOS/nixpkgs/issues/508226
