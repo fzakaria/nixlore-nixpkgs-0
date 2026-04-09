@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensmtpd: patch another usage of PATH_LIBEXEC
-Date: Thu, 09 Apr 2026 09:40:23 +0000
-Message-ID: <503259.rc3056871142@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 10:03:27 +0000
+Message-ID: <503259.rc3056993239@nixpkgs.nixlore.dev>
 In-Reply-To: <503259.rc3053095626@nixpkgs.nixlore.dev>
 References: <503259@nixpkgs.nixlore.dev> <503259.rc3053095626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503259#discussion_r3056871142
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503259#discussion_r3056993239
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++		}
 > + 		execr = snprintf(exec, sizeof(exec), "exec %s/%s",
 
-No worries, happens. I just don't really get how you could have "Tested the patch with an overlay on my server, it works good" and missed this? Any explanation for that?
+I paired it with `procPackages = [ nixpkgs-next.opensmtpd-filter-dkimsign ];` and non absolute path calling the filter, they do work fine. Looks like everyone is just not using that option?
