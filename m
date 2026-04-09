@@ -1,19 +1,51 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-supergenpass: 0-unstable-2024-03-24 -> 0-unstable-2026-04-09
-Date: Thu, 09 Apr 2026 10:48:30 +0000
-Message-ID: <508263.r4081642345@nixpkgs.nixlore.dev>
-In-Reply-To: <508263@nixpkgs.nixlore.dev>
-References: <508263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.36.0 -> 0.37.0
+Date: Thu, 09 Apr 2026 10:50:48 +0000
+Message-ID: <508270.c4213566855@nixpkgs.nixlore.dev>
+In-Reply-To: <508270@nixpkgs.nixlore.dev>
+References: <508270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508263#pullrequestreview-4081642345
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508270#issuecomment-4213566855
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-This adds clipboard support and needs xsel and wl-copy https://github.com/lanzz/bash-supergenpass/commit/84703da076ca593b39ddeaadb407f6a05fea9924
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It'd be nice if this was configurable with something like `withClipboard ? true`
+Command: `nixpkgs-review pr 508270`
+Commit: [`c9a7b684e60aa207548e4a3b912b874106fba516`](https://github.com/NixOS/nixpkgs/commit/c9a7b684e60aa207548e4a3b912b874106fba516) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9a7b684e60aa207548e4a3b912b874106fba516..pull/508270/head))
+Merge: [`8382d4ba09e73c663dec9d733b718e09f1701825`](https://github.com/NixOS/nixpkgs/commit/8382d4ba09e73c663dec9d733b718e09f1701825)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/24186017535
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
