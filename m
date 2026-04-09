@@ -1,48 +1,51 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-forgit: 26.04.0 -> 26.04.1
-Date: Thu, 09 Apr 2026 16:15:13 +0000
-Message-ID: <508356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-forgit: 26.04.0 -> 26.04.1
+Date: Thu, 09 Apr 2026 16:15:14 +0000
+Message-ID: <508356.patch.f1b105bd0cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <508356@nixpkgs.nixlore.dev>
+References: <508356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508356/commits/f1b105bd0cf0d5247daf63829d9351949a4645c3
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the latest version, and add the new perl dependency to the wrapper.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508356
-base-commit: bffca1e7cbc2b9880f193923f759f0d683873f2e
+ pkgs/by-name/zs/zsh-forgit/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsh-forgit/package.nix b/pkgs/by-name/zs/zsh-forgit/package.nix
+index 6416d9bd2348..edcf7cde83c1 100644
+--- a/pkgs/by-name/zs/zsh-forgit/package.nix
++++ b/pkgs/by-name/zs/zsh-forgit/package.nix
+@@ -11,17 +11,18 @@
+   gnugrep,
+   gnused,
+   makeWrapper,
++  perl,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "zsh-forgit";
+-  version = "26.04.0";
++  version = "26.04.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wfxr";
+     repo = "forgit";
+     tag = finalAttrs.version;
+-    hash = "sha256-H5Vuf+VIrurs9lwad/K4klElXvM1kg6LEjm/wgv1/z8=";
++    hash = "sha256-/tG//6s0km8IUJXI4f++/UUCTAOYTDE/C5bbkHFhdNY=";
+   };
+ 
+   strictDeps = true;
+@@ -52,6 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+           git
+           gnugrep
+           gnused
++          perl
+         ]
+       }
+ 
