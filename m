@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "le0flo" <le0flo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libwebp: fix mingw build
-Date: Thu, 09 Apr 2026 08:06:52 +0000
-Message-ID: <500981.c4212615658@nixpkgs.nixlore.dev>
-In-Reply-To: <500981@nixpkgs.nixlore.dev>
-References: <500981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obdautodoctor: init at 5.1.8
+Date: Thu, 09 Apr 2026 09:34:23 +0000
+Message-ID: <500692.c4213126091@nixpkgs.nixlore.dev>
+In-Reply-To: <500692@nixpkgs.nixlore.dev>
+References: <500692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500981#issuecomment-4212615658
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500692#issuecomment-4213126091
+X-GitHub-Login: le0flo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try to use `pkgsCross.mingw-msvcrt-*` instead. For more info see this pr for more info: https://github.com/NixOS/nixpkgs/pull/506402
+@SuperSandro2000 I applied your suggestions. Is there anything else to do?
