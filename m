@@ -1,27 +1,27 @@
 From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Thu, 09 Apr 2026 18:17:46 +0000
-Message-ID: <501943.rc3059848204@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3053556140@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3053556140@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 18:22:07 +0000
+Message-ID: <501943.rc3059869494@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.rc3053649527@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.rc3053649527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3059848204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3059869494
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
-> @@ -19,17 +23,23 @@ let
+> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+> @@ -303,10 +378,19 @@ in
 > [...]
-> +    hash = "sha256-SBJE0IEgl7Efuu73n3HZQrFxYX+cn5UU5jrL4T5xzNw=";
-> +  };
->  in
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "syncstorage-rs";
-> -  version = "0.21.1-unstable-2026-01-26";
-> +  version = "0.21.1-unstable-2026-02-24";
+> +      }
+> +      // lib.optionalAttrs dbIsPostgreSQL {
+> +        # PostgreSQL peer authentication requires the system user to match the
+> +        # database user. Run as the superuser so we can access all databases.
+> +        User = "postgres";
+> +        Group = "postgres";
+> +      };
+>      };
 
-Good catch. Updated to 0.22.2
+I don't know. Presumably this could be done. But I don't think it really matters one way or another.
