@@ -1,30 +1,73 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.19 -> 0.4.21
-Date: Thu, 09 Apr 2026 20:01:43 +0000
-Message-ID: <508399.rc3060350210@nixpkgs.nixlore.dev>
-In-Reply-To: <508399.patch.aab7dd7a6853@nixpkgs.nixlore.dev>
-References: <508399@nixpkgs.nixlore.dev> <508399.patch.aab7dd7a6853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix icon by adding 512x512 image
+Date: Thu, 09 Apr 2026 20:03:31 +0000
+Message-ID: <508397.c4217154258@nixpkgs.nixlore.dev>
+In-Reply-To: <508397@nixpkgs.nixlore.dev>
+References: <508397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508399#discussion_r3060350210
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508397#issuecomment-4217154258
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-cli/default.nix b/pkgs/development/python-modules/langgraph-cli/default.nix
-> @@ -40,7 +43,11 @@ buildPythonPackage (finalAttrs: {
->  
->    dependencies = [
->      click
-> +    httpx
->      langgraph-sdk
-> +    pathspec
-> +    python-dotenv
-> +    tomli
+## `nixpkgs-review` result
 
-```suggestion
-```
-tomli seems to be for `python_version < '3.11'` only.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/langchain-ai/langgraph/blob/cli%3D%3D0.4.21/libs/cli/pyproject.toml#L20
+Command: `nixpkgs-review pr 508397`
+Commit: [`0c8e45d593e621eb26758dcb10424a1ab8eab775`](https://github.com/NixOS/nixpkgs/commit/0c8e45d593e621eb26758dcb10424a1ab8eab775) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c8e45d593e621eb26758dcb10424a1ab8eab775..pull/508397/head))
+Merge: [`c22d8e754b5a1e6ea3825254c23b978aafef2fc3`](https://github.com/NixOS/nixpkgs/commit/c22d8e754b5a1e6ea3825254c23b978aafef2fc3)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24207589228
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 36 packages built:
+
+- airgorah
+- alisthelper
+- alisthelper.debug
+- alisthelper.pubcache
+- azuredatastudio
+- badlion-client
+- blackvoxel
+- bluemail
+- bombsquad
+- cherry-studio
+- clockify
+- graphest
+- notable
+- qtbitcointrader
+- shipwright
+- show-midi
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- snowemu
+- solidtime-desktop
+- termius
+- thorium-reader
+- tk-safe
+- tts-mod-vault
+- tts-mod-vault.debug
+- tts-mod-vault.pubcache
+- venera
+- venera.debug
+- venera.pubcache
+- volanta
+- winbox (winbox4)
+- windterm
+- wootility
+- wox
+- zoho-mail-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- qtbitcointrader
+- thorium-reader
