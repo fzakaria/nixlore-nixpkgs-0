@@ -1,41 +1,24 @@
-From: "Vlad Petrov" <ejiek@tpobeh.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomerium: 0.32.4 -> 0.32.5
-Date: Thu, 09 Apr 2026 07:30:00 +0000
-Message-ID: <508213.patch.b012d6a6a5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <508213@nixpkgs.nixlore.dev>
-References: <508213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mattermost-desktop: 6.1.0 -> 6.1.1
+Date: Thu, 09 Apr 2026 07:30:54 +0000
+Message-ID: <508214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508213/commits/b012d6a6a5d740f45701d5e51f259e8809343d37
-X-GitHub-Login: ejiektpobehuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pomerium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #507816.
 
-diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
-index b20af9ce8526..17138bb17fb1 100644
---- a/pkgs/by-name/po/pomerium/package.nix
-+++ b/pkgs/by-name/po/pomerium/package.nix
-@@ -18,15 +18,15 @@ let
- in
- buildGoModule rec {
-   pname = "pomerium";
--  version = "0.32.4";
-+  version = "0.32.5";
-   src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    hash = "sha256-XTj0ZLPRe8I3a5be0oRTxRUuT2wHnbsms7wIvLUg9ms=";
-+    hash = "sha256-fqJsF9yJQ2iC3jdhMwzuCZVeQmywuerhuSWbNxiK2kI=";
-   };
- 
--  vendorHash = "sha256-EYXmeS4jtueI9FwVQdMlsYX3CSRGH9Dft0Syf88nf7o=";
-+  vendorHash = "sha256-b4H7gAMG7DXEbvkZFsoEZrKpuvPW0vkfv1qqBPBaGAM=";
- 
-   ui = buildNpmPackage {
-     pname = "pomerium-ui";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508214
+base-commit: c3c25cbe51e14132b9f825e2a82e64c75ad204b0
