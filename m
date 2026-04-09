@@ -1,47 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aonsoku: 0.13.0 -> 0.14.0
-Date: Thu, 09 Apr 2026 03:34:40 +0000
-Message-ID: <508166.patch.1c0ae394f42a@nixpkgs.nixlore.dev>
-In-Reply-To: <508166@nixpkgs.nixlore.dev>
-References: <508166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-disk-image: add some semblance of support for cross
+Date: Thu, 09 Apr 2026 03:35:12 +0000
+Message-ID: <508120.rc3055340540@nixpkgs.nixlore.dev>
+In-Reply-To: <508120.patch.c407d4452fc9@nixpkgs.nixlore.dev>
+References: <508120@nixpkgs.nixlore.dev> <508120.patch.c407d4452fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508166/commits/1c0ae394f42a8b22282bdcaa48c32c08d1b7d5be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508120#discussion_r3055340540
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ao/aonsoku/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -657,8 +659,12 @@ let
+>      echo "file ${format}-image $out/${filename}" >> $out/nix-support/hydra-build-products
+>    '';
+>  
+> +  hostPkgs = import pkgs.path {
 
-diff --git a/pkgs/by-name/ao/aonsoku/package.nix b/pkgs/by-name/ao/aonsoku/package.nix
-index 43f0be90bcd2..dc708ce30d79 100644
---- a/pkgs/by-name/ao/aonsoku/package.nix
-+++ b/pkgs/by-name/ao/aonsoku/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aonsoku";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "victoralvesf";
-     repo = "aonsoku";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jpBO5MqOc18KGncpOWB/3IjCgkWb2zFfNxTpkcayZwo=";
-+    hash = "sha256-Rbte0qYcZQ70E6ib8rj0YsNP5SMNO8eC3MEvWcT7N08=";
-   };
- 
-   patches = [
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-B5bEAj6Ii/c7ZZobQmc8nHFbpBX9n/eYwRZ7lsLs3fk=";
-+    hash = "sha256-oBwqYOx2KEtF0qdMKEIgdArZ4xs/AyeOqFoU4nHl3xY=";
-   };
- 
-   nativeBuildInputs = [
+This should be guarded behind a `stdenv.hostPlatform != stdenv.buildPlatform`.
