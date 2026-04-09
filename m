@@ -1,52 +1,117 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: fix forceSSL sending text/html Content-Type on redirect
-Date: Thu, 09 Apr 2026 19:35:34 +0000
-Message-ID: <508411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: strip Content-Type header on forceSSL redirect
+Date: Thu, 09 Apr 2026 19:35:35 +0000
+Message-ID: <508411.patch.5bce696090b4@nixpkgs.nixlore.dev>
+In-Reply-To: <508411@nixpkgs.nixlore.dev>
+References: <508411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508411/commits/5bce696090b40185e2c07c677b12a38729cf25c6
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The forceSSL redirect server block causes nginx to set `Content-Type: text/html` on redirect responses, since that is nginx's default MIME type. Set `default_type ""` in the redirect server block so no Content-Type header is sent on redirects, where it is not meaningful.
-
-closes #383878.
-
-disclaimer i used a coding agent in the creation of this patch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nginx hardcodes Content-Type: text/html on redirect responses from
+`return 3xx`. Use `more_clear_headers` to strip it from the forceSSL
+redirect server block, since the Content-Type of a redirect response
+body is not meaningful to clients.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508411
-base-commit: f61d57aa3f2f71308169bf4077e87ff6e77e9cfc
+ .../services/web-servers/nginx/default.nix    |  4 +-
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/nginx-forcessl.nix                | 52 +++++++++++++++++++
+ 3 files changed, 56 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/nginx-forcessl.nix
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 6be3703d91da..c63334d4c755 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -460,6 +460,7 @@ let
+             server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
+ 
+             location / {
++              more_clear_headers "Content-Type";
+               return ${toString vhost.redirectCode} https://$host$request_uri;
+             }
+             ${acmeLocation}
+@@ -1437,7 +1438,8 @@ in
+ 
+     services.nginx.additionalModules =
+       optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
+-      ++ lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd;
++      ++ lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd
++      ++ lib.optional (lib.any (vhost: vhost.forceSSL) vhostsConfigs) pkgs.nginxModules.moreheaders;
+ 
+     services.nginx.virtualHosts.localhost = mkIf cfg.statusPage {
+       serverAliases = [ "127.0.0.1" ] ++ lib.optional config.networking.enableIPv6 "[::1]";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5dc1b20b0293..4a0dd5a593a0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1073,6 +1073,7 @@ in
+   nginx-auth = runTest ./nginx-auth.nix;
+   nginx-etag = runTest ./nginx-etag.nix;
+   nginx-etag-compression = runTest ./nginx-etag-compression.nix;
++  nginx-forcessl = runTest ./nginx-forcessl.nix;
+   nginx-globalredirect = runTest ./nginx-globalredirect.nix;
+   nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
+   nginx-mime = runTest ./nginx-mime.nix;
+diff --git a/nixos/tests/nginx-forcessl.nix b/nixos/tests/nginx-forcessl.nix
+new file mode 100644
+index 000000000000..d03cf55459fc
+--- /dev/null
++++ b/nixos/tests/nginx-forcessl.nix
+@@ -0,0 +1,52 @@
++{ lib, ... }:
++let
++  hosts = "192.168.2.101 acme.test";
++in
++{
++  name = "nginx-forcessl";
++  meta.maintainers = with lib.maintainers; [ kiara ];
++
++  nodes.server =
++    { pkgs, ... }:
++    {
++      networking = {
++        interfaces.eth1.ipv4.addresses = [
++          {
++            address = "192.168.2.101";
++            prefixLength = 24;
++          }
++        ];
++        extraHosts = hosts;
++        firewall.allowedTCPPorts = [
++          80
++          443
++        ];
++      };
++
++      security.pki.certificates = [
++        (builtins.readFile ./common/acme/server/ca.cert.pem)
++      ];
++
++      services.nginx = {
++        enable = true;
++        virtualHosts."acme.test" = {
++          forceSSL = true;
++          sslCertificate = ./common/acme/server/acme.test.cert.pem;
++          sslCertificateKey = ./common/acme/server/acme.test.key.pem;
++          root = pkgs.runCommandLocal "testdir" { } ''
++            mkdir "$out"
++            echo hello > "$out/index.html"
++          '';
++        };
++      };
++    };
++
++  testScript = ''
++    server.wait_for_unit("nginx")
++    server.wait_for_open_port(80)
++
++    # The forceSSL redirect should not set a Content-Type header
++    server.succeed("curl -si http://acme.test/ | grep -i '^HTTP/[0-9.]\\+ 301'")
++    server.fail("curl -si http://acme.test/ | grep -i '^Content-Type:'")
++  '';
++}
