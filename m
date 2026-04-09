@@ -1,56 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lze: remove outdated test overrides
-Date: Thu, 09 Apr 2026 19:40:20 +0000
-Message-ID: <508386.c4217033012@nixpkgs.nixlore.dev>
-In-Reply-To: <508386@nixpkgs.nixlore.dev>
-References: <508386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] cpython: 3.13.12 -> 3.13.13; 3.14.3 -> 3.14.4; 3.15.0a7 -> 3.15.0a8
+Date: Thu, 09 Apr 2026 19:40:51 +0000
+Message-ID: <508075.c4217035692@nixpkgs.nixlore.dev>
+In-Reply-To: <508075@nixpkgs.nixlore.dev>
+References: <508075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508386#issuecomment-4217033012
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508075#issuecomment-4217035692
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Prepared fixes for mypy and exceptiongroup:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508386`
-Commit: `cb42e3b24b6da647115b8c0889078b5195b22bf5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lze
-- lua51Packages.lzextras
-- luajitPackages.lze
-- luajitPackages.lzextras
-- vimPlugins.lze
-- vimPlugins.lzextras
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lze
-- lua51Packages.lzextras
-- luajitPackages.lze
-- luajitPackages.lzextras
-- vimPlugins.lze
-- vimPlugins.lzextras
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lze
-- lua51Packages.lzextras
-- luajitPackages.lze
-- luajitPackages.lzextras
-- vimPlugins.lze
-- vimPlugins.lzextras
+- https://github.com/NixOS/nixpkgs/pull/508403
+- https://github.com/NixOS/nixpkgs/pull/508410
