@@ -1,109 +1,91 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] vimPlugins.cmp-async-path: move back to generated.nix
-Date: Thu, 09 Apr 2026 13:00:48 +0000
-Message-ID: <508321.patch.07dcf163761c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] vimPlugins.gitlab-vim: move back to generated.nix
+Date: Thu, 09 Apr 2026 13:00:49 +0000
+Message-ID: <508321.patch.849ce4126e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <508321@nixpkgs.nixlore.dev>
 References: <508321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/07dcf163761c84c0724634f43aeb04f6cf5aa20d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508321/commits/849ce4126e0fd38812179528fab59191a9181004
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/generated.nix         | 12 +++++++
- .../non-generated/cmp-async-path/default.nix  | 31 -------------------
- .../editors/vim/plugins/overrides.nix         |  4 +++
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++
+ .../non-generated/gitlab-vim/default.nix      | 29 -------------------
  .../editors/vim/plugins/vim-plugin-names      |  1 +
- 4 files changed, 17 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
+ 3 files changed, 13 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/gitlab-vim/default.nix
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index fd14f2ec7804..4a85724bf730 100644
+index 4a85724bf730..da2fdca96a9d 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2439,6 +2439,18 @@ final: prev: {
+@@ -6058,6 +6058,18 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  cmp-async-path = buildVimPlugin {
-+    pname = "cmp-async-path";
-+    version = "0-unstable-2026-01-28";
++  gitlab-vim = buildVimPlugin {
++    pname = "gitlab.vim";
++    version = "1.1.0-unstable-2026-03-17";
 +    src = fetchgit {
-+      url = "https://codeberg.org/FelipeLema/cmp-async-path/";
-+      rev = "f8af3f726e07f2e9d37672eaa9102581aefce149";
-+      hash = "sha256-ALMK7TnEB7/UZibVgOl4r6/gYsHCo6YAZcAR536VL4g=";
++      url = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
++      rev = "cb750761acf8dc17f4f1051d1b4ade6c0aaeb432";
++      hash = "sha256-rhYz3Z1Dcffvo8E3390gOBcqfFclWJ19wTKwp6L/874=";
 +    };
-+    meta.homepage = "https://codeberg.org/FelipeLema/cmp-async-path/";
++    meta.homepage = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   cmp-beancount = buildVimPlugin {
-     pname = "cmp-beancount";
-     version = "0-unstable-2025-11-26";
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
+   gitlineage-nvim = buildVimPlugin {
+     pname = "gitlineage.nvim";
+     version = "0-unstable-2026-02-14";
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/gitlab-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/gitlab-vim/default.nix
 deleted file mode 100644
-index 29ffe4e42c07..000000000000
---- a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
+index 824190179389..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/gitlab-vim/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
+@@ -1,29 +0,0 @@
 -{
 -  lib,
 -  vimUtils,
--  fetchFromCodeberg,
+-  fetchFromGitLab,
 -  nix-update-script,
--  vimPlugins,
 -}:
+-let
+-  version = "0.1.1";
+-in
 -vimUtils.buildVimPlugin {
--  pname = "cmp-async-path";
--  version = "0-unstable-2026-01-28";
+-  pname = "gitlab.vim";
+-  inherit version;
 -
--  src = fetchFromCodeberg {
--    owner = "FelipeLema";
--    repo = "cmp-async-path";
--    rev = "f8af3f726e07f2e9d37672eaa9102581aefce149";
--    hash = "sha256-ALMK7TnEB7/UZibVgOl4r6/gYsHCo6YAZcAR536VL4g=";
+-  src = fetchFromGitLab {
+-    owner = "gitlab-org/editor-extensions";
+-    repo = "gitlab.vim";
+-    rev = "v${version}";
+-    hash = "sha256-W/FV+i/QJYX6A8uyxAQN4ov1kMd9UFCghFmSQp1kbnM=";
 -  };
 -
--  checkInputs = [ vimPlugins.nvim-cmp ];
--
--  passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version=branch" ];
--  };
+-  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Nvim-cmp source for filesystem paths with async processing";
--    homepage = "https://codeberg.org/FelipeLema/cmp-async-path/";
+-    description = "Integrate GitLab Duo with Neovim";
+-    homepage = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.all;
 -  };
 -}
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 95a1c87e0d60..f3585b278533 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -510,6 +510,10 @@ assertNoAdditions {
-     ];
-   };
- 
-+  cmp-async-path = super.cmp-async-path.overrideAttrs {
-+    checkInputs = [ self.nvim-cmp ];
-+  };
-+
-   cmp-beancount = super.cmp-beancount.overrideAttrs {
-     checkInputs = [ self.nvim-cmp ];
-   };
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 3ae0bae855bb..89fe2f079d2d 100644
+index 89fe2f079d2d..55a332a74e42 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -186,6 +186,7 @@ https://github.com/Civitasv/cmake-tools.nvim/,,
- https://github.com/winston0410/cmd-parser.nvim/,,
- https://github.com/vim-scripts/cmdalias.vim/,HEAD,
- https://github.com/tzachar/cmp-ai/,HEAD,
-+https://codeberg.org/FelipeLema/cmp-async-path/,HEAD,
- https://github.com/crispgm/cmp-beancount/,HEAD,
- https://github.com/hrsh7th/cmp-buffer/,,
- https://github.com/hrsh7th/cmp-calc/,,
+@@ -464,6 +464,7 @@ https://github.com/polarmutex/git-worktree.nvim/,HEAD,
+ https://github.com/projekt0n/github-nvim-theme/,HEAD,
+ https://github.com/wintermute-cell/gitignore.nvim/,HEAD,
+ https://github.com/vim-scripts/gitignore.vim/,,
++https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim,HEAD,
+ https://github.com/LionyxML/gitlineage.nvim/,HEAD,
+ https://github.com/ruifm/gitlinker.nvim/,,
+ https://github.com/trevorhauter/gitportal.nvim/,,
