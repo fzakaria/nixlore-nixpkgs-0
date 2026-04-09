@@ -1,53 +1,56 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bip: fix build with gcc15
-Date: Thu, 09 Apr 2026 23:12:53 +0000
-Message-ID: <508464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bip: fix build with gcc15
+Date: Thu, 09 Apr 2026 23:12:54 +0000
+Message-ID: <508464.patch.bf6d88bf0e33@nixpkgs.nixlore.dev>
+In-Reply-To: <508464@nixpkgs.nixlore.dev>
+References: <508464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508464/commits/bf6d88bf0e33c058d2596e8671610ad2cf271d89
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/322271176
-
-Added version check.
-Not absolutely sure if it is working correctly.
-I can get it startup and connects to a server successfully. But I can't get my IRC client to connect to it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508464
-base-commit: 8cd5fa439f28be67b407c8547fce93d19bfb2533
+ pkgs/by-name/bi/bip/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bi/bip/package.nix b/pkgs/by-name/bi/bip/package.nix
+index 1d4655cc83ab..a6844808867c 100644
+--- a/pkgs/by-name/bi/bip/package.nix
++++ b/pkgs/by-name/bi/bip/package.nix
+@@ -7,6 +7,7 @@
+   bison,
+   flex,
+   openssl,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -27,9 +28,13 @@ stdenv.mkDerivation {
+ 
+   postPatch = ''
+     # Drop blanket -Werror to avoid build failure on fresh toolchains
+-    # and libraries. Without the cnage build fails on gcc-13 and on
++    # and libraries. Without the change build fails on gcc-13 and on
+     # openssl-3.
+     substituteInPlace src/Makefile.am --replace-fail ' -Werror ' ' '
++    # Fix incompatible function pointer type for cmp in list_t
++    # The cmp function pointer is declared as taking no arguments but is
++    # used with qsort-style callback signature (const void *, const void *)
++    substituteInPlace src/util.h --replace-fail 'int (*cmp)()' 'int (*cmp)(const void *, const void *)'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -44,6 +49,10 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-v";
++  doInstallCheck = true;
++
+   meta = {
+     description = "IRC proxy (bouncer)";
+     homepage = "http://bip.milkypond.org/";
