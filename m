@@ -1,17 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.mysql: remove legacy logic as old mysql version packages where droped
-Date: Thu, 09 Apr 2026 19:36:57 +0000
-Message-ID: <508374.r4084950302@nixpkgs.nixlore.dev>
-In-Reply-To: <508374@nixpkgs.nixlore.dev>
-References: <508374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.4.0 -> 3.4.2
+Date: Thu, 09 Apr 2026 19:38:43 +0000
+Message-ID: <508393.r4084958892@nixpkgs.nixlore.dev>
+In-Reply-To: <508393@nixpkgs.nixlore.dev>
+References: <508393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508374#pullrequestreview-4084950302
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508393#pullrequestreview-4084958892
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
