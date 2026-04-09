@@ -1,50 +1,257 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Samuel Meenzen" <samuel@meenzen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] zammad: 7.0.0 -> 7.0.1
-Date: Thu, 09 Apr 2026 10:12:18 +0000
-Message-ID: <508275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zammad: 7.0.0 -> 7.0.1
+Date: Thu, 09 Apr 2026 10:12:19 +0000
+Message-ID: <508275.patch.6bd442f9189f@nixpkgs.nixlore.dev>
+In-Reply-To: <508275@nixpkgs.nixlore.dev>
+References: <508275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508275/commits/6bd442f9189fff2726ee7a847860d8cc4e46664f
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual Backport of 508257
-
 (cherry picked from commit b75283958be1a8e9f84184ddd7afefa9a94007ce)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508275
-base-commit: ba005e7fb54f635a5507fcc197210b0da20de5ab
+ pkgs/by-name/za/zammad/gemset.nix  | 60 +++++++++++++++---------------
+ pkgs/by-name/za/zammad/package.nix |  4 +-
+ pkgs/by-name/za/zammad/source.json |  4 +-
+ 3 files changed, 34 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/by-name/za/zammad/gemset.nix b/pkgs/by-name/za/zammad/gemset.nix
+index e00c1e1e84dd..e28271028927 100644
+--- a/pkgs/by-name/za/zammad/gemset.nix
++++ b/pkgs/by-name/za/zammad/gemset.nix
+@@ -22,10 +22,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "17z0flj504z9d5hmzmd8g2gmaiz1a3yndvkxmbz6qrkvjzr2pnxa";
++      sha256 = "12xv89kmr6l6mflzqddk0zsmbbsr53mv9dz6z91sdcb3ifjd3881";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   actionmailbox = {
+     dependencies = [
+@@ -40,10 +40,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "03yqbiiz9z1nqy4n7rhjpavn20lx5rvjbq0sl0dkvdiga15662zd";
++      sha256 = "0m00a0sqf68rllzmsfkb02cqy4vi5q2lrrmgld1i5pf31iyahl96";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   actionmailer = {
+     dependencies = [
+@@ -58,10 +58,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0jyyfp786csg4hmsxfywi8131p1pk51jzi8i9d9zn2lzw7c714iv";
++      sha256 = "0qc5ycibnxricdlgmrihds0hqjli5hhksbv947nqbsfg8b4gl63r";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   actionpack = {
+     dependencies = [
+@@ -84,10 +84,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1nyd4f58r11b0x5gsjlnyk2k9y2kd0zhv8szf82g9j1j5xccfr03";
++      sha256 = "0dabvb49acbwvy91587cbn36ghv3bsyl14a9aq4ll4nxfn4qdpn9";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   actiontext = {
+     dependencies = [
+@@ -102,10 +102,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0h13x9y767i9nan09jyhiw32s1gmdmcb4mjld1jvhadcd019gcs0";
++      sha256 = "1q8jm23v29zv055wpgyrwzb008bvqbm4x8bb64l0f8r6ccywxwqj";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   actionview = {
+     dependencies = [
+@@ -124,10 +124,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0j0n38p02s73r9a8fg615z8m78n9agpf9d9b0v7i97m5wwgc9lsv";
++      sha256 = "04ql6lpvdmrl5169y166pfr9w53c6f40jkgmn4ljgkzh7pkaj3vd";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   activejob = {
+     dependencies = [
+@@ -138,10 +138,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1knc9xwfnyqcxqzfsfix210ai2yhw9ps7j19aq5bk30n1rfsij6b";
++      sha256 = "047asb83p78zh93v0q1svrfl6da3aqqbjlkwd2jap172pz1ybard";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   activemodel = {
+     dependencies = [ "activesupport" ];
+@@ -149,10 +149,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1z8dff84qgqinhwsj0i91r674vvg412kg72162zv216i7jn4yklg";
++      sha256 = "1hjv2kmv7i0jk8zkng3pxa1kdd90qpgr3v60qvs764yw8qyq35n7";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   activerecord = {
+     dependencies = [
+@@ -164,10 +164,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0cmz9k27zy0746zpljg28ir4857df9r3nza4c1acmrcr2wbjr8xx";
++      sha256 = "1ri9l5v4601bxwrkl105k1ccxxg2wpvg6x94rwqr834irnv63cl9";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   activerecord-import = {
+     dependencies = [ "activerecord" ];
+@@ -209,10 +209,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0hx0chzrszc3kbjn8psagxaaas4ns5479kr0kxkc36685yb15ws7";
++      sha256 = "1wrxnj6rqzp7n80f0cfrdalz7b2md6sqqmx8lrgd3klaiwzqm295";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   activesupport = {
+     dependencies = [
+@@ -238,10 +238,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0np97w7kc9dx7kx092nzhy3g6qxmqivcsfnzlzjzmd9kfxn3ljl9";
++      sha256 = "08ybmp63qrfaxq7bv7mvb4xvfb4fcylw2a0szankzkrpdbzi7wip";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   acts_as_list = {
+     dependencies = [
+@@ -1588,10 +1588,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0r77iy9q5mvsplla88mgvxi27xjbll6svynikbr53mdfa32mdzzc";
++      sha256 = "1xfr3686v5brfwhpz7cjj638rxzac5z0jh7cxay184jd9dwgngdn";
+       type = "gem";
+     };
+-    version = "2.12.1";
++    version = "2.12.2";
+   };
+   icalendar-recurrence = {
+     dependencies = [
+@@ -1716,10 +1716,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "11prr7nrxh1y4rfsqa51gy4ixx63r18cz9mdnmk0938va1ajf4gy";
++      sha256 = "1kw39sqnr0lprwsd2h0zx1ic96skhqf88i14xv7c8drcicqvvqg7";
+       type = "gem";
+     };
+-    version = "2.18.1";
++    version = "2.19.2";
+   };
+   json-jwt = {
+     dependencies = [
+@@ -3010,10 +3010,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1nv2g40b3hks0gqp7pbapj26cxz78z73dl1mq7azkhrd5nir8i1n";
++      sha256 = "1rjvzpnl0js6axlygij5a5c6cwmraxvv6z6c2px95qlbjj80zd2c";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   rails-controller-testing = {
+     dependencies = [
+@@ -3092,10 +3092,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0iybsmr8yv8gg6a4cikmh0394sk707qr7h85vny4mazzvi9xh0w2";
++      sha256 = "1md96yl05v436jkgz9725cax9hf61sv74267cg7yidwnl3lwd65d";
+       type = "gem";
+     };
+-    version = "8.0.4";
++    version = "8.0.5";
+   };
+   rainbow = {
+     groups = [
+diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
+index 47af365175d7..c8a885114b79 100644
+--- a/pkgs/by-name/za/zammad/package.nix
++++ b/pkgs/by-name/za/zammad/package.nix
+@@ -23,7 +23,7 @@
+ 
+ let
+   pname = "zammad";
+-  version = "7.0.0";
++  version = "7.0.1";
+ 
+   src = applyPatches {
+     src = fetchFromGitHub (lib.importJSON ./source.json);
+@@ -87,7 +87,7 @@ stdenvNoCC.mkDerivation {
+     pnpm = pnpm_10;
+ 
+     fetcherVersion = 3;
+-    hash = "sha256-oqVlhOzkqv+2mj/nDUR/PBXkRy5O7gtx2msEchGywfo=";
++    hash = "sha256-BhkKCo9fVkG7G2er/NVyEP17T8P1rLqCQdJlcjHsSxQ=";
+   };
+ 
+   buildPhase = ''
+diff --git a/pkgs/by-name/za/zammad/source.json b/pkgs/by-name/za/zammad/source.json
+index 0888c84cd96f..2a45ffe78f6a 100644
+--- a/pkgs/by-name/za/zammad/source.json
++++ b/pkgs/by-name/za/zammad/source.json
+@@ -1,8 +1,8 @@
+ {
+   "owner": "zammad",
+   "repo": "zammad",
+-  "rev": "f3228274c4feefac470d7efad12f240debd678bc",
+-  "hash": "sha256-rMb8/owMhcxzFwN5yZ0t3ABtfPTrUd5CzDm1QwQOvek=",
++  "rev": "6a5ac49588022c610896a50516dc5876ac1f24b9",
++  "hash": "sha256-E2hDdl32C4dQOZqnbAOsJ12zJsC9bJ9qFPadm4rEeKA=",
+   "fetchSubmodules": true
+ }
+ 
