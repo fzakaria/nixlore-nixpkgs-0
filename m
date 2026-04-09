@@ -1,30 +1,32 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alvr: add eyjhb as maintainer
-Date: Thu, 09 Apr 2026 19:30:47 +0000
-Message-ID: <508407.patch.591867b0105a@nixpkgs.nixlore.dev>
-In-Reply-To: <508407@nixpkgs.nixlore.dev>
-References: <508407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-03-30 -> 2026-04-06
+Date: Thu, 09 Apr 2026 19:32:08 +0000
+Message-ID: <508404.c4216990137@nixpkgs.nixlore.dev>
+In-Reply-To: <508404@nixpkgs.nixlore.dev>
+References: <508404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508407/commits/591867b0105ad5bd4170e8c6cbb69b68f61a1ebd
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508404#issuecomment-4216990137
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alvr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
-index beb61a947f33..02770d5a1840 100644
---- a/pkgs/by-name/al/alvr/package.nix
-+++ b/pkgs/by-name/al/alvr/package.nix
-@@ -160,6 +160,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       luNeder
-       jopejoe1
-+      eyjhb
-     ];
-     platforms = lib.platforms.linux;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508404`
+Commit: `e5a534244de6fc711562bffea995e686c86be9b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nixpkgs-manual
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vimPlugins.YouCompleteMe
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
