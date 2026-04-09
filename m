@@ -1,15 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.iserv-proxy: remove workaround
-Date: Thu, 09 Apr 2026 10:49:25 +0000
-Message-ID: <501759.reopened.1775731765@nixpkgs.nixlore.dev>
-In-Reply-To: <501759@nixpkgs.nixlore.dev>
-References: <501759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
+Date: Thu, 09 Apr 2026 18:14:14 +0000
+Message-ID: <501943.c4216449643@nixpkgs.nixlore.dev>
+In-Reply-To: <501943@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501759
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#issuecomment-4216449643
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks for all the feedback @mweinelt and @ntninja, I will try and work through this today :)
