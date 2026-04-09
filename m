@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actool: 1.3.2 -> 1.4.0
-Date: Thu, 09 Apr 2026 12:09:37 +0000
-Message-ID: <508304.patch.50adaf4dada9@nixpkgs.nixlore.dev>
-In-Reply-To: <508304@nixpkgs.nixlore.dev>
-References: <508304@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: Default service unit hardening interferes with Intel iGPU monitoring
+Date: Thu, 09 Apr 2026 12:11:41 +0000
+Message-ID: <508301.c4214100792@nixpkgs.nixlore.dev>
+In-Reply-To: <508301@nixpkgs.nixlore.dev>
+References: <508301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508304/commits/50adaf4dada98728e3140b3a087d140a0b145d53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508301#issuecomment-4214100792
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/actool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the helpful remarks!
 
-diff --git a/pkgs/by-name/ac/actool/package.nix b/pkgs/by-name/ac/actool/package.nix
-index 079c79f9fdc8..f74aa007be56 100644
---- a/pkgs/by-name/ac/actool/package.nix
-+++ b/pkgs/by-name/ac/actool/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "actool";
--  version = "1.3.2";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "viraptor";
-     repo = "actool";
-     tag = finalAttrs.version;
--    hash = "sha256-4g4Uex6eE5ULKi9JGaOIlyTAzwuK0cPKdYMxTnvKN3U=";
-+    hash = "sha256-WtiunUS0E6t7X+5lZqm4vZJ7C4dvFGiUKfjvHwNNtR0=";
-   };
- 
-   build-system = with python3Packages; [
+Having senSetting `DeviceAllow` would be a bit tricky, since each systemsible default values for `DeviceAllow` would be a bit complicated, since each system behaves differently in that regard... `PrivateDevices = lib.mkForce false;` should be enough in most cases tho. Can you test if it works like that?
+
+If not, we would have to look into creating separate gpu options to allow finer adjustments to the settings!
