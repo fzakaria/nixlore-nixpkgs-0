@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 6.6.2 -> 6.7.5, _64gram: 1.1.94 -> 1.1.99
-Date: Thu, 09 Apr 2026 16:09:35 +0000
-Message-ID: <505783.merged.1775750975@nixpkgs.nixlore.dev>
-In-Reply-To: <505783@nixpkgs.nixlore.dev>
-References: <505783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 99.3.384 -> 99.5.394
+Date: Thu, 09 Apr 2026 17:13:18 +0000
+Message-ID: <505652.merged.1775754798@nixpkgs.nixlore.dev>
+In-Reply-To: <505652@nixpkgs.nixlore.dev>
+References: <505652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505783
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505652
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bffca1e7cbc2b9880f193923f759f0d683873f2e.
+Merged into master as 7d26b236a50979d1f9f4e99d7875a69bf3486d72.
