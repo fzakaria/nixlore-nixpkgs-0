@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: 2.44.0 -> 2.49.0
-Date: Wed, 08 Apr 2026 23:03:47 +0000
-Message-ID: <492297.merged.1775689427@nixpkgs.nixlore.dev>
-In-Reply-To: <492297@nixpkgs.nixlore.dev>
-References: <492297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sddm themes: avoid .dev outputs propagation
+Date: Thu, 09 Apr 2026 14:36:07 +0000
+Message-ID: <492336.merged.1775745367@nixpkgs.nixlore.dev>
+In-Reply-To: <492336@nixpkgs.nixlore.dev>
+References: <492336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492297
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492336
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcdf8a9b0b6c4fe073e660d14d5a260cc6bcb847.
+Merged into master as 3b8ea39fed3e5134ba8441abd1b420cc16040fec.
