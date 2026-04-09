@@ -1,15 +1,27 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 4.7.1 -> 4.8.0
-Date: Thu, 09 Apr 2026 16:22:07 +0000
-Message-ID: <508317.c4215774009@nixpkgs.nixlore.dev>
-In-Reply-To: <508317@nixpkgs.nixlore.dev>
-References: <508317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.14.0 -> 1.15.0
+Date: Thu, 09 Apr 2026 16:25:40 +0000
+Message-ID: <508103.c4215795504@nixpkgs.nixlore.dev>
+In-Reply-To: <508103@nixpkgs.nixlore.dev>
+References: <508103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508317#issuecomment-4215774009
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508103#issuecomment-4215795504
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508103`
+Commit: `bcee6b0fafa8232e49ac21dbabd127d634059295`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-authentication-service
