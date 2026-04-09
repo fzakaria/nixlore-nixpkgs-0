@@ -1,47 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NiceGUI has a Path Traversal in NiceGUI Upload Filename on Windows via Backslash Bypass of PurePosixPath Sanitization
-Date: Thu, 09 Apr 2026 07:44:32 +0000
-Message-ID: <508229@nixpkgs.nixlore.dev>
+Subject: Sleuth Kit ISO9660 SUSP Extension Reference Out-of-Bounds Read
+Date: Thu, 09 Apr 2026 07:44:40 +0000
+Message-ID: <508230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508230
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-39844](https://nvd.nist.gov/vuln/detail/CVE-2026-39844)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1027)
-- affected package maintainers: cc @fabaff
+- [CVE-2026-40026](https://nvd.nist.gov/vuln/detail/CVE-2026-40026)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1028)
+- affected package maintainers: cc @gfrascadorio, @7c6f434c
 
 ## Description
 
-NiceGUI is a Python-based UI framework. Prior to 3.10.0, Since PurePosixPath only recognizes forward slashes (/) as path separators, an attacker can bypass this sanitization on Windows by using backslashes (\) in the upload filename. Applications that construct file paths using file.name (a pattern demonstrated in NiceGUI's bundled examples) are vulnerable to arbitrary file write on Windows. This vulnerability is fixed in 3.10.0.
+The Sleuth Kit through 4.14.0 contains an out-of-bounds read vulnerability in the ISO9660 filesystem parser where the parse_susp() function trusts len_id, len_des, and len_src fields from the disk image to memcpy data into a stack buffer without verifying that the source data falls within the parsed SUSP block. An attacker can craft a malicious ISO image that causes reads past the end of the SUSP data buffer, and a zero-length SUSP entry can trigger an infinite parsing loop.
 
 ## References
 
-- [https://github.com/zauberzeug/nicegui/security/advisories/GHSA-w8wv-vfpc-hw2w](https://github.com/zauberzeug/nicegui/security/advisories/GHSA-w8wv-vfpc-hw2w) (`x_refsource_CONFIRM`)
-- [https://github.com/zauberzeug/nicegui/commit/d38a702e3af2da5b0708f689be8d71413fc77056](https://github.com/zauberzeug/nicegui/commit/d38a702e3af2da5b0708f689be8d71413fc77056) (`x_refsource_MISC`)
-- [https://github.com/zauberzeug/nicegui/releases/tag/v3.10.0](https://github.com/zauberzeug/nicegui/releases/tag/v3.10.0) (`x_refsource_MISC`)
+- [Pull Request](https://github.com/sleuthkit/sleuthkit/pull/3445) (`product`)
+- [Patch Commit](https://github.com/sleuthkit/sleuthkit/commit/a95b0ac21733b059a517aaefa667a17e1bcbdee1) (`patch`)
 
-**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
+**4.4 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `python312Packages.nicegui` (3.1.0@nixos-25.11)
-- `python313Packages.nicegui` (3.1.0@nixos-25.11, 3.7.1@nixos-unstable)
-- `python314Packages.nicegui` (3.7.1@nixos-unstable)
-- `python312Packages.nicegui-highcharts` (3.1.0@nixos-25.11)
-- `python313Packages.nicegui-highcharts` (3.1.0@nixos-25.11, 3.2.1@nixos-unstable)
-- `python314Packages.nicegui-highcharts` (3.2.1@nixos-unstable)
+- `sleuthkit` (4.14.0@nixos-25.11, 4.14.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508229
+GitHub: https://github.com/NixOS/nixpkgs/issues/508230
