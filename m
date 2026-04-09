@@ -1,26 +1,15 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add grove, tick, pike-md, and wen packages
-Date: Thu, 09 Apr 2026 19:08:48 +0000
-Message-ID: <507161.rc3060100517@nixpkgs.nixlore.dev>
-In-Reply-To: <507161.patch.3058087dad02@nixpkgs.nixlore.dev>
-References: <507161@nixpkgs.nixlore.dev> <507161.patch.3058087dad02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-25.11] util-linux: 2.41.3 -> 2.41.4
+Date: Thu, 09 Apr 2026 19:44:25 +0000
+Message-ID: <507199.merged.1775763865@nixpkgs.nixlore.dev>
+In-Reply-To: <507199@nixpkgs.nixlore.dev>
+References: <507199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507161#discussion_r3060100517
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507199
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grove/package.nix b/pkgs/by-name/gr/grove/package.nix
-> @@ -0,0 +1,56 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
-> +let
-> +  version = "0.13.0";
-
-Also, I'm fairly sure this should be under the `buildGoModule{}` block
+Merged into staging-25.11 as bdbd1d49d7a363553a2e55a64c877c8015807356.
