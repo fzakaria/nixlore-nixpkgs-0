@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.auto-entities: 2.1.0 -> 2.2.0
-Date: Thu, 09 Apr 2026 16:46:18 +0000
-Message-ID: <508361.patch.11b51d906ded@nixpkgs.nixlore.dev>
-In-Reply-To: <508361@nixpkgs.nixlore.dev>
-References: <508361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 4.7.1 -> 4.8.0
+Date: Thu, 09 Apr 2026 16:47:19 +0000
+Message-ID: <508317.c4215957398@nixpkgs.nixlore.dev>
+In-Reply-To: <508317@nixpkgs.nixlore.dev>
+References: <508317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508361/commits/11b51d906dedfb4d420efc3077e2e075a4c1854c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508317#issuecomment-4215957398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@florian-sanders-cc wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-index d113600c562c..708b9c4df730 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "auto-entities";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Lint-Free-Technology";
-     repo = "lovelace-auto-entities";
-     tag = "v${version}";
--    hash = "sha256-lErNtkRS6xbbpNvqrOu8k8ZZyKcwwzP/6Hlll4CggEQ=";
-+    hash = "sha256-z+WrkLPuyzfYiKqfCmVyj1o7z/WjByr7gYoJblyQS3I=";
-   };
- 
--  npmDepsHash = "sha256-diRmXYsbsMP6jC/dBRraRDknloZKA1SNrnoLST8wMfw=";
-+  npmDepsHash = "sha256-09JWRjHhGHQ2NtLgY5x/dH/B+l/Sy4OfbEckHY3ezZI=";
- 
-   installPhase = ''
-     runHook preInstall
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: florian-sanders-cc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: florian-sanders-cc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
