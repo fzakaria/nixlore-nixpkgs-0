@@ -1,31 +1,54 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter335: fix crash when creating a new project
-Date: Thu, 09 Apr 2026 19:18:26 +0000
-Message-ID: <508402.patch.03bbab5113b3@nixpkgs.nixlore.dev>
-In-Reply-To: <508402@nixpkgs.nixlore.dev>
-References: <508402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mypy: disable broken base64 test after cpython decoder change
+Date: Thu, 09 Apr 2026 19:20:21 +0000
+Message-ID: <508403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508402/commits/03bbab5113b3f8d5a3ec63ab295b3904525ac815
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508403
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/flutter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> [!NOTE]
+> Waiting for the CPython updates in https://github.com/NixOS/nixpkgs/pull/508075
 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index eaa6ef2f5bf3..093664af2a70 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -178,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir --parents packages/flutter_tools/.dart_tool
-     ln --symbolic ${flutter-tools.pubcache}/package_config.json packages/flutter_tools/.dart_tool/package_config.json
-   ''
--  + lib.optionalString (lib.versionOlder version "3.33") ''
-+  + lib.optionalString (lib.versionOlder version "3.36") ''
-     echo -n "${version}" > version
-   ''
-   + ''
+A change to the base64 decoder in CPython 3.13.13 and 3.14.4 causes this test to fail. At the time of writing, upstream skips the test.
+
+Upstream issue: https://github.com/python/mypy/issues/21120
+CPython issue: https://github.com/python/cpython/issues/145264
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{13,14}Packages.mypy` on top of #508075
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508403
+base-commit: eeadbd17f37890645446f72d5944022b6e398e8a
