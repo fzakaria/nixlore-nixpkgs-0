@@ -1,53 +1,42 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightning-loop: 0.32.1-beta -> 0.33.0-beta
-Date: Thu, 09 Apr 2026 00:13:14 +0000
-Message-ID: <508126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightning-loop: 0.32.1-beta -> 0.33.0-beta
+Date: Thu, 09 Apr 2026 00:13:15 +0000
+Message-ID: <508126.patch.da66efbfc556@nixpkgs.nixlore.dev>
+In-Reply-To: <508126@nixpkgs.nixlore.dev>
+References: <508126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508126/commits/da66efbfc556a64f129cd6f7844c8ec720064a9a
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Release notes
-
- - Add `--max_swap_fee_sat` and `--max_swap_fee_ppm` flags to `loop static in`.
- - bug fixes
-
-https://github.com/lightninglabs/loop/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508126
-base-commit: 7252074c0b580178b9b8b07112f9eba353933201
+ pkgs/by-name/li/lightning-loop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/lightning-loop/package.nix b/pkgs/by-name/li/lightning-loop/package.nix
+index 953148101a7f..de703a7f968b 100644
+--- a/pkgs/by-name/li/lightning-loop/package.nix
++++ b/pkgs/by-name/li/lightning-loop/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lightning-loop";
+-  version = "0.32.1-beta";
++  version = "0.33.0-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "loop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-gITl33H7fxF1YbJZJJBQk/V4wgbV5BtzBkLRvzVelmU=";
++    hash = "sha256-LfVC/s7VNc3LvypjdSFo0s2Ssmhk1Lzm9ojWGqaNCmI=";
+   };
+ 
+-  vendorHash = "sha256-ZFh21v8X/Bdrumpt2+u8lJgbQgNSX+PWRRsjr++C4/U=";
++  vendorHash = "sha256-pzcOKYw2kXfGUOBZmuUYuEfRUY8f1PSj30tvhttEwAk=";
+ 
+   subPackages = [
+     "cmd/loop"
