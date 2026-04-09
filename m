@@ -1,30 +1,29 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unixodbcDrivers.mariadb: add hythera as maintainer
-Date: Thu, 09 Apr 2026 16:07:32 +0000
-Message-ID: <508355.patch.11737cb0a430@nixpkgs.nixlore.dev>
-In-Reply-To: <508355@nixpkgs.nixlore.dev>
-References: <508355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.11.107 -> 0.11.131
+Date: Thu, 09 Apr 2026 16:08:34 +0000
+Message-ID: <508259.c4215693133@nixpkgs.nixlore.dev>
+In-Reply-To: <508259@nixpkgs.nixlore.dev>
+References: <508259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508355/commits/11737cb0a4307728a7d8ca4c40798020bef8415b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508259#issuecomment-4215693133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/unixODBCDrivers/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@jamesward wants to merge this PR.
 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index 3e2bda487a73..80ce13b7d5fa 100644
---- a/pkgs/development/libraries/unixODBCDrivers/default.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -92,6 +92,7 @@
-       description = "MariaDB ODBC database driver";
-       homepage = "https://downloads.mariadb.org/connector-odbc/";
-       license = lib.licenses.gpl2;
-+      maintainers = with lib.maintainers; [ hythera ];
-       platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     };
-   });
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jamesward is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
