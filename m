@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove wackbyte
-Date: Wed, 08 Apr 2026 01:56:10 +0000
-Message-ID: <443872.c4203294445@nixpkgs.nixlore.dev>
-In-Reply-To: <443872@nixpkgs.nixlore.dev>
-References: <443872@nixpkgs.nixlore.dev>
+Subject: Re: sddm-chili-theme: module "QtQuick.Controls" failed to load
+Date: Thu, 09 Apr 2026 15:18:16 +0000
+Message-ID: <443812.c4215368454@nixpkgs.nixlore.dev>
+In-Reply-To: <443812@nixpkgs.nixlore.dev>
+References: <443812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443872#issuecomment-4203294445
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443812#issuecomment-4215368454
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I always miss these, thanks for your time as a co-maintainer! It'll be more lonely without you <3
+Assuming this is fixed by linked pr, if not please ping me
