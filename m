@@ -1,56 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rfc3161-client: migrate to finalAttrs
-Date: Thu, 09 Apr 2026 14:50:40 +0000
-Message-ID: <508343.patch.5defe9e445f1@nixpkgs.nixlore.dev>
-In-Reply-To: <508343@nixpkgs.nixlore.dev>
-References: <508343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginxModules.vod: 1.33 -> 1.7.0; switch to fork
+Date: Thu, 09 Apr 2026 14:51:29 +0000
+Message-ID: <508344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508343/commits/5defe9e445f179e8283a08cc84828a078502223f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508344
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rfc3161-client/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The kaltura upstream has not merged any PRs since 2024-05. In the
+meantime a well-maintained upstream has picked up open PRs and made 12
+releases since 2025-06.
 
-diff --git a/pkgs/development/python-modules/rfc3161-client/default.nix b/pkgs/development/python-modules/rfc3161-client/default.nix
-index 3d567f11904d..9d8dfdc33826 100644
---- a/pkgs/development/python-modules/rfc3161-client/default.nix
-+++ b/pkgs/development/python-modules/rfc3161-client/default.nix
-@@ -9,7 +9,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "rfc3161-client";
-   version = "1.0.6";
-   pyproject = true;
-@@ -17,12 +17,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "trailofbits";
-     repo = "rfc3161-client";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-8OjohrHqUgsKXRZ28Au6Un6Wlzh81XVSQosoQC2f+Fs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src pname;
-+    inherit (finalAttrs) src pname;
-     hash = "sha256-jQsogV+qR0jAkHz/Slg9oBO/f96osU8YcjuaX4ZJQTk=";
-   };
- 
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [ bot-wxt1221 ];
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.all;
--    changelog = "https://github.com/trailofbits/rfc3161-client/releases/tag/v${version}";
-+    changelog = "https://github.com/trailofbits/rfc3161-client/releases/tag/${finalAttrs.src.tag}";
-     description = "Opinionated Python RFC3161 Client";
-   };
--}
-+})
+For Frigate we now need to set  `vod_hls_version = 6`, since it uses `fMP4`.
+
+> For maximum compatibility, set the version to the lowest value that allows the required features for playback. While this is not strictly spec-compliant, most clients are lenient and will ignore unknown or unsupported tags. However, advanced features (such as fMP4) may not be recognized or used by clients unless the version is set to the minimum required for those features.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508344
+base-commit: 006d5b41484b2a8c8259a13c34048ad030a49500
