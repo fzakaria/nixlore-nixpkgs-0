@@ -1,111 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "infectiious" <infectiious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus: 3.10.0 -> 3.11.1
-Date: Thu, 09 Apr 2026 05:04:18 +0000
-Message-ID: <508177.c4211569639@nixpkgs.nixlore.dev>
-In-Reply-To: <508177@nixpkgs.nixlore.dev>
-References: <508177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] enpass: Updater fix.
+Date: Thu, 09 Apr 2026 05:06:26 +0000
+Message-ID: <508183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508177#issuecomment-4211569639
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508183
+X-GitHub-Login: infectiious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Fixed outdated paths in updater.
+- Added 'packaging' dependency in updater buildInputs.
+- Ran updater for latest version (already exists in `master`).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 508177`
-Commit: [`e8fadeb6b6ac2b9b24684506993dd452d0750530`](https://github.com/NixOS/nixpkgs/commit/e8fadeb6b6ac2b9b24684506993dd452d0750530) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8fadeb6b6ac2b9b24684506993dd452d0750530..pull/508177/head))
-Merge: [`dab586e223b10d499fdb182366f6c3f3f854b51b`](https://github.com/NixOS/nixpkgs/commit/dab586e223b10d499fdb182366f6c3f3f854b51b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24172760974
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
-
----
-
-Error logs: `x86_64-linux`
-
-prometheus
-<pre>ok  	github.com/prometheus/prometheus/util/annotations	0.004s
-ok  	github.com/prometheus/prometheus/util/compression	0.006s
-ok  	github.com/prometheus/prometheus/util/convertnhcb	0.004s
-ok  	github.com/prometheus/prometheus/util/fmtutil	0.004s
-ok  	github.com/prometheus/prometheus/util/fuzzing	0.112s
-ok  	github.com/prometheus/prometheus/util/httputil	0.010s
-ok  	github.com/prometheus/prometheus/util/junitxml	0.002s
-ok  	github.com/prometheus/prometheus/util/logging	0.206s
-ok  	github.com/prometheus/prometheus/util/namevalidationutil	0.004s
-ok  	github.com/prometheus/prometheus/util/netconnlimit	0.608s
-ok  	github.com/prometheus/prometheus/util/notifications	0.306s
-ok  	github.com/prometheus/prometheus/util/pool	0.003s
---- FAIL: TestFsType (0.00s)
-    statfs_unix_test.go:35:
-        	Error Trace:	/build/source/util/runtime/statfs_unix_test.go:35
-        	Error:      	Expect &quot;9123683e&quot; to match &quot;^[A-Z][A-Z0-9_]*_MAGIC$&quot;
-        	Test:       	TestFsType
-FAIL
-FAIL	github.com/prometheus/prometheus/util/runtime	0.004s
-FAIL</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
-
----
-
-Error logs: `aarch64-linux`
-
-prometheus
-<pre>ok  	github.com/prometheus/prometheus/util/annotations	0.004s
-ok  	github.com/prometheus/prometheus/util/compression	0.005s
-ok  	github.com/prometheus/prometheus/util/convertnhcb	0.004s
-ok  	github.com/prometheus/prometheus/util/fmtutil	0.004s
-ok  	github.com/prometheus/prometheus/util/fuzzing	0.077s
-ok  	github.com/prometheus/prometheus/util/httputil	0.009s
-ok  	github.com/prometheus/prometheus/util/junitxml	0.002s
-ok  	github.com/prometheus/prometheus/util/logging	0.205s
-ok  	github.com/prometheus/prometheus/util/namevalidationutil	0.003s
-ok  	github.com/prometheus/prometheus/util/netconnlimit	0.608s
-ok  	github.com/prometheus/prometheus/util/notifications	0.306s
-ok  	github.com/prometheus/prometheus/util/pool	0.003s
---- FAIL: TestFsType (0.00s)
-    statfs_unix_test.go:35:
-        	Error Trace:	/build/source/util/runtime/statfs_unix_test.go:35
-        	Error:      	Expect &quot;9123683e&quot; to match &quot;^[A-Z][A-Z0-9_]*_MAGIC$&quot;
-        	Test:       	TestFsType
-FAIL
-FAIL	github.com/prometheus/prometheus/util/runtime	0.003s
-FAIL</pre>
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- prometheus
-- prometheus.cli
-- prometheus.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/508183
+base-commit: d1ebff6bf2f9e3c8e36c606a17009c11f9573fe6
