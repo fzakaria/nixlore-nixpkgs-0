@@ -1,48 +1,38 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "Elec3137" <elec3137+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: add warning on no updated channels
-Date: Thu, 09 Apr 2026 00:04:29 +0000
-Message-ID: <508121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: add warning on no updated channels
+Date: Thu, 09 Apr 2026 00:04:30 +0000
+Message-ID: <508121.patch.2cec6a0f4ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <508121@nixpkgs.nixlore.dev>
+References: <508121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508121/commits/2cec6a0f4ef9a84963d3aba95c9b24b74e970a67
 X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes https://github.com/NixOS/nixpkgs/issues/508102
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508121
-base-commit: f4b49ed5fba17dbbb2104398dcba5bb9d466fe3f
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 0e89656ec7aa..c825320eae74 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -738,6 +738,7 @@ def upgrade_channels(all_channels: bool = False, sudo: bool = False) -> None:
+             "also pass '--sudo' or run the command as root (e.g., with sudo)"
+         )
+ 
++    channel_updated = False
+     for channel_path in Path("/nix/var/nix/profiles/per-user/root/channels/").glob("*"):
+         if channel_path.is_dir() and (
+             all_channels
+@@ -749,3 +750,7 @@ def upgrade_channels(all_channels: bool = False, sudo: bool = False) -> None:
+                 check=False,
+                 sudo=sudo,
+             )
++            channel_updated = True
++
++    if not channel_updated:
++        logger.warning("'--upgrade(-all)' flag passed but no channels to update")
