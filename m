@@ -1,12 +1,12 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix ssh-generator
-Date: Thu, 09 Apr 2026 20:18:09 +0000
-Message-ID: <506755.r4085160352@nixpkgs.nixlore.dev>
-In-Reply-To: <506755@nixpkgs.nixlore.dev>
-References: <506755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: support omitting kernel parameter root
+Date: Thu, 09 Apr 2026 20:21:18 +0000
+Message-ID: <506753.r4085177597@nixpkgs.nixlore.dev>
+In-Reply-To: <506753@nixpkgs.nixlore.dev>
+References: <506753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506755#pullrequestreview-4085160352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506753#pullrequestreview-4085177597
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
