@@ -1,13 +1,13 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ber_metaocaml: 114 -> 153
-Date: Thu, 09 Apr 2026 04:09:28 +0000
-Message-ID: <508161.c4211392520@nixpkgs.nixlore.dev>
-In-Reply-To: <508161@nixpkgs.nixlore.dev>
-References: <508161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opentxl: support cross compilation
+Date: Thu, 09 Apr 2026 04:10:31 +0000
+Message-ID: <508172.c4211395681@nixpkgs.nixlore.dev>
+In-Reply-To: <508172@nixpkgs.nixlore.dev>
+References: <508172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508161#issuecomment-4211392520
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508172#issuecomment-4211395681
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 508161`
-Commit: [`a62f385df3b74ccb12613001b3f2c95afb089b78`](https://github.com/NixOS/nixpkgs/commit/a62f385df3b74ccb12613001b3f2c95afb089b78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a62f385df3b74ccb12613001b3f2c95afb089b78..pull/508161/head))
-Merge: [`cf6272dcd79a655506164f460af231dd15dfae29`](https://github.com/NixOS/nixpkgs/commit/cf6272dcd79a655506164f460af231dd15dfae29)
+Command: `nixpkgs-review pr 508172`
+Commit: [`e087923510dfbba1c71b35a549f4bbb1dcf07161`](https://github.com/NixOS/nixpkgs/commit/e087923510dfbba1c71b35a549f4bbb1dcf07161) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e087923510dfbba1c71b35a549f4bbb1dcf07161..pull/508172/head))
+Merge: [`44d09ae3238502301e0ef8fc306391ea5b2a91e3`](https://github.com/NixOS/nixpkgs/commit/44d09ae3238502301e0ef8fc306391ea5b2a91e3)
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24170265953
+Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/24171743737
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- ber_metaocaml
+- opentxl
+- opentxl-unwrapped
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 2 packages built:
+
+- opentxl
+- opentxl-unwrapped
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- ber_metaocaml
+- opentxl
+- opentxl-unwrapped
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opentxl
+- opentxl-unwrapped
