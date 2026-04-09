@@ -1,55 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] route-graph: 0.3.0 -> 0.4.0
-Date: Thu, 09 Apr 2026 07:55:11 +0000
-Message-ID: <508240.patch.49cca1a3df3d@nixpkgs.nixlore.dev>
-In-Reply-To: <508240@nixpkgs.nixlore.dev>
-References: <508240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nbytes: 0.1.3 -> 0.1.4
+Date: Thu, 09 Apr 2026 07:58:56 +0000
+Message-ID: <508241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508240/commits/49cca1a3df3d068da374c676f39e53b54b0fc8ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508241
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/audius/route-graph/compare/0.3.0...0.4.0
+## Things done
 
-Changelog: https://github.com/audius/route-graph/releases/tag/0.4.0
+https://github.com/nodejs/nbytes/releases/tag/v0.1.4
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ro/route-graph/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ro/route-graph/package.nix b/pkgs/by-name/ro/route-graph/package.nix
-index 91fd936626d0..3cc4d733da41 100644
---- a/pkgs/by-name/ro/route-graph/package.nix
-+++ b/pkgs/by-name/ro/route-graph/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "route-graph";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "audius";
-     repo = "route-graph";
-     tag = finalAttrs.version;
--    hash = "sha256-NxATrPx1JzEripu4x2UkFSAgrJUYQ7P7U2C6EmNuY5g=";
-+    hash = "sha256-aLTzej4YtKkQE5q8LKxIBe+aqrjwrG+2pbonzlWhLvU=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -33,8 +33,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     typing-extensions
-   ]);
- 
--  # Project has no tests
--  doCheck = false;
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytest-mock
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "route_graph" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/508241
+base-commit: 71d2b2571a5ced8c26d8ed321412cd3eea115708
