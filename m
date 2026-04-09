@@ -1,15 +1,19 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotenvx-1.51.4
-Date: Mon, 06 Apr 2026 03:53:33 +0000
-Message-ID: <478005.closed.1775447613@nixpkgs.nixlore.dev>
-In-Reply-To: <478005@nixpkgs.nixlore.dev>
-References: <478005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zammad: add gpg option
+Date: Thu, 09 Apr 2026 08:22:18 +0000
+Message-ID: <478033.r4080792613@nixpkgs.nixlore.dev>
+In-Reply-To: <478033@nixpkgs.nixlore.dev>
+References: <478033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478005
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478033#pullrequestreview-4080792613
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+This is simple enough, I think we should add it.
+
+Reviewed-by: meenzen <meenzen@users.noreply.github.com>
