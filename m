@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.firebase-admin: 7.3.0 -> 7.4.0
-Date: Fri, 10 Apr 2026 02:01:16 +0000
-Message-ID: <508498.patch.fb53728f297a@nixpkgs.nixlore.dev>
-In-Reply-To: <508498@nixpkgs.nixlore.dev>
-References: <508498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayqt: 0.3.0-unstable-2026-01-05 -> 0.3.0-unstable-2026-03-03
+Date: Fri, 10 Apr 2026 02:02:49 +0000
+Message-ID: <508494.c4219434254@nixpkgs.nixlore.dev>
+In-Reply-To: <508494@nixpkgs.nixlore.dev>
+References: <508494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508498/commits/fb53728f297a8b8e78228810b8f21ac00227c18b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508494#issuecomment-4219434254
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/firebase-admin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/firebase-admin/default.nix b/pkgs/development/python-modules/firebase-admin/default.nix
-index 741669b3cd78..11718315903c 100644
---- a/pkgs/development/python-modules/firebase-admin/default.nix
-+++ b/pkgs/development/python-modules/firebase-admin/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "firebase-admin";
--  version = "7.3.0";
-+  version = "7.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-admin-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Or9F+bW5rW7+XnP7AQayfhZNtRuYdgotKOQdodeTA1k=";
-+    hash = "sha256-RaoBR9NVFdpIXuSVQScAySWpUOumV+flkfKMBGOFs6w=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508494`
+Commit: [`4a7bd75948b32c31d33229ce5c6ba22ba4ab4b21`](https://github.com/NixOS/nixpkgs/commit/4a7bd75948b32c31d33229ce5c6ba22ba4ab4b21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a7bd75948b32c31d33229ce5c6ba22ba4ab4b21..pull/508494/head))
+Merge: [`4be1244909efc03e7e8396e5e688cdd010266852`](https://github.com/NixOS/nixpkgs/commit/4be1244909efc03e7e8396e5e688cdd010266852)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24222387609
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kdePackages.wayqt (qt6Packages.wayqt)
+- kdePackages.wayqt.dev (qt6Packages.wayqt.dev)
+- qtgreet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kdePackages.wayqt (qt6Packages.wayqt)
+- kdePackages.wayqt.dev (qt6Packages.wayqt.dev)
+- qtgreet
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
