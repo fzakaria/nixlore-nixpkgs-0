@@ -1,165 +1,115 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/59] octavePackages.ltfat: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:53 +0000
-Message-ID: <508480.patch.3b4016a51e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/59] octavePackages.mapping: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:54 +0000
+Message-ID: <508480.patch.6ee24848fc03@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/3b4016a51e1c1d3db3ffa36ca0b354c205d499e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/6ee24848fc03840701899a025ddd92d175a3ba9c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/lt/ltfat/package.nix              | 58 +++++++++++++++++++
- .../octave-modules/ltfat/default.nix          | 52 -----------------
- pkgs/top-level/octave-packages.nix            | 10 ----
- 3 files changed, 58 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/lt/ltfat/package.nix
- delete mode 100644 pkgs/development/octave-modules/ltfat/default.nix
+ .../by-name/ma/mapping/package.nix            | 34 +++++++++++++++++++
+ .../octave-modules/mapping/default.nix        | 34 -------------------
+ pkgs/top-level/octave-packages.nix            |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/ma/mapping/package.nix
+ delete mode 100644 pkgs/development/octave-modules/mapping/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/lt/ltfat/package.nix b/pkgs/development/octave-modules/by-name/lt/ltfat/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/ma/mapping/package.nix b/pkgs/development/octave-modules/by-name/ma/mapping/package.nix
 new file mode 100644
-index 000000000000..2030654d785a
+index 000000000000..5f130b9995b7
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/lt/ltfat/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/octave-modules/by-name/ma/mapping/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  buildOctavePackage,
 +  lib,
 +  fetchurl,
-+  fftwFloat,
-+  fftwLongDouble,
-+  lapack,
-+  blas,
-+  octave,
++  io, # >= 2.2.7
++  geometry, # >= 4.0.0
++  gdal,
 +}:
 +
-+let
-+  inherit (octave)
-+    fftw
-+    fftwSinglePrec
-+    portaudio
-+    jdk
-+    ;
-+in
-+
 +buildOctavePackage rec {
-+  pname = "ltfat";
-+  version = "2.6.0";
++  pname = "mapping";
++  version = "1.4.3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ltfat/ltfat/releases/download/v${version}/${pname}-${version}-of.tar.gz";
-+    sha256 = "sha256-FMDZ8XFhLG7KDoUjtXvafekg6tSltwBaO0+//jMzJj4=";
++    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
++    sha256 = "sha256-IYiyRjnHCHhAFy5gR/dcuKWY11gSCubggQzmMAqGmhs=";
 +  };
 +
-+  buildInputs = [
-+    fftw
-+    fftwSinglePrec
-+    fftwFloat
-+    fftwLongDouble
-+    lapack
-+    blas
-+    portaudio
-+    jdk
++  propagatedBuildInputs = [
++    gdal
++  ];
++
++  requiredOctavePackages = [
++    io
++    geometry
 +  ];
 +
 +  meta = {
-+    name = "The Large Time-Frequency Analysis Toolbox";
-+    homepage = "https://gnu-octave.github.io/packages/ltfat/";
++    homepage = "https://gnu-octave.github.io/packages/mapping/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Toolbox for working with time-frequency analysis, wavelets and signal processing";
-+    longDescription = ''
-+      The Large Time/Frequency Analysis Toolbox (LTFAT) is a Matlab/Octave
-+      toolbox for working with time-frequency analysis, wavelets and signal
-+      processing. It is intended both as an educational and a computational
-+      tool. The toolbox provides a large number of linear transforms including
-+      Gabor and wavelet transforms along with routines for constructing windows
-+      (filter prototypes) and routines for manipulating coefficients.
-+    '';
-+    # https://github.com/ltfat/ltfat/issues/203
-+    broken = true;
++    description = "Simple mapping and GIS .shp .dxf and raster file functions";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/ltfat/default.nix b/pkgs/development/octave-modules/ltfat/default.nix
+diff --git a/pkgs/development/octave-modules/mapping/default.nix b/pkgs/development/octave-modules/mapping/default.nix
 deleted file mode 100644
-index 55184905aefe..000000000000
---- a/pkgs/development/octave-modules/ltfat/default.nix
+index 5f130b9995b7..000000000000
+--- a/pkgs/development/octave-modules/mapping/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
 -  fetchurl,
--  fftw,
--  fftwSinglePrec,
--  fftwFloat,
--  fftwLongDouble,
--  lapack,
--  blas,
--  portaudio,
--  jdk,
+-  io, # >= 2.2.7
+-  geometry, # >= 4.0.0
+-  gdal,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "ltfat";
--  version = "2.6.0";
+-  pname = "mapping";
+-  version = "1.4.3";
 -
 -  src = fetchurl {
--    url = "https://github.com/ltfat/ltfat/releases/download/v${version}/${pname}-${version}-of.tar.gz";
--    sha256 = "sha256-FMDZ8XFhLG7KDoUjtXvafekg6tSltwBaO0+//jMzJj4=";
+-    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-IYiyRjnHCHhAFy5gR/dcuKWY11gSCubggQzmMAqGmhs=";
 -  };
 -
--  buildInputs = [
--    fftw
--    fftwSinglePrec
--    fftwFloat
--    fftwLongDouble
--    lapack
--    blas
--    portaudio
--    jdk
+-  propagatedBuildInputs = [
+-    gdal
+-  ];
+-
+-  requiredOctavePackages = [
+-    io
+-    geometry
 -  ];
 -
 -  meta = {
--    name = "The Large Time-Frequency Analysis Toolbox";
--    homepage = "https://gnu-octave.github.io/packages/ltfat/";
+-    homepage = "https://gnu-octave.github.io/packages/mapping/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Toolbox for working with time-frequency analysis, wavelets and signal processing";
--    longDescription = ''
--      The Large Time/Frequency Analysis Toolbox (LTFAT) is a Matlab/Octave
--      toolbox for working with time-frequency analysis, wavelets and signal
--      processing. It is intended both as an educational and a computational
--      tool. The toolbox provides a large number of linear transforms including
--      Gabor and wavelet transforms along with routines for constructing windows
--      (filter prototypes) and routines for manipulating coefficients.
--    '';
--    # https://github.com/ltfat/ltfat/issues/203
--    broken = true;
+-    description = "Simple mapping and GIS .shp .dxf and raster file functions";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 10fd8185273b..877744dab099 100644
+index 877744dab099..b2c850cdd73b 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,16 +69,6 @@ makeScope newScope (
+@@ -69,8 +69,6 @@ makeScope newScope (
          inherit (pkgs) gsl;
        };
  
--      ltfat = callPackage ../development/octave-modules/ltfat {
--        inherit (octave)
--          fftw
--          fftwSinglePrec
--          portaudio
--          jdk
--          ;
--        inherit (pkgs) fftwFloat fftwLongDouble;
--      };
+-      mapping = callPackage ../development/octave-modules/mapping { };
 -
-       mapping = callPackage ../development/octave-modules/mapping { };
- 
        matgeom = callPackage ../development/octave-modules/matgeom { };
+ 
+       miscellaneous = callPackage ../development/octave-modules/miscellaneous { };
