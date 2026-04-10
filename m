@@ -1,393 +1,72 @@
 From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/modules/virtualisation/uml{,-vm}.nix: init
-Date: Fri, 10 Apr 2026 13:41:26 +0000
-Message-ID: <508618.patch.9ab3c57b5189@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linux_uml: Add release log entries and add module options to the manual
+Date: Fri, 10 Apr 2026 13:41:27 +0000
+Message-ID: <508618.patch.ad9e2f0c9121@nixpkgs.nixlore.dev>
 In-Reply-To: <508618@nixpkgs.nixlore.dev>
 References: <508618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508618/commits/9ab3c57b51899cf2702a175e0b9554bfc6c9876f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508618/commits/ad9e2f0c91214faecabc769ee64e105412702732
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds User-Mode Linux support to NixOS and can be used through
-system.build.uml-loader
 ---
- nixos/modules/module-list.nix           |   1 +
- nixos/modules/virtualisation/uml-vm.nix | 304 ++++++++++++++++++++++++
- nixos/modules/virtualisation/uml.nix    |  41 ++++
- 3 files changed, 346 insertions(+)
- create mode 100644 nixos/modules/virtualisation/uml-vm.nix
- create mode 100644 nixos/modules/virtualisation/uml.nix
+ doc/release-notes/rl-2605.section.md              | 2 ++
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ nixos/modules/module-list.nix                     | 1 +
+ nixos/modules/virtualisation/uml-vm.nix           | 2 ++
+ 4 files changed, 7 insertions(+)
 
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index f19364281c28..098da505542b 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -270,6 +270,8 @@
+ 
+ - Added `lovr` package, a LUA-based game engine for VR and XR applications.
+ 
++- Added `linux_uml`, a mainline port of Linux able to run in user mode on Linux.
++
+ - `openrgb` was updated to 1.0rc2, which now uses Plugin API version 4.
+   Some existing OpenRGB plugins may be incompatible or require updates.
+ 
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 576f3c6db4c4..456fbc3af612 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -74,6 +74,8 @@
+ 
+ - [DankMaterialShell](https://danklinux.com), a complete desktop shell for Wayland compositors built with Quickshell. Available as [programs.dms-shell](#opt-programs.dms-shell.enable).
+ 
++- User-Mode Linux, a version of Linux which can be run as a program on Linux without an external virtual machine. Available as [system.build.uml-loader](#opt-system.build) and configured through [virtualisation.uml](#opt-virtualisation.uml.drives)
++
+ - [pyroscope](https://github.com/grafana/pyroscope), a continuous profiling platform. that allows for performance debugging. Available as [services.pyroscope](#opt-services.pyroscope.enable)
+ 
+ - [dms-greeter](https://danklinux.com), a modern display manager greeter for DankMaterialShell that works with greetd and supports multiple Wayland compositors. Available as [services.displayManager.dms-greeter](#opt-services.displayManager.dms-greeter.enable).
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 44e0deb68dae..7e22a912f1c2 100644
+index 7e22a912f1c2..289893322899 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -2008,6 +2008,7 @@
-   ./virtualisation/qemu-guest-agent.nix
-   ./virtualisation/rosetta.nix
-   ./virtualisation/spice-usb-redirection.nix
-+  ./virtualisation/uml.nix
-   ./virtualisation/virtualbox-guest.nix
-   ./virtualisation/virtualbox-host.nix
-   ./virtualisation/vmware-guest.nix
+@@ -2021,6 +2021,7 @@
+   {
+     documentation.nixos.extraModules = [
+       ./virtualisation/qemu-vm.nix
++      ./virtualisation/uml-vm.nix
+       ./image/repart.nix
+     ];
+   }
 diff --git a/nixos/modules/virtualisation/uml-vm.nix b/nixos/modules/virtualisation/uml-vm.nix
-new file mode 100644
-index 000000000000..bc32f7321022
---- /dev/null
+index bc32f7321022..d748d338574d 100644
+--- a/nixos/modules/virtualisation/uml-vm.nix
 +++ b/nixos/modules/virtualisation/uml-vm.nix
-@@ -0,0 +1,304 @@
-+{
-+  config,
-+  lib,
-+  options,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.virtualisation;
-+  hostPkgs = cfg.host.pkgs;
-+  driveOpts =
-+    { ... }:
-+    {
-+      options = {
-+        file = lib.mkOption {
-+          type = lib.types.str;
-+          description = "The file image used for this drive";
-+        };
-+
-+        backingFile = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          example = "./backing-file";
-+          description = "The backing file used for the COW image";
-+        };
-+
-+        serial = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "The serial number for the ubd device";
-+        };
-+
-+        read-only = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = "Open ubd file read only";
-+        };
-+
-+        sync = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = "Open ubd files with the sync option set, this makes the host save changes to the disk as they are written";
-+        };
-+
-+        no-cow = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = "Ignore COW detection and open the drive directly";
-+        };
-+
-+        shared = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = "Treat the file as being shared between multiple instances and disable file locking";
-+        };
-+
-+        no-trim = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = "Disable trim/discard support on the device";
-+        };
-+      };
-+    };
-+
-+  # Descriptions are from https://docs.kernel.org/virt/uml/user_mode_linux_howto_v2.html#common-options
-+  netOpts =
-+    { config, ... }:
-+    {
-+      options = {
-+        options = lib.mkOption {
-+          type = lib.types.commas;
-+          description = "Vector transport options";
-+        };
-+        transport = lib.mkOption {
-+          type = lib.types.str;
-+          description = "The vector transport name";
-+        };
-+        depth = lib.mkOption {
-+          type = lib.types.nullOr lib.types.int;
-+          default = null;
-+          description = "Sets the queue depth for vector IO. This is the amount of packets UML will attempt to read or write in a single system call. The default number is 64 and is generally sufficient for most applications that need throughput in the 2-4 Gbit range. Higher speeds may require larger values.";
-+        };
-+        mac = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "Sets the interface MAC address value.";
-+        };
-+        gro = lib.mkOption {
-+          type = lib.types.bool;
-+          default = false;
-+          example = true;
-+          description = ''
-+            sets GRO off or on. Enables receive/transmit offloads. The effect of
-+            this option depends on the host side support in the transport which
-+            is being configured. In most cases it will enable TCP segmentation
-+            and RX/TX checksumming offloads. The setting must be identical on the
-+            host side and the UML side. The UML kernel will produce warnings if
-+            it is not. For example, GRO is enabled by default on local machine
-+            interfaces (e.g. veth pairs, bridge, etc), so it should be enabled in
-+            UML in the corresponding UML transports (raw, tap, hybrid) in order
-+            for networking to operate correctly.
-+          '';
-+        };
-+        mtu = lib.mkOption {
-+          type = lib.types.nullOr lib.types.int;
-+          default = null;
-+          description = "Sets the interface MTU";
-+        };
-+        headroom = lib.mkOption {
-+          type = lib.types.nullOr lib.types.int;
-+          default = null;
-+          description = "adjusts the default headroom (32 bytes) reserved if a packet will need to be re-encapsulated into for instance VXLAN.";
-+        };
-+        vec = lib.mkEnableOption "disable multipacket IO and fall back to packet at a time mode";
-+      };
-+      config = {
-+        options = lib.concatStringsSep "," (
-+          [
-+            "transport=${config.transport}"
-+          ]
-+          ++ (lib.optional (lib.isInt config.depth) "depth=${toString config.depth}")
-+          ++ (lib.optional (lib.isString config.mac) "mac=${config.mac}")
-+          ++ (lib.optional config.gro "gro=1")
-+          ++ (lib.optional (lib.isInt config.mtu) "mtu=${toString config.mtu}")
-+          ++ (lib.optional (lib.isInt config.headroom) "headroom=${toString config.headroom}")
-+          ++ (lib.optional config.vec "vec=0")
-+        );
-+      };
-+    };
-+
-+  mkDriveFlags =
-+    drive:
-+    lib.concatStrings [
-+      (lib.optionalString drive.read-only "r")
-+      (lib.optionalString drive.sync "s")
-+      (lib.optionalString drive.no-cow "d")
-+      (lib.optionalString drive.shared "c")
-+      (lib.optionalString drive.no-trim "t")
-+    ];
-+
-+  driveCmdline = lib.imap0 (
-+    index: drive:
-+    "ubd${toString index}${mkDriveFlags drive}=${drive.file}"
-+    + lib.optionalString (
-+      lib.isString drive.backingFile || lib.isString drive.serial
-+    ) ",${toString drive.backingFile}"
-+    + lib.optionalString (lib.isString drive.serial) ",${drive.serial}"
-+  ) cfg.uml.drives;
-+
-+  netCmdline = lib.imap0 (index: net: "vec${toString index}:${net.options}") cfg.uml.networks;
-+
-+  # Use well-defined and persistent filesystem labels to identify block devices.
-+  rootFilesystemLabel = "nixos";
-+
-+  rootDriveSerialAttr = "root";
-+
-+in
-+
-+{
-+  options = {
-+    virtualisation = {
-+      uml = {
-+        drives = lib.mkOption {
-+          type = lib.types.listOf (lib.types.submodule driveOpts);
-+          description = "The ubd drives used for User-Mode Linux";
-+        };
-+        options = lib.mkOption {
-+          type = lib.types.listOf lib.types.str;
-+          default = [ ];
-+          example = [ "con1=xterm" ];
-+          description = ''
-+            Command line parameters passed to the User-Mode Linux kernel
-+          '';
-+        };
-+        kernelPackages = options.boot.kernelPackages // {
-+          default = pkgs.linuxPackages_uml;
-+        };
-+        initrd = lib.mkOption {
-+          type = lib.types.str;
-+          default = "${config.system.build.toplevel}/${config.system.boot.loader.initrdFile}";
-+          defaultText = "\${config.system.build.initialRamdisk}/\${config.system.boot.loader.initrdFile}";
-+          description = ''
-+            When using User-Mode Linux, you may want to change the initrd
-+          '';
-+        };
-+        networks = lib.mkOption {
-+          type = lib.types.listOf (lib.types.submodule netOpts);
-+          description = "The vector networks used for User-Mode Linux";
-+        };
-+      };
-+    };
-+  };
-+  config = {
-+    boot = {
-+      initrd = {
-+        allowMissingModules = true;
-+        availableKernelModules = [ "hostfs" ];
-+      };
-+      loader = {
-+        grub = {
-+          enable = lib.mkForce false;
-+        };
-+      };
-+      kernelPackages = lib.mkVMOverride cfg.uml.kernelPackages;
-+    };
-+    system = {
-+      boot.loader.kernelFile = "vmlinux";
-+      build = {
-+        uml-loader = hostPkgs.writeShellScriptBin "run-${config.system.name}" ''
-+          export PATH=${lib.makeBinPath [ hostPkgs.coreutils ]}''${PATH:+:}$PATH
-+
-+          set -e
-+
-+          createEmptyFilesystemImage() {
-+            local name=$1
-+            local size=$2
-+            ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L ${rootFilesystemLabel} "$name" "$size"
-+          }
-+
-+          NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${toString config.virtualisation.diskImage}}") || test -z "$NIX_DISK_IMAGE"
-+
-+          if test -n "$NIX_DISK_IMAGE" && ! test -e "$NIX_DISK_IMAGE"; then
-+            echo "Disk image does not exist, creating the virtualisation disk image..."
-+            ${
-+              if cfg.useDefaultFilesystems then
-+                ''
-+                  createEmptyFilesystemImage "$NIX_DISK_IMAGE" "${toString cfg.diskSize}M"
-+                ''
-+              else
-+                ''
-+                  fallocate -l "${toString cfg.diskSize}M" "$NIX_DISK_IMAGE"
-+                ''
-+            }
-+          fi
-+
-+          if [ -z "$TMPDIR" ] || [ -z "$USE_TMPDIR" ]; then
-+            TMPDIR=(mktemp -d nix-vm.XXXXXXXXXX --tmpdir)
-+          fi
-+
-+          export PATH=${pkgs.vde2}/bin:${pkgs.uml-utilities.lib}/lib/uml:$PATH
-+
-+          export UML_PORT_HELPER=${pkgs.uml-utilities.lib}/lib/uml/port-helper
-+
-+          exec ${config.system.build.toplevel}/kernel \
-+            ${lib.concatStringsSep " \\\n  " config.virtualisation.uml.options} \
-+            "$@"
-+        '';
-+      };
-+    };
-+    # Unlike a non user-mode kernel, in User-Mode Linux, tty0 (con0) is a normal console and the default
-+    systemd.targets.getty.wants = [ "getty@tty0.service" ];
-+    virtualisation = {
-+      fileSystems =
-+        lib.mapAttrs' (tag: share: {
-+          name = share.target;
-+          value = {
-+            fsType = lib.mkForce "hostfs";
-+            options = lib.mkForce [ "hostfs=${share.source}" ];
-+          };
-+        }) config.virtualisation.sharedDirectories
-+        // {
-+          "/tmp/xchg" = {
-+            neededForBoot = lib.mkForce false;
-+            options = [ "noauto" ];
-+          };
-+          "/tmp/shared" = {
-+            neededForBoot = lib.mkForce false;
-+            options = [ "noauto" ];
-+          };
-+        };
-+      uml = {
-+        drives = lib.mkMerge [
-+          (lib.mkIf (cfg.diskImage != null) [
-+            {
-+              serial = rootDriveSerialAttr;
-+              file = ''"$NIX_DISK_IMAGE"'';
-+            }
-+          ])
-+          (lib.mkIf cfg.useNixStoreImage [
-+            {
-+              file = ''"$TMPDIR"/store.img'';
-+            }
-+          ])
-+          (lib.imap0 (idx: _: {
-+            file = "$(pwd)/empty${toString idx}.qcow2";
-+          }) cfg.emptyDiskImages)
-+        ];
-+        options = [
-+          "initrd=${config.virtualisation.uml.initrd}"
-+          "mem=${toString config.virtualisation.memorySize}M"
-+          "$(cat ${config.system.build.toplevel}/kernel-params) init=${config.system.build.toplevel}/init"
-+        ]
-+        ++ driveCmdline
-+        ++ netCmdline;
-+      };
-+    };
-+  };
-+}
-diff --git a/nixos/modules/virtualisation/uml.nix b/nixos/modules/virtualisation/uml.nix
-new file mode 100644
-index 000000000000..64d28f431c92
---- /dev/null
-+++ b/nixos/modules/virtualisation/uml.nix
-@@ -0,0 +1,41 @@
-+{
-+  config,
-+  extendModules,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  umlVariant = extendModules {
-+    modules = [
-+      ./uml-vm.nix
-+      ./qemu-vm.nix
-+    ];
-+  };
-+in
-+
-+{
-+  options = {
-+    virtualisation = {
-+      umlVariant = lib.mkOption {
-+        description = ''
-+          Machine configurations for use with User-Mode Linux
-+        '';
-+        inherit (umlVariant) type;
-+        default = { };
-+        visible = "shallow";
-+      };
-+    };
-+  };
-+  config = {
-+    system = {
-+      build = {
-+        uml-loader = lib.mkDefault config.virtualisation.umlVariant.system.build.uml-loader;
-+      };
-+    };
-+  };
-+
-+  # uses extendModules
-+  meta.buildDocsInSandbox = false;
-+}
+@@ -180,6 +180,8 @@ in
+         };
+         kernelPackages = options.boot.kernelPackages // {
+           default = pkgs.linuxPackages_uml;
++          defaultText = lib.literalExpression "pkgs.linuxPackages_uml";
++          exampleText = lib.literalExpression "pkgs.linuxPackages_uml_latest";
+         };
+         initrd = lib.mkOption {
+           type = lib.types.str;
