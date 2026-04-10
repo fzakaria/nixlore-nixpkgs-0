@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcap: fix build with gcc15
-Date: Fri, 10 Apr 2026 12:59:13 +0000
-Message-ID: <506129.c4223899093@nixpkgs.nixlore.dev>
-In-Reply-To: <506129@nixpkgs.nixlore.dev>
-References: <506129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-mixer: init at 3.2.0
+Date: Fri, 10 Apr 2026 14:45:31 +0000
+Message-ID: <506231.rc3064986374@nixpkgs.nixlore.dev>
+In-Reply-To: <506231.rc3038488303@nixpkgs.nixlore.dev>
+References: <506231@nixpkgs.nixlore.dev> <506231.rc3038488303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506129#issuecomment-4223899093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506231#discussion_r3064986374
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #508605
+> diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    (lib.cmakeBool "SDLMIXER_STRICT" true)
+> +    (lib.cmakeBool "SDLMIXER_VENDORED" false)
+> +    (lib.cmakeBool "SDLMIXER_DEPS_SHARED" false)
+> +    (lib.cmakeBool "SDLMIXER_TESTS" finalAttrs.finalPackage.doCheck)
+> +    (lib.cmakeBool "SDLMIXER_EXAMPLES" false)
+> +
+> +    # Prefer system codec libraries over built-in single-header decoders.
+> +    (lib.cmakeBool "SDLMIXER_FLAC_LIBFLAC" true)
+
+You missed this one.
