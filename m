@@ -1,27 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
-Date: Fri, 10 Apr 2026 14:30:28 +0000
-Message-ID: <508532.rc3064901259@nixpkgs.nixlore.dev>
-In-Reply-To: <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
-References: <508532@nixpkgs.nixlore.dev> <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.liberime: add build step to compile dynamic module
+Date: Fri, 10 Apr 2026 14:31:36 +0000
+Message-ID: <508348.r4090128558@nixpkgs.nixlore.dev>
+In-Reply-To: <508348@nixpkgs.nixlore.dev>
+References: <508348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#discussion_r3064901259
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348#pullrequestreview-4090128558
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-> @@ -28,32 +29,39 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -      # Changing the pnpm version requires updating `pnpmDeps.hash`.
-> -      extraArgs = [ "--version=skip" ];
-> -    })
-> -  ];
-> +  passthru = {
-> +    tests.version = testers.testVersion {
-> +      package = finalAttrs.finalPackage;
-> +      command = "HOME=$(mktemp -d) podman-desktop --version";
-
-can we use `writableTmpDirAsHomeHook` here?
+Changes requested.
