@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFontsHook: install some more font formats
-Date: Fri, 10 Apr 2026 08:38:00 +0000
-Message-ID: <505659.merged.1775810280@nixpkgs.nixlore.dev>
-In-Reply-To: <505659@nixpkgs.nixlore.dev>
-References: <505659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0-rolling-2026-02-28_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-04-15?=
+Date: Fri, 10 Apr 2026 14:55:38 +0000
+Message-ID: <505671.c4224655839@nixpkgs.nixlore.dev>
+In-Reply-To: <505671@nixpkgs.nixlore.dev>
+References: <505671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505659
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505671#issuecomment-4224655839
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c42cb08985c74a09239186a695b58d70cf4fb805.
+Why should it be squashed? These are different versions (days) that could have been merged at any time had the review come more timely? I kept up my maintainer job by pushing them within 24 hours.
