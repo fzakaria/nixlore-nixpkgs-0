@@ -1,51 +1,34 @@
 From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
-Date: Fri, 10 Apr 2026 05:59:32 +0000
-Message-ID: <508532.c4221282580@nixpkgs.nixlore.dev>
-In-Reply-To: <508532@nixpkgs.nixlore.dev>
-References: <508532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainers: init kaynetik"
+Date: Fri, 10 Apr 2026 06:04:46 +0000
+Message-ID: <508528.c4221338788@nixpkgs.nixlore.dev>
+In-Reply-To: <508528@nixpkgs.nixlore.dev>
+References: <508528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#issuecomment-4221282580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528#issuecomment-4221338788
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Also, what's wrong exactly with learning in the open while helping someone? 
+Could you have come to me on Matrix and pointed out things that bother you as a constructive feedback round @dramforever ?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 508532`
-Commit: [`2d1863901a3d2e7d7242fd735f86c367a7d2de34`](https://github.com/NixOS/nixpkgs/commit/2d1863901a3d2e7d7242fd735f86c367a7d2de34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d1863901a3d2e7d7242fd735f86c367a7d2de34..pull/508532/head))
-Merge: [`a7a5cfbe28d0c4f75963e20a055522008f21a513`](https://github.com/NixOS/nixpkgs/commit/a7a5cfbe28d0c4f75963e20a055522008f21a513)
-
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/24228405253
+I've made 4 mistakes with the bot until I got down all the nicks of it.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- podman-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
+E.g., the thing I'm trying to fix at this moment:
+- https://github.com/NixOS/nixpkgs/pull/508532
+- https://github.com/NixOS/nixpkgs/pull/508533
 
 ---
-### `x86_64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
+> But what I'm concerned is that adding 19 maintainer entries might not be the right way to do things.
 
-- podman-desktop
+I understand your POV, and weirdly enough I support it 😂  I just thought that the fact that I'm open and honest about my intentions is sufficient. I am here for the long run, and once I have sufficient knowledge of all the moving parts, trust me that I'll join you as a committer. ;)
 
 ---
-### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
-
-- podman-desktop
+Also, don't get this the wrong way.... But this is the first time in my life that I have some time for open-source activity, and the only thing I'm meeting thus far is friction & rejection.
