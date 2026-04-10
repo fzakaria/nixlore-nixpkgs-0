@@ -1,17 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.7.0 -> 0.8.0
-Date: Fri, 10 Apr 2026 06:55:25 +0000
-Message-ID: <507379.c4221780249@nixpkgs.nixlore.dev>
-In-Reply-To: <507379@nixpkgs.nixlore.dev>
-References: <507379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octobot-bin: init at 2.1.1
+Date: Fri, 10 Apr 2026 07:49:14 +0000
+Message-ID: <507545.rc3062902451@nixpkgs.nixlore.dev>
+In-Reply-To: <507545.patch.6388dcb459ba@nixpkgs.nixlore.dev>
+References: <507545@nixpkgs.nixlore.dev> <507545.patch.6388dcb459ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379#issuecomment-4221780249
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507545#discussion_r3062902451
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `uutils-coreutils: 0.7.0 → 0.8.0, +1489381.5 KiB` Is something wrong? The package size became huge after this update.
+> diff --git a/pkgs/by-name/oc/octobot-bin/package.nix b/pkgs/by-name/oc/octobot-bin/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  autoPatchelfHook,
+> +  fetchurl,
+> +  lib,
+> +  openssl,
+> +  stdenvNoCC,
+> +  zlib,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-Yes, this has been reported here: https://github.com/NixOS/nixpkgs/issues/507675
+```suggestion
+
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
