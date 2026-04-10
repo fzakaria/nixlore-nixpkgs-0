@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] distcc: 2021-03-11 -> 3.4
-Date: Fri, 10 Apr 2026 19:30:43 +0000
-Message-ID: <500536.closed.1775849443@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 19:30:47 +0000
+Message-ID: <500536.reopened.1775849447@nixpkgs.nixlore.dev>
 In-Reply-To: <500536@nixpkgs.nixlore.dev>
 References: <500536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
