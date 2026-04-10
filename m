@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.17.0 -> 0.18.0
-Date: Fri, 10 Apr 2026 22:07:39 +0000
-Message-ID: <508678.c4227067832@nixpkgs.nixlore.dev>
-In-Reply-To: <508678@nixpkgs.nixlore.dev>
-References: <508678@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: --diff is incompatible with --target-host
+Date: Fri, 10 Apr 2026 22:14:50 +0000
+Message-ID: <508766.c4227094406@nixpkgs.nixlore.dev>
+In-Reply-To: <508766@nixpkgs.nixlore.dev>
+References: <508766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508678#issuecomment-4227067832
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508766#issuecomment-4227094406
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+PRs are definitely welcome. If you want to remove the readlink it is fine, I don't think this is going to cause too much concern.
