@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdtools7: init at 7.58
-Date: Fri, 10 Apr 2026 19:28:06 +0000
-Message-ID: <502217.c4226245674@nixpkgs.nixlore.dev>
-In-Reply-To: <502217@nixpkgs.nixlore.dev>
-References: <502217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianobooster: 1.0.0 -> 1.0.0-unstable-2023-01-22; add ulysseszhan as maintainer
+Date: Fri, 10 Apr 2026 19:53:38 +0000
+Message-ID: <502407.merged.1775850818@nixpkgs.nixlore.dev>
+In-Reply-To: <502407@nixpkgs.nixlore.dev>
+References: <502407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502217#issuecomment-4226245674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502407
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2938
+Merged into master as bb726b2e379df575976d350125e9c5344ad88072.
