@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipatool: 2.2.0 -> 2.3.0
-Date: Fri, 10 Apr 2026 19:33:06 +0000
-Message-ID: <493146.closed.1775849586@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 19:33:10 +0000
+Message-ID: <493146.reopened.1775849590@nixpkgs.nixlore.dev>
 In-Reply-To: <493146@nixpkgs.nixlore.dev>
 References: <493146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
