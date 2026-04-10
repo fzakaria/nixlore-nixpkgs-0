@@ -1,42 +1,41 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-lxml: 2026.01.01 -> 2026.02.16, add dependency
-Date: Fri, 10 Apr 2026 11:49:12 +0000
-Message-ID: <507572.c4223534596@nixpkgs.nixlore.dev>
-In-Reply-To: <507572@nixpkgs.nixlore.dev>
-References: <507572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Fri, 10 Apr 2026 12:23:17 +0000
+Message-ID: <507754.c4223708634@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#issuecomment-4223534596
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4223708634
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+nix-build, but I'll revert the libtool fix, ar works fine.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Until we can find the person who designed this workflow, it's hard to say which assumptions are faulty on our side (as we are following the given ones imo)
 
-Command: `nixpkgs-review pr 507572`
-Commit: `8dd6222d27061cd95a67853f4a6b60f0cfdafaf7`
+▰▰▰▰▰
+Miles Wirth 🙃
 
----
-### `x86_64-linux`
+> From: Evgeny Khudoba ***@***.***>
+> Sent: 10 April 2026 01:39
+> To: NixOS/nixpkgs ***@***.***>
+> Cc: Miles Wirht ***@***.***>, Mention ***@***.***>
+> Subject: Re: [NixOS/nixpkgs] handy: init at 0.8.8 (PR #507754)
 
-  :white_check_mark: 16 packages built:
-
-- iocsearcher (python313Packages.iocsearcher)
-- iocsearcher.dist (python313Packages.iocsearcher.dist)
-- python313Packages.docx2python
-- python313Packages.docx2python.dist
-- python313Packages.pytest-revealtype-injector
-- python313Packages.pytest-revealtype-injector.dist
-- python313Packages.types-lxml
-- python313Packages.types-lxml.dist
-- python314Packages.docx2python
-- python314Packages.docx2python.dist
-- python314Packages.iocsearcher
-- python314Packages.iocsearcher.dist
-- python314Packages.pytest-revealtype-injector
-- python314Packages.pytest-revealtype-injector.dist
-- python314Packages.types-lxml
-- python314Packages.types-lxml.dist
+>xilec left a comment (NixOS/nixpkgs#507754)
+>
+>@philocalyst
+>
+>> Don't know why CI is failing now because it builds on my machine :(
+>
+>What command are you using to build on your Mac? (`nix-build`, `nix build .#handy`, `cargo tauri build`, something else?)
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4222279373
+>You are receiving this because you were mentioned.
+>
+>Message ID: ***@***.***>
