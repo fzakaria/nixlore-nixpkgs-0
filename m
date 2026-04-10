@@ -1,20 +1,40 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "maintainers: init kaynetik"
-Date: Fri, 10 Apr 2026 07:21:24 +0000
-Message-ID: <508528.c4221901320@nixpkgs.nixlore.dev>
-In-Reply-To: <508528@nixpkgs.nixlore.dev>
-References: <508528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.22.5 -> 0.22.6
+Date: Fri, 10 Apr 2026 07:21:30 +0000
+Message-ID: <508284.c4221901755@nixpkgs.nixlore.dev>
+In-Reply-To: <508284@nixpkgs.nixlore.dev>
+References: <508284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528#issuecomment-4221901320
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508284#issuecomment-4221901755
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'd gladly mentor you 
-> 
-> And I'd gladly accept! Could you DM me somewhere of your preference? @r-vdp ? 🤔 
+## `nixpkgs-review` result
 
-You can find me on matrix, link is in my profile. I checked but I couldn't find you there. 
-A lot of the discussions about nixpkgs and nixos happen on matrix, so you'll want to join some rooms there anyway.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508284`
+Commit: `8a5d87908059973594b0069774320e7f54c01e32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.pg_search
+- postgresql16Packages.pg_search
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresql18Packages.pg_search
