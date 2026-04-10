@@ -1,15 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qbz: 1.2.3 -> 1.2.4
-Date: Fri, 10 Apr 2026 13:55:15 +0000
-Message-ID: <508597.c4224242592@nixpkgs.nixlore.dev>
-In-Reply-To: <508597@nixpkgs.nixlore.dev>
-References: <508597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: 7.0.2 -> 7.0.3
+Date: Fri, 10 Apr 2026 13:59:30 +0000
+Message-ID: <508607.r4090160359@nixpkgs.nixlore.dev>
+In-Reply-To: <508607@nixpkgs.nixlore.dev>
+References: <508607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508597#issuecomment-4224242592
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508607#pullrequestreview-4090160359
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 @NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
