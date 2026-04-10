@@ -1,31 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webeep-sync: 1.0.3-unstable-2026-03-24 -> 1.0.3
-Date: Fri, 10 Apr 2026 04:36:42 +0000
-Message-ID: <508522.patch.c2b8b622ce8d@nixpkgs.nixlore.dev>
-In-Reply-To: <508522@nixpkgs.nixlore.dev>
-References: <508522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxfs: fix build with gcc15
+Date: Fri, 10 Apr 2026 04:38:01 +0000
+Message-ID: <508519.c4220561022@nixpkgs.nixlore.dev>
+In-Reply-To: <508519@nixpkgs.nixlore.dev>
+References: <508519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508522/commits/c2b8b622ce8de264656af90cf256f4d8dacd7461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508519#issuecomment-4220561022
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webeep-sync/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/webeep-sync/package.nix b/pkgs/by-name/we/webeep-sync/package.nix
-index 911c34414df8..2a112b41cf3a 100644
---- a/pkgs/by-name/we/webeep-sync/package.nix
-+++ b/pkgs/by-name/we/webeep-sync/package.nix
-@@ -18,7 +18,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "webeep-sync";
--  version = "1.0.3-unstable-2026-03-24";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "toto04";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508519`
+Commit: [`00629168415dcbcbf31009687d248f3579fcfae7`](https://github.com/NixOS/nixpkgs/commit/00629168415dcbcbf31009687d248f3579fcfae7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00629168415dcbcbf31009687d248f3579fcfae7..pull/508519/head))
+Merge: [`fce009c0330234d733b9576468276799974414c6`](https://github.com/NixOS/nixpkgs/commit/fce009c0330234d733b9576468276799974414c6)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24226402025
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- boxfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- boxfs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- boxfs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- boxfs
