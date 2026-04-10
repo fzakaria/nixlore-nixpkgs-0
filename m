@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyjvcprojector: 2.0.4 -> 2.0.5
-Date: Fri, 10 Apr 2026 13:41:44 +0000
-Message-ID: <508620.patch.baca13b31559@nixpkgs.nixlore.dev>
-In-Reply-To: <508620@nixpkgs.nixlore.dev>
-References: <508620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.9.0esr -> 140.9.1esr
+Date: Fri, 10 Apr 2026 13:46:28 +0000
+Message-ID: <508621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508620/commits/baca13b31559a43cea78135f40b6f018730ba29a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyjvcprojector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #508062.
 
-diff --git a/pkgs/development/python-modules/pyjvcprojector/default.nix b/pkgs/development/python-modules/pyjvcprojector/default.nix
-index 9d93d540b90e..25a74f80dae9 100644
---- a/pkgs/development/python-modules/pyjvcprojector/default.nix
-+++ b/pkgs/development/python-modules/pyjvcprojector/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyjvcprojector";
--  version = "2.0.4";
-+  version = "2.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SteveEasley";
-     repo = "pyjvcprojector";
-     tag = "v${version}";
--    hash = "sha256-nmoPOZv5/nIypfFqjgkcQYYffUcjsCMgL6TXqGyBxcQ=";
-+    hash = "sha256-cfeC5KuExA4GIw7vrSBtUC4TWI8PBukOfdhbWpscyok=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508621
+base-commit: ca62ee54d15571e3122309abb6740578906bcdf7
