@@ -1,43 +1,46 @@
-From: "Winter M" <winter@antithesis.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jj-vine: add version check and update script
-Date: Fri, 10 Apr 2026 13:09:04 +0000
-Message-ID: <508609.patch.bc32a59ab0d5@nixpkgs.nixlore.dev>
-In-Reply-To: <508609@nixpkgs.nixlore.dev>
-References: <508609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _7zip-zstd: enable `strictDeps` and `structuredAttrs`
+Date: Fri, 10 Apr 2026 13:16:41 +0000
+Message-ID: <508610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508609/commits/bc32a59ab0d563fbe15e1b96d255e032eed57d44
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508610
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-vine/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/jj/jj-vine/package.nix b/pkgs/by-name/jj/jj-vine/package.nix
-index e447989fca6e..6287241df882 100644
---- a/pkgs/by-name/jj/jj-vine/package.nix
-+++ b/pkgs/by-name/jj/jj-vine/package.nix
-@@ -6,6 +6,8 @@
-   git,
-   writableTmpDirAsHomeHook,
-   cacert,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -29,6 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   checkFeatures = [ "no-e2e-tests" ];
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Tool for submitting stacked Pull/Merge Requests from Jujutsu bookmarks";
-     homepage = "https://codeberg.org/abrenneke/jj-vine";
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508610
+base-commit: 6a1a33024c4b81870087885de085cf6f6f235173
