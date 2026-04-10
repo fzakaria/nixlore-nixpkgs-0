@@ -1,25 +1,51 @@
-From: "sectore" <sectore@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timr-tui: 1.6.1 -> 1.8.0
-Date: Fri, 10 Apr 2026 16:21:21 +0000
-Message-ID: <508611.rc3065487455@nixpkgs.nixlore.dev>
-In-Reply-To: <508611.rc3065106452@nixpkgs.nixlore.dev>
-References: <508611@nixpkgs.nixlore.dev> <508611.rc3065106452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
+Date: Fri, 10 Apr 2026 16:24:49 +0000
+Message-ID: <508670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508611#discussion_r3065487455
-X-GitHub-Login: sectore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508670
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timr-tui/package.nix b/pkgs/by-name/ti/timr-tui/package.nix
-> @@ -60,7 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      changelog = "https://github.com/sectore/timr-tui/releases/tag/v${finalAttrs.version}";
->      license = lib.licenses.mit;
->      mainProgram = "timr-tui";
-> -    maintainers = [ lib.maintainers.flokkq ];
-> +    maintainers = with lib.maintainers; [
-> +      flokkq
-> +      sectore
+changelog: https://github.com/norihiro/obs-color-monitor/releases/tag/0.9.6
+diff: https://github.com/norihiro/obs-color-monitor/compare/0.9.3...0.9.6
 
-@acid-bong Done.
+Supersedes: #460615
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508670
+base-commit: 142d7bfc49d7b94fc56cb8b113be349801a4eefe
