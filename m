@@ -1,41 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BentoML: command injection in cloud deployment setup script (deployment.py)
-Date: Fri, 10 Apr 2026 15:44:42 +0000
-Message-ID: <508656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?ONNX_Untrusted_Model_Repository_Warnings_Suppressed_by_silent?= =?utf-8?q?=3DTrue_in_onnx.hub.load()_=E2=80=94_Silent_Supply-Chain_Attack?=
+Date: Fri, 10 Apr 2026 15:45:07 +0000
+Message-ID: <508657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508657
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35043](https://nvd.nist.gov/vuln/detail/CVE-2026-35043)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1038)
-- affected package maintainers: cc @natsukium, @happysalada
+- [CVE-2026-28500](https://nvd.nist.gov/vuln/detail/CVE-2026-28500)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1039)
+- affected package maintainers: cc @acairncross, @ConnorBaker
 
 ## Description
 
-BentoML is a Python library for building online serving systems optimized for AI apps and model inference. Prior to 1.4.38, the cloud deployment path in src/bentoml/_internal/cloud/deployment.py was not included in the fix for CVE-2026-33744. Line 1648 interpolates system_packages directly into a shell command using an f-string without any quoting. The generated script is uploaded to BentoCloud as setup.sh and executed on the cloud build infrastructure during deployment, making this a remote code execution on the CI/CD tier. This vulnerability is fixed in 1.4.38.
+Open Neural Network Exchange (ONNX) is an open standard for machine learning interoperability. In versions up to and including 1.20.1, a security control bypass exists in onnx.hub.load() due to improper logic in the repository trust verification mechanism. While the function is designed to warn users when loading models from non-official sources, the use of the silent=True parameter completely suppresses all security warnings and confirmation prompts. This vulnerability transforms a standard model-loading function into a vector for Zero-Interaction Supply-Chain Attacks. When chained with file-system vulnerabilities, an attacker can silently exfiltrate sensitive files (SSH keys, cloud credentials) from the victim's machine the moment the model is loaded. As of time of publication, no known patched versions are available.
 
 ## References
 
-- [https://github.com/bentoml/BentoML/security/advisories/GHSA-fgv4-6jr3-jgfw](https://github.com/bentoml/BentoML/security/advisories/GHSA-fgv4-6jr3-jgfw) (`x_refsource_CONFIRM`)
+- [https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m](https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m) (`x_refsource_CONFIRM`)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**8.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `python312Packages.bentoml` (1.4.29@nixos-25.11)
-- `python313Packages.bentoml` (1.4.29@nixos-25.11, 1.4.33@nixos-unstable)
+- `onnx` (1.20.1@nixos-unstable)
+- `python312Packages.onnx` (1.19.0@nixos-25.11)
+- `python313Packages.onnx` (1.19.0@nixos-25.11, 1.20.1@nixos-unstable)
+- `python314Packages.onnx` (1.20.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508656
+GitHub: https://github.com/NixOS/nixpkgs/issues/508657
