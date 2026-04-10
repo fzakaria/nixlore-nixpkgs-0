@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-fido2-firmware: drop
-Date: Fri, 10 Apr 2026 17:54:16 +0000
-Message-ID: <503896.merged.1775843656@nixpkgs.nixlore.dev>
-In-Reply-To: <503896@nixpkgs.nixlore.dev>
-References: <503896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manifestoo-core: add changelog location
+Date: Fri, 10 Apr 2026 20:57:15 +0000
+Message-ID: <503976.merged.1775854635@nixpkgs.nixlore.dev>
+In-Reply-To: <503976@nixpkgs.nixlore.dev>
+References: <503976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503976
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2ca14a15450f86679dd0262b4c5e1f49110af6.
+Merged into master as 8d9962822655fcfd5a1e242c9e717a217ad61212.
