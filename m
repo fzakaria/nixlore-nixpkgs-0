@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20260408 -> 1.0.2.20260410
-Date: Fri, 10 Apr 2026 07:30:52 +0000
-Message-ID: <508550.patch.172eb51eda8b@nixpkgs.nixlore.dev>
-In-Reply-To: <508550@nixpkgs.nixlore.dev>
-References: <508550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: 0.2.2 -> 0.2.3
+Date: Fri, 10 Apr 2026 07:31:04 +0000
+Message-ID: <508518.c4221947314@nixpkgs.nixlore.dev>
+In-Reply-To: <508518@nixpkgs.nixlore.dev>
+References: <508518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508550/commits/172eb51eda8bcb7e2eaa4955feb616f28d3db467
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508518#issuecomment-4221947314
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260410-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 81dbad46782a..8ac1eb348f2a 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20260408";
-+  version = "1.0.2.20260410";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-nADjVKqlb776Rw8CC7dDqryD2BRJqXr8MNMWTKH2puk=";
-+    hash = "sha256-XhH04df3ikVy3yxVzipIdybghKAwi1/9kVH8bsNAp5E=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508518`
+Commit: `47146bb557ab84b049266b044b3c945a817add24`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- temporal_capi
