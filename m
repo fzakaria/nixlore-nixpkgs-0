@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.23.1 -> 1.26.2
-Date: Fri, 10 Apr 2026 04:02:01 +0000
-Message-ID: <507978.c4220226379@nixpkgs.nixlore.dev>
-In-Reply-To: <507978@nixpkgs.nixlore.dev>
-References: <507978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] vim: 9.1.2148 -> 9.2.0272
+Date: Fri, 10 Apr 2026 04:16:42 +0000
+Message-ID: <507980.r4087100982@nixpkgs.nixlore.dev>
+In-Reply-To: <507980@nixpkgs.nixlore.dev>
+References: <507980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507978#issuecomment-4220226379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507980#pullrequestreview-4087100982
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-507978-to-release-25.11 origin/release-25.11
-cd .worktree/backport-507978-to-release-25.11
-git switch --create backport-507978-to-release-25.11
-git cherry-pick -x b24b8e21e2ca365a323d7915d5764b65ee3275f2
-```
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
