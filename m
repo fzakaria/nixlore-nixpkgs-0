@@ -1,16 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.7.0 -> 0.8.0
-Date: Fri, 10 Apr 2026 06:33:30 +0000
-Message-ID: <507379.c4221615764@nixpkgs.nixlore.dev>
-In-Reply-To: <507379@nixpkgs.nixlore.dev>
-References: <507379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stac-validator: 3.11.0 -> 4.1.0
+Date: Fri, 10 Apr 2026 06:45:57 +0000
+Message-ID: <507268.r4087869440@nixpkgs.nixlore.dev>
+In-Reply-To: <507268@nixpkgs.nixlore.dev>
+References: <507268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507379#issuecomment-4221615764
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507268#pullrequestreview-4087869440
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`uutils-coreutils: 0.7.0 → 0.8.0, +1489381.5 KiB`
-Is something wrong? The package size became huge after this update.
+Approved.
+
+Looks good. Thank you Augustin.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
