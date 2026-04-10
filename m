@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-cherry-pick: 1.2.0 -> 1.3.1
-Date: Fri, 10 Apr 2026 15:20:17 +0000
-Message-ID: <508645.c4224796590@nixpkgs.nixlore.dev>
-In-Reply-To: <508645@nixpkgs.nixlore.dev>
-References: <508645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad: Switch alias nomad_1_10 -> nomad_1_11
+Date: Fri, 10 Apr 2026 15:21:23 +0000
+Message-ID: <508632.c4224802538@nixpkgs.nixlore.dev>
+In-Reply-To: <508632@nixpkgs.nixlore.dev>
+References: <508632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508645#issuecomment-4224796590
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508632#issuecomment-4224802538
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Check fails:
 
-https://discourse.nixos.org/t/patch-nixpkgs-using-cherry-picks-without-local-clone/76925/6
+> [PR / Build / x86_64-linux: shell, docs, lib, tarball (pull_request_target)](https://github.com/NixOS/nixpkgs/actions/runs/24250013972/job/70806594747?pr=508632) Failing after 3m
+```
+retrying in 2297 ms (attempt 4/5)
+
+error: unable to download 'https://nixpkgs-gha.cachix.org/qrgvz7rpary1wkgh41qpskqgqj3jjc4n.narinfo': HTTP error 502
+
+       response body:
+
+       <html>
+       <head><title>502 Bad Gateway</title></head>
+```
+(How) Can this be restarted?
