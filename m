@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kernel: enable CONFIG_HW_RANDOM to be built-in
-Date: Fri, 10 Apr 2026 18:16:07 +0000
-Message-ID: <508694.closed.1775844967@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 18:16:09 +0000
+Message-ID: <508694.reopened.1775844969@nixpkgs.nixlore.dev>
 In-Reply-To: <508694@nixpkgs.nixlore.dev>
 References: <508694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
