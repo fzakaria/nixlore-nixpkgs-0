@@ -1,17 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.19.0 -> 0.19.1
-Date: Fri, 10 Apr 2026 15:44:01 +0000
-Message-ID: <508650.r4090794272@nixpkgs.nixlore.dev>
-In-Reply-To: <508650@nixpkgs.nixlore.dev>
-References: <508650@nixpkgs.nixlore.dev>
+Subject: CVE-2026-3029
+Date: Fri, 10 Apr 2026 15:44:05 +0000
+Message-ID: <508654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508650#pullrequestreview-4090794272
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508654
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- [CVE-2026-3029](https://nvd.nist.gov/vuln/detail/CVE-2026-3029)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1036)
+- affected package maintainers: cc @sarahec
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+## Description
+
+A path traversal and arbitrary file write vulnerability exist in the embedded get function in '_main_.py' in PyMuPDF version, 1.26.5.
+
+## References
+
+- http://github.com/pymupdf/PyMuPDF
+- http://github.com/pymupdf/PyMuPDF/commit/603cafe38a183b8bab34f16d05043b4185d8d40a
+- https://www.kb.cert.org/vuls/id/504749
+
+Affected packages
+- `python312Packages.pymupdf` (1.26.6@nixos-25.11)
+- `python313Packages.pymupdf` (1.26.6@nixos-25.11, 1.27.1@nixos-unstable)
+- `python314Packages.pymupdf` (1.27.1@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508654
