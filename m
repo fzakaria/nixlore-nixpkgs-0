@@ -1,17 +1,15 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: print helpful error message
-Date: Fri, 10 Apr 2026 15:13:22 +0000
-Message-ID: <507565.c4224757612@nixpkgs.nixlore.dev>
-In-Reply-To: <507565@nixpkgs.nixlore.dev>
-References: <507565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
+Date: Fri, 10 Apr 2026 15:13:41 +0000
+Message-ID: <507836.r4090615337@nixpkgs.nixlore.dev>
+In-Reply-To: <507836@nixpkgs.nixlore.dev>
+References: <507836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507565#issuecomment-4224757612
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#pullrequestreview-4090615337
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be fair, we did do that.
-
-I mean, all I needed was there without the `nodePackages` prefix, so the proposed message is more accurate.
+Changes look good, but im unsure whether a release note is needed. Fine as a highlight, but not necessary imo.
