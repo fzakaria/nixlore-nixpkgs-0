@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z3: 4.15.8 -> 4.16.0
-Date: Thu, 09 Apr 2026 04:16:23 +0000
-Message-ID: <493100.c4211413671@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 04:04:54 +0000
+Message-ID: <493100.c4220253052@nixpkgs.nixlore.dev>
 In-Reply-To: <493100@nixpkgs.nixlore.dev>
 References: <493100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493100#issuecomment-4211413671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493100#issuecomment-4220253052
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -96,12 +96,10 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - libbap
 - ocamlPackages.bap
 
-  :x: 63 packages failed to build:
+  :x: 55 packages failed to build:
 
 - angr-management
 - angr-management.dist
-- exo
-- exo.dist
 - haskellPackages.copilot-cbmc
 - haskellPackages.copilot-cbmc.doc
 - haskellPackages.copilot-language_4_6_1
@@ -138,10 +136,6 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - python313Packages.angrcli.dist
 - python313Packages.angrop
 - python313Packages.angrop.dist
-- python313Packages.pysfcgal
-- python313Packages.pysfcgal.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python314Packages.angr
 - python314Packages.angr.dist
 - python314Packages.angrcli
@@ -158,11 +152,9 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - python314Packages.pylddwrap.dist
 - python314Packages.pysfcgal
 - python314Packages.pysfcgal.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
 - simbaplusplus
 
-  :white_check_mark: 117 packages built:
+  :white_check_mark: 125 packages built:
 
 - acl2
 - alive2
@@ -173,6 +165,8 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - cynthion (python313Packages.cynthion)
 - cynthion.dist (python313Packages.cynthion.dist)
 - dafny
+- exo
+- exo.dist
 - ghidra-extensions.kaiju
 - glasgow
 - glasgow.dist
@@ -248,6 +242,10 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - python313Packages.model-checker.dist
 - python313Packages.pylddwrap
 - python313Packages.pylddwrap.dist
+- python313Packages.pysfcgal
+- python313Packages.pysfcgal.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
 - z3.python (python313Packages.z3-solver)
 - python314Packages.amaranth
 - python314Packages.amaranth-boards
@@ -267,6 +265,8 @@ Commit: `2930054a0da19f4c3a8303172c2e58a8e1624a7b`
 - python314Packages.luna-usb.dist
 - python314Packages.model-checker
 - python314Packages.model-checker.dist
+- python314Packages.tinygrad
+- python314Packages.tinygrad.dist
 - python314Packages.z3-solver (python314Packages.z3-solver.dev, python314Packages.z3-solver.lib, python314Packages.z3-solver.python)
 - sail-riscv
 - sby
@@ -289,14 +289,14 @@ Error logs: `x86_64-linux`
 haskellPackages.copilot-language_4_6_1
 <pre>Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.7eDjz2lUGy/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.7eDjz2lUGy/Main.o )
+setupCompileFlags: -package-db=/build/tmp.SXeGpP65ti/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.SXeGpP65ti/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/j74pjx9k0i77qvfy0n97zln60fy47zvc-copilot-language-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/gcrk9019ms94grhbzi279rah26p6k24f-copilot-language-4.6.1-doc/share/doc/copilot-language-4.6.1 --with-gcc=gcc --package-db=/build/tmp.7eDjz2lUGy/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/j74pjx9k0i77qvfy0n97zln60fy47zvc-copilot-language-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/gcrk9019ms94grhbzi279rah26p6k24f-copilot-language-4.6.1-doc/share/doc/copilot-language-4.6.1 --with-gcc=gcc --package-db=/build/tmp.SXeGpP65ti/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring copilot-language-4.6.1...
 Error: [Cabal-8010]
@@ -313,14 +313,14 @@ haskellPackages.copilot-libraries_4_6_1
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.Jzn7HKfbYP/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.Jzn7HKfbYP/Main.o )
+setupCompileFlags: -package-db=/build/tmp.wtRalHJusv/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.wtRalHJusv/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/h14vzb67fi00af7ab2iz9l66ssmapsmd-copilot-libraries-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/8s1hfnljsr6s8j3l725zhp187mx38bq3-copilot-libraries-4.6.1-doc/share/doc/copilot-libraries-4.6.1 --with-gcc=gcc --package-db=/build/tmp.Jzn7HKfbYP/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/h14vzb67fi00af7ab2iz9l66ssmapsmd-copilot-libraries-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/8s1hfnljsr6s8j3l725zhp187mx38bq3-copilot-libraries-4.6.1-doc/share/doc/copilot-libraries-4.6.1 --with-gcc=gcc --package-db=/build/tmp.wtRalHJusv/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring copilot-libraries-4.6.1...
 Error: [Cabal-8010]
@@ -335,14 +335,14 @@ haskellPackages.copilot-sbv
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.h5GVz2ve8a/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.h5GVz2ve8a/Main.o )
+setupCompileFlags: -package-db=/build/tmp.Q9Hr4sUAAJ/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.Q9Hr4sUAAJ/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/i62lc1rdyrn38c3w08gkmxman4lkjsyd-copilot-sbv-2.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/kkrhakch6f86jy34d11b8y6xx4q8x1hp-copilot-sbv-2.2.1-doc/share/doc/copilot-sbv-2.2.1 --with-gcc=gcc --package-db=/build/tmp.h5GVz2ve8a/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/i62lc1rdyrn38c3w08gkmxman4lkjsyd-copilot-sbv-2.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/kkrhakch6f86jy34d11b8y6xx4q8x1hp-copilot-sbv-2.2.1-doc/share/doc/copilot-sbv-2.2.1 --with-gcc=gcc --package-db=/build/tmp.Q9Hr4sUAAJ/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring copilot-sbv-2.2.1...
 Error: [Cabal-8010]
@@ -353,13 +353,13 @@ CallStack (from HasCallStack):
 </pre>
 
 haskellPackages.copilot_4_6_1
-<pre>[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.DqeZEtLCQC/Main.o )
+<pre>[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.LK3u6ay5NS/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/17icf0wlnjq11606fjp0p6bal3jjakqx-copilot-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/ck42h8dp55g82ydnkqh25248i3027cka-copilot-4.6.1-doc/share/doc/copilot-4.6.1 --with-gcc=gcc --package-db=/build/tmp.DqeZEtLCQC/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/17icf0wlnjq11606fjp0p6bal3jjakqx-copilot-4.6.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/ck42h8dp55g82ydnkqh25248i3027cka-copilot-4.6.1-doc/share/doc/copilot-4.6.1 --with-gcc=gcc --package-db=/build/tmp.LK3u6ay5NS/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring copilot-4.6.1...
 Error: [Cabal-8010]
@@ -379,14 +379,14 @@ haskellPackages.grisette-monad-coroutine
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.QUKYcS2hJx/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.QUKYcS2hJx/Main.o )
+setupCompileFlags: -package-db=/build/tmp.qDdkysaJ4o/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.qDdkysaJ4o/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/nigpiw9k4ibz8wggxgi2rwzp53wsy1jb-grisette-monad-coroutine-0.2.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/iai13cjx0ismr8v86i74i0jkv6g7rxar-grisette-monad-coroutine-0.2.0.0-doc/share/doc/grisette-monad-coroutine-0.2.0.0 --with-gcc=gcc --package-db=/build/tmp.QUKYcS2hJx/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/nigpiw9k4ibz8wggxgi2rwzp53wsy1jb-grisette-monad-coroutine-0.2.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/iai13cjx0ismr8v86i74i0jkv6g7rxar-grisette-monad-coroutine-0.2.0.0-doc/share/doc/grisette-monad-coroutine-0.2.0.0 --with-gcc=gcc --package-db=/build/tmp.qDdkysaJ4o/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring grisette-monad-coroutine-0.2.0.0...
 Error: [Cabal-8010]
@@ -397,23 +397,23 @@ CallStack (from HasCallStack):
 </pre>
 
 haskellPackages.liquid-fixpoint_0_9_6_3_5
-<pre>        Use -p &#x27;/cvc5-pos.T753A.fq/&#x27; to rerun this test only.
-      literals05.fq:          /bin/sh: fixpoint: not found
-
-/bin/sh: fixpoint: not found
+<pre>        Use -p &#x27;/cvc5-pos.real00.fq/&#x27; to rerun this test only.
+      bad-subst00.fq:         /bin/sh: fixpoint: not found
 
 FAIL
         tests/test.hs:171:
         Wrong exit code
         expected: ExitSuccess
          but got: ExitFailure 127
-        Use -p &#x27;/cvc5-pos.literals05.fq/&#x27; to rerun this test only.
-      poly0.fq:               FAIL
+        Use -p &#x27;/cvc5-pos.bad-subst00.fq/&#x27; to rerun this test only.
+      num00.fq:               /bin/sh: fixpoint: not found
+
+FAIL
         tests/test.hs:171:
         Wrong exit code
         expected: ExitSuccess
          but got: ExitFailure 127
-        Use -p &#x27;/cvc5-pos.poly0.fq/&#x27; to rerun this test only.
+        Use -p &#x27;/cvc5-pos.num00.fq/&#x27; to rerun this test only.
 Test suite test: FAIL
 Test suite logged to: dist/test/liquid-fixpoint-0.9.6.3.5-test.log
 1 of 2 test suites (1 of 2 test cases) passed.</pre>
@@ -423,14 +423,14 @@ haskellPackages.liquidhaskell-boot_0_9_12_2_1
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.9hh2MOQ2Pn/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs, /build/tmp.9hh2MOQ2Pn/Main.o )
+setupCompileFlags: -package-db=/build/tmp.9X4B1uqEnw/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs, /build/tmp.9X4B1uqEnw/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/d9nnrx9vpfqc926i0ni3xn28r0apj4ny-liquidhaskell-boot-0.9.12.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/al6qhs69blqkqnpkm1w225krhzgrnb4m-liquidhaskell-boot-0.9.12.2.1-doc/share/doc/liquidhaskell-boot-0.9.12.2.1 --with-gcc=gcc --package-db=/build/tmp.9hh2MOQ2Pn/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
+configureFlags: --verbose --prefix=/nix/store/d9nnrx9vpfqc926i0ni3xn28r0apj4ny-liquidhaskell-boot-0.9.12.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/al6qhs69blqkqnpkm1w225krhzgrnb4m-liquidhaskell-boot-0.9.12.2.1-doc/share/doc/liquidhaskell-boot-0.9.12.2.1 --with-gcc=gcc --package-db=/build/tmp.9X4B1uqEnw/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
 Using Parsec parser
 Configuring liquidhaskell-boot-0.9.12.2.1...
 Error: [Cabal-8010]
@@ -445,14 +445,14 @@ haskellPackages.liquidhaskell_0_9_12_2_1
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.qATxtPZNTF/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.qATxtPZNTF/Main.o )
+setupCompileFlags: -package-db=/build/tmp.vml8aaaidZ/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.vml8aaaidZ/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/y0rwbmk455isyw7q347542nsbqnd2dcc-liquidhaskell-0.9.12.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/f63hz113cjxmjfiwvrgibrs95lkc2fhx-liquidhaskell-0.9.12.2.1-doc/share/doc/liquidhaskell-0.9.12.2.1 --with-gcc=gcc --package-db=/build/tmp.qATxtPZNTF/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-include-dirs=/nix/store/zjfr1cmf05rnnyz68p616ya5fmcam254-z3-4.16.0-dev/include --extra-lib-dirs=/nix/store/zjfr1cmf05rnnyz68p616ya5fmcam254-z3-4.16.0-dev/lib --extra-lib-dirs=/nix/store/7f33g4axjx25wg8hai4qj5hzajpcnp18-z3-4.16.0-lib/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
+configureFlags: --verbose --prefix=/nix/store/y0rwbmk455isyw7q347542nsbqnd2dcc-liquidhaskell-0.9.12.2.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/f63hz113cjxmjfiwvrgibrs95lkc2fhx-liquidhaskell-0.9.12.2.1-doc/share/doc/liquidhaskell-0.9.12.2.1 --with-gcc=gcc --package-db=/build/tmp.vml8aaaidZ/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-include-dirs=/nix/store/zjfr1cmf05rnnyz68p616ya5fmcam254-z3-4.16.0-dev/include --extra-lib-dirs=/nix/store/zjfr1cmf05rnnyz68p616ya5fmcam254-z3-4.16.0-dev/lib --extra-lib-dirs=/nix/store/7f33g4axjx25wg8hai4qj5hzajpcnp18-z3-4.16.0-lib/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
 Using Parsec parser
 Configuring liquidhaskell-0.9.12.2.1...
 Error: [Cabal-8010]
@@ -487,14 +487,14 @@ sandbox-effect/CallSpecs/GitInitExit1.hs:1:1: error: [8;;https://errors.haskell.
 haskellPackages.sbv-program
 <pre>Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.eXjMBHwt6u/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.eXjMBHwt6u/Main.o )
+setupCompileFlags: -package-db=/build/tmp.xkOBAdyZVL/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.xkOBAdyZVL/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/c8h0ahd92b1xf172fs9prbhy6rgr5hg8-sbv-program-1.1.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/b43ahw8ixs18b2ki795jhjgz3cyqq6d7-sbv-program-1.1.0.0-doc/share/doc/sbv-program-1.1.0.0 --with-gcc=gcc --package-db=/build/tmp.eXjMBHwt6u/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/c8h0ahd92b1xf172fs9prbhy6rgr5hg8-sbv-program-1.1.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/b43ahw8ixs18b2ki795jhjgz3cyqq6d7-sbv-program-1.1.0.0-doc/share/doc/sbv-program-1.1.0.0 --with-gcc=gcc --package-db=/build/tmp.xkOBAdyZVL/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring sbv-program-1.1.0.0...
 Error: [Cabal-8010]
@@ -511,14 +511,14 @@ haskellPackages.sbvPlugin
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.BMPGKToBIw/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.BMPGKToBIw/Main.o )
+setupCompileFlags: -package-db=/build/tmp.FdDPzL3hJT/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.FdDPzL3hJT/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/400ix37hxz2sslircpb8pdjrb3n2sh5f-sbvPlugin-9.14.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/yhpcwiwlgvkbnxcxvnh4216mgdhmfl4w-sbvPlugin-9.14.1-doc/share/doc/sbvPlugin-9.14.1 --with-gcc=gcc --package-db=/build/tmp.BMPGKToBIw/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
+configureFlags: --verbose --prefix=/nix/store/400ix37hxz2sslircpb8pdjrb3n2sh5f-sbvPlugin-9.14.1 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/yhpcwiwlgvkbnxcxvnh4216mgdhmfl4w-sbvPlugin-9.14.1-doc/share/doc/sbvPlugin-9.14.1 --with-gcc=gcc --package-db=/build/tmp.FdDPzL3hJT/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib --extra-lib-dirs=/nix/store/71jpi5bf3l22gw0b56r8mfzlrxrrck1i-ghc-9.10.3/lib
 Using Parsec parser
 Configuring sbvPlugin-9.14.1...
 Error: [Cabal-8010]
@@ -553,14 +553,14 @@ haskellPackages.scheduling
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.Uv5HqrmlcX/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.Uv5HqrmlcX/Main.o )
+setupCompileFlags: -package-db=/build/tmp.XYhR9nrdUt/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.XYhR9nrdUt/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/0h3m1cigx7imwbrw23j1iivqhrr63vh4-scheduling-0.1.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/8jga8a76s8diwsk9rk208l5vz6q437v5-scheduling-0.1.0.0-doc/share/doc/scheduling-0.1.0.0 --with-gcc=gcc --package-db=/build/tmp.Uv5HqrmlcX/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/0h3m1cigx7imwbrw23j1iivqhrr63vh4-scheduling-0.1.0.0 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/8jga8a76s8diwsk9rk208l5vz6q437v5-scheduling-0.1.0.0-doc/share/doc/scheduling-0.1.0.0 --with-gcc=gcc --package-db=/build/tmp.XYhR9nrdUt/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring scheduling-0.1.0.0...
 Error: [Cabal-8010]
@@ -575,14 +575,14 @@ haskellPackages.verifiable-expressions
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
 Running phase: compileBuildDriverPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;compileBuildDriverPhase&quot; }
-setupCompileFlags: -package-db=/build/tmp.sqZSoPTgkG/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.sqZSoPTgkG/Main.o )
+setupCompileFlags: -package-db=/build/tmp.1osIJuvsz3/setup-package.conf.d -threaded
+[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.1osIJuvsz3/Main.o )
 [2 of 2] Linking Setup
 Running phase: updateAutotoolsGnuConfigScriptsPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
 Running phase: configurePhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/q9r7zc0gmqmpj1pa9j8inidpa987nqqm-verifiable-expressions-0.6.3 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/r7yhqmf7nkayx55fav20gya69125zf91-verifiable-expressions-0.6.3-doc/share/doc/verifiable-expressions-0.6.3 --with-gcc=gcc --package-db=/build/tmp.sqZSoPTgkG/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
+configureFlags: --verbose --prefix=/nix/store/q9r7zc0gmqmpj1pa9j8inidpa987nqqm-verifiable-expressions-0.6.3 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/r7yhqmf7nkayx55fav20gya69125zf91-verifiable-expressions-0.6.3-doc/share/doc/verifiable-expressions-0.6.3 --with-gcc=gcc --package-db=/build/tmp.1osIJuvsz3/package.conf.d --ghc-option=-j16 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/4zmr3iw5s719y5zz7h2dnym67x2i6n23-ncurses-6.6/lib --extra-lib-dirs=/nix/store/8zgy79sw0zjwfcfp78p883hkkdw0pdzs-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/6nrfjqgkbgwjrszrn9dfv5k7kj7vxxfk-elfutils-0.194/lib --extra-lib-dirs=/nix/store/9q9777l352qfg127kwbfilali7mcynr1-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/00p2pzg3i0bdlg9iab09jyr46lnvpi6n-numactl-2.0.18/lib
 Using Parsec parser
 Configuring verifiable-expressions-0.6.3...
 Error: [Cabal-8010]
@@ -614,28 +614,6 @@ Exception: angr requires setuptools-rust to build
 
 ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
 
-python313Packages.tinygrad
-<pre>=============================== warnings summary ===============================
-../../nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout_func_only
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/0wnscii4625qqnngfh93mw44lxq5w5b2-python3.13-pytest-9.0.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout_method
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/test_fusion_op.py::TestFusionOp::test_recursive_add - AssertionError: 3.8090612632222474 not less than 2.0
-= 1 failed, 2495 passed, 544 skipped, 45 xfailed, 147 warnings in 480.48s (0:08:00) =</pre>
-
 python314Packages.angr
 <pre>    main()
     ~~~~^^
@@ -659,10 +637,10 @@ Exception: angr requires setuptools-rust to build
 ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
 
 python314Packages.deal-solver
-<pre>tests/test_contracts/test_ensure.py::test_cannot_resolve
-tests/test_contracts/test_ensure.py::test_cannot_resolve
-  /build/source/deal_solver/_eval_contracts.py:86: DeprecationWarning: importing &#x27;Lambda&#x27; from &#x27;astroid&#x27; is deprecated and will be removed in v5, import it from &#x27;astroid.nodes&#x27; instead
-    if not isinstance(contract, astroid.Lambda):
+<pre>tests/test_subcalls.py::test_call_another_kwarg_order
+tests/test_unsupported.py::test_unsupported[min([1], **{})-dict unpacking is unsupported]
+  /build/source/deal_solver/_eval_expr.py:345: DeprecationWarning: importing &#x27;Keyword&#x27; from &#x27;astroid&#x27; is deprecated and will be removed in v5, import it from &#x27;astroid.nodes&#x27; instead
+    assert isinstance(keyword, astroid.Keyword)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
@@ -678,29 +656,7 @@ FAILED tests/test_type_errors.py::test_type_error__table[prefer_fp-13 in 1.3-arg
 FAILED tests/test_type_errors.py::test_type_error__table[prefer_real-13 in 123-argument of type &#x27;int&#x27; is not iterable] - AssertionError: Regex pattern did not match.
   Expected regex: &quot;argument\\ of\\ type\\ &#x27;int&#x27;\\ is\\ not\\ iterable&quot;
   Actual message: &quot;argument of type &#x27;int&#x27; is not a container or iterable&quot;
-=============== 4 failed, 6586 passed, 19081 warnings in 16.35s ================</pre>
-
-python314Packages.tinygrad
-<pre>=============================== warnings summary ===============================
-../../nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout_func_only
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: 49 warnings
-  /nix/store/jr72lvbd30knbc3y1c17pd1rnxpll5f9-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout_method
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/test_jit.py::TestJit::test_approx_jit_timeout - DeadlineExceeded(&#x27;Test took 33431.44ms, which exceeds the deadline of 20000.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.&#x27;) [single exception in FlakyFailure]
-= 1 failed, 2495 passed, 544 skipped, 45 xfailed, 147 warnings in 495.05s (0:08:15) =</pre>
+=============== 4 failed, 6586 passed, 19081 warnings in 12.32s ================</pre>
 
 simbaplusplus
 <pre>/build/source/LLVMParser.cpp:2324:21: warning: &#x27;void llvm::Instruction::insertBefore(llvm::Instruction*)&#x27; is deprecated: Use iterators as instruction positions [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
@@ -715,11 +671,11 @@ simbaplusplus
 /nix/store/v4va7gllsi2rk5lashq0kjm3sj5vpifm-llvm-21.1.8-dev/include/llvm/IR/Instruction.h:58:7: note: declared here
    58 |       InsertPosition(Instruction *InsertBefore);
       |       ^~~~~~~~~~~~~~
-make[2]: *** [CMakeFiles/LSiMBA++.dir/build.make:93: CMakeFiles/LSiMBA++.dir/LLVMParser.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:318: CMakeFiles/LSiMBA++.dir/all] Error 2
+make[2]: *** [CMakeFiles/SiMBA++.dir/build.make:93: CMakeFiles/SiMBA++.dir/LLVMParser.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:286: CMakeFiles/SiMBA++.dir/all] Error 2
 make[1]: *** Waiting for unfinished jobs....
 make[2]: *** [CMakeFiles/SiMBAPass.dir/build.make:121: CMakeFiles/SiMBAPass.dir/LLVMParser.cpp.o] Error 1
 make[1]: *** [CMakeFiles/Makefile2:1246: CMakeFiles/SiMBAPass.dir/all] Error 2
-make[2]: *** [CMakeFiles/SiMBA++.dir/build.make:93: CMakeFiles/SiMBA++.dir/LLVMParser.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:286: CMakeFiles/SiMBA++.dir/all] Error 2
+make[2]: *** [CMakeFiles/LSiMBA++.dir/build.make:93: CMakeFiles/LSiMBA++.dir/LLVMParser.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:318: CMakeFiles/LSiMBA++.dir/all] Error 2
 make: *** [Makefile:146: all] Error 2</pre>
