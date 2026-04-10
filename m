@@ -1,27 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd/machinectl: add systemd-vmspawn tests
-Date: Fri, 10 Apr 2026 20:19:32 +0000
-Message-ID: <506751.rc3066562862@nixpkgs.nixlore.dev>
-In-Reply-To: <506751.rc3063929142@nixpkgs.nixlore.dev>
-References: <506751@nixpkgs.nixlore.dev> <506751.rc3063929142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop Gonzih
+Date: Fri, 10 Apr 2026 20:23:10 +0000
+Message-ID: <506650.c4226529909@nixpkgs.nixlore.dev>
+In-Reply-To: <506650@nixpkgs.nixlore.dev>
+References: <506650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506751#discussion_r3066562862
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506650#issuecomment-4226529909
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
-> @@ -51,16 +56,62 @@ let
-> [...]
-> +      boot.loader.grub.enable = false;
-> +
-> +      services.openssh.enable = true;
-> +
-> +      # the vmspawn credential dropin executes sshd and expects ExecSearchPath to be set.
-> +      # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
-> +      # improvement: this dropin should be moved to a NixOS module
-> +      systemd.services."sshd-vsock@" = {
+GitHub almost fooled me!
 
-I was also surprised, but when this dropin is not present, the ssh connection fails.
+https://github.com/user-attachments/assets/d9dfd802-ad31-48ad-a571-936f7158c9ba
