@@ -1,60 +1,44 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rio_0.3.1_=E2=86=92_0.3.3?=
-Date: Fri, 10 Apr 2026 12:02:53 +0000
-Message-ID: <508587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meteor: 2.7.3 -> 3.4, adopt
+Date: Fri, 10 Apr 2026 12:04:46 +0000
+Message-ID: <508579.c4223618340@nixpkgs.nixlore.dev>
+In-Reply-To: <508579@nixpkgs.nixlore.dev>
+References: <508579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508587
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508579#issuecomment-4223618340
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 508579`
+Commit: [`2a48622dccb1e7386ccb7526e885a5d3490699c1`](https://github.com/NixOS/nixpkgs/commit/2a48622dccb1e7386ccb7526e885a5d3490699c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a48622dccb1e7386ccb7526e885a5d3490699c1..pull/508579/head))
+Merge: [`482b63811e0a555aae85e01d564c1d1daf5f9610`](https://github.com/NixOS/nixpkgs/commit/482b63811e0a555aae85e01d564c1d1daf5f9610)
 
-rio
-
-### Upstream version
-
-0.3.3
-
-### Nixpkgs version
-
-0.3.1
-
-### Changelog
-
-https://github.com/raphamorim/rio/blob/main/docs/src/pages/changelog.mdx
-
-### Additional context
-
-0.3.2 fixes a crash on clipboard paste that was introduced in 0.3.1: https://github.com/raphamorim/rio/issues/1462
-
-### Notify maintainers
-
-@TornaxO7 @otavio @oluceps
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24241192549
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- meteor
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508587
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meteor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meteor
