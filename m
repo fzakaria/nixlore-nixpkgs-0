@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] qt6Packages.pyotherside: init at 1.6.2
-Date: Fri, 10 Apr 2026 19:58:26 +0000
-Message-ID: <504125.rc3066477441@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 20:08:06 +0000
+Message-ID: <504125.rc3066519505@nixpkgs.nixlore.dev>
 In-Reply-To: <504125.rc3066328768@nixpkgs.nixlore.dev>
 References: <504125@nixpkgs.nixlore.dev> <504125.rc3066328768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125#discussion_r3066477441
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125#discussion_r3066519505
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = [ lib.maintainers.mic92 ];
 > +    platforms = lib.platforms.unix ++ lib.platforms.windows;
 
-Elaborate? Cus what I *think* you're suggesting (`[ lib.platforms.unix lib.platforms.windows ]`) is not correct and breaks things. (`lib.meta.availableOn { system = "x86_64-linux"; } qt6Packages.pyotherside` with the above returns `false`)
+Ohh, nvm, ++ is the list concat operator which I believed would end up in evaluating to `[ lib.platforms.unix lib.platforms.windows ]` but I just found they are 2 lists themselves.
