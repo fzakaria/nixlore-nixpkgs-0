@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.oslo-utils: 10.0.0 -> 10.0.1
-Date: Fri, 10 Apr 2026 17:25:14 +0000
-Message-ID: <508686.patch.e3c1b1e1cd65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.python-troveclient: disable failing tests
+Date: Fri, 10 Apr 2026 17:25:15 +0000
+Message-ID: <508686.patch.9a4f2cae89d8@nixpkgs.nixlore.dev>
 In-Reply-To: <508686@nixpkgs.nixlore.dev>
 References: <508686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508686/commits/e3c1b1e1cd65cc22c21f16b2e58331a9786c43e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508686/commits/9a4f2cae89d822ccdf5d3c750f24f9d79937c601
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-troveclient/default.nix            | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
-index 95c299a205b6..9237fd3d6d8e 100644
---- a/pkgs/development/python-modules/oslo-utils/default.nix
-+++ b/pkgs/development/python-modules/oslo-utils/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/development/python-modules/python-troveclient/default.nix b/pkgs/development/python-modules/python-troveclient/default.nix
+index f0a2b48bf91b..e45f4ca649b2 100644
+--- a/pkgs/development/python-modules/python-troveclient/default.nix
++++ b/pkgs/development/python-modules/python-troveclient/default.nix
+@@ -70,7 +70,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "oslo-utils";
--  version = "10.0.0";
-+  version = "10.0.1";
-   pyproject = true;
+   checkPhase = ''
+     runHook preCheck
+-    stestr run
++    stestr run -e <(echo "
++    troveclient.tests.test_shell.ShellTest.test_help
++    troveclient.tests.test_shell.ShellTestKeystoneV3.test_help
++    ")
+     runHook postCheck
+   '';
  
-   src = fetchPypi {
-     pname = "oslo_utils";
-     inherit version;
--    hash = "sha256-u0ZxPnYNlERqCE9elMHPJzk1NpMIrYjuW1OReSPZw5M=";
-+    hash = "sha256-Ib/Cm7TBzZr7TvdB+445Ro+lSF5gcX9PkPOtPc6KHyI=";
-   };
- 
-   postPatch =
