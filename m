@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kibot: init at 1.8.5
-Date: Fri, 10 Apr 2026 19:02:28 +0000
-Message-ID: <505852.rc3066228904@nixpkgs.nixlore.dev>
-In-Reply-To: <505852.patch.32c555700401@nixpkgs.nixlore.dev>
-References: <505852@nixpkgs.nixlore.dev> <505852.patch.32c555700401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyk: 3.45.0 -> 3.48.0
+Date: Fri, 10 Apr 2026 20:23:11 +0000
+Message-ID: <505693.c4226530044@nixpkgs.nixlore.dev>
+In-Reply-To: <505693@nixpkgs.nixlore.dev>
+References: <505693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3066228904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505693#issuecomment-4226530044
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kibot/package.nix b/pkgs/by-name/ki/kibot/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  pname = "kibot";
-> +  version = "1.8.5";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "INTI-CMNB";
-> +    repo = "KiBot";
-> +    rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505693`
+Commit: `3d1b1be0efb8c25935eabe26ad075aa9ab7cf45b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anyk
