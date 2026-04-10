@@ -1,40 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 316 -> 318
-Date: Fri, 10 Apr 2026 21:43:44 +0000
-Message-ID: <508764.patch.0eca22677c0c@nixpkgs.nixlore.dev>
-In-Reply-To: <508764@nixpkgs.nixlore.dev>
-References: <508764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 14.0.3 -> 14.0.4; forgejo-lts: 11.0.11 -> 11.0.12
+Date: Fri, 10 Apr 2026 21:43:49 +0000
+Message-ID: <508695.r4092631902@nixpkgs.nixlore.dev>
+In-Reply-To: <508695@nixpkgs.nixlore.dev>
+References: <508695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508764/commits/0eca22677c0c5df6137456fab5a593ecfd066d5d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508695#pullrequestreview-4092631902
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://diffoscope.org/news/diffoscope-317-released/
-- https://diffoscope.org/news/diffoscope-318-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index b2a90f6a34be..20e30df4e5ea 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -108,12 +108,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "316";
-+  version = "318";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-6YLeNNWVMbvL2xymsdsxUPnknOScqGc1egl8VKtWXz4=";
-+    hash = "sha256-rvZxd0mFDzmMFg2QYihkfizYGwiK1QQB9flyYn1uESM=";
-   };
- 
-   outputs = [
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
