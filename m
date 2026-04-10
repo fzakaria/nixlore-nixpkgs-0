@@ -1,20 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabcode-{reader,writer}: fix build
-Date: Fri, 10 Apr 2026 16:29:10 +0000
-Message-ID: <507759.r4091092626@nixpkgs.nixlore.dev>
-In-Reply-To: <507759@nixpkgs.nixlore.dev>
-References: <507759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amberol: 2025.1 -> 2026.1
+Date: Fri, 10 Apr 2026 16:46:40 +0000
+Message-ID: <507615.merged.1775839600@nixpkgs.nixlore.dev>
+In-Reply-To: <507615@nixpkgs.nixlore.dev>
+References: <507615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507759#pullrequestreview-4091092626
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507615
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM if it builds on Darwin (which I cannot test).
-I did build and test it on x86_64-linux
-
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+Merged into master as 16a50effc97bbb72ea10c5de00f98cdc0ea7a645.
