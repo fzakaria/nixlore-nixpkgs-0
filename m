@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amberol: 2025.1 -> 2026.1
-Date: Fri, 10 Apr 2026 16:46:40 +0000
-Message-ID: <507615.merged.1775839600@nixpkgs.nixlore.dev>
-In-Reply-To: <507615@nixpkgs.nixlore.dev>
-References: <507615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
+Date: Fri, 10 Apr 2026 16:47:06 +0000
+Message-ID: <507836.rc3065611698@nixpkgs.nixlore.dev>
+In-Reply-To: <507836.rc3065363530@nixpkgs.nixlore.dev>
+References: <507836@nixpkgs.nixlore.dev> <507836.rc3065363530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507615
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#discussion_r3065611698
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16a50effc97bbb72ea10c5de00f98cdc0ea7a645.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh b/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh
+> @@ -0,0 +1,57 @@
+> [...]
+> +# very hacky
+> +extraRpath=""
+> +prev=""
+> +for param in "$@"; do
+> +  case "$prev" in
+> +    -L | -B)
+> +      case "$param" in
+> +        /nix/store/*)
+
+Whoops, fixed!
