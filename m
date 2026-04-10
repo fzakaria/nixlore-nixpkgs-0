@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] treewide: remove executable bit from .nix files
-Date: Fri, 10 Apr 2026 12:47:53 +0000
-Message-ID: <508598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove executable bit from .nix files
+Date: Fri, 10 Apr 2026 12:47:54 +0000
+Message-ID: <508598.patch.f29ef850eee3@nixpkgs.nixlore.dev>
+In-Reply-To: <508598@nixpkgs.nixlore.dev>
+References: <508598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508598/commits/f29ef850eee30b59feccc1e7bf86c44d63311df0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #491190.
+These files have the executable bit set but no shebang line,
+which will be flagged by nixpkgs-vet NPV-145.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 96ab990e911baaf97808109f45d4cce435d765d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508598
-base-commit: 54170c54449ea4d6725efd30d719c5e505f1c10e
+ nixos/modules/services/networking/speedify.nix | 0
+ pkgs/by-name/ro/roc/package.nix                | 0
+ pkgs/by-name/sp/speedify/package.nix           | 0
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ mode change 100755 => 100644 nixos/modules/services/networking/speedify.nix
+ mode change 100755 => 100644 pkgs/by-name/ro/roc/package.nix
+ mode change 100755 => 100644 pkgs/by-name/sp/speedify/package.nix
+
+diff --git a/nixos/modules/services/networking/speedify.nix b/nixos/modules/services/networking/speedify.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
+old mode 100755
+new mode 100644
