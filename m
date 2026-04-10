@@ -1,53 +1,36 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.18 -> 4.19
-Date: Fri, 10 Apr 2026 11:37:55 +0000
-Message-ID: <508217.c4223480224@nixpkgs.nixlore.dev>
-In-Reply-To: <508217@nixpkgs.nixlore.dev>
-References: <508217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.7.2 -> 2.7.3
+Date: Fri, 10 Apr 2026 11:40:04 +0000
+Message-ID: <508425.r4089315453@nixpkgs.nixlore.dev>
+In-Reply-To: <508425@nixpkgs.nixlore.dev>
+References: <508425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508217#issuecomment-4223480224
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508425#pullrequestreview-4089315453
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 508217`
-Commit: `1a2ffa77bc35e69f985769fcab13927f0e68957c`
+Command: `nixpkgs-review pr 508425 --additional-package immich.tests`
+Commit: `badde960cc5736270ad36355ca5df50ef85a81a3`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 6 packages built:
 
-- seaweedfs
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
 
----
-
-Error logs: `x86_64-linux`
-
-seaweedfs
-<pre>ok  	github.com/seaweedfs/seaweedfs/weed/mq/kafka/schema	0.837s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/logstore	0.017s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/offset	0.015s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/pub_balancer	0.017s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/schema	0.005s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/sub_coordinator	7.020s
-ok  	github.com/seaweedfs/seaweedfs/weed/mq/topic	0.016s
-ok  	github.com/seaweedfs/seaweedfs/weed/notification/kafka	0.003s
-ok  	github.com/seaweedfs/seaweedfs/weed/notification/webhook	2.816s
-ok  	github.com/seaweedfs/seaweedfs/weed/operation	13.325s
-ok  	github.com/seaweedfs/seaweedfs/weed/pb	6.719s
-ok  	github.com/seaweedfs/seaweedfs/weed/pb/filer_pb	0.008s
-ok  	github.com/seaweedfs/seaweedfs/weed/pb/mq_agent_pb	0.002s
-ok  	github.com/seaweedfs/seaweedfs/weed/pb/schema_pb	0.002s
-ok  	github.com/seaweedfs/seaweedfs/weed/plugin/worker	0.121s
---- FAIL: TestExpireSnapshotsMetrics (0.00s)
-    exec_test.go:2521: expected non-nil metrics
-FAIL
-FAIL	github.com/seaweedfs/seaweedfs/weed/plugin/worker/iceberg	0.184s
-FAIL</pre>
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
