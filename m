@@ -1,15 +1,40 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayqt: 0.3.0-unstable-2026-01-05 -> 0.3.0-unstable-2026-03-03
-Date: Fri, 10 Apr 2026 13:19:04 +0000
-Message-ID: <508494.merged.1775827144@nixpkgs.nixlore.dev>
-In-Reply-To: <508494@nixpkgs.nixlore.dev>
-References: <508494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] octavePackages: migrate to by-name, add top-level function
+Date: Fri, 10 Apr 2026 13:31:16 +0000
+Message-ID: <508480.c4224083338@nixpkgs.nixlore.dev>
+In-Reply-To: <508480@nixpkgs.nixlore.dev>
+References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508494
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480#issuecomment-4224083338
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 075a836cc042f88ee752cadb9aafebbb4422be57.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508480`
+Commit: [`f27a6be1080d20274d00897ddb21acf573b900b5`](https://github.com/NixOS/nixpkgs/commit/f27a6be1080d20274d00897ddb21acf573b900b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f27a6be1080d20274d00897ddb21acf573b900b5..pull/508480/head))
+Merge: [`bf1778815d8f92b27d02c4a99ef7e52b226f8f16`](https://github.com/NixOS/nixpkgs/commit/bf1778815d8f92b27d02c4a99ef7e52b226f8f16)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24245243501
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
