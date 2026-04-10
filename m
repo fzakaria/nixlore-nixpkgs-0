@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octodns-providers.ovh: 1.1.0 -> 1.2.0
-Date: Fri, 10 Apr 2026 12:11:10 +0000
-Message-ID: <508588.patch.f926ef268918@nixpkgs.nixlore.dev>
-In-Reply-To: <508588@nixpkgs.nixlore.dev>
-References: <508588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-7.0: init at 7.0.6, opensearch-2: reinit at 2.19.5
+Date: Fri, 10 Apr 2026 12:12:14 +0000
+Message-ID: <508573.c4223653317@nixpkgs.nixlore.dev>
+In-Reply-To: <508573@nixpkgs.nixlore.dev>
+References: <508573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508588/commits/f926ef268918b8df93b8dd12fe6e995b914f56be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508573#issuecomment-4223653317
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/octodns/providers/ovh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/octodns/providers/ovh/package.nix b/pkgs/by-name/oc/octodns/providers/ovh/package.nix
-index cd01f99c1ac2..225db07d061b 100644
---- a/pkgs/by-name/oc/octodns/providers/ovh/package.nix
-+++ b/pkgs/by-name/oc/octodns/providers/ovh/package.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "octodns-ovh";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "octodns";
-     repo = "octodns-ovh";
-     tag = "v${version}";
--    hash = "sha256-UbxOdpG099G9oKyweIMH5JTP0W0MpLmsOWgQYEFD8sQ=";
-+    hash = "sha256-XNwrne+NTriByEmP9JGGWcymDT42lryWtSEcuGdJiXU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508573`
+Commit: `ab4c2a82bb28ae1ae09ece36661d92349c18460f`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- graylog (graylog-7_0)
+- nixpkgs-manual
