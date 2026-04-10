@@ -1,19 +1,19 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Fri, 10 Apr 2026 20:13:17 +0000
-Message-ID: <506700.rc3066539745@nixpkgs.nixlore.dev>
-In-Reply-To: <506700.rc3066482507@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev> <506700.rc3066482507@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 20:19:02 +0000
+Message-ID: <506700.c4226510915@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#discussion_r3066539745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4226510915
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+> I mean tests based on evaluation result instead of build outptus.
 
-After reading the documentation, it should work. Inputs were already split properly. It's not clear to me that cross compilation actually works, because I have never understood if formats are actually portable or not, but it should be set up that way.
+Uhm, once we drop `texlive.combine`, that won't be necessary anymore. The actuall overrides we are interested in are very simple (adding packages, adding docs, and *gasp* setting the default paper size to letter vs A4). We are already testing those, and the paper size will need a new test to check that the configuration actually makes it to TeX.
 
-I cannot build staging to verify `strictDeps = true`, but the new `buildEnv` has reached staging-next, there's a chance I can rebase the PR to master soon.
+So I suggest not adding more tests here (I am being a bit lazy, I know).
