@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.yoshi47.selection-path-copier: init at 1.5.0
-Date: Fri, 10 Apr 2026 16:06:41 +0000
-Message-ID: <506991.merged.1775837201@nixpkgs.nixlore.dev>
-In-Reply-To: <506991@nixpkgs.nixlore.dev>
-References: <506991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
+Date: Fri, 10 Apr 2026 16:38:50 +0000
+Message-ID: <506770.closed.1775839130@nixpkgs.nixlore.dev>
+In-Reply-To: <506770@nixpkgs.nixlore.dev>
+References: <506770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506991
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 199536df024fa3028409f3c938b1a0f0b441df12.
+Closed without merging.
