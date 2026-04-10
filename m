@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crawl: 0.33.1 -> 0.34.1
-Date: Fri, 10 Apr 2026 20:55:19 +0000
-Message-ID: <508413.closed.1775854519@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 20:55:29 +0000
+Message-ID: <508413.reopened.1775854529@nixpkgs.nixlore.dev>
 In-Reply-To: <508413@nixpkgs.nixlore.dev>
 References: <508413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
