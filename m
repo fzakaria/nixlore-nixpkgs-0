@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.6.3 -> 3.6.4
-Date: Fri, 10 Apr 2026 19:11:14 +0000
-Message-ID: <508483.r4091933288@nixpkgs.nixlore.dev>
-In-Reply-To: <508483@nixpkgs.nixlore.dev>
-References: <508483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate: 0.63.0 -> 0.64.0
+Date: Fri, 10 Apr 2026 19:11:53 +0000
+Message-ID: <508486.r4091936140@nixpkgs.nixlore.dev>
+In-Reply-To: <508486@nixpkgs.nixlore.dev>
+References: <508486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508483#pullrequestreview-4091933288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508486#pullrequestreview-4091936140
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
