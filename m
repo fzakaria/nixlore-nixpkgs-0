@@ -1,40 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnss-sdr: fix build against boost 1.89
-Date: Fri, 10 Apr 2026 15:18:37 +0000
-Message-ID: <508646.patch.046550192922@nixpkgs.nixlore.dev>
-In-Reply-To: <508646@nixpkgs.nixlore.dev>
-References: <508646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-cherry-pick: 1.2.0 -> 1.3.1
+Date: Fri, 10 Apr 2026 15:20:17 +0000
+Message-ID: <508645.c4224796590@nixpkgs.nixlore.dev>
+In-Reply-To: <508645@nixpkgs.nixlore.dev>
+References: <508645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508646/commits/0465501929222d9bdb250b570eb11ab897628228
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508645#issuecomment-4224796590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnss-sdr/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/gn/gnss-sdr/package.nix b/pkgs/by-name/gn/gnss-sdr/package.nix
-index 7935a1f217dc..faffc1b85026 100644
---- a/pkgs/by-name/gn/gnss-sdr/package.nix
-+++ b/pkgs/by-name/gn/gnss-sdr/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchpatch,
-   fetchFromGitHub,
-   armadillo,
-   cmake,
-@@ -38,6 +39,10 @@ gnuradio.pkgs.mkDerivation rec {
-     # cpu_features which is bundled in the source. NOTE: Perhaps this patch
-     # should be sent upstream.
-     ./fix_libcpu_features_install_path.patch
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/g/gnss-sdr/0.0.20-2/debian/patches/boost1.90.diff";
-+      hash = "sha256-IeLV0DIVzw+Nix9RmrqrbGDEjquvSws114UsdYphV58=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/patch-nixpkgs-using-cherry-picks-without-local-clone/76925/6
