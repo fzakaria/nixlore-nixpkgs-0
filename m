@@ -1,17 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.4.0 -> 1.4.3
-Date: Fri, 10 Apr 2026 10:56:59 +0000
-Message-ID: <508574.r4089114072@nixpkgs.nixlore.dev>
-In-Reply-To: <508574@nixpkgs.nixlore.dev>
-References: <508574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modular-services: document that services should be added to nixos/modules/misc/documentation/modular-services.nix
+Date: Fri, 10 Apr 2026 10:58:04 +0000
+Message-ID: <508577.r4089119598@nixpkgs.nixlore.dev>
+In-Reply-To: <508577@nixpkgs.nixlore.dev>
+References: <508577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508574#pullrequestreview-4089114072
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508577#pullrequestreview-4089119598
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
