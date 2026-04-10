@@ -1,44 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kestra: Remote Code Execution via SQL Injection
-Date: Fri, 10 Apr 2026 15:44:20 +0000
-Message-ID: <508655@nixpkgs.nixlore.dev>
+Subject: BentoML: command injection in cloud deployment setup script (deployment.py)
+Date: Fri, 10 Apr 2026 15:44:42 +0000
+Message-ID: <508656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508656
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-34612](https://nvd.nist.gov/vuln/detail/CVE-2026-34612)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1037)
-- affected package maintainers: cc @DataHearth
+- [CVE-2026-35043](https://nvd.nist.gov/vuln/detail/CVE-2026-35043)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1038)
+- affected package maintainers: cc @natsukium, @happysalada
 
 ## Description
 
-Kestra is an open-source, event-driven orchestration platform. Prior to version 1.3.7, Kestra (default docker-compose deployment) contains a SQL Injection vulnerability that leads to Remote Code Execution (RCE) in the following endpoint "GET /api/v1/main/flows/search". Once a user is authenticated, simply visiting a crafted link is enough to trigger the vulnerability. The injected payload is executed by PostgreSQL using COPY ... TO PROGRAM ..., which in turn runs arbitrary OS commands on the host. This issue has been patched in version 1.3.7.
+BentoML is a Python library for building online serving systems optimized for AI apps and model inference. Prior to 1.4.38, the cloud deployment path in src/bentoml/_internal/cloud/deployment.py was not included in the fix for CVE-2026-33744. Line 1648 interpolates system_packages directly into a shell command using an f-string without any quoting. The generated script is uploaded to BentoCloud as setup.sh and executed on the cloud build infrastructure during deployment, making this a remote code execution on the CI/CD tier. This vulnerability is fixed in 1.4.38.
 
 ## References
 
-- [https://github.com/kestra-io/kestra/security/advisories/GHSA-365w-2m69-mp9x](https://github.com/kestra-io/kestra/security/advisories/GHSA-365w-2m69-mp9x) (`x_refsource_CONFIRM`)
-- [https://github.com/kestra-io/kestra/commit/3926762795df8ad3e03924b370c51832ed3a21d3](https://github.com/kestra-io/kestra/commit/3926762795df8ad3e03924b370c51832ed3a21d3) (`x_refsource_MISC`)
-- [https://github.com/kestra-io/kestra/releases/tag/v1.3.7](https://github.com/kestra-io/kestra/releases/tag/v1.3.7) (`x_refsource_MISC`)
+- [https://github.com/bentoml/BentoML/security/advisories/GHSA-fgv4-6jr3-jgfw](https://github.com/bentoml/BentoML/security/advisories/GHSA-fgv4-6jr3-jgfw) (`x_refsource_CONFIRM`)
 
-**10.0 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
 - Integrity (I): High (H)
 - Availability (A): High (H)
 
 Affected packages
-- `python312Packages.kestra` (1.1.0@nixos-25.11)
-- `python313Packages.kestra` (1.1.0@nixos-25.11, 1.2.0@nixos-unstable)
-- `python314Packages.kestra` (1.2.0@nixos-unstable)
+- `python312Packages.bentoml` (1.4.29@nixos-25.11)
+- `python313Packages.bentoml` (1.4.29@nixos-25.11, 1.4.33@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508655
+GitHub: https://github.com/NixOS/nixpkgs/issues/508656
