@@ -1,38 +1,17 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.9.0 -> 5.9.1
-Date: Fri, 10 Apr 2026 18:33:25 +0000
-Message-ID: <508709.patch.3040774c2f99@nixpkgs.nixlore.dev>
-In-Reply-To: <508709@nixpkgs.nixlore.dev>
-References: <508709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xivlauncher: add blooym as maintainer
+Date: Fri, 10 Apr 2026 18:34:01 +0000
+Message-ID: <508683.r4091746696@nixpkgs.nixlore.dev>
+In-Reply-To: <508683@nixpkgs.nixlore.dev>
+References: <508683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508709/commits/3040774c2f99756cc03c28dd78bbcb2bbd4e73f9
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508683#pullrequestreview-4091746696
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index 6df1a958ebcf..6cde924b81f7 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.9.0";
-+  version = "5.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-Ov59Zt0UskADQThdzr9wni2junSpy3jiABWpiGr8xtg=";
-+    hash = "sha256-FyEb94hsO2BaTEi1CJRfCsUiT1xyWCzu7Uys81g2CBE=";
-   };
- 
-   postPatch = ''
+Reviewed-by: witchof0x20 <witchof0x20@users.noreply.github.com>
