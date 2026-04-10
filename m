@@ -1,51 +1,48 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Zerodya" <Zerodya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.19.0_=E2=86=92_1.19.1?=
-Date: Fri, 10 Apr 2026 17:45:33 +0000
-Message-ID: <508688.c4225649680@nixpkgs.nixlore.dev>
-In-Reply-To: <508688@nixpkgs.nixlore.dev>
-References: <508688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wl-freeze: rename from hyprfreeze; 1.2.0 -> 2.0.2
+Date: Fri, 10 Apr 2026 17:46:30 +0000
+Message-ID: <508697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508688#issuecomment-4225649680
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508697
+X-GitHub-Login: Zerodya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+hyprfreeze has been renamed to wl-freeze
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 508688`
-Commit: [`17dc0895c46310da8889f250f9d9e5e3ed551e69`](https://github.com/NixOS/nixpkgs/commit/17dc0895c46310da8889f250f9d9e5e3ed551e69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17dc0895c46310da8889f250f9d9e5e3ed551e69..pull/508688/head))
-Merge: [`0e757ba0d26532c6eea7d6b15fd835ec200f3d94`](https://github.com/NixOS/nixpkgs/commit/0e757ba0d26532c6eea7d6b15fd835ec200f3d94)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24255751277
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- osmium-tool
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- osmium-tool
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- osmium-tool
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- osmium-tool
+GitHub: https://github.com/NixOS/nixpkgs/pull/508697
+base-commit: d59886b0ec512de9f34ee083dec91d6162b581e2
