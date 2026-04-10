@@ -1,46 +1,45 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] darwin.network_cmds: migrate to use darwin.sourceRelease
-Date: Fri, 10 Apr 2026 00:12:54 +0000
-Message-ID: <508474.patch.b117fd0320dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] darwin.PowerManagement: migrate to use darwin.sourceRelease
+Date: Fri, 10 Apr 2026 00:12:55 +0000
+Message-ID: <508474.patch.930108f0bbe7@nixpkgs.nixlore.dev>
 In-Reply-To: <508474@nixpkgs.nixlore.dev>
 References: <508474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/b117fd0320ddf2719966cad3b75d409bfc71cf77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/930108f0bbe7dfabaeb862dee7ff1c1987eba930
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/by-name/ne/network_cmds/package.nix       | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../darwin/by-name/po/PowerManagement/package.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-index ec9d4c32ca1f..fcc585842573 100644
---- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-@@ -1,7 +1,5 @@
+diff --git a/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix b/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
+index f846f1aebc27..6c3883ed969a 100644
+--- a/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
++++ b/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
+@@ -1,12 +1,19 @@
  {
 -  lib,
--  apple-sdk_15,
--  fetchurl,
-+  fetchFromGitHub,
-   libpcap,
-   libresolv,
-   libutil,
-@@ -13,7 +11,13 @@
+-  apple-sdk,
+   mkAppleDerivation,
++  pkgs,
+   stdenvNoCC,
  }:
  
  let
--  xnu = apple-sdk_15.sourceRelease "xnu";
+-  iokitUser = apple-sdk.sourceRelease "IOKitUser";
++  f =
++    pkgs: prev:
++    if !pkgs.stdenv.hostPlatform.isDarwin || pkgs.stdenv.name == "bootstrap-stage0-stdenv-darwin" then
++      prev.darwin.sourceRelease
++    else
++      f pkgs.stdenv.__bootPackages pkgs;
++  bootstrapSourceRelease = f pkgs pkgs;
 +  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
-+  xnu = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "xnu";
-+    rev = "xnu-11417.121.6";
-+    hash = "sha256-o4tCuCAIgAYg/Li3wTs12mVWr5C/4vbwu1zi+kJ9d6w=";
-+  };
++  iokitUser = bootstrapSourceRelease "IOKitUser";
  
    privateHeaders = stdenvNoCC.mkDerivation {
-     name = "network_cmds-deps-private-headers";
+     name = "file_cmds-deps-private-headers";
