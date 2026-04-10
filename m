@@ -1,48 +1,46 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "Gigahawk" <Gigahawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerd-font-patcher: provide glyphnames.json
-Date: Fri, 10 Apr 2026 20:03:11 +0000
-Message-ID: <508732.patch.ca073ba9f3fd@nixpkgs.nixlore.dev>
-In-Reply-To: <508732@nixpkgs.nixlore.dev>
-References: <508732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprcap: init at 1.5.1
+Date: Fri, 10 Apr 2026 20:04:26 +0000
+Message-ID: <508733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508732/commits/ca073ba9f3fda39b4fac383267c4849247483907
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508733
+X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not 100% sure what this file is used for, but nerd-font-patcher
-expects to be able to find it, and produces a warning message when it
-can't.  This prevents that warning message appearing.
+## Things done
 
-Install the file into $out/share, and patch the location in the
-nerd-font-patcher script.  The upstream code expects the file in the
-same directory as the executable, but I don't think it lives in
-$out/bin.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ne/nerd-font-patcher/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/ne/nerd-font-patcher/package.nix b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-index c1577807bcce..e338473924c7 100644
---- a/pkgs/by-name/ne/nerd-font-patcher/package.nix
-+++ b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-@@ -21,12 +21,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   patches = [
-     ./use-nix-paths.patch
-   ];
-+  postPatch = ''
-+    substituteInPlace font-patcher \
-+      --replace-fail "'glyphnames.json'" "'../share/glyphnames.json'"
-+  '';
- 
-   dontBuild = true;
- 
-   installPhase = ''
-     mkdir -p $out/bin $out/share $out/lib
-     install -Dm755 font-patcher $out/bin/nerd-font-patcher
-+    install -Dm644 glyphnames.json $out/share/glyphnames.json
-     cp -ra src/glyphs $out/share/
-     cp -ra bin/scripts/name_parser $out/lib/
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/508733
+base-commit: 708f2038733faca9743ed49647239739f7939461
