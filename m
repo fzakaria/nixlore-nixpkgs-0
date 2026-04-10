@@ -1,16 +1,19 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
-Date: Fri, 10 Apr 2026 15:24:22 +0000
-Message-ID: <505658.c4224818763@nixpkgs.nixlore.dev>
-In-Reply-To: <505658@nixpkgs.nixlore.dev>
-References: <505658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfenv: init at 3.0.0
+Date: Fri, 10 Apr 2026 15:28:19 +0000
+Message-ID: <505660.r4090694662@nixpkgs.nixlore.dev>
+In-Reply-To: <505660@nixpkgs.nixlore.dev>
+References: <505660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#issuecomment-4224818763
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505660#pullrequestreview-4090694662
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @matthiasbeyer 
-Until this lands in `master`, `zinit` is broken for `darwin`.
+Approved.
+
+Diff LGTM, nixpkgs-review incoming...
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
