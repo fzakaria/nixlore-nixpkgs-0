@@ -1,12 +1,12 @@
 From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman-desktop: 1.23.1 -> 1.26.2
-Date: Fri, 10 Apr 2026 12:36:24 +0000
-Message-ID: <508533.rc3064265105@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 12:38:34 +0000
+Message-ID: <508533.rc3064276124@nixpkgs.nixlore.dev>
 In-Reply-To: <508533.rc3064226361@nixpkgs.nixlore.dev>
 References: <508533@nixpkgs.nixlore.dev> <508533.rc3064226361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508533#discussion_r3064265105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508533#discussion_r3064276124
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        booxter
 > +      kaynetik
 
-I started the work on this before the removal of myself was merged in the parent PR.
+I didn't intend to step on your toes or cause confusion. 
+
+Again, accept my sincerest apology for the distraction caused, @booxter ! 🙏🏻
