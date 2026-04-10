@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shh: 2026.1.27 -> 2026.3.8
-Date: Fri, 10 Apr 2026 22:01:32 +0000
-Message-ID: <505474.closed.1775858492@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 22:01:36 +0000
+Message-ID: <505474.reopened.1775858496@nixpkgs.nixlore.dev>
 In-Reply-To: <505474@nixpkgs.nixlore.dev>
 References: <505474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
