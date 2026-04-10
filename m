@@ -1,52 +1,36 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _389-ds-base: add patch to fix CVE-2025-14905
-Date: Fri, 10 Apr 2026 07:04:18 +0000
-Message-ID: <508544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _389-ds-base: add patch to fix CVE-2025-14905
+Date: Fri, 10 Apr 2026 07:04:19 +0000
+Message-ID: <508544.patch.897cb09ddf3d@nixpkgs.nixlore.dev>
+In-Reply-To: <508544@nixpkgs.nixlore.dev>
+References: <508544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508544/commits/897cb09ddf3d6ba5708ec5aa7bc70b564e5cf4d6
 X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This patch is in the tree but has not yet been included in a release.
-
-Resolves #493825
-
-Depends on #508541 to build successfully. Tested this on top of that and it builds successfully.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508544
-base-commit: 6c254af8038f4089d28a649bd1830ac8e22f1b46
+ pkgs/by-name/_3/_389-ds-base/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/_3/_389-ds-base/package.nix b/pkgs/by-name/_3/_389-ds-base/package.nix
+index dd2da0d95d65..6c7b14d59505 100644
+--- a/pkgs/by-name/_3/_389-ds-base/package.nix
++++ b/pkgs/by-name/_3/_389-ds-base/package.nix
+@@ -58,6 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-trzY/fDH3rs66DWbWI+PY46tIC9ShuVqspMHqEEKZYA=";
+     })
+     ./0001-remove-hard-coded-vendor-paths.patch
++    (fetchpatch {
++      # https://github.com/389ds/389-ds-base/security/advisories/GHSA-4qwg-c5j2-q4hp
++      name = "CVE-2025-14905.patch";
++      url = "https://github.com/389ds/389-ds-base/commit/2e424110def2e3998f6045e136fb0d43f47b7f5a.patch";
++      hash = "sha256-ItxG0bnuNPWLClL677rChTDvDWXxJ2L6ygx4VY2v80w=";
++    })
+   ];
+ 
+   cargoRoot = "src";
