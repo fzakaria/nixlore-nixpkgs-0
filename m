@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jan: 0.7.5 -> 0.7.9
-Date: Fri, 10 Apr 2026 20:04:56 +0000
-Message-ID: <505184.merged.1775851496@nixpkgs.nixlore.dev>
-In-Reply-To: <505184@nixpkgs.nixlore.dev>
-References: <505184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gs1200-exporter: init at 2.11.12
+Date: Fri, 10 Apr 2026 20:15:16 +0000
+Message-ID: <505127.c4226493822@nixpkgs.nixlore.dev>
+In-Reply-To: <505127@nixpkgs.nixlore.dev>
+References: <505127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505127#issuecomment-4226493822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb24826d23449118735d3da94220da6c8304f25a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6717
