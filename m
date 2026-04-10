@@ -1,26 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonoscli: init at 0.1.0
-Date: Fri, 10 Apr 2026 16:06:46 +0000
-Message-ID: <508651.rc3065410649@nixpkgs.nixlore.dev>
-In-Reply-To: <508651.patch.ec899328090f@nixpkgs.nixlore.dev>
-References: <508651@nixpkgs.nixlore.dev> <508651.patch.ec899328090f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfenv: Add missing __structuredAttrs = true
+Date: Fri, 10 Apr 2026 16:10:10 +0000
+Message-ID: <508653.r4090959788@nixpkgs.nixlore.dev>
+In-Reply-To: <508653@nixpkgs.nixlore.dev>
+References: <508653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508651#discussion_r3065410649
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508653#pullrequestreview-4090959788
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11787,6 +11787,11 @@
->      github = "j0xaf";
->      githubId = 932697;
->    };
-> +  j10ccc = {
-> +    name = "popWheat";
-> +    github = "j10ccc";
-> +    githubId = 49830650;
-> +  };
+Approved.
 
-Maintainer entry should be added in a separate commit (within this PR! don't open a new one) that _precedes_ newly added content
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
