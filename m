@@ -1,39 +1,42 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] darwin.AvailabilityVersions: migrate to use darwin.sourceRelease
-Date: Fri, 10 Apr 2026 00:12:44 +0000
-Message-ID: <508474.patch.741937068291@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] darwin.bootstrap_cmds: migrate to use darwin.sourceRelease
+Date: Fri, 10 Apr 2026 00:12:45 +0000
+Message-ID: <508474.patch.5d841aa494cb@nixpkgs.nixlore.dev>
 In-Reply-To: <508474@nixpkgs.nixlore.dev>
 References: <508474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/7419370682914c14f2752179166aae6cfeed210d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/5d841aa494cb412598c52ef23714d70f401cd438
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/av/AvailabilityVersions/package.nix    | 14 +++++++++++---
+ .../darwin/by-name/bo/bootstrap_cmds/package.nix   | 14 +++++++++++---
  1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix b/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix
-index 8cd1ee632f2b..d0aa908a3b83 100644
---- a/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/package.nix
-@@ -1,15 +1,23 @@
+diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
+index ca416bc65934..3d267ef6ae5a 100644
+--- a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
+@@ -1,19 +1,27 @@
  {
    lib,
 -  apple-sdk,
-+  bashNonInteractive,
+   bison,
    buildPackages,
+   flex,
+   meson,
    mkAppleDerivation,
 +  pkgs,
-   unifdef,
--  bashNonInteractive,
+   replaceVars,
+   stdenv,
+   stdenvNoCC,
  }:
  
  let
-   inherit (buildPackages) gnused python3;
+-  Libc = apple-sdk.sourceRelease "Libc";
 -  xnu = apple-sdk.sourceRelease "xnu";
 +  f =
 +    pkgs: prev:
@@ -43,7 +46,8 @@ index 8cd1ee632f2b..d0aa908a3b83 100644
 +      f pkgs.stdenv.__bootPackages pkgs;
 +  bootstrapSourceRelease = f pkgs pkgs;
 +  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
++  Libc = bootstrapSourceRelease "Libc";
 +  xnu = bootstrapSourceRelease "xnu";
- in
- mkAppleDerivation (finalAttrs: {
-   releaseName = "AvailabilityVersions";
+ 
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "adv_cmds-deps-private-headers";
