@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "halfwhey" <halfwhey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gate: 0.63.0 -> 0.64.0
-Date: Fri, 10 Apr 2026 01:11:49 +0000
-Message-ID: <508486.patch.9491cfaa2dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <508486@nixpkgs.nixlore.dev>
-References: <508486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] obsidian-headless: init at 0.0.9
+Date: Fri, 10 Apr 2026 01:15:02 +0000
+Message-ID: <508487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508486/commits/9491cfaa2dbbdcc76c903ef15abbe7e6ccc7bc71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508487
+X-GitHub-Login: halfwhey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds obsidian-headless, a headless CLI client for Obsidian Sync and Obsidian Publish. 
 
-diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
-index 666fb4e54273..a00e48b98c5d 100644
---- a/pkgs/by-name/ga/gate/package.nix
-+++ b/pkgs/by-name/ga/gate/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gate";
--  version = "0.63.0";
-+  version = "0.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "minekube";
-     repo = "gate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xHzXJgMNoubjaGD/cr9syIxlJKzxjWm13g6fQtFI3Sc=";
-+    hash = "sha256-C+XKDFzsCgZpTS2fEpAKOExPyO9WOjdmHKvVpmNyDRo=";
-   };
- 
-   vendorHash = "sha256-7tDEtZyV4upFG/DGg1rbJbO8XV7MSAzFSs/3NmH4qI4=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508487
+base-commit: cc616831d4e36224c34a04fee5bfacc4ed5fdcd3
