@@ -1,34 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.12 -> 2.13
-Date: Fri, 10 Apr 2026 09:09:10 +0000
-Message-ID: <508557.c4222435596@nixpkgs.nixlore.dev>
-In-Reply-To: <508557@nixpkgs.nixlore.dev>
-References: <508557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] denemo: 2.6.43 -> 2.6.49
+Date: Fri, 10 Apr 2026 09:23:42 +0000
+Message-ID: <508568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508557#issuecomment-4222435596
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508568
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #475479 
+- https://hydra.nixos.org/build/325287490
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 508557 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.transformer-engine-pytorch --package python314Packages.transformer-engine-jax --package python3Packages.transformer-engine --package python3Packages.transformer-engine-jax --package python3Packages.transformer-engine-pytorch --package python314Packages.transformer-engine`
-Commit: `38dbee26d982de1f217cf51abdbbe9121024b660`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python314Packages.transformer-engine-pytorch
-- python314Packages.transformer-engine-pytorch.dist (python314Packages.transformer-engine-pytorch.dist.dist)
-- python3Packages.transformer-engine
-- python3Packages.transformer-engine-jax
-- python3Packages.transformer-engine-jax.dist (python3Packages.transformer-engine-jax.dist.dist)
-- python3Packages.transformer-engine-pytorch
-- python3Packages.transformer-engine-pytorch.dist (python3Packages.transformer-engine-pytorch.dist.dist)
-- python3Packages.transformer-engine.dist (python3Packages.transformer-engine.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/508568
+base-commit: ea5e1f28ed24df05e4c1d65dcf7378457a998820
