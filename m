@@ -1,46 +1,33 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "FlameFlag" <github@flameflag.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
-Date: Fri, 10 Apr 2026 13:01:05 +0000
-Message-ID: <508606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
+Date: Fri, 10 Apr 2026 13:01:06 +0000
+Message-ID: <508606.patch.44bd0f5ce498@nixpkgs.nixlore.dev>
+In-Reply-To: <508606@nixpkgs.nixlore.dev>
+References: <508606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508606/commits/44bd0f5ce4980dcced82e853126598506bc48612
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508606
-base-commit: c7e5e5a0f6e60cb2e5679c6740dba210117579f6
+ pkgs/by-name/mp/mpv-unwrapped/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+index 5ffd823e81db..85293e0b650d 100644
+--- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
++++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+@@ -287,6 +287,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   doInstallCheck = true;
+ 
++  # On macOS, mpv --version initializes the full Cocoa app framework and
++  # connects to the window server, which hangs in a headless build environment
++  dontVersionCheck = stdenv.hostPlatform.isDarwin;
++
+   passthru = {
+     inherit
+       # The wrapper consults luaEnv and lua.version
