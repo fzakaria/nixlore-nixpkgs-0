@@ -1,25 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgmatic: 2.1.3 -> 2.5.1; upstream fixes for tests using hardcoded /tmp/ paths
-Date: Fri, 10 Apr 2026 18:56:07 +0000
-Message-ID: <502188.rc3066202778@nixpkgs.nixlore.dev>
-In-Reply-To: <502188.patch.d62e4c9d013a@nixpkgs.nixlore.dev>
-References: <502188@nixpkgs.nixlore.dev> <502188.patch.d62e4c9d013a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keeperrl: alpha34 -> 1.0-hotfix-19; refactor
+Date: Fri, 10 Apr 2026 18:58:50 +0000
+Message-ID: <502113.rc3066213684@nixpkgs.nixlore.dev>
+In-Reply-To: <502113.patch.242e3d1a1f65@nixpkgs.nixlore.dev>
+References: <502113@nixpkgs.nixlore.dev> <502113.patch.242e3d1a1f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502188#discussion_r3066202778
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502113#discussion_r3066213684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/borgmatic/package.nix b/pkgs/by-name/bo/borgmatic/package.nix
-> @@ -34,10 +34,21 @@ python3Packages.buildPythonApplication rec {
->      ]
->      ++ optional-dependencies.apprise;
->  
-> +  patches = [
-> +    # Tests write to hardcoded /tmp/ paths; use pytest's tmp_path fixture instead
-> +    # to avoid PermissionError when stale files are owned by a different build user.
-> +    ./fix-hardcoded-tmp-in-tests.patch
+> diff --git a/pkgs/by-name/ke/keeperrl/package.nix b/pkgs/by-name/ke/keeperrl/package.nix
+> @@ -2,104 +2,186 @@
+> [...]
+> +    postPatch = ''
+> +      rm gen_version.sh # already ran in postCheckout
+> +      rm check_serial.sh # rev: command not found; does not seem to be useful anyway
+> +
+> +      substituteInPlace CMakeLists.txt --replace-fail \
+> +        ' -fuse-ld=lld -L /usr/local/lib -Wl,-rpath=. -Wl,--gdb-index' ""
+> +    ''
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-Is it possible to submit this patch upstream?
+This will probably be forgotten to be updated when the next persone odes the update on linux.
