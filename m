@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] necesse-server: 1.1.1-21292486 -> 1.2.0-22728942
-Date: Fri, 10 Apr 2026 20:39:17 +0000
-Message-ID: <508747.merged.1775853557@nixpkgs.nixlore.dev>
-In-Reply-To: <508747@nixpkgs.nixlore.dev>
-References: <508747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: `ln -sf` grammars instead of `ln -s`
+Date: Fri, 10 Apr 2026 20:39:40 +0000
+Message-ID: <508719.r4092369320@nixpkgs.nixlore.dev>
+In-Reply-To: <508719@nixpkgs.nixlore.dev>
+References: <508719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508719#pullrequestreview-4092369320
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6a88c7849d3179d705f31c37492dcfa7fa815713.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
