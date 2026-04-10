@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] rgx: 0.9.0 -> 0.10.1, enable PCRE2 engine
-Date: Fri, 10 Apr 2026 22:03:04 +0000
-Message-ID: <508768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rgx: 0.9.0 -> 0.10.1
+Date: Fri, 10 Apr 2026 22:03:05 +0000
+Message-ID: <508768.patch.8297893f4369@nixpkgs.nixlore.dev>
+In-Reply-To: <508768@nixpkgs.nixlore.dev>
+References: <508768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508768/commits/8297893f4369cf3e0a7a5544568c2c4173c4b4fd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507358.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit db29e69666ba0dec7d711fea504b6bbcac0f9e16)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508768
-base-commit: 55ab4f09c190c44c4e35cfd652ff6599db6e8908
+ pkgs/by-name/rg/rgx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+index f5bd66d7d370..fbb0df0aee7f 100644
+--- a/pkgs/by-name/rg/rgx/package.nix
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rgx";
+-  version = "0.9.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "brevity1swos";
+     repo = "rgx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-04bnNHpIRMyqvRmXDjzGpeEHgwVDSoBtyunlt03nB5Q=";
++    hash = "sha256-H566bgnf4bNPXS7rPtOFTlqmkwoXKbB1fBmFDZQUjac=";
+   };
+ 
+-  cargoHash = "sha256-v7dO2TSCKb+E/jLYPw8Q499qFXmSnbv3/WoS+dZhyBM=";
++  cargoHash = "sha256-hTR4eZKUOxvib5lAV/l76GZQPQ6s+Hgl3DT2kaGlaGg=";
+ 
+   meta = {
+     homepage = "https://github.com/brevity1swos/rgx";
