@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] qbz: 1.2.3 -> 1.2.4
-Date: Fri, 10 Apr 2026 12:47:28 +0000
-Message-ID: <508597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbz: 1.2.3 -> 1.2.4
+Date: Fri, 10 Apr 2026 12:47:29 +0000
+Message-ID: <508597.patch.a6fd90bea952@nixpkgs.nixlore.dev>
+In-Reply-To: <508597@nixpkgs.nixlore.dev>
+References: <508597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508597/commits/a6fd90bea9521756c8e47711ffe268c1f2c92769
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508489.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 1c14c31ce9d2b5746c560c23605f882600f54931)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508597
-base-commit: 54170c54449ea4d6725efd30d719c5e505f1c10e
+ pkgs/by-name/qb/qbz/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
+index 5328d60ff79f..9cf729e63add 100644
+--- a/pkgs/by-name/qb/qbz/package.nix
++++ b/pkgs/by-name/qb/qbz/package.nix
+@@ -22,23 +22,23 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "qbz";
+-  version = "1.2.3";
++  version = "1.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "vicrodh";
+     repo = "qbz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-B9nnjsuC//9b4HmFjHHRvDaEkUWSfNZRyiek6aU0Gd4=";
++    hash = "sha256-3MPWLovWRmSrSfaR5ciZR2+4S7QzPYYVdVKP+mczhis=";
+   };
+ 
+-  cargoHash = "sha256-6Rv+wE2FMg58A7TDRly1wC96VmbgITX8/fh073tPuPA=";
++  cargoHash = "sha256-jc/OZi93S0Hu3ywuwNgekyezJ1qCvxWpE60mTu0Y8jU=";
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+   npmDeps = fetchNpmDeps {
+     name = "qbz-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-ErO+ulCe+nx4OEHki0zKyq4HWtKfKt04VIWsDFJfCCk=";
++    hash = "sha256-JN3lQyEX1n5G1OcWuRNZl/KSfL7JEfsc4opeh4F/iAY=";
+   };
+ 
+   env.LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
