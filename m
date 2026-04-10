@@ -1,48 +1,44 @@
-From: "Blooym" <Blooym@users.noreply.github.com>
+From: "Lyna" <git@blooym.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.drblury.protobuf-vsc: init at 1.6.0
-Date: Fri, 10 Apr 2026 16:31:19 +0000
-Message-ID: <508675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.drblury.protobuf-vsc: init at 1.6.0
+Date: Fri, 10 Apr 2026 16:31:20 +0000
+Message-ID: <508675.patch.6afb4fcfe0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <508675@nixpkgs.nixlore.dev>
+References: <508675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508675/commits/6afb4fcfe0bbf1bb34bd47afc640dc324190a272
 X-GitHub-Login: Blooym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comprehensive Protocol Buffers support for VS Code with syntax highlighting, IntelliSense, diagnostics, formatting, protoc compilation, breaking change detection, and more. Successor to vscode-proto3.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508675
-base-commit: c44667e4026e32350233d621c15bb0344f5e79af
+ .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 5c2f22f8c070..41b546f05c0b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1437,6 +1437,21 @@ let
+         };
+       };
+ 
++      drblury.protobuf-vsc = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "protobuf-vsc";
++          publisher = "DrBlury";
++          version = "1.6.0";
++          hash = "sha256-HvTJSFRKO0K7Ud9381viPrXp3TInB1FT97qZArosAjY=";
++        };
++        meta = {
++          description = "Comprehensive Protocol Buffers support with syntax highlighting, IntelliSense, diagnostics and formatting";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DrBlury.protobuf-vsc";
++          homepage = "https://github.com/DrBlury/protobuf-vsc-extension";
++          license = lib.licenses.mit;
++        };
++      };
++
+       eamodio.gitlens = callPackage ./eamodio.gitlens { };
+ 
+       earthly.earthfile-syntax-highlighting = buildVscodeMarketplaceExtension {
