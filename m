@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "maintainers: init kaynetik"
-Date: Fri, 10 Apr 2026 07:03:04 +0000
-Message-ID: <508528.merged.1775804584@nixpkgs.nixlore.dev>
-In-Reply-To: <508528@nixpkgs.nixlore.dev>
-References: <508528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.black: 25.1.0 -> 26.3.1
+Date: Fri, 10 Apr 2026 07:03:52 +0000
+Message-ID: <508073.c4221818332@nixpkgs.nixlore.dev>
+In-Reply-To: <508073@nixpkgs.nixlore.dev>
+References: <508073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508073#issuecomment-4221818332
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b2a7deade20740e7263a43210dedcc9c481a399.
+I'll wait until #508420 is merged then retry `nixpkgs-review`.
