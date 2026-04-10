@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.aiohomematic: 2026.4.0 -> 2026.4.6
-Date: Fri, 10 Apr 2026 15:41:00 +0000
-Message-ID: <508652.patch.e2c4964a737b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.aiohomematic-config: 2026.3.5 -> 2026.4.1
+Date: Fri, 10 Apr 2026 15:41:01 +0000
+Message-ID: <508652.patch.5d533110fb2f@nixpkgs.nixlore.dev>
 In-Reply-To: <508652@nixpkgs.nixlore.dev>
 References: <508652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652/commits/e2c4964a737b17ab89d5f621dd82452525397f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652/commits/5d533110fb2f0a1b7051af0339370ffee21a03c4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/aiohomematic/compare/2026.4.0...2026.4.6
+Diff: https://github.com/sukramj/aiohomematic-config/compare/2026.3.5...2026.4.1
 
-Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.4.6/changelog.md
+Changelog: https://github.com/sukramj/aiohomematic-config/blob/2026.4.1/changelog.md
 ---
- pkgs/development/python-modules/aiohomematic/default.nix | 4 ++--
+ .../python-modules/aiohomematic-config/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
-index 28382e92fb67..43e343eea57d 100644
---- a/pkgs/development/python-modules/aiohomematic/default.nix
-+++ b/pkgs/development/python-modules/aiohomematic/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/aiohomematic-config/default.nix b/pkgs/development/python-modules/aiohomematic-config/default.nix
+index 85b192d16b38..8ffabedec640 100644
+--- a/pkgs/development/python-modules/aiohomematic-config/default.nix
++++ b/pkgs/development/python-modules/aiohomematic-config/default.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "aiohomematic";
--  version = "2026.4.0";
-+  version = "2026.4.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohomematic-config";
+-  version = "2026.3.5";
++  version = "2026.4.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.14";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "SukramJ";
-     repo = "aiohomematic";
-     tag = version;
--    hash = "sha256-rujAMHFYzTccrXZF2//5k2iGL90fEdigL3Ni40Ogmxo=";
-+    hash = "sha256-R7hQprIAK7Xs+XpmMecAGGrAYzfBk+fQo17tkByC0Kc=";
+   src = fetchFromGitHub {
+     owner = "sukramj";
+     repo = "aiohomematic-config";
+     tag = finalAttrs.version;
+-    hash = "sha256-OGpGtF+BH+WWIGGfpS6myJ7fPi1wuWYjeSS9y9LhXGY=";
++    hash = "sha256-I75OPUA/gdLdMAJU0iYYQUk54f5cQQ5UWsRQHayqpyo=";
    };
  
    build-system = [ setuptools ];
