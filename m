@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.6.6 -> 1.6.7
-Date: Fri, 10 Apr 2026 04:53:01 +0000
-Message-ID: <507969.r4087250460@nixpkgs.nixlore.dev>
-In-Reply-To: <507969@nixpkgs.nixlore.dev>
-References: <507969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
+Date: Fri, 10 Apr 2026 06:57:57 +0000
+Message-ID: <507836.c4221792867@nixpkgs.nixlore.dev>
+In-Reply-To: <507836@nixpkgs.nixlore.dev>
+References: <507836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507969#pullrequestreview-4087250460
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#issuecomment-4221792867
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This would be a good time to ship if you can get this in master before 2026-04-13 07:00 UTC we could have it in 26.05, https://github.com/NixOS/nixpkgs/issues/503391. Also non blocking change, I prefer to have a release note for this because that way users are aware of this change.
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+So just to make sure I understand, is the idea to have a release note saying we now have the x86_64-linux stdenv rooted in `minimal-bootstrap`, or should the release note bring up specifically the minimal-bootstrap refactoring from this PR? Or are you proposing we should try and finish #494106 in time so all linux stdenvs are rooted in minimal-bootstrap starting in 26.05? Sorry if this is a silly question!
