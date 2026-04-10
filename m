@@ -1,23 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins-slave: Pin Java version to 25
-Date: Thu, 09 Apr 2026 20:02:06 +0000
-Message-ID: <501724.rc3060352118@nixpkgs.nixlore.dev>
-In-Reply-To: <501724.rc2969715683@nixpkgs.nixlore.dev>
-References: <501724@nixpkgs.nixlore.dev> <501724.rc2969715683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] astro-language-server: include ts-plugin in package output
+Date: Fri, 10 Apr 2026 02:35:39 +0000
+Message-ID: <501652.r4086775041@nixpkgs.nixlore.dev>
+In-Reply-To: <501652@nixpkgs.nixlore.dev>
+References: <501652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501724#discussion_r3060352118
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501652#pullrequestreview-4086775041
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/jenkins/slave.nix b/nixos/modules/services/continuous-integration/jenkins/slave.nix
-> @@ -54,7 +54,7 @@ in
->          '';
->        };
->  
-> -      javaPackage = lib.mkPackageOption pkgs "jdk" { };
-> +      javaPackage = lib.mkPackageOption pkgs "jdk25" { };
+Approved.
 
-Please implement this.
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
