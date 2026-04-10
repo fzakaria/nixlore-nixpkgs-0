@@ -1,17 +1,19 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytermusic: 0.1.0 -> 0.1.5
-Date: Thu, 09 Apr 2026 19:03:57 +0000
-Message-ID: <503328.r4084778292@nixpkgs.nixlore.dev>
-In-Reply-To: <503328@nixpkgs.nixlore.dev>
-References: <503328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwproton-bin: init at dwproton-10.0-22
+Date: Fri, 10 Apr 2026 02:17:02 +0000
+Message-ID: <503230.r4086719993@nixpkgs.nixlore.dev>
+In-Reply-To: <503230@nixpkgs.nixlore.dev>
+References: <503230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503328#pullrequestreview-4084778292
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503230#pullrequestreview-4086719993
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: codebam <codebam@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
