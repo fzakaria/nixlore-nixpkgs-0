@@ -1,15 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/trivial-builders: use structuredAttrs instead of passAsFile
-Date: Fri, 10 Apr 2026 19:02:00 +0000
-Message-ID: <498935.c4226091041@nixpkgs.nixlore.dev>
-In-Reply-To: <498935@nixpkgs.nixlore.dev>
-References: <498935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Fri, 10 Apr 2026 19:10:22 +0000
+Message-ID: <498612.rc3066260347@nixpkgs.nixlore.dev>
+In-Reply-To: <498612.rc3065758530@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev> <498612.rc3065758530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498935#issuecomment-4226091041
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r3066260347
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @doronbehar been 3 weeks, prob can/should be merged b4 freeze window for 26.05
+> diff --git a/pkgs/by-name/eg/egl-wayland/package.nix b/pkgs/by-name/eg/egl-wayland/package.nix
+> @@ -59,11 +62,29 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  postFixup = ''
+> +    pushd $out/share/egl/egl_external_platform.d
+> +    for f in *.json; do
+> +      jq --arg lib "$out" \
+> +        '.ICD.library_path |= $lib + "/lib/" + .' \
+> +        "$f" | sponge "$f"
+
+I have converted this into a setup hook in `eglexternalplatform`.
