@@ -1,49 +1,59 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman-desktop: pin nodejs version for fetchPnpmDeps; extract nodejs version from package.json
-Date: Fri, 10 Apr 2026 22:53:37 +0000
-Message-ID: <508777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] podman-desktop: pin nodejs version for fetchPnpmDeps
+Date: Fri, 10 Apr 2026 22:53:38 +0000
+Message-ID: <508777.patch.db0a3f91d84f@nixpkgs.nixlore.dev>
+In-Reply-To: <508777@nixpkgs.nixlore.dev>
+References: <508777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508777/commits/db0a3f91d84ff068e1bc65c9ae551122049bc191
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **podman-desktop: pin nodejs version for fetchPnpmDeps**
-- **podman-desktop: extract nodejs version from package.json**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508777
-base-commit: 909b1b9fd8ae02a59c45bfa66bfd87042e8bb5af
+ pkgs/by-name/po/podman-desktop/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+index 92b1651bbded..ed644116e3ec 100644
+--- a/pkgs/by-name/po/podman-desktop/package.nix
++++ b/pkgs/by-name/po/podman-desktop/package.nix
+@@ -5,7 +5,7 @@
+   makeBinaryWrapper,
+   copyDesktopItems,
+   electron_41,
+-  nodejs,
++  nodejs_24,
+   pnpm_10_29_2,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+@@ -21,6 +21,8 @@
+ }:
+ 
+ let
++  nodejs = nodejs_24;
++  pnpm = pnpm_10_29_2.override { inherit nodejs; };
+   electron = electron_41;
+   appName = "Podman Desktop";
+ in
+@@ -64,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_10_29_2;
++    inherit pnpm;
+     fetcherVersion = 2;
+     hash = "sha256-tCp5qLZVo93H8VIToU3mkmwNsVXOAd1IEsL6RlazPXo=";
+   };
+@@ -83,8 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
++    pnpm
+     pnpmConfigHook
+-    pnpm_10_29_2
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     copyDesktopItems
