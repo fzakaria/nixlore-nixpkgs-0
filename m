@@ -1,15 +1,15 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.25.19 -> 1.25.20
-Date: Fri, 10 Apr 2026 17:48:24 +0000
-Message-ID: <508634.c4225665383@nixpkgs.nixlore.dev>
-In-Reply-To: <508634@nixpkgs.nixlore.dev>
-References: <508634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable CONFIG_HW_RANDOM to be built-in
+Date: Fri, 10 Apr 2026 17:49:56 +0000
+Message-ID: <508694.closed.1775843396@nixpkgs.nixlore.dev>
+In-Reply-To: <508694@nixpkgs.nixlore.dev>
+References: <508694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508634#issuecomment-4225665383
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
