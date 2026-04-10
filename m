@@ -1,48 +1,40 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "cr0n" <cr0n@cypherpunks.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] necesse-server: 1.1.1-21292486 -> 1.2.0-22728942
-Date: Fri, 10 Apr 2026 20:05:13 +0000
-Message-ID: <508735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] necesse-server: 1.1.1-21292486 -> 1.2.0-22728942
+Date: Fri, 10 Apr 2026 20:05:14 +0000
+Message-ID: <508735.patch.44bc59f72f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <508735@nixpkgs.nixlore.dev>
+References: <508735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508735/commits/44bc59f72f7d34f0c73971b42ecfd08e529affa8
 X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #508542 which updates to an older version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508735
-base-commit: fb24826d23449118735d3da94220da6c8304f25a
+ pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
+index e0800c4b5fbe..73e8e1bf9b73 100644
+--- a/pkgs/by-name/ne/necesse-server/package.nix
++++ b/pkgs/by-name/ne/necesse-server/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "1.1.1-21292486";
++  version = "1.2.0-22728942";
+   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
+ 
+ in
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
+ 
+   src = fetchzip {
+     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
+-    hash = "sha256-KPm11k4wLRraB0u3BwOUofC6dQO2yRra+Rk6M0UKG7U=";
++    hash = "sha256-kSBql3oHG368DczSM7FkWeAZcfTrNP1x31LX7HRrgTE=";
+   };
+ 
+   # removing packaged jre since we use our own
