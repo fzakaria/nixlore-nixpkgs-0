@@ -1,169 +1,173 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/59] octavePackages.miscellaneous: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:56 +0000
-Message-ID: <508480.patch.0bb88e12fdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/59] octavePackages.msh: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:57 +0000
+Message-ID: <508480.patch.340504c7b54a@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/0bb88e12fdad31bf6f10cc1881ab35f331ef2e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/340504c7b54a7fe261a4c620e2ec1fe3c0cff627
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/mi/miscellaneous/package.nix      | 61 +++++++++++++++++++
- .../octave-modules/miscellaneous/default.nix  | 61 -------------------
- pkgs/top-level/octave-packages.nix            |  2 -
- 3 files changed, 61 insertions(+), 63 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/mi/miscellaneous/package.nix
- delete mode 100644 pkgs/development/octave-modules/miscellaneous/default.nix
+ .../octave-modules/by-name/ms/msh/package.nix | 62 +++++++++++++++++++
+ .../octave-modules/msh/default.nix            | 61 ------------------
+ pkgs/top-level/octave-packages.nix            |  5 --
+ 3 files changed, 62 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/ms/msh/package.nix
+ delete mode 100644 pkgs/development/octave-modules/msh/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/mi/miscellaneous/package.nix b/pkgs/development/octave-modules/by-name/mi/miscellaneous/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/ms/msh/package.nix b/pkgs/development/octave-modules/by-name/ms/msh/package.nix
 new file mode 100644
-index 000000000000..156dbfbb40e9
+index 000000000000..b17e4505f6b3
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/mi/miscellaneous/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/octave-modules/by-name/ms/msh/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  buildOctavePackage,
 +  lib,
 +  fetchFromGitHub,
-+  nix-update-script,
-+  # Build-time dependencies
-+  ncurses, # >= 5
-+  units,
++  # Octave Dependencies
++  splines,
++  # Other Dependencies
++  gmsh,
++  gawk,
 +  pkg-config,
-+  autoreconfHook,
++  # PLACEHOLDER until ravenjoad gets dolfin packaged.
++  dolfin ? null,
++  autoconf,
++  automake,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "miscellaneous";
-+  version = "1.3.3";
++  pname = "msh";
++  version = "1.0.12";
 +
 +  src = fetchFromGitHub {
-+    owner = "gnu-octave";
-+    repo = "octave-miscellaneous";
-+    tag = "release-${version}";
-+    sha256 = "sha256-LuqRQefT2Z73113C18YSNvd9OBSr8GFBVVRZw/ucB7k=";
++    owner = "carlodefalco";
++    repo = "msh";
++    rev = "v${version}";
++    sha256 = "sha256-UnMrIruzm3ARoTgUlMMxfjTOMZw/znZUQJmj3VEOw8I=";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkg-config
-+    autoreconfHook
++    autoconf
++    automake
++    dolfin
 +  ];
 +
 +  buildInputs = [
-+    ncurses
++    dolfin
 +  ];
 +
 +  propagatedBuildInputs = [
-+    units
++    gmsh
++    gawk
++    dolfin
 +  ];
 +
-+  # autoreconfHook provides an autoreconfPhase that is run as a
-+  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
-+  # before buildOctavePackage's buildPhase re-tars it up into a format for later
-+  # consumption by Octave's "pkg build" command.
-+  preAutoreconf = ''
-+    pushd src
-+  '';
-+  postAutoreconf = ''
-+    popd
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(.*)"
-+    ];
-+  };
++  requiredOctavePackages = [
++    splines
++  ];
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/miscellaneous/";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://gnu-octave.github.io/packages/msh/";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Miscellaneous tools that don't fit somewhere else";
++    description = "Create and manage triangular and tetrahedral meshes for Finite Element or Finite Volume PDE solvers";
++    longDescription = ''
++      Create and manage triangular and tetrahedral meshes for Finite Element or
++      Finite Volume PDE solvers. Use a mesh data structure compatible with
++      PDEtool. Rely on gmsh for unstructured mesh generation.
++    '';
++    # Not technically broken, but missing some functionality.
++    # dolfin needs to be its own stand-alone library for the last tests to pass.
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/miscellaneous/default.nix b/pkgs/development/octave-modules/miscellaneous/default.nix
+diff --git a/pkgs/development/octave-modules/msh/default.nix b/pkgs/development/octave-modules/msh/default.nix
 deleted file mode 100644
-index 156dbfbb40e9..000000000000
---- a/pkgs/development/octave-modules/miscellaneous/default.nix
+index 88efc656a5fc..000000000000
+--- a/pkgs/development/octave-modules/msh/default.nix
 +++ /dev/null
 @@ -1,61 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
 -  fetchFromGitHub,
--  nix-update-script,
--  # Build-time dependencies
--  ncurses, # >= 5
--  units,
+-  # Octave Dependencies
+-  splines,
+-  # Other Dependencies
+-  gmsh,
+-  gawk,
 -  pkg-config,
--  autoreconfHook,
+-  dolfin,
+-  autoconf,
+-  automake,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "miscellaneous";
--  version = "1.3.3";
+-  pname = "msh";
+-  version = "1.0.12";
 -
 -  src = fetchFromGitHub {
--    owner = "gnu-octave";
--    repo = "octave-miscellaneous";
--    tag = "release-${version}";
--    sha256 = "sha256-LuqRQefT2Z73113C18YSNvd9OBSr8GFBVVRZw/ucB7k=";
+-    owner = "carlodefalco";
+-    repo = "msh";
+-    rev = "v${version}";
+-    sha256 = "sha256-UnMrIruzm3ARoTgUlMMxfjTOMZw/znZUQJmj3VEOw8I=";
 -  };
 -
 -  nativeBuildInputs = [
 -    pkg-config
--    autoreconfHook
+-    autoconf
+-    automake
+-    dolfin
 -  ];
 -
 -  buildInputs = [
--    ncurses
+-    dolfin
 -  ];
 -
 -  propagatedBuildInputs = [
--    units
+-    gmsh
+-    gawk
+-    dolfin
 -  ];
 -
--  # autoreconfHook provides an autoreconfPhase that is run as a
--  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
--  # before buildOctavePackage's buildPhase re-tars it up into a format for later
--  # consumption by Octave's "pkg build" command.
--  preAutoreconf = ''
--    pushd src
--  '';
--  postAutoreconf = ''
--    popd
--  '';
--
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "release-(.*)"
--    ];
--  };
+-  requiredOctavePackages = [
+-    splines
+-  ];
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/miscellaneous/";
--    license = lib.licenses.gpl3Plus;
+-    homepage = "https://gnu-octave.github.io/packages/msh/";
+-    license = lib.licenses.gpl2Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Miscellaneous tools that don't fit somewhere else";
+-    description = "Create and manage triangular and tetrahedral meshes for Finite Element or Finite Volume PDE solvers";
+-    longDescription = ''
+-      Create and manage triangular and tetrahedral meshes for Finite Element or
+-      Finite Volume PDE solvers. Use a mesh data structure compatible with
+-      PDEtool. Rely on gmsh for unstructured mesh generation.
+-    '';
+-    # Not technically broken, but missing some functionality.
+-    # dolfin needs to be its own stand-alone library for the last tests to pass.
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 5105d7e0d7d7..f0b3ee4dd866 100644
+index f0b3ee4dd866..6f4513f83cf3 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,8 +69,6 @@ makeScope newScope (
+@@ -69,11 +69,6 @@ makeScope newScope (
          inherit (pkgs) gsl;
        };
  
--      miscellaneous = callPackage ../development/octave-modules/miscellaneous { };
+-      msh = callPackage ../development/octave-modules/msh {
+-        # PLACEHOLDER until ravenjoad gets dolfin packaged.
+-        dolfin = null;
+-      };
 -
-       msh = callPackage ../development/octave-modules/msh {
-         # PLACEHOLDER until ravenjoad gets dolfin packaged.
-         dolfin = null;
+       mvn = callPackage ../development/octave-modules/mvn { };
+ 
+       nan = callPackage ../development/octave-modules/nan { };
