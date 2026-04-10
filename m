@@ -1,59 +1,45 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] act3: init at 2.0.0
-Date: Fri, 10 Apr 2026 05:25:41 +0000
-Message-ID: <508530.patch.f08de2978e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <508530@nixpkgs.nixlore.dev>
-References: <508530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elektroid: 3.2.3 -> 3.3.2
+Date: Fri, 10 Apr 2026 05:26:36 +0000
+Message-ID: <508529.c4220971926@nixpkgs.nixlore.dev>
+In-Reply-To: <508529@nixpkgs.nixlore.dev>
+References: <508529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508530/commits/f08de2978e5d51b741c5520c2e792158025f456e
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508529#issuecomment-4220971926
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/ac/act3/package.nix | 33 ++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ac/act3/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ac/act3/package.nix b/pkgs/by-name/ac/act3/package.nix
-new file mode 100644
-index 000000000000..3b1c8275d6e2
---- /dev/null
-+++ b/pkgs/by-name/ac/act3/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "act3";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dhth";
-+    repo = "act3";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GE9f4hm+R4G4NCqdPN6h5MTZqMVLkrdMnc20bOZGcu4=";
-+  };
-+
-+  vendorHash = "sha256-+WSWlmxQTryLrpeloYdupyMibsgFYpjSuDvW+if3IHE=";
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Glance at the last 3 runs of your GitHub Actions workflows";
-+    homepage = "https://github.com/dhth/act3";
-+    license = lib.licenses.mit;
-+    mainProgram = "act3";
-+    maintainers = with lib.maintainers; [ phanirithvij ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508529`
+Commit: [`e0f65a0c6cf5fc801a5e3628474b294b2e1b1f38`](https://github.com/NixOS/nixpkgs/commit/e0f65a0c6cf5fc801a5e3628474b294b2e1b1f38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0f65a0c6cf5fc801a5e3628474b294b2e1b1f38..pull/508529/head))
+Merge: [`960d7f11321a6e54daaf8d4dac78622cf42e0d95`](https://github.com/NixOS/nixpkgs/commit/960d7f11321a6e54daaf8d4dac78622cf42e0d95)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24227756084
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elektroid
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elektroid
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
