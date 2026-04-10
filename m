@@ -1,30 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.liberime: add build step to compile dynamic module
-Date: Fri, 10 Apr 2026 14:30:01 +0000
-Message-ID: <508348.rc3064898044@nixpkgs.nixlore.dev>
-In-Reply-To: <508348.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
-References: <508348@nixpkgs.nixlore.dev> <508348.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
+Date: Fri, 10 Apr 2026 14:30:28 +0000
+Message-ID: <508532.rc3064901259@nixpkgs.nixlore.dev>
+In-Reply-To: <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
+References: <508532@nixpkgs.nixlore.dev> <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348#discussion_r3064898044
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#discussion_r3064901259
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -1401,6 +1401,30 @@ let
+> diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+> @@ -28,32 +29,39 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->            leaf-defaults = ignoreCompilationError super.leaf-defaults; # elisp error
->  
-> +          liberime = super.liberime.overrideAttrs (
-> +            let
-> +              libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
-> +            in
-> +            prevAttrs: {
-> +              dontUnpack = false;
+> -      # Changing the pnpm version requires updating `pnpmDeps.hash`.
+> -      extraArgs = [ "--version=skip" ];
+> -    })
+> -  ];
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      package = finalAttrs.finalPackage;
+> +      command = "HOME=$(mktemp -d) podman-desktop --version";
 
-```suggestion
-```
-
-not needed
+can we use `writableTmpDirAsHomeHook` here?
