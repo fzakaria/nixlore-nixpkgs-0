@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.opera: 0-unstable-2026-03-31 -> 0-unstable-2026-04-10
-Date: Fri, 10 Apr 2026 21:30:46 +0000
-Message-ID: <508761.patch.7d318c050853@nixpkgs.nixlore.dev>
-In-Reply-To: <508761@nixpkgs.nixlore.dev>
-References: <508761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapidraw: 1.5.2 -> 1.5.3
+Date: Fri, 10 Apr 2026 21:33:47 +0000
+Message-ID: <508762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508761/commits/7d318c0508537260e11727bbbaabb865de953476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508762
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/opera.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/libretro/cores/opera.nix b/pkgs/applications/emulators/libretro/cores/opera.nix
-index aacaf03af8ff..9b1d5daa9d19 100644
---- a/pkgs/applications/emulators/libretro/cores/opera.nix
-+++ b/pkgs/applications/emulators/libretro/cores/opera.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "opera";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-10";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "opera-libretro";
--    rev = "889e52a07cd93074577bf1b2ea260a2beae7ff7b";
--    hash = "sha256-bsSrkYzkUgUxDz0798aB5etJ0er+RtlcdoJY12gB+WY=";
-+    rev = "4c4ca6bf741c40715723a8b8dae4b6187ff6ac30";
-+    hash = "sha256-AcuqEuK3bz+WJ0r723+w6Y9WGuNs04zUOWlQ3aMXk/U=";
-   };
- 
-   makefile = "Makefile";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508762
+base-commit: ecf27c22b7e0ab4112f5f5a2b956ec93b1dc2f87
