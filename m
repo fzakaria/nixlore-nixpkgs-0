@@ -1,138 +1,139 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/59] octavePackages.image: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:46 +0000
-Message-ID: <508480.patch.7ddb16756977@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/59] octavePackages.image-acquisition: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:47 +0000
+Message-ID: <508480.patch.0d95f1c56455@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/7ddb167569772b1fa4062247f12433ba80499517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/0d95f1c56455076885fe6f75a9ed3ad26239c4bb
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/im/image/package.nix              | 42 +++++++++++++++++++
- .../octave-modules/image/default.nix          | 42 -------------------
- pkgs/top-level/octave-packages.nix            |  9 ----
- 3 files changed, 42 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/im/image/package.nix
- delete mode 100644 pkgs/development/octave-modules/image/default.nix
+ .../by-name/im/image-acquisition/package.nix  | 46 +++++++++++++++++++
+ .../image-acquisition/default.nix             | 46 -------------------
+ pkgs/top-level/octave-packages.nix            |  2 -
+ 3 files changed, 46 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/im/image-acquisition/package.nix
+ delete mode 100644 pkgs/development/octave-modules/image-acquisition/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/im/image/package.nix b/pkgs/development/octave-modules/by-name/im/image/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/im/image-acquisition/package.nix b/pkgs/development/octave-modules/by-name/im/image-acquisition/package.nix
 new file mode 100644
-index 000000000000..3a5df2b848cd
+index 000000000000..183812b174c4
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/im/image/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/octave-modules/by-name/im/image-acquisition/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  buildOctavePackage,
 +  lib,
-+  fetchurl,
-+  mesa,
-+  gnuplot,
-+  makeFontsConf,
-+  writableTmpDirAsHomeHook,
++  fetchFromGitHub,
++  libv4l,
++  fltk,
++  nix-update-script,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "image";
-+  version = "2.20.0";
++  pname = "image-acquisition";
++  version = "0.3.3";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-X42X7X99GM6FSoF0u/gZ6eOnA7zRyyyosa0Vue8ylSI=";
++  src = fetchFromGitHub {
++    owner = "Andy1978";
++    repo = "octave-image-acquisition";
++    tag = "image-acquisition-${version}";
++    sha256 = "sha256-vS1i0PNAyfkxuMSfm+OGvFXkpbD4H6VJrs4eb+LxYBA=";
 +  };
 +
-+  nativeOctavePkgTestInputs = [
-+    mesa
-+    gnuplot
-+    writableTmpDirAsHomeHook
++  buildInputs = [
++    fltk
 +  ];
 +
-+  octavePkgTestEnv.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++  propagatedBuildInputs = [
++    libv4l
++  ];
 +
-+  __structuredAttrs = true;
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "image-acquisition-(.*)"
++    ];
++  };
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/image/";
++    homepage = "https://gnu-octave.github.io/packages/image-acquisition/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Functions for processing images";
++    description = "Functions to capture images from connected devices";
 +    longDescription = ''
-+      The Octave-forge Image package provides functions for processing
-+      images. The package also provides functions for feature extraction,
-+      image statistics, spatial and geometric transformations, morphological
-+      operations, linear filtering, and much more.
++      The Octave-forge Image Aquisition package provides functions to
++      capture images from connected devices. Currently only v4l2 is supported.
 +    '';
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/image/default.nix b/pkgs/development/octave-modules/image/default.nix
+diff --git a/pkgs/development/octave-modules/image-acquisition/default.nix b/pkgs/development/octave-modules/image-acquisition/default.nix
 deleted file mode 100644
-index 3a5df2b848cd..000000000000
---- a/pkgs/development/octave-modules/image/default.nix
+index 183812b174c4..000000000000
+--- a/pkgs/development/octave-modules/image-acquisition/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
--  fetchurl,
--  mesa,
--  gnuplot,
--  makeFontsConf,
--  writableTmpDirAsHomeHook,
+-  fetchFromGitHub,
+-  libv4l,
+-  fltk,
+-  nix-update-script,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "image";
--  version = "2.20.0";
+-  pname = "image-acquisition";
+-  version = "0.3.3";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-X42X7X99GM6FSoF0u/gZ6eOnA7zRyyyosa0Vue8ylSI=";
+-  src = fetchFromGitHub {
+-    owner = "Andy1978";
+-    repo = "octave-image-acquisition";
+-    tag = "image-acquisition-${version}";
+-    sha256 = "sha256-vS1i0PNAyfkxuMSfm+OGvFXkpbD4H6VJrs4eb+LxYBA=";
 -  };
 -
--  nativeOctavePkgTestInputs = [
--    mesa
--    gnuplot
--    writableTmpDirAsHomeHook
+-  buildInputs = [
+-    fltk
 -  ];
 -
--  octavePkgTestEnv.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+-  propagatedBuildInputs = [
+-    libv4l
+-  ];
 -
--  __structuredAttrs = true;
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "image-acquisition-(.*)"
+-    ];
+-  };
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/image/";
+-    homepage = "https://gnu-octave.github.io/packages/image-acquisition/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Functions for processing images";
+-    description = "Functions to capture images from connected devices";
 -    longDescription = ''
--      The Octave-forge Image package provides functions for processing
--      images. The package also provides functions for feature extraction,
--      image statistics, spatial and geometric transformations, morphological
--      operations, linear filtering, and much more.
+-      The Octave-forge Image Aquisition package provides functions to
+-      capture images from connected devices. Currently only v4l2 is supported.
 -    '';
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 55b3e3c57593..c4629b15c763 100644
+index c4629b15c763..dce267c378ed 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,15 +69,6 @@ makeScope newScope (
+@@ -69,8 +69,6 @@ makeScope newScope (
          inherit (pkgs) gsl;
        };
  
--      image = callPackage ../development/octave-modules/image {
--        inherit (pkgs)
--          mesa
--          gnuplot
--          makeFontsConf
--          writableTmpDirAsHomeHook
--          ;
--      };
+-      image-acquisition = callPackage ../development/octave-modules/image-acquisition { };
 -
-       image-acquisition = callPackage ../development/octave-modules/image-acquisition { };
- 
        instrument-control = callPackage ../development/octave-modules/instrument-control { };
+ 
+       io = callPackage ../development/octave-modules/io {
