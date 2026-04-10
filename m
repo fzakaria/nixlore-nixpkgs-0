@@ -1,17 +1,15 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
-Date: Fri, 10 Apr 2026 06:57:57 +0000
-Message-ID: <507836.c4221792867@nixpkgs.nixlore.dev>
-In-Reply-To: <507836@nixpkgs.nixlore.dev>
-References: <507836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] papra: 26.2.2 -> 26.4.0; misc.
+Date: Fri, 10 Apr 2026 06:58:31 +0000
+Message-ID: <507696.c4221795405@nixpkgs.nixlore.dev>
+In-Reply-To: <507696@nixpkgs.nixlore.dev>
+References: <507696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#issuecomment-4221792867
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696#issuecomment-4221795405
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This would be a good time to ship if you can get this in master before 2026-04-13 07:00 UTC we could have it in 26.05, https://github.com/NixOS/nixpkgs/issues/503391. Also non blocking change, I prefer to have a release note for this because that way users are aware of this change.
-
-So just to make sure I understand, is the idea to have a release note saying we now have the x86_64-linux stdenv rooted in `minimal-bootstrap`, or should the release note bring up specifically the minimal-bootstrap refactoring from this PR? Or are you proposing we should try and finish #494106 in time so all linux stdenvs are rooted in minimal-bootstrap starting in 26.05? Sorry if this is a silly question!
+This PR also solves https://github.com/NixOS/nixpkgs/issues/507933, https://github.com/NixOS/nixpkgs/issues/507901 and https://github.com/NixOS/nixpkgs/issues/507897
