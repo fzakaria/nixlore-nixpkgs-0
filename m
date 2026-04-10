@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustlock: init at 1.0
-Date: Fri, 10 Apr 2026 03:16:25 +0000
-Message-ID: <508408.closed.1775790985@nixpkgs.nixlore.dev>
-In-Reply-To: <508408@nixpkgs.nixlore.dev>
-References: <508408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.19.900 -> 2.19.904
+Date: Fri, 10 Apr 2026 03:17:03 +0000
+Message-ID: <508501.merged.1775791023@nixpkgs.nixlore.dev>
+In-Reply-To: <508501@nixpkgs.nixlore.dev>
+References: <508501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508408
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508501
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 11ccf4f6acc1552a1faa77466bc8e75756a8f625.
