@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keeperrl: alpha34 -> 1.0-hotfix-19; refactor
-Date: Fri, 10 Apr 2026 18:58:50 +0000
-Message-ID: <502113.rc3066213684@nixpkgs.nixlore.dev>
-In-Reply-To: <502113.patch.242e3d1a1f65@nixpkgs.nixlore.dev>
-References: <502113@nixpkgs.nixlore.dev> <502113.patch.242e3d1a1f65@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 19:06:48 +0000
+Message-ID: <502113.rc3066246415@nixpkgs.nixlore.dev>
+In-Reply-To: <502113.rc3066213684@nixpkgs.nixlore.dev>
+References: <502113@nixpkgs.nixlore.dev> <502113.rc3066213684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502113#discussion_r3066213684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502113#discussion_r3066246415
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''
 > +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-This will probably be forgotten to be updated when the next persone odes the update on linux.
+It is fine. Thanks to `--replace-fail`, if the build succeeds on macOS (using nixpkgs-review-gha), then it does not need to be updated.
