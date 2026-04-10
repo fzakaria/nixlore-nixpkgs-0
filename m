@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci: update pinned
-Date: Fri, 10 Apr 2026 13:18:55 +0000
-Message-ID: <508515.c4224006331@nixpkgs.nixlore.dev>
-In-Reply-To: <508515@nixpkgs.nixlore.dev>
-References: <508515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayqt: 0.3.0-unstable-2026-01-05 -> 0.3.0-unstable-2026-03-03
+Date: Fri, 10 Apr 2026 13:19:04 +0000
+Message-ID: <508494.merged.1775827144@nixpkgs.nixlore.dev>
+In-Reply-To: <508494@nixpkgs.nixlore.dev>
+References: <508494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508515#issuecomment-4224006331
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508494
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but will wait until I can monitor unless someone else beats me to it :)
+Merged into master as 075a836cc042f88ee752cadb9aafebbb4422be57.
