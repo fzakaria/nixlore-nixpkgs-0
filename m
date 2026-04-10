@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.51.1 -> 3.52.0
-Date: Fri, 10 Apr 2026 19:46:18 +0000
-Message-ID: <508628.merged.1775850378@nixpkgs.nixlore.dev>
-In-Reply-To: <508628@nixpkgs.nixlore.dev>
-References: <508628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: 1.0.7 -> 1.0.8
+Date: Fri, 10 Apr 2026 19:48:18 +0000
+Message-ID: <508637.merged.1775850498@nixpkgs.nixlore.dev>
+In-Reply-To: <508637@nixpkgs.nixlore.dev>
+References: <508637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508637
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8304f0886260c795f6b505745c9b029f35dd97a1.
+Merged into master as 7845bb9250e76dfe58e98923dae4bdcfd8038a4c.
