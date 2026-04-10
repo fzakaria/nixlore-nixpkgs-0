@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Voxi0" <Voxi0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/drupal: synchronize config sync yamls from src into drupal state dir
-Date: Fri, 10 Apr 2026 15:20:56 +0000
-Message-ID: <508427.merged.1775834456@nixpkgs.nixlore.dev>
-In-Reply-To: <508427@nixpkgs.nixlore.dev>
-References: <508427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-bongocat: 1.4.0 -> 2.0.0
+Date: Fri, 10 Apr 2026 15:26:36 +0000
+Message-ID: <508212.r4090684410@nixpkgs.nixlore.dev>
+In-Reply-To: <508212@nixpkgs.nixlore.dev>
+References: <508212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508427
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508212#pullrequestreview-4090684410
+X-GitHub-Login: Voxi0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2faa55db0063af844b5395916888464b83bcfe2e.
+Approved.
+
+Reviewed-by: Voxi0 <Voxi0@users.noreply.github.com>
