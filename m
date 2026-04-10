@@ -1,151 +1,143 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/59] octavePackages.video: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:19 +0000
-Message-ID: <508480.patch.39389897b8b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/59] octavePackages.windows: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:20 +0000
+Message-ID: <508480.patch.0944d738b060@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/39389897b8b1742148f3e8e147339e9826197805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/0944d738b0607d3a07f9314a8ff48a6cfa8b7f83
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/vi/video/package.nix              | 52 +++++++++++++++++++
- .../octave-modules/video/default.nix          | 52 -------------------
+ .../by-name/wi/windows/package.nix            | 48 +++++++++++++++++++
+ .../octave-modules/windows/default.nix        | 48 -------------------
  pkgs/top-level/octave-packages.nix            |  2 -
- 3 files changed, 52 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/vi/video/package.nix
- delete mode 100644 pkgs/development/octave-modules/video/default.nix
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/wi/windows/package.nix
+ delete mode 100644 pkgs/development/octave-modules/windows/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/vi/video/package.nix b/pkgs/development/octave-modules/by-name/vi/video/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/wi/windows/package.nix b/pkgs/development/octave-modules/by-name/wi/windows/package.nix
 new file mode 100644
-index 000000000000..17905bea3be4
+index 000000000000..e62f57b03d95
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/vi/video/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/octave-modules/by-name/wi/windows/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  buildOctavePackage,
-+  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  pkg-config,
-+  autoconf,
-+  automake,
-+  ffmpeg_7,
++  nix-update-script,
++  autoreconfHook,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "video";
-+  version = "2.1.3";
++  pname = "windows";
++  version = "1.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "Andy1978";
-+    repo = "octave-video";
-+    tag = version;
-+    hash = "sha256-fn9LNfuS9dSStBfzBjRRkvP50JJ5K+Em02J9+cHqt6w=";
++    owner = "gnu-octave";
++    repo = "octave-windows";
++    tag = "release-${version}";
++    sha256 = "sha256-hr94VALlAEwpqNU7imEN63M0BdPFSu5IznhWOn/mNiQ=";
 +  };
-+
-+  preBuild = ''
-+    pushd src
-+    patchShebangs bootstrap configure
-+    ./bootstrap
-+    ./configure
-+    popd
-+
-+    tar --transform 's,^,video-${version}/,' -cz * -f video-${version}.tar.gz
-+  '';
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    autoconf
-+    automake
++    autoreconfHook
 +  ];
 +
-+  propagatedBuildInputs = [
-+    ffmpeg_7
-+  ];
++  # autoreconfHook provides an autoreconfPhase that is run as a
++  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
++  # before buildOctavePackage's buildPhase re-tars it up into a format for later
++  # consumption by Octave's "pkg build" command.
++  preAutoreconf = ''
++    pushd src
++    # Upstream's bootstrap script uses wget to fetch config.guess & config.sub
++    # and has them committed to the repository. We must remove them so autoreconf
++    # actually fires for our environment.
++    rm config.*
++  '';
++  postAutoreconf = ''
++    popd
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/video/";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      bsd3
-+    ];
++    homepage = "https://gnu-octave.github.io/packages/windows/";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
++    description = "Provides COM interface and additional functionality on Windows";
++    platforms = lib.platforms.windows;
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/video/default.nix b/pkgs/development/octave-modules/video/default.nix
+diff --git a/pkgs/development/octave-modules/windows/default.nix b/pkgs/development/octave-modules/windows/default.nix
 deleted file mode 100644
-index 17905bea3be4..000000000000
---- a/pkgs/development/octave-modules/video/default.nix
+index e62f57b03d95..000000000000
+--- a/pkgs/development/octave-modules/windows/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  buildOctavePackage,
--  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  pkg-config,
--  autoconf,
--  automake,
--  ffmpeg_7,
+-  nix-update-script,
+-  autoreconfHook,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "video";
--  version = "2.1.3";
+-  pname = "windows";
+-  version = "1.7.0";
 -
 -  src = fetchFromGitHub {
--    owner = "Andy1978";
--    repo = "octave-video";
--    tag = version;
--    hash = "sha256-fn9LNfuS9dSStBfzBjRRkvP50JJ5K+Em02J9+cHqt6w=";
+-    owner = "gnu-octave";
+-    repo = "octave-windows";
+-    tag = "release-${version}";
+-    sha256 = "sha256-hr94VALlAEwpqNU7imEN63M0BdPFSu5IznhWOn/mNiQ=";
 -  };
 -
--  preBuild = ''
--    pushd src
--    patchShebangs bootstrap configure
--    ./bootstrap
--    ./configure
--    popd
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
 -
--    tar --transform 's,^,video-${version}/,' -cz * -f video-${version}.tar.gz
+-  # autoreconfHook provides an autoreconfPhase that is run as a
+-  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
+-  # before buildOctavePackage's buildPhase re-tars it up into a format for later
+-  # consumption by Octave's "pkg build" command.
+-  preAutoreconf = ''
+-    pushd src
+-    # Upstream's bootstrap script uses wget to fetch config.guess & config.sub
+-    # and has them committed to the repository. We must remove them so autoreconf
+-    # actually fires for our environment.
+-    rm config.*
+-  '';
+-  postAutoreconf = ''
+-    popd
 -  '';
 -
--  nativeBuildInputs = [
--    pkg-config
--    autoconf
--    automake
--  ];
--
--  propagatedBuildInputs = [
--    ffmpeg_7
--  ];
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/video/";
--    license = with lib.licenses; [
--      gpl3Plus
--      bsd3
--    ];
+-    homepage = "https://gnu-octave.github.io/packages/windows/";
+-    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
+-    description = "Provides COM interface and additional functionality on Windows";
+-    platforms = lib.platforms.windows;
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 615a60953252..ca675c01b759 100644
+index ca675c01b759..418b73e76b2c 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      video = callPackage ../development/octave-modules/video { };
+-      windows = callPackage ../development/octave-modules/windows { };
 -
-       windows = callPackage ../development/octave-modules/windows { };
- 
        zeromq = callPackage ../development/octave-modules/zeromq {
+         inherit (pkgs) zeromq autoreconfHook;
+       };
