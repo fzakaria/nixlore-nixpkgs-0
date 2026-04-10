@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
-Date: Fri, 10 Apr 2026 19:45:59 +0000
-Message-ID: <508726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
+Date: Fri, 10 Apr 2026 19:46:00 +0000
+Message-ID: <508726.patch.c9076b413ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <508726@nixpkgs.nixlore.dev>
+References: <508726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508726/commits/c9076b413ef443e1e1cce923d646d7035a35de4c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508670.
+changelog: https://github.com/norihiro/obs-color-monitor/releases/tag/0.9.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://github.com/norihiro/obs-color-monitor/compare/0.9.3...0.9.6
+(cherry picked from commit f5781b5085b5fbaade926cd1b866412c91b8e0bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508726
-base-commit: a8ce25a250ff098c2fae3f8f90afd646d289fd5c
+ .../video/obs-studio/plugins/obs-color-monitor.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
+index 8aac08543123..9391b422a092 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-color-monitor";
+-  version = "0.9.3";
++  version = "0.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "norihiro";
+     repo = "obs-color-monitor";
+     tag = finalAttrs.version;
+-    hash = "sha256-TwsEIOgQjj1wza7i8nne63oBM3FB6GmMjCq8/PuiWHs=";
++    hash = "sha256-2TjkPsudGwB2TNdfVnRqMiUQquAnCdBEmG9N9JLfewo=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
