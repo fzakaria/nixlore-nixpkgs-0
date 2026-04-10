@@ -1,47 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 1.4.0 -> 1.4.3
-Date: Fri, 10 Apr 2026 10:26:28 +0000
-Message-ID: <508574.patch.ca4120ec8edf@nixpkgs.nixlore.dev>
-In-Reply-To: <508574@nixpkgs.nixlore.dev>
-References: <508574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undock: 0.11.0 -> 0.12.0
+Date: Fri, 10 Apr 2026 10:28:59 +0000
+Message-ID: <508562.c4222860638@nixpkgs.nixlore.dev>
+In-Reply-To: <508562@nixpkgs.nixlore.dev>
+References: <508562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508574/commits/ca4120ec8edf1085d0c7f6c5b3ea37bf546333ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508562#issuecomment-4222860638
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 773e6dfa6a5d..5dd682b3ae68 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.4.0";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u3OeU+3Y/O6KEeDiOl+pswBZ7++kMqwoK+ams03qWE4=";
-+    hash = "sha256-m+Ue7FWiTjKMAn1QefAwOMfOb2Vybk0mJPV9zcbkOmE=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -72,7 +72,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-atufNVv1pxdcz9TGhlZsQSwZ8E8dxJ7syPA/FD/cZWI=";
-+    outputHash = "sha256-hVXlQcUuvUudIB35Td6ucBYopM/QOSx59tQbCTqoB/0=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508562`
+Commit: `8f88bef54efd525bed7e6e810aa1a693f09e0f02`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- undock
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- undock
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- undock
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- undock
