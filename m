@@ -1,36 +1,19 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: remove executable bit from .nix files
-Date: Fri, 10 Apr 2026 12:47:54 +0000
-Message-ID: <508598.patch.f29ef850eee3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] treewide: remove executable bit from .nix files
+Date: Fri, 10 Apr 2026 12:48:33 +0000
+Message-ID: <508598.r4089693407@nixpkgs.nixlore.dev>
 In-Reply-To: <508598@nixpkgs.nixlore.dev>
 References: <508598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508598/commits/f29ef850eee30b59feccc1e7bf86c44d63311df0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508598#pullrequestreview-4089693407
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These files have the executable bit set but no shebang line,
-which will be flagged by nixpkgs-vet NPV-145.
+Approved.
 
-(cherry picked from commit 96ab990e911baaf97808109f45d4cce435d765d6)
----
- nixos/modules/services/networking/speedify.nix | 0
- pkgs/by-name/ro/roc/package.nix                | 0
- pkgs/by-name/sp/speedify/package.nix           | 0
- 3 files changed, 0 insertions(+), 0 deletions(-)
- mode change 100755 => 100644 nixos/modules/services/networking/speedify.nix
- mode change 100755 => 100644 pkgs/by-name/ro/roc/package.nix
- mode change 100755 => 100644 pkgs/by-name/sp/speedify/package.nix
+Needed for #508515
 
-diff --git a/nixos/modules/services/networking/speedify.nix b/nixos/modules/services/networking/speedify.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
-old mode 100755
-new mode 100644
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
