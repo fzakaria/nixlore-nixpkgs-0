@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 10.0.5 -> 11.0.0
-Date: Fri, 10 Apr 2026 17:46:49 +0000
-Message-ID: <508132.c4225656509@nixpkgs.nixlore.dev>
-In-Reply-To: <508132@nixpkgs.nixlore.dev>
-References: <508132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightway: 0-unstable-2026-01-02 -> 0-unstable-2026-04-10
+Date: Fri, 10 Apr 2026 18:44:14 +0000
+Message-ID: <508536.merged.1775846654@nixpkgs.nixlore.dev>
+In-Reply-To: <508536@nixpkgs.nixlore.dev>
+References: <508536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508132#issuecomment-4225656509
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508536
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #508698
+Merged into master as c2ee9cf975ec0d01edac9c475b7d0342b057c9e9.
