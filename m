@@ -1,40 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pydantic-ai-slim: 1.77.0 -> 1.79.0
-Date: Fri, 10 Apr 2026 09:39:14 +0000
-Message-ID: <508570.patch.062a169b7aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <508570@nixpkgs.nixlore.dev>
-References: <508570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denemo: 2.6.43 -> 2.6.49
+Date: Fri, 10 Apr 2026 09:40:21 +0000
+Message-ID: <508568.c4222600134@nixpkgs.nixlore.dev>
+In-Reply-To: <508568@nixpkgs.nixlore.dev>
+References: <508568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508570/commits/062a169b7aebf3115f1cc9ce2700b4c7c9f0f91f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508568#issuecomment-4222600134
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai/compare/v1.77.0...v1.79.0
----
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index 224c87006dac..61e0cf930cd3 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydantic-ai-slim";
--  version = "1.77.0";
-+  version = "1.79.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-ai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g1behrlnpYio1w12jzMS13DQSs6ajgN8bezinIPr928=";
-+    hash = "sha256-humCEXsoBNoLG33GjHdvagg3QNxjf/1gSQZUrk6ZnHg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508568`
+Commit: [`fc403f81c3b3d12819bf59ad2a1d1fbd16440c57`](https://github.com/NixOS/nixpkgs/commit/fc403f81c3b3d12819bf59ad2a1d1fbd16440c57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc403f81c3b3d12819bf59ad2a1d1fbd16440c57..pull/508568/head))
+Merge: [`0fccdaafaed84d20a2a0945d194439cb2e094fe6`](https://github.com/NixOS/nixpkgs/commit/0fccdaafaed84d20a2a0945d194439cb2e094fe6)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24236107449
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- denemo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- denemo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
