@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.4 -> 0.11.6
-Date: Fri, 10 Apr 2026 08:34:54 +0000
-Message-ID: <508552.merged.1775810094@nixpkgs.nixlore.dev>
-In-Reply-To: <508552@nixpkgs.nixlore.dev>
-References: <508552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 150.0b3 -> 150.0b7
+Date: Fri, 10 Apr 2026 08:35:44 +0000
+Message-ID: <508273.merged.1775810144@nixpkgs.nixlore.dev>
+In-Reply-To: <508273@nixpkgs.nixlore.dev>
+References: <508273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508552
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508273
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7baa5204e13680fa9f31b40b36d66e04f11d7d.
+Merged into master as aeb6febe22f2974728b43e9e21e631565b3b3073.
