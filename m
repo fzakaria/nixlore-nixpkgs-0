@@ -1,33 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openblas: avoid rebuilds on non-aarch64 temporarily
-Date: Fri, 10 Apr 2026 10:39:26 +0000
-Message-ID: <508576.patch.9a5be924c454@nixpkgs.nixlore.dev>
-In-Reply-To: <508576@nixpkgs.nixlore.dev>
-References: <508576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.resvg-py: 0.2.6 -> 0.3.0
+Date: Fri, 10 Apr 2026 10:46:29 +0000
+Message-ID: <508575.merged.1775817989@nixpkgs.nixlore.dev>
+In-Reply-To: <508575@nixpkgs.nixlore.dev>
+References: <508575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508576/commits/9a5be924c4547d730544f153544e0f96f45fcd14
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508575
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch only affects "arm64" at a glance, and the rebuilds are high:
-> Rebuild: linux 17590, darwin 11238
----
- pkgs/development/libraries/science/math/openblas/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 9330dffca184..a645c4a068e0 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -195,6 +195,8 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/OpenMathLib/OpenBLAS/commit/7086a1b075ca317e12cfe79d40a32ad342a30496.patch";
-       hash = "sha256-pA3HK2f2MJr/+h/uale7edIYk/KH194EscYFcsujPXY=";
-     })
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-     # Backport https://github.com/OpenMathLib/OpenBLAS/pull/5710
-     # Work around miscompilation of the ARM64 non-SVE DDOT kernel
-     (fetchpatch {
+Merged into master as 6325ea63ad5f1e44d4691f2c64565146608e3618.
