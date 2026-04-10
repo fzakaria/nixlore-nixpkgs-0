@@ -1,41 +1,63 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "daef" <daef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
-Date: Fri, 10 Apr 2026 16:24:50 +0000
-Message-ID: <508670.patch.f5781b5085b5@nixpkgs.nixlore.dev>
-In-Reply-To: <508670@nixpkgs.nixlore.dev>
-References: <508670@nixpkgs.nixlore.dev>
+Subject: blender 5.1.0: segfault on startup due to LLVM version mismatch (LLVM 19 via OSL + LLVM 21)
+Date: Fri, 10 Apr 2026 16:25:50 +0000
+Message-ID: <508671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508670/commits/f5781b5085b5fbaade926cd1b866412c91b8e0bf
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508671
+X-GitHub-Login: daef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/norihiro/obs-color-monitor/releases/tag/0.9.6
+## Description
 
-diff: https://github.com/norihiro/obs-color-monitor/compare/0.9.3...0.9.6
+Blender 5.1.0 segfaults on startup with EGL errors followed by a crash in LLVM. Probably because two incompatible LLVM versions are loaded simultaneously:
+
+- `llvm-21.1.8` (linked by blender directly)
+- `llvm-19.1.7` (pulled in via `openshadinglanguage-1.15.1.0`)
+
+The crash occurs when clang-19's `TargetLibraryAnalysis::run` is called with LLVM 21 data structures, causing an ABI mismatch.
+
+## Steps to reproduce
+```
+nix run nixpkgs#blender
+```
+## Error output
+```
+libEGL warning: pci id for fd 16: 10de:2191, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent
+Writing: /tmp/blender.crash.txt
+[1] segmentation fault (core dumped) blender
+```
+## Crash backtrace (relevant frames)
+```
+llvm-19.1.7-lib/lib/libLLVM.so.19.1(+0x10266a0)
+llvm-19.1.7-lib/lib/libLLVM.so.19.1(_ZNK4llvm13AttributeList9hasFnAttrENS_9StringRefE+0x62)
+clang-19.1.7-lib/lib/libclang-cpp.so.19.1(+0x235bc64)
+llvm-21.1.8-lib/lib/libLLVM.so.21.1(...)
+```
+## Dependency chain
+```
+$ nix why-depends nixpkgs#blender <llvm-19.1.7-lib store path>
+blender-5.1.0
+└───openshadinglanguage-1.15.1.0
+    └───llvm-19.1.7-lib
+```
+## Expected behavior
+
+`openshadinglanguage` should be built against the same LLVM version as blender (LLVM 21), or blender should pin OSL to a compatible LLVM.
+
+## System information
+
+- nixpkgs: unstable (rev `4c1018d`)
+- GPU: NVIDIA RTX 3080 Ti (`10de:2191`)
+- Driver: nvidia open kernel module
+- NixOS with sway/Wayland
+- nixpkgs: nixos/nixpkgs @ nixos-unstable, rev 4c1018dae018162ec878d42fec712642d214fdfa (2026-04-07)
+
+[blender.crash.txt](https://github.com/user-attachments/files/26635390/blender.crash.txt)
+
 ---
- .../video/obs-studio/plugins/obs-color-monitor.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-index 8aac08543123..9391b422a092 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-color-monitor";
--  version = "0.9.3";
-+  version = "0.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-color-monitor";
-     tag = finalAttrs.version;
--    hash = "sha256-TwsEIOgQjj1wza7i8nne63oBM3FB6GmMjCq8/PuiWHs=";
-+    hash = "sha256-2TjkPsudGwB2TNdfVnRqMiUQquAnCdBEmG9N9JLfewo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/508671
