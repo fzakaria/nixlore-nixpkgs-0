@@ -1,16 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: fix ssh-generator
-Date: Fri, 10 Apr 2026 07:39:24 +0000
-Message-ID: <506755.c4221987715@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 11:29:34 +0000
+Message-ID: <506755.c4223439785@nixpkgs.nixlore.dev>
 In-Reply-To: <506755@nixpkgs.nixlore.dev>
 References: <506755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506755#issuecomment-4221987715
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506755#issuecomment-4223439785
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following generated service file is broken: https://github.com/systemd/systemd/blob/main/src/ssh-generator/ssh-generator.c#L238
-The proposed dropin will not fix the file.
+> The proposed dropin will not fix the file.
+
+I don't see why it shouldn't. That's [how we fixup all other units created by generators](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix#L781). You probably need to unset the previous value of ExecStart*= like in the following example.
+
+```nix
+systemd.sockets.sshd-vsock = {
+  overrideStrategy = "asDropin";
+  serviceConfig.ExecStartPost = [
+     "" # to unset previous value
+     "${config.systemd.package}/lib/systemd/systemd-ssh-issue --make-vsock"
+  ];
+};
+```
+
+This is just a snippet to show how to fix the problem. It won't fully fix this by itself. You will have to add the required details yourself.
