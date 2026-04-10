@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "G4BVEI" <G4BVEI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 17.2.0 -> 17.3.0
-Date: Fri, 10 Apr 2026 17:55:57 +0000
-Message-ID: <508642.c4225704500@nixpkgs.nixlore.dev>
-In-Reply-To: <508642@nixpkgs.nixlore.dev>
-References: <508642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Go version from 1.26.1 to 1.26.2
+Date: Fri, 10 Apr 2026 17:58:39 +0000
+Message-ID: <508699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508642#issuecomment-4225704500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508699
+X-GitHub-Login: G4BVEI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@XYenon wants to merge this PR.
+Updated go and ran it
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: XYenon is a maintainer of all touched packages.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Patch release
+- Updated source hash
+- Builds successfully on x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508699
+base-commit: 4c1018dae018162ec878d42fec712642d214fdfa
