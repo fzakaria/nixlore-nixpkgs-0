@@ -1,30 +1,19 @@
-From: "julian1" <mail@julian1.io>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecad: 1.1 fix sheetmetal workbench addon
-Date: Fri, 10 Apr 2026 03:03:29 +0000
-Message-ID: <508506.patch.aec5dcbd7a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <508506@nixpkgs.nixlore.dev>
-References: <508506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustlock: init at 1.0
+Date: Fri, 10 Apr 2026 03:16:25 +0000
+Message-ID: <508408.c4219908542@nixpkgs.nixlore.dev>
+In-Reply-To: <508408@nixpkgs.nixlore.dev>
+References: <508408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506/commits/aec5dcbd7a3b58fab0257feeab4f5f30ceb7e2a4
-X-GitHub-Login: julian1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508408#issuecomment-4219908542
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freecad/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I'll take a look :)
 
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 6c7d484c1940..400f9f782eab 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -48,6 +48,7 @@ let
-     scipy
-     shiboken6
-     vtk
-+    networkx # for sheetmetal plugin
-   ];
- 
-   freecad-utils = callPackage ./freecad-utils.nix { inherit (python3Packages) python; };
+For now I'm going to close this to avoid others spending time taking a look at it; feel free to reopen or ping me to reopen once the project is closer to that point.
+
+Hope to see you here again! :)
