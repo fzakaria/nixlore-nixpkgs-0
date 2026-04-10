@@ -1,108 +1,134 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/59] octavePackages.bim: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:24 +0000
-Message-ID: <508480.patch.09738800a225@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/59] octavePackages.arduino: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:25 +0000
+Message-ID: <508480.patch.6439f7bd8256@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/09738800a22575b576c4e5e1b9f390fc29f40ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/6439f7bd82566d958bded81b039ad0ead82162b2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/bim/default.nix            | 31 -------------------
- .../octave-modules/by-name/bi/bim/package.nix | 31 +++++++++++++++++++
- pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 31 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/development/octave-modules/bim/default.nix
- create mode 100644 pkgs/development/octave-modules/by-name/bi/bim/package.nix
+ .../octave-modules/arduino/default.nix        | 43 -------------------
+ .../by-name/ar/arduino/package.nix            | 43 +++++++++++++++++++
+ pkgs/top-level/octave-packages.nix            |  4 --
+ 3 files changed, 43 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/octave-modules/arduino/default.nix
+ create mode 100644 pkgs/development/octave-modules/by-name/ar/arduino/package.nix
 
-diff --git a/pkgs/development/octave-modules/bim/default.nix b/pkgs/development/octave-modules/bim/default.nix
+diff --git a/pkgs/development/octave-modules/arduino/default.nix b/pkgs/development/octave-modules/arduino/default.nix
 deleted file mode 100644
-index 4793e4652842..000000000000
---- a/pkgs/development/octave-modules/bim/default.nix
+index 6c10becb439f..000000000000
+--- a/pkgs/development/octave-modules/arduino/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
 -  fetchFromGitHub,
--  fpl,
--  msh,
+-  instrument-control,
+-  arduino-core-unwrapped,
+-  nix-update-script,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "bim";
--  version = "1.1.8";
+-  pname = "arduino";
+-  version = "0.12.3";
 -
 -  src = fetchFromGitHub {
--    owner = "carlodefalco";
--    repo = "bim";
--    tag = "v${version}";
--    sha256 = "sha256-nK/VZ+thMuMU5RBiNYpzylOuVxKbcfSyrXZfka5+g4I=";
+-    owner = "gnu-octave";
+-    repo = "octave-arduino";
+-    tag = "release-${version}";
+-    sha256 = "sha256-gYoYXJwkuoI1S2SdOu6qpemlSjgAAx7N5LYwJq9ZrU8=";
 -  };
 -
 -  requiredOctavePackages = [
--    fpl
--    msh
+-    instrument-control
 -  ];
 -
+-  propagatedBuildInputs = [
+-    arduino-core-unwrapped
+-  ];
+-
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "release-(.*)"
+-    ];
+-  };
+-
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/bim/";
--    license = lib.licenses.gpl2Plus;
+-    name = "Octave Arduino Toolkit";
+-    homepage = "https://gnu-octave.github.io/packages/arduino/";
+-    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Package for solving Diffusion Advection Reaction (DAR) Partial Differential Equations";
+-    description = "Basic Octave implementation of the matlab arduino extension, allowing communication to a programmed arduino board to control its hardware";
 -  };
 -}
-diff --git a/pkgs/development/octave-modules/by-name/bi/bim/package.nix b/pkgs/development/octave-modules/by-name/bi/bim/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/ar/arduino/package.nix b/pkgs/development/octave-modules/by-name/ar/arduino/package.nix
 new file mode 100644
-index 000000000000..4793e4652842
+index 000000000000..6c10becb439f
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/bi/bim/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/octave-modules/by-name/ar/arduino/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  buildOctavePackage,
 +  lib,
 +  fetchFromGitHub,
-+  fpl,
-+  msh,
++  instrument-control,
++  arduino-core-unwrapped,
++  nix-update-script,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "bim";
-+  version = "1.1.8";
++  pname = "arduino";
++  version = "0.12.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "carlodefalco";
-+    repo = "bim";
-+    tag = "v${version}";
-+    sha256 = "sha256-nK/VZ+thMuMU5RBiNYpzylOuVxKbcfSyrXZfka5+g4I=";
++    owner = "gnu-octave";
++    repo = "octave-arduino";
++    tag = "release-${version}";
++    sha256 = "sha256-gYoYXJwkuoI1S2SdOu6qpemlSjgAAx7N5LYwJq9ZrU8=";
 +  };
 +
 +  requiredOctavePackages = [
-+    fpl
-+    msh
++    instrument-control
 +  ];
 +
++  propagatedBuildInputs = [
++    arduino-core-unwrapped
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "release-(.*)"
++    ];
++  };
++
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/bim/";
-+    license = lib.licenses.gpl2Plus;
++    name = "Octave Arduino Toolkit";
++    homepage = "https://gnu-octave.github.io/packages/arduino/";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Package for solving Diffusion Advection Reaction (DAR) Partial Differential Equations";
++    description = "Basic Octave implementation of the matlab arduino extension, allowing communication to a programmed arduino board to control its hardware";
 +  };
 +}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index b0889806401b..4434efac79d3 100644
+index 4434efac79d3..59cef6bc9088 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,8 +69,6 @@ makeScope newScope (
-         inherit (pkgs) arduino-core-unwrapped;
-       };
+@@ -65,10 +65,6 @@ makeScope newScope (
+         writeRequiredOctavePackagesHook
+         ;
  
--      bim = callPackage ../development/octave-modules/bim { };
+-      arduino = callPackage ../development/octave-modules/arduino {
+-        inherit (pkgs) arduino-core-unwrapped;
+-      };
 -
        bsltl = callPackage ../development/octave-modules/bsltl { };
  
