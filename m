@@ -1,45 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 29.3.1 -> 29.4.0
-Date: Fri, 10 Apr 2026 09:04:14 +0000
-Message-ID: <508567.patch.611978968992@nixpkgs.nixlore.dev>
-In-Reply-To: <508567@nixpkgs.nixlore.dev>
-References: <508567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.12 -> 2.13
+Date: Fri, 10 Apr 2026 09:09:10 +0000
+Message-ID: <508557.c4222435596@nixpkgs.nixlore.dev>
+In-Reply-To: <508557@nixpkgs.nixlore.dev>
+References: <508557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508567/commits/61197896899291d0a5767fa103a61b21ff889cda
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508557#issuecomment-4222435596
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a8c9c955c4473cba05f9f6f6ac8596ad9e20d7d1)
----
- pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 52527fcafc99..10d76bffd8e1 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -434,16 +434,16 @@ in
- 
-   docker_29 =
-     let
--      version = "29.3.1";
-+      version = "29.4.0";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-K6aUHPprl5U99610UVHpLH8poWfTNF+FvQZbcPg6/E0=";
-+      cliHash = "sha256-ObuRuiC1+2E7PMMgoXC6SEi6zsdRqVvGCDvP7J/Ws28=";
-       mobyRev = "docker-v${version}";
--      mobyHash = "sha256-DPWb8kg5GUv2qDyEBfvBH4LBOVCUl0//oEYzLwv2l1I=";
--      runcRev = "v1.3.4";
--      runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
-+      mobyHash = "sha256-Pot3N+AvxIYG5Vg3AQK3I0jegCW4bmC0OimsGnVCiuQ=";
-+      runcRev = "v1.3.5";
-+      runcHash = "sha256-Swphxbu/OLkUrfRjLMZIVGwYb7AN0xHdyxm0ysAVam0=";
-       containerdRev = "v2.2.2";
-       containerdHash = "sha256-1jYiyNHR1sXBwXdS33KWE+IB1tOZbiJyUxhsVeXwSrc=";
-       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508557 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.transformer-engine-pytorch --package python314Packages.transformer-engine-jax --package python3Packages.transformer-engine --package python3Packages.transformer-engine-jax --package python3Packages.transformer-engine-pytorch --package python314Packages.transformer-engine`
+Commit: `38dbee26d982de1f217cf51abdbbe9121024b660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python314Packages.transformer-engine-pytorch
+- python314Packages.transformer-engine-pytorch.dist (python314Packages.transformer-engine-pytorch.dist.dist)
+- python3Packages.transformer-engine
+- python3Packages.transformer-engine-jax
+- python3Packages.transformer-engine-jax.dist (python3Packages.transformer-engine-jax.dist.dist)
+- python3Packages.transformer-engine-pytorch
+- python3Packages.transformer-engine-pytorch.dist (python3Packages.transformer-engine-pytorch.dist.dist)
+- python3Packages.transformer-engine.dist (python3Packages.transformer-engine.dist.dist)
