@@ -1,21 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "xilec" <xilec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snid: add modular service and test
-Date: Fri, 10 Apr 2026 07:43:45 +0000
-Message-ID: <507875.c4222008581@nixpkgs.nixlore.dev>
-In-Reply-To: <507875@nixpkgs.nixlore.dev>
-References: <507875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Fri, 10 Apr 2026 08:38:58 +0000
+Message-ID: <507754.c4222279373@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507875#issuecomment-4222008581
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4222279373
+X-GitHub-Login: xilec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I thought we need to add it to nixos/modules/misc/documentation/modular-services.nix as well, to not break the documentation?
-> 
-> I don't know.
-> 
-> Let me know and I'll fix it up, and update the docs to mention that: https://github.com/NixOS/nixpkgs/blob/79120203dfb8f509430e5b8e80a93b1d92014e9c/nixos/README-modular-services.md#reviewing-modular-services
+@philocalyst 
 
-it's a bit of a temporary hack, but please do
+> Don't know why CI is failing now because it builds on my machine :(
+
+What command are you using to build on your Mac? (`nix-build`, `nix build .#handy`, `cargo tauri build`, something else?)
