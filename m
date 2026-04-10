@@ -1,30 +1,39 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Glances exposes the REST API without authentication
-Date: Fri, 10 Apr 2026 15:46:19 +0000
-Message-ID: <508658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant-custom-components.homematicip_local: 2.5.2 -> 2.6.0
+Date: Fri, 10 Apr 2026 15:46:31 +0000
+Message-ID: <508652.c4224952608@nixpkgs.nixlore.dev>
+In-Reply-To: <508652@nixpkgs.nixlore.dev>
+References: <508652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508658
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652#issuecomment-4224952608
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32596](https://nvd.nist.gov/vuln/detail/CVE-2026-32596)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1040)
-- affected package maintainers: cc @primeos, @k0ral, @MiniHarinn
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Glances is an open-source system cross-platform monitoring tool. Prior to 4.5.2, Glances web server runs without authentication by default when started with `glances -w`, exposing REST API with sensitive system information including process command-lines containing credentials (passwords, API keys, tokens) to any network client. Version 4.5.2 fixes the issue.
-
-## References
-
-- [https://github.com/nicolargo/glances/security/advisories/GHSA-wvxv-4j8q-4wjq](https://github.com/nicolargo/glances/security/advisories/GHSA-wvxv-4j8q-4wjq) (`x_refsource_CONFIRM`)
-- [https://github.com/nicolargo/glances/commit/208d876118fea5758970f33fd7474908bd403d25](https://github.com/nicolargo/glances/commit/208d876118fea5758970f33fd7474908bd403d25) (`x_refsource_MISC`)
-
-Affected packages
-- `glances` (4.3.3@nixos-25.11, 4.5.0.5@nixos-unstable)
+Command: `nixpkgs-review pr 508652`
+Commit: `2aabf7b04791a73ddf6faf31d4a6f33b3ba4908c`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508658
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-custom-components.homematicip_local
+- python313Packages.aiohomematic-test-support
+- python313Packages.aiohomematic-test-support.dist
+- python313Packages.pydevccu
+- python313Packages.pydevccu.dist
+- python314Packages.aiohomematic
+- python314Packages.aiohomematic-config
+- python314Packages.aiohomematic-config.dist
+- python314Packages.aiohomematic-test-support
+- python314Packages.aiohomematic-test-support.dist
+- python314Packages.aiohomematic.dist
+- python314Packages.pydevccu
+- python314Packages.pydevccu.dist
