@@ -1,50 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant-custom-components.homematicip_local: 2.5.2 -> 2.6.0
-Date: Fri, 10 Apr 2026 15:40:58 +0000
-Message-ID: <508652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pydevccu: 0.1.21 -> 0.2.3
+Date: Fri, 10 Apr 2026 15:40:59 +0000
+Message-ID: <508652.patch.8d28e4bd08d1@nixpkgs.nixlore.dev>
+In-Reply-To: <508652@nixpkgs.nixlore.dev>
+References: <508652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652/commits/8d28e4bd08d19378d709adf4e10aaa9300a40957
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.5.2...2.6.0
+Diff: https://github.com/SukramJ/pydevccu/compare/0.1.21...0.2.3
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.6.0/changelog.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.2.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508652
-base-commit: f9bdcb7f784d2b4d03256b7153d14c1de0c8f79f
+ .../python-modules/pydevccu/default.nix       | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
+index 5d3c56fabcc3..e1f597b27955 100644
+--- a/pkgs/development/python-modules/pydevccu/default.nix
++++ b/pkgs/development/python-modules/pydevccu/default.nix
+@@ -1,15 +1,18 @@
+ {
+   lib,
++  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+   orjson,
++  pytest-asyncio,
++  pytestCheckHook,
+   pythonOlder,
+   setuptools,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pydevccu";
+-  version = "0.1.21";
++  version = "0.2.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -18,22 +21,21 @@ buildPythonPackage (finalAttrs: {
+     owner = "SukramJ";
+     repo = "pydevccu";
+     tag = finalAttrs.version;
+-    hash = "sha256-RroFOnGOU7JDpe2mv44jKhyduT4jg8ySYtdhhPrSfvw=";
++    hash = "sha256-dOk0Sb7RR21Mzke+wkhEca8HMVt7pcU5eXs/hzojFBQ=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools==75.6.0" setuptools
+-  '';
+-
+-  pythonRelaxDeps = [ "orjson" ];
+-
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ orjson ];
++  dependencies = [ aiohttp ];
++
++  optional-dependencies = {
++    fast = [ orjson ];
++  };
+ 
+-  # Module has no tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "pydevccu" ];
+ 
