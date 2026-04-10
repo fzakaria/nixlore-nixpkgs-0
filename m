@@ -1,61 +1,29 @@
-From: "Imran Hossain" <hi@imranh.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubesess: init at 3.0.0
-Date: Fri, 10 Apr 2026 22:59:50 +0000
-Message-ID: <508779.patch.a79535b5eb96@nixpkgs.nixlore.dev>
-In-Reply-To: <508779@nixpkgs.nixlore.dev>
-References: <508779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 14.2.0 -> 14.3.0
+Date: Fri, 10 Apr 2026 23:00:53 +0000
+Message-ID: <508744.c4227239842@nixpkgs.nixlore.dev>
+In-Reply-To: <508744@nixpkgs.nixlore.dev>
+References: <508744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508779/commits/a79535b5eb960acdac4a9d610346296e7e3c994a
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508744#issuecomment-4227239842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubesess/package.nix | 36 ++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubesess/package.nix
+@ereslibre wants to merge this PR.
 
-diff --git a/pkgs/by-name/ku/kubesess/package.nix b/pkgs/by-name/ku/kubesess/package.nix
-new file mode 100644
-index 000000000000..34b7b1ba8779
---- /dev/null
-+++ b/pkgs/by-name/ku/kubesess/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  kubectl,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "kubesess";
-+  version = "3.0.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Ramilito";
-+    repo = "kubesess";
-+    tag = finalAttrs.version;
-+    hash = "sha256-lb1fUPJjns8SXfvausGY9CChjsR6NpRSYkcOutbOt8c=";
-+  };
-+
-+  # set_default_context & set_default_namespace tests call kubectl
-+  nativeBuildInputs = [ kubectl ];
-+
-+  cargoHash = "sha256-DV/dniWxSbOxad+ovtHtz9l+icT93isLewqHu6MHoiQ=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Kubectl plugin managing sessions";
-+    homepage = "https://github.com/Ramilito/kubesess";
-+    changelog = "https://github.com/Ramilito/kubesess/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ i077 ];
-+    mainProgram = "kubesess";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
