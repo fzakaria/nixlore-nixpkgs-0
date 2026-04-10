@@ -1,101 +1,151 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/59] octavePackages.tsa: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:18 +0000
-Message-ID: <508480.patch.f08ceba01f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/59] octavePackages.video: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:19 +0000
+Message-ID: <508480.patch.39389897b8b1@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/f08ceba01f8c32cc1239635e0ba14b42d3d6bee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/39389897b8b1742148f3e8e147339e9826197805
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/by-name/ts/tsa/package.nix | 27 +++++++++++++++++++
- .../octave-modules/tsa/default.nix            | 27 -------------------
- pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 27 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/ts/tsa/package.nix
- delete mode 100644 pkgs/development/octave-modules/tsa/default.nix
+ .../by-name/vi/video/package.nix              | 52 +++++++++++++++++++
+ .../octave-modules/video/default.nix          | 52 -------------------
+ pkgs/top-level/octave-packages.nix            |  2 -
+ 3 files changed, 52 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/vi/video/package.nix
+ delete mode 100644 pkgs/development/octave-modules/video/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/ts/tsa/package.nix b/pkgs/development/octave-modules/by-name/ts/tsa/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/vi/video/package.nix b/pkgs/development/octave-modules/by-name/vi/video/package.nix
 new file mode 100644
-index 000000000000..6e260d017dfa
+index 000000000000..17905bea3be4
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/ts/tsa/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/octave-modules/by-name/vi/video/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  buildOctavePackage,
++  stdenv,
 +  lib,
-+  fetchurl,
-+  nan, # > 3.0.0
++  fetchFromGitHub,
++  pkg-config,
++  autoconf,
++  automake,
++  ffmpeg_7,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "tsa";
-+  version = "4.6.3";
++  pname = "video";
++  version = "2.1.3";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "1pbxq77xc7pn0ki6rpijlq9v7inn0hn2adkx1skgwffl7pivrwsl";
++  src = fetchFromGitHub {
++    owner = "Andy1978";
++    repo = "octave-video";
++    tag = version;
++    hash = "sha256-fn9LNfuS9dSStBfzBjRRkvP50JJ5K+Em02J9+cHqt6w=";
 +  };
 +
-+  requiredOctavePackages = [
-+    nan
++  preBuild = ''
++    pushd src
++    patchShebangs bootstrap configure
++    ./bootstrap
++    ./configure
++    popd
++
++    tar --transform 's,^,video-${version}/,' -cz * -f video-${version}.tar.gz
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    autoconf
++    automake
++  ];
++
++  propagatedBuildInputs = [
++    ffmpeg_7
 +  ];
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/tsa/";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://gnu-octave.github.io/packages/video/";
++    license = with lib.licenses; [
++      gpl3Plus
++      bsd3
++    ];
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Stochastic concepts and maximum entropy methods for time series analysis";
++    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/tsa/default.nix b/pkgs/development/octave-modules/tsa/default.nix
+diff --git a/pkgs/development/octave-modules/video/default.nix b/pkgs/development/octave-modules/video/default.nix
 deleted file mode 100644
-index 6e260d017dfa..000000000000
---- a/pkgs/development/octave-modules/tsa/default.nix
+index 17905bea3be4..000000000000
+--- a/pkgs/development/octave-modules/video/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,52 +0,0 @@
 -{
 -  buildOctavePackage,
+-  stdenv,
 -  lib,
--  fetchurl,
--  nan, # > 3.0.0
+-  fetchFromGitHub,
+-  pkg-config,
+-  autoconf,
+-  automake,
+-  ffmpeg_7,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "tsa";
--  version = "4.6.3";
+-  pname = "video";
+-  version = "2.1.3";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "1pbxq77xc7pn0ki6rpijlq9v7inn0hn2adkx1skgwffl7pivrwsl";
+-  src = fetchFromGitHub {
+-    owner = "Andy1978";
+-    repo = "octave-video";
+-    tag = version;
+-    hash = "sha256-fn9LNfuS9dSStBfzBjRRkvP50JJ5K+Em02J9+cHqt6w=";
 -  };
 -
--  requiredOctavePackages = [
--    nan
+-  preBuild = ''
+-    pushd src
+-    patchShebangs bootstrap configure
+-    ./bootstrap
+-    ./configure
+-    popd
+-
+-    tar --transform 's,^,video-${version}/,' -cz * -f video-${version}.tar.gz
+-  '';
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoconf
+-    automake
+-  ];
+-
+-  propagatedBuildInputs = [
+-    ffmpeg_7
 -  ];
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/tsa/";
--    license = lib.licenses.gpl3Plus;
+-    homepage = "https://gnu-octave.github.io/packages/video/";
+-    license = with lib.licenses; [
+-      gpl3Plus
+-      bsd3
+-    ];
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Stochastic concepts and maximum entropy methods for time series analysis";
+-    description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index ac5b5b4ae365..615a60953252 100644
+index 615a60953252..ca675c01b759 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      tsa = callPackage ../development/octave-modules/tsa { };
+-      video = callPackage ../development/octave-modules/video { };
 -
-       video = callPackage ../development/octave-modules/video { };
- 
        windows = callPackage ../development/octave-modules/windows { };
+ 
+       zeromq = callPackage ../development/octave-modules/zeromq {
