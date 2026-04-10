@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tor: test: Build out a private Tor network to make test end-to-end
-Date: Thu, 09 Apr 2026 07:37:29 +0000
-Message-ID: <498207.merged.1775720249@nixpkgs.nixlore.dev>
-In-Reply-To: <498207@nixpkgs.nixlore.dev>
-References: <498207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kaldi-native-fbank: init at 1.22.3
+Date: Fri, 10 Apr 2026 16:48:35 +0000
+Message-ID: <498056.r4091201636@nixpkgs.nixlore.dev>
+In-Reply-To: <498056@nixpkgs.nixlore.dev>
+References: <498056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498207
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498056#pullrequestreview-4091201636
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06c92ac6493862de43653f18273771e464a0a230.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
