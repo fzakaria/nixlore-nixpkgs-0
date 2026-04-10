@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faas-cli: 0.18.7 -> 0.18.8
-Date: Fri, 10 Apr 2026 05:07:09 +0000
-Message-ID: <508527.patch.b3400d5a2e0b@nixpkgs.nixlore.dev>
-In-Reply-To: <508527@nixpkgs.nixlore.dev>
-References: <508527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaphor: fix build
+Date: Fri, 10 Apr 2026 05:12:24 +0000
+Message-ID: <508526.c4220845643@nixpkgs.nixlore.dev>
+In-Reply-To: <508526@nixpkgs.nixlore.dev>
+References: <508526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508527/commits/b3400d5a2e0b83f3bf0c70ecd0ee8b176560003c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508526#issuecomment-4220845643
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faas-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/faas-cli/package.nix b/pkgs/by-name/fa/faas-cli/package.nix
-index 480b296b4e6d..b10b405a7815 100644
---- a/pkgs/by-name/fa/faas-cli/package.nix
-+++ b/pkgs/by-name/fa/faas-cli/package.nix
-@@ -24,13 +24,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "faas-cli";
--  version = "0.18.7";
-+  version = "0.18.8";
- 
-   src = fetchFromGitHub {
-     owner = "openfaas";
-     repo = "faas-cli";
-     rev = finalAttrs.version;
--    sha256 = "sha256-K1VKMlf6B+o0UEmuCtBlVpsUEMJ2d0GiFAmL4zmFuWY=";
-+    sha256 = "sha256-JiIKCrNH6aWiCqw1ji5RwNrHwLHuSbw/iwqzrumfQQQ=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508526`
+Commit: [`a455db628e467d5fd2c467ef0858ef141844ef31`](https://github.com/NixOS/nixpkgs/commit/a455db628e467d5fd2c467ef0858ef141844ef31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a455db628e467d5fd2c467ef0858ef141844ef31..pull/508526/head))
+Merge: [`851f6d8184139abb1018e1c43f89fed057f665d9`](https://github.com/NixOS/nixpkgs/commit/851f6d8184139abb1018e1c43f89fed057f665d9)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24227310084
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gaphor
+- gaphor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gaphor
+- gaphor.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
