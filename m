@@ -1,27 +1,30 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
-Date: Fri, 10 Apr 2026 19:10:22 +0000
-Message-ID: <498612.rc3066260347@nixpkgs.nixlore.dev>
-In-Reply-To: <498612.rc3065758530@nixpkgs.nixlore.dev>
-References: <498612@nixpkgs.nixlore.dev> <498612.rc3065758530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feedo: init at 1.1.31
+Date: Fri, 10 Apr 2026 20:24:47 +0000
+Message-ID: <498901.rc3066583346@nixpkgs.nixlore.dev>
+In-Reply-To: <498901.patch.cf48a0997316@nixpkgs.nixlore.dev>
+References: <498901@nixpkgs.nixlore.dev> <498901.patch.cf48a0997316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r3066260347
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498901#discussion_r3066583346
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eg/egl-wayland/package.nix b/pkgs/by-name/eg/egl-wayland/package.nix
-> @@ -59,11 +62,29 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/fe/feedo/package.nix b/pkgs/by-name/fe/feedo/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  __structuredAttrs = true;
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "feedo";
+> +  version = "1.1.31";
 > +
-> +  postFixup = ''
-> +    pushd $out/share/egl/egl_external_platform.d
-> +    for f in *.json; do
-> +      jq --arg lib "$out" \
-> +        '.ICD.library_path |= $lib + "/lib/" + .' \
-> +        "$f" | sponge "$f"
+> +  src = fetchCrate {
+> +    inherit (finalAttrs) pname;
+> +    inherit (finalAttrs) version;
 
-I have converted this into a setup hook in `eglexternalplatform`.
+Can be merged into this simpler form :)
+```suggestion
+    inherit (finalAttrs) pname version;
+```
