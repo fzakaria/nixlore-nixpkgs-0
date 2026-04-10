@@ -1,33 +1,46 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
-Date: Fri, 10 Apr 2026 14:57:58 +0000
-Message-ID: <508532.rc3065054553@nixpkgs.nixlore.dev>
-In-Reply-To: <508532.rc3064877033@nixpkgs.nixlore.dev>
-References: <508532@nixpkgs.nixlore.dev> <508532.rc3064877033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: synchronize config sync yamls from src into drupal state dir
+Date: Fri, 10 Apr 2026 14:59:51 +0000
+Message-ID: <508427.rc3065064919@nixpkgs.nixlore.dev>
+In-Reply-To: <508427.rc3064739983@nixpkgs.nixlore.dev>
+References: <508427@nixpkgs.nixlore.dev> <508427.rc3064739983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#discussion_r3065054553
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508427#discussion_r3065064919
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-> @@ -117,37 +125,36 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -      ''
-> -        runHook preInstall
-> +    ''
-> +      runHook preInstall
+> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+> @@ -81,6 +88,27 @@ let
+>        '';
+>      });
 >  
-> -      ''
-> -      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +  configSync =
+> +    hostName: cfg:
+> +    if cfg.configRoot != "" then
 
-Given that it's cosmetic, it comes down to unification across `nixpkgs` or personal preferences. Either is correct; I just noticed the use of `${lib.optionalString ...}` inside phase strings rather than concatenation. E.g., `librecad`, `mqtt-explorer`, `remmina` (among, I think, ~6.9k packages).
+I had to go a slightly different route. The first argument to `optionalString` expects a boolean expression, so i had to do this
 
-If there is a document that guides one preference over the other, I have to state that I was not aware of it? 🤔 
+``` nix
+  configSync =
+    hostName: cfg:
+    optionalString (cfg.configRoot != "") ( # Combines both into a single output
+      stdenv.mkDerivation (finalAttrs: {
+        pname = "drupal-config-${hostName}";
+        name = "drupal-config-${hostName}";
+        src = cfg.package;
+        buildInputs = with pkgs; [ rsync ];
 
----
+        installPhase = ''
+          runHook preInstall
 
-To reiterate, the concatenation form is functionally equivalent. And I'd let you weigh in if it's not, and if I didn't align with something?
+          mkdir -p $out/config
+          rsync -a ./share/php/${cfg.package.pname}${cfg.configRoot}/* $out/config/
+
+          runHook postInstall
+        '';
+      }));
+
+```
