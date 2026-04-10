@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] immich: 2.7.3 -> 2.7.4
-Date: Fri, 10 Apr 2026 20:10:47 +0000
-Message-ID: <508738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich: 2.7.3 -> 2.7.4
+Date: Fri, 10 Apr 2026 20:10:48 +0000
+Message-ID: <508738.patch.7adb88af246b@nixpkgs.nixlore.dev>
+In-Reply-To: <508738@nixpkgs.nixlore.dev>
+References: <508738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508738/commits/7adb88af246b6765c38ff3adb0c84ca3ddbefe2c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508687.
+https://github.com/immich-app/immich/releases/tag/v2.7.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 2507b7a4e092d90aa6a5a0f4d6feae412ae0fc1b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508738
-base-commit: a8ce25a250ff098c2fae3f8f90afd646d289fd5c
+ pkgs/by-name/im/immich/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index bf63b34a313e..62669190c153 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -115,20 +115,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich";
+-  version = "2.7.3";
++  version = "2.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z3Z2/X9LT0iZtFVHUuVbWPZIPJUMbJGn5NmHCDxNVj0=";
++    hash = "sha256-cN5MM8lk2UY2gCG4RMryJc4SwbJNYm8IbTcqEmdaNF4=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-k8ZG1SKRKymG4fau46SrGjkIPM3JK+xIUPMFaE2CXVg=";
++    hash = "sha256-FEesjbhxP7ydFfNshF3iFIk9N3Z53jrEZ9DRBjgEfs0=";
+   };
+ 
+   postPatch = ''
