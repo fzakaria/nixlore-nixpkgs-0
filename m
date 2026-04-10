@@ -1,19 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.reactivex: support python 3.14
-Date: Fri, 10 Apr 2026 18:50:31 +0000
-Message-ID: <508007.c4226016729@nixpkgs.nixlore.dev>
-In-Reply-To: <508007@nixpkgs.nixlore.dev>
-References: <508007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] papra: 26.2.2 -> 26.4.0; misc.
+Date: Fri, 10 Apr 2026 18:52:42 +0000
+Message-ID: <507696.merged.1775847162@nixpkgs.nixlore.dev>
+In-Reply-To: <507696@nixpkgs.nixlore.dev>
+References: <507696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508007#issuecomment-4226016729
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze
-
-> @n8henrie Can you confirm that the influxdb component works fine with the changes in this PR?
-
-Unfortunately it doesn't seem to be working -- influx not getting any updates. Not seeing any related errors in influx or in hass. Hass had some relevant changes as well (forced migration of much of influx config from yaml to GUI unfortunately) so I'm not sure if that's the issue, or something else with my setup, or this.
+Merged into master as f93a30fde74ee82efd883e411935797f854098e6.
