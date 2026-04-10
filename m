@@ -1,44 +1,51 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] martin: add updateScript
-Date: Fri, 10 Apr 2026 19:50:29 +0000
-Message-ID: <508728.patch.456ab429bb59@nixpkgs.nixlore.dev>
-In-Reply-To: <508728@nixpkgs.nixlore.dev>
-References: <508728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.6.3 -> 3.6.8, move gapp wrapping to postFixup
+Date: Fri, 10 Apr 2026 19:51:21 +0000
+Message-ID: <508706.c4226366927@nixpkgs.nixlore.dev>
+In-Reply-To: <508706@nixpkgs.nixlore.dev>
+References: <508706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508728/commits/456ab429bb599f918afbf853808e3b299e56e2ed
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508706#issuecomment-4226366927
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/martin/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/martin/package.nix b/pkgs/by-name/ma/martin/package.nix
-index 6a719c8abfff..fcc5984cb08a 100644
---- a/pkgs/by-name/ma/martin/package.nix
-+++ b/pkgs/by-name/ma/martin/package.nix
-@@ -11,6 +11,7 @@
-   openssl,
-   postgresql,
-   postgresqlTestHook,
-+  nix-update-script,
- }:
- 
- let
-@@ -127,6 +128,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     MLN_CORE_LIBRARY_HEADERS_PATH = "${mlnHeaders}";
-   };
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex=martin-v(.*)"
-+      "--subpackage=webui"
-+    ];
-+  };
-+
-   meta = {
-     description = "Blazing fast and lightweight PostGIS vector tiles server";
-     homepage = "https://martin.maplibre.org/";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508706`
+Commit: [`8d55a760af94981fb105d2ca47e0c0c5f11cccc1`](https://github.com/NixOS/nixpkgs/commit/8d55a760af94981fb105d2ca47e0c0c5f11cccc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d55a760af94981fb105d2ca47e0c0c5f11cccc1..pull/508706/head))
+Merge: [`ebfdcd46983695500b9a885cf88afd3451bc5b9d`](https://github.com/NixOS/nixpkgs/commit/ebfdcd46983695500b9a885cf88afd3451bc5b9d)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24260353929
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
