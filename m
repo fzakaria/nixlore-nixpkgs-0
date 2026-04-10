@@ -1,54 +1,108 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.88.138 -> 1.89.132
-Date: Fri, 10 Apr 2026 21:34:09 +0000
-Message-ID: <508763.patch.d728ba250445@nixpkgs.nixlore.dev>
-In-Reply-To: <508763@nixpkgs.nixlore.dev>
-References: <508763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glow: 2.1.1 -> 2.1.2
+Date: Fri, 10 Apr 2026 21:35:01 +0000
+Message-ID: <508755.c4226923938@nixpkgs.nixlore.dev>
+In-Reply-To: <508755@nixpkgs.nixlore.dev>
+References: <508755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508763/commits/d728ba250445a1fb2530519af61ee6aa5156f6df
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508755#issuecomment-4226923938
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-89-132-notes-pending/651572
-(cherry picked from commit 4500bb9af89e195e432921f5ca317cbeed91b140)
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index f211c2d245d1..ef7912e2e08e 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.88.138";
-+  version = "1.89.132";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-8qsWJeHsSPukHbsYIssELvr5Sq6TIxnDzXak/eQrwYk=";
-+      hash = "sha256-mYY8eyMWcwx6RuMNP5ucf6xd1NXfYO4nqXEkiTUtX0o=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-Z1cXDihjzrVTj9XsG9ral8NMZSdPqL4q8VIZ2Ee05Qc=";
-+      hash = "sha256-/SmzRSgmXM567D1YQdD/IfDaIe3RPLtgJMYvcOCwvZo=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-yDBGo/J2b5iu9e4NvXN3EgYEDYaMq1V9MVb9xeGHpHo=";
-+      hash = "sha256-3f29ehqJNQjYJ+vh15ZI2UJEB1VdBfLL3VWv8CRasCw=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-RzLlDoyqPdL51aDD4/3r+f8sO4Tz8Osso50fsFR3iBc=";
-+      hash = "sha256-KIod2FbWck1OUATr/vKK+vgwIih3Lha48MAdt5qNIAk=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508755`
+Commit: [`f80cb855aa68087cc778bd04e85fff3d2ca5f7fb`](https://github.com/NixOS/nixpkgs/commit/f80cb855aa68087cc778bd04e85fff3d2ca5f7fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f80cb855aa68087cc778bd04e85fff3d2ca5f7fb..pull/508755/head))
+Merge: [`873f2797ed7f0d866f2d4d30d7d4a29557231d40`](https://github.com/NixOS/nixpkgs/commit/873f2797ed7f0d866f2d4d30d7d4a29557231d40)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24264078407
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- chatgpt-shell-cli
+- ctpv
+- fzf-preview
+- glow
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.git.nixpkgs-reviewFull.dist
+- lixPackageSets.latest.nixpkgs-reviewFull (lixPackageSets.lix_2_95.nixpkgs-reviewFull)
+- lixPackageSets.latest.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_95.nixpkgs-reviewFull.dist)
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull.dist
+- lixPackageSets.stable.nixpkgs-reviewFull (lixPackageSets.lix_2_94.nixpkgs-reviewFull)
+- lixPackageSets.stable.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_94.nixpkgs-reviewFull.dist)
+- nixpkgs-reviewFull
+- nixpkgs-reviewFull.dist
+- xdg-ninja
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- chatgpt-shell-cli
+- ctpv
+- fzf-preview
+- glow
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.git.nixpkgs-reviewFull.dist
+- lixPackageSets.latest.nixpkgs-reviewFull (lixPackageSets.lix_2_95.nixpkgs-reviewFull)
+- lixPackageSets.latest.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_95.nixpkgs-reviewFull.dist)
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull.dist
+- lixPackageSets.stable.nixpkgs-reviewFull (lixPackageSets.lix_2_94.nixpkgs-reviewFull)
+- lixPackageSets.stable.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_94.nixpkgs-reviewFull.dist)
+- nixpkgs-reviewFull
+- nixpkgs-reviewFull.dist
+- xdg-ninja
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- lixPackageSets.latest.nixpkgs-reviewFull (lixPackageSets.lix_2_95.nixpkgs-reviewFull)
+- lixPackageSets.latest.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_95.nixpkgs-reviewFull.dist)
+
+  :white_check_mark: 12 packages built:
+
+- chatgpt-shell-cli
+- fzf-preview
+- glow
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.git.nixpkgs-reviewFull.dist
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull.dist
+- lixPackageSets.stable.nixpkgs-reviewFull (lixPackageSets.lix_2_94.nixpkgs-reviewFull)
+- lixPackageSets.stable.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_94.nixpkgs-reviewFull.dist)
+- nixpkgs-reviewFull
+- nixpkgs-reviewFull.dist
+- xdg-ninja
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 14 packages built:
+
+- chatgpt-shell-cli
+- fzf-preview
+- glow
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.git.nixpkgs-reviewFull.dist
+- lixPackageSets.latest.nixpkgs-reviewFull (lixPackageSets.lix_2_95.nixpkgs-reviewFull)
+- lixPackageSets.latest.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_95.nixpkgs-reviewFull.dist)
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull
+- lixPackageSets.lix_2_93.nixpkgs-reviewFull.dist
+- lixPackageSets.stable.nixpkgs-reviewFull (lixPackageSets.lix_2_94.nixpkgs-reviewFull)
+- lixPackageSets.stable.nixpkgs-reviewFull.dist (lixPackageSets.lix_2_94.nixpkgs-reviewFull.dist)
+- nixpkgs-reviewFull
+- nixpkgs-reviewFull.dist
+- xdg-ninja
