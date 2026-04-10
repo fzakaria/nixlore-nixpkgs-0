@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.http-sf: 1.1.1 -> 1.2.0
-Date: Fri, 10 Apr 2026 22:29:06 +0000
-Message-ID: <508773.patch.7d44da8085a0@nixpkgs.nixlore.dev>
-In-Reply-To: <508773@nixpkgs.nixlore.dev>
-References: <508773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scanpy: 1.12.0 -> 1.12.1
+Date: Fri, 10 Apr 2026 22:33:28 +0000
+Message-ID: <508669.r4092773688@nixpkgs.nixlore.dev>
+In-Reply-To: <508669@nixpkgs.nixlore.dev>
+References: <508669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508773/commits/7d44da8085a0e19c248739abfcb530aeb37ae54e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508669#pullrequestreview-4092773688
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/http-sf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/http-sf/default.nix b/pkgs/development/python-modules/http-sf/default.nix
-index 48b9e3278959..a84c34124b2d 100644
---- a/pkgs/development/python-modules/http-sf/default.nix
-+++ b/pkgs/development/python-modules/http-sf/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "http-sf";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mnot";
-     repo = "http-sf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yR1/X3brPgZhjmssShAaKDmmC3HW7AUByjYue9AcU4k=";
-+    hash = "sha256-bc5Xnjk02bpeTkz4qzBei45lQXoDZHj+JRyv9FY9Jjw=";
-   };
- 
-   build-system = [ setuptools ];
+diff lgtm, thanks @GaetanLepage !
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
