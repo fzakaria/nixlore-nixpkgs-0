@@ -1,30 +1,26 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.liberime: add build step to compile dynamic module
-Date: Fri, 10 Apr 2026 14:29:34 +0000
-Message-ID: <508348.rc3064894861@nixpkgs.nixlore.dev>
-In-Reply-To: <508348.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
-References: <508348@nixpkgs.nixlore.dev> <508348.patch.a7f0de025c7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
+Date: Fri, 10 Apr 2026 14:29:39 +0000
+Message-ID: <508532.rc3064895410@nixpkgs.nixlore.dev>
+In-Reply-To: <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
+References: <508532@nixpkgs.nixlore.dev> <508532.patch.2d1863901a3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348#discussion_r3064894861
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#discussion_r3064895410
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -1401,6 +1401,30 @@ let
-> [...]
-> +                + ''
-> +                  make SUFFIX=${libExt}
-> +                '';
-> +              postInstall =
-> +                prevAttrs.postInstall or ""
-> +                + "\n"
-> +                + ''
-> +                  install src/liberime-core${libExt} $out/share/emacs/site-lisp/elpa/liberime-*
+> diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+> @@ -159,6 +166,14 @@ stdenv.mkDerivation (finalAttrs: {
+>        genericName = "Desktop client for podman";
+>        comment = finalAttrs.meta.description;
+>        categories = [ "Utility" ];
+> +      keywords = [
 
-non-blocking: While we are at it, we can remove unneeded files from `$out`:
+Why do you add these specific keywords but not some other keywords in the list? I notice some other attributes, e.g. `categories`, are not aligned either.
 
-- `emacs-module/`
-- `src/`
+---
+
+I wonder if you can come up with a way to sync the `.desktop` attributes programmatically so that we are aligned with upstream going forward and don't regress.
