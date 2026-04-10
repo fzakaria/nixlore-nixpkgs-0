@@ -1,12 +1,12 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
-Date: Fri, 10 Apr 2026 10:35:36 +0000
-Message-ID: <498612.rc3063690622@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 12:08:19 +0000
+Message-ID: <498612.rc3064133935@nixpkgs.nixlore.dev>
 In-Reply-To: <498612.rc3063481317@nixpkgs.nixlore.dev>
 References: <498612@nixpkgs.nixlore.dev> <498612.rc3063481317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r3063690622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r3064133935
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://forums.developer.nvidia.com/t/linux-solaris-and-freebsd-driver-530-30-02-beta/244406
 > +  ++ (if (lib.versionAtLeast version "530") then [ zstd ] else [ which ]);
 
-zstd is not inherited from `libarchive`, but rather comes from `kernel.moduleBuildDependencies`. This issue is a consequence of decoupling the module compilation.
-~~I will update the description and squash this commit into the commit that separates the compilation of the kernel module.~~ Done.
+As for `which`, I've tested it and found that legacy_470 requires it.
