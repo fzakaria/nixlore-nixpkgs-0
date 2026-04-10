@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rigour: 1.7.5 -> 1.8.2
-Date: Fri, 10 Apr 2026 22:00:20 +0000
-Message-ID: <508767.patch.e7d8ed1a7851@nixpkgs.nixlore.dev>
-In-Reply-To: <508767@nixpkgs.nixlore.dev>
-References: <508767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 14.0.3 -> 14.0.4; forgejo-lts: 11.0.11 -> 11.0.12
+Date: Fri, 10 Apr 2026 22:00:21 +0000
+Message-ID: <508695.c4227038579@nixpkgs.nixlore.dev>
+In-Reply-To: <508695@nixpkgs.nixlore.dev>
+References: <508695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508767/commits/e7d8ed1a7851591e48566c63c3b6d6b1dc60df81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508695#issuecomment-4227038579
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rigour/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@tebriel wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/rigour/default.nix b/pkgs/development/python-modules/rigour/default.nix
-index 8d11aa9d9b2f..969e0cf5d256 100644
---- a/pkgs/development/python-modules/rigour/default.nix
-+++ b/pkgs/development/python-modules/rigour/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "rigour";
--  version = "1.7.5";
-+  version = "1.8.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opensanctions";
-     repo = "rigour";
-     tag = "v${version}";
--    hash = "sha256-n7GlxBU3aOTfy/vXPEXRv106W6Es7S07Da1589IlwBA=";
-+    hash = "sha256-Rh1JCLj1lSwsSrhXaBlQBdBTnG33LVJd1nAOx4mReyo=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
