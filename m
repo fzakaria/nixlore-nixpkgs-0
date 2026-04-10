@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triton-llvm: build with BUILD_SHARED_LIBS to reduce output size
-Date: Fri, 10 Apr 2026 15:51:50 +0000
-Message-ID: <500596.c4224990835@nixpkgs.nixlore.dev>
-In-Reply-To: <500596@nixpkgs.nixlore.dev>
-References: <500596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obdautodoctor: init at 5.1.8
+Date: Fri, 10 Apr 2026 16:42:59 +0000
+Message-ID: <500692.merged.1775839379@nixpkgs.nixlore.dev>
+In-Reply-To: <500692@nixpkgs.nixlore.dev>
+References: <500692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500596#issuecomment-4224990835
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500692
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/build-323969803-of-job-nixpkgstriton-llvm-aarch64-linux/76299/7
+Merged into master as 74d8f1909645cad860907b784f98576932e0b366.
