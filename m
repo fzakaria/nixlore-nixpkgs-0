@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-bongocat: 1.4.0 -> 2.0.0
-Date: Fri, 10 Apr 2026 15:30:28 +0000
-Message-ID: <508212.c4224854121@nixpkgs.nixlore.dev>
-In-Reply-To: <508212@nixpkgs.nixlore.dev>
-References: <508212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {percona-server_8_0, percona-xtrabackup_8_0}: drop as it's EOL soon
+Date: Fri, 10 Apr 2026 15:31:17 +0000
+Message-ID: <508412.rc3065225011@nixpkgs.nixlore.dev>
+In-Reply-To: <508412.patch.3ed2bc9727ca@nixpkgs.nixlore.dev>
+References: <508412@nixpkgs.nixlore.dev> <508412.patch.3ed2bc9727ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508212#issuecomment-4224854121
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508412#discussion_r3065225011
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Voxi0 wants to merge this PR.
+> diff --git a/pkgs/servers/sql/percona-server/default.nix b/pkgs/servers/sql/percona-server/default.nix
+> @@ -1,12 +1,4 @@
+>  pkgs: {
+> -  # old lts
+> -  percona-server_8_0 = pkgs.callPackage ./8_0.nix {
+> -    inherit (pkgs.darwin) developer_cmds DarwinTools;
+> -    boost = pkgs.boost177; # Configure checks for specific version.
+> -    icu = pkgs.icu69;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Voxi0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Voxi0 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It looks like Percona Server is the last consumer of boost177 and icu69, we can probably drop them as well.
