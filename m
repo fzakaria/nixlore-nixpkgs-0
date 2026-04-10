@@ -1,23 +1,28 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
-Date: Fri, 10 Apr 2026 16:28:36 +0000
-Message-ID: <505658.rc3065525080@nixpkgs.nixlore.dev>
-In-Reply-To: <505658.rc3065474659@nixpkgs.nixlore.dev>
-References: <505658@nixpkgs.nixlore.dev> <505658.rc3065474659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfenv: init at 3.0.0
+Date: Fri, 10 Apr 2026 16:28:59 +0000
+Message-ID: <505660.rc3065526656@nixpkgs.nixlore.dev>
+In-Reply-To: <505660.rc3065422584@nixpkgs.nixlore.dev>
+References: <505660@nixpkgs.nixlore.dev> <505660.rc3065422584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#discussion_r3065525080
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505660#discussion_r3065526656
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
-> @@ -41,6 +45,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      mkdir -p ${placeholder "man"}/share/man/man{1..9}
+> diff --git a/pkgs/by-name/tf/tfenv/package.nix b/pkgs/by-name/tf/tfenv/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +    mkdir -p $out/bin $out/lib $out/libexec $out/share
+> +
+> +    cp -r lib/* $out/lib/
+> +    cp -r libexec/* $out/libexec/
+> +    cp -r share/* $out/share/
+> +
+> +    install -m0644 CHANGELOG.md $out/CHANGELOG.md
 
-Please see [this](https://github.com/NixOS/nixpkgs/pull/358234#discussion_r1874772231)
-
-https://github.com/zdharma-continuum/zinit/blob/6c9ac1c4bc9bcaede64cb473759ac2c5b9187f98/zinit.zsh#L1331-L1334
-
-Or we can patch that behaviour, but this is enough.
+https://github.com/NixOS/nixpkgs/pull/508673
+testing atm
