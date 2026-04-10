@@ -1,113 +1,107 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/59] octavePackages.queueing: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:09 +0000
-Message-ID: <508480.patch.634c2108313d@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/59] octavePackages.signal: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:10 +0000
+Message-ID: <508480.patch.eae6acfa8485@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/634c2108313d7473020e9fda7341ff366749eb48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/eae6acfa84855bd0875bee907482c64488effa14
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/qu/queueing/package.nix           | 33 +++++++++++++++++++
- .../octave-modules/queueing/default.nix       | 33 -------------------
+ .../by-name/si/signal/package.nix             | 30 +++++++++++++++++++
+ .../octave-modules/signal/default.nix         | 30 -------------------
  pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 33 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/qu/queueing/package.nix
- delete mode 100644 pkgs/development/octave-modules/queueing/default.nix
+ 3 files changed, 30 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/si/signal/package.nix
+ delete mode 100644 pkgs/development/octave-modules/signal/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/qu/queueing/package.nix b/pkgs/development/octave-modules/by-name/qu/queueing/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/si/signal/package.nix b/pkgs/development/octave-modules/by-name/si/signal/package.nix
 new file mode 100644
-index 000000000000..a14e2c3beeb2
+index 000000000000..296278341448
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/qu/queueing/package.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/octave-modules/by-name/si/signal/package.nix
+@@ -0,0 +1,30 @@
 +{
 +  buildOctavePackage,
 +  lib,
-+  fetchurl,
++  fetchFromGitHub,
++  control,
++  nix-update-script,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "queueing";
-+  version = "1.2.8";
++  pname = "signal";
++  version = "1.4.7";
 +
-+  src = fetchurl {
-+    url = "https://github.com/mmarzolla/queueing/releases/download/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-kJGURTYig+aImnjXu8ldyqFAJDqV+fpUzR+h6OdvwzM=";
++  src = fetchFromGitHub {
++    owner = "gnu-octave";
++    repo = "octave-signal";
++    tag = "${version}";
++    sha256 = "sha256-4E57x2hweO1TfpjBRRvsyQA/o83XJLrRKa5vqUA0t3s=";
 +  };
++
++  requiredOctavePackages = [
++    control
++  ];
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/queueing/";
++    homepage = "https://gnu-octave.github.io/packages/signal/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Provides functions for queueing networks and Markov chains analysis";
-+    longDescription = ''
-+      The queueing package provides functions for queueing networks and Markov
-+      chains analysis. This package can be used to compute steady-state
-+      performance measures for open, closed and mixed networks with single or
-+      multiple job classes. Mean Value Analysis (MVA), convolution, and various
-+      bounding techniques are implemented. Furthermore, several transient and
-+      steady-state performance measures for Markov chains can be computed, such
-+      as state occupancy probabilities, mean time to absorption, time-averaged
-+      sojourn times and so forth. Discrete- and continuous-time Markov chains
-+      are supported.
-+    '';
++    description = "Signal processing tools, including filtering, windowing and display functions";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/queueing/default.nix b/pkgs/development/octave-modules/queueing/default.nix
+diff --git a/pkgs/development/octave-modules/signal/default.nix b/pkgs/development/octave-modules/signal/default.nix
 deleted file mode 100644
-index a14e2c3beeb2..000000000000
---- a/pkgs/development/octave-modules/queueing/default.nix
+index 296278341448..000000000000
+--- a/pkgs/development/octave-modules/signal/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,30 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
--  fetchurl,
+-  fetchFromGitHub,
+-  control,
+-  nix-update-script,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "queueing";
--  version = "1.2.8";
+-  pname = "signal";
+-  version = "1.4.7";
 -
--  src = fetchurl {
--    url = "https://github.com/mmarzolla/queueing/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-kJGURTYig+aImnjXu8ldyqFAJDqV+fpUzR+h6OdvwzM=";
+-  src = fetchFromGitHub {
+-    owner = "gnu-octave";
+-    repo = "octave-signal";
+-    tag = "${version}";
+-    sha256 = "sha256-4E57x2hweO1TfpjBRRvsyQA/o83XJLrRKa5vqUA0t3s=";
 -  };
 -
+-  requiredOctavePackages = [
+-    control
+-  ];
+-
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/queueing/";
+-    homepage = "https://gnu-octave.github.io/packages/signal/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Provides functions for queueing networks and Markov chains analysis";
--    longDescription = ''
--      The queueing package provides functions for queueing networks and Markov
--      chains analysis. This package can be used to compute steady-state
--      performance measures for open, closed and mixed networks with single or
--      multiple job classes. Mean Value Analysis (MVA), convolution, and various
--      bounding techniques are implemented. Furthermore, several transient and
--      steady-state performance measures for Markov chains can be computed, such
--      as state occupancy probabilities, mean time to absorption, time-averaged
--      sojourn times and so forth. Discrete- and continuous-time Markov chains
--      are supported.
--    '';
+-    description = "Signal processing tools, including filtering, windowing and display functions";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index bc9e8259b04f..7dd74447b8bc 100644
+index 7dd74447b8bc..e26d54c6db5f 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      queueing = callPackage ../development/octave-modules/queueing { };
+-      signal = callPackage ../development/octave-modules/signal { };
 -
-       signal = callPackage ../development/octave-modules/signal { };
- 
        sockets = callPackage ../development/octave-modules/sockets { };
+ 
+       stk = callPackage ../development/octave-modules/stk { };
