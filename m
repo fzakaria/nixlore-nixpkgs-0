@@ -1,41 +1,32 @@
-From: "uku" <hi@uku.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jay: disable failing io_uring tests
-Date: Fri, 10 Apr 2026 12:58:39 +0000
-Message-ID: <508603.patch.f114cb1042b4@nixpkgs.nixlore.dev>
-In-Reply-To: <508603@nixpkgs.nixlore.dev>
-References: <508603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotenberg: 8.29.1 -> 8.30.1
+Date: Fri, 10 Apr 2026 12:58:40 +0000
+Message-ID: <508590.c4223896149@nixpkgs.nixlore.dev>
+In-Reply-To: <508590@nixpkgs.nixlore.dev>
+References: <508590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508603/commits/f114cb1042b4b64db29f1cb4ee2dc5834de03cbd
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508590#issuecomment-4223896149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests fail in the Lix sandbox which disables io_uring.
+@MiniHarinn wants to merge this PR.
 
-Hydra log: https://hydra.nixos.org/build/326198517
----
- pkgs/by-name/ja/jay/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
-index 3c5c823d5eaa..d3600b46d7dc 100644
---- a/pkgs/by-name/ja/jay/package.nix
-+++ b/pkgs/by-name/ja/jay/package.nix
-@@ -50,6 +50,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     vulkan-loader
-   ];
- 
-+  checkFlags = [
-+    # these 5 tests fail in the lix sandbox because they rely on io_uring
-+    "--skip=cpu_worker::tests::cancel"
-+    "--skip=cpu_worker::tests::complete"
-+    "--skip=eventfd_cache::tests::test"
-+    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_kernel"
-+    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_userspace"
-+  ];
-+
-   postInstall = ''
-     install -D etc/jay.portal $out/share/xdg-desktop-portal/portals/jay.portal
-     install -D etc/jay-portals.conf $out/share/xdg-desktop-portal/jay-portals.conf
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
