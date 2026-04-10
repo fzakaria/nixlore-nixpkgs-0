@@ -1,46 +1,56 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaziPlugins: init split-tabs
-Date: Fri, 10 Apr 2026 20:17:10 +0000
-Message-ID: <508742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaziPlugins: init split-tabs
+Date: Fri, 10 Apr 2026 20:17:11 +0000
+Message-ID: <508742.patch.65e12b960f55@nixpkgs.nixlore.dev>
+In-Reply-To: <508742@nixpkgs.nixlore.dev>
+References: <508742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508742/commits/65e12b960f55a16c1121d77cb00d01f077bfe560
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Update default.nix
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Co-authored-by: XYenon <register@xyenon.bid>
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Update default.nix
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: XYenon <register@xyenon.bid>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508742
-base-commit: 4c9866de7162f025eefdf46b78410812e8853151
+ .../ya/yazi/plugins/split-tabs/default.nix    | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix b/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
+new file mode 100644
+index 000000000000..1990aa5722c7
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++
++mkYaziPlugin {
++  pname = "split-tabs.yazi";
++  version = "0-unstable-2026-04-09";
++
++  src = fetchFromGitHub {
++    owner = "terrakok";
++    repo = "split-tabs.yazi";
++    rev = "3f297277ed79cef5d22ea19883ce4d22e40c45a8";
++    hash = "sha256-exa9I5GaF5T2dBnKIcB1gSdtdp2QlzbHv2J9FGxfpBM=";
++  };
++
++  meta = {
++    description = "Yazi plugin that provides a dual-pane view by splitting the screen between two tabs";
++    homepage = "https://github.com/terrakok/split-tabs.yazi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ philocalyst ];
++  };
++}
