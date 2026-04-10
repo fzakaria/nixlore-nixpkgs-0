@@ -1,25 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timr-tui: 1.6.1 -> 1.8.0
-Date: Fri, 10 Apr 2026 15:54:15 +0000
-Message-ID: <508611.rc3065344607@nixpkgs.nixlore.dev>
-In-Reply-To: <508611.rc3065106452@nixpkgs.nixlore.dev>
-References: <508611@nixpkgs.nixlore.dev> <508611.rc3065106452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ashell_0.7.0_=E2=86=92_0.8.0?=
+Date: Fri, 10 Apr 2026 15:54:51 +0000
+Message-ID: <508661.c4225021405@nixpkgs.nixlore.dev>
+In-Reply-To: <508661@nixpkgs.nixlore.dev>
+References: <508661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508611#discussion_r3065344607
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508661#issuecomment-4225021405
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/timr-tui/package.nix b/pkgs/by-name/ti/timr-tui/package.nix
-> @@ -60,7 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      changelog = "https://github.com/sectore/timr-tui/releases/tag/v${finalAttrs.version}";
->      license = lib.licenses.mit;
->      mainProgram = "timr-tui";
-> -    maintainers = [ lib.maintainers.flokkq ];
-> +    maintainers = with lib.maintainers; [
-> +      flokkq
-> +      sectore
-
-two commits WITHIN THIS PR
+#504175 will close this. Unfortunately i don't have permission to merge things yet :<
