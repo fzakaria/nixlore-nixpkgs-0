@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.{langchain,langgraph,langserve}*: updates
-Date: Fri, 10 Apr 2026 22:17:05 +0000
-Message-ID: <507331.merged.1775859425@nixpkgs.nixlore.dev>
-In-Reply-To: <507331@nixpkgs.nixlore.dev>
-References: <507331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
+Date: Fri, 10 Apr 2026 23:44:58 +0000
+Message-ID: <507407.c4227357285@nixpkgs.nixlore.dev>
+In-Reply-To: <507407@nixpkgs.nixlore.dev>
+References: <507407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507331
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4227357285
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2985a637b0d55cc84eacc9d112c8de22e361d2b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6719
