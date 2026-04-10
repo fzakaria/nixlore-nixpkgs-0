@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convertall: 1.0.2 -> 1.0.3
-Date: Fri, 10 Apr 2026 17:07:20 +0000
-Message-ID: <499517.merged.1775840840@nixpkgs.nixlore.dev>
-In-Reply-To: <499517@nixpkgs.nixlore.dev>
-References: <499517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-gui-unwrapped: 11.0.16.9973 -> 11.0.16.9998
+Date: Fri, 10 Apr 2026 17:11:56 +0000
+Message-ID: <499405.merged.1775841116@nixpkgs.nixlore.dev>
+In-Reply-To: <499405@nixpkgs.nixlore.dev>
+References: <499405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499405
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68d2a9762931467a6244184c1bf7993c13727b37.
+Merged into master as cdf5a1523e6f1794b36a591b97077841475ef0ff.
