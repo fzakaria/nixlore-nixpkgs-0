@@ -1,49 +1,54 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acr-cli: 0.18.1 -> 0.19, fix build
-Date: Fri, 10 Apr 2026 17:15:57 +0000
-Message-ID: <508685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acr-cli: 0.18.1 -> 0.19, fix build
+Date: Fri, 10 Apr 2026 17:15:58 +0000
+Message-ID: <508685.patch.7615d9d35bb0@nixpkgs.nixlore.dev>
+In-Reply-To: <508685@nixpkgs.nixlore.dev>
+References: <508685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508685/commits/7615d9d35bb03ca8c223ee69ffd2f54dc1b00663
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/Azure/acr-cli/releases/tag/v0.19
+
 diff: https://github.com/Azure/acr-cli/compare/v0.18.1...v0.19
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508685
-base-commit: e4a955d5acf5984efcefe7d5efc94b624ef73af5
+ pkgs/by-name/ac/acr-cli/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acr-cli/package.nix b/pkgs/by-name/ac/acr-cli/package.nix
+index 90e981bc2be7..0c18d019de71 100644
+--- a/pkgs/by-name/ac/acr-cli/package.nix
++++ b/pkgs/by-name/ac/acr-cli/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "acr-cli";
+-  version = "0.18.1";
++  version = "0.19";
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "acr-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VxY+Hq9aJjkr6TmyuFE9i9VliNowZataQimf8yWPXp8=";
++    hash = "sha256-Tb1OVVkEH6XmYjbe5ktgqRO/Ko1jhzpbhycZFalhgVg=";
+   };
+ 
+   vendorHash = null;
+@@ -28,6 +28,12 @@ buildGoModule (finalAttrs: {
+ 
+   executable = [ "acr" ];
+ 
++  # Required for some tests on darwin.
++  __darwinAllowLocalNetworking = true;
++
++  # Test checks for legacy error which has been changed in newer go versions.
++  checkFlags = [ "-skip=^TestParseDuration" ];
++
+   passthru.tests.version = testers.testVersion {
+     package = acr-cli;
+     command = "acr version";
