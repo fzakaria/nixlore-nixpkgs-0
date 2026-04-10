@@ -1,31 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/59] octavePackages.quaternion: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:08 +0000
-Message-ID: <508480.patch.bb3fd8595640@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/59] octavePackages.queueing: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:09 +0000
+Message-ID: <508480.patch.634c2108313d@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/bb3fd859564029fe0e687d20443af74d4883c72e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/634c2108313d7473020e9fda7341ff366749eb48
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/qu/quaternion/package.nix         | 22 +++++++++++++++++++
- .../octave-modules/quaternion/default.nix     | 22 -------------------
+ .../by-name/qu/queueing/package.nix           | 33 +++++++++++++++++++
+ .../octave-modules/queueing/default.nix       | 33 -------------------
  pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 22 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/qu/quaternion/package.nix
- delete mode 100644 pkgs/development/octave-modules/quaternion/default.nix
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/qu/queueing/package.nix
+ delete mode 100644 pkgs/development/octave-modules/queueing/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/qu/quaternion/package.nix b/pkgs/development/octave-modules/by-name/qu/quaternion/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/qu/queueing/package.nix b/pkgs/development/octave-modules/by-name/qu/queueing/package.nix
 new file mode 100644
-index 000000000000..a947839d8e91
+index 000000000000..a14e2c3beeb2
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/qu/quaternion/package.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/octave-modules/by-name/qu/queueing/package.nix
+@@ -0,0 +1,33 @@
 +{
 +  buildOctavePackage,
 +  lib,
@@ -33,27 +33,38 @@ index 000000000000..a947839d8e91
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "quaternion";
-+  version = "2.4.2";
++  pname = "queueing";
++  version = "1.2.8";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-S8tkdDlyaT8E7W0v6kkGs4qTU/G4DG5vLQvA9vjPOgc=";
++    url = "https://github.com/mmarzolla/queueing/releases/download/${version}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-kJGURTYig+aImnjXu8ldyqFAJDqV+fpUzR+h6OdvwzM=";
 +  };
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/quaternion/";
++    homepage = "https://gnu-octave.github.io/packages/queueing/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Quaternion package for GNU Octave, includes a quaternion class with overloaded operators";
++    description = "Provides functions for queueing networks and Markov chains analysis";
++    longDescription = ''
++      The queueing package provides functions for queueing networks and Markov
++      chains analysis. This package can be used to compute steady-state
++      performance measures for open, closed and mixed networks with single or
++      multiple job classes. Mean Value Analysis (MVA), convolution, and various
++      bounding techniques are implemented. Furthermore, several transient and
++      steady-state performance measures for Markov chains can be computed, such
++      as state occupancy probabilities, mean time to absorption, time-averaged
++      sojourn times and so forth. Discrete- and continuous-time Markov chains
++      are supported.
++    '';
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/quaternion/default.nix b/pkgs/development/octave-modules/quaternion/default.nix
+diff --git a/pkgs/development/octave-modules/queueing/default.nix b/pkgs/development/octave-modules/queueing/default.nix
 deleted file mode 100644
-index a947839d8e91..000000000000
---- a/pkgs/development/octave-modules/quaternion/default.nix
+index a14e2c3beeb2..000000000000
+--- a/pkgs/development/octave-modules/queueing/default.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
+@@ -1,33 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
@@ -61,31 +72,42 @@ index a947839d8e91..000000000000
 -}:
 -
 -buildOctavePackage rec {
--  pname = "quaternion";
--  version = "2.4.2";
+-  pname = "queueing";
+-  version = "1.2.8";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-S8tkdDlyaT8E7W0v6kkGs4qTU/G4DG5vLQvA9vjPOgc=";
+-    url = "https://github.com/mmarzolla/queueing/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-kJGURTYig+aImnjXu8ldyqFAJDqV+fpUzR+h6OdvwzM=";
 -  };
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/quaternion/";
+-    homepage = "https://gnu-octave.github.io/packages/queueing/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Quaternion package for GNU Octave, includes a quaternion class with overloaded operators";
+-    description = "Provides functions for queueing networks and Markov chains analysis";
+-    longDescription = ''
+-      The queueing package provides functions for queueing networks and Markov
+-      chains analysis. This package can be used to compute steady-state
+-      performance measures for open, closed and mixed networks with single or
+-      multiple job classes. Mean Value Analysis (MVA), convolution, and various
+-      bounding techniques are implemented. Furthermore, several transient and
+-      steady-state performance measures for Markov chains can be computed, such
+-      as state occupancy probabilities, mean time to absorption, time-averaged
+-      sojourn times and so forth. Discrete- and continuous-time Markov chains
+-      are supported.
+-    '';
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 10dc27089f4a..bc9e8259b04f 100644
+index bc9e8259b04f..7dd74447b8bc 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      quaternion = callPackage ../development/octave-modules/quaternion { };
+-      queueing = callPackage ../development/octave-modules/queueing { };
 -
-       queueing = callPackage ../development/octave-modules/queueing { };
- 
        signal = callPackage ../development/octave-modules/signal { };
+ 
+       sockets = callPackage ../development/octave-modules/sockets { };
