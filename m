@@ -1,17 +1,29 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/intune: add package options for intune-portal and microsoft-identity-broker
-Date: Thu, 09 Apr 2026 22:46:56 +0000
-Message-ID: <506208.r4085927898@nixpkgs.nixlore.dev>
-In-Reply-To: <506208@nixpkgs.nixlore.dev>
-References: <506208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.1.6 -> 8.1.8
+Date: Fri, 10 Apr 2026 00:01:06 +0000
+Message-ID: <506206.c4218672270@nixpkgs.nixlore.dev>
+In-Reply-To: <506206@nixpkgs.nixlore.dev>
+References: <506206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506208#pullrequestreview-4085927898
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506206#issuecomment-4218672270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Gliczy wants to merge this PR.
 
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
