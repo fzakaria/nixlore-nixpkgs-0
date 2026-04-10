@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: preserve meta attrs in override
-Date: Fri, 10 Apr 2026 00:27:01 +0000
-Message-ID: <508347.merged.1775780821@nixpkgs.nixlore.dev>
-In-Reply-To: <508347@nixpkgs.nixlore.dev>
-References: <508347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.6 -> 46.0.7
+Date: Fri, 10 Apr 2026 00:27:15 +0000
+Message-ID: <508326.merged.1775780835@nixpkgs.nixlore.dev>
+In-Reply-To: <508326@nixpkgs.nixlore.dev>
+References: <508326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508347
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508326
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e8cf023db96b7024abf0b081d02a81a01f43a4.
+Merged into staging as f302ef219bba772993e0fa4c0bec4d021ace4702.
