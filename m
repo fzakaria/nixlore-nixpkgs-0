@@ -1,43 +1,42 @@
 From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rgx: 0.9.0 -> 0.10.1
-Date: Fri, 10 Apr 2026 22:03:05 +0000
-Message-ID: <508768.patch.8297893f4369@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rgx: enable PCRE2 engine
+Date: Fri, 10 Apr 2026 22:03:06 +0000
+Message-ID: <508768.patch.8db80f3c63c6@nixpkgs.nixlore.dev>
 In-Reply-To: <508768@nixpkgs.nixlore.dev>
 References: <508768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508768/commits/8297893f4369cf3e0a7a5544568c2c4173c4b4fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508768/commits/8db80f3c63c6071a4d48239fb0879c27d6325789
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db29e69666ba0dec7d711fea504b6bbcac0f9e16)
+(cherry picked from commit 5de195f1878f51ba475d4f2ee2ab868a6410d354)
 ---
- pkgs/by-name/rg/rgx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/rg/rgx/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
-index f5bd66d7d370..fbb0df0aee7f 100644
+index fbb0df0aee7f..d8802bd82d9b 100644
 --- a/pkgs/by-name/rg/rgx/package.nix
 +++ b/pkgs/by-name/rg/rgx/package.nix
-@@ -6,16 +6,16 @@
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  pcre2,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rgx";
--  version = "0.9.0";
-+  version = "0.10.1";
+@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "brevity1swos";
-     repo = "rgx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-04bnNHpIRMyqvRmXDjzGpeEHgwVDSoBtyunlt03nB5Q=";
-+    hash = "sha256-H566bgnf4bNPXS7rPtOFTlqmkwoXKbB1fBmFDZQUjac=";
-   };
+   cargoHash = "sha256-hTR4eZKUOxvib5lAV/l76GZQPQ6s+Hgl3DT2kaGlaGg=";
  
--  cargoHash = "sha256-v7dO2TSCKb+E/jLYPw8Q499qFXmSnbv3/WoS+dZhyBM=";
-+  cargoHash = "sha256-hTR4eZKUOxvib5lAV/l76GZQPQ6s+Hgl3DT2kaGlaGg=";
- 
++  buildInputs = [ pcre2 ];
++
++  buildFeatures = [ "pcre2-engine" ];
++
    meta = {
      homepage = "https://github.com/brevity1swos/rgx";
+     description = "Terminal regex tester with real-time matching and multi-engine support";
