@@ -1,15 +1,28 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unittcms: init at 1.0.0-beta.27
-Date: Fri, 10 Apr 2026 14:53:48 +0000
-Message-ID: <494637.c4224645026@nixpkgs.nixlore.dev>
-In-Reply-To: <494637@nixpkgs.nixlore.dev>
-References: <494637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
+Date: Fri, 10 Apr 2026 17:58:32 +0000
+Message-ID: <494583.rc3065936147@nixpkgs.nixlore.dev>
+In-Reply-To: <494583.rc3057905517@nixpkgs.nixlore.dev>
+References: <494583@nixpkgs.nixlore.dev> <494583.rc3057905517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494637#issuecomment-4224645026
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3065936147
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separate packages is fine. If you want to update multiple packages at once, there are the combinators as used in https://github.com/NixOS/nixpkgs/blob/00d75ce73ac01e636ef537e98782f1503e9f9a3a/pkgs/tools/audio/kaldi/default.nix#L86-L89 for example.
+> diff --git a/pkgs/by-name/ce/ceph/ceph.nix b/pkgs/by-name/ce/ceph/ceph.nix
+> @@ -0,0 +1,406 @@
+> [...]
+> +  udev,
+> +  keyutils,
+> +  rdma-core,
+> +  rabbitmq-c,
+> +  libaio,
+> +  libxfs,
+> +  liburing,
+> +  zfs,
+
+I double checked this, and the only cases where ZFS is used are in the *ceph-volume* code which is independent from all of this and would most likely fall back to *PATH*, so even for existing setups removing this shouldn't break anything.
+Note that `HAVE_LIBZFS` exists but is unused even on Ceph *main*.
