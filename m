@@ -1,91 +1,101 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/59] octavePackages.dataframe: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:32 +0000
-Message-ID: <508480.patch.4ddf048b7d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/59] octavePackages.datatypes: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:33 +0000
+Message-ID: <508480.patch.18cfb3211d4e@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/4ddf048b7d146cc844c47b296d1ee7d998cbf724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/18cfb3211d4edef69684e504d531b435d68957b7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/da/dataframe/package.nix          | 22 +++++++++++++++++++
- .../octave-modules/dataframe/default.nix      | 22 -------------------
+ .../by-name/da/datatypes/package.nix          | 27 +++++++++++++++++++
+ .../octave-modules/datatypes/default.nix      | 27 -------------------
  pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 22 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/da/dataframe/package.nix
- delete mode 100644 pkgs/development/octave-modules/dataframe/default.nix
+ 3 files changed, 27 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/da/datatypes/package.nix
+ delete mode 100644 pkgs/development/octave-modules/datatypes/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/da/dataframe/package.nix b/pkgs/development/octave-modules/by-name/da/dataframe/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/da/datatypes/package.nix b/pkgs/development/octave-modules/by-name/da/datatypes/package.nix
 new file mode 100644
-index 000000000000..27481125335e
+index 000000000000..59ad7b8388b0
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/da/dataframe/package.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/octave-modules/by-name/da/datatypes/package.nix
+@@ -0,0 +1,27 @@
 +{
 +  buildOctavePackage,
 +  lib,
-+  fetchurl,
++  fetchFromGitHub,
++  nix-update-script,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "dataframe";
-+  version = "1.2.0";
++  pname = "datatypes";
++  version = "1.2.3";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "10ara084gkb7d5vxv9qv7zpj8b4mm5y06nccrdy3skw5nfbb4djx";
++  src = fetchFromGitHub {
++    owner = "pr0m1th3as";
++    repo = "datatypes";
++    tag = "release-${version}";
++    sha256 = "sha256-WyuL1xDRw4QPouJbJ8op8mh2fLOBfPLUnp4syKmyYLE=";
 +  };
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/dataframe/";
++    homepage = "https://gnu-octave.github.io/packages/datatypes/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Data manipulation toolbox similar to R data.frame";
++    description = "Extra data types for GNU Octave";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/dataframe/default.nix b/pkgs/development/octave-modules/dataframe/default.nix
+diff --git a/pkgs/development/octave-modules/datatypes/default.nix b/pkgs/development/octave-modules/datatypes/default.nix
 deleted file mode 100644
-index 27481125335e..000000000000
---- a/pkgs/development/octave-modules/dataframe/default.nix
+index 59ad7b8388b0..000000000000
+--- a/pkgs/development/octave-modules/datatypes/default.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
+@@ -1,27 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
--  fetchurl,
+-  fetchFromGitHub,
+-  nix-update-script,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "dataframe";
--  version = "1.2.0";
+-  pname = "datatypes";
+-  version = "1.2.3";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "10ara084gkb7d5vxv9qv7zpj8b4mm5y06nccrdy3skw5nfbb4djx";
+-  src = fetchFromGitHub {
+-    owner = "pr0m1th3as";
+-    repo = "datatypes";
+-    tag = "release-${version}";
+-    sha256 = "sha256-WyuL1xDRw4QPouJbJ8op8mh2fLOBfPLUnp4syKmyYLE=";
 -  };
 -
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
+-
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/dataframe/";
+-    homepage = "https://gnu-octave.github.io/packages/datatypes/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Data manipulation toolbox similar to R data.frame";
+-    description = "Extra data types for GNU Octave";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 25580e4e6e81..5df6cc306bda 100644
+index 5df6cc306bda..7b0538d2060f 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -65,8 +65,6 @@ makeScope newScope (
          writeRequiredOctavePackagesHook
          ;
  
--      dataframe = callPackage ../development/octave-modules/dataframe { };
+-      datatypes = callPackage ../development/octave-modules/datatypes { };
 -
-       datatypes = callPackage ../development/octave-modules/datatypes { };
- 
        dicom = callPackage ../development/octave-modules/dicom { };
+ 
+       divand = callPackage ../development/octave-modules/divand { };
