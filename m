@@ -1,31 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zinit: refactor to allow darwin builds
-Date: Fri, 10 Apr 2026 16:39:08 +0000
-Message-ID: <505658.rc3065574149@nixpkgs.nixlore.dev>
-In-Reply-To: <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
-References: <505658@nixpkgs.nixlore.dev> <505658.patch.2506b044feed@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 16:57:12 +0000
+Message-ID: <505658.c4225386899@nixpkgs.nixlore.dev>
+In-Reply-To: <505658@nixpkgs.nixlore.dev>
+References: <505658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#discussion_r3065574149
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505658#issuecomment-4225386899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
-> @@ -20,19 +20,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->      runHook preInstall
->  
->      # Source files
->      mkdir -p $out/share/zinit
-> -    install -m0644 zinit{,-side,-install,-autoload}.zsh _zinit $out/share/zinit
-> +    install -m0644 zinit{,-side,-install,-autoload,-additional}.zsh _zinit $out/share/zinit
->      install -m0755 share/git-process-output.zsh $out/share/zinit
-> +    install -m0644 share/rpm2cpio.zsh $out/share/zinit
+@Moraxyc wants to merge this PR.
 
-```suggestion
-    install -m0444 zinit{,-side,-install,-autoload,-additional}.zsh _zinit $out/share/zinit
-    install -m0555 share/git-process-output.zsh $out/share/zinit
-    install -m0444 share/rpm2cpio.zsh $out/share/zinit
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
