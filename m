@@ -1,27 +1,17 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: Prepare late-stage packages for cross-compilation
-Date: Fri, 10 Apr 2026 16:47:06 +0000
-Message-ID: <507836.rc3065611698@nixpkgs.nixlore.dev>
-In-Reply-To: <507836.rc3065363530@nixpkgs.nixlore.dev>
-References: <507836@nixpkgs.nixlore.dev> <507836.rc3065363530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-allauth: 65.15.0 -> 65.15.1
+Date: Fri, 10 Apr 2026 16:48:19 +0000
+Message-ID: <507973.r4091200301@nixpkgs.nixlore.dev>
+In-Reply-To: <507973@nixpkgs.nixlore.dev>
+References: <507973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507836#discussion_r3065611698
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507973#pullrequestreview-4091200301
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh b/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh
-> @@ -0,0 +1,57 @@
-> [...]
-> +# very hacky
-> +extraRpath=""
-> +prev=""
-> +for param in "$@"; do
-> +  case "$prev" in
-> +    -L | -B)
-> +      case "$param" in
-> +        /nix/store/*)
+Approved.
 
-Whoops, fixed!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
