@@ -1,48 +1,34 @@
-From: "j10ccc" <j10ccc@users.noreply.github.com>
+From: "j10c" <blyb1739@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sonoscli: init at 0.1.0
-Date: Fri, 10 Apr 2026 15:38:53 +0000
-Message-ID: <508651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add j10ccc
+Date: Fri, 10 Apr 2026 15:38:54 +0000
+Message-ID: <508651.patch.ec899328090f@nixpkgs.nixlore.dev>
+In-Reply-To: <508651@nixpkgs.nixlore.dev>
+References: <508651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508651/commits/ec899328090f0b5e32345daca33983b70303e620
 X-GitHub-Login: j10ccc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `sonoscli` ([steipete/sonoscli](https://github.com/steipete/sonoscli)), a Go CLI tool for controlling Sonos speakers from the terminal over LAN using UPnP/SOAP.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508651
-base-commit: ec9a189b46ab91b00e19c8e4abe55d6af792e43d
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1c3f745e0065..b4df231620b7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11787,6 +11787,11 @@
+     github = "j0xaf";
+     githubId = 932697;
+   };
++  j10ccc = {
++    name = "popWheat";
++    github = "j10ccc";
++    githubId = 49830650;
++  };
+   j1nxie = {
+     email = "rylie@rylie.moe";
+     name = "Nguyen Pham Quoc An";
