@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.36.0 -> 0.37.0
-Date: Fri, 10 Apr 2026 08:39:20 +0000
-Message-ID: <508270.c4222281063@nixpkgs.nixlore.dev>
-In-Reply-To: <508270@nixpkgs.nixlore.dev>
-References: <508270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild-ng: use typed CLI arguments
+Date: Fri, 10 Apr 2026 08:40:42 +0000
+Message-ID: <508503.rc3063130987@nixpkgs.nixlore.dev>
+In-Reply-To: <508503.rc3063061744@nixpkgs.nixlore.dev>
+References: <508503@nixpkgs.nixlore.dev> <508503.rc3063061744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508270#issuecomment-4222281063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508503#discussion_r3063130987
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ljxfstorm wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+> @@ -196,6 +196,46 @@ def from_parsed_args_groups(cls, args_groups: dict[str, Namespace]) -> Self:
+>          )
+>  
+>  
+> +@dataclass
+> +class NixOsRebuildArgs:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
+> Maybe we could add a normalize_args() method and perform those operations there, but on local variables, and return a new instance, thus allowing it to be frozen.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yes, this looks like a good idea to me. It is a long term plan of mine to remove most logic from `main()` (this is why I recently introduced the `services.py`). It should be mostly about running the code, not actually doing logic.
