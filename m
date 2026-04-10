@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haoxianhan" <haoxianhan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawriter: 5.3.0 -> 5.3.1
-Date: Fri, 10 Apr 2026 07:46:30 +0000
-Message-ID: <508554.patch.76e56346b317@nixpkgs.nixlore.dev>
-In-Reply-To: <508554@nixpkgs.nixlore.dev>
-References: <508554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cc-switch: init at 5.3.0
+Date: Fri, 10 Apr 2026 07:48:17 +0000
+Message-ID: <508555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508554/commits/76e56346b3177062fd6dfd0cafb8c4032cf2944f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508555
+X-GitHub-Login: haoxianhan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mediawriter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+cc-switch is a CLI manager for Claude Code, Codex, Gemini, OpenCode, and OpenClaw.
 
-diff --git a/pkgs/by-name/me/mediawriter/package.nix b/pkgs/by-name/me/mediawriter/package.nix
-index 206646af2c09..83bf8aae2e98 100644
---- a/pkgs/by-name/me/mediawriter/package.nix
-+++ b/pkgs/by-name/me/mediawriter/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mediawriter";
--  version = "5.3.0";
-+  version = "5.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "FedoraQt";
-     repo = "MediaWriter";
-     tag = finalAttrs.version;
--    hash = "sha256-oicnUxyo+5nuDh7A3oL9Pgrm69Lv7CWeNaJdMfuESu8=";
-+    hash = "sha256-INq07MdWLq5qwBNWrrBRmtIpxsmnHcqPEUyRkIl3Qa4=";
-   };
- 
-   nativeBuildInputs = [
+The package builds from the upstream `v5.3.0` tag with `rustPlatform.buildRustPackage`, using `cargoRoot = "src-tauri"` and the upstream `src-tauri/Cargo.lock`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508555
+base-commit: 51453b04e2c1faaab4e3dc95fb5c015040f42f3e
