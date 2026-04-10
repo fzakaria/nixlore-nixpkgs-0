@@ -1,15 +1,27 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gts: fix Darwin build by setting -std=gnu17.
-Date: Fri, 10 Apr 2026 15:25:06 +0000
-Message-ID: <508619.c4224823020@nixpkgs.nixlore.dev>
-In-Reply-To: <508619@nixpkgs.nixlore.dev>
-References: <508619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] giff: init at 1.2.0
+Date: Fri, 10 Apr 2026 15:26:33 +0000
+Message-ID: <508644.c4224831063@nixpkgs.nixlore.dev>
+In-Reply-To: <508644@nixpkgs.nixlore.dev>
+References: <508644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508619#issuecomment-4224823020
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508644#issuecomment-4224831063
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh. No, conditionalising the attr doesn't even help with rebuilds, as `NIX_CFLAGS_COMPILE` wasn't being set before, so without conditionalising the whole attrset (yuck) it'll just have to eat the rebuilds. Oh well.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508644`
+Commit: `360eba2432facbef26fdc6e350cc68317cd8e483`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- giff
