@@ -1,34 +1,29 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildUBOOT: allow overriding defconfig with extraConfig
-Date: Fri, 10 Apr 2026 15:55:31 +0000
-Message-ID: <508662.patch.6b9aa88d0788@nixpkgs.nixlore.dev>
-In-Reply-To: <508662@nixpkgs.nixlore.dev>
-References: <508662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undock: 0.11.0 -> 0.12.0
+Date: Fri, 10 Apr 2026 15:57:18 +0000
+Message-ID: <508562.c4225044709@nixpkgs.nixlore.dev>
+In-Reply-To: <508562@nixpkgs.nixlore.dev>
+References: <508562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508662/commits/6b9aa88d07882069ca345ef970b3e12b43dc426d
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508562#issuecomment-4225044709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nolith wants to merge this PR.
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 00d3e68107a3..8e9fea5fd20c 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -118,9 +118,9 @@ let
-         configurePhase = ''
-           runHook preConfigure
- 
--          make -j$NIX_BUILD_CORES ${defconfig}
-+          printf "%s" "$extraConfig" >> configs/${defconfig}
- 
--          printf "%s" "$extraConfig" >> .config
-+          make -j$NIX_BUILD_CORES ${defconfig}
- 
-           runHook postConfigure
-         '';
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nolith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nolith is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
