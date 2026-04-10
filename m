@@ -1,55 +1,46 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] darwin.libresolv: migrate to use darwin.sourceRelease
-Date: Fri, 10 Apr 2026 00:12:53 +0000
-Message-ID: <508474.patch.d284d13f1cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] darwin.network_cmds: migrate to use darwin.sourceRelease
+Date: Fri, 10 Apr 2026 00:12:54 +0000
+Message-ID: <508474.patch.b117fd0320dd@nixpkgs.nixlore.dev>
 In-Reply-To: <508474@nixpkgs.nixlore.dev>
 References: <508474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/d284d13f1cc6766d246c1cc19cf7bbb97e9ea36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474/commits/b117fd0320ddf2719966cad3b75d409bfc71cf77
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/by-name/li/libresolv/package.nix   | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ .../darwin/by-name/ne/network_cmds/package.nix       | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix b/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix
-index 56c38bcece53..1ff3f3b70474 100644
---- a/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/li/libresolv/package.nix
-@@ -1,19 +1,25 @@
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
+index ec9d4c32ca1f..fcc585842573 100644
+--- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
+@@ -1,7 +1,5 @@
  {
-   lib,
--  apple-sdk,
+-  lib,
+-  apple-sdk_15,
+-  fetchurl,
 +  fetchFromGitHub,
-   mkAppleDerivation,
-+  sourceRelease,
-   stdenvNoCC,
+   libpcap,
+   libresolv,
+   libutil,
+@@ -13,7 +11,13 @@
  }:
  
  let
--  configd = apple-sdk.sourceRelease "configd";
--  dyld = apple-sdk.sourceRelease "dyld";
--  Libinfo = apple-sdk.sourceRelease "Libinfo";
--  Libnotify = apple-sdk.sourceRelease "Libnotify";
--  xnu = apple-sdk.sourceRelease "xnu";
-+  configd = sourceRelease "configd";
+-  xnu = apple-sdk_15.sourceRelease "xnu";
 +  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
-+  dyld = fetchFromGitHub {
++  xnu = fetchFromGitHub {
 +    owner = "apple-oss-distributions";
-+    repo = "dyld";
-+    rev = "dyld-1160.6";
-+    hash = "sha256-6P/Da6xP19vmaCROoYv9pl7DaW3/U+qZBJT8PD33bn0=";
++    repo = "xnu";
++    rev = "xnu-11417.121.6";
++    hash = "sha256-o4tCuCAIgAYg/Li3wTs12mVWr5C/4vbwu1zi+kJ9d6w=";
 +  };
-+  Libinfo = sourceRelease "Libinfo";
-+  Libnotify = sourceRelease "Libnotify";
- 
-   # `arpa/nameser_compat.h` is included in the Libc source release instead of libresolv.
--  Libc = apple-sdk.sourceRelease "Libc";
-+  Libc = sourceRelease "Libc";
  
    privateHeaders = stdenvNoCC.mkDerivation {
-     name = "libresolv-deps-private-headers";
+     name = "network_cmds-deps-private-headers";
