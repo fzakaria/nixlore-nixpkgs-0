@@ -1,29 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: 0.9.3 -> 0.10.0
-Date: Fri, 10 Apr 2026 15:06:16 +0000
-Message-ID: <508626.c4224717096@nixpkgs.nixlore.dev>
-In-Reply-To: <508626@nixpkgs.nixlore.dev>
-References: <508626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] timr-tui: 1.6.1 -> 1.8.0
+Date: Fri, 10 Apr 2026 15:08:05 +0000
+Message-ID: <508611.rc3065106452@nixpkgs.nixlore.dev>
+In-Reply-To: <508611.patch.df175d75df30@nixpkgs.nixlore.dev>
+References: <508611@nixpkgs.nixlore.dev> <508611.patch.df175d75df30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508626#issuecomment-4224717096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508611#discussion_r3065106452
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/by-name/ti/timr-tui/package.nix b/pkgs/by-name/ti/timr-tui/package.nix
+> @@ -60,7 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      changelog = "https://github.com/sectore/timr-tui/releases/tag/v${finalAttrs.version}";
+>      license = lib.licenses.mit;
+>      mainProgram = "timr-tui";
+> -    maintainers = [ lib.maintainers.flokkq ];
+> +    maintainers = with lib.maintainers; [
+> +      flokkq
+> +      sectore
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+1. better separate the update from adopting the package
+2. the maintainer entry commit must precede the adoption one
