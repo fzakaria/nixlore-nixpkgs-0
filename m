@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glances: 4.5.2 -> 4.5.3.2
-Date: Fri, 10 Apr 2026 02:46:22 +0000
-Message-ID: <508504.patch.2eae3662d66c@nixpkgs.nixlore.dev>
-In-Reply-To: <508504@nixpkgs.nixlore.dev>
-References: <508504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.12.2 -> 3.12.4
+Date: Fri, 10 Apr 2026 02:47:23 +0000
+Message-ID: <508206.c4219717111@nixpkgs.nixlore.dev>
+In-Reply-To: <508206@nixpkgs.nixlore.dev>
+References: <508206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508504/commits/2eae3662d66cc2fabd9333efc863b492f2e90ed6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508206#issuecomment-4219717111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glances/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
-index c5929080386a..82dacd9c4d04 100644
---- a/pkgs/by-name/gl/glances/package.nix
-+++ b/pkgs/by-name/gl/glances/package.nix
-@@ -11,7 +11,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "glances";
--  version = "4.5.2";
-+  version = "4.5.3.2";
-   pyproject = true;
- 
-   disabled = python3Packages.isPyPy;
-@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "nicolargo";
-     repo = "glances";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o/q/zW7lRKQg+u4XblwNIswCVIroMdeUaPTNkN8QKwo=";
-+    hash = "sha256-QMKi37+uuRkZxK1qcRIUDAElLU7njjGYUoSecBdbCO0=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
