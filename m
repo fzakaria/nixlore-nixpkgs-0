@@ -1,15 +1,15 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.159.2 -> 0.160.1
-Date: Fri, 10 Apr 2026 08:04:19 +0000
-Message-ID: <508469.c4222104613@nixpkgs.nixlore.dev>
-In-Reply-To: <508469@nixpkgs.nixlore.dev>
-References: <508469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: 0.2.2 -> 0.2.3
+Date: Fri, 10 Apr 2026 08:05:48 +0000
+Message-ID: <508518.merged.1775808348@nixpkgs.nixlore.dev>
+In-Reply-To: <508518@nixpkgs.nixlore.dev>
+References: <508518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508469#issuecomment-4222104613
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, please ignore @MiniHarinn looks like merge bot eventually came through lol, must of gotten a new update because it's commented differently and was a bit slower than usual.
+Merged into master as 6759341a285cdb6eefdd91069241f0a0b457254c.
