@@ -1,20 +1,29 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
-Date: Fri, 10 Apr 2026 20:33:27 +0000
-Message-ID: <508606.r4092343677@nixpkgs.nixlore.dev>
-In-Reply-To: <508606@nixpkgs.nixlore.dev>
-References: <508606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] necesse-server: 1.1.1-21292486 -> 1.2.0-22728942
+Date: Fri, 10 Apr 2026 20:34:11 +0000
+Message-ID: <508747.c4226579647@nixpkgs.nixlore.dev>
+In-Reply-To: <508747@nixpkgs.nixlore.dev>
+References: <508747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508606#pullrequestreview-4092343677
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508747#issuecomment-4226579647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@n0rc wants to merge this PR.
 
-I can't test it on darwin, but it seems to be fine.
-The linux version works like before.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: n0rc is a maintainer of all touched packages.
 
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
