@@ -1,19 +1,17 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ankiAddons.anki-contanki: init at 1.0
-Date: Fri, 10 Apr 2026 18:55:39 +0000
-Message-ID: <507286.c4226059589@nixpkgs.nixlore.dev>
-In-Reply-To: <507286@nixpkgs.nixlore.dev>
-References: <507286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: 2024-09-23 -> 2024-09-23-unstable-2026-03-20
+Date: Fri, 10 Apr 2026 19:33:59 +0000
+Message-ID: <507234.c4226285732@nixpkgs.nixlore.dev>
+In-Reply-To: <507234@nixpkgs.nixlore.dev>
+References: <507234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507286#issuecomment-4226059589
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507234#issuecomment-4226285732
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JuneStepp I patched `builtins.open` and `io.open` to handle writes in the user_files directory similar to `config.json`, and no longer made anki-contanki write to disk.
-> 
-> I briefly tested it on my machine without any problems, but I'm not sure if there are larger ramifications from patching `builtins.open` and `io.open`
+Could you also adjust the `passthru.updateScript`? r-ryantm would submit a downgrade back to the latest stable version if we merged this as-is. You can test the update script locally by running `nix-shell maintainers/scripts/update.nix --argstr package foxotron`.
 
-I appreciate the cleverness of this solution, but I think it's better to keep things simple where possible. What's done currently with `config.json` is simple and predictable enough, because it is a single API function with a single use case. With `user_files`, a given add-on could be using it for anything and interacting with it in any way. What I meant with my suggestion is that this add-on could be patched, since it uses `user_files` in a similar way to how `config.json` is used.
+Edit: And please retitle the commit to `foxotron: 2024-09-23 -> 2024-09-23-unstable-2026-03-20`.
