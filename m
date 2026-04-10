@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rendercv: 2.7 -> 2.8
-Date: Fri, 10 Apr 2026 20:59:41 +0000
-Message-ID: <508359.merged.1775854781@nixpkgs.nixlore.dev>
-In-Reply-To: <508359@nixpkgs.nixlore.dev>
-References: <508359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.33.1 -> 0.34.1
+Date: Fri, 10 Apr 2026 21:01:07 +0000
+Message-ID: <508413.merged.1775854867@nixpkgs.nixlore.dev>
+In-Reply-To: <508413@nixpkgs.nixlore.dev>
+References: <508413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508413
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf83f94ce20421764d6f5ca44c3f87961e3512f.
+Merged into master as f31090d000b06a4a5d456a369273dcfc7f9e4602.
