@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.92 -> 2.1.97
-Date: Fri, 10 Apr 2026 16:16:16 +0000
-Message-ID: <507800.merged.1775837776@nixpkgs.nixlore.dev>
-In-Reply-To: <507800@nixpkgs.nixlore.dev>
-References: <507800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 149.0-1 -> 149.0.2-2
+Date: Fri, 10 Apr 2026 16:19:44 +0000
+Message-ID: <507802.r4091030514@nixpkgs.nixlore.dev>
+In-Reply-To: <507802@nixpkgs.nixlore.dev>
+References: <507802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507800
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507802#pullrequestreview-4091030514
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62747fefe1288b26f9cb8d490a9b83b763c46609.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
