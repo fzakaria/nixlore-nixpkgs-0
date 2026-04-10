@@ -1,31 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-gemm: init at 2.1.1.post3
-Date: Fri, 10 Apr 2026 15:41:26 +0000
-Message-ID: <508313.c4224925340@nixpkgs.nixlore.dev>
-In-Reply-To: <508313@nixpkgs.nixlore.dev>
-References: <508313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multi-gitter: init at 0.63.0
+Date: Fri, 10 Apr 2026 15:42:37 +0000
+Message-ID: <508523.rc3065285938@nixpkgs.nixlore.dev>
+In-Reply-To: <508523.patch.9a8a7f7bf78b@nixpkgs.nixlore.dev>
+References: <508523@nixpkgs.nixlore.dev> <508523.patch.9a8a7f7bf78b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508313#issuecomment-4224925340
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508523#discussion_r3065285938
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mu/multi-gitter/package.nix b/pkgs/by-name/mu/multi-gitter/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    repo = "multi-gitter";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Uwq6xHOb8LvWdbkxbOVxE6O6o89O+ZGLgGeDFhj2/2s=";
+> +  };
+> +
+> +  vendorHash = "sha256-1D8OUCxp6ATmomWHbrtAk+pA18GOGytN6voS/ywk6Ak=";
+> +
+> +  excludedPackages = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508313 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `8784c258a4ea5489b5b0703e3f4a43512305ea73`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python313Packages.deep-gemm
-- python313Packages.deep-gemm.dist
-- python314Packages.deep-gemm
-- python314Packages.deep-gemm.dist
+an elaborative comment would be nice to have, like
+```suggestion
+  # these compile into maintenance-only executables
+  excludedPackages = [
+```
+(not a native English speaker, don't know a better wording)
