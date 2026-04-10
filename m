@@ -1,15 +1,42 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] papra: 26.2.2 -> 26.4.0; misc.
-Date: Fri, 10 Apr 2026 06:58:31 +0000
-Message-ID: <507696.c4221795405@nixpkgs.nixlore.dev>
-In-Reply-To: <507696@nixpkgs.nixlore.dev>
-References: <507696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-lxml: 2026.01.01 -> 2026.02.16, add dependency
+Date: Fri, 10 Apr 2026 07:40:37 +0000
+Message-ID: <507572.c4221993296@nixpkgs.nixlore.dev>
+In-Reply-To: <507572@nixpkgs.nixlore.dev>
+References: <507572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507696#issuecomment-4221795405
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#issuecomment-4221993296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR also solves https://github.com/NixOS/nixpkgs/issues/507933, https://github.com/NixOS/nixpkgs/issues/507901 and https://github.com/NixOS/nixpkgs/issues/507897
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507572`
+Commit: `a4803980a8abcafc69ca5389f287d462ac87e885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python313Packages.docx2python
+- python313Packages.docx2python.dist
+- python313Packages.pytest-revealtype-injector
+- python313Packages.pytest-revealtype-injector.dist
+- python313Packages.types-lxml
+- python313Packages.types-lxml.dist
+- python314Packages.docx2python
+- python314Packages.docx2python.dist
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
+- python314Packages.pytest-revealtype-injector
+- python314Packages.pytest-revealtype-injector.dist
+- python314Packages.types-lxml
+- python314Packages.types-lxml.dist
