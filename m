@@ -1,15 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0-rolling-2026-02-28_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-04-15?=
-Date: Fri, 10 Apr 2026 14:55:38 +0000
-Message-ID: <505671.c4224655839@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 15:03:32 +0000
+Message-ID: <505671.c4224701785@nixpkgs.nixlore.dev>
 In-Reply-To: <505671@nixpkgs.nixlore.dev>
 References: <505671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505671#issuecomment-4224655839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505671#issuecomment-4224701785
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why should it be squashed? These are different versions (days) that could have been merged at any time had the review come more timely? I kept up my maintainer job by pushing them within 24 hours.
+I just added the JSON library to the wrapper that happening to all scripts since it seemed like things would possibly get more confusing to have an if branching statement in there. I’m not sure if this is too wide of a net.
