@@ -1,22 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: default `useEmbeddedBitmaps` to `true` on 26.05
-Date: Wed, 08 Apr 2026 20:40:42 +0000
-Message-ID: <454989.r4078114728@nixpkgs.nixlore.dev>
-In-Reply-To: <454989@nixpkgs.nixlore.dev>
-References: <454989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
+Date: Fri, 10 Apr 2026 04:41:07 +0000
+Message-ID: <454832.rc3062072873@nixpkgs.nixlore.dev>
+In-Reply-To: <454832.rc3040280769@nixpkgs.nixlore.dev>
+References: <454832@nixpkgs.nixlore.dev> <454832.rc3040280769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454989#pullrequestreview-4078114728
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#discussion_r3062072873
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 80 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 3ede32d1510c4563788ca28b87e23cedf292997a b1865fc10f020b237a0b381991e5a18897048c95
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/ts/tsduck/package.nix b/pkgs/by-name/ts/tsduck/package.nix
+> @@ -69,8 +70,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  # remove tests which break the sandbox
+> -  patches = [ ./tests.patch ];
+> +  # Prevent promoted compiler warnings from breaking the build,
+> +  # when the compiler introduces new warnings.
+> +  # We are packaging release tags, not building and debugging:
+> +  # if the maintainer has chosen to release it, our job is just to build it.
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+
+fair point, respinning
