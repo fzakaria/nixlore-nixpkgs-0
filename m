@@ -1,52 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.scanpy: 1.12.0 -> 1.12.1
-Date: Fri, 10 Apr 2026 16:20:27 +0000
-Message-ID: <508669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.umap-learn: 0.5.11 -> 0.5.12
+Date: Fri, 10 Apr 2026 16:20:28 +0000
+Message-ID: <508669.patch.161e0b9803a7@nixpkgs.nixlore.dev>
+In-Reply-To: <508669@nixpkgs.nixlore.dev>
+References: <508669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508669/commits/161e0b9803a7220a6e4e0918c4c8dbf9daafc60b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/lmcinnes/umap/compare/release-0.5.11...release-0.5.12
 
-## Things done
-
-Diff: https://github.com/scverse/scanpy/compare/1.12.0...1.12.1
-Changelog: https://github.com/scverse/scanpy/releases/tag/1.12.1
-
-cc @bcdarwin
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/lmcinnes/umap/releases/tag/release-release-0.5.12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508669
-base-commit: 69ca7f72a6a70a10c20fa6a6ee6be9df22f37824
+ .../python-modules/umap-learn/default.nix        | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index b6b16b5b5d42..239bcc3b898c 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -32,16 +32,16 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "umap-learn";
+-  version = "0.5.11";
++  version = "0.5.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lmcinnes";
+     repo = "umap";
+-    tag = "release-${version}";
+-    hash = "sha256-V63W9ax7iOq5+oZFRWaQbAws942JBeufnQ3IF4rcgko=";
++    tag = "release-${finalAttrs.version}";
++    hash = "sha256-NORv3wJliKfft/+kMNKL133PKPN88Pt23yqbT1LjUKE=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     tqdm
+   ];
+ 
+-  optional-dependencies = rec {
++  optional-dependencies = {
+     plot = [
+       bokeh
+       colorcet
+@@ -77,8 +77,6 @@ buildPythonPackage rec {
+       # Not packaged.
+       #tbb
+     ];
+-
+-    all = plot ++ parametric_umap ++ tbb;
+   };
+ 
+   nativeCheckInputs = [
+@@ -104,8 +102,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Uniform Manifold Approximation and Projection";
+     homepage = "https://github.com/lmcinnes/umap";
+-    changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${src.tag}";
++    changelog = "https://github.com/lmcinnes/umap/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
