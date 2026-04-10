@@ -1,47 +1,27 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaphor: fix build
-Date: Fri, 10 Apr 2026 05:12:24 +0000
-Message-ID: <508526.c4220845643@nixpkgs.nixlore.dev>
-In-Reply-To: <508526@nixpkgs.nixlore.dev>
-References: <508526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "maintainers: init kaynetik"
+Date: Fri, 10 Apr 2026 05:15:40 +0000
+Message-ID: <508528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508526#issuecomment-4220845643
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Reverts NixOS/nixpkgs#505665
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+(**edit**: To clarify, I am not against kaynetik from being added as maintainer for any of these packages. This is only a matter of whether the *method* in #505665 was proper.)
 
-Command: `nixpkgs-review pr 508526`
-Commit: [`a455db628e467d5fd2c467ef0858ef141844ef31`](https://github.com/NixOS/nixpkgs/commit/a455db628e467d5fd2c467ef0858ef141844ef31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a455db628e467d5fd2c467ef0858ef141844ef31..pull/508526/head))
-Merge: [`851f6d8184139abb1018e1c43f89fed057f665d9`](https://github.com/NixOS/nixpkgs/commit/851f6d8184139abb1018e1c43f89fed057f665d9)
+I was notified of this PR that was merged about a week ago. I believe this was merged without proper consideration from existing maintainers,  affects many important packages, and adds someone who is fairly new to the ecosystem.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24227310084
+Notably, adding someone to `meta.maintainers` is not risk-free: It allows use of the merge bot for anything under `pkgs/by-name` to merge r-ryantm auto updates. I don't think anything @kaynetik has specifically done anything wrong, but they have shown a pretty alarming haphazardness for some recent actions (requesting committership extremely early, and self-adding as maintainer for 19 packages without, I believe, fully understanding the consequences) that's exactly the kind of thing you should not do with nixpkgs-merge-bot.
 
----
-### `x86_64-linux`
+I appreciate your well-intention to help. Even if you're not listed under `meta.maintainers` you can still send package update PRs and test any PRs you come across.
 
-  :white_check_mark: 2 packages built:
-
-- gaphor
-- gaphor.dist
+With regards to whether to revert or not, I would appreciate if existing maintainers of these packages could chime in about your thoughts.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gaphor
-- gaphor.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/508528
+base-commit: 822bb2a0c5e163f93784a41d62414cea365d6dc4
