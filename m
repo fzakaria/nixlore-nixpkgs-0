@@ -1,107 +1,111 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/59] octavePackages.signal: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:10 +0000
-Message-ID: <508480.patch.eae6acfa8485@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/59] octavePackages.sockets: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:11 +0000
+Message-ID: <508480.patch.f8e731971310@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/eae6acfa84855bd0875bee907482c64488effa14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/f8e731971310f55415cfdaf11db31ad16ca5358c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/si/signal/package.nix             | 30 +++++++++++++++++++
- .../octave-modules/signal/default.nix         | 30 -------------------
+ .../by-name/so/sockets/package.nix            | 32 +++++++++++++++++++
+ .../octave-modules/sockets/default.nix        | 32 -------------------
  pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 30 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/si/signal/package.nix
- delete mode 100644 pkgs/development/octave-modules/signal/default.nix
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/so/sockets/package.nix
+ delete mode 100644 pkgs/development/octave-modules/sockets/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/si/signal/package.nix b/pkgs/development/octave-modules/by-name/si/signal/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/so/sockets/package.nix b/pkgs/development/octave-modules/by-name/so/sockets/package.nix
 new file mode 100644
-index 000000000000..296278341448
+index 000000000000..e9032bfebaa8
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/si/signal/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/octave-modules/by-name/so/sockets/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  buildOctavePackage,
 +  lib,
 +  fetchFromGitHub,
-+  control,
 +  nix-update-script,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "signal";
-+  version = "1.4.7";
++  pname = "sockets";
++  version = "1.5.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "gnu-octave";
-+    repo = "octave-signal";
-+    tag = "${version}";
-+    sha256 = "sha256-4E57x2hweO1TfpjBRRvsyQA/o83XJLrRKa5vqUA0t3s=";
++    repo = "octave-sockets";
++    tag = "release-${version}";
++    sha256 = "sha256-l5W/mLYVcTRYKLCzM8MQW7nad+Gq0fy2XKQmdH8GG/Y=";
 +  };
 +
-+  requiredOctavePackages = [
-+    control
-+  ];
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "release-(.*)"
++    ];
++  };
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/signal/";
++    homepage = "https://gnu-octave.github.io/packages/sockets/";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Signal processing tools, including filtering, windowing and display functions";
++    description = "Socket functions for networking from within octave";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/signal/default.nix b/pkgs/development/octave-modules/signal/default.nix
+diff --git a/pkgs/development/octave-modules/sockets/default.nix b/pkgs/development/octave-modules/sockets/default.nix
 deleted file mode 100644
-index 296278341448..000000000000
---- a/pkgs/development/octave-modules/signal/default.nix
+index e9032bfebaa8..000000000000
+--- a/pkgs/development/octave-modules/sockets/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
 -  fetchFromGitHub,
--  control,
 -  nix-update-script,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "signal";
--  version = "1.4.7";
+-  pname = "sockets";
+-  version = "1.5.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "gnu-octave";
--    repo = "octave-signal";
--    tag = "${version}";
--    sha256 = "sha256-4E57x2hweO1TfpjBRRvsyQA/o83XJLrRKa5vqUA0t3s=";
+-    repo = "octave-sockets";
+-    tag = "release-${version}";
+-    sha256 = "sha256-l5W/mLYVcTRYKLCzM8MQW7nad+Gq0fy2XKQmdH8GG/Y=";
 -  };
 -
--  requiredOctavePackages = [
--    control
--  ];
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "release-(.*)"
+-    ];
+-  };
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/signal/";
+-    homepage = "https://gnu-octave.github.io/packages/sockets/";
 -    license = lib.licenses.gpl3Plus;
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Signal processing tools, including filtering, windowing and display functions";
+-    description = "Socket functions for networking from within octave";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 7dd74447b8bc..e26d54c6db5f 100644
+index e26d54c6db5f..8ab0d069ecb7 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      signal = callPackage ../development/octave-modules/signal { };
+-      sockets = callPackage ../development/octave-modules/sockets { };
 -
-       sockets = callPackage ../development/octave-modules/sockets { };
- 
        stk = callPackage ../development/octave-modules/stk { };
+ 
+       splines = callPackage ../development/octave-modules/splines { };
