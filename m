@@ -1,53 +1,22 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.88.138 -> 1.89.132
-Date: Fri, 10 Apr 2026 05:46:52 +0000
-Message-ID: <508534.patch.4500bb9af89e@nixpkgs.nixlore.dev>
-In-Reply-To: <508534@nixpkgs.nixlore.dev>
-References: <508534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainers: init kaynetik"
+Date: Fri, 10 Apr 2026 05:47:20 +0000
+Message-ID: <508528.c4221156587@nixpkgs.nixlore.dev>
+In-Reply-To: <508528@nixpkgs.nixlore.dev>
+References: <508528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508534/commits/4500bb9af89e195e432921f5ca317cbeed91b140
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528#issuecomment-4221156587
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.app/t/release-channel-1-89-132-notes-pending/651572
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> requesting committership extremely early
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index f211c2d245d1..ef7912e2e08e 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.88.138";
-+  version = "1.89.132";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-8qsWJeHsSPukHbsYIssELvr5Sq6TIxnDzXak/eQrwYk=";
-+      hash = "sha256-mYY8eyMWcwx6RuMNP5ucf6xd1NXfYO4nqXEkiTUtX0o=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-Z1cXDihjzrVTj9XsG9ral8NMZSdPqL4q8VIZ2Ee05Qc=";
-+      hash = "sha256-/SmzRSgmXM567D1YQdD/IfDaIe3RPLtgJMYvcOCwvZo=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-yDBGo/J2b5iu9e4NvXN3EgYEDYaMq1V9MVb9xeGHpHo=";
-+      hash = "sha256-3f29ehqJNQjYJ+vh15ZI2UJEB1VdBfLL3VWv8CRasCw=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-RzLlDoyqPdL51aDD4/3r+f8sO4Tz8Osso50fsFR3iBc=";
-+      hash = "sha256-KIod2FbWck1OUATr/vKK+vgwIih3Lha48MAdt5qNIAk=";
-     };
-   };
- 
+Well, that lesson was learned the hard way. And haphazardness-wise, I had zero ill intention. Only a will to chime in and help maintain the project I love. @dramforever 
+
+> Even if you're not listed under meta.maintainers you can still send package update PRs and test any PRs you come across.
+
+What drove me to be too eager with committership was the fact that some of the packages were painfully slow to be updated, and drifted quite a bit from the upstream.
+Hence, from my point of view, joining as a maintainer was the next best thing that could bring up the pace, and help distribute the review load.
