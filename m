@@ -1,101 +1,111 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/59] octavePackages.ocl: migrate to by-name
-Date: Fri, 10 Apr 2026 00:41:02 +0000
-Message-ID: <508480.patch.1ff09589b176@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/59] octavePackages.octclip: migrate to by-name
+Date: Fri, 10 Apr 2026 00:41:03 +0000
+Message-ID: <508480.patch.51f6365d2325@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/1ff09589b1763e1089159af5476baf8d9e11253a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/51f6365d232593967cd99e68967f1fd257458345
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octave-modules/by-name/oc/ocl/package.nix | 27 +++++++++++++++++++
- .../octave-modules/ocl/default.nix            | 27 -------------------
+ .../by-name/oc/octclip/package.nix            | 32 +++++++++++++++++++
+ .../octave-modules/octclip/default.nix        | 32 -------------------
  pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 27 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/oc/ocl/package.nix
- delete mode 100644 pkgs/development/octave-modules/ocl/default.nix
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/oc/octclip/package.nix
+ delete mode 100644 pkgs/development/octave-modules/octclip/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/oc/ocl/package.nix b/pkgs/development/octave-modules/by-name/oc/ocl/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/oc/octclip/package.nix b/pkgs/development/octave-modules/by-name/oc/octclip/package.nix
 new file mode 100644
-index 000000000000..ae616ed23879
+index 000000000000..1b7f2b00e3ac
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/oc/ocl/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/octave-modules/by-name/oc/octclip/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  buildOctavePackage,
 +  lib,
-+  fetchurl,
++  fetchFromBitbucket,
 +}:
 +
 +buildOctavePackage rec {
-+  pname = "ocl";
-+  version = "1.2.4";
++  pname = "octclip";
++  version = "2.0.3";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-ymahtzdCX4D3rBMThUmhWOY238yckP0bmNE0xFhK0No=";
++  src = fetchFromBitbucket {
++    owner = "jgpallero";
++    repo = pname;
++    rev = "OctCLIP-${version}";
++    sha256 = "sha256-gG2b8Ix6bzO6O7GRACE81JCVxfXW/+ZdfoniigAEq3g=";
 +  };
++
++  # The only compilation problem is that no formatting specifier was provided
++  # for the error function. Because errorText is a string, I provide such a
++  # formatting specifier.
++  patchPhase = ''
++    sed -i s/"error(errorText)"/"error(\"%s\", errorText)"/g src/*.cc
++  '';
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/ocl/";
-+    license = lib.licenses.gpl3Plus;
++    name = "GNU Octave Clipping Polygons Tool";
++    homepage = "https://gnu-octave.github.io/packages/octclip/";
++    license = with lib.licenses; [ gpl3Plus ]; # modified BSD?
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Use OpenCL for parallelization";
-+    longDescription = ''
-+      Package using OpenCL for parallelization, mostly suitable to
-+      Single-Instruction-Multiple-Data (SIMD) computations, selectively
-+      using available OpenCL hardware and drivers.
-+    '';
++    description = "Perform boolean operations with polygons using the Greiner-Hormann algorithm";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/ocl/default.nix b/pkgs/development/octave-modules/ocl/default.nix
+diff --git a/pkgs/development/octave-modules/octclip/default.nix b/pkgs/development/octave-modules/octclip/default.nix
 deleted file mode 100644
-index ae616ed23879..000000000000
---- a/pkgs/development/octave-modules/ocl/default.nix
+index 1b7f2b00e3ac..000000000000
+--- a/pkgs/development/octave-modules/octclip/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
--  fetchurl,
+-  fetchFromBitbucket,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "ocl";
--  version = "1.2.4";
+-  pname = "octclip";
+-  version = "2.0.3";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-ymahtzdCX4D3rBMThUmhWOY238yckP0bmNE0xFhK0No=";
+-  src = fetchFromBitbucket {
+-    owner = "jgpallero";
+-    repo = pname;
+-    rev = "OctCLIP-${version}";
+-    sha256 = "sha256-gG2b8Ix6bzO6O7GRACE81JCVxfXW/+ZdfoniigAEq3g=";
 -  };
 -
+-  # The only compilation problem is that no formatting specifier was provided
+-  # for the error function. Because errorText is a string, I provide such a
+-  # formatting specifier.
+-  patchPhase = ''
+-    sed -i s/"error(errorText)"/"error(\"%s\", errorText)"/g src/*.cc
+-  '';
+-
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/ocl/";
--    license = lib.licenses.gpl3Plus;
+-    name = "GNU Octave Clipping Polygons Tool";
+-    homepage = "https://gnu-octave.github.io/packages/octclip/";
+-    license = with lib.licenses; [ gpl3Plus ]; # modified BSD?
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Use OpenCL for parallelization";
--    longDescription = ''
--      Package using OpenCL for parallelization, mostly suitable to
--      Single-Instruction-Multiple-Data (SIMD) computations, selectively
--      using available OpenCL hardware and drivers.
--    '';
+-    description = "Perform boolean operations with polygons using the Greiner-Hormann algorithm";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index b4366ebc2fdb..643c65ff6a45 100644
+index 643c65ff6a45..1fc1f79478b8 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
 @@ -73,8 +73,6 @@ makeScope newScope (
          inherit (pkgs) netcdf;
        };
  
--      ocl = callPackage ../development/octave-modules/ocl { };
+-      octclip = callPackage ../development/octave-modules/octclip { };
 -
-       octclip = callPackage ../development/octave-modules/octclip { };
- 
        octproj = callPackage ../development/octave-modules/octproj { };
+ 
+       optics = callPackage ../development/octave-modules/optics { };
