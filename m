@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fastcap: fix build with gcc15
-Date: Fri, 10 Apr 2026 12:59:11 +0000
-Message-ID: <508605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastcap: fix build with gcc15
+Date: Fri, 10 Apr 2026 12:59:12 +0000
+Message-ID: <508605.patch.dc45e721b565@nixpkgs.nixlore.dev>
+In-Reply-To: <508605@nixpkgs.nixlore.dev>
+References: <508605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508605/commits/dc45e721b5650a2896205098d0d5e0ce976508b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #506129.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b4db724eb52eaeb0a78b11f707fbe211e844dc1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508605
-base-commit: ca62ee54d15571e3122309abb6740578906bcdf7
+ .../fastcap-mulglobal-add-ualloc-declaration.patch  | 12 ++++++++++++
+ pkgs/by-name/fa/fastcap/package.nix                 | 13 ++++++++++---
+ 2 files changed, 22 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fastcap/fastcap-mulglobal-add-ualloc-declaration.patch
+
+diff --git a/pkgs/by-name/fa/fastcap/fastcap-mulglobal-add-ualloc-declaration.patch b/pkgs/by-name/fa/fastcap/fastcap-mulglobal-add-ualloc-declaration.patch
+new file mode 100644
+index 000000000000..4ca9628bb905
+--- /dev/null
++++ b/pkgs/by-name/fa/fastcap/fastcap-mulglobal-add-ualloc-declaration.patch
+@@ -0,0 +1,12 @@
++Fix implicit int truncating points in 64 bit systems.
++--- a/src/mulGlobal.h
+++++ b/src/mulGlobal.h
++@@ -77,6 +77,8 @@
++ /* #define MALCORE malloc */
++ #define MALCORE ualloc
++ 
+++extern char *ualloc(unsigned int);
+++
++ /* counts of memory usage by multipole matrix type */
++ extern long memcount;
++ extern long memQ2M;
+diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+index cb2d82d3a355..345039b4d15a 100644
+--- a/pkgs/by-name/fa/fastcap/package.nix
++++ b/pkgs/by-name/fa/fastcap/package.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./fastcap-mulglobal-drop-conflicting-lib.patch
+     ./fastcap-mulsetup-add-forward-declarations.patch
++    ./fastcap-mulglobal-add-ualloc-declaration.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace ./doc/Makefile \
+-      --replace '/bin/rm' 'rm'
++      --replace-fail '/bin/rm' 'rm'
+ 
+     for f in "doc/*.tex" ; do
+       sed -i -E $f \
+@@ -54,8 +55,14 @@ stdenv.mkDerivation rec {
+     "all"
+   ];
+ 
+-  # GCC 14 makes these errors by default
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=implicit-int";
++  env.NIX_CFLAGS_COMPILE = toString [
++    # gcc14
++    "-Wno-error=implicit-function-declaration"
++    "-Wno-error=return-mismatch"
++    "-Wno-error=implicit-int"
++    # gcc15
++    "-std=gnu17"
++  ];
+ 
+   outputs = [
+     "out"
