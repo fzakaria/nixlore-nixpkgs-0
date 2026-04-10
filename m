@@ -1,15 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/esphome: Module Not Found and Permissions Issues
-Date: Fri, 10 Apr 2026 09:10:05 +0000
-Message-ID: <504950.closed.1775812205@nixpkgs.nixlore.dev>
-In-Reply-To: <504950@nixpkgs.nixlore.dev>
-References: <504950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
+Date: Fri, 10 Apr 2026 10:07:24 +0000
+Message-ID: <504978.r4088876385@nixpkgs.nixlore.dev>
+In-Reply-To: <504978@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504950
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#pullrequestreview-4088876385
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Looks good
+
+Reviewed-by: avnik <avnik@users.noreply.github.com>
