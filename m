@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bip: fix build with gcc15
-Date: Fri, 10 Apr 2026 19:34:06 +0000
-Message-ID: <508464.merged.1775849646@nixpkgs.nixlore.dev>
-In-Reply-To: <508464@nixpkgs.nixlore.dev>
-References: <508464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-03-30 -> 2026-04-06
+Date: Fri, 10 Apr 2026 19:35:16 +0000
+Message-ID: <508404.merged.1775849716@nixpkgs.nixlore.dev>
+In-Reply-To: <508404@nixpkgs.nixlore.dev>
+References: <508404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508464
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508404
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6a60186949a92e2240846f3cf7bea0cd030018.
+Merged into master as 6ac8f8bd9d6f23bac9d188a59cf598bd0e1145e6.
