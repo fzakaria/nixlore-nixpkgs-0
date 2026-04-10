@@ -1,52 +1,28 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-cherry-pick: 1.2.0 -> 1.3.1
-Date: Fri, 10 Apr 2026 15:23:39 +0000
-Message-ID: <508645.c4224814996@nixpkgs.nixlore.dev>
-In-Reply-To: <508645@nixpkgs.nixlore.dev>
-References: <508645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gts: fix Darwin build by setting -std=gnu17.
+Date: Fri, 10 Apr 2026 15:24:28 +0000
+Message-ID: <508619.rc3065189093@nixpkgs.nixlore.dev>
+In-Reply-To: <508619.rc3064839510@nixpkgs.nixlore.dev>
+References: <508619@nixpkgs.nixlore.dev> <508619.rc3064839510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508645#issuecomment-4224814996
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508619#discussion_r3065189093
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gt/gts/package.nix b/pkgs/by-name/gt/gts/package.nix
+> @@ -32,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildInputs = [ gettext ];
+>    propagatedBuildInputs = [ glib ];
+>  
+> +  env = {
+> +    # Doesn't build on Darwin with -std=gnu23.
+> +    NIX_CFLAGS_COMPILE = "-std=gnu17";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Also I have no idea if stdenv.hostPlatform is right or if it wants the build platform instead, which is another virtue for unconditionality.
 
-Command: `nixpkgs-review pr 508645`
-Commit: `652cde4f8a8e02cdc57787d97ac506261fb0867d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gh-cherry-pick
-- gh-cherry-pick.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gh-cherry-pick
-- gh-cherry-pick.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gh-cherry-pick
-- gh-cherry-pick.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gh-cherry-pick
-- gh-cherry-pick.dist
+Just grepping through `nixpkgs` I can't find any occurrences of `stdenv.buildPlatform` being used in that case so I think it's fine being like this.
