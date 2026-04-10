@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: stackage LTS 24.35 -> LTS 24.36
-Date: Fri, 10 Apr 2026 09:46:20 +0000
-Message-ID: <508558.merged.1775814380@nixpkgs.nixlore.dev>
-In-Reply-To: <508558@nixpkgs.nixlore.dev>
-References: <508558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.77.0 -> 1.79.0
+Date: Fri, 10 Apr 2026 09:51:16 +0000
+Message-ID: <508570.merged.1775814676@nixpkgs.nixlore.dev>
+In-Reply-To: <508570@nixpkgs.nixlore.dev>
+References: <508570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508558
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508570
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b705763761d8f5d6ad2516ce207806e179961210.
+Merged into master as e14e2d8101d2eaa2cec2f089c0ba2e726e9ae956.
