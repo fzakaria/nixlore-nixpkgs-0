@@ -1,36 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.7.2 -> 2.7.3
-Date: Fri, 10 Apr 2026 11:40:04 +0000
-Message-ID: <508425.r4089315453@nixpkgs.nixlore.dev>
-In-Reply-To: <508425@nixpkgs.nixlore.dev>
-References: <508425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Fri, 10 Apr 2026 11:43:23 +0000
+Message-ID: <508497.r4089330030@nixpkgs.nixlore.dev>
+In-Reply-To: <508497@nixpkgs.nixlore.dev>
+References: <508497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508425#pullrequestreview-4089315453
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#pullrequestreview-4089330030
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Seems like Winetricks stopped working.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/29b37356-76d3-4dff-8494-ae9a51e9a4f3
 
-Command: `nixpkgs-review pr 508425 --additional-package immich.tests`
-Commit: `badde960cc5736270ad36355ca5df50ef85a81a3`
+Compared to 1.16.6.
 
----
-### `x86_64-linux`
+https://github.com/user-attachments/assets/a86ac4e4-a4d6-42b0-b6f2-4c4aab87cdc0
 
-  :white_check_mark: 6 packages built:
+Don't think it's an issue with the nix packaging, but probably an upstream one. Maybe an issue with the switch to steamrt3.
 
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-reindex
+Otherwise, all functionality is there and the code looks good to me.
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
