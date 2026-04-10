@@ -1,19 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "maintainers: init kaynetik"
-Date: Fri, 10 Apr 2026 11:09:10 +0000
-Message-ID: <508528.c4223217434@nixpkgs.nixlore.dev>
-In-Reply-To: <508528@nixpkgs.nixlore.dev>
-References: <508528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.24.2 -> 1.24.3
+Date: Fri, 10 Apr 2026 11:09:32 +0000
+Message-ID: <508547.c4223222192@nixpkgs.nixlore.dev>
+In-Reply-To: <508547@nixpkgs.nixlore.dev>
+References: <508547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508528#issuecomment-4223217434
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508547#issuecomment-4223222192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol we have a documented rule that existing maintainers should be given at least a week to provide feedback on patches that affect their packages. This rule is quite often violated by existing committers, for both human generated and, especially, bot generated patches. We could probably add an explicit rule on expanding maintainers list, if it helps.
+@Philipp-M wants to merge this PR.
 
----
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Philipp-M is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Philipp-M is a maintainer of all touched packages.
 
-To be transparent, I was the one who asked for the revert on Matrix, though it seems others had similar concerns in their minds. My primary concern here is that the merge bot allows to merge seemingly innocuous version bump patches that break packages or, worse, [deliver malware](https://github.com/NixOS/nixpkgs/pull/501803) to our ecosystem (intentionally or unintentionally). We should take version bumps more seriously (e.g. not merge them without some form of testing done or without cursory diff review between upstream versions), and it means we should take privileges that the merge bot provides more seriously too.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
