@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ebcdic: 1.1.1 -> 2.0.0
-Date: Thu, 09 Apr 2026 17:18:24 +0000
-Message-ID: <499235.merged.1775755104@nixpkgs.nixlore.dev>
-In-Reply-To: <499235@nixpkgs.nixlore.dev>
-References: <499235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.8 -> 3.4.9
+Date: Fri, 10 Apr 2026 06:23:55 +0000
+Message-ID: <499156.c4221517043@nixpkgs.nixlore.dev>
+In-Reply-To: <499156@nixpkgs.nixlore.dev>
+References: <499156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499156#issuecomment-4221517043
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70acdbf0612a1bf09fe3a172d4850cb64274e2c9.
+This PR didn't trigger the issue, but perhaps you're interested?  `ruby` [fails on darwin](https://hydra.nixos.org/build/326288160) now, failing the `installCheckPhase` written in the expression:
+```
+CC='clang -std=gnu23' should be 'clang' by default
+```
+
+Cross-link: PR #507470
