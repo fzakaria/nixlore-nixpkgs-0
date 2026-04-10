@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: 3.2.0 -> 3.3.0
-Date: Fri, 10 Apr 2026 09:13:31 +0000
-Message-ID: <508513.c4222457163@nixpkgs.nixlore.dev>
-In-Reply-To: <508513@nixpkgs.nixlore.dev>
-References: <508513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocelot: init at 0.5.2
+Date: Fri, 10 Apr 2026 09:18:06 +0000
+Message-ID: <508434.c4222482764@nixpkgs.nixlore.dev>
+In-Reply-To: <508434@nixpkgs.nixlore.dev>
+References: <508434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508513#issuecomment-4222457163
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508434#issuecomment-4222482764
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivankovnatsky wants to merge this PR.
+It fails for aarch64-linux in the tests:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+  > ---- crates/test-utils/src/lib.rs - run_in_namespace (line 98) stdout ----
+       > Test executable failed (exit status: 101).
+       >
+       > stderr:
+       >
+       > thread 'main' (1) panicked at /build/rustdoctestiazVzI/doctest_bundle_2024.rs:27:4:
+       > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       > thread 'main' (2838) panicked at /build/rustdoctestiazVzI/doctest_bundle_2024.rs:28:1:
+       > assertion `left == right` failed
+       >   left: 101
+       >  right: 0
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24233474220/job/70750252169#step:6:1188
