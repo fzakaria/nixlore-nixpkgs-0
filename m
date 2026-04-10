@@ -1,44 +1,37 @@
-From: "Lyna" <git@blooym.dev>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.drblury.protobuf-vsc: init at 1.6.0
-Date: Fri, 10 Apr 2026 16:31:20 +0000
-Message-ID: <508675.patch.6afb4fcfe0bb@nixpkgs.nixlore.dev>
-In-Reply-To: <508675@nixpkgs.nixlore.dev>
-References: <508675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
+Date: Fri, 10 Apr 2026 16:32:36 +0000
+Message-ID: <508670.c4225263483@nixpkgs.nixlore.dev>
+In-Reply-To: <508670@nixpkgs.nixlore.dev>
+References: <508670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508675/commits/6afb4fcfe0bbf1bb34bd47afc640dc324190a272
-X-GitHub-Login: Blooym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508670#issuecomment-4225263483
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+# `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5c2f22f8c070..41b546f05c0b 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1437,6 +1437,21 @@ let
-         };
-       };
- 
-+      drblury.protobuf-vsc = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "protobuf-vsc";
-+          publisher = "DrBlury";
-+          version = "1.6.0";
-+          hash = "sha256-HvTJSFRKO0K7Ud9381viPrXp3TInB1FT97qZArosAjY=";
-+        };
-+        meta = {
-+          description = "Comprehensive Protocol Buffers support with syntax highlighting, IntelliSense, diagnostics and formatting";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DrBlury.protobuf-vsc";
-+          homepage = "https://github.com/DrBlury/protobuf-vsc-extension";
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       eamodio.gitlens = callPackage ./eamodio.gitlens { };
- 
-       earthly.earthfile-syntax-highlighting = buildVscodeMarketplaceExtension {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508670`
+Commit: [`f5781b5085b5fbaade926cd1b866412c91b8e0bf`](https://github.com/NixOS/nixpkgs/commit/f5781b5085b5fbaade926cd1b866412c91b8e0bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5781b5085b5fbaade926cd1b866412c91b8e0bf..pull/508670/head))
+Merge: [`1745a04faeb2c268060782832ee353fd44fc34c1`](https://github.com/NixOS/nixpkgs/commit/1745a04faeb2c268060782832ee353fd44fc34c1)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24252953569
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-color-monitor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-color-monitor
