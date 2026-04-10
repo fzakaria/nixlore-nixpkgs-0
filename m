@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_capi: 0.2.2 -> 0.2.3
-Date: Fri, 10 Apr 2026 08:05:48 +0000
-Message-ID: <508518.merged.1775808348@nixpkgs.nixlore.dev>
-In-Reply-To: <508518@nixpkgs.nixlore.dev>
-References: <508518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 17.00.0007 -> 18.00.0001
+Date: Fri, 10 Apr 2026 08:11:45 +0000
+Message-ID: <508327.r4088276397@nixpkgs.nixlore.dev>
+In-Reply-To: <508327@nixpkgs.nixlore.dev>
+References: <508327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508518
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508327#pullrequestreview-4088276397
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6759341a285cdb6eefdd91069241f0a0b457254c.
+Approved.
+
+Thanks!
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
