@@ -1,15 +1,15 @@
-From: "anttiharju" <anttiharju@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] action-validator: 0.8.0 -> 0.9.0
-Date: Fri, 10 Apr 2026 15:47:02 +0000
-Message-ID: <508416.c4224955519@nixpkgs.nixlore.dev>
-In-Reply-To: <508416@nixpkgs.nixlore.dev>
-References: <508416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: build with nvshmem support
+Date: Fri, 10 Apr 2026 15:48:49 +0000
+Message-ID: <508278.merged.1775836129@nixpkgs.nixlore.dev>
+In-Reply-To: <508278@nixpkgs.nixlore.dev>
+References: <508278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508416#issuecomment-4224955519
-X-GitHub-Login: anttiharju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 96432e9db9e0930f7378a53812361dc05d385d1d.
