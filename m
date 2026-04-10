@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ghapi: 1.0.10 -> 1.0.13
-Date: Thu, 09 Apr 2026 21:48:45 +0000
-Message-ID: <500794.merged.1775771325@nixpkgs.nixlore.dev>
-In-Reply-To: <500794@nixpkgs.nixlore.dev>
-References: <500794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] triton-llvm: build with BUILD_SHARED_LIBS to reduce output size
+Date: Fri, 10 Apr 2026 15:51:50 +0000
+Message-ID: <500596.c4224990835@nixpkgs.nixlore.dev>
+In-Reply-To: <500596@nixpkgs.nixlore.dev>
+References: <500596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500794
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500596#issuecomment-4224990835
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4ca2c4f6de3fb6750c71ca18d92b065b46e6596.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/build-323969803-of-job-nixpkgstriton-llvm-aarch64-linux/76299/7
