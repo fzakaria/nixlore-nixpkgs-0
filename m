@@ -1,50 +1,41 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jay: disable failing io_uring tests
-Date: Fri, 10 Apr 2026 12:58:38 +0000
-Message-ID: <508603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jay: disable failing io_uring tests
+Date: Fri, 10 Apr 2026 12:58:39 +0000
+Message-ID: <508603.patch.f114cb1042b4@nixpkgs.nixlore.dev>
+In-Reply-To: <508603@nixpkgs.nixlore.dev>
+References: <508603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508603/commits/f114cb1042b4b64db29f1cb4ee2dc5834de03cbd
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests fail in the Lix sandbox, in which io_uring is disabled/inaccessible.
+Some tests fail in the Lix sandbox which disables io_uring.
 
 Hydra log: https://hydra.nixos.org/build/326198517
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508603
-base-commit: c7e5e5a0f6e60cb2e5679c6740dba210117579f6
+ pkgs/by-name/ja/jay/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+index 3c5c823d5eaa..d3600b46d7dc 100644
+--- a/pkgs/by-name/ja/jay/package.nix
++++ b/pkgs/by-name/ja/jay/package.nix
+@@ -50,6 +50,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     vulkan-loader
+   ];
+ 
++  checkFlags = [
++    # these 5 tests fail in the lix sandbox because they rely on io_uring
++    "--skip=cpu_worker::tests::cancel"
++    "--skip=cpu_worker::tests::complete"
++    "--skip=eventfd_cache::tests::test"
++    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_kernel"
++    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_userspace"
++  ];
++
+   postInstall = ''
+     install -D etc/jay.portal $out/share/xdg-desktop-portal/portals/jay.portal
+     install -D etc/jay-portals.conf $out/share/xdg-desktop-portal/jay-portals.conf
