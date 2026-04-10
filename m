@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.scanpy: 1.12.0 -> 1.12.1
-Date: Fri, 10 Apr 2026 21:50:42 +0000
-Message-ID: <508669.c4226996798@nixpkgs.nixlore.dev>
-In-Reply-To: <508669@nixpkgs.nixlore.dev>
-References: <508669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 316 -> 318
+Date: Fri, 10 Apr 2026 21:52:44 +0000
+Message-ID: <508764.c4227005544@nixpkgs.nixlore.dev>
+In-Reply-To: <508764@nixpkgs.nixlore.dev>
+References: <508764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508669#issuecomment-4226996798
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508764#issuecomment-4227005544
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,65 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 508669`
-Commit: `4fa3c00d799787e7e7620d2e4638db71e164425b`
+Command: `nixpkgs-review pr 508764`
+Commit: `d1ddab4f9bd45d2c30f50717ca64c4076ac4b43a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 39 packages built:
 
-- python313Packages.fast-array-utils
-- python313Packages.fast-array-utils.dist
-- python313Packages.scanpy
-- python313Packages.scanpy.dist
-- python313Packages.scikit-tda
-- python313Packages.scikit-tda.dist
-- python313Packages.umap-learn
-- python313Packages.umap-learn.dist
-- python314Packages.fast-array-utils
-- python314Packages.fast-array-utils.dist
-- python314Packages.scanpy
-- python314Packages.scanpy.dist
-- python314Packages.scikit-tda
-- python314Packages.scikit-tda.dist
-- python314Packages.umap-learn
-- python314Packages.umap-learn.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.fast-array-utils
-- python313Packages.fast-array-utils.dist
-- python314Packages.fast-array-utils
-- python314Packages.fast-array-utils.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.umap-learn
-- python313Packages.umap-learn.dist
-- python314Packages.umap-learn
-- python314Packages.umap-learn.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.fast-array-utils
-- python313Packages.fast-array-utils.dist
-- python313Packages.scikit-tda
-- python313Packages.scikit-tda.dist
-- python313Packages.umap-learn
-- python313Packages.umap-learn.dist
-- python314Packages.fast-array-utils
-- python314Packages.fast-array-utils.dist
-- python314Packages.scikit-tda
-- python314Packages.scikit-tda.dist
-- python314Packages.umap-learn
-- python314Packages.umap-learn.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- nixpkgs-manual
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
