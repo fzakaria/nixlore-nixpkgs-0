@@ -1,51 +1,26 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbz: 1.2.3 -> 1.2.4
-Date: Fri, 10 Apr 2026 01:23:41 +0000
-Message-ID: <508489.patch.1c14c31ce9d2@nixpkgs.nixlore.dev>
-In-Reply-To: <508489@nixpkgs.nixlore.dev>
-References: <508489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.1.12 -> 3.6.6
+Date: Fri, 10 Apr 2026 01:24:25 +0000
+Message-ID: <508116.rc3061536028@nixpkgs.nixlore.dev>
+In-Reply-To: <508116.rc3058813774@nixpkgs.nixlore.dev>
+References: <508116@nixpkgs.nixlore.dev> <508116.rc3058813774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508489/commits/1c14c31ce9d2b5746c560c23605f882600f54931
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508116#discussion_r3061536028
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/qb/qbz/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix b/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
+> @@ -54,10 +54,7 @@ stdenv.mkDerivation rec {
+>      substituteInPlace application/src/main/java/nl/jixxed/eliteodysseymaterials/FXApplication.java \
+>        --replace-fail 'versionPopup();' ""
+>  
+> -    for f in build.gradle */build.gradle; do
+> -      substituteInPlace $f \
+> -        --replace-fail 'vendor = JvmVendorSpec.AZUL' ""
+> -    done
+> +    substituteAllInPlace build.gradle bootstrap/build.gradle application/build.gradle --replace-fail 'vendor = JvmVendorSpec.AZUL' ""
 
-diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
-index 5328d60ff79f..9cf729e63add 100644
---- a/pkgs/by-name/qb/qbz/package.nix
-+++ b/pkgs/by-name/qb/qbz/package.nix
-@@ -22,23 +22,23 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qbz";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "vicrodh";
-     repo = "qbz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B9nnjsuC//9b4HmFjHHRvDaEkUWSfNZRyiek6aU0Gd4=";
-+    hash = "sha256-3MPWLovWRmSrSfaR5ciZR2+4S7QzPYYVdVKP+mczhis=";
-   };
- 
--  cargoHash = "sha256-6Rv+wE2FMg58A7TDRly1wC96VmbgITX8/fh073tPuPA=";
-+  cargoHash = "sha256-jc/OZi93S0Hu3ywuwNgekyezJ1qCvxWpE60mTu0Y8jU=";
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
-   npmDeps = fetchNpmDeps {
-     name = "qbz-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-ErO+ulCe+nx4OEHki0zKyq4HWtKfKt04VIWsDFJfCCk=";
-+    hash = "sha256-JN3lQyEX1n5G1OcWuRNZl/KSfL7JEfsc4opeh4F/iAY=";
-   };
- 
-   env.LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
+Ok good to know. But even then i still cant revert this, cause the loop broke something. It wanted to replace stuff in a copy of the build.gradle without that AZULE stuff in it and failed. So thats why i replaced the entire look
