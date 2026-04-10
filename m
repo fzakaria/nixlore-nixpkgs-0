@@ -1,41 +1,24 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: enable CONFIG_HW_RANDOM to be built-in
-Date: Fri, 10 Apr 2026 17:42:00 +0000
-Message-ID: <508694.patch.24941111e453@nixpkgs.nixlore.dev>
-In-Reply-To: <508694@nixpkgs.nixlore.dev>
-References: <508694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] forgejo: 14.0.3 -> 14.0.4; forgejo-lts: 11.0.11 -> 11.0.12
+Date: Fri, 10 Apr 2026 17:42:08 +0000
+Message-ID: <508695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508694/commits/24941111e4530c1b2104b0f3612c55b659e22ec6
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with kernels around 6.18 and 6.19 I noticed,
-that /dev/hwrng was no longer present and the TPM 2.0
-usually found in modern computers did therefore not automatically
-seed the kernel RNG with the hw random subsystem.
+Bot-based backport to `release-25.11`, triggered by a label in #508677.
 
-Enabling CONFIG_HW_RANDOM to yes fixes this. The subsystem
-is rather small and should not increase the default kernel size
-too much.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 70dfebee57b9..6d1015afdcfe 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -825,6 +825,8 @@ let
-         whenOlder "6.2" yes
-       ); # allow RDRAND to seed the RNG
-       RANDOM_TRUST_BOOTLOADER = whenOlder "6.2" yes; # allow the bootloader to seed the RNG
-+      # only when compiled as yes, TPM 2.0 will automatically seed the kernel RNG
-+      HW_RANDOM = yes;
- 
-       MODULE_SIG = no; # r13y, generates a random key during build and bakes it in
-       # Depends on MODULE_SIG and only really helps when you sign your modules
+GitHub: https://github.com/NixOS/nixpkgs/pull/508695
+base-commit: 02e4396fb9c760584b3f7d75f5b8090273eeca45
