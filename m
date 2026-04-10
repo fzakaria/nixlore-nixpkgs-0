@@ -1,15 +1,17 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.159.2 -> 0.160.1
-Date: Fri, 10 Apr 2026 07:51:12 +0000
-Message-ID: <508469.c4222042987@nixpkgs.nixlore.dev>
-In-Reply-To: <508469@nixpkgs.nixlore.dev>
-References: <508469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlshd: add modular service and test
+Date: Fri, 10 Apr 2026 07:53:01 +0000
+Message-ID: <508462.r4088188523@nixpkgs.nixlore.dev>
+In-Reply-To: <508462@nixpkgs.nixlore.dev>
+References: <508462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508469#issuecomment-4222042987
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508462#pullrequestreview-4088188523
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
