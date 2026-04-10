@@ -1,56 +1,40 @@
-From: "eetwas" <eetwas@users.noreply.github.com>
+From: "etwas" <ein@etwas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis-ltr: 3.44.8 -> 3.44.9
-Date: Fri, 10 Apr 2026 16:37:30 +0000
-Message-ID: <508676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis-ltr: 3.44.8 -> 3.44.9
+Date: Fri, 10 Apr 2026 16:37:31 +0000
+Message-ID: <508676.patch.d6b20a42a998@nixpkgs.nixlore.dev>
+In-Reply-To: <508676@nixpkgs.nixlore.dev>
+References: <508676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508676/commits/d6b20a42a9982450ed6cc79f0cab1e6220f84d82
 X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Update qgis-ltr to 3.44.9 as per https://version.qgis.org/version.json
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- qgis-ltr
-- qgis-ltr.man
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/508676
-base-commit: c44667e4026e32350233d621c15bb0344f5e79af
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 5bfa3cfad0d0..27c94bef4440 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -87,7 +87,7 @@ let
+   ];
+ in
+ mkDerivation rec {
+-  version = "3.44.8";
++  version = "3.44.9";
+   pname = "qgis-ltr-unwrapped";
+   outputs = [ "out" ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) "man";
+ 
+@@ -95,7 +95,7 @@ mkDerivation rec {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-FL/JqvcLqKhHsG96o/7Mel8wH8OaL+2LDtq6jngjW50=";
++    hash = "sha256-aeTWjzYRCKcgdB9sknrcqO5oWEuwU7OuvrvAi8W4bWE=";
+   };
+ 
+   passthru = {
