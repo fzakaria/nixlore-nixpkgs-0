@@ -1,17 +1,29 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.159.2 -> 0.160.1
-Date: Fri, 10 Apr 2026 07:54:20 +0000
-Message-ID: <508469.c4222057437@nixpkgs.nixlore.dev>
-In-Reply-To: <508469@nixpkgs.nixlore.dev>
-References: <508469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.56.0 -> 0.57.0
+Date: Fri, 10 Apr 2026 07:56:01 +0000
+Message-ID: <508417.c4222065242@nixpkgs.nixlore.dev>
+In-Reply-To: <508417@nixpkgs.nixlore.dev>
+References: <508417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508469#issuecomment-4222057437
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508417#issuecomment-4222065242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm maybe all checks must pass before the auto merge occurs, do you know if that's right @MiniHarinn?
+@NotAShelf wants to merge this PR.
 
-Either way I'll check back later today.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: NotAShelf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NotAShelf is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
