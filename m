@@ -1,68 +1,27 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.types-lxml: 2026.01.01 -> 2026.02.16, add dependency
-Date: Fri, 10 Apr 2026 11:29:46 +0000
-Message-ID: <507572.c4223440637@nixpkgs.nixlore.dev>
-In-Reply-To: <507572@nixpkgs.nixlore.dev>
-References: <507572@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 11:30:50 +0000
+Message-ID: <507572.rc3063928014@nixpkgs.nixlore.dev>
+In-Reply-To: <507572.rc3063656391@nixpkgs.nixlore.dev>
+References: <507572@nixpkgs.nixlore.dev> <507572.rc3063656391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#issuecomment-4223440637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#discussion_r3063928014
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pytest-revealtype-injector/default.nix b/pkgs/development/python-modules/pytest-revealtype-injector/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    inherit (finalAttrs) version;
+> +    hash = "sha256-+KuSByu92K7bkdaTmef6qrjhzUvCKcuqL7O1cfubKuQ=";
+> +  };
+> +
+> +  build-system = [ hatchling ];
+> +
+> +  dependencies = [
+> +    pytest
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507572`
-Commit: `151df5df7715d325a44edd3cbbe6d07955227929`
-
----
-### `x86_64-linux`
-
-  :x: 16 packages failed to build:
-
-- iocsearcher (python313Packages.iocsearcher)
-- iocsearcher.dist (python313Packages.iocsearcher.dist)
-- python313Packages.docx2python
-- python313Packages.docx2python.dist
-- python313Packages.pytest-revealtype-injector
-- python313Packages.pytest-revealtype-injector.dist
-- python313Packages.types-lxml
-- python313Packages.types-lxml.dist
-- python314Packages.docx2python
-- python314Packages.docx2python.dist
-- python314Packages.iocsearcher
-- python314Packages.iocsearcher.dist
-- python314Packages.pytest-revealtype-injector
-- python314Packages.pytest-revealtype-injector.dist
-- python314Packages.types-lxml
-- python314Packages.types-lxml.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.pytest-revealtype-injector
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built pytest_revealtype_injector-0.9.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pytest_revealtype_injector-0.9.0-py3-none-any.whl
-  - pytest not installed</pre>
+OK I think you meant adding pytest as a build input, but not removing it as a dependency, right? Because the build will fail without the runtime dependency containing pytest.
