@@ -1,111 +1,121 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/59] octavePackages.instrument-control: migrate to by-name
-Date: Fri, 10 Apr 2026 00:40:48 +0000
-Message-ID: <508480.patch.5e5d5e76c85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/59] octavePackages.io: migrate to by-name
+Date: Fri, 10 Apr 2026 00:40:49 +0000
+Message-ID: <508480.patch.277502264beb@nixpkgs.nixlore.dev>
 In-Reply-To: <508480@nixpkgs.nixlore.dev>
 References: <508480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/5e5d5e76c85a9a5a6f5e87e6a1eafd926dc2ba55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508480/commits/277502264beb4319b5fcf7564b8cfc14cac68d47
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/in/instrument-control/package.nix | 32 +++++++++++++++++++
- .../instrument-control/default.nix            | 32 -------------------
- pkgs/top-level/octave-packages.nix            |  2 --
- 3 files changed, 32 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/octave-modules/by-name/in/instrument-control/package.nix
- delete mode 100644 pkgs/development/octave-modules/instrument-control/default.nix
+ .../octave-modules/by-name/io/io/package.nix  | 38 +++++++++++++++++++
+ .../development/octave-modules/io/default.nix | 34 -----------------
+ pkgs/top-level/octave-packages.nix            |  4 --
+ 3 files changed, 38 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/development/octave-modules/by-name/io/io/package.nix
+ delete mode 100644 pkgs/development/octave-modules/io/default.nix
 
-diff --git a/pkgs/development/octave-modules/by-name/in/instrument-control/package.nix b/pkgs/development/octave-modules/by-name/in/instrument-control/package.nix
+diff --git a/pkgs/development/octave-modules/by-name/io/io/package.nix b/pkgs/development/octave-modules/by-name/io/io/package.nix
 new file mode 100644
-index 000000000000..907c8e6b771a
+index 000000000000..909851cb4220
 --- /dev/null
-+++ b/pkgs/development/octave-modules/by-name/in/instrument-control/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/octave-modules/by-name/io/io/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  buildOctavePackage,
 +  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
++  fetchurl,
++  octave,
++  jdk,
++  unzip,
 +}:
 +
++let
++  inherit (octave) enableJava;
++in
++
 +buildOctavePackage rec {
-+  pname = "instrument-control";
-+  version = "0.10.0";
++  pname = "io";
++  version = "2.7.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "gnu-octave";
-+    repo = "instrument-control";
-+    tag = "release-${version}";
-+    sha256 = "sha256-eXlH7BFRh4Vq/2LiBsmTvZNhXm4IbeCHK+OsKMQI0tY=";
++  src = fetchurl {
++    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
++    sha256 = "sha256-G49gAZ/lzir1YwEAPjBGRjNJ3VMxI+iXnsS0yev8f2s=";
 +  };
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(.*)"
-+    ];
-+  };
++  buildInputs = lib.optional enableJava jdk;
++
++  propagatedBuildInputs = [
++    unzip
++  ];
 +
 +  meta = {
-+    homepage = "https://gnu-octave.github.io/packages/instrument-control/";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://gnu-octave.github.io/packages/io/";
++    license = with lib.licenses; [
++      gpl3Plus
++      bsd2
++    ];
 +    maintainers = with lib.maintainers; [ ravenjoad ];
-+    description = "Low level I/O functions for serial, i2c, spi, parallel, tcp, gpib, vxi11, udp and usbtmc interfaces";
++    description = "Input/Output in external formats";
 +  };
 +}
-diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
+diff --git a/pkgs/development/octave-modules/io/default.nix b/pkgs/development/octave-modules/io/default.nix
 deleted file mode 100644
-index 907c8e6b771a..000000000000
---- a/pkgs/development/octave-modules/instrument-control/default.nix
+index ca3b8b642a61..000000000000
+--- a/pkgs/development/octave-modules/io/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
 -  buildOctavePackage,
 -  lib,
--  fetchFromGitHub,
--  nix-update-script,
+-  fetchurl,
+-  enableJava,
+-  jdk,
+-  unzip,
 -}:
 -
 -buildOctavePackage rec {
--  pname = "instrument-control";
--  version = "0.10.0";
+-  pname = "io";
+-  version = "2.7.1";
 -
--  src = fetchFromGitHub {
--    owner = "gnu-octave";
--    repo = "instrument-control";
--    tag = "release-${version}";
--    sha256 = "sha256-eXlH7BFRh4Vq/2LiBsmTvZNhXm4IbeCHK+OsKMQI0tY=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-G49gAZ/lzir1YwEAPjBGRjNJ3VMxI+iXnsS0yev8f2s=";
 -  };
 -
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "release-(.*)"
--    ];
--  };
+-  buildInputs = lib.optional enableJava jdk;
+-
+-  propagatedBuildInputs = [
+-    unzip
+-  ];
 -
 -  meta = {
--    homepage = "https://gnu-octave.github.io/packages/instrument-control/";
--    license = lib.licenses.gpl3Plus;
+-    homepage = "https://gnu-octave.github.io/packages/io/";
+-    license = with lib.licenses; [
+-      gpl3Plus
+-      bsd2
+-    ];
 -    maintainers = with lib.maintainers; [ ravenjoad ];
--    description = "Low level I/O functions for serial, i2c, spi, parallel, tcp, gpib, vxi11, udp and usbtmc interfaces";
+-    description = "Input/Output in external formats";
 -  };
 -}
 diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index dce267c378ed..b46cc7388a82 100644
+index b46cc7388a82..15d09058c5fa 100644
 --- a/pkgs/top-level/octave-packages.nix
 +++ b/pkgs/top-level/octave-packages.nix
-@@ -69,8 +69,6 @@ makeScope newScope (
+@@ -69,10 +69,6 @@ makeScope newScope (
          inherit (pkgs) gsl;
        };
  
--      instrument-control = callPackage ../development/octave-modules/instrument-control { };
+-      io = callPackage ../development/octave-modules/io {
+-        inherit (octave) enableJava;
+-      };
 -
-       io = callPackage ../development/octave-modules/io {
-         inherit (octave) enableJava;
-       };
+       interval = callPackage ../development/octave-modules/interval { };
+ 
+       linear-algebra = callPackage ../development/octave-modules/linear-algebra { };
