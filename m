@@ -1,41 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant-custom-components.homematicip_local: 2.5.2 -> 2.6.0
-Date: Fri, 10 Apr 2026 15:41:02 +0000
-Message-ID: <508652.patch.2aabf7b04791@nixpkgs.nixlore.dev>
-In-Reply-To: <508652@nixpkgs.nixlore.dev>
-References: <508652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfenv: Add missing __structuredAttrs = true
+Date: Fri, 10 Apr 2026 15:43:30 +0000
+Message-ID: <508653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652/commits/2aabf7b04791a73ddf6faf31d4a6f33b3ba4908c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508653
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.5.2...2.6.0
+Missed this in https://github.com/NixOS/nixpkgs/pull/505660 - still new to me... sorry.
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.6.0/changelog.md
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index e6461a7305f8..2a1bf4d58c7d 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "2.5.2";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-aGxz46s1LMFZkAS101gfpAerkWPQz4eNjxvc4EMgj5M=";
-+    hash = "sha256-u3REMGuaQ+wQgDgiTvplBRMbzZJDUfcbyJm9tYOuYIw=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/508653
+base-commit: f9bdcb7f784d2b4d03256b7153d14c1de0c8f79f
