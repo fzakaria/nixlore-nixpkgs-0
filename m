@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo: 5.00 -> 6.3.7
-Date: Fri, 10 Apr 2026 21:20:09 +0000
-Message-ID: <508617.merged.1775856009@nixpkgs.nixlore.dev>
-In-Reply-To: <508617@nixpkgs.nixlore.dev>
-References: <508617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: `ln -sf` grammars instead of `ln -s`
+Date: Fri, 10 Apr 2026 21:23:43 +0000
+Message-ID: <508719.c4226859939@nixpkgs.nixlore.dev>
+In-Reply-To: <508719@nixpkgs.nixlore.dev>
+References: <508719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508617
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508719#issuecomment-4226859939
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24fd1b8fa509b58446843aa691ddd6855d41a3d.
+btw I tried removing the code to install the parsers and everything build fine. Running the whole testsuite is out of question but it could be interesting to run just some treesitter tests that checks the parsers. For future work
