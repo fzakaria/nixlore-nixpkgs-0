@@ -1,48 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kyverno: 1.16.2 -> 1.17.1
-Date: Fri, 10 Apr 2026 17:30:09 +0000
-Message-ID: <508690.patch.9a01ca3602bd@nixpkgs.nixlore.dev>
-In-Reply-To: <508690@nixpkgs.nixlore.dev>
-References: <508690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.2.0 -> 17.3.0
+Date: Fri, 10 Apr 2026 17:33:45 +0000
+Message-ID: <508642.c4225581775@nixpkgs.nixlore.dev>
+In-Reply-To: <508642@nixpkgs.nixlore.dev>
+References: <508642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508690/commits/9a01ca3602bd9fb673a2191a974f40312b2a6cb3
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508642#issuecomment-4225581775
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a7178746709bb3781aa0fcd612bd169310e4037)
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index e86bac770672..b8a5aad8849e 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.16.2";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-wXoqE3AZ5PQ8nxkJhfGrNdyJBKW8BF0loqqCs6A2Etg=";
-+    hash = "sha256-/5ax23jkD+DlR9566ok09kXX0E0fZTH4x5/AyopKnr4=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-7zonEXXrd5+QaQQcgHwGwj665YB9gBxtE8Yi09SGsPU=";
-+  vendorHash = "sha256-GTleFbdf7LYmtPaCYYpQ5NUdsP1nstzXIFJe75HajBY=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508642`
+Commit: [`dbfbe44b78ada489eb7b93fc0ad5cdc0224a85da`](https://github.com/NixOS/nixpkgs/commit/dbfbe44b78ada489eb7b93fc0ad5cdc0224a85da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbfbe44b78ada489eb7b93fc0ad5cdc0224a85da..pull/508642/head))
+Merge: [`6b0a02ca6078f2534c8cebfb01d9adaca6eae982`](https://github.com/NixOS/nixpkgs/commit/6b0a02ca6078f2534c8cebfb01d9adaca6eae982)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/24255123459
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-508642-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/pmfqdd14ljlzlza304ajvy6c6k49y0lk-topgrade-17.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-508642-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/b01y080mnyap46aac9arv5jxr8kdgvnr-topgrade-17.3.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-508642-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/b7kssycissj3wnk4h7ky5qswmf582xi3-topgrade-17.3.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-508642-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/vznblxirdfixk3cd1rbzx3fy6b7jfxra-topgrade-17.3.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topgrade
