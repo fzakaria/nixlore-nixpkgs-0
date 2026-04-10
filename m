@@ -1,55 +1,31 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc: relax native requirement with 'canExecute'
-Date: Fri, 10 Apr 2026 20:07:21 +0000
-Message-ID: <508737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc: relax native requirement with 'canExecute'
+Date: Fri, 10 Apr 2026 20:07:22 +0000
+Message-ID: <508737.patch.4c83b2b646c9@nixpkgs.nixlore.dev>
+In-Reply-To: <508737@nixpkgs.nixlore.dev>
+References: <508737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508737/commits/4c83b2b646c9cc598081cf3db70e3644c491fd7b
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -A pkgsStatic.ghc
-/nix/store/6icddv2wpp131hsw18a10hrn9sydm796-ghc-native-bignum-static-arm64-apple-darwin-9.12.2
-
-$ ./result/bin/runghc <<EOF
-main = print "hello"
-EOF
-"hello"
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508737
-base-commit: 59e1fb4ef0cfca43fdef5e3b89c44677535595a1
+ pkgs/development/compilers/ghc/common-hadrian.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 8f2541bea009..ed6582c474eb 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -388,7 +388,7 @@ assert !enableNativeBignum -> gmp != null;
+ assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
+ 
+ # It is currently impossible to cross-compile GHC with Hadrian.
+-assert lib.assertMsg (stdenv.buildPlatform == stdenv.hostPlatform)
++assert lib.assertMsg (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+   "GHC >= 9.6 can't be cross-compiled. If you meant to build a GHC cross-compiler, use `buildPackages`.";
+ 
+ let
