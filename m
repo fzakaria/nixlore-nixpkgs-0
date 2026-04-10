@@ -1,15 +1,15 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop_8.4.1_=E2=86=92_8.5.0?=
-Date: Fri, 10 Apr 2026 08:55:34 +0000
-Message-ID: <507619.closed.1775811334@nixpkgs.nixlore.dev>
-In-Reply-To: <507619@nixpkgs.nixlore.dev>
-References: <507619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.3.1 -> 29.4.0
+Date: Fri, 10 Apr 2026 09:03:21 +0000
+Message-ID: <507937.merged.1775811801@nixpkgs.nixlore.dev>
+In-Reply-To: <507937@nixpkgs.nixlore.dev>
+References: <507937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507937
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as be74081c49566be86cf9e7c133dd0772616c45f3.
