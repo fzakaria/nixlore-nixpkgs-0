@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kibot: init at 1.8.5
-Date: Fri, 10 Apr 2026 19:00:35 +0000
-Message-ID: <505852.rc3066220981@nixpkgs.nixlore.dev>
-In-Reply-To: <505852.patch.381c2d9d1fc0@nixpkgs.nixlore.dev>
-References: <505852@nixpkgs.nixlore.dev> <505852.patch.381c2d9d1fc0@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2026 19:00:53 +0000
+Message-ID: <505852.rc3066222230@nixpkgs.nixlore.dev>
+In-Reply-To: <505852.patch.7ec39c1e781e@nixpkgs.nixlore.dev>
+References: <505852@nixpkgs.nixlore.dev> <505852.patch.7ec39c1e781e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3066220981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3066222230
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kiauto/default.nix b/pkgs/development/python-modules/kiauto/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/error-helper/default.nix b/pkgs/development/python-modules/error-helper/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +    psutil
-> +    kicad9Pkg
-> +    kicad9
-> +  ];
+> +  src = fetchPypi {
+> +    pname = "error_helper";
+> +    inherit version;
+> +    hash = "sha256-7kbzGmidsZzhoE5p9Ddjn6oDc+HUzkN02ykS0e0JodY=";
+> +  };
 > +
-> +  postPatch = ''
-> +    substituteInPlace kiauto/misc.py \
-> +      --replace "KICAD_SHARE = '/usr/share/kicad/'" "KICAD_SHARE = '${kicad9Pkg}'"
+> +  build-system = [ setuptools ];
+> +  pyproject = true;
 
 ```suggestion
-      --replace-fail "KICAD_SHARE = '/usr/share/kicad/'" "KICAD_SHARE = '${kicad9Pkg}'"
 ```
