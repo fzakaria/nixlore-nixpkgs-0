@@ -1,27 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim: support per-plugin lua config
-Date: Fri, 10 Apr 2026 18:40:48 +0000
-Message-ID: <507984.rc3066123282@nixpkgs.nixlore.dev>
-In-Reply-To: <507984.patch.1d3553857b9c@nixpkgs.nixlore.dev>
-References: <507984@nixpkgs.nixlore.dev> <507984.patch.1d3553857b9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fetch distros at build time
+Date: Fri, 10 Apr 2026 18:42:59 +0000
+Message-ID: <507728.rc3066132810@nixpkgs.nixlore.dev>
+In-Reply-To: <507728.rc3065985376@nixpkgs.nixlore.dev>
+References: <507728@nixpkgs.nixlore.dev> <507728.rc3065985376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507984#discussion_r3066123282
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#discussion_r3066132810
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/plugin-submodule.nix b/pkgs/applications/editors/neovim/plugin-submodule.nix
-> @@ -26,6 +27,15 @@ let
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+> @@ -184,9 +266,23 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->  
-> +        type = lib.mkOption {
-> +          type = lib.types.either (lib.types.enum [
-> +            "lua"
-> +            "viml"
-> +          ]) lib.types.str;
-> +          description = "Language used in config. Configurations are aggregated per-language.";
-> +          default = "viml";
+> +          $out/opt/${binaryName}/${binaryName}
+> +    else
+> +      chmod +x $out/opt/${binaryName}/updater_bootstrap
+> +      patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+> +          $out/opt/${binaryName}/updater_bootstrap
+> +      install -Dm755 ${bootstrapLauncher}/bin/${binaryName} \
+> +          $out/opt/${binaryName}/${binaryName}
+> +    fi
 
-What's motivation for defaulting to `viml` in here when we're been changing it to `lua` ?
+Will change to it to `autoPatchelfHook` tho
