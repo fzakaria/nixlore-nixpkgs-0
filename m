@@ -1,33 +1,29 @@
-From: "Garry Cairns" <garryjcairns@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerd-fonts: fix attribute name for 'm+' font to be 'mplus' (#508908)
-Date: Sat, 11 Apr 2026 12:46:58 +0000
-Message-ID: <508958.patch.2c7ab3b693e5@nixpkgs.nixlore.dev>
-In-Reply-To: <508958@nixpkgs.nixlore.dev>
-References: <508958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-04-02 -> 0-unstable-2026-04-10
+Date: Sat, 11 Apr 2026 12:47:59 +0000
+Message-ID: <508788.c4229447201@nixpkgs.nixlore.dev>
+In-Reply-To: <508788@nixpkgs.nixlore.dev>
+References: <508788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508958/commits/2c7ab3b693e5568bd35d8d79994e771876b77d28
-X-GitHub-Login: garry-cairns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508788#issuecomment-4229447201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/nerd-fonts/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@qubitnano wants to merge this PR.
 
-diff --git a/pkgs/data/fonts/nerd-fonts/default.nix b/pkgs/data/fonts/nerd-fonts/default.nix
-index b1620a44c173..7078794a42b8 100644
---- a/pkgs/data/fonts/nerd-fonts/default.nix
-+++ b/pkgs/data/fonts/nerd-fonts/default.nix
-@@ -15,8 +15,9 @@ let
-     name:
-     let
-       lowerName = lib.strings.toLower name;
-+      sanitised = lib.strings.replaceStrings [ "+" ] [ "plus" ] lowerName;
-     in
--    if builtins.match "^[[:digit:]].*" lowerName != null then "_" + lowerName else lowerName;
-+    if builtins.match "^[[:digit:]].*" sanitised != null then "_" + sanitised else sanitised;
- 
-   convertVersion =
-     version: if builtins.match "^[[:digit:]].*" version != null then "+" + version else "";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qubitnano is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
