@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubeb: 0-unstable-2026-03-25 -> 0-unstable-2026-04-06
-Date: Sat, 11 Apr 2026 20:22:40 +0000
-Message-ID: <509075.patch.71a6f7d771dc@nixpkgs.nixlore.dev>
-In-Reply-To: <509075@nixpkgs.nixlore.dev>
-References: <509075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcachefs-tools: 1.37.4 -> 1.37.5
+Date: Sat, 11 Apr 2026 20:25:38 +0000
+Message-ID: <509076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509075/commits/71a6f7d771dc4f465170189c057dfba35ac2667d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509076
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cubeb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bump bcachefs to 1.37.5
 
-diff --git a/pkgs/by-name/cu/cubeb/package.nix b/pkgs/by-name/cu/cubeb/package.nix
-index 3881d45dd5e4..d23d91f68f0d 100644
---- a/pkgs/by-name/cu/cubeb/package.nix
-+++ b/pkgs/by-name/cu/cubeb/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cubeb";
--  version = "0-unstable-2026-03-25";
-+  version = "0-unstable-2026-04-06";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "cubeb";
--    rev = "774182f2c1b6d5e0d8ce975f2ed9f58fab7f1da2";
--    hash = "sha256-Wh/yKAritCLg0FGbM4i+iorgOZvmFysLlDxpuZH7NjI=";
-+    rev = "626d7d9f906e9f3cfb70be9e58af0f5a5f399a74";
-+    hash = "sha256-qo3gVlYGxKef7RVGngFDKuSODoVbSCaFZwoKY4RDaAk=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509076
+base-commit: 527d3572943c272d6038712a97c6587a3ccb2ff0
