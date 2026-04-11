@@ -1,61 +1,48 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assimp: 6.0.2 -> 6.0.4
-Date: Sat, 11 Apr 2026 16:26:16 +0000
-Message-ID: <509022.patch.5108a9209bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <509022@nixpkgs.nixlore.dev>
-References: <509022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigervnc: set mainProgram
+Date: Sat, 11 Apr 2026 16:26:23 +0000
+Message-ID: <509023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509022/commits/5108a9209bfd4fe956a9e5275d41478ce3c46ef5
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509023
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assimp/package.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+Setting the main program allows the usage of e.g. `nix run nixpkgs#tigervnc` I think `vncviewer` is a good choice.
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index e09e2ed5723f..d39ea3539775 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "assimp";
--  version = "6.0.2";
-+  version = "6.0.4";
-   outputs = [
-     "out"
-     "lib"
-@@ -21,19 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "assimp";
-     repo = "assimp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ixtqK+3iiL17GEbEVHz5S6+gJDDQP7bVuSfRMJMGEOY=";
-+    hash = "sha256-ryTgsN0z9BZBz7i9aUMKuneN5oqfxpduwJlb+Q0q3Mk=";
-   };
- 
--  patches = [
--    # Fix build with gcc15
--    # https://github.com/assimp/assimp/pull/6283
--    (fetchpatch {
--      name = "assimp-fix-invalid-vector-gcc15.patch";
--      url = "https://github.com/assimp/assimp/commit/59bc03d931270b6354690512d0c881eec8b97678.patch";
--      hash = "sha256-O+JPwcOdyFtmFE7eZojHo1DUavF5EhLYlUyxtYo/KF4=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
-@@ -58,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64;
-   checkPhase = ''
-     runHook preCheck
-+    # https://github.com/assimp/assimp/issues/6270 - test requires /var/tmp
-+    mkdir -p /var/tmp
-     bin/unit
-     runHook postCheck
-   '';
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509023
+base-commit: 64f5a79fc09c1d842c21ea6bca17cc13bedf9685
