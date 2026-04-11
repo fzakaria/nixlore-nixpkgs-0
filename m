@@ -1,44 +1,61 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] authelia: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Sat, 11 Apr 2026 19:48:48 +0000
-Message-ID: <509069.patch.2f306c3b82e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] authelia: 4.39.12 -> 4.39.18
+Date: Sat, 11 Apr 2026 19:48:49 +0000
+Message-ID: <509069.patch.72c31f9fa5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <509069@nixpkgs.nixlore.dev>
 References: <509069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509069/commits/2f306c3b82e1838ea01a440eace3c74e77401ace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509069/commits/72c31f9fa5fb6737ca0c40a8df208fad1eafac5a
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ce1e1291d982923ce9fd964e8eb808c2f460f5c)
+(cherry picked from commit a90d314ae62e93355c7ce691564e7c62c81ead81)
 ---
- pkgs/by-name/au/authelia/sources.nix | 2 +-
- pkgs/by-name/au/authelia/web.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/authelia/sources.nix | 8 ++++----
+ pkgs/by-name/au/authelia/web.nix     | 6 +++++-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
-index e11ab232d1cf..18b0c37e5e37 100644
+index 18b0c37e5e37..095d522635ad 100644
 --- a/pkgs/by-name/au/authelia/sources.nix
 +++ b/pkgs/by-name/au/authelia/sources.nix
-@@ -10,5 +10,5 @@ rec {
-     hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.39.12";
++  version = "4.39.18";
+ 
+   src = fetchFromGitHub {
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
++    hash = "sha256-IROdncF3TC1X9000jw0RGtrcFrzqRpG7g2QuLGQ/Q4k=";
    };
-   vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
--  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
-+  pnpmDepsHash = "sha256-Ck2nqFwDv3OxN0ONA3A+h4Rli1te+EYqKivcqrAInKw=";
+-  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
+-  pnpmDepsHash = "sha256-Ck2nqFwDv3OxN0ONA3A+h4Rli1te+EYqKivcqrAInKw=";
++  vendorHash = "sha256-ZDsLRMip2B8PPZu8VxW+91FVvwC2rXzohhAZFifT26g=";
++  pnpmDepsHash = "sha256-ki/jXNT9dIno1UIcDgBcsLdiKcaiw/dwnff3t9xv07o=";
  }
 diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
-index 9ae3faf4c9ba..9682c05adf78 100644
+index 9682c05adf78..dd4f8851f0c8 100644
 --- a/pkgs/by-name/au/authelia/web.nix
 +++ b/pkgs/by-name/au/authelia/web.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-       sourceRoot
-       ;
-     inherit pnpm; # This may be different than pkgs.pnpm
--    fetcherVersion = 1;
-+    fetcherVersion = 3;
-     hash = pnpmDepsHash;
+@@ -40,8 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
+   postPatch = ''
++    NL=$'\n'
++    LINE_BEFORE_HOST='allowedHosts: ["login.example.com", ...allowedHosts],'
++
+     substituteInPlace ./vite.config.ts \
+-      --replace 'outDir: "../internal/server/public_html"' 'outDir: "dist"'
++      --replace-fail 'outDir: "../internal/server/public_html"' 'outDir: "dist"' \
++      --replace-fail "$LINE_BEFORE_HOST" "$LINE_BEFORE_HOST$NL"'            host: "127.0.0.1",'
+   '';
+ 
+   postBuild = ''
