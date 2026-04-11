@@ -1,42 +1,42 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/59] nixos/tests/initrd-network-opentvpn: Explicit systemdStage1 arg
-Date: Sat, 11 Apr 2026 14:01:03 +0000
-Message-ID: <508979.patch.ee5dd90859c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/59] nixos/tests/hibernate: Explicit systemdStage1 arg
+Date: Sat, 11 Apr 2026 14:01:04 +0000
+Message-ID: <508979.patch.0f146213ded8@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/ee5dd90859c7a5dd76603d60f02c9a472f25d942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/0f146213ded8979a4cc323edc8c081ba6b5f4542
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                      | 4 +++-
- nixos/tests/initrd-network-openvpn/default.nix | 2 +-
+ nixos/tests/all-tests.nix | 4 +++-
+ nixos/tests/hibernate.nix | 2 +-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 894ed9020894..5d684cfe119a 100644
+index 5d684cfe119a..02f1fd0e5583 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -773,7 +773,9 @@ in
-     imports = [ ./initrd-luks-empty-passphrase.nix ];
-     _module.args.systemdStage1 = false;
-   };
--  initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn { };
-+  initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn {
+@@ -727,7 +727,9 @@ in
+   # 9pnet_virtio used to mount /nix partition doesn't support
+   # hibernation. This test happens to work on x86_64-linux but
+   # not on other platforms.
+-  hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix { };
++  hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
 +    systemdStage1 = false;
 +  };
-   initrd-network-ssh = handleTest ./initrd-network-ssh { };
-   initrd-secrets = handleTest ./initrd-secrets.nix { };
-   initrd-secrets-changing = handleTest ./initrd-secrets-changing.nix { };
-diff --git a/nixos/tests/initrd-network-openvpn/default.nix b/nixos/tests/initrd-network-openvpn/default.nix
-index f685e46dc467..0e4edcb4f70c 100644
---- a/nixos/tests/initrd-network-openvpn/default.nix
-+++ b/nixos/tests/initrd-network-openvpn/default.nix
-@@ -2,7 +2,7 @@
+   hibernate-systemd-stage-1 = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
+     systemdStage1 = true;
+   };
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index 9b840a4e14da..53daec48d6c0 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -4,7 +4,7 @@
    system ? builtins.currentSystem,
    config ? { },
    pkgs ? import ../.. { inherit system config; },
@@ -44,4 +44,4 @@ index f685e46dc467..0e4edcb4f70c 100644
 +  systemdStage1,
  }:
  
- import ../make-test-python.nix (
+ with import ../lib/testing-python.nix { inherit system pkgs; };
