@@ -1,70 +1,43 @@
-From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nixos/unifi: fix stop behavior
-Date: Sat, 11 Apr 2026 09:41:46 +0000
-Message-ID: <508917.patch.f0f23e9ffeb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] hath-rust: 1.15.0 -> 1.16.1
+Date: Sat, 11 Apr 2026 09:41:47 +0000
+Message-ID: <508917.patch.cfeab73b572c@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/f0f23e9ffeb55161a111aa54726776a1e0a64c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/cfeab73b572c673309f0d39347df08e11155f136
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bf408f553dce51db28bca06f21b5a6e9128563e)
+(cherry picked from commit 1b5ff2f9bf0c3f744247900aefc0b25850308b4a)
 ---
- nixos/modules/services/networking/unifi.nix | 11 ++++-------
- nixos/tests/unifi.nix                       | 11 +++++++++++
- 2 files changed, 15 insertions(+), 7 deletions(-)
+ pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 50f8f844188a..1e6236e6d47c 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -160,17 +160,14 @@ in
-       serviceConfig = {
-         Type = "notify";
-         ExecStart = "${cmd} start";
--        ExecStop = "${cmd} stop";
-+        ExecStop = [
-+          "${cmd} stop"
-+          "${lib.getExe' pkgs.util-linux "waitpid"} -t 30 -e $MAINPID"
-+        ];
-         Restart = "always";
--        TimeoutSec = "5min";
-         User = "unifi";
-         UMask = "0077";
-         WorkingDirectory = "${stateDir}";
--        # the stop command exits while the main process is still running, and unifi
--        # wants to manage its own child processes. this means we have to set KillSignal
--        # to something the main process ignores, otherwise every stop will have unifi.service
--        # fail with SIGTERM status.
--        KillSignal = "SIGCONT";
+diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
+index 88e90eb7c83a..55494c313376 100644
+--- a/pkgs/by-name/ha/hath-rust/package.nix
++++ b/pkgs/by-name/ha/hath-rust/package.nix
+@@ -8,16 +8,16 @@
  
-         # Hardening
-         AmbientCapabilities = "";
-diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
-index 0f357630b587..a15a622f78b8 100644
---- a/nixos/tests/unifi.nix
-+++ b/nixos/tests/unifi.nix
-@@ -21,8 +21,19 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hath-rust";
+-  version = "1.15.0";
++  version = "1.16.1";
  
-     machine.wait_for_unit("unifi.service")
-     machine.wait_for_open_port(8880)
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
-+    machine.succeed("pgrep mongod")
+   src = fetchFromGitHub {
+     owner = "james58899";
+     repo = "hath-rust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jFpoEN2tH7uSJzs2XvvIcl4ZWY1DfupKhINoO37MVAw=";
++    hash = "sha256-pRaheUWEbd2ClDxt5GDE0LF2xa+GU2/UnzZF/nH7DKc=";
+   };
  
-     status = json.loads(machine.succeed("curl --silent --show-error --fail-with-body http://localhost:8880/status"))
-     assert status["meta"]["rc"] == "ok"
-+
-+    machine.succeed("systemctl stop unifi.service")
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=inactive'")
-+    machine.fail("pgrep mongod")
-+
-+    machine.succeed("systemctl start unifi.service")
-+    machine.wait_for_unit("unifi.service")
-+    machine.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
-+    machine.succeed("pgrep mongod")
-   '';
- }
+-  cargoHash = "sha256-WSh4LxXRCKnE7vo9xM3bJK1s7rxONEnslWbE5YXVBXQ=";
++  cargoHash = "sha256-vndJckLMbu0bO5WLUtzX88xrb/SKRm3TwEfrV3S0bCU=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
