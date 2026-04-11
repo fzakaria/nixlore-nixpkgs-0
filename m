@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tandoor-recipes: 2.6.4 -> 2.6.5
-Date: Sat, 11 Apr 2026 06:56:16 +0000
-Message-ID: <508859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tandoor-recipes: 2.6.4 -> 2.6.5
+Date: Sat, 11 Apr 2026 06:56:17 +0000
+Message-ID: <508859.patch.35afb4ed39b7@nixpkgs.nixlore.dev>
+In-Reply-To: <508859@nixpkgs.nixlore.dev>
+References: <508859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508859/commits/35afb4ed39b726eb6154799fbc5fcf48639113ac
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/TandoorRecipes/recipes/releases/tag/2.6.5
 Diff: https://github.com/TandoorRecipes/recipes/compare/2.6.4...2.6.5
-
-Fixes [GHSA-w8pq-4pwf-r2m8](https://github.com/TandoorRecipes/recipes/security/advisories/GHSA-w8pq-4pwf-r2m8)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508859
-base-commit: 4d1989bd868697e6813e4e267a774c83de03f290
+ pkgs/by-name/ta/tandoor-recipes/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
+index 79e2f158d8e5..5ae1f5aec401 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/common.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "2.6.4";
++  version = "2.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     tag = version;
+-    hash = "sha256-PPx7rdJREh8qVHTk3a5j1lw3OwHXejravMGBak4u8b8=";
++    hash = "sha256-jLL945d0mwMAenpcrBayTWlVhrgsWD5TL/UXPZ3Qg9Y=";
+   };
+ 
+-  yarnHash = "sha256-9Oxp4C0iRaqsQG1e0DEdfUUAfSuZo/fiuQO0ofSJEXY=";
++  yarnHash = "sha256-Un5pHocZZrXajY3AGfqV1kjT9twE8B93rwoJMi4CILg=";
+ 
+   meta = {
+     homepage = "https://tandoor.dev/";
