@@ -1,73 +1,114 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] callPackage: Special treatment for mkPackage
-Date: Sat, 11 Apr 2026 15:41:55 +0000
-Message-ID: <509008.patch.edf26a79542b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] layers.buildNpmPackage: init
+Date: Sat, 11 Apr 2026 15:41:56 +0000
+Message-ID: <509008.patch.2af4fc1f0147@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/edf26a79542ba601bdeb152be1bd25bf38bab3dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/2af4fc1f0147d3389d574a1d507277fa8926a6ca
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The solution inside makeOverridable was fragile, and did not catch
-the potential issue that the new code reports.
-
-It's still not super pretty, but architecturally it won't get better
-than this because `by-name/**/package.nix` is tied to `callPackage`.
-
-Alternative solution: require a different file name, so that
-`callPackage` can be avoided.
 ---
- lib/customisation.nix | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ .../node/build-npm-package/layer.nix          | 75 +++++++++++++++++++
+ pkgs/build-support/package/make-package.nix   |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/build-support/node/build-npm-package/layer.nix
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 6a2612bf5bbf..1249d9e5aa64 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -197,17 +197,7 @@ rec {
-       in
-       if isAttrs result then
-         result
--        # Overriding `overrideDerivation` and `overrideAttrs` is a hack:
--        # `callPackage` shouldn't have to be aware of those functions and then
--        # fix them up, but it has to because the package arguments aren't part of
--        # the package fixpoint in `mkDerivation`.
--        #
--        # If the original package defines its own `override` method, but not
--        # `overrideDerivation`, we can assume it's a callPackage-aware `mkPackage`
--        # call.
--        # Otherwise, it is a legacy package, for which we still need to perform
--        # the hacky fixup.
--        // optionalAttrs (!(result ? override) || (result ? overrideDerivation)) {
-+        // {
-           override = overrideArgs;
-           overrideDerivation = fdrv: overrideResult (x: overrideDerivation x fdrv);
-           ${if result ? overrideAttrs then "overrideAttrs" else null} =
-@@ -340,7 +330,22 @@ rec {
- 
-     in
-     if missingArgs == { } then
--      makeOverridable f allArgs
-+      if fargs ? mkPackage then
-+        if fargs != { mkPackage = false; } then
-+          throw ''
-+            callPackage: A package function that uses `mkPackage` must only have `{ mkPackage }:` as its arguments.
-+            Any other dependencies should be taken from the `mkPackage` callback.
-+            Otherwise, such dependencies will not be overridable.
+diff --git a/pkgs/build-support/node/build-npm-package/layer.nix b/pkgs/build-support/node/build-npm-package/layer.nix
+new file mode 100644
+index 000000000000..582ec6cebe87
+--- /dev/null
++++ b/pkgs/build-support/node/build-npm-package/layer.nix
+@@ -0,0 +1,75 @@
++/**
++  `mkPackage` layer for building NPM packages.
++*/
++{
++  lib,
++  stdenv,
++  fetchNpmDeps,
++  buildPackages,
++  nodejs,
++  cctools,
++}:
 +
-+            To illustrate, a dependency `foo` can be retrieved with:
-+            { mkPackage }: mkPackage ({ layers, foo }: [
-+              ...
-+            ])
-+          ''
-+        else
-+          f allArgs
-+      else
-+        makeOverridable f allArgs
-     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
-     # which is used by nix-env and ofborg to filter out packages that don't evaluate.
-     # This way we're forced to fix such errors in Nixpkgs,
++let
++  # The fetcher needs the unpack related attributes
++  fetchInherited = {
++    src = null;
++    srcs = null;
++    sourceRoot = null;
++    prePatch = null;
++    patches = null;
++    postPatch = null;
++    patchFlags = null;
++  };
++in
++this: old:
++let
++  inherit (this) deps name version;
++in
++{
++  deps = {
++    inherit (deps.nodejs) fetchNpmDeps;
++    npmHooks = buildPackages.npmHooks.override {
++      inherit (deps) nodejs;
++    };
++    inherit (deps.npmHooks) npmConfigHook npmBuildHook npmInstallHook;
++  } // old.deps;
++  /**
++    Arguments for fetchNpmDeps
++  */
++  npmFetch =
++    {
++      name = "${name}-${version}-npm-deps";
++      hash = throw "Please specify npmFetch.hash in the package definition of ${name}";
++      forceEmptyCache = false;
++      forceGitDeps = false;
++      patchFlags = "";
++      postPatch = "";
++      prePatch = "";
++    }
++    // builtins.intersectAttrs fetchInherited this.setup
++    // old.npmFetch;
++  setup = old.setup or { } // {
++    inherit (deps) nodejs;
++    npmDeps = fetchNpmDeps this.npmFetch;
++    npmPruneFlags = old.setup.npmPruneFlags or this.setup.npmInstallFlags or [ ];
++    npmBuildScript = "build";
++    nativeBuildInputs =
++      old.setup.nativeBuildInputs
++      ++ [
++        deps.nodejs
++        deps.npmConfigHook
++        deps.npmBuildHook
++        deps.npmInstallHook
++        deps.nodejs.python
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
++    buildInputs = old.setup.buildInputs or [ ] ++ [ deps.nodejs ];
++    strictDeps = true;
++    # Stripping takes way too long with the amount of files required by a typical Node.js project.
++    dontStrip = old.dontStrip or true;
++  };
++  meta = (old.meta or { }) // {
++    platforms = old.meta.platforms or deps.nodejs.meta.platforms;
++  };
++}
+diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
+index 723c24023d06..647389bea80a 100644
+--- a/pkgs/build-support/package/make-package.nix
++++ b/pkgs/build-support/package/make-package.nix
+@@ -190,6 +190,8 @@ let
+ 
+   layers.noop = _this: _old: { };
+ 
++  layers.buildNpmPackage = callPackage ../node/build-npm-package/layer.nix { };
++
+   mkPackageWith =
+     {
+       # these are not overridable by the layer implementations - not suited for `deps`
