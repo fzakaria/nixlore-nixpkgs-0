@@ -1,16 +1,34 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bats: use writeText instead of passAsFile
-Date: Sat, 11 Apr 2026 14:52:16 +0000
-Message-ID: <498267.c4229619813@nixpkgs.nixlore.dev>
-In-Reply-To: <498267@nixpkgs.nixlore.dev>
-References: <498267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstask: enable darwin platform
+Date: Sat, 11 Apr 2026 16:41:36 +0000
+Message-ID: <498527.c4229777894@nixpkgs.nixlore.dev>
+In-Reply-To: <498527@nixpkgs.nixlore.dev>
+References: <498527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498267#issuecomment-4229619813
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498527#issuecomment-4229777894
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just realized I hadn't actually pushed my local changes.
-Changed `toFile` to `writeText` because `toFile` runs at eval time and that is not something that is required or wanted in this case I think.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498527`
+Commit: `50ddaa9f6779a3fd493e1d39daab9314568cb451`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dstask
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dstask
