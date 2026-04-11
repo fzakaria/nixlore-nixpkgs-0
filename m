@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resterm: 0.24.1 -> 0.26.2
-Date: Sat, 11 Apr 2026 18:09:14 +0000
-Message-ID: <509042.patch.759a89681911@nixpkgs.nixlore.dev>
-In-Reply-To: <509042@nixpkgs.nixlore.dev>
-References: <509042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazycommit: 1.4.0 -> 1.4.2
+Date: Sat, 11 Apr 2026 18:09:43 +0000
+Message-ID: <509035.c4229920134@nixpkgs.nixlore.dev>
+In-Reply-To: <509035@nixpkgs.nixlore.dev>
+References: <509035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509042/commits/759a89681911b4913b808f869ec1c5cf910b4b79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509035#issuecomment-4229920134
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-index 2159ccea52a0..4bd1b503f018 100644
---- a/pkgs/by-name/re/resterm/package.nix
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "resterm";
--  version = "0.24.1";
-+  version = "0.26.2";
- 
-   src = fetchFromGitHub {
-     owner = "unkn0wn-root";
-     repo = "resterm";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-7AgxDA1E20H2WYGFuwCIyBcB/1Zt58AbQwkEkcJdnq0=";
-+    sha256 = "sha256-Addc59NlrD4GMEuir2BKoURDjMcqZYtAq4UPRCxNmCE=";
-   };
- 
-   vendorHash = "sha256-AjckKD6NScBa8w9nWMdVExuNadz3vHnK854XXg3nj84=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509035`
+Commit: [`2d69a8cda2a28ac0e2f185e1dbe6f67fe2fe3254`](https://github.com/NixOS/nixpkgs/commit/2d69a8cda2a28ac0e2f185e1dbe6f67fe2fe3254) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d69a8cda2a28ac0e2f185e1dbe6f67fe2fe3254..pull/509035/head))
+Merge: [`24c5aa135bf13b95c633aac9ac53cb2b9e701e56`](https://github.com/NixOS/nixpkgs/commit/24c5aa135bf13b95c633aac9ac53cb2b9e701e56)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24288324512
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazycommit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazycommit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lazycommit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lazycommit
