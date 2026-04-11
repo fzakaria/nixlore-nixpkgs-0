@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm-sdl-cpp: 0-unstable-2026-01-20 -> 2.0.0-pre1-unstable-2026-10-05
-Date: Sat, 11 Apr 2026 13:50:24 +0000
-Message-ID: <508974.patch.02938111774b@nixpkgs.nixlore.dev>
-In-Reply-To: <508974@nixpkgs.nixlore.dev>
-References: <508974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgx: 0.10.1 -> 0.10.2
+Date: Sat, 11 Apr 2026 13:50:55 +0000
+Message-ID: <508966.merged.1775915455@nixpkgs.nixlore.dev>
+In-Reply-To: <508966@nixpkgs.nixlore.dev>
+References: <508966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508974/commits/02938111774ba0a6bb6c31277cfe520112c1972d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-index 54cfc3a09066..75a8f1338f5a 100644
---- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-+++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "projectm-sdl-cpp";
--  version = "0-unstable-2026-01-20";
-+  version = "2.0.0-pre1-unstable-2026-10-05";
- 
-   src = fetchFromGitHub {
-     owner = "projectM-visualizer";
-     repo = "frontend-sdl-cpp";
--    rev = "7a07229428c51378f43843cf160bcddc21ef70ff";
--    hash = "sha256-hz1Au5Gn10Yi5f7d7UiQOHTCU00Ze5UoQ40jirg54Pc=";
-+    rev = "4f729b07abd71b6cd304e81b0adc708beb98a622";
-+    hash = "sha256-vw0wQQnCXyojw82elbqhwAKMe7ZqPwWRQPbv715n8RI=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as 82ac103404ac10fdd0cd1e04e3347d68e45cb562.
