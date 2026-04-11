@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tscli: 0.2.0 -> 0.3.0
-Date: Sat, 11 Apr 2026 03:06:28 +0000
-Message-ID: <508818.patch.d41b7c5edc63@nixpkgs.nixlore.dev>
-In-Reply-To: <508818@nixpkgs.nixlore.dev>
-References: <508818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: add libxkbcommon and jdk 25, don't use system glfw by default
+Date: Sat, 11 Apr 2026 03:09:16 +0000
+Message-ID: <508813.rc3067495549@nixpkgs.nixlore.dev>
+In-Reply-To: <508813.patch.38704fd7ae43@nixpkgs.nixlore.dev>
+References: <508813@nixpkgs.nixlore.dev> <508813.patch.38704fd7ae43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508818/commits/d41b7c5edc63e0c3a0bff3f81adeddd1e56dba8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508813#discussion_r3067495549
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tscli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
 
-diff --git a/pkgs/by-name/ts/tscli/package.nix b/pkgs/by-name/ts/tscli/package.nix
-index 39b25169a38d..f4a475155e76 100644
---- a/pkgs/by-name/ts/tscli/package.nix
-+++ b/pkgs/by-name/ts/tscli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tscli";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jaxxstorm";
-     repo = "tscli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zOl+AXVEUPJtEcptT1ApIs+3Fq19XZGY3JFVUAGciEg=";
-+    hash = "sha256-vCRRPVQIMpVZr45dwKNCcA53j5lkGY8FvfXLmy/H5G8=";
-   };
- 
--  vendorHash = "sha256-bH8jYaA/54s2q9KgqEBHaPPwXJg/ch1ksKRvyEiMMmA=";
-+  vendorHash = "sha256-sVpwrdA30QklyFVdg+F1k27fbJFWIVCAJi+NN0XVQOw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+```suggestion
+longDescription = ''
+     Hello Minecraft! Launcher (HMCL) is a free, open-source, and cross-platform Minecraft launcher.
+     It provides comprehensive support for managing multiple game versions and mod loaders,
+     including Forge, NeoForge, Fabric, Quilt, LiteLoader, and OptiFine.
+     
+     Starting with Minecraft 1.26.1, Wayland support can be enabled
+     by adding the JDK arguments -DMC_DEBUG_ENABLED and
+     -DMC_DEBUG_PREFER_WAYLAND. If needed, configure them in
+     HMCL's advanced settings.
+   '';
+```
