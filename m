@@ -1,75 +1,90 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] hello, layers.buildNpmPackage: merge master updates into `mkPackage` form
-Date: Sat, 11 Apr 2026 15:42:03 +0000
-Message-ID: <509008.patch.a20976eec066@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] layers.fileset: init
+Date: Sat, 11 Apr 2026 15:42:04 +0000
+Message-ID: <509008.patch.e6c799c1179e@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/a20976eec0663b9a9cb51cc54505d140951f49a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/e6c799c1179e16449b772e2f966f07098e03d993
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merges post-rebase changes lost during conflict resolution of the
-single-fixpoint PR:
-
-- `hello`: bump to 2.12.3 with current hash, add gnulib cygwin patch,
-  add `identifiers.cpeParts.vendor`
-- `layers.buildNpmPackage`: default `deps.nodejs` from the layer argument
-  so callers don't have to wire it up explicitly
+Adds a `mkPackage` layer that sources a package from a `lib.fileset`,
+filling in `setup.src` via `lib.fileset.toSource`. Unlike `layers.derivation`,
+this layer does not require callers to clear any prior src attributes.
 ---
- pkgs/build-support/node/build-npm-package/layer.nix | 1 +
- pkgs/by-name/he/hello/package.nix                   | 8 ++++++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/build-support/package/layers/fileset.nix | 48 +++++++++++++++++++
+ pkgs/build-support/package/make-package.nix   |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/build-support/package/layers/fileset.nix
 
-diff --git a/pkgs/build-support/node/build-npm-package/layer.nix b/pkgs/build-support/node/build-npm-package/layer.nix
-index 582ec6cebe87..ca1c96a9db01 100644
---- a/pkgs/build-support/node/build-npm-package/layer.nix
-+++ b/pkgs/build-support/node/build-npm-package/layer.nix
-@@ -28,6 +28,7 @@ let
- in
- {
-   deps = {
-+    nodejs = nodejs;
-     inherit (deps.nodejs) fetchNpmDeps;
-     npmHooks = buildPackages.npmHooks.override {
-       inherit (deps) nodejs;
-diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
-index 8f7b7b85a3ef..56f7ba183393 100644
---- a/pkgs/by-name/he/hello/package.nix
-+++ b/pkgs/by-name/he/hello/package.nix
-@@ -8,19 +8,22 @@ mkPackage (
-     lib,
-     callPackage,
-     versionCheckHook,
-+    gnulib,
-   }:
-   [
-     (layers.derivation { inherit stdenv; })
-     (this: old: {
-       name = "hello";
--      version = "2.12.1";
-+      version = "2.12.3";
- 
-       setup = old.setup or { } // {
-         src = fetchurl {
-           url = "mirror://gnu/hello/hello-${this.version}.tar.gz";
--          hash = "sha256-jZkUKv2SV28wsM18tCqNxoCZmLxdYH2Idh9RLibH2yA=";
-+          hash = "sha256-DV9gFUOC/uELEUocNOeF2LH0kgc64tOm97FHaHs2aqA=";
-         };
- 
-+        patches = lib.optional stdenv.hostPlatform.isCygwin gnulib.patches.memcpy-fix-backport-250512;
+diff --git a/pkgs/build-support/package/layers/fileset.nix b/pkgs/build-support/package/layers/fileset.nix
+new file mode 100644
+index 000000000000..59e1dfe9760d
+--- /dev/null
++++ b/pkgs/build-support/package/layers/fileset.nix
+@@ -0,0 +1,48 @@
++/**
++  `mkPackage` layer for sourcing a package from a `lib.fileset`.
 +
-         doCheck = true;
-         doInstallCheck = true;
-         nativeInstallCheckInputs = [
-@@ -65,6 +68,7 @@ mkPackage (
-         maintainers = with lib.maintainers; [ stv0g ];
-         mainProgram = "hello";
-         platforms = lib.platforms.all;
-+        identifiers.cpeParts.vendor = "gnu";
-       };
-     })
-   ]
++  Usage:
++
++  ```nix
++  mkPackage ({ layers, lib, stdenv, ... }: [
++    (layers.derivation { inherit stdenv; })
++    (layers.fileset {
++      root = ./.;
++      fileset = lib.fileset.unions [ ./Makefile ./src ];
++      # optional; defaults to the package name
++      name = "my-package-src";
++    })
++    (this: old: {
++      name = "my-package";
++      version = "0.1";
++      setup = old.setup or { } // {
++        # no need to set src — the fileset layer fills it in
++      };
++    })
++  ])
++  ```
++
++  Unlike `layers.derivation`, this layer does not require you to clear out any
++  derivation attributes first: it simply populates `this.setup.src` from the
++  fileset. It also validates at evaluation time that every path referenced by
++  the fileset actually exists under `root`, surfacing typos early.
++*/
++{ lib }:
++
++{
++  root,
++  fileset,
++  name ? null,
++}:
++
++this: old:
++{
++  setup = old.setup or { } // {
++    src = lib.fileset.toSource {
++      inherit root fileset;
++    };
++  }
++  // lib.optionalAttrs (name != null) {
++    name = name;
++  };
++}
+diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
+index 81052f767578..70bb4f31767e 100644
+--- a/pkgs/build-support/package/make-package.nix
++++ b/pkgs/build-support/package/make-package.nix
+@@ -194,6 +194,8 @@ let
+ 
+   layers.buildNpmPackage = callPackage ../node/build-npm-package/layer.nix { };
+ 
++  layers.fileset = import ./layers/fileset.nix { inherit lib; };
++
+   mkPackageWith =
+     {
+       # these are not overridable by the layer implementations - not suited for `deps`
