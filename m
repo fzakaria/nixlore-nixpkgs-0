@@ -1,29 +1,22 @@
-From: "sm-idk" <sm-idk@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: 2603 -> 2604
-Date: Sat, 11 Apr 2026 10:08:06 +0000
-Message-ID: <508923.c4229241983@nixpkgs.nixlore.dev>
-In-Reply-To: <508923@nixpkgs.nixlore.dev>
-References: <508923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.5.2 -> 1.5.3
+Date: Sat, 11 Apr 2026 10:08:29 +0000
+Message-ID: <508762.rc3067876004@nixpkgs.nixlore.dev>
+In-Reply-To: <508762.patch.df256c933301@nixpkgs.nixlore.dev>
+References: <508762@nixpkgs.nixlore.dev> <508762.patch.df256c933301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508923#issuecomment-4229241983
-X-GitHub-Login: sm-idk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508762#discussion_r3067876004
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+> @@ -58,11 +58,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+```
 
-Command: `nixpkgs-review pr 508923`
-Commit: `8a422e625fb7328d28435d925384a6445e7dc9a0`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- fex
-- fex-headless
-- muvm
+Can be removed since rawler is not a submodule anymore. See: CyberTimon/RapidRAW@1b63809
