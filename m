@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhighscore: 0-unstable-2026-01-30 -> 0-unstable-2026-04-01
-Date: Sat, 11 Apr 2026 14:39:45 +0000
-Message-ID: <508989.patch.8246d879f73d@nixpkgs.nixlore.dev>
-In-Reply-To: <508989@nixpkgs.nixlore.dev>
-References: <508989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.8.3 -> 0.9.0
+Date: Sat, 11 Apr 2026 14:46:48 +0000
+Message-ID: <508988.r4093880381@nixpkgs.nixlore.dev>
+In-Reply-To: <508988@nixpkgs.nixlore.dev>
+References: <508988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508989/commits/8246d879f73d53fc0265be250cef5c559a1718e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508988#pullrequestreview-4093880381
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libhighscore/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libhighscore/package.nix b/pkgs/by-name/li/libhighscore/package.nix
-index 202c0dd199c4..89e0e2aa6fa8 100644
---- a/pkgs/by-name/li/libhighscore/package.nix
-+++ b/pkgs/by-name/li/libhighscore/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation {
-   pname = "libhighscore";
--  version = "0-unstable-2026-01-30";
-+  version = "0-unstable-2026-04-01";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "alicem";
-     repo = "libhighscore";
--    rev = "81366c670b777a6943dbdd955b9e867c8da247e7";
--    hash = "sha256-z+gMU9IA0F9alrhXNf5e+0/J87ChwVyCn26iA+ythBE=";
-+    rev = "a2fcebc004be977f45ecbe40e94a85d0c1690f43";
-+    hash = "sha256-npJDapediUTpDgevwfsEskEWSObPD/0ERFL0JWzAvM0=";
-   };
- 
-   nativeBuildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508988`
+Commit: [`8a0fe3e3afd2ba7da9f67c20990f7f9196990963`](https://github.com/NixOS/nixpkgs/commit/8a0fe3e3afd2ba7da9f67c20990f7f9196990963) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a0fe3e3afd2ba7da9f67c20990f7f9196990963..pull/508988/head))
+Merge: [`cf21ce2e726a714537e0430a76617c7be487a958`](https://github.com/NixOS/nixpkgs/commit/cf21ce2e726a714537e0430a76617c7be487a958)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24284682812
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
