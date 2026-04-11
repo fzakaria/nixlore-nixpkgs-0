@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.execnb: 0.3.2 -> 0.3.4
-Date: Sat, 11 Apr 2026 12:44:18 +0000
-Message-ID: <508957.patch.2a757031d2bb@nixpkgs.nixlore.dev>
-In-Reply-To: <508957@nixpkgs.nixlore.dev>
-References: <508957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.losant-rest: 2.1.3 -> 2.1.4
+Date: Sat, 11 Apr 2026 12:44:51 +0000
+Message-ID: <508750.merged.1775911491@nixpkgs.nixlore.dev>
+In-Reply-To: <508750@nixpkgs.nixlore.dev>
+References: <508750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508957/commits/2a757031d2bb7949b1c0e55e7531894437510fc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508750
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/execnb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index 56bfdfd766df..b0089cbae7bb 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "execnb";
--  version = "0.3.2";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-cj0By2OIwRKtDroUJGN8EFrS++2Vx4m6/3IWB4+uQdo=";
-+    hash = "sha256-2ttR/KDOeXYnnCKQ1/5+ZLEWrlz6nmWFly496nWZbAw=";
-   };
- 
-   pythonRelaxDeps = [ "fastcore" ];
+Merged into master as 39816e77de8aea6f9d7464b27a88e5211dec3967.
