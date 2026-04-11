@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
-Date: Sat, 11 Apr 2026 17:50:56 +0000
-Message-ID: <428742.rc3068359939@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 18:52:22 +0000
+Message-ID: <428742.rc3068430356@nixpkgs.nixlore.dev>
 In-Reply-To: <428742.rc3066749636@nixpkgs.nixlore.dev>
 References: <428742@nixpkgs.nixlore.dev> <428742.rc3066749636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r3068359939
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r3068430356
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  };
 
-```suggestion
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version-regex"
-      "release-(.+)"
-      "--custom-dep"
-      "cacheRoot"
-      "--custom-dep"
-      "cacheApp"
-    ];
-  };
-```
+Wait what, how does `nix-update --help` not mention `--custom-dep` yet it exists? My help output: https://gist.github.com/dtomvan/3bbe2dbee842008d92e50917be638b5d
 
-This may work, but I did not test it.
+Electron needs bumping often as well though so there may not be much value in an update script anyways now that I think of it...
+
+Edit: I'll test your suggestion...
+
+Edit2: it's unreleased https://github.com/Mic92/nix-update/commit/8a623d6323d6e52cad2619de99ae5583760f4a03
