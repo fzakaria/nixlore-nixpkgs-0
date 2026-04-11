@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.connect-box: ignore DeprecationWarning
-Date: Sat, 11 Apr 2026 23:02:15 +0000
-Message-ID: <509112.c4230334301@nixpkgs.nixlore.dev>
-In-Reply-To: <509112@nixpkgs.nixlore.dev>
-References: <509112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: 0-unstable-2025-11-15 -> 0-unstable-2026-04-11, disable strictflexarrays1 to fix build
+Date: Sat, 11 Apr 2026 23:02:35 +0000
+Message-ID: <509090.c4230334664@nixpkgs.nixlore.dev>
+In-Reply-To: <509090@nixpkgs.nixlore.dev>
+References: <509090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509112#issuecomment-4230334301
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509090#issuecomment-4230334664
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Compile time, yes — during the OW build itself. The `cc` in the log is the bootstrapped OW compiler (wcc386), not GCC. It crashes when compiling OW's own C runtime.
+> 
+> …so at _run_-time then. Cus _an_ OW is built, and it's trying to compile smth. And the binary that got bootstrapped during the build would be named `bwcc386`, not `wcc386`.
+> 
+> "—"… 😒
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509112`
-Commit: `dea347fb69921281042257b4611170c85480a8f5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.connect-box
-- python313Packages.connect-box.dist
-- python314Packages.connect-box
-- python314Packages.connect-box.dist
+Fixed, thank you - upstream issue is up.
