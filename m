@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: skip flaky du tests
-Date: Sat, 11 Apr 2026 15:38:59 +0000
-Message-ID: <509005.r4093921447@nixpkgs.nixlore.dev>
-In-Reply-To: <509005@nixpkgs.nixlore.dev>
-References: <509005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2405 -> 2.0.2413
+Date: Sat, 11 Apr 2026 15:40:51 +0000
+Message-ID: <508858.r4093922763@nixpkgs.nixlore.dev>
+In-Reply-To: <508858@nixpkgs.nixlore.dev>
+References: <508858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509005#pullrequestreview-4093921447
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508858#pullrequestreview-4093922763
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 79735 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
