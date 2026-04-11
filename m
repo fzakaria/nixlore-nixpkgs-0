@@ -1,43 +1,44 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] netlify-cli: switch to layers.stdenvMkDerivation
-Date: Sat, 11 Apr 2026 15:42:11 +0000
-Message-ID: <509008.patch.0320b0c75fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] layers.stdenvMkDerivation: expose `outputs` list on public
+Date: Sat, 11 Apr 2026 15:42:12 +0000
+Message-ID: <509008.patch.6af561b4dbb4@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/0320b0c75fe0603ca31a9c322c6046b1826ce411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/6af561b4dbb43bf81385047bbdad0b7ebfa5c641
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move the existing netlify-cli canary off the minimal `layers.derivation`
-onto the full `layers.stdenvMkDerivation` so it exercises the
-mkPackage-native implementation of env extraction, cmakeFlags/mesonFlags,
-NIX_MAIN_PROGRAM injection, and env validation end-to-end against a
-real package, not just the regression test suite.
+Match `stdenv.mkDerivation`'s public surface so consumers that iterate
+`pkg.outputs` (or otherwise read the outputs list directly off the
+package) see the same thing via the mkPackage path as via the legacy
+path. The layer already exposes each individual output as a keyed
+attrset (`pkg.dev`, `pkg.man`, ...) via `lib.genAttrs` on
+`this.drvAttrs.outputs`; this just adds the list itself alongside
+them.
 
-The drvPath shifts because the derivation now picks up `cmakeFlags`,
-`mesonFlags`, and `NIX_MAIN_PROGRAM = "netlify"` (from
-`meta.mainProgram`), which are the exact additions
-`stdenv.mkDerivation` applies to its attrs and which
-`layers.derivation` deliberately does not. The build itself still
-produces a working netlify-cli, verified by `nix-build -A netlify-cli`.
+A regression test asserting `pkg.outputs` parity between
+`mkDerivationAsPackage` and `stdenv.mkDerivation` for a three-output
+package is added in the next commit.
 ---
- pkgs/by-name/ne/netlify-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/package/make-package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ne/netlify-cli/package.nix b/pkgs/by-name/ne/netlify-cli/package.nix
-index 4bc0db0d8c95..60c6791c8fdb 100644
---- a/pkgs/by-name/ne/netlify-cli/package.nix
-+++ b/pkgs/by-name/ne/netlify-cli/package.nix
-@@ -13,7 +13,7 @@ mkPackage (
-     ...
-   }:
-   [
--    (layers.derivation { inherit stdenv; })
-+    (layers.stdenvMkDerivation { inherit stdenv; })
-     (this: old: {
-       name = "netlify-cli";
-       version = "23.15.0";
+diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
+index 6145f7fab1ae..7d1724709307 100644
+--- a/pkgs/build-support/package/make-package.nix
++++ b/pkgs/build-support/package/make-package.nix
+@@ -399,6 +399,10 @@ let
+           drvPath =
+             assert this.validity.handled;
+             this.drvOutAttrs.drvPath;
++          # Match `stdenv.mkDerivation`'s public surface so consumers
++          # that iterate `pkg.outputs` see the same list in both
++          # forms.
++          inherit (this.drvAttrs) outputs;
+         }
+         // outputs;
+     };
