@@ -1,38 +1,29 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.grpcio-tools: 1.78.0 -> 1.80.0
-Date: Sat, 11 Apr 2026 07:10:36 +0000
-Message-ID: <508861.patch.5d30d49948c2@nixpkgs.nixlore.dev>
-In-Reply-To: <508861@nixpkgs.nixlore.dev>
-References: <508861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 2.6.4 -> 2.6.5
+Date: Sat, 11 Apr 2026 07:10:49 +0000
+Message-ID: <508859.c4228410410@nixpkgs.nixlore.dev>
+In-Reply-To: <508859@nixpkgs.nixlore.dev>
+References: <508859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508861/commits/5d30d49948c2f621e55ac47ae6b09a00d596ee0c
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508859#issuecomment-4228410410
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index 00033efa4620..d079a2447a3f 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -13,13 +13,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.78.0";
-+  version = "1.80.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "grpcio_tools";
-     inherit version;
--    hash = "sha256-Sw3YZWAnQxbhVdklFYJ2+FZFCBkwiLxD4g0/Xf+Vays=";
-+    hash = "sha256-JgUrGcbODc9S0QJElq6j4r36hkFZ8G3HuXsi0EGpSyY=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package tandoor-recipes.passthru.tests`
+Commit: `35afb4ed39b726eb6154799fbc5fcf48639113ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tandoor-recipes.passthru.tests.tandoor-recipes
+- tandoor-recipes.passthru.tests.tandoor-recipes-media
+- tandoor-recipes.passthru.tests.tandoor-recipes-script-name
