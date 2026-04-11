@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update convertAttrName function for name sanitization
-Date: Sat, 11 Apr 2026 09:48:36 +0000
-Message-ID: <508917.reopened.1775900916@nixpkgs.nixlore.dev>
-In-Reply-To: <508917@nixpkgs.nixlore.dev>
-References: <508917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ai-edge-litert: 2.1.3 -> 2.1.4
+Date: Sat, 11 Apr 2026 09:49:22 +0000
+Message-ID: <508913.merged.1775900962@nixpkgs.nixlore.dev>
+In-Reply-To: <508913@nixpkgs.nixlore.dev>
+References: <508913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as dce8722fe16964714c35e56f0ddfc07f9fd8add7.
