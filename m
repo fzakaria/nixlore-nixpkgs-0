@@ -1,46 +1,42 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnumake: enable strictDeps
-Date: Sat, 11 Apr 2026 20:48:38 +0000
-Message-ID: <509079.patch.2ff762ccf7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnumake: fix nixpkgs-vet
+Date: Sat, 11 Apr 2026 20:48:39 +0000
+Message-ID: <509079.patch.ccbc105ed011@nixpkgs.nixlore.dev>
 In-Reply-To: <509079@nixpkgs.nixlore.dev>
 References: <509079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509079/commits/2ff762ccf7b402df0d01d9e616ac006c9f1388ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509079/commits/ccbc105ed011a7f0fbca4586982900e9d3938bc8
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnumake/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/stdenv/linux/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnumake/package.nix b/pkgs/by-name/gn/gnumake/package.nix
-index 65d53dd648d9..79716bd7e852 100644
---- a/pkgs/by-name/gn/gnumake/package.nix
-+++ b/pkgs/by-name/gn/gnumake/package.nix
-@@ -39,18 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
-   # directory until derivation realization to avoid unnecessary Nix evaluations.
-   patches = lib.filesystem.listFilesRecursive ./patches;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index e2c2131eb762..d8c9470e5dfa 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -648,10 +648,6 @@ in
+           inherit (prevStage) expand-response-params;
+         };
  
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-   ]
--  ++ lib.optionals (!inBootstrap) [ texinfo ];
-+  ++ lib.optionals (!inBootstrap) [ texinfo ]
-+  ++ lib.optional stdenv.isCygwin gettext;
- 
--  buildInputs =
--    lib.optionals guileEnabled [ guile ]
--    # gettext gets pulled in via autoreconfHook because strictDeps is not set,
--    # and is linked against. Without this, it doesn't end up in HOST_PATH.
--    # TODO: enable strictDeps, and either make this dependency explicit, or remove it
--    ++ lib.optional stdenv.isCygwin gettext;
-+  buildInputs = lib.optionals guileEnabled [ guile ];
- 
-   configureFlags =
-     lib.optional guileEnabled "--with-guile"
+-        # To allow users' overrides inhibit dependencies too heavy for
+-        # bootstrap, like guile: https://github.com/NixOS/nixpkgs/issues/181188
+-        gnumake = super.gnumake.override { inBootstrap = true; };
+-
+         gcc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+           nativeTools = false;
+           nativeLibc = false;
+@@ -869,8 +865,6 @@ in
+                 libunistring
+                 ;
+             };
+-
+-            gnumake = super.gnumake.override { inBootstrap = false; };
+           }
+           // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
+             # Need to get rid of these when cross-compiling.
