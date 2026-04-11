@@ -1,58 +1,89 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.chromadb: 1.5.5 -> 1.5.7
-Date: Sat, 11 Apr 2026 19:56:14 +0000
-Message-ID: <509071.patch.6416786e3248@nixpkgs.nixlore.dev>
-In-Reply-To: <509071@nixpkgs.nixlore.dev>
-References: <509071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: 2026.01 -> 2026.04
+Date: Sat, 11 Apr 2026 19:56:39 +0000
+Message-ID: <509062.c4230084593@nixpkgs.nixlore.dev>
+In-Reply-To: <509062@nixpkgs.nixlore.dev>
+References: <509062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509071/commits/6416786e324801f52af809f9e3a042a3135c451e
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509062#issuecomment-4230084593
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chromadb/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 25f2b15209b1..000a11787feb 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -68,19 +68,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "chromadb";
--  version = "1.5.5";
-+  version = "1.5.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chroma-core";
-     repo = "chroma";
-     tag = finalAttrs.version;
--    hash = "sha256-Y/M7awTi2AJTh4xRY0MIfnC9ygy62fG7X3W9QUxW2XE=";
-+    hash = "sha256-JrkfLwEL7iTL9P/4UDM4hFQtRL1JYH47dgZ1d+Mphqw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-yx5OMZSWRAP732lRypap79vr2I72aT+TWooo+5e0wDQ=";
-+    hash = "sha256-Szy2mSTriMwMViVTbI+0XaizcQBKh1Ncipf84moDREI=";
-   };
- 
-   # Can't use fetchFromGitHub as the build expects a zipfile
-@@ -102,7 +102,12 @@ buildPythonPackage (finalAttrs: {
-                        "anonymized_telemetry: bool = False"
-     ''
-     # error: queries overflow the depth limit!
-+    # https://github.com/chroma-core/chroma/issues/6891
-+    # https://github.com/chroma-core/chroma/issues/6892
-+    # https://github.com/chroma-core/chroma/issues/6687
-     + ''
-+      sed -i '1i #![recursion_limit = "256"]' rust/blockstore/src/lib.rs
-+      sed -i '1i #![recursion_limit = "256"]' rust/index/src/lib.rs
-       sed -i '1i #![recursion_limit = "256"]' rust/segment/src/lib.rs
-     '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509062`
+Commit: [`61c588b5652a92e53c249b5b85237feb95835a34`](https://github.com/NixOS/nixpkgs/commit/61c588b5652a92e53c249b5b85237feb95835a34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61c588b5652a92e53c249b5b85237feb95835a34..pull/509062/head))
+Merge: [`b0f1450720e63d9c97f20f1a81662d84248f8fef`](https://github.com/NixOS/nixpkgs/commit/b0f1450720e63d9c97f20f1a81662d84248f8fef)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/24289943140
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- android-image-kitchen
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- ubootPythonTools.binman
+- ubootPythonTools.binman.dist
+- ubootQemuX86
+- ubootQemuX86_64
+- ubootTools
+- ubootTools.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- android-image-kitchen
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- ubootBananaPim64
+- ubootCM3588NAS
+- ubootNanoPCT4
+- ubootNanoPCT6
+- ubootNanoPiR5S
+- ubootOdroidC2
+- ubootOlimexA64Olinuxino
+- ubootOlimexA64Teres1
+- ubootOrangePi3
+- ubootOrangePi3B
+- ubootOrangePi5
+- ubootOrangePi5Max
+- ubootOrangePi5Plus
+- ubootOrangePiZero2
+- ubootOrangePiZero3
+- ubootOrangePiZeroPlus2H5
+- ubootPine64
+- ubootPine64LTS
+- ubootPinebook
+- ubootPinebookPro
+- ubootPythonTools.binman
+- ubootPythonTools.binman.dist
+- ubootQemuAarch64
+- ubootQuartz64B
+- ubootROCPCRK3399
+- ubootRadxaZero3W
+- ubootRaspberryPi3_64bit
+- ubootRaspberryPi4_64bit
+- ubootRaspberryPiAarch64
+- ubootRock4CPlus
+- ubootRock5ModelB
+- ubootRock64
+- ubootRock64v2
+- ubootRockPi4
+- ubootRockPiE
+- ubootRockPro64
+- ubootSopine
+- ubootTools
+- ubootTools.man
+- ubootTuringRK1
