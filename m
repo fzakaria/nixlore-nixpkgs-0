@@ -1,49 +1,71 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dopewars: fix build with gcc15
-Date: Sat, 11 Apr 2026 01:16:58 +0000
-Message-ID: <508805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dopewars: fix build with gcc15
+Date: Sat, 11 Apr 2026 01:16:59 +0000
+Message-ID: <508805.patch.312e4af562f3@nixpkgs.nixlore.dev>
+In-Reply-To: <508805@nixpkgs.nixlore.dev>
+References: <508805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508805/commits/312e4af562f3cfc23e64883f40ab9490355b50fc
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/322283491
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508805
-base-commit: b6a81b2f39a9591e5ef13a8f76eb7062f8b027ea
+ pkgs/by-name/do/dopewars/0002-fix_gcc15.patch | 26 +++++++++++++++++++
+ pkgs/by-name/do/dopewars/package.nix          |  8 ++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/do/dopewars/0002-fix_gcc15.patch
+
+diff --git a/pkgs/by-name/do/dopewars/0002-fix_gcc15.patch b/pkgs/by-name/do/dopewars/0002-fix_gcc15.patch
+new file mode 100644
+index 000000000000..594cc5aa5081
+--- /dev/null
++++ b/pkgs/by-name/do/dopewars/0002-fix_gcc15.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/gtkport/itemfactory.c b/src/gtkport/itemfactory.c
++index b7a8c3f..980682c 100644
++--- a/src/gtkport/itemfactory.c
+++++ b/src/gtkport/itemfactory.c
++@@ -217,7 +217,7 @@ void dp_gtk_item_factory_create_item(DPGtkItemFactory *ifactory,
++   new_child->widget = menu_item;
++   if (entry->callback) {
++     g_signal_connect(G_OBJECT(menu_item), "activate",
++-                     entry->callback, callback_data);
+++                     G_CALLBACK(entry->callback), callback_data);
++   }
++ 
++   if (parent) {
++diff --git a/src/gtkport/itemfactory.h b/src/gtkport/itemfactory.h
++index a1d5b1d..2702595 100644
++--- a/src/gtkport/itemfactory.h
+++++ b/src/gtkport/itemfactory.h
++@@ -59,7 +59,7 @@ GtkItemFactory *dp_gtk_item_factory_new(const gchar *path,
++ 
++ typedef gchar *(*DPGtkTranslateFunc) (const gchar *path, gpointer func_data);
++ 
++-typedef void (*DPGtkItemFactoryCallback) ();
+++typedef void (*DPGtkItemFactoryCallback) (GtkWidget *widget, gpointer data);
++ 
++ typedef struct _DPGtkItemFactoryEntry DPGtkItemFactoryEntry;
++ typedef struct _DPGtkItemFactory DPGtkItemFactory;
+diff --git a/pkgs/by-name/do/dopewars/package.nix b/pkgs/by-name/do/dopewars/package.nix
+index ab3f7603b86c..7b9dea613aed 100644
+--- a/pkgs/by-name/do/dopewars/package.nix
++++ b/pkgs/by-name/do/dopewars/package.nix
+@@ -34,8 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ncurses
+   ];
+ 
+-  # remove the denied setting of setuid bit permission
+-  patches = [ ./0001-remove_setuid.patch ];
++  patches = [
++    # remove the denied setting of setuid bit permission
++    ./0001-remove_setuid.patch
++    # fix compilation errors with gcc15
++    ./0002-fix_gcc15.patch
++  ];
+ 
+   # run dopewars with -f so that it finds its scoreboard file in ~/.local/share
+   postInstall = ''
