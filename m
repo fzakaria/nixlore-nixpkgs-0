@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.8.2 -> 5.8.3
-Date: Sat, 11 Apr 2026 10:46:48 +0000
-Message-ID: <508932.patch.7b87ff0f32dd@nixpkgs.nixlore.dev>
-In-Reply-To: <508932@nixpkgs.nixlore.dev>
-References: <508932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] libjpeg: 3.1.3 -> 3.1.4
+Date: Sat, 11 Apr 2026 10:50:16 +0000
+Message-ID: <508930.merged.1775904616@nixpkgs.nixlore.dev>
+In-Reply-To: <508930@nixpkgs.nixlore.dev>
+References: <508930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508932/commits/7b87ff0f32ddd0880014a139acac33b20eefd6e7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508930
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.3
-(cherry picked from commit 4c12e84d3f3f12456f9b51ed1d1ab5234cb484fd)
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 756d8f6677a0..a0e1e67a577c 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
--  version = "5.8.2";
-+  version = "5.8.3";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
--    hash = "sha256-iQlm7D9dXMFRB3h54VfAWTUApSL0E6xQuibSKpoUUhQ=";
-+    hash = "sha256-//H/zysNqE0wihTeUToaoj1OmqNGTRfmS5cUv90Lv7Y=";
-   };
- 
-   strictDeps = true;
+Merged into staging-25.11 as 530346922cfaa9e49f53f1537b785a9c121311ee.
