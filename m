@@ -1,25 +1,67 @@
 From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kibot: init at 1.8.5
-Date: Sat, 11 Apr 2026 17:43:57 +0000
-Message-ID: <505852.rc3068352982@nixpkgs.nixlore.dev>
-In-Reply-To: <505852.rc3066227595@nixpkgs.nixlore.dev>
-References: <505852@nixpkgs.nixlore.dev> <505852.rc3066227595@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 20:46:42 +0000
+Message-ID: <505852.c4230153897@nixpkgs.nixlore.dev>
+In-Reply-To: <505852@nixpkgs.nixlore.dev>
+References: <505852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3068352982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#issuecomment-4230153897
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kicad/base.nix b/pkgs/by-name/ki/kicad/base.nix
-> @@ -89,7 +89,17 @@ stdenv.mkDerivation (finalAttrs: {
->      ./writable.patch
->      # https://gitlab.com/kicad/code/kicad/-/issues/15687
->      ./runtime_stock_data_path.patch
-> -  ];
-> +  ]
-> +  ++ (
-> +    if stable then # patch only works on stable 9/10
+## `nixpkgs-review` result
 
-Actually, going to revert this. Doesn't work for the non-stable versions (they show up as 10.0, but they aren't compatible with the patch)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 505852`
+Commit: `381c2d9d1fc04a8b591e61d0b56b7b4f162d8481`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 41 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- interactive-html-bom
+- interactive-html-bom-inti-cmnb
+- interactive-html-bom.dist
+- kibot
+- kibot.dist
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicad-unstable
+- kicad-unstable-small
+- kicad9
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- nixpkgs-manual
+- python313Packages.error-helper
+- python313Packages.error-helper.dist
+- python313Packages.kiauto
+- python313Packages.kiauto.dist
+- python313Packages.kicad
+- python313Packages.kicad9
+- python313Packages.kicadcliwrapper
+- python313Packages.kicadcliwrapper.dist
+- python313Packages.pcbnewtransition
+- python313Packages.pcbnewtransition.dist
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.error-helper
+- python314Packages.error-helper.dist
+- python314Packages.kiauto
+- python314Packages.kiauto.dist
+- python314Packages.kicad
+- python314Packages.kicad9
+- python314Packages.kicadcliwrapper
+- python314Packages.kicadcliwrapper.dist
+- python314Packages.pcbnewtransition
+- python314Packages.pcbnewtransition.dist
