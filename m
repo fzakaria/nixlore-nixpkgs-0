@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Update convertAttrName function for name sanitization
-Date: Sat, 11 Apr 2026 09:58:31 +0000
-Message-ID: <508917.closed.1775901511@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 09:58:37 +0000
+Message-ID: <508917.reopened.1775901517@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
