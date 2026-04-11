@@ -1,20 +1,51 @@
-From: "TureBentzin" <TureBentzin@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models: init at 0.11.4
-Date: Sat, 11 Apr 2026 09:35:14 +0000
-Message-ID: <508854.r4093609878@nixpkgs.nixlore.dev>
-In-Reply-To: <508854@nixpkgs.nixlore.dev>
-References: <508854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ao3downloader: 2026.2.0 -> 2026.4.2, fix build
+Date: Sat, 11 Apr 2026 09:35:53 +0000
+Message-ID: <508916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508854#pullrequestreview-4093609878
-X-GitHub-Login: TureBentzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508916
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+diff: https://github.com/nianeyna/ao3downloader/compare/v2026.2.0...v2026.4.2
+nfd: https://nfd.1l.is/?selected=ao3downloader
 
-Interesting tool.
-That's _next level_ of "monitoring the AI Situration" (;
+While `ao3downloader` doesn't officially support Python 3.13, it is required for one of the dependencies `standard-imghdr`. It builds and runs fine with the unsupported Python 3.13. The package fails to build otherwise.
 
-Reviewed-by: TureBentzin <TureBentzin@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and xother READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508916
+base-commit: 617a1bb41e56428d5f66fe5ae0f1080fb5111f4a
