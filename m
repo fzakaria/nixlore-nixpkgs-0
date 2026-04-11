@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.okta_okta: 6.6.1 -> 6.9.0
-Date: Sat, 11 Apr 2026 03:21:08 +0000
-Message-ID: <508824.patch.a99a44714115@nixpkgs.nixlore.dev>
-In-Reply-To: <508824@nixpkgs.nixlore.dev>
-References: <508824@nixpkgs.nixlore.dev>
+Subject: Re: Glances exposes the REST API without authentication
+Date: Sat, 11 Apr 2026 03:22:26 +0000
+Message-ID: <508658.c4228061474@nixpkgs.nixlore.dev>
+In-Reply-To: <508658@nixpkgs.nixlore.dev>
+References: <508658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508824/commits/a99a4471411590a7e329ad9121b4609aba191952
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508658#issuecomment-4228061474
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Here is the commit which looks like it will likely apply cleanly as a patch: https://github.com/nicolargo/glances/commit/fb0263af0c2d06f87667eb804bc8e147f243aa5c
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 580980abb969..b9c42144edbb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1004,13 +1004,13 @@
-     "vendorHash": "sha256-ucXmHK7jrahc78nE2cf5p5PPCSNV5DAQ53KM2SfJnjo="
-   },
-   "okta_okta": {
--    "hash": "sha256-sr3Q39Lx47+OT4alUEic7PBvtZKTwQ9Do15YfbVn9b4=",
-+    "hash": "sha256-Ub41ML88NKsMC6q1C67DCBTrG9qD0cBhAkizZdIRRBc=",
-     "homepage": "https://registry.terraform.io/providers/okta/okta",
-     "owner": "okta",
-     "repo": "terraform-provider-okta",
--    "rev": "v6.6.1",
-+    "rev": "v6.9.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-EqXLfVayaOG/G3c6EkgQoPGNwnG2qKSlDo2ai/onmQE="
-+    "vendorHash": "sha256-0NaqVCibwiK7WY6hIFGd2kB/okyh6ZsZ+BAe5mGP38A="
-   },
-   "oktadeveloper_oktaasa": {
-     "hash": "sha256-2LhxgowqKvDDDOwdznusL52p2DKP+UiXALHcs9ZQd0U=",
+For what it's worht, it doesn't change the default behaviour and just emits a warning.
