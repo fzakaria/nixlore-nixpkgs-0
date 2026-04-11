@@ -1,27 +1,27 @@
 From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yaziPlugins.clipboard: init at unstable-2026-02-10
-Date: Sat, 11 Apr 2026 11:12:15 +0000
-Message-ID: <508938.patch.320f875ac2aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yaziPlugins.yafg: init at unstable-2026-01-10
+Date: Sat, 11 Apr 2026 11:12:16 +0000
+Message-ID: <508938.patch.b93ca56853e3@nixpkgs.nixlore.dev>
 In-Reply-To: <508938@nixpkgs.nixlore.dev>
 References: <508938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508938/commits/320f875ac2aae2f293c13046e418d651c24e9082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508938/commits/b93ca56853e3d12727e2d6bde4b061a686c9b7a3
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/clipboard/default.nix     | 23 +++++++++++++++++++
+ pkgs/by-name/ya/yazi/plugins/yafg/default.nix | 23 +++++++++++++++++++
  1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/yafg/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/yafg/default.nix b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
 new file mode 100644
-index 000000000000..eb7b05160709
+index 000000000000..9caad715c4a2
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -29,19 +29,19 @@ index 000000000000..eb7b05160709
 +  mkYaziPlugin,
 +}:
 +mkYaziPlugin {
-+  pname = "clipboard.yazi";
-+  version = "0-unstable-2026-02-10";
++  pname = "yafg.yazi";
++  version = "0-unstable-2026-01-10";
 +
 +  src = fetchFromGitHub {
 +    owner = "XYenon";
-+    repo = "clipboard.yazi";
-+    rev = "3b9681091b783d6bc5d07172afd6159060a7db63";
-+    hash = "sha256-8p2RC8F8JH1K36HebJM58stHX+lFLD+KYQxfdJm06y0=";
++    repo = "yafg.yazi";
++    rev = "dd03b133d6cd1ff92368360558da193517169f9e";
++    hash = "sha256-xTZ+6KRr85A4QpPWAE9QN1AnUVnCw/tvRvsWOmmayao=";
 +  };
 +
 +  meta = {
-+    description = "Clipboard sync plugin for Yazi that copies yanked file paths to the system clipboard";
-+    homepage = "https://github.com/XYenon/clipboard.yazi";
++    description = "Fuzzy find and grep plugin for Yazi file manager with interactive ripgrep and fzf search";
++    homepage = "https://github.com/XYenon/yafg.yazi";
 +    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ xyenon ];
 +  };
