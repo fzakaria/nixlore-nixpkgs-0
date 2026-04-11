@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20260410 -> 1.0.2.20260411
-Date: Sat, 11 Apr 2026 07:33:34 +0000
-Message-ID: <508864.patch.839c2c777a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <508864@nixpkgs.nixlore.dev>
-References: <508864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.11.3 -> 9.11.4
+Date: Sat, 11 Apr 2026 07:38:43 +0000
+Message-ID: <508808.c4228660992@nixpkgs.nixlore.dev>
+In-Reply-To: <508808@nixpkgs.nixlore.dev>
+References: <508808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508864/commits/839c2c777a5f41db93035c3449ba04c65c90dac2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508808#issuecomment-4228660992
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 8ac1eb348f2a..c8ee8154e42f 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20260410";
-+  version = "1.0.2.20260411";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-XhH04df3ikVy3yxVzipIdybghKAwi1/9kVH8bsNAp5E=";
-+    hash = "sha256-24VElVHBxL7czt72+iDuHxw8V+ivpcOTx0wNDdmcPWM=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508808`
+Commit: [`82ebeb39cb4951cc7aad0b52f803a99b95bcdb0a`](https://github.com/NixOS/nixpkgs/commit/82ebeb39cb4951cc7aad0b52f803a99b95bcdb0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82ebeb39cb4951cc7aad0b52f803a99b95bcdb0a..pull/508808/head))
+Merge: [`0bf2ffc66e9015da3115bce92bb1e547747e9411`](https://github.com/NixOS/nixpkgs/commit/0bf2ffc66e9015da3115bce92bb1e547747e9411)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24277621100
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- saga
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- saga
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- saga
