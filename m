@@ -1,35 +1,111 @@
-From: "0xgsvs" <0xgsvs@gmail.com>
+From: "0xgsvs" <venkat.sundaraneedi.34@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add 0xgsvs
-Date: Sat, 11 Apr 2026 18:27:22 +0000
-Message-ID: <509048.patch.40555beca1ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] surfpool: init at 1.2.0
+Date: Sat, 11 Apr 2026 18:27:23 +0000
+Message-ID: <509048.patch.033e82448a28@nixpkgs.nixlore.dev>
 In-Reply-To: <509048@nixpkgs.nixlore.dev>
 References: <509048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509048/commits/40555beca1baf0fd721f32788183c9ccaffe6ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509048/commits/033e82448a2844c8b3eff3adddf2345ce42869c6
 X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/su/surfpool/package.nix | 86 ++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/su/surfpool/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7b645f72ba32..02b36f3a0689 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -145,6 +145,12 @@
-     githubId = 67933444;
-     keys = [ { fingerprint = "B39E B98E 8860 DAFB 0567  0073 A614 B7D2 5134 987A"; } ];
-   };
-+  _0xgsvs = {
-+    email = "venkat.subrahmanyam.34@gmail.com";
-+    name = "0xgsvs";
-+    github = "0xgsvs";
-+    githubId = 161702876;
+diff --git a/pkgs/by-name/su/surfpool/package.nix b/pkgs/by-name/su/surfpool/package.nix
+new file mode 100644
+index 000000000000..131375083577
+--- /dev/null
++++ b/pkgs/by-name/su/surfpool/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchzip,
++  pkg-config,
++  versionCheckHook,
++  openssl,
++}:
++
++let
++  studioUiVersion = "v0.1.0";
++  studioUi = fetchzip {
++    url = "https://github.com/solana-foundation/surfpool-web-ui/releases/download/${studioUiVersion}/studio-dist.zip";
++    hash = "sha256-uZZpaAIg7f+ji5yonwNbAxbxi+4x7g5V4xKWUXNn1UI=";
++    stripRoot = false;
 +  };
-   _0xMillyByte = {
-     email = "emilia.daelman@gmail.com";
-     name = "Emilia Daelman";
++in
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "surfpool-cli";
++  version = "1.2.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "solana-foundation";
++    repo = "surfpool";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PGCzlnu7YxueQ16uae2818I9vXWdMRFRGaFzg2DIIgo=";
++    fetchSubmodules = true;
++  };
++
++  cargoHash = "sha256-ephKNAJ9PtTz/EN9dGFn6LnIySU0g/GNz8Jg9JDKTSI=";
++
++  postPatch = ''
++    # instead of downloading the surfpool-web-ui at build time, we fetch it beforehand and use it
++    # https://github.com/solana-foundation/surfpool/pull/628
++    substituteInPlace crates/studio/build.rs \
++      --replace-fail \
++        'let url = match env::var("STUDIO_UI_VERSION") {' \
++        'if let Ok(dist_path) = env::var("STUDIO_UI_DIST") {
++            let src = std::path::Path::new(&dist_path);
++            fn copy_dir(s: &std::path::Path, d: &std::path::Path) {
++                std::fs::create_dir_all(d).unwrap();
++                for e in std::fs::read_dir(s).unwrap() {
++                    let e = e.unwrap();
++                    if e.file_type().unwrap().is_dir() { copy_dir(&e.path(), &d.join(e.file_name())); }
++                    else { std::fs::copy(e.path(), d.join(e.file_name())).unwrap(); }
++                }
++            }
++            copy_dir(src, &asset_dir);
++            return;
++        }
++        let url = match env::var("STUDIO_UI_VERSION") {'
++  '';
++
++  env = {
++    RUSTFLAGS = "-Aunused";
++    OPENSSL_NO_VENDOR = 1;
++    STUDIO_UI_DIST = "${studioUi}";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "Surfpool is where developers start their Solana journey";
++    homepage = "https://www.surfpool.run/";
++    longDescription = ''
++      Surfpool is a drop-in replacement for solana-test-validator that lets
++      developers spin up local Solana networks mirroring mainnet state without
++      downloading the entire chain. It includes a built-in web UI (Surfpool Studio)
++      served directly from the binary, Infrastructure as Code for declarative
++      program deployment, transaction inspection, time travel, cheatcodes, and
++      an MCP server for agentic workflows
++    '';
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ _0xgsvs ];
++    mainProgram = "surfpool";
++  };
++})
