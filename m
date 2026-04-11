@@ -1,41 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python314Packages.axis: 67 -> 68
-Date: Sat, 11 Apr 2026 23:14:43 +0000
-Message-ID: <509124.patch.5333367b7dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python3Packages.aiocomelit: 2.0.1 -> 2.0.2
+Date: Sat, 11 Apr 2026 23:14:44 +0000
+Message-ID: <509124.patch.cfc1d2f4e8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <509124@nixpkgs.nixlore.dev>
 References: <509124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/5333367b7dd0abd80822e8f06936950d0a6a9151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/cfc1d2f4e8ddcaf534555ffe8427c7b590f13073
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kane610/axis/releases/tag/v68
+https://github.com/chemelli74/aiocomelit/blob/v2.0.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/axis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiocomelit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index a1d33d3d6726..59a9594bebfe 100644
---- a/pkgs/development/python-modules/axis/default.nix
-+++ b/pkgs/development/python-modules/axis/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
+index a8d2f270535c..15c6e1334c79 100644
+--- a/pkgs/development/python-modules/aiocomelit/default.nix
++++ b/pkgs/development/python-modules/aiocomelit/default.nix
+@@ -5,7 +5,7 @@
+   colorlog,
+   fetchFromGitHub,
+   pint,
+-  poetry-core,
++  setuptools,
+   pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "axis";
--  version = "67";
-+  version = "68";
+   pname = "aiocomelit";
+-  version = "2.0.1";
++  version = "2.0.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.14";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "axis";
+   disabled = pythonOlder "3.12";
+@@ -22,10 +22,10 @@ buildPythonPackage rec {
+     owner = "chemelli74";
+     repo = "aiocomelit";
      tag = "v${version}";
--    hash = "sha256-Zfhz3AtiMSF5yNF+Z7++3O1oof5hyfues3u4bToFBYk=";
-+    hash = "sha256-2a7zGgWc0QxxjCCg5yCfcepzLhEfvASv/Y8mDgl4y8M=";
+-    hash = "sha256-RlSDSxJZ6xD0ifqGT4l2Jkfzo64rrrLCE/yykeJNaYs=";
++    hash = "sha256-k/p6z+flMvmuwwHqPH9Aw/ai761kbT+HQUXVNKeqk0U=";
    };
  
-   postPatch = ''
+-  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     aiohttp
