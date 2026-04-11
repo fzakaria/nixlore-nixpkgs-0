@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.socid-extractor: 0.0.27 -> 0.0.28
-Date: Sat, 11 Apr 2026 05:13:57 +0000
-Message-ID: <508846.patch.d8ebeb7399ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Pakcages.socid-extractor: migrate to finalAttrs
+Date: Sat, 11 Apr 2026 05:13:58 +0000
+Message-ID: <508846.patch.324cfa33ae83@nixpkgs.nixlore.dev>
 In-Reply-To: <508846@nixpkgs.nixlore.dev>
 References: <508846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508846/commits/d8ebeb7399ab052b9dd29afba06bee84c4898cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508846/commits/324cfa33ae83cc1fc05b98127c540619eb65ce74
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/socid-extractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/socid-extractor/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/socid-extractor/default.nix b/pkgs/development/python-modules/socid-extractor/default.nix
-index 52e8257356b5..a851a5ba55ab 100644
+index a851a5ba55ab..5b650087ff1b 100644
 --- a/pkgs/development/python-modules/socid-extractor/default.nix
 +++ b/pkgs/development/python-modules/socid-extractor/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   requests,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "socid-extractor";
--  version = "0.0.27";
-+  version = "0.0.28";
+   version = "0.0.28";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "soxoj";
      repo = "socid-extractor";
-     tag = "v${version}";
--    hash = "sha256-oiXIxNvedEk+EufYzxhvRr8m+kuQRs0J62Yel5JLenQ=";
-+    hash = "sha256-eLdJw2teMG/DlG8F8p3nm+L2+iY1zD2QbNHjWAyjtPY=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-eLdJw2teMG/DlG8F8p3nm+L2+iY1zD2QbNHjWAyjtPY=";
    };
  
-   pythonRelaxDeps = [ "beautifulsoup4" ];
+@@ -38,9 +38,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python module to extract details from personal pages";
+     homepage = "https://github.com/soxoj/socid-extractor";
+-    changelog = "https://github.com/soxoj/socid-extractor/blob/v${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/soxoj/socid-extractor/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "socid_extractor";
+   };
+-}
++})
