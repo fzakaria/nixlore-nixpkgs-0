@@ -1,45 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.53.2 -> 0.54.0
-Date: Sat, 11 Apr 2026 03:54:15 +0000
-Message-ID: <508833.patch.f29c0bf16105@nixpkgs.nixlore.dev>
-In-Reply-To: <508833@nixpkgs.nixlore.dev>
-References: <508833@nixpkgs.nixlore.dev>
+Subject: COSMIC - ISO
+Date: Sat, 11 Apr 2026 03:55:43 +0000
+Message-ID: <508834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508833/commits/f29c0bf161056ff3d4cf28422769e2a2b71e2514
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508834
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b36f6605a454aa2aa54c19d835d2912d0e7f261a)
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add a module to nixpkgs to allow users to build an ideal ISO with the COSMIC DE.
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 86e4c20396b4..4d1b4d5528b7 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.53.2";
-+  version = "0.54.0";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-n2nb8+Iplm9AMlyxCfRjGmuES1FvYIVgcilSg7LcjiM=";
-+    hash = "sha256-dNs2LQeEndeXS8xR9SXVFWT9PS+haB9SDZ+3PUPkFjg=";
-   };
- 
--  cargoHash = "sha256-FTD8rCdMC1W+1SE5ezAz3rLNc6UErGbN0/5uiPCABuk=";
-+  cargoHash = "sha256-fmbO14eTObK1cZu9gDls25KRmzAJPGiqQ8uURGD2vV0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Do not build it in Hydra. We (NixOS) are already constrained by our storage needs.**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508834
