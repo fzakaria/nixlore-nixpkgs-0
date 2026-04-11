@@ -1,48 +1,36 @@
-From: "horizonwiki" <horizonwiki@users.noreply.github.com>
+From: "Horizon" <horizonlinuxx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fire-cli: init at 0.1.2
-Date: Sat, 11 Apr 2026 16:14:40 +0000
-Message-ID: <509016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add horizonwiki
+Date: Sat, 11 Apr 2026 16:14:41 +0000
+Message-ID: <509016.patch.f8aeada522f4@nixpkgs.nixlore.dev>
+In-Reply-To: <509016@nixpkgs.nixlore.dev>
+References: <509016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509016/commits/f8aeada522f469631acb244464007827850edc57
 X-GitHub-Login: horizonwiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## 🔥 Fire CLI v0.1.2
-
-https://github.com/user-attachments/assets/1858600b-bb43-4fa4-bc44-e7a18100c68c
-
-### ☁️ Overview
-**Fire CLI** is an ultra-lightweight terminal utility written in Rust that brings a cozy flame animation to your console. Designed with minimalism in mind, it relies only on `libc` and target-specific system APIs (like `winapi` for Windows), ensuring it remains fast and smooth even on resource-constrained hardware.
-
-As the upstream author, I maintain this project closely, frequently pushing updates and optimizations. My goal is to keep the codebase clean and responsive to community feedback.
-
-### ✨ Key Features
-* **High Performance:** Efficient rendering engine with minimal CPU overhead.
-* **Extensive Customization:** 15+ color schemes, including dynamic rainbow cycling and monochrome ASCII mode.
-* **OS-Agnostic:** Designed to work wherever Rust and `libc` are available (Linux, macOS, Windows, BSD).
-* **User-Centric:** Instant exit handling (ESC/Ctrl+C) and dynamic binary name detection in help menus.
-
-### 🛠 Technical Note (Maintenance Plan)
-* **Cargo.lock:** The current version (0.1.2) lacks a lockfile in the upstream repository, so it is provided locally in this PR and applied via `postPatch`.
-* **Future Updates:** Starting from version **0.1.3**, `Cargo.lock` will be migrated directly into the upstream repository. This will allow the Nix expression to be simplified by using `cargoHash` and removing the manual file copy.
-* **Maintainership:** I have added myself to `maintainers/maintainer-list.nix` in this commit. I am committed to keeping this package up-to-date and functional.
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/509016
-base-commit: 89d60fb97d5654e9151f902ddaae95bb610d1460
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a7acba68564c..60c70601b37b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10871,6 +10871,13 @@
+     githubId = 108175486;
+     keys = [ { fingerprint = "E4DD 51F7 FA3F DCF1 BAF6  A72C 576E 43EF 8482 E415"; } ];
+   };
++  horizonwiki = {
++    email = "horizondebug@email.com";
++    name = "Sergey";
++    github = "horizonwiki";
++    githubId = 190667396;
++    keys = [ { fingerprint = "9CC2 8EF1 5FEC 489B 99AC  9C26 5A23 3EE0 8727 EBDD"; } ];
++  };
+   hoppla20 = {
+     email = "privat@vincentcui.de";
+     github = "hoppla20";
