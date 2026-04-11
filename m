@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustcast: init at 0.5.6
-Date: Fri, 10 Apr 2026 17:56:20 +0000
-Message-ID: <484859.merged.1775843780@nixpkgs.nixlore.dev>
-In-Reply-To: <484859@nixpkgs.nixlore.dev>
-References: <484859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: init at 0.9.0
+Date: Sat, 11 Apr 2026 06:27:43 +0000
+Message-ID: <484949.c4228343543@nixpkgs.nixlore.dev>
+In-Reply-To: <484949@nixpkgs.nixlore.dev>
+References: <484949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484949#issuecomment-4228343543
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efa8456f4aa2e816906cbd2c91ce3b0a3df1148c.
+Done in #495431.
