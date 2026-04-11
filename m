@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.yabause: 0-unstable-2025-12-20 -> 0-unstable-2026-04-10
-Date: Sat, 11 Apr 2026 16:19:47 +0000
-Message-ID: <509019.patch.db609f68ff1b@nixpkgs.nixlore.dev>
-In-Reply-To: <509019@nixpkgs.nixlore.dev>
-References: <509019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pangolin-cli: 0.3.3 -> 0.5.3
+Date: Sat, 11 Apr 2026 16:19:58 +0000
+Message-ID: <509020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509019/commits/db609f68ff1bb27f03022feea2667775e8f396a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509020
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/yabause.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The build process changed to use a flag for the version string so this adds that to match what is happening in their build process.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/yabause.nix b/pkgs/applications/emulators/libretro/cores/yabause.nix
-index 7b6539f8e470..9f12cffb3c67 100644
---- a/pkgs/applications/emulators/libretro/cores/yabause.nix
-+++ b/pkgs/applications/emulators/libretro/cores/yabause.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "yabause";
--  version = "0-unstable-2025-12-20";
-+  version = "0-unstable-2026-04-10";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "yabause";
--    rev = "65af22e96beb6d9b0b9a50a81a39c86a6d604c1c";
--    hash = "sha256-LafC48f1m6pRWhXmfN+D+5r9qCNm1v9uLJVq5Wa5naE=";
-+    rev = "76faf7c601359bafc41785325d686644000a7ba9";
-+    hash = "sha256-UHmUsqAK+As6qfvhto2aOsW9A/lZMypfn2NxFui2x8c=";
-   };
- 
-   makefile = "Makefile";
+Resolves #509001
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509020
+base-commit: ecf27c22b7e0ab4112f5f5a2b956ec93b1dc2f87
