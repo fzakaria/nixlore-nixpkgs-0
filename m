@@ -1,55 +1,61 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/59] nixos/tests/predictable-interface-names: Explicitly set 'boot.initrd.systemd.enable'
-Date: Sat, 11 Apr 2026 14:01:01 +0000
-Message-ID: <508979.patch.fef6d22a872d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/59] nixos/tests/initrd-luks-empty-passphrase: Explicitly set 'boot.initrd.systemd.enable'
+Date: Sat, 11 Apr 2026 14:01:02 +0000
+Message-ID: <508979.patch.1718e9f74500@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/fef6d22a872d14381771490b9e3c872fad3084ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/1718e9f745006f167c9566bc29e13ece087b02ae
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/predictable-interface-names.nix | 26 +++++++++++----------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ nixos/tests/all-tests.nix                    | 5 ++++-
+ nixos/tests/initrd-luks-empty-passphrase.nix | 8 +++-----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 8ab29a73cd4f..0bf2afce7a39 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -63,18 +63,20 @@ pkgs.lib.listToAttrs (
-             # Check if predictable interface names are working in stage-1
-             boot.initrd.postDeviceCommands = lib.mkIf (!systemdStage1) script;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1eed27e00a54..894ed9020894 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -769,7 +769,10 @@ in
+   };
+   influxdb = runTest ./influxdb.nix;
+   influxdb2 = runTest ./influxdb2.nix;
+-  initrd-luks-empty-passphrase = runTest ./initrd-luks-empty-passphrase.nix;
++  initrd-luks-empty-passphrase = runTest {
++    imports = [ ./initrd-luks-empty-passphrase.nix ];
++    _module.args.systemdStage1 = false;
++  };
+   initrd-network-openvpn = handleTestOn [ "x86_64-linux" "i686-linux" ] ./initrd-network-openvpn { };
+   initrd-network-ssh = handleTest ./initrd-network-ssh { };
+   initrd-secrets = handleTest ./initrd-secrets.nix { };
+diff --git a/nixos/tests/initrd-luks-empty-passphrase.nix b/nixos/tests/initrd-luks-empty-passphrase.nix
+index 3a906685f0ca..56a92a827ff4 100644
+--- a/nixos/tests/initrd-luks-empty-passphrase.nix
++++ b/nixos/tests/initrd-luks-empty-passphrase.nix
+@@ -14,8 +14,6 @@ in
+ {
+   name = "initrd-luks-empty-passphrase";
  
--            boot.initrd.systemd = lib.mkIf systemdStage1 {
--              enable = true;
--              initrdBin = [ pkgs.iproute2 ];
--              services.systemd-udev-settle.wantedBy = [ "initrd.target" ];
--              services.check-interfaces = {
--                requiredBy = [ "initrd.target" ];
--                after = [ "systemd-udev-settle.service" ];
--                serviceConfig.Type = "oneshot";
--                path = [ pkgs.iproute2 ];
--                inherit script;
--              };
--            };
-+            boot.initrd.systemd = lib.mkMerge [
-+              { enable = systemdStage1; }
-+              (lib.mkIf systemdStage1 {
-+                initrdBin = [ pkgs.iproute2 ];
-+                services.systemd-udev-settle.wantedBy = [ "initrd.target" ];
-+                services.check-interfaces = {
-+                  requiredBy = [ "initrd.target" ];
-+                  after = [ "systemd-udev-settle.service" ];
-+                  serviceConfig.Type = "oneshot";
-+                  path = [ pkgs.iproute2 ];
-+                  inherit script;
-+                };
-+              })
-+            ];
-           };
+-  _module.args.systemdStage1 = lib.mkDefault false;
+-
+   nodes.machine =
+     { pkgs, ... }:
+     {
+@@ -31,9 +29,9 @@ in
+       };
  
-         testScript = ''
+       boot.loader.systemd-boot.enable = true;
+-      boot.initrd.systemd = lib.mkIf systemdStage1 {
+-        enable = true;
+-        emergencyAccess = true;
++      boot.initrd.systemd = {
++        enable = systemdStage1;
++        emergencyAccess = lib.mkIf systemdStage1 true;
+       };
+       environment.systemPackages = with pkgs; [ cryptsetup ];
+ 
