@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] staging-nixos merge for 2026-04-11
-Date: Sat, 11 Apr 2026 14:06:50 +0000
-Message-ID: <508979.merged.1775916410@nixpkgs.nixlore.dev>
-In-Reply-To: <508979@nixpkgs.nixlore.dev>
-References: <508979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: reflow patches
+Date: Sat, 11 Apr 2026 14:08:00 +0000
+Message-ID: <508970.merged.1775916480@nixpkgs.nixlore.dev>
+In-Reply-To: <508970@nixpkgs.nixlore.dev>
+References: <508970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508970
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f9b44f0da1148fbfcdf80727134e37e73fbf444.
+Merged into staging as 6dc2168306c78f85c551f619b0b511ee20065c34.
