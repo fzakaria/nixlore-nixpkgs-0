@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.274.0 -> 1.275.0
-Date: Sat, 11 Apr 2026 22:36:15 +0000
-Message-ID: <509000.merged.1775946975@nixpkgs.nixlore.dev>
-In-Reply-To: <509000@nixpkgs.nixlore.dev>
-References: <509000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zwave-js-server-python: 0.68.0 -> 0.69.0
+Date: Sat, 11 Apr 2026 22:37:09 +0000
+Message-ID: <508936.r4094301864@nixpkgs.nixlore.dev>
+In-Reply-To: <508936@nixpkgs.nixlore.dev>
+References: <508936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509000
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508936#pullrequestreview-4094301864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ec5392ef87692ef79b4f788ae0b7bc8b1c191e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
