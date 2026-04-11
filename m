@@ -1,48 +1,45 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tidb: fix build by using buildGo125Module
-Date: Sat, 11 Apr 2026 09:42:38 +0000
-Message-ID: <508921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tidb: fix build by using buildGo125Module
+Date: Sat, 11 Apr 2026 09:42:39 +0000
+Message-ID: <508921.patch.d017cb716457@nixpkgs.nixlore.dev>
+In-Reply-To: <508921@nixpkgs.nixlore.dev>
+References: <508921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508921/commits/d017cb7164575a9a288454561d99218a5a1f1e54
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![](https://hydra-banner.harinn.dev/build/324339270)](https://hydra.nixos.org/build/324339270)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508921
-base-commit: b2f2cd4a1a930558a88668476407a3b529c4e9ed
+ pkgs/by-name/ti/tidb/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tidb/package.nix b/pkgs/by-name/ti/tidb/package.nix
+index 6a1c4e63f95c..04e4d1756a2f 100644
+--- a/pkgs/by-name/ti/tidb/package.nix
++++ b/pkgs/by-name/ti/tidb/package.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo125Module (finalAttrs: {
+   pname = "tidb";
+   version = "8.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "pingcap";
+     repo = "tidb";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-wrCdclS9qpc0mq5QZ6u5/APZyOTWvCJNCPCzM385MBM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wrCdclS9qpc0mq5QZ6u5/APZyOTWvCJNCPCzM385MBM=";
+   };
+ 
+   vendorHash = "sha256-7g8U0gbG46AC4h1SyOTKKuNc5eVRqJsimzshj4O5FYw=";
