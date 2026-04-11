@@ -1,17 +1,56 @@
-From: "adsr" <adsr@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mle: 1.7.2 -> 1.8.1
-Date: Sat, 11 Apr 2026 19:33:35 +0000
-Message-ID: <509063.r4094128313@nixpkgs.nixlore.dev>
-In-Reply-To: <509063@nixpkgs.nixlore.dev>
-References: <509063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ibis-framework: fix build against duckdb 1.5.1
+Date: Sat, 11 Apr 2026 19:35:14 +0000
+Message-ID: <509064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509063#pullrequestreview-4094128313
-X-GitHub-Login: adsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509064
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+duckdb-python 1.5.0 deprecated `fetch_arrow_table` and `fetch_record_batch`, which ibis 12.0.0 still calls; combined with ibis's `filterwarnings = ["error", ...]` test config, every duckdb-backend test errors at setup with `SystemError: <built-in function __import__> returned a result with an exception set` (hydra build [326319049](https://hydra.nixos.org/build/326319049)).
 
-Reviewed-by: adsr <adsr@users.noreply.github.com>
+- `-Wignore:fetch_arrow_table:DeprecationWarning`
+- `-Wignore:fetch_record_batch:DeprecationWarning`
+- `disabledTests`: `test_decimal_literal[duckdb-decimal-big]` (`_duckdb.BinderException: DECIMAL width must be between 1 and 38`) and `test_empty_array_string_join[duckdb]` (duckdb 1.5 returns `''` instead of `NULL` for empty-array join)
+
+surfaced following:
+
+- #505056
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509064
+base-commit: bdc8856144febb6c032d0c5452f9ab764e03b5ba
