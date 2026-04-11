@@ -1,47 +1,48 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/59] nixos/tests/hibernate: Explicit systemdStage1 arg
-Date: Sat, 11 Apr 2026 14:01:04 +0000
-Message-ID: <508979.patch.0f146213ded8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/59] nixos/tests/systemd-shutdown: Explicit systemdStage1 arg
+Date: Sat, 11 Apr 2026 14:01:05 +0000
+Message-ID: <508979.patch.8a6ac4af8d43@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/0f146213ded8979a4cc323edc8c081ba6b5f4542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/8a6ac4af8d4301a0aac6e582627abeae997a85f9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix | 4 +++-
- nixos/tests/hibernate.nix | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix        | 5 ++++-
+ nixos/tests/systemd-shutdown.nix | 2 --
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5d684cfe119a..02f1fd0e5583 100644
+index 02f1fd0e5583..99c897c23bbe 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -727,7 +727,9 @@ in
-   # 9pnet_virtio used to mount /nix partition doesn't support
-   # hibernation. This test happens to work on x86_64-linux but
-   # not on other platforms.
--  hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix { };
-+  hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
-+    systemdStage1 = false;
+@@ -1608,7 +1608,10 @@ in
+   systemd-pstore = runTest ./systemd-pstore.nix;
+   systemd-repart = handleTest ./systemd-repart.nix { };
+   systemd-resolved = runTest ./systemd-resolved.nix;
+-  systemd-shutdown = runTest ./systemd-shutdown.nix;
++  systemd-shutdown = runTest {
++    imports = [ ./systemd-shutdown.nix ];
++    _module.args.systemdStage1 = false;
 +  };
-   hibernate-systemd-stage-1 = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
-     systemdStage1 = true;
-   };
-diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-index 9b840a4e14da..53daec48d6c0 100644
---- a/nixos/tests/hibernate.nix
-+++ b/nixos/tests/hibernate.nix
-@@ -4,7 +4,7 @@
-   system ? builtins.currentSystem,
-   config ? { },
-   pkgs ? import ../.. { inherit system config; },
--  systemdStage1 ? false,
-+  systemdStage1,
- }:
+   systemd-ssh-proxy = runTest ./systemd-ssh-proxy.nix;
+   systemd-sysupdate = runTest ./systemd-sysupdate.nix;
+   systemd-sysusers-immutable = runTest ./systemd-sysusers-immutable.nix;
+diff --git a/nixos/tests/systemd-shutdown.nix b/nixos/tests/systemd-shutdown.nix
+index 827cbac300d8..7439c9331182 100644
+--- a/nixos/tests/systemd-shutdown.nix
++++ b/nixos/tests/systemd-shutdown.nix
+@@ -11,8 +11,6 @@ in
+   name = "systemd-shutdown";
+   meta.maintainers = with lib.maintainers; [ das_j ];
  
- with import ../lib/testing-python.nix { inherit system pkgs; };
+-  _module.args.systemdStage1 = lib.mkDefault false;
+-
+   nodes.machine = {
+     imports = [ ../modules/profiles/minimal.nix ];
+     systemd.shutdownRamfs.contents."/etc/systemd/system-shutdown/shutdown-message".source =
