@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "garry-cairns" <garry-cairns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.8.1 -> 5.8.2
-Date: Sat, 11 Apr 2026 10:27:47 +0000
-Message-ID: <508928.patch.de7f0c031c81@nixpkgs.nixlore.dev>
-In-Reply-To: <508928@nixpkgs.nixlore.dev>
-References: <508928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Update convertAttrName function for name sanitization
+Date: Sat, 11 Apr 2026 10:32:38 +0000
+Message-ID: <508917.c4229274360@nixpkgs.nixlore.dev>
+In-Reply-To: <508917@nixpkgs.nixlore.dev>
+References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508928/commits/de7f0c031c81dcf72edcf6943728696970934869
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917#issuecomment-4229274360
+X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.2
-(cherry picked from commit c539824a2e56612fced7d56c4cdb1c681cddfaff)
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 89869d29fc99..756d8f6677a0 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
--  version = "5.8.1";
-+  version = "5.8.2";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
--    hash = "sha256-C1T3nfhZElBN4LFK7Hlx4/lkSRrxgS2DRHAFgHUTzZ4=";
-+    hash = "sha256-iQlm7D9dXMFRB3h54VfAWTUApSL0E6xQuibSKpoUUhQ=";
-   };
- 
-   strictDeps = true;
+Using the web editor has left this PR fundamentally broken IMO. I'll wait until I have more time and submit a proper one.
