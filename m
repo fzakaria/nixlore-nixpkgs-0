@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prowlarr: 2.3.0.5236 -> 2.3.5.5327
-Date: Sat, 11 Apr 2026 20:00:38 +0000
-Message-ID: <509070.c4230089934@nixpkgs.nixlore.dev>
-In-Reply-To: <509070@nixpkgs.nixlore.dev>
-References: <509070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] authelia: 4.39.12 -> 4.39.18
+Date: Sat, 11 Apr 2026 20:03:35 +0000
+Message-ID: <509069.c4230094265@nixpkgs.nixlore.dev>
+In-Reply-To: <509069@nixpkgs.nixlore.dev>
+References: <509069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509070#issuecomment-4230089934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509069#issuecomment-4230094265
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+## `nixpkgs-review` result for [#509069](https://github.com/NixOS/nixpkgs/pull/509069)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 509069`
+Commit: [`72c31f9fa5fb6737ca0c40a8df208fad1eafac5a`](https://github.com/NixOS/nixpkgs/commit/72c31f9fa5fb6737ca0c40a8df208fad1eafac5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72c31f9fa5fb6737ca0c40a8df208fad1eafac5a..pull/509069/head))
+Merge: [`457ad6f47a4e7802f2ef8667664e3fa308291c08`](https://github.com/NixOS/nixpkgs/commit/457ad6f47a4e7802f2ef8667664e3fa308291c08)
+
+Logs: https://github.com/nicomem/nixpkgs-review-gha/actions/runs/24290236974
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- authelia
