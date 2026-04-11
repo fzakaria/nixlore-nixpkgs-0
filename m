@@ -1,26 +1,17 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "anotherhadi" <anotherhadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.37.4 -> 1.37.5
-Date: Sat, 11 Apr 2026 20:27:01 +0000
-Message-ID: <509076.r4094210217@nixpkgs.nixlore.dev>
-In-Reply-To: <509076@nixpkgs.nixlore.dev>
-References: <509076@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: ghunt
+Date: Sat, 11 Apr 2026 20:32:39 +0000
+Message-ID: <509059.c4230135165@nixpkgs.nixlore.dev>
+In-Reply-To: <509059@nixpkgs.nixlore.dev>
+References: <509059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509076#pullrequestreview-4094210217
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509059#issuecomment-4230135165
+X-GitHub-Login: anotherhadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> Are you looking for this fix? https://github.com/mxrch/GHunt/pull/592
 
-Updates the Nixpkgs `bcachefs-tools` package to the latest upstream release (v1.37.5) by adjusting the version and corresponding source/vendor hashes.
-
-**Changes:**
-- Bumped `bcachefs-tools` from `1.37.4` to `1.37.5`.
-- Updated `fetchFromGitHub` source hash for the new tag.
-- Updated `fetchCargoVendor` hash to match the new Cargo dependency set.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Yes exactly!
