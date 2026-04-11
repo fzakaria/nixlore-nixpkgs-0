@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SEIAROTg" <SEIAROTg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: 4.67.1 -> 4.67.3
-Date: Sat, 11 Apr 2026 18:44:47 +0000
-Message-ID: <509051.reopened.1775933087@nixpkgs.nixlore.dev>
-In-Reply-To: <509051@nixpkgs.nixlore.dev>
-References: <509051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 2.0.0-beta.3 -> 2.0.0-beta.5
+Date: Sat, 11 Apr 2026 18:46:15 +0000
+Message-ID: <508931.r4094084636@nixpkgs.nixlore.dev>
+In-Reply-To: <508931@nixpkgs.nixlore.dev>
+References: <508931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508931#pullrequestreview-4094084636
+X-GitHub-Login: SEIAROTg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: SEIAROTg <SEIAROTg@users.noreply.github.com>
