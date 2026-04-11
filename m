@@ -1,17 +1,36 @@
-From: "vinnybod" <vinnybod@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starkiller: 3.3.0 -> 3.4.0
-Date: Sat, 11 Apr 2026 07:09:20 +0000
-Message-ID: <508839.r4093517851@nixpkgs.nixlore.dev>
-In-Reply-To: <508839@nixpkgs.nixlore.dev>
-References: <508839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] grpc: 1.78.0 -> 1.80.0
+Date: Sat, 11 Apr 2026 07:10:28 +0000
+Message-ID: <508861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508839#pullrequestreview-4093517851
-X-GitHub-Login: vinnybod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508861
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: vinnybod <vinnybod@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508861
+base-commit: f534a134d4aa7dc9281ec4c20a517519ced58d2a
