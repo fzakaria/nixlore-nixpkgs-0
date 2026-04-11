@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytenable: 1.9.0 -> 1.9.1
-Date: Sat, 11 Apr 2026 07:30:58 +0000
-Message-ID: <508863.patch.a6556611cbd1@nixpkgs.nixlore.dev>
-In-Reply-To: <508863@nixpkgs.nixlore.dev>
-References: <508863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 11.2.1 -> 11.3.1
+Date: Sat, 11 Apr 2026 07:31:42 +0000
+Message-ID: <508862.c4228587594@nixpkgs.nixlore.dev>
+In-Reply-To: <508862@nixpkgs.nixlore.dev>
+References: <508862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508863/commits/a6556611cbd1b963dd10f2143fe5e4e8ecf4db1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508862#issuecomment-4228587594
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytenable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index a550bbc079aa..8b2f87c33dc4 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -54,14 +54,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "pytenable";
--  version = "1.9.0";
-+  version = "1.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tenable";
-     repo = "pyTenable";
-     tag = finalAttrs.version;
--    hash = "sha256-ml5364D3qvd6VNhF2JyGoCzxbdO0DBkaBMoD38O5x8o=";
-+    hash = "sha256-WAKZe1m6EaNE+y2B/1/k8qZsEftLfAVPVEvIkh2N/4g=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package limine.passthru.tests`
+Commit: `0d18dab2c1976da4018adb901b1f2ca2af168ea8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
