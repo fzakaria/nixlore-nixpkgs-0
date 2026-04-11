@@ -1,36 +1,17 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysnooper: disable timing-sensitive test on all Darwin
-Date: Sat, 11 Apr 2026 02:22:50 +0000
-Message-ID: <508810.patch.a822ec5a8e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <508810@nixpkgs.nixlore.dev>
-References: <508810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fastcap: fix build with gcc15
+Date: Sat, 11 Apr 2026 02:23:01 +0000
+Message-ID: <508605.r4093218703@nixpkgs.nixlore.dev>
+In-Reply-To: <508605@nixpkgs.nixlore.dev>
+References: <508605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508810/commits/a822ec5a8e9f3c006c418e1525d2f82d86707bd8
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508605#pullrequestreview-4093218703
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `test_relative_time` test was only disabled on x86_64-darwin but
-also fails on aarch64-darwin due to the same timing sensitivity.
-Disable it on all Darwin platforms.
----
- pkgs/development/python-modules/pysnooper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-index 7b2c7282b033..2a19af6458d1 100644
---- a/pkgs/development/python-modules/pysnooper/default.nix
-+++ b/pkgs/development/python-modules/pysnooper/default.nix
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
--    # timing-sensitive and often breaks on x86_64-darwin
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # timing-sensitive and often breaks on Darwin
-     "test_relative_time"
-   ];
- 
+Reviewed-by: wishstudio <wishstudio@users.noreply.github.com>
