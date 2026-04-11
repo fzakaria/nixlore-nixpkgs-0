@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.4.8 -> 1.4.10
-Date: Sat, 11 Apr 2026 21:16:08 +0000
-Message-ID: <509089.patch.5c54ecbfdac0@nixpkgs.nixlore.dev>
-In-Reply-To: <509089@nixpkgs.nixlore.dev>
-References: <509089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensordict: 0.12.0 -> 0.12.1
+Date: Sat, 11 Apr 2026 21:16:21 +0000
+Message-ID: <509078.c4230194167@nixpkgs.nixlore.dev>
+In-Reply-To: <509078@nixpkgs.nixlore.dev>
+References: <509078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509089/commits/5c54ecbfdac0d5e21181179fea8f8b4360700c97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509078#issuecomment-4230194167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index 070c5bf0f87e..e59b9589b3e9 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.4.8";
-+  version = "1.4.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-ROnu57c6UNjFOfZvDs2FlCz/6UGXA4G63d7IBuloeaI=";
-+    hash = "sha256-gV2kfiRMu52NNISaD11U+8o31Ko6tjEK6eNLr39ro1Y=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509078`
+Commit: `aa1112a9aaf4b7582b9aa7b7082144e8d44ef5d7`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+- python314Packages.tensordict
+- python314Packages.tensordict.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+- python314Packages.tensordict
+- python314Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+- python314Packages.tensordict
+- python314Packages.tensordict.dist
