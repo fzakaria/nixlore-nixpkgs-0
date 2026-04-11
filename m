@@ -1,58 +1,33 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/59] nixos/systemd-stage-1: Enable dbus by default
-Date: Sat, 11 Apr 2026 14:00:53 +0000
-Message-ID: <508979.patch.0d7de04c0c24@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/59] nixos/systemd-stage-1: Support rd.systemd.break=
+Date: Sat, 11 Apr 2026 14:00:54 +0000
+Message-ID: <508979.patch.2af908228dff@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/0d7de04c0c246ea33ee9c4764781be9752c29bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/2af908228dff2083cff13b5d2c4a95931dc79b0d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix the scary dbus warning when using systemctl
 ---
- nixos/modules/services/system/dbus.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd/initrd.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-index 1e21fe20d714..8cb03b08c2f6 100644
---- a/nixos/modules/services/system/dbus.nix
-+++ b/nixos/modules/services/system/dbus.nix
-@@ -32,7 +32,19 @@ in
-   options = {
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 2c59d224176e..f61d94b7851a 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -29,6 +29,10 @@ let
  
-     boot.initrd.systemd.dbus = {
--      enable = mkEnableOption "dbus in stage 1";
-+      enable = mkEnableOption "dbus in stage 1" // {
-+        # TODO: This isn't really necessary, but it avoids a very
-+        # common red herring error message:
-+        #
-+        # $ systemctl ...
-+        # Failed to connect to system scope bus via local transport: No such file or directory.
-+        #
-+        # When systemctl tries and fails to control the system manager
-+        # over dbus, it fals back to a private bus socket after
-+        # printing this message. It works, but users often think it is
-+        # the source of their problem when it isn't.
-+        default = true;
-+      };
-     };
- 
-     services.dbus = {
-@@ -163,6 +175,13 @@ in
-           "${config.boot.initrd.systemd.package}/share/dbus-1/system.d"
-         ];
-         targets.sockets.wants = [ "dbus.socket" ];
-+
-+        # Otherwise, dbus waits on cryptsetup, and systemctl says the
-+        # bus couldn't be found. This isn't an error (systemctl will
-+        # fall back to a private bus with PID 1), but it's confusing
-+        # to unaware users.
-+        services.dbus.unitConfig.DefaultDependencies = false;
-+        sockets.dbus.unitConfig.DefaultDependencies = false;
-       };
-     })
- 
+   upstreamUnits = [
+     "basic.target"
++    "breakpoint-pre-udev.service"
++    "breakpoint-pre-basic.service"
++    "breakpoint-pre-mount.service"
++    "breakpoint-pre-switch-root.service"
+     "ctrl-alt-del.target"
+     "debug-shell.service"
+     "emergency.service"
