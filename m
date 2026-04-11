@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webdav: 5.11.4 -> 5.11.5
-Date: Sat, 11 Apr 2026 08:47:25 +0000
-Message-ID: <508872.patch.1998d59849f8@nixpkgs.nixlore.dev>
-In-Reply-To: <508872@nixpkgs.nixlore.dev>
-References: <508872@nixpkgs.nixlore.dev>
+Subject: Lychee has Broken Access Control in SharingController::listAll() leaks private album sharing metadata to unauthorized users
+Date: Sat, 11 Apr 2026 08:50:39 +0000
+Message-ID: <508873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508872/commits/1998d59849f83d79c85690bd1b8d90d2b51e6b56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508873
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webdav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-39957](https://nvd.nist.gov/vuln/detail/CVE-2026-39957)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1043)
+- affected package maintainers: cc @Tarinaky, @ZachDavies
 
-diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index 4fe02d4500b4..cda2eadfd9db 100644
---- a/pkgs/by-name/we/webdav/package.nix
-+++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "webdav";
--  version = "5.11.4";
-+  version = "5.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EEphTKjfCVgSyyGeZ9BjrNmpK4LMm9mFKJ7zqaYQu7E=";
-+    hash = "sha256-Al1rl6Ez36I3qE++1ZOvTgey9lfHp0SVzK6KJQSPBYc=";
-   };
- 
--  vendorHash = "sha256-1rSIJIcJxw1YKy2bI+2RY71bSdfDBp3w7U3SQtJgCgI=";
-+  vendorHash = "sha256-JctG+gkZtjlSX616Rv3rC7RU9YBNWp9LsD5Ut8qn1tY=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+## Description
+
+Lychee is a free, open-source photo-management tool. Prior to 7.5.4, a SQL operator-precedence bug in SharingController::listAll() causes the orWhereNotNull('user_group_id') clause to escape the ownership filter applied by the when() block. Any authenticated non-admin user with upload permission who owns at least one album can retrieve all user-group-based sharing permissions across the entire instance, including private albums owned by other users. This vulnerability is fixed in 7.5.4.
+
+## References
+
+- [https://github.com/LycheeOrg/Lychee/security/advisories/GHSA-4v4c-g2jv-4g25](https://github.com/LycheeOrg/Lychee/security/advisories/GHSA-4v4c-g2jv-4g25) (`x_refsource_CONFIRM`)
+- [https://github.com/LycheeOrg/Lychee/pull/4264](https://github.com/LycheeOrg/Lychee/pull/4264) (`x_refsource_MISC`)
+- [https://github.com/LycheeOrg/Lychee/commit/76a3f0513eca6458bf7f8c337c1ad65e59b22bcb](https://github.com/LycheeOrg/Lychee/commit/76a3f0513eca6458bf7f8c337c1ad65e59b22bcb) (`x_refsource_MISC`)
+
+Affected packages
+- `LycheeSlicer` (7.5.0@nixos-25.11, 7.6.3@nixos-unstable)
+- `lycheeslicer` (7.6.3@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508873
