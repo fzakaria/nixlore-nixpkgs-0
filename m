@@ -1,37 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 11.5.1 -> 11.4.3
-Date: Sat, 11 Apr 2026 21:25:34 +0000
-Message-ID: <509091.patch.0ccee854610e@nixpkgs.nixlore.dev>
-In-Reply-To: <509091@nixpkgs.nixlore.dev>
-References: <509091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynfsclient: switch to Pennyw0rth Fork
+Date: Sat, 11 Apr 2026 21:27:39 +0000
+Message-ID: <509088.c4230208541@nixpkgs.nixlore.dev>
+In-Reply-To: <509088@nixpkgs.nixlore.dev>
+References: <509088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509091/commits/0ccee854610e693d29ea84e9e9fa7c10092e4d46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509088#issuecomment-4230208541
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 138b7df0cfdf..9ab7f9648870 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -13,10 +13,10 @@ mattermost.override (
-       # and make sure the version regex is up to date here.
-       # Ensure you also check ../mattermost/package.nix for ESR releases.
-       regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
--      version = "11.5.1";
--      srcHash = "sha256-3ij6JYGectkAYc2z6caD3L0NUP1UJJ6QaR2qLcTWXoI=";
--      vendorHash = "sha256-ao8jWfrzMTs9JJokaGH0kuoZ0d3VnIDGc5uDN2hCrhk=";
--      npmDepsHash = "sha256-r7iq1pCAJjFyspZBdeNWe00W7A3l73PGC6rrsZ7O6Uw=";
-+      version = "11.4.3";
-+      srcHash = "sha256-XlkPGD86i5wN1cY1pM4mvwkUQCAtd3HzyiEhCm5blwc=";
-+      vendorHash = "sha256-sufyiIvtdnRLBTh0/FOp1J4ZjRVTjZBcCy40QtVfeQc=";
-+      npmDepsHash = "sha256-MrFV87WslmFxil9zW5JmoT5psM0GAJvmDK3WfkxpoUo=";
-       lockfileOverlay = ''
-         unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-       '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509088`
+Commit: [`0ab25e4a61368204bb65893e8dfcbbab06cf7502`](https://github.com/NixOS/nixpkgs/commit/0ab25e4a61368204bb65893e8dfcbbab06cf7502) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ab25e4a61368204bb65893e8dfcbbab06cf7502..pull/509088/head))
+Merge: [`3b1a1932d016a9e0096af3735acd087789a8024f`](https://github.com/NixOS/nixpkgs/commit/3b1a1932d016a9e0096af3735acd087789a8024f)
+
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/24291903866
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- netexec
+- netexec.dist
+- python313Packages.pynfsclient
+- python313Packages.pynfsclient.dist
+- python314Packages.pynfsclient
+- python314Packages.pynfsclient.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- netexec
+- netexec.dist
+- python313Packages.pynfsclient
+- python313Packages.pynfsclient.dist
+- python314Packages.pynfsclient
+- python314Packages.pynfsclient.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pynfsclient
+- python313Packages.pynfsclient.dist
+- python314Packages.pynfsclient
+- python314Packages.pynfsclient.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pynfsclient
+- python313Packages.pynfsclient.dist
+- python314Packages.pynfsclient
+- python314Packages.pynfsclient.dist
