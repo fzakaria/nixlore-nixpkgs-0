@@ -1,31 +1,24 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/userborn: manage /etc/sub{u,g}id
-Date: Sat, 11 Apr 2026 03:53:37 +0000
-Message-ID: <508608.rc3067550395@nixpkgs.nixlore.dev>
-In-Reply-To: <508608.r4093335131@nixpkgs.nixlore.dev>
-References: <508608@nixpkgs.nixlore.dev> <508608.r4093335131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dprint: 0.53.2 -> 0.54.0
+Date: Sat, 11 Apr 2026 03:54:14 +0000
+Message-ID: <508833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508608#discussion_r3067550395
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-subids/src/subid.rs b/pkgs/by-name/ni/nixos-subids/src/subid.rs
-> @@ -0,0 +1,348 @@
-> [...]
-> +    pub fn from_str(s: &str) -> Result<Self> {
-> +        let mut db = Self::default();
-> +        for (lineno, line) in s.lines().enumerate() {
-> +            let line = line.trim();
-> +            if line.is_empty() || line.starts_with('#') {
-> +                continue;
-> +            }
-> +            let mut parts = line.splitn(3, ':');
+Bot-based backport to `release-25.11`, triggered by a label in #508796.
 
-technically:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-            let mut parts = line.splitn(3, ':').fuse();
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508833
+base-commit: 040d0d17f15957e4a08f14abfa3032cd96cc82fe
