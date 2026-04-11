@@ -1,76 +1,75 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] streamNixShellImage: accept test reliance on mkPackage internals for now
-Date: Sat, 11 Apr 2026 15:42:02 +0000
-Message-ID: <509008.patch.2735074138e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] hello, layers.buildNpmPackage: merge master updates into `mkPackage` form
+Date: Sat, 11 Apr 2026 15:42:03 +0000
+Message-ID: <509008.patch.a20976eec066@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/2735074138e2eaa1bbdcb52973fd401ffa578749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/a20976eec0663b9a9cb51cc54505d140951f49a1
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/examples.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+Merges post-rebase changes lost during conflict resolution of the
+single-fixpoint PR:
 
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 074e37b61d8c..4a760bf7d28a 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -52,6 +52,17 @@ let
-       '')
-     ];
+- `hello`: bump to 2.12.3 with current hash, add gnulib cygwin patch,
+  add `identifiers.cpeParts.vendor`
+- `layers.buildNpmPackage`: default `deps.nodejs` from the layer argument
+  so callers don't have to wire it up explicitly
+---
+ pkgs/build-support/node/build-npm-package/layer.nix | 1 +
+ pkgs/by-name/he/hello/package.nix                   | 8 ++++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/layer.nix b/pkgs/build-support/node/build-npm-package/layer.nix
+index 582ec6cebe87..ca1c96a9db01 100644
+--- a/pkgs/build-support/node/build-npm-package/layer.nix
++++ b/pkgs/build-support/node/build-npm-package/layer.nix
+@@ -28,6 +28,7 @@ let
+ in
+ {
+   deps = {
++    nodejs = nodejs;
+     inherit (deps.nodejs) fetchNpmDeps;
+     npmHooks = buildPackages.npmHooks.override {
+       inherit (deps) nodejs;
+diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+index 8f7b7b85a3ef..56f7ba183393 100644
+--- a/pkgs/by-name/he/hello/package.nix
++++ b/pkgs/by-name/he/hello/package.nix
+@@ -8,19 +8,22 @@ mkPackage (
+     lib,
+     callPackage,
+     versionCheckHook,
++    gnulib,
+   }:
+   [
+     (layers.derivation { inherit stdenv; })
+     (this: old: {
+       name = "hello";
+-      version = "2.12.1";
++      version = "2.12.3";
  
-+  # TODO: Base this on `devShell` attribute provided by the package, instead
-+  #       of prying the internals.
-+  #       Context: https://github.com/NixOS/nix/issues/7501
-+  getGuts =
-+    drvPkg:
-+    drvPkg
-+    // {
-+      inherit (drvPkg.internals) drvAttrs;
-+      outputs = drvPkg.internals.setup.outputs or [ "out" ];
-+    };
+       setup = old.setup or { } // {
+         src = fetchurl {
+           url = "mirror://gnu/hello/hello-${this.version}.tar.gz";
+-          hash = "sha256-jZkUKv2SV28wsM18tCqNxoCZmLxdYH2Idh9RLibH2yA=";
++          hash = "sha256-DV9gFUOC/uELEUocNOeF2LH0kgc64tOm97FHaHs2aqA=";
+         };
+ 
++        patches = lib.optional stdenv.hostPlatform.isCygwin gnulib.patches.memcpy-fix-backport-250512;
 +
-   nginxArguments =
-     let
-       nginxPort = "80";
-@@ -699,7 +710,7 @@ rec {
-     fakeRootCommands = ''
-       mkdir -p ./home/alice
-       chown 1000 ./home/alice
--      ln -s ${
-+      ln -s ${getGuts (
-         pkgs.hello.overrideAttrs (
-           finalAttrs: prevAttrs: {
-             # A unique `hello` to make sure that it isn't included via another mechanism by accident.
-@@ -713,7 +724,7 @@ rec {
-             };
-           }
-         )
--      } ./hello
-+      )} ./hello
-     '';
-   };
- 
-@@ -896,7 +907,7 @@ rec {
-   nix-shell-basic = streamNixShellImage {
-     name = "nix-shell-basic";
-     tag = "latest";
--    drv = pkgs.hello;
-+    drv = getGuts pkgs.hello;
-   };
- 
-   nix-shell-hook = streamNixShellImage {
-@@ -999,7 +1010,7 @@ rec {
-   nix-shell-build-derivation = streamNixShellImage {
-     name = "nix-shell-build-derivation";
-     tag = "latest";
--    drv = pkgs.hello;
-+    drv = getGuts pkgs.hello;
-     run = ''
-       buildDerivation
-       $out/bin/hello
+         doCheck = true;
+         doInstallCheck = true;
+         nativeInstallCheckInputs = [
+@@ -65,6 +68,7 @@ mkPackage (
+         maintainers = with lib.maintainers; [ stv0g ];
+         mainProgram = "hello";
+         platforms = lib.platforms.all;
++        identifiers.cpeParts.vendor = "gnu";
+       };
+     })
+   ]
