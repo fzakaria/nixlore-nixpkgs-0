@@ -1,35 +1,17 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
-Date: Thu, 09 Apr 2026 15:27:43 +0000
-Message-ID: <447043.c4215429429@nixpkgs.nixlore.dev>
-In-Reply-To: <447043@nixpkgs.nixlore.dev>
-References: <447043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncomment: init at 2.11.0
+Date: Sat, 11 Apr 2026 08:22:40 +0000
+Message-ID: <446853.rc3067786282@nixpkgs.nixlore.dev>
+In-Reply-To: <446853.rc3025305648@nixpkgs.nixlore.dev>
+References: <446853@nixpkgs.nixlore.dev> <446853.rc3025305648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-4215429429
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446853#discussion_r3067786282
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related (sorry for appending to the PR again just because I am lazy): I also hit the "virtualization service (libvirt) is not active" issue and was able to resolve it by putting `libvirt-dbus` in `environment.systemPackages`. Relevant config:
+> diff --git a/pkgs/by-name/un/uncomment/package.nix b/pkgs/by-name/un/uncomment/package.nix
 
-```nix
-{ pkgs, ... }:
-
-{
-  virtualisation.libvirtd.enable = true;
-  virtualisation.libvirtd.dbus.enable = true;
-  users.groups.libvirtd.members = [ "my-user-name" ];
-
-  services.cockpit.enable = true;
-  services.cockpit.plugins = with pkgs; [
-    cockpit-machines # manager libvirt VMs
-  ];
-  services.cockpit.openFirewall = true;
-  services.cockpit.allowed-origins = [ "*" ];
-  environment.systemPackages = with pkgs; [
-    libvirt-dbus
-  ];
-}
-```
+It is better to use `finalAttrs.version` in case some use `.overrideAttrs { src = # some filepath e.g. ./. }` in which case the tag property is lost
