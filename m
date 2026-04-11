@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsidplayfp: 2.16.1 -> 3.0.0b
-Date: Sat, 11 Apr 2026 08:04:09 +0000
-Message-ID: <508865.patch.a396334dbe92@nixpkgs.nixlore.dev>
-In-Reply-To: <508865@nixpkgs.nixlore.dev>
-References: <508865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.11.3 -> 9.11.4
+Date: Sat, 11 Apr 2026 08:05:58 +0000
+Message-ID: <508808.merged.1775894758@nixpkgs.nixlore.dev>
+In-Reply-To: <508808@nixpkgs.nixlore.dev>
+References: <508808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508865/commits/a396334dbe92a28c882830b3f338b2fd2f2c1bc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508808
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsidplayfp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
-index 4d3bec4e0db7..3a79ac4619a4 100644
---- a/pkgs/by-name/li/libsidplayfp/package.nix
-+++ b/pkgs/by-name/li/libsidplayfp/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsidplayfp";
--  version = "2.16.1";
-+  version = "3.0.0b";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libsidplayfp";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-gOnLjOw9TN2b0ne7Otm5DZhV/2D1xjLxwnaYilnlBgc=";
-+    hash = "sha256-IIZgCubqA9Tr0cJtGzN/vVPXzqBciPRQhCMZa3wsjXI=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optionals docSupport [ "doc" ];
+Merged into master as f975507db2c66810acc99e768f0025272be772db.
