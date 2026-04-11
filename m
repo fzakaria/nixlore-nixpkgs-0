@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynintendoparental: 2.3.3 -> 2.3.4
-Date: Sat, 11 Apr 2026 13:57:42 +0000
-Message-ID: <508977.patch.b2e08cbff239@nixpkgs.nixlore.dev>
-In-Reply-To: <508977@nixpkgs.nixlore.dev>
-References: <508977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kernel updates for 2026-04-11
+Date: Sat, 11 Apr 2026 13:59:35 +0000
+Message-ID: <508960.merged.1775915975@nixpkgs.nixlore.dev>
+In-Reply-To: <508960@nixpkgs.nixlore.dev>
+References: <508960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508977/commits/b2e08cbff239ae8dbd82ffb58dd2529b525b9335
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508960
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pynintendoparental/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pynintendoparental/default.nix b/pkgs/development/python-modules/pynintendoparental/default.nix
-index a8c1978a498b..3f9f4db7bfab 100644
---- a/pkgs/development/python-modules/pynintendoparental/default.nix
-+++ b/pkgs/development/python-modules/pynintendoparental/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pynintendoparental";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pynintendoparental";
-     tag = finalAttrs.version;
--    hash = "sha256-2qcupx+x578E+n+YsmB81XrVE5M0QFZPP82H5KxEkss=";
-+    hash = "sha256-Lwr3iwRFForLvlFV9Z7l9diduNDu9dtrQSCaVMPcKJs=";
-   };
- 
-   postPatch = ''
+Merged into staging-nixos as aa40c9583286f588d5b7e55429f5e73de6e9c2a9.
