@@ -1,19 +1,49 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: 0-unstable-2025-11-15 -> 0-unstable-2026-04-11, disable strictflexarrays1 to fix build
-Date: Sat, 11 Apr 2026 22:50:32 +0000
-Message-ID: <509090.c4230320826@nixpkgs.nixlore.dev>
-In-Reply-To: <509090@nixpkgs.nixlore.dev>
-References: <509090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datalad: 1.3.4 -> 1.4.0
+Date: Sat, 11 Apr 2026 22:53:16 +0000
+Message-ID: <509111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509090#issuecomment-4230320826
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509111
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Compile time, yes — during the OW build itself. The `cc` in the log is the bootstrapped OW compiler (wcc386), not GCC. It crashes when compiling OW's own C runtime.
+1. `datalad: 1.3.4 -> 1.4.0`
+2. Release 1.4.0 moves the pytest configuration into a plugin which expects to be run from inside a venv (with an installed copy of datalad). This causes `ImportPathMismatchError` to be thrown repeatedly in our setup. Was able to work around it in `preCheck`.
 
-…so at *run*-time then. Cus *an* OW is built, and it's trying to compile smth. And the binary that got bootstrapped during the build would be named `bwcc386`, not `wcc386`.
+## Things done
 
-"—"… :unamused:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509111
+base-commit: 580d7a1e044d9ebf13fdde96cbaea6f682e2c3fc
