@@ -1,17 +1,77 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fluss-api: 0.2.0 -> 0.2.4
-Date: Sat, 11 Apr 2026 23:48:22 +0000
-Message-ID: <509131.r4094353189@nixpkgs.nixlore.dev>
-In-Reply-To: <509131@nixpkgs.nixlore.dev>
-References: <509131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymupdf: 1.27.2 -> 1.27.2.2
+Date: Sat, 11 Apr 2026 23:49:53 +0000
+Message-ID: <509095.c4230390063@nixpkgs.nixlore.dev>
+In-Reply-To: <509095@nixpkgs.nixlore.dev>
+References: <509095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509131#pullrequestreview-4094353189
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509095#issuecomment-4230390063
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509095`
+Commit: `1c3a7f12bda766e40e968f39bc1055779a03ff2e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 51 packages built:
+
+- browsr
+- browsr.dist
+- cardimpose (python313Packages.cardimpose)
+- cardimpose.dist (python313Packages.cardimpose.dist)
+- censor
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- lue
+- lue.dist
+- mcomix
+- mcomix.dist
+- plakativ
+- plakativ.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.pdf2docx
+- python313Packages.pdf2docx.dist
+- python313Packages.pymupdf
+- python313Packages.pymupdf.dist
+- python313Packages.pymupdf4llm
+- python313Packages.pymupdf4llm.dist
+- python313Packages.pytikz-allefeld
+- python313Packages.pytikz-allefeld.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- python314Packages.cardimpose
+- python314Packages.cardimpose.dist
+- python314Packages.llm-pdf-to-images
+- python314Packages.llm-pdf-to-images.dist
+- python314Packages.pdf2docx
+- python314Packages.pdf2docx.dist
+- python314Packages.pymupdf
+- python314Packages.pymupdf.dist
+- python314Packages.pymupdf4llm
+- python314Packages.pymupdf4llm.dist
+- python314Packages.pytikz-allefeld
+- python314Packages.pytikz-allefeld.dist
+- python314Packages.svgdigitizer
+- python314Packages.svgdigitizer.dist
+- termpdfpy
+- termpdfpy.dist
+- typ2docx
+- typ2docx.dist
