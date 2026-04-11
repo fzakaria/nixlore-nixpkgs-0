@@ -1,20 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmobile: 0.6.0 -> 0.7.0
-Date: Sat, 11 Apr 2026 15:45:04 +0000
-Message-ID: <508186.r4093925888@nixpkgs.nixlore.dev>
-In-Reply-To: <508186@nixpkgs.nixlore.dev>
-References: <508186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imapgoose: fix to work on any unix platform
+Date: Sat, 11 Apr 2026 15:51:00 +0000
+Message-ID: <508164.rc3068235036@nixpkgs.nixlore.dev>
+In-Reply-To: <508164.patch.6b01c424537e@nixpkgs.nixlore.dev>
+References: <508164@nixpkgs.nixlore.dev> <508164.patch.6b01c424537e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508186#pullrequestreview-4093925888
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508164#discussion_r3068235036
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/im/imapgoose/package.nix b/pkgs/by-name/im/imapgoose/package.nix
+> @@ -44,9 +44,10 @@ buildGoModule rec {
+>      homepage = "https://git.sr.ht/~whynothugo/ImapGoose";
+>      changelog = "https://git.sr.ht/~whynothugo/ImapGoose/refs/v${version}";
+>      license = lib.licenses.isc;
+> -    platforms = lib.platforms.linux;
+> +    platforms = lib.platforms.unix;
+>      mainProgram = "imapgoose";
+>      maintainers = with lib.maintainers; [
+> +      philocalyst
 
-https://gitlab.gnome.org/World/Phosh/gmobile/-/releases/v0.7.0
-https://gitlab.gnome.org/World/Phosh/gmobile/-/compare/v0.6.0...v0.7.0
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Please make this in another commit.
