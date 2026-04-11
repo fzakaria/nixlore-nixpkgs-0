@@ -1,40 +1,55 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/59] nixos/tests/luks: Explicitly disable systemd stage 1
-Date: Sat, 11 Apr 2026 14:01:00 +0000
-Message-ID: <508979.patch.de7ea54d822f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/59] nixos/tests/predictable-interface-names: Explicitly set 'boot.initrd.systemd.enable'
+Date: Sat, 11 Apr 2026 14:01:01 +0000
+Message-ID: <508979.patch.fef6d22a872d@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/de7ea54d822f6af969fff218689f11a085439fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/fef6d22a872d14381771490b9e3c872fad3084ff
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd stage 1 is covered by
-`nixos.tests.systemd-initrd-luks-password`, but we should still test
-scripted stage 1 for the time being.
 ---
- nixos/tests/luks.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/predictable-interface-names.nix | 26 +++++++++++----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/tests/luks.nix b/nixos/tests/luks.nix
-index 7440d110ad28..db2672eefdc0 100644
---- a/nixos/tests/luks.nix
-+++ b/nixos/tests/luks.nix
-@@ -1,3 +1,5 @@
-+# Tests LUKS specifically with scripted stage 1. Remove in 26.11.
-+
- { lib, pkgs, ... }:
- {
-   name = "luks";
-@@ -6,6 +8,8 @@
-     { pkgs, ... }:
-     {
+diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
+index 8ab29a73cd4f..0bf2afce7a39 100644
+--- a/nixos/tests/predictable-interface-names.nix
++++ b/nixos/tests/predictable-interface-names.nix
+@@ -63,18 +63,20 @@ pkgs.lib.listToAttrs (
+             # Check if predictable interface names are working in stage-1
+             boot.initrd.postDeviceCommands = lib.mkIf (!systemdStage1) script;
  
-+      boot.initrd.systemd.enable = false;
-+
-       # Use systemd-boot
-       virtualisation = {
-         emptyDiskImages = [
+-            boot.initrd.systemd = lib.mkIf systemdStage1 {
+-              enable = true;
+-              initrdBin = [ pkgs.iproute2 ];
+-              services.systemd-udev-settle.wantedBy = [ "initrd.target" ];
+-              services.check-interfaces = {
+-                requiredBy = [ "initrd.target" ];
+-                after = [ "systemd-udev-settle.service" ];
+-                serviceConfig.Type = "oneshot";
+-                path = [ pkgs.iproute2 ];
+-                inherit script;
+-              };
+-            };
++            boot.initrd.systemd = lib.mkMerge [
++              { enable = systemdStage1; }
++              (lib.mkIf systemdStage1 {
++                initrdBin = [ pkgs.iproute2 ];
++                services.systemd-udev-settle.wantedBy = [ "initrd.target" ];
++                services.check-interfaces = {
++                  requiredBy = [ "initrd.target" ];
++                  after = [ "systemd-udev-settle.service" ];
++                  serviceConfig.Type = "oneshot";
++                  path = [ pkgs.iproute2 ];
++                  inherit script;
++                };
++              })
++            ];
+           };
+ 
+         testScript = ''
