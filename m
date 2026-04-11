@@ -1,90 +1,54 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maia2: init at 0.9
-Date: Sat, 11 Apr 2026 11:59:03 +0000
-Message-ID: <508948.patch.881dd962864c@nixpkgs.nixlore.dev>
-In-Reply-To: <508948@nixpkgs.nixlore.dev>
-References: <508948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rimsort: 1.0.73 -> 1.0.76, add update script
+Date: Sat, 11 Apr 2026 11:59:49 +0000
+Message-ID: <508946.c4229381431@nixpkgs.nixlore.dev>
+In-Reply-To: <508946@nixpkgs.nixlore.dev>
+References: <508946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508948/commits/881dd962864c13d239e7bd57ce0c98b108b289ef
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508946#issuecomment-4229381431
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/maia2/default.nix          | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/maia2/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/maia2/default.nix b/pkgs/development/python-modules/maia2/default.nix
-new file mode 100644
-index 000000000000..7ed029ece34e
---- /dev/null
-+++ b/pkgs/development/python-modules/maia2/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  chess,
-+  einops,
-+  flit-core,
-+  gdown,
-+  numpy,
-+  pandas,
-+  pyyaml,
-+  pyzstd,
-+  requests,
-+  torch,
-+  tqdm,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "maia2";
-+  version = "0.9";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-hiU5/xgR0JpvDzq1NEaG8VidSZL6FXcn0xFW26IlHNE=";
-+  };
-+
-+  build-system = [ flit-core ];
-+
-+  dependencies = [
-+    chess
-+    einops
-+    gdown
-+    numpy
-+    pandas
-+    pyyaml
-+    pyzstd
-+    requests
-+    torch
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "maia2" ];
-+
-+  meta = {
-+    description = "Unified model for human-AI alignment in chess";
-+    homepage = "https://github.com/CSSLab/maia2";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ malix ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5485e4e79248..d4ba04372424 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10546,6 +10546,8 @@ self: super: with self; {
- 
-   mahotas = callPackage ../development/python-modules/mahotas { };
- 
-+  maia2 = callPackage ../development/python-modules/maia2 { };
-+
-   maia3 = callPackage ../development/python-modules/maia3 { };
- 
-   mail-parser = callPackage ../development/python-modules/mail-parser { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508946`
+Commit: [`0570bc976739a495a3270eb8b84fe55fea80bf47`](https://github.com/NixOS/nixpkgs/commit/0570bc976739a495a3270eb8b84fe55fea80bf47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0570bc976739a495a3270eb8b84fe55fea80bf47..pull/508946/head))
+Merge: [`0c8f46391a0f6cd12b322150cd1ebc73ede4ed59`](https://github.com/NixOS/nixpkgs/commit/0c8f46391a0f6cd12b322150cd1ebc73ede4ed59)
+
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/24281949013
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-508946-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/i9v8l4dvrjqlk9xn6znzn5k9xkplbh6v-rimsort-1.0.76
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rimsort
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
