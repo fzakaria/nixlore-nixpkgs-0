@@ -1,48 +1,60 @@
-From: "sometreee" <sometreee@users.noreply.github.com>
+From: "Baum" <sometree@sometree.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk4: 4.20.3 -> 4.22.1
-Date: Sat, 11 Apr 2026 15:52:05 +0000
-Message-ID: <509010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: 4.20.3 -> 4.22.1
+Date: Sat, 11 Apr 2026 15:52:06 +0000
+Message-ID: <509010.patch.38e8277a270c@nixpkgs.nixlore.dev>
+In-Reply-To: <509010@nixpkgs.nixlore.dev>
+References: <509010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509010/commits/38e8277a270cb30baadd1cab4cc27281ccd2b6cf
 X-GitHub-Login: sometreee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-updated gtk4 to version 4.22.1
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509010
-base-commit: 34d55b6da5b4ffac29a7f7916aed4f9f08e09bcf
+ pkgs/by-name/gt/gtk4/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk4/package.nix b/pkgs/by-name/gt/gtk4/package.nix
+index 1c4f88ccb9f5..c9684bb67e53 100644
+--- a/pkgs/by-name/gt/gtk4/package.nix
++++ b/pkgs/by-name/gt/gtk4/package.nix
+@@ -65,19 +65,15 @@
+   testers,
+   darwinMinVersionHook,
+ }:
+-
+ let
+-
+   gtkCleanImmodulesCache = replaceVars ./hooks/clean-immodules-cache.sh {
+     gtk_module_path = "gtk-4.0";
+     gtk_binary_version = "4.0.0";
+   };
+-
+ in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.20.3";
++  version = "4.22.1";
+ 
+   outputs = [
+     "out"
+@@ -93,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KHPykDCIpmxxFz6i7YX/riZqZrlyw6SEK7svbxh+wVM=";
++    hash = "sha256-zXtanEESfab7MhxahCrXPGLmmW+c4/GWDKUJ9lWdVfw=";
+   };
+ 
+   # TODO: make it unconditional on rebuild, drop on version >= 4.20.4
+@@ -115,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     python3
++    shared-mime-info
+     sassc
+     gi-docgen
+     libxml2 # for xmllint
