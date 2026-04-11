@@ -1,40 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python3Packages.python-bsblan: 5.1.3 -> 5.1.4
-Date: Sat, 11 Apr 2026 23:14:46 +0000
-Message-ID: <509124.patch.172b04643afc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python3Packages.pylitterbot: 2025.2.0 -> 2025.3.0
+Date: Sat, 11 Apr 2026 23:14:47 +0000
+Message-ID: <509124.patch.6410b0715b86@nixpkgs.nixlore.dev>
 In-Reply-To: <509124@nixpkgs.nixlore.dev>
 References: <509124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/172b04643afca73bc7bdb75298f85970a9cb6e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/6410b0715b862403857d1a72cf56ee984cff6def
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/liudger/python-bsblan/releases/tag/v5.1.4
+https://github.com/natekspencer/pylitterbot/releases/tag/2025.3.0
 ---
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pylitterbot/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 848697f344b9..c651fdbf4326 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index c1cdf476130b..dcb2be8baf26 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -9,21 +9,23 @@
+   pycognito,
+   pyjwt,
+   pytest-aiohttp,
++  pytest-cov-stub,
+   pytest-freezegun,
++  pytest-timeout,
+   pytestCheckHook,
+   uv-dynamic-versioning,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-bsblan";
--  version = "5.1.3";
-+  version = "5.1.4";
+ buildPythonPackage rec {
+   pname = "pylitterbot";
+-  version = "2025.2.0";
++  version = "2025.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2Rynat0eXAWzlCBUJAvKrAFPLl74FMr2r1KtKPBlwYw=";
-+    hash = "sha256-97Hgsu0ipX5oSAZdCikaWhj6g3gEom/Is2wnm6vpblY=";
+     owner = "natekspencer";
+     repo = "pylitterbot";
+     tag = version;
+-    hash = "sha256-o5A4AWil6FeHjUBgbHaA010kszhuncHHzf8+CH4QL0c=";
++    hash = "sha256-EK2QiQMHhA69p7xnyeYE+kru0k7eL9EilkAUAN6LukU=";
    };
  
-   postPatch = ''
+   build-system = [
+@@ -41,7 +43,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aioresponses
+     pytest-aiohttp
++    pytest-cov-stub
+     pytest-freezegun
++    pytest-timeout
+     pytestCheckHook
+   ];
+ 
