@@ -1,31 +1,30 @@
 From: "Samuel Meenzen" <samuel@meenzen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] zammad: add meenzen as maintainer
-Date: Sat, 11 Apr 2026 09:41:14 +0000
-Message-ID: <508917.patch.362a8b9c9799@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/zammad: add meenzen as maintainer
+Date: Sat, 11 Apr 2026 09:41:15 +0000
+Message-ID: <508917.patch.0a2193ad7f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/362a8b9c9799347ef36ba7e5f3515368d021d87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/0a2193ad7f1e53c9f48541845926170163ae9744
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2814fc148b5450768b0782c50f8b96c84c38274)
+(cherry picked from commit 3bbdf0ae962895d34120acfe2c21bdc35dbffead)
 ---
- pkgs/by-name/za/zammad/package.nix | 1 +
+ nixos/modules/services/development/zammad.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
-index f391781d3672..47af365175d7 100644
---- a/pkgs/by-name/za/zammad/package.nix
-+++ b/pkgs/by-name/za/zammad/package.nix
-@@ -144,6 +144,7 @@ stdenvNoCC.mkDerivation {
-     maintainers = with lib.maintainers; [
-       taeer
-       netali
-+      meenzen
-     ];
-   };
+diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+index 8887c7b74b67..0f334975df12 100644
+--- a/nixos/modules/services/development/zammad.nix
++++ b/nixos/modules/services/development/zammad.nix
+@@ -423,5 +423,6 @@ in
+   meta.maintainers = with lib.maintainers; [
+     taeer
+     netali
++    meenzen
+   ];
  }
