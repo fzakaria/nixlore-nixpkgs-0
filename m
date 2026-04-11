@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add arch-fan
-Date: Sat, 11 Apr 2026 08:00:13 +0000
-Message-ID: <508803.r4093550344@nixpkgs.nixlore.dev>
-In-Reply-To: <508803@nixpkgs.nixlore.dev>
-References: <508803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.11.3 -> 9.11.4
+Date: Sat, 11 Apr 2026 08:00:28 +0000
+Message-ID: <508808.r4093550506@nixpkgs.nixlore.dev>
+In-Reply-To: <508808@nixpkgs.nixlore.dev>
+References: <508808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508803#pullrequestreview-4093550344
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508808#pullrequestreview-4093550506
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to add yourself to `maintainer-list.nix`, you usually need to maintain at least 1 package (to prevent stale maintainers). Please consider adding yourself to some packages as well.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
