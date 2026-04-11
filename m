@@ -1,17 +1,15 @@
-From: "garry-cairns" <garry-cairns@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nerd-fonts.m+: Name prevents building
-Date: Sat, 11 Apr 2026 09:07:46 +0000
-Message-ID: <508908.c4229160186@nixpkgs.nixlore.dev>
-In-Reply-To: <508908@nixpkgs.nixlore.dev>
-References: <508908@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openjump:_2.3.0_=E2=86=92_2.4.0?=
+Date: Sat, 11 Apr 2026 09:08:03 +0000
+Message-ID: <508700.merged.1775898483@nixpkgs.nixlore.dev>
+In-Reply-To: <508700@nixpkgs.nixlore.dev>
+References: <508700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508908#issuecomment-4229160186
-X-GitHub-Login: garry-cairns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508700
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be a pretty quick fix I think and I'll try to look myself today if you'd accept a PR for this.
-
-*EDIT*: okay github's built in edit -> PR pipeline is not a good fit for nixpkgs it seems. I'm pretty sure my PR #508917 contains the correct fix and I'll try to find some time to fix the PR such that it meets guidelines.
+Merged into master as 8f27374cbc413d42525c443e234ce9c4ef1150c4.
