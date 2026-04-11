@@ -1,36 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/59] nixos/zfs: remove udev settle hack
-Date: Sat, 11 Apr 2026 14:01:23 +0000
-Message-ID: <508979.patch.35c3b96ba868@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/59] nixos/tests: Fix installer systemdStage1 argument
+Date: Sat, 11 Apr 2026 14:01:24 +0000
+Message-ID: <508979.patch.9a0ea0689bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/35c3b96ba86853397b4b5b17b317cc7f85042774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/9a0ea0689bcbf7ab854d3c5c605d7eb3df572dfb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may not be actually needed, at least anymore.
-All nixosTests.zfs are passing.
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ nixos/tests/all-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 48f85a913779..9ee7a5ff86dc 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -181,11 +181,6 @@ let
-       serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
--        # We wait for the udev events queue to empty in the *hope* that the
--        # devices needed by the pool become available. This is terribly broken
--        # and essentially no better than a random sleep(), but we can't do any
--        # better, see upstream issue https://github.com/openzfs/zfs/issues/10891
--        ExecStartPre = "${lib.getExe' pkgs.systemd "udevadm"} settle --timeout=180";
-       };
-       environment.ZFS_FORCE = lib.optionalString force "-f";
-       script =
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c66beaf27766..9a059c30563c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -785,7 +785,7 @@ in
+   input-remapper = runTest ./input-remapper.nix;
+   inspircd = runTest ./inspircd.nix;
+   installed-tests = recurseIntoAttrs (handleTest ./installed-tests { });
+-  installer = handleTest ./installer.nix { systemdStage1 = true; };
++  installer = handleTest ./installer.nix { systemdStage1 = false; };
+   installer-systemd-stage-1 = handleTest ./installer.nix { systemdStage1 = true; };
+   intune = runTest ./intune.nix;
+   invidious = runTest ./invidious.nix;
