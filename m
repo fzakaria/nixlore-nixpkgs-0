@@ -1,15 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "garry-cairns" <garry-cairns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vultisig-cli: 0.6.0 -> 0.12.0
+Subject: [PATCH 013/100] [Backport release-25.11] karakeep: 0.29.3 -> 0.31.0 (#495608)
 Date: Sat, 11 Apr 2026 09:40:38 +0000
-Message-ID: <508638.merged.1775900438@nixpkgs.nixlore.dev>
-In-Reply-To: <508638@nixpkgs.nixlore.dev>
-References: <508638@nixpkgs.nixlore.dev>
+Message-ID: <508917.patch.ec2dc13f76b1@nixpkgs.nixlore.dev>
+In-Reply-To: <508917@nixpkgs.nixlore.dev>
+References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508638
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/ec2dc13f76b173c00755e92f12567a8299ea32db
+X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f2cd4a1a930558a88668476407a3b529c4e9ed.
+[nixlore: commit ec2dc13f76b173c00755e92f12567a8299ea32db is a merge and has no patch of its own.]
