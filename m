@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tqdm: 4.67.1 -> 4.67.3
-Date: Sat, 11 Apr 2026 18:44:46 +0000
-Message-ID: <509051.closed.1775933086@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 18:44:47 +0000
+Message-ID: <509051.reopened.1775933087@nixpkgs.nixlore.dev>
 In-Reply-To: <509051@nixpkgs.nixlore.dev>
 References: <509051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
