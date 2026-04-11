@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.4.8 -> 1.4.10
-Date: Sat, 11 Apr 2026 21:52:16 +0000
-Message-ID: <509089.r4094271781@nixpkgs.nixlore.dev>
-In-Reply-To: <509089@nixpkgs.nixlore.dev>
-References: <509089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbutler-cli: init at 0.19.7
+Date: Sat, 11 Apr 2026 21:53:08 +0000
+Message-ID: <509081.c4230243686@nixpkgs.nixlore.dev>
+In-Reply-To: <509081@nixpkgs.nixlore.dev>
+References: <509081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509089#pullrequestreview-4094271781
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509081#issuecomment-4230243686
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I closed mine because my thoughts was that it was way more elegant to have it part of the main package, especially since it does not support all functions yet and you can't use only the cli at this point
