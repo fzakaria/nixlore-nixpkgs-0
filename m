@@ -1,27 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.13.0 -> 15.14.0
-Date: Sat, 11 Apr 2026 23:29:26 +0000
-Message-ID: <509093.c4230367042@nixpkgs.nixlore.dev>
-In-Reply-To: <509093@nixpkgs.nixlore.dev>
-References: <509093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: 1.25.5 -> 1.27.0
+Date: Sat, 11 Apr 2026 23:31:23 +0000
+Message-ID: <509103.r4094342427@nixpkgs.nixlore.dev>
+In-Reply-To: <509103@nixpkgs.nixlore.dev>
+References: <509103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509093#issuecomment-4230367042
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509103#pullrequestreview-4094342427
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 509093`
-Commit: `797d11fdbe99f54b63f4e34abad5dd78b3433ae9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firebase-tools
+Reviewed-by: theobori <theobori@users.noreply.github.com>
