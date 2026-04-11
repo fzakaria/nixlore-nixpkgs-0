@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontc: 0.3.0 -> 0.6.0, switch to fetchCrate, add updateScript
-Date: Fri, 10 Apr 2026 22:10:57 +0000
-Message-ID: <504304.merged.1775859057@nixpkgs.nixlore.dev>
-In-Reply-To: <504304@nixpkgs.nixlore.dev>
-References: <504304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt6Packages.pyotherside: init at 1.6.2
+Date: Sat, 11 Apr 2026 02:22:17 +0000
+Message-ID: <504125.rc3067422187@nixpkgs.nixlore.dev>
+In-Reply-To: <504125.patch.02bfcdf263a0@nixpkgs.nixlore.dev>
+References: <504125@nixpkgs.nixlore.dev> <504125.patch.02bfcdf263a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504304
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125#discussion_r3067422187
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8faeac103e462c7f49716f3daf8841a7b2f24f5.
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -150,6 +150,8 @@ makeScopeWithSplicing' {
+>  
+>          pulseaudio-qt = callPackage ../development/libraries/pulseaudio-qt { };
+>  
+> +        pyotherside = callPackage ../development/libraries/pyotherside { };
+
+I think especially k900 would appreciate it, if we only add it for qt6.
