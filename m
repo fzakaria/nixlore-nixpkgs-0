@@ -1,15 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.15.4 -> 0.15.5
-Date: Sat, 11 Apr 2026 09:10:02 +0000
-Message-ID: <508118.merged.1775898602@nixpkgs.nixlore.dev>
-In-Reply-To: <508118@nixpkgs.nixlore.dev>
-References: <508118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.64.0 -> 0.66.1
+Date: Sat, 11 Apr 2026 09:13:03 +0000
+Message-ID: <508124.merged.1775898783@nixpkgs.nixlore.dev>
+In-Reply-To: <508124@nixpkgs.nixlore.dev>
+References: <508124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508124
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cf682c5ce788d87ab742c9de9ca358b28259540.
+Merged into master as e38d32df20bd926db1b6805b4135402d200a1e50.
