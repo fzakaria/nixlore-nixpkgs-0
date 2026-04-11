@@ -1,51 +1,52 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.6.3 -> 3.6.8, move gapp wrapping to postFixup
-Date: Sat, 11 Apr 2026 05:00:09 +0000
-Message-ID: <508706.c4228223534@nixpkgs.nixlore.dev>
-In-Reply-To: <508706@nixpkgs.nixlore.dev>
-References: <508706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iqueue: drop
+Date: Sat, 11 Apr 2026 05:08:19 +0000
+Message-ID: <508843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508706#issuecomment-4228223534
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508843
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #475479
+- https://hydra.nixos.org/build/322332703
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Broken, depending on deprecated gsl::byte. Upstream hasn't been updated since 2021.
+The maintainer (also the upstream maintainer) has also been dropped.
 
-Command: `nixpkgs-review pr 508706`
-Commit: [`3e5adab0bbd4f3f6bbbc74ae753a042e1eeb04ca`](https://github.com/NixOS/nixpkgs/commit/3e5adab0bbd4f3f6bbbc74ae753a042e1eeb04ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e5adab0bbd4f3f6bbbc74ae753a042e1eeb04ca..pull/508706/head))
-Merge: [`5072d44f7553eea6a5fcaebeecd75e4be413ad32`](https://github.com/NixOS/nixpkgs/commit/5072d44f7553eea6a5fcaebeecd75e4be413ad32)
+## Things done
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24274823861
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
+GitHub: https://github.com/NixOS/nixpkgs/pull/508843
+base-commit: 448dbc603dba2641a527c5294edae6a701ad52bc
