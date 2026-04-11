@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickjs-ng: 0.13.0 -> 0.14.0
-Date: Sat, 11 Apr 2026 08:12:12 +0000
-Message-ID: <508868.patch.566977e07c6c@nixpkgs.nixlore.dev>
-In-Reply-To: <508868@nixpkgs.nixlore.dev>
-References: <508868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/userborn: manage /etc/sub{u,g}id
+Date: Sat, 11 Apr 2026 08:14:23 +0000
+Message-ID: <508608.rc3067779414@nixpkgs.nixlore.dev>
+In-Reply-To: <508608.rc3067523435@nixpkgs.nixlore.dev>
+References: <508608@nixpkgs.nixlore.dev> <508608.rc3067523435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508868/commits/566977e07c6cacb8438e4eda3c2283710a30dc9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508608#discussion_r3067779414
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quickjs-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-subids/src/main.rs b/pkgs/by-name/ni/nixos-subids/src/main.rs
+> @@ -0,0 +1,308 @@
+> [...]
+> +}
+> +
+> +fn run() -> Result<()> {
+> +    let mut args = std::env::args().skip(1).peekable();
+> +    let strict = args.next_if(|a| a == "--strict").is_some();
+> +    let config_path = args.next().ok_or_else(|| anyhow!("No config provided"))?;
+> +    let directory = args.next().unwrap_or_else(|| DEFAULT_DIRECTORY.into());
+> +    let config = Config::from_file(config_path)?;
 
-diff --git a/pkgs/by-name/qu/quickjs-ng/package.nix b/pkgs/by-name/qu/quickjs-ng/package.nix
-index f67c544f6489..206f6012bb0c 100644
---- a/pkgs/by-name/qu/quickjs-ng/package.nix
-+++ b/pkgs/by-name/qu/quickjs-ng/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quickjs-ng";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "quickjs-ng";
-     repo = "quickjs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t1GvD1iBRfJwzZHoLxMbE2Gh1Ow8v0ZASxCVnOT7ST4=";
-+    hash = "sha256-kQDaDCljI+NcElufZZAmSGMbI2wyiQC6Lp4CyHW0aBY=";
-   };
- 
-   outputs = [
+Yeah, it's a big dep to parse three arguments though. I thought about it, but decided to not use it unless we get more arguments.
