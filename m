@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s7: 11.8-unstable-2026-04-02 -> 11.8-unstable-2026-04-08
-Date: Sat, 11 Apr 2026 06:08:59 +0000
-Message-ID: <508850.patch.8ab319b87ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <508850@nixpkgs.nixlore.dev>
-References: <508850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnss-sdr: fix build against boost 1.89
+Date: Sat, 11 Apr 2026 06:10:59 +0000
+Message-ID: <508646.rc3067678042@nixpkgs.nixlore.dev>
+In-Reply-To: <508646.rc3067160740@nixpkgs.nixlore.dev>
+References: <508646@nixpkgs.nixlore.dev> <508646.rc3067160740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508850/commits/8ab319b87ed60eb234751b42e9b7abb0f1ffb5ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508646#discussion_r3067678042
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s7/s7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gn/gnss-sdr/boost-1.89.patch b/pkgs/by-name/gn/gnss-sdr/boost-1.89.patch
+> @@ -0,0 +1,28 @@
+> [...]
+> + endif()
+> +@@ -827,6 +827,13 @@ if(POLICY CMP0093)
+> + endif()
+> + set_package_properties(Boost PROPERTIES
+> +     DESCRIPTION "Portable C++ source libraries (found: v${Boost_VERSION_STRING})"
+> + )
+> ++
+> ++if(NOT TARGET Boost::system)
 
-diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
-index fcda9f8519c2..49b82b18eb30 100644
---- a/pkgs/by-name/s7/s7/package.nix
-+++ b/pkgs/by-name/s7/s7/package.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s7";
--  version = "11.8-unstable-2026-04-02";
-+  version = "11.8-unstable-2026-04-08";
- 
-   src = fetchFromGitLab {
-     domain = "cm-gitlab.stanford.edu";
-     owner = "bil";
-     repo = "s7";
--    rev = "937734e05b00c5c2e6b0b6609dfdc38c2be74cda";
--    hash = "sha256-1ZLRJ5shXrkaey3121Z7P6/ZuUSW43PKRcb4QHYDCOI=";
-+    rev = "efc7d6d94f538fa38c0dc51b967fb561bca63bbb";
-+    hash = "sha256-MUP68vOhX+u4Smihe5bMIM5Kf6QCa1TMvKavaUIpX3o=";
-   };
- 
-   buildInputs =
+I think fetchpatch from debian is a good choice, ill implement that.
