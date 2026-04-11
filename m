@@ -1,37 +1,48 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peazip: add ProxyVT as maintainer
-Date: Sat, 11 Apr 2026 12:54:46 +0000
-Message-ID: <508959.patch.513dfd22b818@nixpkgs.nixlore.dev>
-In-Reply-To: <508959@nixpkgs.nixlore.dev>
-References: <508959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: init at 0.1.4
+Date: Sat, 11 Apr 2026 12:55:35 +0000
+Message-ID: <508953.c4229457286@nixpkgs.nixlore.dev>
+In-Reply-To: <508953@nixpkgs.nixlore.dev>
+References: <508953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508959/commits/513dfd22b818dade5ee0ba800a198c199fe55ee4
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508953#issuecomment-4229457286
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/435120. TL;DR: I'm not using
-the program anymore so I won't spot bugs fast. The source code is quite
-a burden for one person.
----
- pkgs/by-name/pe/peazip/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
-index b4661eceab1f..764670abb4dd 100644
---- a/pkgs/by-name/pe/peazip/package.nix
-+++ b/pkgs/by-name/pe/peazip/package.nix
-@@ -135,7 +135,10 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     homepage = "https://peazip.github.io";
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ annaaurora ];
-+    maintainers = with lib.maintainers; [
-+      annaaurora
-+      ProxyVT
-+    ];
-     mainProgram = "peazip";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508953`
+Commit: `2007773464d58be11137c91f2c028cc5d9e8b4bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yggdrasil-ng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yggdrasil-ng
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yggdrasil-ng
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yggdrasil-ng
