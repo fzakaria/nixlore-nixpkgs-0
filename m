@@ -1,49 +1,40 @@
-From: "karimKandil0" <karimKandil0@users.noreply.github.com>
+From: "karimKandil0" <kimo989yt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreutils: skip flaky du tests
-Date: Sat, 11 Apr 2026 15:33:27 +0000
-Message-ID: <509005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: skip flaky du tests
+Date: Sat, 11 Apr 2026 15:33:28 +0000
+Message-ID: <509005.patch.827a794ce4c8@nixpkgs.nixlore.dev>
+In-Reply-To: <509005@nixpkgs.nixlore.dev>
+References: <509005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509005/commits/827a794ce4c87ac6dea043fd5ec5dd32e5331ed6
 X-GitHub-Login: karimKandil0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+tests/du/deref.sh and tests/du/inacc-dir.sh can fail depending
+on filesystem behavior due to non-deterministic disk usage.
+
+Other du tests are already skipped in nixpkgs, so extend the
+skip list accordingly.
+
 Fixes #508849
-
-## Summary
-Skip flaky du tests in coreutils.
-
-## Problem
-tests/du/deref.sh and tests/du/inacc-dir.sh can fail depending on
-filesystem behavior due to non-deterministic disk usage.
-
-Other du tests are already skipped in nixpkgs for similar reasons.
-
-## Solution
-Skip these tests, extending the existing skip list in postPatch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests at `passthru.tests`
-  - [ ] Tests in lib/tests or pkgs/test
-- [ ] Ran `nixpkgs-review` on this PR
-- [ ] Tested basic functionality of all binary files
-- Nixpkgs Release Notes
-  - [ ] Package update
-- NixOS Release Notes
-  - [ ] Module addition
-  - [ ] Module update
-- [ ] Fits contributing guidelines
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509005
-base-commit: 6dc2168306c78f85c551f619b0b511ee20065c34
+ pkgs/tools/misc/coreutils/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 78dc79d01319..5b7f31d84bf3 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -108,6 +108,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # intermittent failures on builders, unknown reason
+     sed '2i echo Skipping du basic test && exit 77' -i ./tests/du/basic.sh
+ 
++    # flaky on some filesystems due to non-deterministic disk usage
++    sed '2i echo Skipping du deref test && exit 77' -i ./tests/du/deref.sh
++    sed '2i echo Skipping du inacc-dir test && exit 77' -i ./tests/du/inacc-dir.sh
++
+     # fails when syscalls related to acl not being available, e.g. in sandboxed environment
+     sed '2i echo Skipping ls -al with acl test && exit 77' -i ./tests/ls/acl.sh
+   ''
