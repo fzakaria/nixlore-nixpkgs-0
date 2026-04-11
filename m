@@ -1,230 +1,623 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] mkPackage: rename 'setup' to 'stdenvArgs'
-Date: Sat, 11 Apr 2026 15:42:05 +0000
-Message-ID: <509008.patch.6958ba7e5006@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] build-support/lib: mk-derivation-extras shared helper
+Date: Sat, 11 Apr 2026 15:42:06 +0000
+Message-ID: <509008.patch.fed3dd5b9681@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/6958ba7e5006976ef2db9141d4b76276795b2a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/fed3dd5b9681e80ae746cfd22ab14a5ea68ef944
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 'setup' attribute holds the arguments forwarded to
-stdenv.makeDerivationArgument (equivalent to mkDerivation's argument
-set). Calling it 'setup' was ambiguous with stdenv's setup.sh and the
-shell-level 'setup' concept. 'stdenvArgs' describes exactly what it
-contains: the args passed to stdenv's derivation-argument builder.
+Factor the three stdenv.mkDerivation-specific bits that live *outside*
+`makeDerivationArgument` -- `env` overlay with NIX_MAIN_PROGRAM from
+meta.mainProgram, cmake/meson flag computation, and env validation
+(attrset-not-derivation, no key overlap with derivation args, values
+are scalars or derivations) -- into a shared
+`pkgs/build-support/lib/mk-derivation-extras.nix` helper.
 
-Mechanical rename across make-package.nix, the fileset and npm layers,
-the hello and netlify-cli examples, and the docker examples test that
-pokes at internals. Drv paths are unchanged.
+This file is shared between `pkgs/stdenv/generic/make-derivation.nix`
+(the legacy stdenv.mkDerivation code path) and the forthcoming
+`layers.stdenvMkDerivation` mkPackage layer, so neither side has to
+reimplement the logic separately.
+
+Wire the upstream make-derivation.nix to import and use the helper;
+drvPaths remain bit-identical for bash, coreutils, hello, netlify-cli.
 ---
- pkgs/build-support/docker/examples.nix        | 32 ++++++++++---------
- .../node/build-npm-package/layer.nix          | 10 +++---
- pkgs/build-support/package/layers/fileset.nix | 23 ++++++-------
- pkgs/build-support/package/make-package.nix   | 10 +++---
- pkgs/by-name/he/hello/package.nix             |  4 +--
- pkgs/by-name/ne/netlify-cli/package.nix       |  2 +-
- 6 files changed, 42 insertions(+), 39 deletions(-)
+ .../lib/mk-derivation-extras.nix              |  88 +++++
+ pkgs/stdenv/generic/make-derivation.nix       | 317 +++++++++---------
+ 2 files changed, 249 insertions(+), 156 deletions(-)
+ create mode 100644 pkgs/build-support/lib/mk-derivation-extras.nix
 
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 4a760bf7d28a..be348e75acdc 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -60,7 +60,7 @@ let
-     drvPkg
-     // {
-       inherit (drvPkg.internals) drvAttrs;
--      outputs = drvPkg.internals.setup.outputs or [ "out" ];
-+      outputs = drvPkg.internals.stdenvArgs.outputs or [ "out" ];
-     };
+diff --git a/pkgs/build-support/lib/mk-derivation-extras.nix b/pkgs/build-support/lib/mk-derivation-extras.nix
+new file mode 100644
+index 000000000000..89e211736686
+--- /dev/null
++++ b/pkgs/build-support/lib/mk-derivation-extras.nix
+@@ -0,0 +1,88 @@
++/**
++  Helpers for the three `stdenv.mkDerivation` semantics that live
++  *outside* `makeDerivationArgument` -- re-exported from the cross-aware
++  cmake / meson helpers, plus a tiny `envWithMainProgram` that bakes
++  `meta.mainProgram` into `NIX_MAIN_PROGRAM`.
++
++  Shared between `pkgs/stdenv/generic/make-derivation.nix` (the legacy
++  `stdenv.mkDerivation` code path) and
++  `pkgs/build-support/package/make-package.nix`'s
++  `layers.stdenvMkDerivation`, so both entry points compute the same
++  thing from the same source instead of duplicating the logic.
++*/
++{ lib, stdenv }:
++
++let
++  inherit (import ./cmake.nix { inherit lib stdenv; }) makeCMakeFlags;
++  inherit (import ./meson.nix { inherit lib stdenv; }) makeMesonFlags;
++in
++{
++  inherit makeCMakeFlags makeMesonFlags;
++
++  /**
++    Given the user-supplied `env` attrset and the package's `meta`,
++    return the effective env attrset with `NIX_MAIN_PROGRAM` overlaid
++    from `meta.mainProgram` (if set).
++
++    Both `stdenv.mkDerivation`'s internal `env'` and
++    `layers.stdenvMkDerivation`'s `envAttrs` are exactly this
++    computation.
++  */
++  envWithMainProgram =
++    {
++      env ? { },
++      meta ? { },
++    }:
++    env
++    // lib.optionalAttrs (meta.mainProgram or null != null) {
++      NIX_MAIN_PROGRAM = meta.mainProgram;
++    };
++
++  /**
++    Validate the effective `env` attrset for a stdenv.mkDerivation-
++    style package. Three checks, matching upstream `make-derivation.nix`'s
++    `checkedEnv` block:
++
++    1. The raw user-supplied `env` must be an attrset and not a
++       derivation. Guards against `env = someDerivation` mistakes
++       where the user forgot to nest.
++    2. The overlaid env (with NIX_MAIN_PROGRAM) must not collide
++       with any key in the derivation-arg attrset.
++    3. Each value must be a scalar (string / bool / int) or a
++       derivation; other types (attrsets, lists, functions) don't
++       make sense as environment variables.
++
++    Returns the overlaid env on success. Takes:
++
++      - `env`: raw user-supplied env attrset (pre-overlay)
++      - `overlaidEnv`: env with NIX_MAIN_PROGRAM overlaid, as returned
++        by `envWithMainProgram`
++      - `derivationArgs`: the derivation-arg attrset to check for
++        overlap, i.e. everything else passed to the final
++        `derivation` call
++  */
++  validateEnv =
++    {
++      env,
++      overlaidEnv,
++      derivationArgs ? { },
++    }:
++    let
++      overlappingNames = builtins.attrNames (builtins.intersectAttrs overlaidEnv derivationArgs);
++      prettyPrint = lib.generators.toPretty { };
++      makeError =
++        name:
++        "  - ${name}: in `env`: ${prettyPrint overlaidEnv.${name}}; in derivation arguments: ${prettyPrint derivationArgs.${name}}";
++      errors = lib.concatMapStringsSep "\n" makeError overlappingNames;
++    in
++    assert lib.assertMsg (lib.isAttrs env && !lib.isDerivation env)
++      "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
++    assert lib.assertMsg (overlappingNames == [ ])
++      "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}";
++    lib.mapAttrs (
++      n: v:
++      assert lib.assertMsg (lib.isString v || lib.isBool v || lib.isInt v || lib.isDerivation v)
++        "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
++      v
++    ) overlaidEnv;
++}
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 7bd1513e9a6f..eec21c333a25 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -20,6 +20,7 @@ let
+     concatMapStrings
+     concatStringsSep
+     elem
++    elemAt
+     extendDerivation
+     filter
+     filterAttrs
+@@ -46,8 +47,12 @@ let
+     zipAttrsWith
+     ;
  
-   nginxArguments =
-@@ -710,21 +710,23 @@ rec {
-     fakeRootCommands = ''
-       mkdir -p ./home/alice
-       chown 1000 ./home/alice
--      ln -s ${getGuts (
--        pkgs.hello.overrideAttrs (
--          finalAttrs: prevAttrs: {
--            # A unique `hello` to make sure that it isn't included via another mechanism by accident.
--            configureFlags = prevAttrs.configureFlags or [ ] ++ [
--              " --program-prefix=layeredImageWithFakeRootCommands-"
--            ];
--            doCheck = false;
--            versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
--            meta = prevAttrs.meta // {
--              mainProgram = "layeredImageWithFakeRootCommands-hello";
--            };
--          }
-+      ln -s ${
-+        getGuts (
-+          pkgs.hello.overrideAttrs (
-+            finalAttrs: prevAttrs: {
-+              # A unique `hello` to make sure that it isn't included via another mechanism by accident.
-+              configureFlags = prevAttrs.configureFlags or [ ] ++ [
-+                " --program-prefix=layeredImageWithFakeRootCommands-"
-+              ];
-+              doCheck = false;
-+              versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-+              meta = prevAttrs.meta // {
-+                mainProgram = "layeredImageWithFakeRootCommands-hello";
-+              };
-+            }
-+          )
-         )
--      )} ./hello
-+      } ./hello
-     '';
-   };
+-  inherit (import ../../build-support/lib/cmake.nix { inherit lib stdenv; }) makeCMakeFlags;
+-  inherit (import ../../build-support/lib/meson.nix { inherit lib stdenv; }) makeMesonFlags;
++  inherit (import ../../build-support/lib/mk-derivation-extras.nix { inherit lib stdenv; })
++    makeCMakeFlags
++    makeMesonFlags
++    envWithMainProgram
++    validateEnv
++    ;
  
-diff --git a/pkgs/build-support/node/build-npm-package/layer.nix b/pkgs/build-support/node/build-npm-package/layer.nix
-index ca1c96a9db01..83a676be48e1 100644
---- a/pkgs/build-support/node/build-npm-package/layer.nix
-+++ b/pkgs/build-support/node/build-npm-package/layer.nix
-@@ -48,15 +48,15 @@ in
-       postPatch = "";
-       prePatch = "";
-     }
--    // builtins.intersectAttrs fetchInherited this.setup
-+    // builtins.intersectAttrs fetchInherited this.stdenvArgs
-     // old.npmFetch;
--  setup = old.setup or { } // {
-+  stdenvArgs = old.stdenvArgs or { } // {
-     inherit (deps) nodejs;
-     npmDeps = fetchNpmDeps this.npmFetch;
--    npmPruneFlags = old.setup.npmPruneFlags or this.setup.npmInstallFlags or [ ];
-+    npmPruneFlags = old.stdenvArgs.npmPruneFlags or this.stdenvArgs.npmInstallFlags or [ ];
-     npmBuildScript = "build";
-     nativeBuildInputs =
--      old.setup.nativeBuildInputs
-+      old.stdenvArgs.nativeBuildInputs
-       ++ [
-         deps.nodejs
-         deps.npmConfigHook
-@@ -65,7 +65,7 @@ in
-         deps.nodejs.python
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
--    buildInputs = old.setup.buildInputs or [ ] ++ [ deps.nodejs ];
-+    buildInputs = old.stdenvArgs.buildInputs or [ ] ++ [ deps.nodejs ];
-     strictDeps = true;
-     # Stripping takes way too long with the amount of files required by a typical Node.js project.
-     dontStrip = old.dontStrip or true;
-diff --git a/pkgs/build-support/package/layers/fileset.nix b/pkgs/build-support/package/layers/fileset.nix
-index 59e1dfe9760d..fec35f089be9 100644
---- a/pkgs/build-support/package/layers/fileset.nix
-+++ b/pkgs/build-support/package/layers/fileset.nix
-@@ -15,7 +15,7 @@
-     (this: old: {
-       name = "my-package";
-       version = "0.1";
--      setup = old.setup or { } // {
-+      stdenvArgs = old.stdenvArgs or { } // {
-         # no need to set src — the fileset layer fills it in
-       };
-     })
-@@ -23,7 +23,7 @@
-   ```
+   /**
+     This function creates a derivation, and returns it in the form of a [package attribute set](https://nix.dev/manual/nix/latest/glossary#package-attribute-set)
+@@ -94,46 +99,51 @@ let
+       # NOTE: the above documentation had to be duplicated in `lib/customisation.nix`: `makeOverridable`.
+       overrideAttrs =
+         f0:
+-        makeDerivationExtensible (
+-          final:
+-          let
+-            prev = rattrs final;
+-            thisOverlay = lib.toExtension f0 final prev;
+-            pos = builtins.unsafeGetAttrPos "version" thisOverlay;
+-          in
+-          lib.warnIf
++        let
++          extends' =
++            overlay: f:
+             (
+-              prev ? src
+-              && thisOverlay ? version
+-              && prev ? version
+-              # We could check that the version is actually distinct, but that
+-              # would probably just delay the inevitable, or preserve tech debt.
+-              # && prev.version != thisOverlay.version
+-              && !(thisOverlay ? src)
+-              && !(thisOverlay.__intentionallyOverridingVersion or false)
+-            )
+-            ''
+-              ${
+-                args.name or "${args.pname or "<unknown name>"}-${args.version or "<unknown version>"}"
+-              } was overridden with `version` but not `src` at ${pos.file or "<unknown file>"}:${
+-                toString pos.line or "<unknown line>"
+-              }:${toString pos.column or "<unknown column>"}.
+-
+-              This is most likely not what you want. In order to properly change the version of a package, override
+-              both the `version` and `src` attributes:
+-
+-              hello.overrideAttrs (oldAttrs: rec {
+-                version = "1.0.0";
+-                src = pkgs.fetchurl {
+-                  url = "mirror://gnu/hello/hello-''${version}.tar.gz";
+-                  hash = "...";
+-                };
+-              })
+-
+-              (To silence this warning, set `__intentionallyOverridingVersion = true` in your `overrideAttrs` call.)
+-            ''
+-            (prev // (removeAttrs thisOverlay [ "__intentionallyOverridingVersion" ]))
+-        );
++              final:
++              let
++                prev = f final;
++                thisOverlay = overlay final prev;
++                warnForBadVersionOverride = (
++                  prev ? src
++                  && thisOverlay ? version
++                  && prev ? version
++                  # We could check that the version is actually distinct, but that
++                  # would probably just delay the inevitable, or preserve tech debt.
++                  # && prev.version != thisOverlay.version
++                  && !(thisOverlay ? src)
++                  && !(thisOverlay.__intentionallyOverridingVersion or false)
++                );
++                pname = args.pname or "<unknown name>";
++                version = args.version or "<unknown version>";
++                pos = builtins.unsafeGetAttrPos "version" thisOverlay;
++              in
++              lib.warnIf warnForBadVersionOverride ''
++                ${
++                  args.name or "${pname}-${version}"
++                } was overridden with `version` but not `src` at ${pos.file or "<unknown file>"}:${
++                  toString pos.line or "<unknown line>"
++                }:${toString pos.column or "<unknown column>"}.
++
++                This is most likely not what you want. In order to properly change the version of a package, override
++                both the `version` and `src` attributes:
++
++                hello.overrideAttrs (oldAttrs: rec {
++                  version = "1.0.0";
++                  src = pkgs.fetchurl {
++                    url = "mirror://gnu/hello/hello-''${version}.tar.gz";
++                    hash = "...";
++                  };
++                })
++
++                (To silence this warning, set `__intentionallyOverridingVersion = true` in your `overrideAttrs` call.)
++              '' (prev // (removeAttrs thisOverlay [ "__intentionallyOverridingVersion" ]))
++            );
++        in
++        makeDerivationExtensible (extends' (lib.toExtension f0) rattrs);
  
-   Unlike `layers.derivation`, this layer does not require you to clear out any
--  derivation attributes first: it simply populates `this.setup.src` from the
-+  derivation attributes first: it simply populates `this.stdenvArgs.src` from the
-   fileset. It also validates at evaluation time that every path referenced by
-   the fileset actually exists under `root`, surfacing typos early.
- */
-@@ -35,14 +35,15 @@
-   name ? null,
- }:
+       finalPackage = mkDerivationSimple overrideAttrs args;
  
--this: old:
--{
--  setup = old.setup or { } // {
--    src = lib.fileset.toSource {
--      inherit root fileset;
-+this: old: {
-+  stdenvArgs =
-+    old.stdenvArgs or { }
-+    // {
-+      src = lib.fileset.toSource {
-+        inherit root fileset;
-+      };
-+    }
-+    // lib.optionalAttrs (name != null) {
-+      name = name;
-     };
--  }
--  // lib.optionalAttrs (name != null) {
--    name = name;
--  };
- }
-diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
-index 70bb4f31767e..a6951303f0d7 100644
---- a/pkgs/build-support/package/make-package.nix
-+++ b/pkgs/build-support/package/make-package.nix
-@@ -92,14 +92,14 @@ let
-           f:
-           this.extend (
-             this: old: {
--              setup =
--                old.setup
-+              stdenvArgs =
-+                old.stdenvArgs
-                 // (lib.toExtension f) (
--                  this.setup or { }
-+                  this.stdenvArgs or { }
-                   // {
-                     finalPackage = this.public;
-                   }
--                ) old.setup or { };
-+                ) old.stdenvArgs or { };
-             }
-           );
-       };
-@@ -134,7 +134,7 @@ let
-               inherit (this) name;
-             }
-         )
--        // this.setup
-+        // this.stdenvArgs
+@@ -369,6 +379,17 @@ let
+ 
+       ...
+     }@attrs:
++
++    # Policy on acceptable hash types in nixpkgs
++    assert
++      attrs ? outputHash
++      -> (
++        let
++          algo = attrs.outputHashAlgo or (head (splitString "-" attrs.outputHash));
++        in
++        if algo == "md5" then throw "Rejected insecure ${algo} hash '${attrs.outputHash}'" else true
++      );
++
+     let
+       # TODO(@oxij, @Ericson2314): This is here to keep the old semantics, remove when
+       # no package has `doCheck = true`.
+@@ -378,17 +399,13 @@ let
+       separateDebugInfo' =
+         let
+           actualValue = separateDebugInfo && isLinux;
+-        in
+-        if
+-          actualValue
+-          && (
++          conflictingOption =
+             attrs ? "disallowedReferences"
+             || attrs ? "disallowedRequisites"
+             || attrs ? "allowedRequisites"
+-            || attrs ? "allowedReferences"
+-          )
+-          && !__structuredAttrs
+-        then
++            || attrs ? "allowedReferences";
++        in
++        if actualValue && conflictingOption && !__structuredAttrs then
+           throw "separateDebugInfo = true in ${
+             attrs.pname or "mkDerivation argument"
+           } requires __structuredAttrs if {dis,}allowedRequisites or {dis,}allowedReferences is set"
+@@ -397,7 +414,7 @@ let
+       outputs' = outputs ++ optional separateDebugInfo' "debug";
+ 
+       noNonNativeDeps =
+-        (
++        builtins.length (
+           depsBuildTarget
+           ++ depsBuildTargetPropagated
+           ++ depsHostHost
+@@ -406,12 +423,12 @@ let
+           ++ propagatedBuildInputs
+           ++ depsTargetTarget
+           ++ depsTargetTargetPropagated
+-        ) == [ ];
++        ) == 0;
+       dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || !stdenvHasCC;
+ 
+       concretizeFlagImplications =
+         flag: impliesFlags: list:
+-        if elem flag list then (list ++ impliesFlags) else list;
++        if builtins.elem flag list then (list ++ impliesFlags) else list;
+ 
+       hardeningDisable' = unique (
+         pipe hardeningDisable [
+@@ -424,12 +441,12 @@ let
+         ]
        );
-       drvOutAttrs = builtins.derivationStrict this.drvAttrs;
-       public =
-diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
-index 56f7ba183393..984220fed6a2 100644
---- a/pkgs/by-name/he/hello/package.nix
-+++ b/pkgs/by-name/he/hello/package.nix
-@@ -16,7 +16,7 @@ mkPackage (
-       name = "hello";
-       version = "2.12.3";
+       enabledHardeningOptions =
+-        if elem "all" hardeningDisable' then
++        if builtins.elem "all" hardeningDisable' then
+           [ ]
+         else
+           subtractLists hardeningDisable' (defaultHardeningFlags ++ hardeningEnable);
+       # hardeningDisable additionally supports "all".
+-      erroneousHardeningFlags = subtractLists knownHardeningFlags (
++      erroneousHardeningFlags = subtractLists (knownHardeningFlags ++ [ "pie" ]) (
+         hardeningEnable ++ remove "all" hardeningDisable
+       );
  
--      setup = old.setup or { } // {
-+      stdenvArgs = old.stdenvArgs or { } // {
-         src = fetchurl {
-           url = "mirror://gnu/hello/hello-${this.version}.tar.gz";
-           hash = "sha256-DV9gFUOC/uELEUocNOeF2LH0kgc64tOm97FHaHs2aqA=";
-@@ -53,7 +53,7 @@ mkPackage (
-         /**
-           Fetched sources of GNU hello
-         */
--        inherit (this.setup) src;
-+        inherit (this.stdenvArgs) src;
+@@ -438,7 +455,7 @@ let
+         positions: name: deps:
+         imap1 (
+           index: dep:
+-          if dep == null || isDerivation dep || isString dep || builtins.isPath dep then
++          if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
+             dep
+           else if isList dep then
+             checkDependencyList' ([ index ] ++ positions) name dep
+@@ -448,7 +465,7 @@ let
+             }${name} for ${attrs.name or attrs.pname}"
+         ) deps;
+     in
+-    if erroneousHardeningFlags != [ ] then
++    if builtins.length erroneousHardeningFlags != 0 then
+       abort (
+         "mkDerivation was called with unsupported hardening flags: "
+         + lib.generators.toPretty { } {
+@@ -475,58 +492,53 @@ let
+ 
+         outputs = outputs';
+ 
+-        buildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
+-          checkDependencyList "depsBuildBuild" depsBuildBuild
+-        );
+-        buildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
+-          checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+-        );
+-        buildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
+-          checkDependencyList "depsBuildTarget" depsBuildTarget
+-        );
+-        hostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
+-          checkDependencyList "depsHostHost" depsHostHost
+-        );
+-        hostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
+-          checkDependencyList "buildInputs" buildInputs'
+-        );
+-        targetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
+-          checkDependencyList "depsTargetTarget" depsTargetTarget
+-        );
+-        allDependencies = concatLists [
+-          buildBuildOutputs
+-          buildHostOutputs
+-          buildTargetOutputs
+-          hostHostOutputs
+-          hostTargetOutputs
+-          targetTargetOutputs
++        dependencies = [
++          [
++            (map (drv: getDev drv.__spliced.buildBuild or drv) (
++              checkDependencyList "depsBuildBuild" depsBuildBuild
++            ))
++            (map (drv: getDev drv.__spliced.buildHost or drv) (
++              checkDependencyList "nativeBuildInputs" nativeBuildInputs'
++            ))
++            (map (drv: getDev drv.__spliced.buildTarget or drv) (
++              checkDependencyList "depsBuildTarget" depsBuildTarget
++            ))
++          ]
++          [
++            (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
++            (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
++          ]
++          [
++            (map (drv: getDev drv.__spliced.targetTarget or drv) (
++              checkDependencyList "depsTargetTarget" depsTargetTarget
++            ))
++          ]
+         ];
+-
+-        propagatedBuildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
+-          checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
+-        );
+-        propagatedBuildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
+-          checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
+-        );
+-        propagatedBuildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
+-          checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
+-        );
+-        propagatedHostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
+-          checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
+-        );
+-        propagatedHostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
+-          checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
+-        );
+-        propagatedTargetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
+-          checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
+-        );
+-        allPropagatedDependencies = concatLists [
+-          propagatedBuildBuildOutputs
+-          propagatedBuildHostOutputs
+-          propagatedBuildTargetOutputs
+-          propagatedHostHostOutputs
+-          propagatedHostTargetOutputs
+-          propagatedTargetTargetOutputs
++        propagatedDependencies = [
++          [
++            (map (drv: getDev drv.__spliced.buildBuild or drv) (
++              checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
++            ))
++            (map (drv: getDev drv.__spliced.buildHost or drv) (
++              checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
++            ))
++            (map (drv: getDev drv.__spliced.buildTarget or drv) (
++              checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
++            ))
++          ]
++          [
++            (map (drv: getDev drv.__spliced.hostHost or drv) (
++              checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
++            ))
++            (map (drv: getDev drv.__spliced.hostTarget or drv) (
++              checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
++            ))
++          ]
++          [
++            (map (drv: getDev drv.__spliced.targetTarget or drv) (
++              checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
++            ))
++          ]
+         ];
+ 
+         derivationArg = removeAttrs attrs removedOrReplacedAttrNames // {
+@@ -578,19 +590,19 @@ let
+           __ignoreNulls = true;
+           inherit __structuredAttrs strictDeps;
+ 
+-          depsBuildBuild = buildBuildOutputs;
+-          nativeBuildInputs = buildHostOutputs;
+-          depsBuildTarget = buildTargetOutputs;
+-          depsHostHost = hostHostOutputs;
+-          buildInputs = hostTargetOutputs;
+-          depsTargetTarget = targetTargetOutputs;
++          depsBuildBuild = elemAt (elemAt dependencies 0) 0;
++          nativeBuildInputs = elemAt (elemAt dependencies 0) 1;
++          depsBuildTarget = elemAt (elemAt dependencies 0) 2;
++          depsHostHost = elemAt (elemAt dependencies 1) 0;
++          buildInputs = elemAt (elemAt dependencies 1) 1;
++          depsTargetTarget = elemAt (elemAt dependencies 2) 0;
+ 
+-          depsBuildBuildPropagated = propagatedBuildBuildOutputs;
+-          propagatedNativeBuildInputs = propagatedBuildHostOutputs;
+-          depsBuildTargetPropagated = propagatedBuildTargetOutputs;
+-          depsHostHostPropagated = propagatedHostHostOutputs;
+-          propagatedBuildInputs = propagatedHostTargetOutputs;
+-          depsTargetTargetPropagated = propagatedTargetTargetOutputs;
++          depsBuildBuildPropagated = elemAt (elemAt propagatedDependencies 0) 0;
++          propagatedNativeBuildInputs = elemAt (elemAt propagatedDependencies 0) 1;
++          depsBuildTargetPropagated = elemAt (elemAt propagatedDependencies 0) 2;
++          depsHostHostPropagated = elemAt (elemAt propagatedDependencies 1) 0;
++          propagatedBuildInputs = elemAt (elemAt propagatedDependencies 1) 1;
++          depsTargetTargetPropagated = elemAt (elemAt propagatedDependencies 2) 0;
+ 
+           # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+           configureFlags =
+@@ -629,7 +641,9 @@ let
+             else
+               null
+           } =
+-            concatStringsSep " " enabledHardeningOptions;
++            lib.warnIf ((builtins.elem "pie" hardeningEnable) || (builtins.elem "pie" hardeningDisable))
++              "The 'pie' hardening flag has been removed in favor of enabling PIE by default in compilers and should no longer be used. PIE can be disabled with the -no-pie compiler flag, but this is usually not necessary as most build systems pass this if needed. Usage of the 'pie' hardening flag will become an error in future."
++              (builtins.concatStringsSep " " enabledHardeningOptions);
+ 
+           # TODO: remove platform condition
+           # Enabling this check could be a breaking change as it requires to edit nix.conf
+@@ -641,6 +655,8 @@ let
+           ${if buildIsDarwin then "__darwinAllowLocalNetworking" else null} = __darwinAllowLocalNetworking;
+           ${if buildIsDarwin then "__sandboxProfile" else null} =
+             let
++              allDependencies = concatLists (concatLists dependencies);
++              allPropagatedDependencies = concatLists (concatLists propagatedDependencies);
+               computedSandboxProfile = concatMap (input: input.__propagatedSandboxProfile or [ ]) (
+                 extraNativeBuildInputs ++ extraBuildInputs ++ allDependencies
+               );
+@@ -661,6 +677,7 @@ let
+             concatStringsSep "\n" (filter (x: x != "") (unique profiles));
+           ${if buildIsDarwin then "__propagatedSandboxProfile" else null} =
+             let
++              allPropagatedDependencies = concatLists (concatLists propagatedDependencies);
+               computedPropagatedSandboxProfile = concatMap (
+                 input: input.__propagatedSandboxProfile or [ ]
+               ) allPropagatedDependencies;
+@@ -668,6 +685,8 @@ let
+             unique (computedPropagatedSandboxProfile ++ [ propagatedSandboxProfile ]);
+           ${if buildIsDarwin then "__impureHostDeps" else null} =
+             let
++              allDependencies = concatLists (concatLists dependencies);
++              allPropagatedDependencies = concatLists (concatLists propagatedDependencies);
+               computedImpureHostDeps = unique (
+                 concatMap (input: input.__propagatedImpureHostDeps or [ ]) (
+                   extraNativeBuildInputs ++ extraBuildInputs ++ allDependencies
+@@ -690,6 +709,7 @@ let
+             ];
+           ${if buildIsDarwin then "__propagatedImpureHostDeps" else null} =
+             let
++              allPropagatedDependencies = concatLists (concatLists propagatedDependencies);
+               computedPropagatedImpureHostDeps = unique (
+                 concatMap (input: input.__propagatedImpureHostDeps or [ ]) allPropagatedDependencies
+               );
+@@ -699,7 +719,7 @@ let
+           # -- Windows/Cygwin-specific attrs --
+           ${if isWindows || isCygwin then "allowedImpureDLLs" else null} =
+             allowedImpureDLLs
+-            ++ optionals isCygwin [
++            ++ lib.optionals isCygwin [
+               "KERNEL32.dll"
+             ];
+ 
+@@ -722,7 +742,7 @@ let
+                 inherit name;
+                 value =
+                   let
+-                    raw = zipAttrsWith (_: concatLists) [
++                    raw = zipAttrsWith (_: builtins.concatLists) [
+                       attrsOutputChecksFiltered
+                       (makeOutputChecks attrs.outputChecks.${name} or { })
+                     ];
+@@ -804,9 +824,7 @@ let
+       );
+ 
+     let
+-      env' = env // {
+-        ${if meta ? mainProgram then "NIX_MAIN_PROGRAM" else null} = meta.mainProgram;
+-      };
++      env' = envWithMainProgram { inherit env meta; };
+ 
+       derivationArg = makeDerivationArgument (
+         removeAttrs attrs [
+@@ -832,39 +850,26 @@ let
        };
+       validity = checkMeta.assertValidity { inherit meta attrs; };
  
-       meta = {
-diff --git a/pkgs/by-name/ne/netlify-cli/package.nix b/pkgs/by-name/ne/netlify-cli/package.nix
-index 81e61d1189bd..4bc0db0d8c95 100644
---- a/pkgs/by-name/ne/netlify-cli/package.nix
-+++ b/pkgs/by-name/ne/netlify-cli/package.nix
-@@ -20,7 +20,7 @@ mkPackage (
+-      checkedEnv =
+-        let
+-          overlappingNames = attrNames (builtins.intersectAttrs env' derivationArg);
+-          errors = lib.concatMapStringsSep "\n" (
+-            name:
+-            "  - ${name}: in `env`: ${lib.generators.toPretty { } env'.${name}}; in derivation arguments: ${
+-                lib.generators.toPretty { } derivationArg.${name}
+-              }"
+-          ) overlappingNames;
+-        in
+-        assert assertMsg (isAttrs env && !isDerivation env)
+-          "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
+-        assert assertMsg (overlappingNames == [ ])
+-          "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}";
+-        mapAttrs (
+-          n: v:
+-          assert assertMsg (isString v || isBool v || isInt v || isDerivation v)
+-            "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
+-          v
+-        ) env';
+-
+-      attrsToRemove = [
+-        # Fixed-output derivations may not reference other paths, which means that
+-        # for a fixed-output derivation, the corresponding inputDerivation should
+-        # *not* be fixed-output. To achieve this we simply delete the attributes that
+-        # would make it fixed-output.
++      checkedEnv = validateEnv {
++        inherit env;
++        overlaidEnv = env';
++        derivationArgs = derivationArg;
++      };
++
++      # Fixed-output derivations may not reference other paths, which means that
++      # for a fixed-output derivation, the corresponding inputDerivation should
++      # *not* be fixed-output. To achieve this we simply delete the attributes that
++      # would make it fixed-output.
++      fixedOutputRelatedAttrs = [
+         "outputHashAlgo"
+         "outputHash"
+         "outputHashMode"
++      ];
  
-       npmFetch.hash = "sha256-yKDLaNIofYLsoWvxaZUfY+LyVd/s4NGD+LEmd9Y7CAA=";
- 
--      setup = {
-+      stdenvArgs = {
-         buildInputs = [ vips ];
-         nativeBuildInputs = [ pkg-config ];
-         src = fetchFromGitHub {
+-        # inputDerivation produces the inputs; not the outputs, so any
+-        # restrictions on what used to be the outputs don't serve a purpose
+-        # anymore.
++      # inputDerivation produces the inputs; not the outputs, so any
++      # restrictions on what used to be the outputs don't serve a purpose
++      # anymore.
++      outputCheckAttrs = [
+         "allowedReferences"
+         "allowedRequisites"
+         "disallowedReferences"
+@@ -882,10 +887,10 @@ let
+         # needed to enter a nix-shell with
+         #   nix-build shell.nix -A inputDerivation
+         inputDerivation = derivation (
+-          removeAttrs derivationArg attrsToRemove
++          removeAttrs derivationArg (fixedOutputRelatedAttrs ++ outputCheckAttrs)
+           // {
+             # Add a name in case the original drv didn't have one
+-            name = "inputDerivation" + optionalString (derivationArg ? name) "-${derivationArg.name}";
++            name = "inputDerivation" + lib.optionalString (derivationArg ? name) "-${derivationArg.name}";
+             # This always only has one output
+             outputs = [ "out" ];
+             # This doesn’t require any system features even if the original
