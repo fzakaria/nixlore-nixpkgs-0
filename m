@@ -1,15 +1,21 @@
-From: "fuzy112" <fuzy112@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.liberime: add build step to compile dynamic module
-Date: Sat, 11 Apr 2026 05:53:51 +0000
-Message-ID: <508348.c4228299255@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 06:17:01 +0000
+Message-ID: <508348.r4093484146@nixpkgs.nixlore.dev>
 In-Reply-To: <508348@nixpkgs.nixlore.dev>
 References: <508348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348#issuecomment-4228299255
-X-GitHub-Login: fuzy112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508348#pullrequestreview-4093484146
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jian-lin Thank you for your review.  I resolved the problems and force-pushed.
+Approved.
+
+LGTM, thanks!
+
+Welcome to Nixpkgs!
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
