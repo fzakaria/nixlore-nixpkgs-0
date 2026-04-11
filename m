@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] python3Packages.zha: 1.1.1 -> 1.1.2
-Date: Sat, 11 Apr 2026 23:14:50 +0000
-Message-ID: <509124.patch.588d8a226b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] python3Packages.zinvolt: 0.4.1 -> 0.4.3
+Date: Sat, 11 Apr 2026 23:14:51 +0000
+Message-ID: <509124.patch.51b805dc6ae9@nixpkgs.nixlore.dev>
 In-Reply-To: <509124@nixpkgs.nixlore.dev>
 References: <509124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/588d8a226b647140a8e5fb4435e2ffeb2e84eb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/51b805dc6ae9d484e408ab28f8760641841eb531
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/1.1.2
+https://github.com/joostlek/python-zinvolt/releases/tag/v0.4.3
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
+ pkgs/development/python-modules/zinvolt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 572a41572091..89852dcc3765 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/zinvolt/default.nix b/pkgs/development/python-modules/zinvolt/default.nix
+index ff9c7aaee82b..0690f318b7e0 100644
+--- a/pkgs/development/python-modules/zinvolt/default.nix
++++ b/pkgs/development/python-modules/zinvolt/default.nix
+@@ -16,14 +16,14 @@
  
- buildPythonPackage rec {
-   pname = "zha";
--  version = "1.1.1";
-+  version = "1.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "zinvolt";
+-  version = "0.4.1";
++  version = "0.4.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha";
-     tag = version;
--    hash = "sha256-hr+FeBVQ1yqQGOhhTBd4c1g6OEntGaPPuHt1/nD+HKE=";
-+    hash = "sha256-GPl3nXi24ukNHDE81keyu8m1xgS0MSRdo7ULxy6foGQ=";
+   src = fetchFromGitHub {
+     owner = "joostlek";
+     repo = "python-zinvolt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b6NWEk2sn0LpCd2qTpcU4pVH01FzMNHM6ybQU24mN1c=";
++    hash = "sha256-psZ9/V/bBGGvKdKxuvncJzJOB1jolYTeNw2XOJmxfco=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];
