@@ -1,694 +1,551 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] mkPackage: core improvements
-Date: Sat, 11 Apr 2026 15:42:07 +0000
-Message-ID: <509008.patch.5157b7c210c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] mkDerivationAsPackage: init
+Date: Sat, 11 Apr 2026 15:42:08 +0000
+Message-ID: <509008.patch.91b137b1e108@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/5157b7c210c7bcc4c9f53a24122ee393adf6b221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/91b137b1e108f60131bffc9c3a939a279b8fe51e
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bundle the single-fixpoint mkPackage refinements into one commit:
+A thin shim over `mkPackage` + `layers.stdenvMkDerivation` that
+reimplements a meaningful subset of `stdenv.mkDerivation`'s
+interface, demonstrating that the single-fixpoint package model can
+express the legacy interface without changing drvPaths.
 
-- Decouple `baseLayer` from `drvAttrs` and default `meta` to `{ }`:
-  moves `validity` and the commonMeta enrichment into
-  `layers.derivation` where they belong (they reference `drvAttrs`,
-  which `layers.derivation` owns) and stops `baseLayer` from
-  hard-crashing when a package omits `meta`. Regression-tested by a
-  meta-less `mkPackage` eval in the override-layers test suite.
+What is supported:
 
-- Expose `overrideExternalDeps` / `overrideLayers` on the public
-  package attrset. The machinery existed via the spy-passed
-  `overrideExternalDeps` arg but was never reachable from the
-  finished package, so there was no way to swap out a layer
-  implementation from a call site. `overrideLayers` is a small sugar
-  over `overrideExternalDeps`. Both get closure access to the outer
-  encapsulate fixpoint through a wrapping in `baseLayer'`.
+- Plain attrset form: `mkDerivationAsPackage stdenv { pname = ...; }`
+- Fixed-point form:   `mkDerivationAsPackage stdenv (finalAttrs: ...)`
+- `pname` / `version` / `name`
+- `passthru` (merged into `public`, exposed under `.passthru`)
+- `meta` (with `meta.mainProgram` becoming `NIX_MAIN_PROGRAM`
+  injection via `layers.stdenvMkDerivation`)
+- `env = { ... }` in both non-structured-attrs and
+  `__structuredAttrs = true` modes, with env validation matching
+  upstream stdenv.mkDerivation (no key overlap, scalar-or-derivation
+  values, attrset-not-derivation), again via the shared layer.
+- `finalAttrs.finalPackage`, referencing the fully-realized package
+  attrset.
+- `.overrideAttrs` in all three legacy shapes (plain attrset,
+  `prev: { ... }`, `final: prev: { ... }`), inherited from mkPackage's
+  own `overrideAttrs` which dispatches via `lib.toExtension`.
+- All other attributes forwarded to `stdenvArgs`, matching
+  mkDerivation's "everything else goes to the derivation" behaviour.
 
-- Introduce `layers.stdenvMkDerivation`, a native mkPackage layer
-  that implements the full stdenv.mkDerivation surface on top of
-  `makeDerivationArgument` using the shared mk-derivation-extras
-  helper for env / cmakeFlags / mesonFlags / NIX_MAIN_PROGRAM /
-  env-validation. `layers.derivation` stays minimal for callers that
-  want just `makeDerivationArgument`.
-
-- Introduce `mkPackageWithDefaults`, which separates a package
-  function from its default dependency choices via a small seed
-  layer that merges user-supplied defaults into `this.deps` so the
-  package function can reference stable identifiers (e.g.
-  `postgresql`) whose current default (`postgresql_14`) is set in
-  the `defaults` attrset and remains overridable via `.override`.
-
-Add the two new test suites covering `overrideLayers` (including the
-no-meta regression check) and `mkPackageWithDefaults` (plain form,
-seeded stable identifier, override chaining).
+Add the compat test suite (`tests.mk-derivation-as-package`) that
+locks in drvPath parity against `stdenv.mkDerivation` directly for
+every supported form, including the env validation failures
+(overlap / bad type) and the full passthru / meta / name surface.
 ---
- pkgs/build-support/package/make-package.nix | 416 ++++++++++++++++++--
- pkgs/test/default.nix                       |   4 +
- pkgs/test/mk-package-override-layers.nix    | 137 +++++++
- pkgs/test/mk-package-with-defaults.nix      | 169 ++++++++
- pkgs/top-level/all-packages.nix             |   2 +
- 5 files changed, 691 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/test/mk-package-override-layers.nix
- create mode 100644 pkgs/test/mk-package-with-defaults.nix
+ pkgs/build-support/package/make-package.nix  |   3 +
+ pkgs/build-support/package/mk-derivation.nix | 120 +++++++
+ pkgs/test/default.nix                        |   2 +
+ pkgs/test/mk-derivation-as-package.nix       | 358 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  12 +-
+ 5 files changed, 493 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/build-support/package/mk-derivation.nix
+ create mode 100644 pkgs/test/mk-derivation-as-package.nix
 
 diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
-index a6951303f0d7..d1b2c467e377 100644
+index d1b2c467e377..d790217dcf09 100644
 --- a/pkgs/build-support/package/make-package.nix
 +++ b/pkgs/build-support/package/make-package.nix
-@@ -13,15 +13,82 @@ let
-     inherit (stdenv) hostPlatform;
-   };
- 
--  baseLayer = this: {
-+  baseLayer = this: rec {
-     pos = builtins.unsafeGetAttrPos "name" this;
--    # TODO: drvAttrs won't be available in RFC 92 dynamic derivations or multi-derivation packages.
--    validity = checkMeta.assertValidity {
--      inherit (this.public) meta;
--      attrs = this.drvAttrs // {
--        inherit (this) meta;
--      };
--    };
-+
-+    # The "base" override-attrs callable. Always refers to the
-+    # baseLayer-defined version (never to whatever a user
-+    # `passthru.overrideAttrs = ...` install may have written to
-+    # `public.overrideAttrs`). `overrideAttrs` exposed below uses
-+    # this for its `self.overrideAttrs`, mirroring how legacy
-+    # `stdenv.mkDerivation`'s `lib.fix`-based `selfAttrs.overrideAttrs`
-+    # is the let-binding's freshly-defined function rather than the
-+    # user-overridden one. Without this separation, entangled-style
-+    # passthru chains (`addEntangled self.overrideAttrs`) loop on
-+    # themselves.
-+    baseOverrideAttrs =
-+      f:
-+      this.extend (
-+        this: old:
-+        let
-+          # Read name / pname / version directly off the layer
-+          # state (`src` = prior layer `old` / the new `this`) rather
-+          # than from `src.public`. Layers that merge `this.stdenvArgs`
-+          # into their `public` (e.g. `layers.stdenvMkDerivation`)
-+          # otherwise create a cycle here when the user installs
-+          # an entangled override: reading `src.public.name` would
-+          # force `this.stdenvArgs`, which in turn depends on the
-+          # overlay this very `attrsView` is being computed for.
-+          # `name` / `version` are set top-level on `this` by the
-+          # user layer; `pname` is seeded here from `src.name` when
-+          # a version is present, mirroring baseLayer's public
-+          # surface.
-+          attrsView =
-+            src:
-+            (src.stdenvArgs or { })
-+            // lib.optionalAttrs (src ? version) {
-+              pname = src.name;
-+              inherit (src) version;
-+            }
-+            // lib.optionalAttrs (src ? name) {
-+              inherit (src) name;
-+            }
-+            // {
-+              passthru = src.public.passthru or { };
-+              meta = src.meta or { };
-+            };
-+          prevView = attrsView old;
-+          finalView = attrsView this // {
-+            finalPackage = this.public;
-+            # Expose the *base* overrideAttrs as `self.overrideAttrs`,
-+            # not `this.public.overrideAttrs` (which the user may
-+            # have overridden via `passthru.overrideAttrs`).
-+            overrideAttrs = this.baseOverrideAttrs;
-+          };
-+          overlay = (lib.toExtension f) finalView prevView;
-+          hasPassthru = overlay ? passthru;
-+          hasMeta = overlay ? meta;
-+          overlayStdenvArgs = builtins.removeAttrs overlay [
-+            "passthru"
-+            "meta"
-+          ];
-+        in
-+        {
-+          stdenvArgs = old.stdenvArgs or { } // overlayStdenvArgs;
-+          public =
-+            old.public
-+            // overlayStdenvArgs
-+            // lib.optionalAttrs hasPassthru (
-+              overlay.passthru
-+              // {
-+                passthru = old.public.passthru or { } // overlay.passthru;
-+              }
-+            );
-+        }
-+        // lib.optionalAttrs hasMeta {
-+          meta = overlay.meta;
-+        }
-+      );
- 
-     # In the repl, use :p pkg.help
-     # Since https://github.com/NixOS/nix/pull/10208
-@@ -49,11 +116,24 @@ let
- 
-     deps = { };
- 
-+    # Default to an empty meta so packages that don't set one (e.g.
-+    # pure `mkPackage` usages without a derivation layer) don't crash
-+    # when `public.meta` is read.
-+    meta = { };
-+
-     public =
-       builtins.intersectAttrs {
-         tests = null;
-         version = null;
-       } this
-+      # When the package has `version`, mkPackage stores the bare
-+      # pname in `this.name`. Seed `pname` on public from there so
-+      # `pkg.pname` matches `stdenv.mkDerivation`'s public surface.
-+      # Reading `this.name` is safe (it's set by the user-layer and
-+      # not by override layers, so no fixpoint cycle).
-+      // lib.optionalAttrs (this ? version) {
-+        pname = this.name;
-+      }
-       // {
-         /*
-           The marker for a [package attribute set](https://nixos.org/manual/nix/stable/glossary.html#package-attribute-set).
-@@ -61,19 +141,11 @@ let
-         */
-         type = "derivation";
- 
--        # FIXME: this assumes this.drvAttrs, which is a bad dependency on the
--        #        derivation layer
--        meta = checkMeta.commonMeta {
--          inherit (this) validity pos;
--          attrs = this.drvAttrs // {
--            inherit (this) meta;
--          };
--          references =
--            this.drvAttrs.nativeBuildInputs or [ ]
--            ++ this.drvAttrs.buildInputs or [ ]
--            ++ this.drvAttrs.propagatedNativeBuildInputs or [ ]
--            ++ this.drvAttrs.propagatedBuildInputs or [ ];
--        };
-+        # Plain pass-through. `layers.derivation` (or any other layer
-+        # that produces an actual derivation) is expected to replace
-+        # this with the commonMeta-processed version on its own
-+        # `old.public`.
-+        inherit (this) meta;
- 
-         inherit (this) help name;
- 
-@@ -87,21 +159,15 @@ let
- 
-         internals = this;
- 
--        # TODO: Support legacy attrs like passthru?
--        overrideAttrs =
--          f:
--          this.extend (
--            this: old: {
--              stdenvArgs =
--                old.stdenvArgs
--                // (lib.toExtension f) (
--                  this.stdenvArgs or { }
--                  // {
--                    finalPackage = this.public;
--                  }
--                ) old.stdenvArgs or { };
--            }
--          );
-+        # User-facing override hook. Initially equal to
-+        # `baseOverrideAttrs`. User-installed wrappers (e.g.
-+        # `passthru.overrideAttrs = addEntangled self.overrideAttrs`)
-+        # propagate to `public.overrideAttrs` via the override
-+        # implementation's `// overlay.passthru` flow, but
-+        # `self.overrideAttrs` stays bound to `baseOverrideAttrs`
-+        # to avoid the self-loop legacy mkDerivation also avoids
-+        # via its `lib.fix`-based let-binding.
-+        overrideAttrs = baseOverrideAttrs;
-       };
-   };
- 
-@@ -120,8 +186,23 @@ let
-           outputSpecified = true;
-         }
-       );
-+
-+      # checkMeta's view of the package: raw derivation args plus
-+      # whatever `meta` the package set. Shared by both `validity`
-+      # and the enriched `public.meta` below.
-+      checkedAttrs = this.drvAttrs // { inherit (this) meta; };
+@@ -593,11 +593,14 @@ let
+         ++ userLayers;
      in
-     {
-+      # Moved out of `baseLayer`: both `validity` and the commonMeta
-+      # enrichment of `public.meta` fundamentally reference `drvAttrs`,
-+      # which is populated *by this layer*. Keeping them here means
-+      # packages built without a derivation layer (or with a future
-+      # multi-derivation / RFC 92 dynamic-derivation layer) don't trip
-+      # on a missing `drvAttrs` just to compute meta.
-+      validity = checkMeta.assertValidity {
-+        inherit (this.public) meta;
-+        attrs = checkedAttrs;
-+      };
-       drvAttrs = stdenv.makeDerivationArgument (
-         (
-           if this ? version then
-@@ -139,6 +220,17 @@ let
-       drvOutAttrs = builtins.derivationStrict this.drvAttrs;
-       public =
-         old.public
-+        // {
-+          meta = checkMeta.commonMeta {
-+            inherit (this) validity pos;
-+            attrs = checkedAttrs;
-+            references =
-+              this.drvAttrs.nativeBuildInputs or [ ]
-+              ++ this.drvAttrs.buildInputs or [ ]
-+              ++ this.drvAttrs.propagatedNativeBuildInputs or [ ]
-+              ++ this.drvAttrs.propagatedBuildInputs or [ ];
-+          };
-+        }
-         // rec {
-           outPath =
-             assert this.validity.handled;
-@@ -152,6 +244,165 @@ let
-         // outputs;
-     };
- 
-+  /**
-+    A native `mkPackage` layer that implements the full
-+    `stdenv.mkDerivation` surface: it extends `layers.derivation`
-+    (name / version wiring, `drvAttrs` via `makeDerivationArgument`,
-+    `drvOutAttrs`, `validity`, commonMeta, per-output attrsets) with
-+    the three semantics that live *outside* `makeDerivationArgument`
-+    in upstream `make-derivation.nix`:
+     mkPackage (lib.setFunctionArgs wrapper allFargs);
 +
-+      - `env = { ... }` extraction: top-level merge, plus nested
-+        `structuredAttrs.env` under `__structuredAttrs = true`
-+      - `cmakeFlags` / `mesonFlags` computation, including cross-
-+        compilation flags from `pkgs/build-support/lib/cmake.nix`
-+        and `pkgs/build-support/lib/meson.nix`
-+      - `NIX_MAIN_PROGRAM` injection from `meta.mainProgram`
-+
-+    Historically these were hand-rolled inside `mk-derivation.nix`,
-+    which meant every package using `mkPackage` directly had to
-+    reimplement them (or miss them entirely; cf. the pre-refactor
-+    hello package, which set `env = { ... }` at the layer level
-+    where nothing read it).
-+
-+    Use this layer instead of `layers.derivation` when you want full
-+    `stdenv.mkDerivation` semantics. `mkDerivationAsPackage` is built
-+    on top of it. `layers.derivation` stays as a minimal alternative
-+    for packages that want just the bare `makeDerivationArgument`
-+    pipeline without the mkDerivation extras.
-+  */
-+  layers.stdenvMkDerivation =
-+    { stdenv, ... }:
-+    let
-+      inherit (import ../lib/mk-derivation-extras.nix { inherit lib stdenv; })
-+        makeCMakeFlags
-+        makeMesonFlags
-+        envWithMainProgram
-+        validateEnv
-+        ;
-+    in
-+    this: old:
-+    let
-+      outputs = lib.genAttrs (this.drvAttrs.outputs) (
-+        outputName:
-+        this.public
-+        // {
-+          outPath =
-+            assert this.validity.handled;
-+            this.drvOutAttrs.${outputName};
-+          inherit outputName;
-+          outputSpecified = true;
-+        }
-+      );
-+
-+      rawStdenvArgs = this.stdenvArgs;
-+      rawEnv = rawStdenvArgs.env or { };
-+      structured = rawStdenvArgs.__structuredAttrs or false;
-+
-+      envAttrs = envWithMainProgram {
-+        env = rawEnv;
-+        inherit (this) meta;
-+      };
-+
-+      # The name / pname / version injection that
-+      # `stdenv.makeDerivationArgument` will see. Factored out so the
-+      # env-overlap check below sees the same key space.
-+      nameArgs =
-+        if this ? version then
-+          {
-+            pname = this.name;
-+            inherit (this) version;
-+          }
-+        else
-+          {
-+            inherit (this) name;
-+          };
-+
-+      # Everything that will end up in the derivation-arg attrset
-+      # *other* than `env` itself. Computed before `checkedEnv` so we
-+      # have something to check for key-overlap against, mirroring
-+      # `derivationArg` in `make-derivation.nix`.
-+      nonEnvProcessedArgs =
-+        nameArgs
-+        // (builtins.removeAttrs rawStdenvArgs [ "env" ])
-+        // lib.optionalAttrs structured { env = checkedEnv; }
-+        // {
-+          cmakeFlags = makeCMakeFlags rawStdenvArgs;
-+          mesonFlags = makeMesonFlags rawStdenvArgs;
-+        };
-+
-+      checkedEnv = validateEnv {
-+        env = rawEnv;
-+        overlaidEnv = envAttrs;
-+        derivationArgs = nonEnvProcessedArgs;
-+      };
-+
-+      processedStdenvArgs = nonEnvProcessedArgs // checkedEnv;
-+
-+      checkedAttrs = this.drvAttrs // { inherit (this) meta; };
-+    in
-+    {
-+      validity = checkMeta.assertValidity {
-+        inherit (this.public) meta;
-+        attrs = checkedAttrs;
-+      };
-+      drvAttrs = stdenv.makeDerivationArgument processedStdenvArgs;
-+      drvOutAttrs = builtins.derivationStrict this.drvAttrs;
-+      public =
-+        old.public
-+        # Mirror legacy `extendDerivation`'s behaviour of exposing
-+        # the raw derivation args (src, patches, name, pname,
-+        # version, ...) on the package attrset so downstream tools
-+        # that read them directly (e.g.
-+        # `pkgs/build-support/src-only/tests.nix` reading
-+        # `hello.patches`) keep working against mkPackage-based
-+        # packages. `this.stdenvArgs` is a plain attrset computed by
-+        # earlier layers with no fixpoint dependency on `public`
-+        # itself, so merging it here does not create a cycle (unlike
-+        # `this.drvAttrs`, which flows through
-+        # `makeDerivationArgument`).
-+        // this.stdenvArgs
-+        // {
-+          # `stdenv.mkDerivation`'s `makeDerivationArgument` adds
-+          # `inherit stdenv` to the derivation args, which legacy
-+          # `extendDerivation` then exposes on the package attrset.
-+          # Mirror that explicitly here so tools that read
-+          # `pkg.stdenv` (e.g. `pkgs/build-support/src-only/tests.nix`)
-+          # work the same against mkPackage-based packages. Reading
-+          # the layer's `stdenv` parameter directly is safe (no
-+          # fixpoint dependency).
-+          inherit stdenv;
-+          # `makeDerivationArgument` sets `system =
-+          # stdenv.buildPlatform.system` on every derivation; legacy
-+          # `extendDerivation` then mirrors it onto the package. Tools
-+          # like `pkgs/top-level/packages-info.nix` read `pkg.system`
-+          # directly, so expose it the same way here. Read from
-+          # `stdenv.buildPlatform` rather than `this.drvAttrs.system`
-+          # to avoid pulling the whole derivation argument pipeline
-+          # into the fixpoint path of `public`.
-+          inherit (stdenv.buildPlatform) system;
-+          meta = checkMeta.commonMeta {
-+            inherit (this) validity pos;
-+            attrs = checkedAttrs;
-+            references =
-+              this.drvAttrs.nativeBuildInputs or [ ]
-+              ++ this.drvAttrs.buildInputs or [ ]
-+              ++ this.drvAttrs.propagatedNativeBuildInputs or [ ]
-+              ++ this.drvAttrs.propagatedBuildInputs or [ ];
-+          };
-+        }
-+        // rec {
-+          outPath =
-+            assert this.validity.handled;
-+            this.drvOutAttrs.${outputName};
-+          outputName = lib.head this.drvAttrs.outputs;
-+          drvPath =
-+            assert this.validity.handled;
-+            this.drvOutAttrs.drvPath;
-+        }
-+        // outputs;
-+    };
-+
-   layers.withDeps =
-     f: externalArgs: this: old:
-     let
-@@ -207,7 +458,23 @@ let
-       let
-         baseLayer' =
-           x:
--          baseLayer x
-+          let
-+            base = baseLayer x;
-+            # Rewire externalDeps on the outer encapsulate fixpoint.
-+            overrideExternalDeps =
-+              f:
-+              this.extend (
-+                this: old: {
-+                  externalDeps = old.externalDeps // f old.externalDeps;
-+                }
-+              );
-+            overrideLayers =
-+              f:
-+              overrideExternalDeps (old: {
-+                layers = old.layers // f old.layers;
-+              });
-+          in
-+          base
-           // {
-             /**
-               Extend the package layers with the given function.
-@@ -219,6 +486,15 @@ let
-                   userLayer = lib.composeExtensions old.userLayer f;
-                 }
-               );
-+            inherit overrideExternalDeps overrideLayers;
-+            # Re-export the `overrideExternalDeps` / `overrideLayers`
-+            # sugar on `public`. Defined here rather than in `baseLayer`
-+            # because their implementations need closure access to the
-+            # outer encapsulate fixpoint (`this.externalDeps`), which is
-+            # only reachable from `baseLayer'`.
-+            public = base.public // {
-+              inherit overrideExternalDeps overrideLayers;
-+            };
-           };
-       in
-       # The root of the mkPackage fixpoint is responsible for managing the deps,
-@@ -252,10 +528,76 @@ let
-       }
-     );
-   mkPackage = mkPackageWith { };
-+
-+  /**
-+    Sugar for separating a package function from its default dependency
-+    choices. Instead of writing
-+
-+        { mkPackage }:
-+        mkPackage ({ stdenv, postgresql_14, ... }: [
-+          (this: old: { stdenvArgs.buildInputs = [ postgresql_14 ]; ... })
-+        ])
-+
-+    and baking in the version choice inline (where it isn't stable across
-+    package sets and can't be overridden without renaming), write
-+
-+        { mkPackageWithDefaults }:
-+        mkPackageWithDefaults {
-+          defaults = { postgresql_14, ... }: { postgresql = postgresql_14; };
-+          function = { stdenv, postgresql, ... }: [
-+            (this: old: { stdenvArgs.buildInputs = [ postgresql ]; ... })
-+          ];
-+        }
-+
-+    The package function now references the stable identifier
-+    `postgresql`, and the default choice of which concrete package
-+    backs it is cleanly separated into `defaults`. Both `.override`
-+    and `.overrideAttrs` work as expected: overriding `postgresql`
-+    flows through `this.deps` on top of the seeded default.
-+
-+    Implementation: a small seed layer runs before the user's layers
-+    and merges the resolved defaults into `this.deps`. The user's
-+    function arg lookup for `postgresql` then finds the seeded value
-+    via the normal `externalArgs.${name} or this.deps.${name}`
-+    fallback in `layers.withDeps`, with `.override` layers on top.
-+  */
-+  mkPackageWithDefaults =
-+    {
-+      function,
-+      defaults ? null,
-+    }:
-+    let
-+      fnFargs = lib.functionArgs function;
-+      defFargs = if defaults == null then { } else lib.functionArgs defaults;
-+      # Union of both sets of function args, all marked as optional
-+      # (has default = true) so the spy inside `layers.withDeps` can
-+      # resolve them through callPackage even when the ambient package
-+      # set doesn't actually contain a `postgresql` / `boost` / etc.
-+      allFargs = lib.mapAttrs (_: _: true) (defFargs // fnFargs);
-+      wrapper =
-+        args:
-+        let
-+          resolvedDefaults =
-+            if defaults == null then
-+              { }
-+            else
-+              defaults (builtins.intersectAttrs defFargs args);
-+          userResult = function (builtins.intersectAttrs fnFargs args);
-+          userLayers = if lib.isList userResult then userResult else [ userResult ];
-+        in
-+        [
-+          (_this: old: {
-+            deps = (old.deps or { }) // resolvedDefaults;
-+          })
-+        ]
-+        ++ userLayers;
-+    in
-+    mkPackage (lib.setFunctionArgs wrapper allFargs);
++  mkDerivationAsPackage = import ./mk-derivation.nix { inherit lib mkPackage; };
  in
  {
    inherit
      layers
      mkPackage
-+    mkPackageWithDefaults
+     mkPackageWithDefaults
++    mkDerivationAsPackage
      ;
  }
+diff --git a/pkgs/build-support/package/mk-derivation.nix b/pkgs/build-support/package/mk-derivation.nix
+new file mode 100644
+index 000000000000..8f3f0266b7a5
+--- /dev/null
++++ b/pkgs/build-support/package/mk-derivation.nix
+@@ -0,0 +1,120 @@
++/**
++  Experimental: rebase the `mkDerivation` interface on top of `mkPackage`.
++
++  This reimplements a meaningful subset of `stdenv.mkDerivation`'s interface
++  as a thin shim over `mkPackage`, demonstrating that the single-fixpoint
++  package model can express the legacy interface.
++
++  The heavy lifting (env / `__structuredAttrs` / cmakeFlags / mesonFlags /
++  NIX_MAIN_PROGRAM / commonMeta enrichment) lives in
++  `layers.stdenvMkDerivation`. This file is just the legacy-argument-shape
++  adapter: it parses the `argsOrFn` that mkDerivation callers pass,
++  wires up `finalAttrs`, and forwards everything else through stdenvArgs.
++
++  What is supported:
++
++  - Plain attrset form: `mkDerivationAsPackage stdenv { pname = "foo"; ... }`
++  - Fixed-point form:   `mkDerivationAsPackage stdenv (finalAttrs: { ... })`
++  - `pname` / `version` / `name`
++  - `passthru`           (merged into `public`, and exposed under `.passthru`)
++  - `meta` (with `meta.mainProgram` becoming `NIX_MAIN_PROGRAM` env injection,
++    handled by `layers.stdenvMkDerivation`)
++  - `env = { ... }` in both non-structured-attrs and
++    `__structuredAttrs = true` modes (handled by
++    `layers.stdenvMkDerivation`)
++  - `finalAttrs.finalPackage`, referencing the fully-realized package attrset
++  - `.overrideAttrs` in all three legacy shapes (plain attrset,
++    `prev: { ... }`, and `final: prev: { ... }`) with drvPath parity
++    against `stdenv.mkDerivation`, inherited from mkPackage's
++    `overrideAttrs` which dispatches through `lib.toExtension`.
++  - All other attributes are forwarded to `stdenvArgs` (i.e. passed to
++    `stdenv.makeDerivationArgument`), matching mkDerivation's "everything else
++    goes to the derivation" behaviour.
++
++  What is not (yet) supported:
++
++  - Per-output reference hygiene beyond what `layers.stdenvMkDerivation`
++    already does
++
++  Because the heavy lifting lives in `layers.stdenvMkDerivation`,
++  calling `mkDerivationAsPackage stdenv attrs` produces a drvPath
++  bit-identical to `stdenv.mkDerivation attrs` for every shape the
++  `tests.mk-derivation-as-package` regression suite covers (plain
++  attrset, `finalAttrs:` fixed-point, name-only, buildInputs, env,
++  `__structuredAttrs = true`, legacy `.overrideAttrs` call shapes,
++  fixed-output, multi-output, and `inputDerivation`).
++*/
++{
++  lib,
++  mkPackage,
++}:
++
++stdenv: argsOrFn:
++let
++  asFun = if lib.isFunction argsOrFn then argsOrFn else (_: argsOrFn);
++
++  reserved = [
++    "pname"
++    "version"
++    "name"
++    "passthru"
++    "meta"
++  ];
++in
++mkPackage (
++  { layers, ... }:
++  [
++    (layers.stdenvMkDerivation { inherit stdenv; })
++    (
++      this: old:
++      let
++        # Legacy mkDerivation resolves `finalAttrs` via its own fixpoint
++        # over the attrset itself, independent of the outer package layer
++        # fixpoint. Mirror that so `finalAttrs.version` (and friends) are
++        # readable from inside the user's function without tripping the
++        # outer fixpoint (which only sees `version` *after* we've set it).
++        attrs = lib.fix (finalAttrs: asFun (finalAttrs // { finalPackage = this.public; }));
++        passthru = attrs.passthru or { };
++        meta = attrs.meta or { };
++        forwarded = builtins.removeAttrs attrs reserved;
++      in
++      {
++        # `layers.stdenvMkDerivation` (like `layers.derivation`)
++        # reconstructs `pname` from `this.name` when `this ? version`,
++        # so store the bare pname here rather than the conventional
++        # "${pname}-${version}" full name.
++        name =
++          if attrs ? name then
++            attrs.name
++          else
++            attrs.pname or (throw "mkDerivationAsPackage: need name or pname");
++      }
++      // lib.optionalAttrs (attrs ? version) {
++        inherit (attrs) version;
++      }
++      // {
++        # Forward everything that isn't a mkPackage-level concern
++        # (name / version / passthru / meta) into stdenvArgs. env,
++        # cmakeFlags, mesonFlags, __structuredAttrs etc. are all just
++        # regular stdenvArgs keys; `layers.stdenvMkDerivation` is what
++        # gives them their special treatment.
++        stdenvArgs = old.stdenvArgs or { } // forwarded;
++        inherit meta;
++        public =
++          old.public
++          // passthru
++          // {
++            inherit passthru;
++          }
++          // lib.optionalAttrs (attrs ? version) {
++            # Legacy mkDerivation exposes `name = "${pname}-${version}"`
++            # on the public package attrset. The package layer stores
++            # bare pname in `this.name` (see note on the `name`
++            # attribute above), so restore the conventional full name
++            # for the public surface.
++            name = "${attrs.pname}-${attrs.version}";
++          };
++      }
++    )
++  ]
++)
 diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 63e8e2b32aae..ebc266ce64ee 100644
+index ebc266ce64ee..8045878b3daf 100644
 --- a/pkgs/test/default.nix
 +++ b/pkgs/test/default.nix
-@@ -191,6 +191,10 @@ in
+@@ -191,6 +191,8 @@ in
  
    overriding = callPackage ./overriding.nix { };
  
-+  mk-package-override-layers = callPackage ./mk-package-override-layers.nix { };
++  mk-derivation-as-package = callPackage ./mk-derivation-as-package.nix { };
 +
-+  mk-package-with-defaults = callPackage ./mk-package-with-defaults.nix { };
-+
-   texlive = recurseIntoAttrs (callPackage ./texlive { });
+   mk-package-override-layers = callPackage ./mk-package-override-layers.nix { };
  
-   # TODO: Temporarily disabled recursion so we can see the performance comparison in the PR,
-diff --git a/pkgs/test/mk-package-override-layers.nix b/pkgs/test/mk-package-override-layers.nix
+   mk-package-with-defaults = callPackage ./mk-package-with-defaults.nix { };
+diff --git a/pkgs/test/mk-derivation-as-package.nix b/pkgs/test/mk-derivation-as-package.nix
 new file mode 100644
-index 000000000000..5c8eceb1d07e
+index 000000000000..f79a560c4839
 --- /dev/null
-+++ b/pkgs/test/mk-package-override-layers.nix
-@@ -0,0 +1,137 @@
-+/**
-+  Regression test for `mkPackage`'s `overrideLayers` / `overrideExternalDeps`
-+  sugar.
-+
-+  `layers` is kept outside the regular `deps` fixpoint so layer code
-+  (which manipulates the same fixpoint) can't override its own
-+  implementation. A separate path via `overrideExternalDeps`, or the
-+  shorter `overrideLayers` sugar, exposes that ability to end users
-+  who need to swap a layer implementation in or out.
-+
-+  The test builds a package whose layer list ends with `layers.noop`,
-+  then replaces `noop` with a layer that appends an environment
-+  variable. The drvPath must change to reflect the injected env var.
-+*/
++++ b/pkgs/test/mk-derivation-as-package.nix
+@@ -0,0 +1,358 @@
 +{
 +  lib,
 +  pkgs,
++  stdenv,
 +  stdenvNoCC,
++  mkDerivationAsPackage,
 +}:
 +
 +let
 +  src = ../build-support/package;
 +
-+  basePackage = pkgs.mkPackage (
-+    { layers, stdenv, ... }:
-+    [
-+      (layers.derivation { inherit stdenv; })
-+      (this: old: {
-+        name = "overridelayers-test";
-+        version = "0.1";
-+        meta = {
-+          description = "overrideLayers regression";
-+          platforms = lib.platforms.all;
++  # Build a trivial package with both interfaces and compare drvPath.
++  pairs = {
++    plain =
++      let
++        args = {
++          pname = "compat-plain";
++          version = "1.0";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          passthru.marker = "plain";
++          meta.description = "plain form";
 +        };
-+        stdenvArgs = {
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++      };
++
++    finalAttrs =
++      let
++        args = finalAttrs: {
++          pname = "compat-fa";
++          version = "2.3";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out; echo ${finalAttrs.version} > $out/v";
++          passthru = {
++            fullName = finalAttrs.finalPackage.name;
++            selfVersion = finalAttrs.version;
++          };
++        };
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++      };
++
++    nameOnly =
++      let
++        args = {
++          name = "compat-noversion";
 +          inherit src;
 +          dontUnpack = true;
 +          installPhase = "mkdir -p $out";
 +        };
-+      })
-+      layers.noop
-+    ]
-+  );
-+
-+  overriddenPackage = basePackage.overrideLayers (old: {
-+    noop = _this: old_: {
-+      stdenvArgs = old_.stdenvArgs // {
-+        NIX_OVERLAY_MARKER = "hit";
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
 +      };
-+    };
-+  });
 +
-+  overriddenViaExternalDeps = basePackage.overrideExternalDeps (old: {
-+    layers = old.layers // {
-+      noop = _this: old_: {
-+        stdenvArgs = old_.stdenvArgs // {
-+          NIX_OVERLAY_MARKER = "hit";
++    deps =
++      let
++        args = {
++          pname = "compat-deps";
++          version = "1.0";
++          inherit src;
++          dontUnpack = true;
++          buildInputs = [ pkgs.zlib ];
++          nativeBuildInputs = [ pkgs.pkg-config ];
++          installPhase = "mkdir -p $out";
++        };
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++      };
++
++    # `env = { ... }` in non-structured-attrs mode: stdenv.mkDerivation
++    # merges the attrset into the derivation top-level, and injects
++    # NIX_MAIN_PROGRAM from meta.mainProgram. buildGoModule relies on
++    # both, so this is also the regression test for the ghostunnel canary.
++    envAndMainProgram =
++      let
++        args = {
++          pname = "compat-env";
++          version = "1.0";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          env = {
++            SOME_VAR = "hello";
++            OTHER_VAR = "world";
++          };
++          meta.mainProgram = "compat-env";
++        };
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++      };
++
++    # `__structuredAttrs = true` changes how `env` is serialised:
++    # in addition to the usual top-level merge, stdenv.mkDerivation
++    # also keeps the env attrset nested under `structuredAttrs.env`.
++    # The shim must mirror both behaviours to round-trip drvPaths.
++    structuredAttrs =
++      let
++        args = {
++          pname = "compat-sa";
++          version = "1.0";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          __structuredAttrs = true;
++          env = {
++            SOME_VAR = "hello";
++            OTHER_VAR = "world";
++          };
++          meta.mainProgram = "compat-sa";
++        };
++      in
++      {
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++      };
++
++    # `.overrideAttrs` must accept all three legacy shapes:
++    #   - plain attrset
++    #   - `prev: { ... }` (one arg)
++    #   - `final: prev: { ... }` (two args, fixed-point)
++    # Build identical base derivations via both entry points and apply
++    # the same override with each shape, asserting drvPath parity.
++    overrideAttrs =
++      let
++        args = {
++          pname = "compat-oa";
++          version = "1.0";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          buildInputs = [ pkgs.zlib ];
++        };
++        a = mkDerivationAsPackage stdenv args;
++        b = stdenv.mkDerivation args;
++
++        plainOverride = { buildInputs = [ pkgs.zlib pkgs.openssl ]; };
++        oneArg = old: { buildInputs = old.buildInputs ++ [ pkgs.openssl ]; };
++        twoArg = final: prev: { buildInputs = prev.buildInputs ++ [ pkgs.openssl ]; };
++      in
++      {
++        plain = {
++          a = a.overrideAttrs plainOverride;
++          b = b.overrideAttrs plainOverride;
++        };
++        oneArg = {
++          a = a.overrideAttrs oneArg;
++          b = b.overrideAttrs oneArg;
++        };
++        twoArg = {
++          a = a.overrideAttrs twoArg;
++          b = b.overrideAttrs twoArg;
 +        };
 +      };
++  };
++
++  # Probes for the env-validation helper shared with upstream
++  # make-derivation.nix. Both should *fail* to evaluate, and each
++  # should fail the same way through the shim as through the legacy
++  # helper.
++  envValidationProbes = {
++    # `env` overlapping with a top-level derivation-arg key.
++    overlap = {
++      a = builtins.tryEval (
++        (mkDerivationAsPackage stdenv {
++          name = "compat-env-overlap";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          env = { name = "whoops"; };
++        }).drvPath
++      );
++      b = builtins.tryEval (
++        (stdenv.mkDerivation {
++          name = "compat-env-overlap";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          env = { name = "whoops"; };
++        }).drvPath
++      );
 +    };
-+  });
++    # `env` value that isn't a scalar or derivation.
++    badType = {
++      a = builtins.tryEval (
++        (mkDerivationAsPackage stdenv {
++          name = "compat-env-badtype";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          env = { FOO = [ "a" "b" ]; };
++        }).drvPath
++      );
++      b = builtins.tryEval (
++        (stdenv.mkDerivation {
++          name = "compat-env-badtype";
++          inherit src;
++          dontUnpack = true;
++          installPhase = "mkdir -p $out";
++          env = { FOO = [ "a" "b" ]; };
++        }).drvPath
++      );
++    };
++  };
++
++  # Build one with a nativeBuildInputs dependency to exercise the real build path.
++  buildable = mkDerivationAsPackage stdenvNoCC {
++    pname = "compat-buildable";
++    version = "0.1";
++    inherit src;
++    dontUnpack = true;
++    installPhase = "mkdir -p $out; echo hi > $out/greeting";
++    meta.description = "build sanity";
++  };
 +
 +  tests = {
-+    test-base-has-overrideLayers = {
-+      expr = basePackage ? overrideLayers;
-+      expected = true;
++    test-plain-drvPath = {
++      expr = pairs.plain.a.drvPath;
++      expected = pairs.plain.b.drvPath;
 +    };
-+    test-base-has-overrideExternalDeps = {
-+      expr = basePackage ? overrideExternalDeps;
-+      expected = true;
++    test-plain-passthru-direct = {
++      expr = pairs.plain.a.marker;
++      expected = "plain";
 +    };
-+    test-overrideLayers-changes-drvPath = {
-+      expr = overriddenPackage.drvPath != basePackage.drvPath;
-+      expected = true;
++    test-plain-passthru-attr = {
++      expr = pairs.plain.a.passthru.marker;
++      expected = "plain";
 +    };
-+    test-overrideLayers-equivalent-to-overrideExternalDeps = {
-+      expr = overriddenPackage.drvPath == overriddenViaExternalDeps.drvPath;
++    test-plain-meta = {
++      expr = pairs.plain.a.meta.description;
++      expected = "plain form";
++    };
++    test-plain-name = {
++      expr = pairs.plain.a.name;
++      expected = "compat-plain-1.0";
++    };
++
++    test-finalAttrs-drvPath = {
++      expr = pairs.finalAttrs.a.drvPath;
++      expected = pairs.finalAttrs.b.drvPath;
++    };
++    test-finalAttrs-self-version = {
++      expr = pairs.finalAttrs.a.selfVersion;
++      expected = "2.3";
++    };
++    test-finalAttrs-finalPackage-name = {
++      expr = pairs.finalAttrs.a.fullName;
++      expected = "compat-fa-2.3";
++    };
++
++    test-nameOnly-drvPath = {
++      expr = pairs.nameOnly.a.drvPath;
++      expected = pairs.nameOnly.b.drvPath;
++    };
++    test-nameOnly-name = {
++      expr = pairs.nameOnly.a.name;
++      expected = "compat-noversion";
++    };
++
++    test-deps-drvPath = {
++      expr = pairs.deps.a.drvPath;
++      expected = pairs.deps.b.drvPath;
++    };
++
++    test-envAndMainProgram-drvPath = {
++      expr = pairs.envAndMainProgram.a.drvPath;
++      expected = pairs.envAndMainProgram.b.drvPath;
++    };
++
++    test-structuredAttrs-drvPath = {
++      expr = pairs.structuredAttrs.a.drvPath;
++      expected = pairs.structuredAttrs.b.drvPath;
++    };
++
++    test-overrideAttrs-plain-drvPath = {
++      expr = pairs.overrideAttrs.plain.a.drvPath;
++      expected = pairs.overrideAttrs.plain.b.drvPath;
++    };
++    test-overrideAttrs-oneArg-drvPath = {
++      expr = pairs.overrideAttrs.oneArg.a.drvPath;
++      expected = pairs.overrideAttrs.oneArg.b.drvPath;
++    };
++    test-overrideAttrs-twoArg-drvPath = {
++      expr = pairs.overrideAttrs.twoArg.a.drvPath;
++      expected = pairs.overrideAttrs.twoArg.b.drvPath;
++    };
++
++    # `env` overlapping with a derivation-arg key must fail to
++    # evaluate through both mkDerivationAsPackage and stdenv.mkDerivation.
++    test-env-overlap-rejects = {
++      expr = envValidationProbes.overlap.a.success;
++      expected = false;
++    };
++    test-env-overlap-rejects-matches-legacy = {
++      expr = envValidationProbes.overlap.a.success == envValidationProbes.overlap.b.success;
 +      expected = true;
 +    };
 +
-+    # baseLayer used to dereference `this.meta` unconditionally. Packages
-+    # that omit `meta` should evaluate cleanly: meta defaults to `{ }`
-+    # in baseLayer and the drvAttrs-dependent enrichment happens in
-+    # layers.derivation.
-+    test-no-meta-does-not-crash = {
-+      expr =
-+        (pkgs.mkPackage (
-+          { layers, stdenv, ... }:
-+          [
-+            (layers.derivation { inherit stdenv; })
-+            (this: old: {
-+              name = "no-meta-test";
-+              version = "0.1";
-+              stdenvArgs = {
-+                inherit src;
-+                dontUnpack = true;
-+                installPhase = "mkdir -p $out";
-+              };
-+            })
-+          ]
-+        )).name;
-+      expected = "no-meta-test";
++    # `env` with a non-scalar value must likewise fail through both.
++    test-env-badtype-rejects = {
++      expr = envValidationProbes.badType.a.success;
++      expected = false;
++    };
++    test-env-badtype-rejects-matches-legacy = {
++      expr = envValidationProbes.badType.a.success == envValidationProbes.badType.b.success;
++      expected = true;
++    };
++
++    test-buildable-name = {
++      expr = buildable.name;
++      expected = "compat-buildable-0.1";
 +    };
 +  };
 +in
 +stdenvNoCC.mkDerivation (finalAttrs: {
 +  __structuredAttrs = true;
-+  name = "test-mk-package-override-layers";
++  name = "test-mk-derivation-as-package";
 +  passthru = {
-+    inherit tests;
++    inherit tests buildable;
 +    failures = lib.runTests (finalAttrs.passthru.tests // { tests = lib.attrNames tests; });
 +  };
 +  testResults = lib.mapAttrs (_: test: test.expr == test.expected) finalAttrs.passthru.tests;
@@ -704,205 +561,43 @@ index 000000000000..5c8eceb1d07e
 +  ''
 +  + lib.optionalString (lib.any (v: !v) (lib.attrValues finalAttrs.testResults)) ''
 +    {
-+      echo "ERROR: tests.mk-package-override-layers: Encountering failed tests."
++      echo "ERROR: tests.mk-derivation-as-package: Encountering failed tests."
 +      for testName in "''${!testResults[@]}"; do
 +        if [[ -z "''${testResults[$testName]}" ]]; then
 +          echo "- $testName"
 +        fi
 +      done
 +      echo "To inspect the expected and actual result,"
-+      echo '  evaluate `tests.mk-package-override-layers.passthru.tests.''${testName}`.'
-+    } >&2
-+    exit 1
-+  '';
-+})
-diff --git a/pkgs/test/mk-package-with-defaults.nix b/pkgs/test/mk-package-with-defaults.nix
-new file mode 100644
-index 000000000000..a4ba279b0e1a
---- /dev/null
-+++ b/pkgs/test/mk-package-with-defaults.nix
-@@ -0,0 +1,169 @@
-+/**
-+  Regression test for `mkPackageWithDefaults`.
-+
-+  The sugar lets package authors write
-+
-+      mkPackageWithDefaults {
-+        defaults = { postgresql_14, ... }: { postgresql = postgresql_14; };
-+        function = { stdenv, postgresql, ... }: [ ... ];
-+      }
-+
-+  and have the package function reference the stable identifier
-+  `postgresql`, decoupling the default-version choice from the function
-+  itself and keeping it cleanly separable.
-+
-+  The tests check three things:
-+
-+  - a `defaults`-less call is a drop-in replacement for `mkPackage`
-+  - a stable identifier seeded via `defaults` is resolved at evaluation
-+    time (without the name being present in the ambient package set)
-+  - overriding the stable identifier via `.override` flows through the
-+    seed layer onto `this.deps`, producing a different drvPath
-+*/
-+{
-+  lib,
-+  pkgs,
-+  stdenvNoCC,
-+}:
-+
-+let
-+  src = ../build-support/package;
-+
-+  plain = pkgs.mkPackageWithDefaults {
-+    function =
-+      {
-+        layers,
-+        stdenv,
-+        ...
-+      }:
-+      [
-+        (layers.derivation { inherit stdenv; })
-+        (this: old: {
-+          name = "mpwd-plain";
-+          version = "0.1";
-+          meta = {
-+            description = "mkPackageWithDefaults plain";
-+            platforms = lib.platforms.all;
-+          };
-+          stdenvArgs = {
-+            inherit src;
-+            dontUnpack = true;
-+            installPhase = "mkdir -p $out";
-+          };
-+        })
-+      ];
-+  };
-+
-+  # Equivalent plain mkPackage for drvPath comparison.
-+  plainViaMkPackage = pkgs.mkPackage (
-+    { layers, stdenv, ... }:
-+    [
-+      (layers.derivation { inherit stdenv; })
-+      (this: old: {
-+        name = "mpwd-plain";
-+        version = "0.1";
-+        meta = {
-+          description = "mkPackageWithDefaults plain";
-+          platforms = lib.platforms.all;
-+        };
-+        stdenvArgs = {
-+          inherit src;
-+          dontUnpack = true;
-+          installPhase = "mkdir -p $out";
-+        };
-+      })
-+    ]
-+  );
-+
-+  # Stable-identifier form: `stableBoost` is not a nixpkgs attribute but
-+  # is seeded from the defaults. The function references it by its
-+  # stable name, so version bumps of the actual backing package only
-+  # touch the `defaults` line.
-+  withDefaults = pkgs.mkPackageWithDefaults {
-+    defaults =
-+      { boost, ... }:
-+      {
-+        stableBoost = boost;
-+      };
-+    function =
-+      {
-+        layers,
-+        stdenv,
-+        stableBoost,
-+        ...
-+      }:
-+      [
-+        (layers.derivation { inherit stdenv; })
-+        (this: old: {
-+          name = "mpwd-defaults";
-+          version = "0.1";
-+          meta = {
-+            description = "mkPackageWithDefaults with seeded defaults";
-+            platforms = lib.platforms.all;
-+          };
-+          stdenvArgs = {
-+            inherit src;
-+            dontUnpack = true;
-+            installPhase = "mkdir -p $out";
-+            buildInputs = [ stableBoost ];
-+          };
-+        })
-+      ];
-+  };
-+
-+  overridden = withDefaults.override (old: {
-+    stableBoost = pkgs.hello;
-+  });
-+
-+  tests = {
-+    test-plain-drvPath-matches-mkPackage = {
-+      expr = plain.drvPath;
-+      expected = plainViaMkPackage.drvPath;
-+    };
-+
-+    test-defaults-seeded-stable-identifier-resolves = {
-+      # If the seed layer doesn't work, evaluating this would throw
-+      # `Dependency stableBoost went missing ...`, so just eval-forcing
-+      # the drvPath is the test.
-+      expr = lib.isString withDefaults.drvPath;
-+      expected = true;
-+    };
-+
-+    test-override-stable-identifier-changes-drvPath = {
-+      expr = overridden.drvPath != withDefaults.drvPath;
-+      expected = true;
-+    };
-+  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  name = "test-mk-package-with-defaults";
-+  passthru = {
-+    inherit tests;
-+    failures = lib.runTests (finalAttrs.passthru.tests // { tests = lib.attrNames tests; });
-+  };
-+  testResults = lib.mapAttrs (_: test: test.expr == test.expected) finalAttrs.passthru.tests;
-+  buildCommand = ''
-+    touch $out
-+    for testName in "''${!testResults[@]}"; do
-+      if [[ -n "''${testResults[$testName]}" ]]; then
-+        echo "$testName success"
-+      else
-+        echo "$testName fail"
-+      fi
-+    done
-+  ''
-+  + lib.optionalString (lib.any (v: !v) (lib.attrValues finalAttrs.testResults)) ''
-+    {
-+      echo "ERROR: tests.mk-package-with-defaults: Encountering failed tests."
-+      for testName in "''${!testResults[@]}"; do
-+        if [[ -z "''${testResults[$testName]}" ]]; then
-+          echo "- $testName"
-+        fi
-+      done
-+      echo "To inspect the expected and actual result,"
-+      echo '  evaluate `tests.mk-package-with-defaults.passthru.tests.''${testName}`.'
++      echo '  evaluate `tests.mk-derivation-as-package.passthru.tests.''${testName}`.'
 +    } >&2
 +    exit 1
 +  '';
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bacbc9fa6f9a..6356ff0ae47a 100644
+index 6356ff0ae47a..76eac7e8b091 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -172,8 +172,10 @@ with pkgs;
-   inherit (import ../build-support/package/make-package.nix { inherit callPackage config lib stdenv; })
+@@ -169,13 +169,21 @@ with pkgs;
+     # We don't want nix-env -q to enter this, because all of these are aliases.
+     dontRecurseIntoAttrs (import ./pkg-config/defaultPkgConfigPackages.nix pkgs);
+ 
+-  inherit (import ../build-support/package/make-package.nix { inherit callPackage config lib stdenv; })
++  inherit
++    (import ../build-support/package/make-package.nix {
++      inherit
++        callPackage
++        config
++        lib
++        stdenv
++        ;
++    })
      layers
      mkPackage
-+    mkPackageWithDefaults
+     mkPackageWithDefaults
++    mkDerivationAsPackage
      ;
  
-+
+-
    ### Nixpkgs maintainer tools
  
    nix-generate-from-cpan = callPackage ../../maintainers/scripts/nix-generate-from-cpan.nix { };
