@@ -1,15 +1,15 @@
-From: "Jackaed" <Jackaed@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zluda: 6-preview.55 -> 6-preview.63
-Date: Sat, 11 Apr 2026 18:12:41 +0000
-Message-ID: <509043.c4229924740@nixpkgs.nixlore.dev>
-In-Reply-To: <509043@nixpkgs.nixlore.dev>
-References: <509043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-schema-catalog-rs-formats: use more idiomatic formats.json instead of toFile/toJSON
+Date: Sat, 11 Apr 2026 18:15:29 +0000
+Message-ID: <508997.merged.1775931329@nixpkgs.nixlore.dev>
+In-Reply-To: <508997@nixpkgs.nixlore.dev>
+References: <508997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509043#issuecomment-4229924740
-X-GitHub-Login: Jackaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508997
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova (pinging as requested for the last time I did this). Just running `nixpkgs-review` now - will mark this as non-draft when it finishes.
+Merged into master as 9cd6681d72747b361fff4d60bce2721a6c6277ce.
