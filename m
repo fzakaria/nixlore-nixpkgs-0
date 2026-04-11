@@ -1,15 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
-Date: Thu, 09 Apr 2026 06:52:24 +0000
-Message-ID: <481370.c4212045256@nixpkgs.nixlore.dev>
-In-Reply-To: <481370@nixpkgs.nixlore.dev>
-References: <481370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: document v2 to v3 breaking changes
+Date: Sat, 11 Apr 2026 23:12:55 +0000
+Message-ID: <481541.r4094329796@nixpkgs.nixlore.dev>
+In-Reply-To: <481541@nixpkgs.nixlore.dev>
+References: <481541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#issuecomment-4212045256
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481541#pullrequestreview-4094329796
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say let's get this PR landed first, then worry about 1.3.3 later :)
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
