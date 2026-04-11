@@ -1,17 +1,51 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nokolexbor: init at 0.7.0
-Date: Sat, 11 Apr 2026 10:09:57 +0000
-Message-ID: <508922.c4229244371@nixpkgs.nixlore.dev>
-In-Reply-To: <508922@nixpkgs.nixlore.dev>
-References: <508922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidb: fix build by using buildGo125Module
+Date: Sat, 11 Apr 2026 10:10:43 +0000
+Message-ID: <508921.c4229245382@nixpkgs.nixlore.dev>
+In-Reply-To: <508921@nixpkgs.nixlore.dev>
+References: <508921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508922#issuecomment-4229244371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508921#issuecomment-4229245382
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/guidance-on-packaging-ruby-gem-nokolexbor-in-nixpkgs/74537/3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508921`
+Commit: [`d017cb7164575a9a288454561d99218a5a1f1e54`](https://github.com/NixOS/nixpkgs/commit/d017cb7164575a9a288454561d99218a5a1f1e54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d017cb7164575a9a288454561d99218a5a1f1e54..pull/508921/head))
+Merge: [`d823165e2934d98d7a53b7e7d8262094b633931c`](https://github.com/NixOS/nixpkgs/commit/d823165e2934d98d7a53b7e7d8262094b633931c)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24279830626
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tidb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tidb
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tidb
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tidb
