@@ -1,17 +1,24 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.88.1 -> 2.84.2
-Date: Sat, 11 Apr 2026 10:45:29 +0000
-Message-ID: <508919.c4229290265@nixpkgs.nixlore.dev>
-In-Reply-To: <508919@nixpkgs.nixlore.dev>
-References: <508919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] xz: 5.8.2 -> 5.8.3
+Date: Sat, 11 Apr 2026 10:46:47 +0000
+Message-ID: <508932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508919#issuecomment-4229290265
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This passes, but we already have a newer version, I updated this previously with just `nix-update`?
+Bot-based backport to `staging-25.11`, triggered by a label in #505802.
 
-Did I do something wrong?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508932
+base-commit: 39df3458d6a9f6b070785de3862bf203398cab77
