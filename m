@@ -1,135 +1,47 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] netlify-cli: Use mkPackage
-Date: Sat, 11 Apr 2026 15:41:59 +0000
-Message-ID: <509008.patch.c3ce888c226b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] lib.customisation.hydraJob: system is optional
+Date: Sat, 11 Apr 2026 15:42:00 +0000
+Message-ID: <509008.patch.5699ce2b5400@nixpkgs.nixlore.dev>
 In-Reply-To: <509008@nixpkgs.nixlore.dev>
 References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/c3ce888c226bf0cd4459f13135fe00a7fb74c7af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008/commits/5699ce2b54003f259f7967a4bc3be2a36edb7d82
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the all-packages.nix entry to be removed
-thanks to pkgs/by-name 🎉
+The real _derivation system_ is best retrieved from `drvPath`.
+Putting this in an attribute with this simple name is ambiguous,
+because it can refer to either the `hostPlatform.system` or
+`buildPlatform.system`, which are unequal in cross compilation.
+The _system_ attribute tends to refer to the _derivation system_
+which is the `buildPlatform.system`, but this is an implementation
+detail of the package internals, and it is not relevant to any
+in-language consumers of the package, especially considering that
+knowledge about one `system` does not imply anything about the many
+possible `system`s that can be in the derivation's build closure,
+which tends to be equally relevant for the process of realisation.
 ---
- pkgs/by-name/ne/netlify-cli/package.nix | 110 +++++++++++++-----------
- 1 file changed, 60 insertions(+), 50 deletions(-)
+ lib/customisation.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/netlify-cli/package.nix b/pkgs/by-name/ne/netlify-cli/package.nix
-index 4765aeb9b804..81e61d1189bd 100644
---- a/pkgs/by-name/ne/netlify-cli/package.nix
-+++ b/pkgs/by-name/ne/netlify-cli/package.nix
-@@ -1,50 +1,60 @@
--{
--  buildNpmPackage,
--  callPackage,
--  fetchFromGitHub,
--  lib,
--  nix-update-script,
--  nodejs,
--  pkg-config,
--  vips,
--}:
--
--buildNpmPackage rec {
--  pname = "netlify-cli";
--  version = "23.15.0";
--
--  src = fetchFromGitHub {
--    owner = "netlify";
--    repo = "cli";
--    tag = "v${version}";
--    hash = "sha256-y81VmYt5NDXNcipPY4DIWDICF3a0eETJVQRFRATi1Dk=";
--  };
--
--  # Prevent postinstall script from running before package is built
--  # See https://github.com/netlify/cli/blob/v23.9.2/scripts/postinstall.js#L70
--  # This currently breaks completions: https://github.com/NixOS/nixpkgs/issues/455005
--  postPatch = ''
--    touch .git
--  '';
--
--  npmDepsHash = "sha256-yKDLaNIofYLsoWvxaZUfY+LyVd/s4NGD+LEmd9Y7CAA=";
--
--  inherit nodejs;
--
--  buildInputs = [ vips ];
--  nativeBuildInputs = [ pkg-config ];
--
--  passthru = {
--    tests.test = callPackage ./test.nix { };
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "Netlify command line tool";
--    homepage = "https://github.com/netlify/cli";
--    changelog = "https://github.com/netlify/cli/blob/v${version}/CHANGELOG.md";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ roberth ];
--    mainProgram = "netlify";
--  };
--}
-+{ mkPackage }:
-+mkPackage (
-+  {
-+    lib,
-+    layers,
-+    stdenv,
-+    fetchFromGitHub,
-+    nix-update-script,
-+    pkg-config,
-+    vips,
-+    callPackage,
-+    testers,
-+    ...
-+  }:
-+  [
-+    (layers.derivation { inherit stdenv; })
-+    (this: old: {
-+      name = "netlify-cli";
-+      version = "23.15.0";
-+
-+      npmFetch.hash = "sha256-yKDLaNIofYLsoWvxaZUfY+LyVd/s4NGD+LEmd9Y7CAA=";
-+
-+      setup = {
-+        buildInputs = [ vips ];
-+        nativeBuildInputs = [ pkg-config ];
-+        src = fetchFromGitHub {
-+          owner = "netlify";
-+          repo = "cli";
-+          tag = "v${this.version}";
-+          hash = "sha256-y81VmYt5NDXNcipPY4DIWDICF3a0eETJVQRFRATi1Dk=";
-+        };
-+
-+        # Prevent postinstall script from running before package is built
-+        # See https://github.com/netlify/cli/blob/v23.9.2/scripts/postinstall.js#L70
-+        # This currently breaks completions: https://github.com/NixOS/nixpkgs/issues/455005
-+        postPatch = ''
-+          touch .git
-+        '';
-+      };
-+
-+      public = old.public // {
-+        tests = {
-+          version = testers.testVersion { package = this.public; };
-+          run = callPackage ./test.nix { netlify-cli = this.public; };
-+        };
-+        updateScript = nix-update-script { };
-+      };
-+
-+      meta = {
-+        description = "Netlify command line tool";
-+        homepage = "https://github.com/netlify/cli";
-+        changelog = "https://github.com/netlify/cli/blob/v${this.version}/CHANGELOG.md";
-+        license = lib.licenses.mit;
-+        maintainers = with lib.maintainers; [ roberth ];
-+        mainProgram = "netlify";
-+      };
-+    })
-+    layers.buildNpmPackage
-+  ]
-+)
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 0c91a3a53e35..2410322abf2e 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -493,9 +493,12 @@ rec {
+       outputs = drv.outputs or [ "out" ];
+ 
+       commonAttrs = {
+-        inherit (drv) name system meta;
++        inherit (drv) name meta;
+         inherit outputs;
+       }
++      // optionalAttrs (drv ? system) {
++        inherit (drv) system;
++      }
+       // optionalAttrs (drv._hydraAggregate or false) {
+         _hydraAggregate = true;
+         constituents = map hydraJob (flatten drv.constituents);
