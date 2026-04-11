@@ -1,46 +1,81 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "airRnot1106" <62370527+airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] signal-desktop: add comment explaining why Apple emojis are removed
+Subject: [PATCH 1/1] dockerfile-pin: init at 1.3.0
 Date: Sat, 11 Apr 2026 09:41:30 +0000
-Message-ID: <508917.patch.a07982598fc2@nixpkgs.nixlore.dev>
-In-Reply-To: <508917@nixpkgs.nixlore.dev>
-References: <508917@nixpkgs.nixlore.dev>
+Message-ID: <508918.patch.60ef0fef3a45@nixpkgs.nixlore.dev>
+In-Reply-To: <508918@nixpkgs.nixlore.dev>
+References: <508918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/a07982598fc28274ff46d4cb73f6d3887a9d87f5
-X-GitHub-Login: garry-cairns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508918/commits/60ef0fef3a455fea406e132e8ab3a8bb80c19e79
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment is copied nearly verbatim from the dropped
-signal-desktop-bin recipe.
-
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
-(cherry picked from commit 60d3dbf50633457946b5a256732e2e4b7501f430)
 ---
- pkgs/by-name/si/signal-desktop/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/do/dockerfile-pin/package.nix | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/do/dockerfile-pin/package.nix
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 5e2af7646019..aafba0b0410c 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -124,6 +124,18 @@ stdenv.mkDerivation (finalAttrs: {
-     ./force-90-days-expiration.patch
-   ]
-   ++ lib.optional (!withAppleEmojis) (
-+    # Signal ships the Apple emoji set without a licence via an npm
-+    # package and upstream does not seem terribly interested in fixing
-+    # this; see:
-+    #
-+    # * <https://github.com/signalapp/Signal-Android/issues/5862>
-+    # * <https://whispersystems.discoursehosting.net/t/signal-is-likely-violating-apple-license-terms-by-using-apple-emoji-in-the-sticker-creator-and-android-and-desktop-apps/52883>
-+    #
-+    # We work around this by replacing it with the Noto Color Emoji
-+    # set, which is available under a FOSS licence and more likely to
-+    # be used on a NixOS machine anyway. The Apple emoji are removed
-+    # before `fetchPnpmDeps` to ensure that the build doesn’t cache the
-+    # unlicensed emoji files.
-     replaceVars ./replace-apple-emoji-with-noto-emoji.patch {
-       noto-emoji-pngs = "${noto-fonts-color-emoji-png}/share/noto-fonts-color-emoji-png";
-     }
+diff --git a/pkgs/by-name/do/dockerfile-pin/package.nix b/pkgs/by-name/do/dockerfile-pin/package.nix
+new file mode 100644
+index 000000000000..6300d8438938
+--- /dev/null
++++ b/pkgs/by-name/do/dockerfile-pin/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeWrapper,
++  docker-credential-helpers,
++  gitMinimal,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "dockerfile-pin";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "azu";
++    repo = "dockerfile-pin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vBBcLQ4ZgiLbUMuDvn8Um24yB9EknuUeU+sxMdg+qoc=";
++  };
++
++  vendorHash = "sha256-CgMFIYoM+nWiZ5NXtTlXHhrjzVYxoVg0YVpQq3LLrjI=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/azu/dockerfile-pin/cmd.version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postFixup = ''
++    wrapProgram $out/bin/dockerfile-pin \
++      --prefix PATH : ${lib.makeBinPath [ docker-credential-helpers ]}
++  '';
++
++  nativeCheckInputs = [ gitMinimal ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Add sha256 digests to Docker images in Dockerfiles, Compose, and GitHub Actions";
++    homepage = "https://github.com/azu/dockerfile-pin";
++    changelog = "https://github.com/azu/dockerfile-pin/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ airrnot ];
++    mainProgram = "dockerfile-pin";
++  };
++})
