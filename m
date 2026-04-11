@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: update hash for {aarch64,x86_64}-linux
-Date: Sat, 11 Apr 2026 15:56:41 +0000
-Message-ID: <509003.merged.1775923001@nixpkgs.nixlore.dev>
-In-Reply-To: <509003@nixpkgs.nixlore.dev>
-References: <509003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.20.3 -> 4.22.1
+Date: Sat, 11 Apr 2026 15:56:55 +0000
+Message-ID: <509010.r4093934689@nixpkgs.nixlore.dev>
+In-Reply-To: <509010@nixpkgs.nixlore.dev>
+References: <509010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509003
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509010#pullrequestreview-4093934689
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a73c7a7897b5a995a0378a8918f47d6afa45d5c9.
+The PR's base branch is set to `master`, but this PR causes 5177 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
