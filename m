@@ -1,36 +1,78 @@
 From: "Jory Severijnse" <jory@severijnse.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add JorySeverijnse
-Date: Sat, 11 Apr 2026 18:44:39 +0000
-Message-ID: <509053.patch.0fdf6bf7e5a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rustlock: init at 1.1
+Date: Sat, 11 Apr 2026 18:44:40 +0000
+Message-ID: <509053.patch.3d0b576e7509@nixpkgs.nixlore.dev>
 In-Reply-To: <509053@nixpkgs.nixlore.dev>
 References: <509053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509053/commits/0fdf6bf7e5a9467760d0950469abca4ed4753001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509053/commits/3d0b576e7509d0b2bff59a6cd6504a3e61c8d297
 X-GitHub-Login: JorySeverijnse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ru/rustlock/package.nix | 53 ++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rustlock/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index db8a6d03d324..41fee14c78f3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13132,6 +13132,13 @@
-     github = "jorsn";
-     githubId = 4646725;
-   };
-+  jory = {
-+    name = "Jory Severijnse";
-+    email = "jory@severijnse.eu";
-+    github = "JorySeverijnse";
-+    githubId = 117462355;
-+    keys = [ { fingerprint = "E356 3238 FE99 CE04 627F  980B 0F88 35ED 078F DBF2"; } ];
+diff --git a/pkgs/by-name/ru/rustlock/package.nix b/pkgs/by-name/ru/rustlock/package.nix
+new file mode 100644
+index 000000000000..7fb922b62692
+--- /dev/null
++++ b/pkgs/by-name/ru/rustlock/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  cairo,
++  pam,
++  gdk-pixbuf,
++  librsvg,
++  pango,
++  libxkbcommon,
++  dbus,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rustlock";
++  version = "1.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "JorySeverijnse";
++    repo = "rustlock";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5dsUEErvabk4mx/ABgnKjx7tWQ7Q+f8iXCSt5xf2zOI=";
 +  };
-   joscha = {
-     name = "Joscha Loos";
-     email = "j.loos@posteo.net";
++
++  cargoHash = "sha256-x9sYSCiGV7FkJiI3TEq20PTsxTnKZhTAq2l/c8486q4=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    cairo
++    pam
++    gdk-pixbuf
++    librsvg
++    pango
++    libxkbcommon
++    dbus
++  ];
++
++  meta = {
++    description = "A high-performance Wayland screen locker written in Rust";
++    homepage = "https://github.com/JorySeverijnse/rustlock";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ jory ];
++    mainProgram = "rustlock";
++  };
++})
