@@ -1,60 +1,43 @@
-From: "Bart Louwers" <bart@emeel.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] doc: fix `nix repl` command in NixOS manual
-Date: Sat, 11 Apr 2026 09:41:50 +0000
-Message-ID: <508917.patch.795b800febb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] vivaldi: 7.9.3970.45 -> 7.9.3970.47
+Date: Sat, 11 Apr 2026 09:41:51 +0000
+Message-ID: <508917.patch.69ae1b23d203@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/795b800febb05d899e357c320b3148d776b36ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/69ae1b23d203fb26348bf1998d20ed5bb4604a6a
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f707274cf4908379f92f49a5f6ee21f4cbd4013)
+(cherry picked from commit e30ac8723c9407e09dbc62e61f62dd806514475a)
 ---
- doc/languages-frameworks/index.md                    | 2 +-
- nixos/doc/manual/configuration/modularity.section.md | 2 +-
- nixos/modules/services/databases/postgresql.md       | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
-index 3f4b6c48e764..b916dda06c14 100644
---- a/doc/languages-frameworks/index.md
-+++ b/doc/languages-frameworks/index.md
-@@ -17,7 +17,7 @@ Each supported language or software ecosystem has its own package set named `<la
-   # Navigate Java compiler variants in `javaPackages` with `nix repl`
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index ba3866b66bb0..0486ca0af711 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -66,7 +66,7 @@
  
-   ```shell-session
--  $ nix repl '<nixpkgs>' -I nixpkgs=channel:nixpkgs-unstable
-+  $ nix repl -f '<nixpkgs>' -I nixpkgs=channel:nixpkgs-unstable
-   nix-repl> javaPackages.<tab>
-   javaPackages.compiler               javaPackages.openjfx15              javaPackages.openjfx21              javaPackages.recurseForDerivations
-   javaPackages.jogl_2_4_0             javaPackages.openjfx17              javaPackages.openjfx25
-diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
-index ee495bb4bc60..db062d9a58e4 100644
---- a/nixos/doc/manual/configuration/modularity.section.md
-+++ b/nixos/doc/manual/configuration/modularity.section.md
-@@ -113,7 +113,7 @@ Interactive exploration of the configuration is possible using `nix
-   repl`, a read-eval-print loop for Nix expressions. A typical use:
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.9.3970.45";
++  version = "7.9.3970.47";
  
- ```ShellSession
--$ nix repl '<nixpkgs/nixos>'
-+$ nix repl -f '<nixpkgs/nixos>'
- 
- nix-repl> config.networking.hostName
- "mandark"
-diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index 7e114b0a6ce9..d25dc20ad4bc 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -285,7 +285,7 @@ A complete list of options for the PostgreSQL module may be found [here](#opt-se
- 
- The collection of plugins for each PostgreSQL version can be accessed with `.pkgs`. For example, for the `pkgs.postgresql_15` package, its plugin collection is accessed by `pkgs.postgresql_15.pkgs`:
- ```ShellSession
--$ nix repl '<nixpkgs>'
-+$ nix repl -f '<nixpkgs>'
- 
- Loading '<nixpkgs>'...
- Added 10574 variables.
+   suffix =
+     {
+@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-tLNTbGbxq0ztL+dvKvcbVE64AAmyDIjaXCQfxW5xwOY=";
+-        x86_64-linux = "sha256-WoSEvTkG/1LQK/IyGOPv8hV8pY+ygONEE/YOh6Q8Uv0=";
++        aarch64-linux = "sha256-08KlF8JJlZqAZeSFAqaNzMPfHp95GddRScnLnkQ2PF8=";
++        x86_64-linux = "sha256-Dc1VyxB60WsrynOT5r85+Xljx8mU7IKodnIIeGZ/u+M=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
