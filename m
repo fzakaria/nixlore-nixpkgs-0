@@ -1,40 +1,43 @@
-From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] netbox_4_4: 4.4.9 -> 4.4.10
-Date: Sat, 11 Apr 2026 09:40:58 +0000
-Message-ID: <508917.patch.24c73508b3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] qobuz-player: 0.8.0 -> 0.9.0
+Date: Sat, 11 Apr 2026 09:40:59 +0000
+Message-ID: <508917.patch.56da5c139e69@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/24c73508b3f3e1db63bd644c5b6fb84fed608d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/56da5c139e69ecdef9cffaefa1dd4ee483ff9cd1
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dab8bcc7f6a08d5db002212d08315ead2c6ef56c)
+(cherry picked from commit 1da7f49e8014ce636468c729a09b3ca385e9f2ff)
 ---
- pkgs/by-name/ne/netbox_4_4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qo/qobuz-player/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netbox_4_4/package.nix b/pkgs/by-name/ne/netbox_4_4/package.nix
-index 01ee99b882e6..d9fd4f6f0f52 100644
---- a/pkgs/by-name/ne/netbox_4_4/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_4/package.nix
-@@ -16,14 +16,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "netbox";
--  version = "4.4.9";
-+  version = "4.4.10";
-   pyproject = false;
+diff --git a/pkgs/by-name/qo/qobuz-player/package.nix b/pkgs/by-name/qo/qobuz-player/package.nix
+index f5f795c9b229..aafcf615b6d2 100644
+--- a/pkgs/by-name/qo/qobuz-player/package.nix
++++ b/pkgs/by-name/qo/qobuz-player/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "qobuz-player";
+-  version = "0.8.0";
++  version = "0.9.0";
  
    src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox";
-     tag = "v${version}";
--    hash = "sha256-NA84Rcs27S68pyVdo+bif8P2sNmGkfuMPrCBn1YXubc=";
-+    hash = "sha256-a0OwVZgeoyEH+xoXfUs0nV6N6IaOCULJpgJBRJdYs10=";
+     owner = "SofusA";
+     repo = "qobuz-player";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qAGaosIsS7IodzIJL/7kd5MNC/CW2fY7iYD6CrYSdmw=";
++    hash = "sha256-uslU/HQognLMNz/w9hMdtpzby2neE+VC8Y+RV2XMd7Q=";
    };
  
-   patches = [
+-  cargoHash = "sha256-428sWFx+DYyf8RrsY6hzytGmtmO7lmIJIoS2TfnGoh4=";
++  cargoHash = "sha256-vcII4SDE5zOgzS83CCLhffc7OEksmcMtXYb76r6M1JM=";
+ 
+   nativeBuildInputs = [
+     pkg-config
