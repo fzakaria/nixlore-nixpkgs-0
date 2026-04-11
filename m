@@ -1,44 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.53.2 -> 0.54.0
-Date: Sat, 11 Apr 2026 00:01:12 +0000
-Message-ID: <508796.patch.b36f6605a454@nixpkgs.nixlore.dev>
-In-Reply-To: <508796@nixpkgs.nixlore.dev>
-References: <508796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hieroglyphic: 2.2.0 -> 2.3.0
+Date: Sat, 11 Apr 2026 00:03:37 +0000
+Message-ID: <508792.c4227399357@nixpkgs.nixlore.dev>
+In-Reply-To: <508792@nixpkgs.nixlore.dev>
+References: <508792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508796/commits/b36f6605a454aa2aa54c19d835d2912d0e7f261a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508792#issuecomment-4227399357
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index dd755de16e2c..d8aca72dd913 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.53.2";
-+  version = "0.54.0";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-n2nb8+Iplm9AMlyxCfRjGmuES1FvYIVgcilSg7LcjiM=";
-+    hash = "sha256-dNs2LQeEndeXS8xR9SXVFWT9PS+haB9SDZ+3PUPkFjg=";
-   };
- 
--  cargoHash = "sha256-FTD8rCdMC1W+1SE5ezAz3rLNc6UErGbN0/5uiPCABuk=";
-+  cargoHash = "sha256-fmbO14eTObK1cZu9gDls25KRmzAJPGiqQ8uURGD2vV0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508792`
+Commit: [`7114e76717383169a44bf5ac97bc8237902bfd86`](https://github.com/NixOS/nixpkgs/commit/7114e76717383169a44bf5ac97bc8237902bfd86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7114e76717383169a44bf5ac97bc8237902bfd86..pull/508792/head))
+Merge: [`d0e77126a654d701b8d441c6ba0f918ce4b24879`](https://github.com/NixOS/nixpkgs/commit/d0e77126a654d701b8d441c6ba0f918ce4b24879)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24269449085
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hieroglyphic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hieroglyphic
