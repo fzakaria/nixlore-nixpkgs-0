@@ -1,43 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?LiteLLM_through_2026-04-08_allows_remote_attackers_to_execute_a?= =?utf-8?q?rbitrary_code_=E2=80=A6?=
-Date: Sat, 11 Apr 2026 08:51:22 +0000
-Message-ID: <508886@nixpkgs.nixlore.dev>
+Subject: Vikunja has HTML Injection via Task Titles in Overdue Email Notifications
+Date: Sat, 11 Apr 2026 08:51:25 +0000
+Message-ID: <508887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508887
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40217](https://nvd.nist.gov/vuln/detail/CVE-2026-40217)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1056)
-- affected package maintainers: cc @happysalada
+- [CVE-2026-35600](https://nvd.nist.gov/vuln/detail/CVE-2026-35600)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1057)
+- affected package maintainers: cc @leona-ya, @adamcstephens
 
 ## Description
 
-LiteLLM through 2026-04-08 allows remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.
+Vikunja is an open-source self-hosted task management platform. Prior to 2.3.0, task titles are embedded directly into Markdown link syntax in overdue email notifications without escaping Markdown special characters. When rendered by goldmark and sanitized by bluemonday (which allows <a> and <img> tags), injected Markdown constructs produce phishing links and tracking pixels in legitimate notification emails. This vulnerability is fixed in 2.3.0.
 
 ## References
 
-- https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm/
+- [https://github.com/go-vikunja/vikunja/security/advisories/GHSA-45q4-x4r9-8fqj](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-45q4-x4r9-8fqj) (`x_refsource_CONFIRM`)
+- [https://github.com/go-vikunja/vikunja/pull/2580](https://github.com/go-vikunja/vikunja/pull/2580) (`x_refsource_MISC`)
+- [https://github.com/go-vikunja/vikunja/commit/0f3730d045f20e261e3cdfc6d93c325653395b64](https://github.com/go-vikunja/vikunja/commit/0f3730d045f20e261e3cdfc6d93c325653395b64) (`x_refsource_MISC`)
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `litellm` (1.75.5@nixos-25.11, 1.82.3@nixos-unstable)
-- `python312Packages.litellm` (1.75.5@nixos-25.11)
-- `python313Packages.litellm` (1.75.5@nixos-25.11, 1.82.3@nixos-unstable)
-- `python314Packages.litellm` (1.82.3@nixos-unstable)
+- `vikunja` (2.2.2@nixos-25.11, 2.2.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508886
+GitHub: https://github.com/NixOS/nixpkgs/issues/508887
