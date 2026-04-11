@@ -1,18 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $out/share/pixmaps isn't in line with freedesktop specification
-Date: Sat, 11 Apr 2026 02:42:05 +0000
-Message-ID: <428824.c4227942703@nixpkgs.nixlore.dev>
-In-Reply-To: <428824@nixpkgs.nixlore.dev>
-References: <428824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
+Date: Sat, 11 Apr 2026 17:27:25 +0000
+Message-ID: <428742.rc3068335857@nixpkgs.nixlore.dev>
+In-Reply-To: <428742.rc3066646621@nixpkgs.nixlore.dev>
+References: <428742@nixpkgs.nixlore.dev> <428742.rc3066646621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428824#issuecomment-4227942703
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r3068335857
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, rebuilds are a normal part of changing stuff, large rebuilds are what staging is for.
-it's also very clearly a patch, and deviates to solve a specific problem. Leaving them in $out/share/pixmaps is also problematic.
+> diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+> @@ -1,108 +1,200 @@
+> [...]
+> +    hash = "sha256-fUroSrRH9PmvWFZwu+HuGX6zpZHVCZpgWTSuO2WG/Xg=";
+> +    leaveDotGit = true;
+> +    fetchSubmodules = true;
+> +    postFetch = ''
+> +      cd $out
+> +      git rev-parse HEAD > .gitrev
+> +      rm -rf .git
+> +    '';
 
-The spec defines the structure, of icon themes and their search paths, `xdg/default-icon-theme` is just the fallback default implementation. Patching it to add additional sizes has nothing to do with spec compliance (and we aren't removing existing features). The spec remains unchanged.
+Whoa cool new fetchgit feature! Thanks!
