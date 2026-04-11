@@ -1,27 +1,40 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SystematicError" <SystematicError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/userborn: manage /etc/sub{u,g}id
-Date: Sat, 11 Apr 2026 08:14:23 +0000
-Message-ID: <508608.rc3067779414@nixpkgs.nixlore.dev>
-In-Reply-To: <508608.rc3067523435@nixpkgs.nixlore.dev>
-References: <508608@nixpkgs.nixlore.dev> <508608.rc3067523435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emailthreads: drop
+Date: Sat, 11 Apr 2026 08:19:20 +0000
+Message-ID: <508866.c4229087149@nixpkgs.nixlore.dev>
+In-Reply-To: <508866@nixpkgs.nixlore.dev>
+References: <508866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508608#discussion_r3067779414
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508866#issuecomment-4229087149
+X-GitHub-Login: SystematicError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-subids/src/main.rs b/pkgs/by-name/ni/nixos-subids/src/main.rs
-> @@ -0,0 +1,308 @@
-> [...]
-> +}
-> +
-> +fn run() -> Result<()> {
-> +    let mut args = std::env::args().skip(1).peekable();
-> +    let strict = args.next_if(|a| a == "--strict").is_some();
-> +    let config_path = args.next().ok_or_else(|| anyhow!("No config provided"))?;
-> +    let directory = args.next().unwrap_or_else(|| DEFAULT_DIRECTORY.into());
-> +    let config = Config::from_file(config_path)?;
+## `nixpkgs-review` result for [#508866](https://github.com/NixOS/nixpkgs/pull/508866)
 
-Yeah, it's a big dep to parse three arguments though. I thought about it, but decided to not use it unless we get more arguments.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508866`
+Commit: [`ea8222fe5c584370131b459dd04ae56690da74c0`](https://github.com/NixOS/nixpkgs/commit/ea8222fe5c584370131b459dd04ae56690da74c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea8222fe5c584370131b459dd04ae56690da74c0..pull/508866/head))
+Merge: [`b428e0cf733020699458999ce82bcdc3b5193510`](https://github.com/NixOS/nixpkgs/commit/b428e0cf733020699458999ce82bcdc3b5193510)
+
+Logs: https://github.com/SystematicError/nixpkgs-review-gha/actions/runs/24278398724
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
