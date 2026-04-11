@@ -1,46 +1,65 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miranda: use gcc14Stdenv to fix build
-Date: Sat, 11 Apr 2026 23:26:44 +0000
-Message-ID: <509129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miranda: use gcc14Stdenv to fix build
+Date: Sat, 11 Apr 2026 23:26:45 +0000
+Message-ID: <509129.patch.8dad9ee5242b@nixpkgs.nixlore.dev>
+In-Reply-To: <509129@nixpkgs.nixlore.dev>
+References: <509129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509129/commits/8dad9ee5242b96559efb8e62712e4cf187817da1
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509129
-base-commit: 8cb63be624cf72d4a70ff0ed4a37064bc479ad6b
+ pkgs/by-name/mi/miranda/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miranda/package.nix b/pkgs/by-name/mi/miranda/package.nix
+index 5fbf4c84ad91..84f607e68fac 100644
+--- a/pkgs/by-name/mi/miranda/package.nix
++++ b/pkgs/by-name/mi/miranda/package.nix
+@@ -1,11 +1,11 @@
+ {
+-  stdenv,
++  gcc14Stdenv,
+   lib,
+   fetchzip,
+   fetchpatch,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++gcc14Stdenv.mkDerivation (finalAttrs: {
+   pname = "miranda";
+   version = "2.066";
+ 
+@@ -62,17 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # Workaround build failure on -fno-common toolchains like upstream
+   # gcc-10. Otherwise build fails as:
+   #   ld: types.o:(.bss+0x11b0): multiple definition of `current_file'; y.tab.o:(.bss+0x70): first defined here
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    [
+-      "-fcommon"
+-    ]
+-    ++ lib.optionals stdenv.cc.isClang [
+-      "-Wno-error=int-conversion"
+-    ]
+-  );
++  env.NIX_CFLAGS_COMPILE = "-fcommon";
+ 
+   makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
++    "CC=${gcc14Stdenv.cc.targetPrefix}cc"
+     "CFLAGS=-O2"
+     "PREFIX=${placeholder "out"}"
+   ];
+@@ -81,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs quotehostinfo
+-    substituteInPlace Makefile --replace strip '${stdenv.cc.targetPrefix}strip'
++    substituteInPlace Makefile --replace strip '${gcc14Stdenv.cc.targetPrefix}strip'
+   '';
+ 
+   meta = {
