@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.16.4 -> 1.16.6
-Date: Sat, 11 Apr 2026 21:41:16 +0000
-Message-ID: <508601.c4230228462@nixpkgs.nixlore.dev>
-In-Reply-To: <508601@nixpkgs.nixlore.dev>
-References: <508601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.attrs-strict: fix tests
+Date: Sat, 11 Apr 2026 21:47:33 +0000
+Message-ID: <508956.rc3068640541@nixpkgs.nixlore.dev>
+In-Reply-To: <508956.patch.939872784fa3@nixpkgs.nixlore.dev>
+References: <508956@nixpkgs.nixlore.dev> <508956.patch.939872784fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508601#issuecomment-4230228462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508956#discussion_r3068640541
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/attrs-strict/default.nix b/pkgs/development/python-modules/attrs-strict/default.nix
+> @@ -20,6 +20,10 @@ buildPythonPackage rec {
+>      hash = "sha256-dDOD4Y57E+i8D0S4q+C6t7zjBTsS8q2UFiS22Dsp0Z8=";
+>    };
+>  
+> +  patches = [
+> +    ./fix-tests.patch
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-508601-to-release-25.11 origin/release-25.11
-cd .worktree/backport-508601-to-release-25.11
-git switch --create backport-508601-to-release-25.11
-git cherry-pick -x 4c6e3a214f1ac238da025e5f69f3149295f265c9
+Thanks for doing the upstream work! Mind referencing your PR here?
+
+```suggestion
+    # Upstream PR: https://github.com/bloomberg/attrs-strict/pull/117
+    ./fix-tests.patch
 ```
