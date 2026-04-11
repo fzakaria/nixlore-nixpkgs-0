@@ -1,15 +1,19 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 3.1.1-unstable-2025-09-12 -> 3.3.0
-Date: Sat, 11 Apr 2026 16:59:51 +0000
-Message-ID: <508296.r4093992681@nixpkgs.nixlore.dev>
-In-Reply-To: <508296@nixpkgs.nixlore.dev>
-References: <508296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcl.tclRequiresCheckHook: make compatible with structuredAttrs
+Date: Sat, 11 Apr 2026 17:15:10 +0000
+Message-ID: <508285.r4094007781@nixpkgs.nixlore.dev>
+In-Reply-To: <508285@nixpkgs.nixlore.dev>
+References: <508285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508296#pullrequestreview-4093992681
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508285#pullrequestreview-4094007781
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything looks fine to me (as long as the update script has been tested), there don't seem to be any major changes upstream so this should be okay. I don't feel the need to wait for darwin checks to complete as this module wasn't intended to run on it anyways - though I can't verify since I don't have a MacOS device.
+Approved.
+
+Since there's a commit from myself I'll wait a bit for other reviewers before merging
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
