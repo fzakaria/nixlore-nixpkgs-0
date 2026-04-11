@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcrl2: fixed darwin build
-Date: Fri, 10 Apr 2026 18:41:19 +0000
-Message-ID: <499239.merged.1775846479@nixpkgs.nixlore.dev>
-In-Reply-To: <499239@nixpkgs.nixlore.dev>
-References: <499239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 1.14.2 -> 1.15.1
+Date: Sat, 11 Apr 2026 02:58:02 +0000
+Message-ID: <499463.c4228000552@nixpkgs.nixlore.dev>
+In-Reply-To: <499463@nixpkgs.nixlore.dev>
+References: <499463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499239
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499463#issuecomment-4228000552
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab270e03eb7a464cb30a4ec639ecd2aea9962c39.
+should we skip this verison ?https://github.com/NixOS/nixpkgs/issues/507910
