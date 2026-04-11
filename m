@@ -1,38 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: 2.6.4 -> 2.6.6
-Date: Sat, 11 Apr 2026 22:21:40 +0000
-Message-ID: <509099.r4094292573@nixpkgs.nixlore.dev>
-In-Reply-To: <509099@nixpkgs.nixlore.dev>
-References: <509099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrisco: 0.6.7 -> 0.6.8
+Date: Sat, 11 Apr 2026 22:24:00 +0000
+Message-ID: <509101.merged.1775946240@nixpkgs.nixlore.dev>
+In-Reply-To: <509101@nixpkgs.nixlore.dev>
+References: <509101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509099#pullrequestreview-4094292573
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509101
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works when cherry-picked on top of nixos-25.11.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package tandoor-recipes.passthru.tests`
-Commit: `f2c44a02b1af44f5ca076bd85685808d85971305`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tandoor-recipes.passthru.tests.tandoor-recipes-media
-
-  :white_check_mark: 2 packages built:
-
-- tandoor-recipes.passthru.tests.tandoor-recipes
-- tandoor-recipes.passthru.tests.tandoor-recipes-script-name
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into master as 2c2d44025788592a46a83c49fa1d1ee98b0b9880.
