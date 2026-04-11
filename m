@@ -1,19 +1,51 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.64.0 -> 0.66.1
-Date: Sat, 11 Apr 2026 00:02:00 +0000
-Message-ID: <508124.r4092945925@nixpkgs.nixlore.dev>
-In-Reply-To: <508124@nixpkgs.nixlore.dev>
-References: <508124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bio-gappa: fix build with gcc15
+Date: Sat, 11 Apr 2026 00:11:19 +0000
+Message-ID: <508269.c4227417392@nixpkgs.nixlore.dev>
+In-Reply-To: <508269@nixpkgs.nixlore.dev>
+References: <508269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508124#pullrequestreview-4092945925
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508269#issuecomment-4227417392
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>
+Command: `nixpkgs-review pr 508269`
+Commit: [`38e335db8a7db1d05e0c85ae12f4920cd36cc5ae`](https://github.com/NixOS/nixpkgs/commit/38e335db8a7db1d05e0c85ae12f4920cd36cc5ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38e335db8a7db1d05e0c85ae12f4920cd36cc5ae..pull/508269/head))
+Merge: [`f8118133995837d04a57f8121f19ac5439586a3b`](https://github.com/NixOS/nixpkgs/commit/f8118133995837d04a57f8121f19ac5439586a3b)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24269659308
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bio-gappa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bio-gappa
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bio-gappa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bio-gappa
