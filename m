@@ -1,15 +1,29 @@
-From: "JorySeverijnse" <JorySeverijnse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustlock: init at 1.1
-Date: Sat, 11 Apr 2026 19:28:07 +0000
-Message-ID: <509053.c4230043484@nixpkgs.nixlore.dev>
-In-Reply-To: <509053@nixpkgs.nixlore.dev>
-References: <509053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.0.3 -> 13.1.0
+Date: Sat, 11 Apr 2026 19:29:30 +0000
+Message-ID: <508867.c4230045548@nixpkgs.nixlore.dev>
+In-Reply-To: <508867@nixpkgs.nixlore.dev>
+References: <508867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509053#issuecomment-4230043484
-X-GitHub-Login: JorySeverijnse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508867#issuecomment-4230045548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/508408 I've updated a lot of the codebase and personally would say the project is mature enough to merge into the nixpkgs. Please have a look yourself, if you don't think its mature enough to merge please tell me why and I'll keep improving :)
+@theCapypara wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theCapypara is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
