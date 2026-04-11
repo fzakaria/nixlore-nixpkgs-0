@@ -1,67 +1,50 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pynfsclient: switch to Pennyw0rth Fork
-Date: Sat, 11 Apr 2026 21:27:39 +0000
-Message-ID: <509088.c4230208541@nixpkgs.nixlore.dev>
-In-Reply-To: <509088@nixpkgs.nixlore.dev>
-References: <509088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openapi-mock: init at 0.3.9
+Date: Sat, 11 Apr 2026 21:28:33 +0000
+Message-ID: <509092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509088#issuecomment-4230208541
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509092
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Added `openapi-mock` - a Go package that creates a mock API from an OpenAPI specification file.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/muonsoft/openapi-mock
 
-Command: `nixpkgs-review pr 509088`
-Commit: [`0ab25e4a61368204bb65893e8dfcbbab06cf7502`](https://github.com/NixOS/nixpkgs/commit/0ab25e4a61368204bb65893e8dfcbbab06cf7502) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ab25e4a61368204bb65893e8dfcbbab06cf7502..pull/509088/head))
-Merge: [`3b1a1932d016a9e0096af3735acd087789a8024f`](https://github.com/NixOS/nixpkgs/commit/3b1a1932d016a9e0096af3735acd087789a8024f)
+## Things done
 
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/24291903866
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 6 packages built:
-
-- netexec
-- netexec.dist
-- python313Packages.pynfsclient
-- python313Packages.pynfsclient.dist
-- python314Packages.pynfsclient
-- python314Packages.pynfsclient.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- netexec
-- netexec.dist
-- python313Packages.pynfsclient
-- python313Packages.pynfsclient.dist
-- python314Packages.pynfsclient
-- python314Packages.pynfsclient.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pynfsclient
-- python313Packages.pynfsclient.dist
-- python314Packages.pynfsclient
-- python314Packages.pynfsclient.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pynfsclient
-- python313Packages.pynfsclient.dist
-- python314Packages.pynfsclient
-- python314Packages.pynfsclient.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/509092
+base-commit: 593e65926162637a0388138c4650d38ea871024d
