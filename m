@@ -1,39 +1,91 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] diff-so-fancy: 1.4.8 -> 1.4.10
-Date: Sat, 11 Apr 2026 00:19:25 +0000
-Message-ID: <508799.patch.e523d5636f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <508799@nixpkgs.nixlore.dev>
-References: <508799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.53.2 -> 0.54.0
+Date: Sat, 11 Apr 2026 00:20:30 +0000
+Message-ID: <508796.r4092975682@nixpkgs.nixlore.dev>
+In-Reply-To: <508796@nixpkgs.nixlore.dev>
+References: <508796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508799/commits/e523d5636f2edfa5688d5fa05b3adc64ef6d9a89
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508796#pullrequestreview-4092975682
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a regression where `git show` broke since the bump to 1.4.8.
----
- pkgs/by-name/di/diff-so-fancy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/diff-so-fancy/package.nix b/pkgs/by-name/di/diff-so-fancy/package.nix
-index c06d0a1859b1..9dce1d9e2438 100644
---- a/pkgs/by-name/di/diff-so-fancy/package.nix
-+++ b/pkgs/by-name/di/diff-so-fancy/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "diff-so-fancy";
--  version = "1.4.8";
-+  version = "1.4.10";
- 
-   src = fetchFromGitHub {
-     owner = "so-fancy";
-     repo = "diff-so-fancy";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-dsWf7QhdvOfzen3ZOyu00Y869yYqKtgk7yHJvhmFSOs=";
-+    sha256 = "sha256-mEVRwkfVK/qmOeU37hSxmO2t0z0TY4MWOjkt6hICQQ4=";
-   };
- 
-   nativeBuildInputs = [
+The new `--no-gitignore` flag appears to work as expected.
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508796`
+Commit: `b36f6605a454aa2aa54c19d835d2912d0e7f261a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
