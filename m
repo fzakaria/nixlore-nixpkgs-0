@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
-Date: Sat, 11 Apr 2026 15:19:07 +0000
-Message-ID: <508998.c4229658261@nixpkgs.nixlore.dev>
-In-Reply-To: <508998@nixpkgs.nixlore.dev>
-References: <508998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: init at 3.8.2
+Date: Sat, 11 Apr 2026 15:19:18 +0000
+Message-ID: <508995.rc3068201827@nixpkgs.nixlore.dev>
+In-Reply-To: <508995.patch.9935cd2442bf@nixpkgs.nixlore.dev>
+References: <508995@nixpkgs.nixlore.dev> <508995.patch.9935cd2442bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4229658261
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508995#discussion_r3068201827
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ge/gearboy/package.nix b/pkgs/by-name/ge/gearboy/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Game Boy/Game Boy Color/Super Game Boy emulator, debugger and embedded MCP server for macOS, Windows, Linux, BSD and RetroArch.";
 
-https://discourse.nixos.org/t/anki-wont-start/76871/7
+```suggestion
+    description = "Game Boy/Game Boy Color/Super Game Boy emulator, debugger and embedded MCP server for macOS, Windows, Linux, BSD and RetroArch";
+```
