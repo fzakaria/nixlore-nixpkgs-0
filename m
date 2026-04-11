@@ -1,31 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
-Date: Sat, 11 Apr 2026 15:07:55 +0000
-Message-ID: <498612.rc3068190065@nixpkgs.nixlore.dev>
-In-Reply-To: <498612.patch.dd7a67165843@nixpkgs.nixlore.dev>
-References: <498612@nixpkgs.nixlore.dev> <498612.patch.dd7a67165843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.kernel.configfile: use writeText instead of passAsFile
+Date: Sat, 11 Apr 2026 15:16:42 +0000
+Message-ID: <498931.rc3068199288@nixpkgs.nixlore.dev>
+In-Reply-To: <498931.rc2930350279@nixpkgs.nixlore.dev>
+References: <498931@nixpkgs.nixlore.dev> <498931.rc2930350279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#discussion_r3068190065
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498931#discussion_r3068199288
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -394,10 +394,49 @@ in
-> [...]
-> +                "egl-x11"
-> +              ];
-> +              combineIcdPkgs =
-> +                icd: pkgs:
-> +                pkgs.symlinkJoin {
-> +                  name = "nvidia-egl-external-platforms${lib.optionalString pkgs.stdenv.is32bit "-x32"}";
-> +                  paths = lib.attrVals icd pkgs;
-> +                  # Remediate incorrect priorities in pre-595 drivers,
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -219,11 +218,13 @@ lib.makeOverridable (
+>              ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
+>              $makeFlags
+>  
+> +        kernelConfigPath="$buildRoot/kernel-config"
+> +        echo -n "$kernelConfig" > "$kernelConfigPath"
 
-```suggestion
-                  # Remediate reversed priorities in pre-595 drivers,
-```
-
-Without the context that the driver loads the largest configuration first, the code below is harder to understand..
+I've gotten a bit nervous with regards to the best/safest way to do this (escaping and such) - do you have any suggestions for more rigorous testing on my end?
