@@ -1,52 +1,37 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_063/100]_miniflux:_2.2.18_=E2=86=92_2.2.19?=
-Date: Sat, 11 Apr 2026 09:41:28 +0000
-Message-ID: <508917.patch.3a9bb6abaadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] signal-desktop: deprecate commandLineArgs override
+Date: Sat, 11 Apr 2026 09:41:29 +0000
+Message-ID: <508917.patch.ec3275174034@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/3a9bb6abaadb800e3624db2ae754050399e2cbd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/ec327517403436f4159d0cf2e901a012f75b8579
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36830c0a995f1326071531bb8fdfe8350db14216)
----
- pkgs/by-name/mi/miniflux/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Changing default program arguments should be done via wrappers, not
+build time overrides.
 
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 83a8b819e5f5..298264a8d686 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit 60304c712e2f68a3331cd7af142035262effa218)
+---
+ pkgs/by-name/si/signal-desktop/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index bb0a6c5c49d3..5e2af7646019 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -23,6 +23,9 @@
  
- buildGo126Module (finalAttrs: {
-   pname = "miniflux";
--  version = "2.2.18";
-+  version = "2.2.19";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     tag = finalAttrs.version;
--    hash = "sha256-r5MFYdWV17u2ogxN01w9FpP/ErgqQmTEl5Nizg9FzCY=";
-+    hash = "sha256-/zAO6LgT4BKGaLJNgfm2c0VCtpc/9jQmM6zmfnpJtYo=";
-   };
- 
--  vendorHash = "sha256-F1FbenWzokNnF6xiZeqpu5HWs1PZo0WtlZX/ePTvBTE=";
-+  vendorHash = "sha256-zQURNCImYB66agRnorqLzvQKNNZb1o9ZVOVuETjQ0RE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -31,6 +31,8 @@ buildGo126Module (finalAttrs: {
-     "-X miniflux.app/v2/internal/version.Version=${finalAttrs.version}"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   postInstall = ''
-     mv $out/bin/miniflux.app $out/bin/miniflux
-     installManPage miniflux.1
+   withAppleEmojis ? false,
+ }:
++assert lib.warnIf (commandLineArgs != "")
++  "`commandLineArgs` has been deprecated and will be removed in the future. Consider creating a wrapper script or a desktop entry with your desired flags."
++  true;
+ let
+   nodejs = nodejs_24;
+   pnpm = pnpm_10;
