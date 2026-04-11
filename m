@@ -1,145 +1,108 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/59] nixos/tests/non-default-filesystems/btrfs: Use systemd stage 1
-Date: Sat, 11 Apr 2026 14:01:07 +0000
-Message-ID: <508979.patch.94a06492e284@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/59] nixos/tests/initrd-secrets: Use systemd stage 1
+Date: Sat, 11 Apr 2026 14:01:08 +0000
+Message-ID: <508979.patch.61305d14147e@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/94a06492e2848085389bbc5242c381bc876e2265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/61305d14147e05b60c6bad4e7c8d91dfcc7a6e37
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/non-default-filesystems.nix | 108 ++++++++++++------------
- 1 file changed, 56 insertions(+), 52 deletions(-)
+ nixos/tests/initrd-secrets-changing.nix | 21 ++++++++++++++-------
+ nixos/tests/initrd-secrets.nix          | 15 +++++++++------
+ 2 files changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/tests/non-default-filesystems.nix b/nixos/tests/non-default-filesystems.nix
-index 11bf2070464f..2c578c94da53 100644
---- a/nixos/tests/non-default-filesystems.nix
-+++ b/nixos/tests/non-default-filesystems.nix
-@@ -34,66 +34,70 @@ with pkgs.lib;
-     '';
-   };
+diff --git a/nixos/tests/initrd-secrets-changing.nix b/nixos/tests/initrd-secrets-changing.nix
+index f0d6bc4c28b4..1ff8a9aabdcb 100644
+--- a/nixos/tests/initrd-secrets-changing.nix
++++ b/nixos/tests/initrd-secrets-changing.nix
+@@ -24,14 +24,19 @@ testing.makeTest {
  
--  btrfs = makeTest {
--    name = "non-default-filesystems-btrfs";
--
--    nodes.machine =
--      {
--        config,
--        pkgs,
--        lib,
--        ...
--      }:
--      let
--        disk = config.virtualisation.rootDevice;
--      in
--      {
--        virtualisation.rootDevice = "/dev/vda";
--        virtualisation.useDefaultFilesystems = false;
--
--        boot.initrd.availableKernelModules = [ "btrfs" ];
--        boot.supportedFilesystems = [ "btrfs" ];
--
--        boot.initrd.postDeviceCommands = ''
--          FSTYPE=$(blkid -o value -s TYPE ${disk} || true)
--          if test -z "$FSTYPE"; then
--            modprobe btrfs
--            ${pkgs.btrfs-progs}/bin/mkfs.btrfs ${disk}
--
--            mkdir /nixos
--            mount -t btrfs ${disk} /nixos
--
--            ${pkgs.btrfs-progs}/bin/btrfs subvolume create /nixos/root
--            ${pkgs.btrfs-progs}/bin/btrfs subvolume create /nixos/home
-+  btrfs =
-+    let
-+      disk = "/dev/vda";
-+      partition = "/dev/disk/by-label/storage";
-+    in
-+    makeTest {
-+      name = "non-default-filesystems-btrfs";
-+
-+      nodes.machine =
-+        { ... }:
-+        {
-+          virtualisation.rootDevice = disk;
-+          virtualisation.useDefaultFilesystems = false;
-+
-+          systemd.repart.partitions."00-root" = {
-+            Type = "linux-generic";
-+            Format = "btrfs";
-+            Label = "storage";
-+            Subvolumes = [
-+              "/root"
-+              "/home"
-+            ];
-+            MakeDirectories = [
-+              "/root"
-+              "/home"
-+            ];
+       boot.initrd.secrets = {
+         "/test" = secret1InStore;
+-        "/run/keys/test" = secret1InStore;
++        "/run/test" = secret1InStore;
++      };
++      boot.initrd.systemd = {
++        enable = true;
++        tmpfiles.settings."00-copy-secret" = {
++          "/sysroot/secret-from-initramfs".C.argument = "/test";
++        };
+       };
+-      boot.initrd.postMountCommands = "cp /test /mnt-root/secret-from-initramfs";
+ 
+       specialisation.secrets2System.configuration = {
+         boot.initrd.secrets = lib.mkForce {
+           "/test" = secret2InStore;
+-          "/run/keys/test" = secret2InStore;
++          "/run/test" = secret2InStore;
+         };
+       };
+     };
+@@ -40,21 +45,23 @@ testing.makeTest {
+     start_all()
+ 
+     machine.wait_for_unit("multi-user.target")
+-    print(machine.succeed("cat /run/keys/test"))
++    print(machine.succeed("cat /run/test"))
+     machine.succeed(
+         "cmp ${secret1InStore} /secret-from-initramfs",
+-        "cmp ${secret1InStore} /run/keys/test",
++        "cmp ${secret1InStore} /run/test",
+     )
+     # Select the second boot entry corresponding to the specialisation secrets2System.
+     machine.succeed("grub-reboot 1")
++    # Remove the rootfs secret so tmpfiles will copy the new one next time
++    machine.succeed("rm /secret-from-initramfs")
+     machine.shutdown()
+ 
+     with subtest("Check that the specialisation's secrets are distinct despite identical kernels"):
+         machine.wait_for_unit("multi-user.target")
+-        print(machine.succeed("cat /run/keys/test"))
++        print(machine.succeed("cat /run/test"))
+         machine.succeed(
+             "cmp ${secret2InStore} /secret-from-initramfs",
+-            "cmp ${secret2InStore} /run/keys/test",
++            "cmp ${secret2InStore} /run/test",
+         )
+         machine.shutdown()
+   '';
+diff --git a/nixos/tests/initrd-secrets.nix b/nixos/tests/initrd-secrets.nix
+index e19ac4d6f3dc..ce0a54dac6c0 100644
+--- a/nixos/tests/initrd-secrets.nix
++++ b/nixos/tests/initrd-secrets.nix
+@@ -24,12 +24,15 @@ let
+           boot.initrd.secrets = {
+             "/test" = secretInStore;
+ 
+-            # This should *not* need to be copied in postMountCommands
+-            "/run/keys/test" = secretInStore;
++            # This should *not* need to be copied
++            "/run/test" = secretInStore;
 +          };
- 
--            umount /nixos
--          fi
--        '';
-+          boot.initrd.supportedFilesystems = [ "btrfs" ];
- 
--        virtualisation.fileSystems = {
--          "/" = {
--            device = disk;
--            fsType = "btrfs";
--            options = [ "subvol=/root" ];
 +          boot.initrd.systemd = {
 +            enable = true;
-+            repart = {
-+              enable = true;
-+              device = disk;
-+              empty = "allow";
++            tmpfiles.settings."00-copy-secret" = {
++              "/sysroot/secret-from-initramfs".C.argument = "/test";
 +            };
            };
- 
--          "/home" = {
--            device = disk;
--            fsType = "btrfs";
--            options = [ "subvol=/home" ];
-+          virtualisation.fileSystems = {
-+            "/" = {
-+              device = partition;
-+              fsType = "btrfs";
-+              options = [ "subvol=/root" ];
-+            };
-+
-+            "/home" = {
-+              device = partition;
-+              fsType = "btrfs";
-+              options = [ "subvol=/home" ];
-+            };
-           };
-         };
--      };
- 
--    testScript = ''
--      machine.wait_for_unit("multi-user.target")
-+      testScript = ''
-+        machine.wait_for_unit("multi-user.target")
- 
--      with subtest("BTRFS filesystems are mounted correctly"):
--        print("output of \"grep -E '/dev/vda' /proc/mounts\":\n" + machine.execute("grep -E '/dev/vda' /proc/mounts")[1])
--        machine.succeed("grep -E '/dev/vda / btrfs rw,.*subvolid=[0-9]+,subvol=/root 0 0' /proc/mounts")
--        machine.succeed("grep -E '/dev/vda /home btrfs rw,.*subvolid=[0-9]+,subvol=/home 0 0' /proc/mounts")
--    '';
--  };
-+        with subtest("BTRFS filesystems are mounted correctly"):
-+          realdev = machine.succeed("realpath '${partition}'")
-+          print(f"output of \"grep -E '{realdev}' /proc/mounts\":\n" + machine.execute(f"grep -E '{realdev}' /proc/mounts")[1])
-+          machine.succeed(f"grep -E '{realdev} / btrfs rw,.*subvolid=[0-9]+,subvol=/root 0 0' /proc/mounts")
-+          machine.succeed(f"grep -E '{realdev} /home btrfs rw,.*subvolid=[0-9]+,subvol=/home 0 0' /proc/mounts")
-+      '';
-+    };
- 
-   erofs =
-     let
+-          boot.initrd.postMountCommands = ''
+-            cp /test /mnt-root/secret-from-initramfs
+-          '';
+           boot.initrd.compressor = compressor;
+           # zstd compression is only supported from 5.9 onwards. Remove when 5.10 becomes default.
+           boot.kernelPackages = pkgs.linuxPackages_latest;
+@@ -40,7 +43,7 @@ let
+         machine.wait_for_unit("multi-user.target")
+         machine.succeed(
+             "cmp ${secretInStore} /secret-from-initramfs",
+-            "cmp ${secretInStore} /run/keys/test",
++            "cmp ${secretInStore} /run/test",
+         )
+       '';
+     };
