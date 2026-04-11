@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] obsidian-headless: init at 0.0.9
-Date: Sat, 11 Apr 2026 16:36:29 +0000
-Message-ID: <508487.c4229770975@nixpkgs.nixlore.dev>
-In-Reply-To: <508487@nixpkgs.nixlore.dev>
-References: <508487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] darwin: migrate source releases from `apple-sdk` to `darwin`
+Date: Sat, 11 Apr 2026 16:52:42 +0000
+Message-ID: <508474.r4093904268@nixpkgs.nixlore.dev>
+In-Reply-To: <508474@nixpkgs.nixlore.dev>
+References: <508474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508487#issuecomment-4229770975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508474#pullrequestreview-4093904268
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6724
+Looks fine to me; the `bootstrapSourceRelease` hack is unpleasant but provided it’s going away I’m fine with having it temporarily. I think we could do better/simpler here, per review comments, and maybe it would be best to do so to avoid introducing an interface under `darwin.*` and then deprecating it by simplifying it, but it’s non‐blocking.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
