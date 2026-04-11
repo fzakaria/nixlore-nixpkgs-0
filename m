@@ -1,15 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_PACKAGENAME_OLDVERSION_=E2=86=92_NEWVERSION?=
-Date: Sat, 11 Apr 2026 16:20:28 +0000
-Message-ID: <509001.c4229748057@nixpkgs.nixlore.dev>
-In-Reply-To: <509001@nixpkgs.nixlore.dev>
-References: <509001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.102.1 -> 0.102.2
+Date: Sat, 11 Apr 2026 16:21:02 +0000
+Message-ID: <509014.merged.1775924462@nixpkgs.nixlore.dev>
+In-Reply-To: <509014@nixpkgs.nixlore.dev>
+References: <509014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509001#issuecomment-4229748057
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509014
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the issue title.
+Merged into master as 894cdb2013295986c958d2dd30da05bea5afb534.
