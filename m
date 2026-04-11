@@ -1,52 +1,43 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] protonmail-export: 1.0.5 -> 1.0.6
-Date: Sat, 11 Apr 2026 09:41:20 +0000
-Message-ID: <508917.patch.7578cccca715@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] ghgrab: 1.2.0 -> 1.3.1
+Date: Sat, 11 Apr 2026 09:41:21 +0000
+Message-ID: <508917.patch.587372ca6864@nixpkgs.nixlore.dev>
 In-Reply-To: <508917@nixpkgs.nixlore.dev>
 References: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/7578cccca715c98bd4765ea7a8f6012d8e673864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917/commits/587372ca68645ce2322cc14698ba7897759dbd22
 X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ProtonMail/proton-mail-export/releases/tag/v1.0.6
-Diff: https://github.com/ProtonMail/proton-mail-export/compare/v1.0.5...v1.0.6
-(cherry picked from commit 54d9df09e54b6850f0763bcdd22d669076af078d)
+(cherry picked from commit a89360eae5416e44005a036a807a2efb67b4e9f9)
 ---
- pkgs/by-name/pr/protonmail-export/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
-index 5197b511a2dd..a54d34cc5a4a 100644
---- a/pkgs/by-name/pr/protonmail-export/package.nix
-+++ b/pkgs/by-name/pr/protonmail-export/package.nix
-@@ -18,22 +18,21 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "protonmail-export";
--  version = "1.0.5";
-+  version = "1.0.6";
+diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
+index cbc2b6fc5b4f..def198f92320 100644
+--- a/pkgs/by-name/gh/ghgrab/package.nix
++++ b/pkgs/by-name/gh/ghgrab/package.nix
+@@ -8,16 +8,16 @@
+ # note: upstream has a flake
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ghgrab";
+-  version = "1.2.0";
++  version = "1.3.1";
  
    src = fetchFromGitHub {
-     owner = "ProtonMail";
-     repo = "proton-mail-export";
+     owner = "abhixdd";
+     repo = "ghgrab";
      tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-rpfTI3vcZlEK1TrxRMMHFKutwC/YqAZrZCFiUsfMafc=";
-+    hash = "sha256-ZYUqbxT9Aq3iaXdaCag4xstbrm9z9X435zm/Qz8OOyM=";
+-    hash = "sha256-eXyLIrXsMV1p6xicKA5QNRPc4pkBdVM+fovOSaJT9/8=";
++    hash = "sha256-Ea5JdOKu4LBD77Nlj9gmISb6GPDhOZc3XCrRj2X/cB0=";
    };
  
-   goModules =
-     (buildGoModule {
--      pname = "protonmail-export-go-modules";
--      inherit (finalAttrs) src version;
-+      inherit (finalAttrs) pname src version;
-       sourceRoot = "${finalAttrs.src.name}/go-lib";
--      vendorHash = "sha256-rKi3PNsYsZA+MLcLTVrVI3T2SUBZCiq9Zxtf+1SGArk=";
-+      vendorHash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
+-  cargoHash = "sha256-mYOl2yI6D6c7Xs8ABFnRazyQZYQJCElXqvqQUET0zEc=";
++  cargoHash = "sha256-S1wkdPYVvH+4rfCQ/IohrqvHsiVWlb9OW5Dva3jNeis=";
  
-       nativeBuildInputs = [ unzip ];
- 
+   # fails on darwin
+   # https://github.com/abhixdd/ghgrab/issues/31
