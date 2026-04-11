@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] vikunja: 2.2.2 -> 2.3.0
-Date: Sat, 11 Apr 2026 09:06:50 +0000
-Message-ID: <508907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vikunja: 2.2.2 -> 2.3.0
+Date: Sat, 11 Apr 2026 09:06:51 +0000
+Message-ID: <508907.patch.8240cfb0c92f@nixpkgs.nixlore.dev>
+In-Reply-To: <508907@nixpkgs.nixlore.dev>
+References: <508907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508907/commits/8240cfb0c92fd98df8e7ade337d58468b1683e93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508467.
+Changelog: https://github.com/go-vikunja/vikunja/releases/tag/v2.3.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://vikunja.io/changelog/whats-new-in-vikunja-2.3.0
+(cherry picked from commit a90c083c4c1c7e0cdf9ae8f11252bc7ecbac6823)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508907
-base-commit: b01de17c50e33fb9785a138db366c916e7a2cc63
+ pkgs/by-name/vi/vikunja/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index d647421c7dad..3d4fce652718 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -14,12 +14,12 @@
+ }:
+ 
+ let
+-  version = "2.2.2";
++  version = "2.3.0";
+   src = fetchFromGitHub {
+     owner = "go-vikunja";
+     repo = "vikunja";
+     rev = "v${version}";
+-    hash = "sha256-+Tqo9z+QXzcYNWZl+DoHaClkMokTa6a2S1FlazZBDyI=";
++    hash = "sha256-bdHiSFaN0vNQMhy6GPlpoFeYrk2CLvO7E30d8J/9GC0=";
+   };
+ 
+   frontend = stdenv.mkDerivation (finalAttrs: {
+@@ -37,7 +37,7 @@ let
+         ;
+       pnpm = pnpm_10;
+       fetcherVersion = 3;
+-      hash = "sha256-M1bAP9FRrMQ9TggQaXx3+PCZMTPvIxF9QVO0gKr1Irg=";
++      hash = "sha256-cDGeIrCxZtcomu3YxikutjXpVe3EeUZ/L3+3y9yx67s=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -97,7 +97,7 @@ buildGoModule {
+       mage
+     ];
+ 
+-  vendorHash = "sha256-yRSrsVbIEav+ye7wTehIzEh5/YqfOZpIqx2xFCpTfDo=";
++  vendorHash = "sha256-4UMnfbwL2JFnw9KZDO5sq6XCSBUD5ejeqp6vaTbYWJc=";
+ 
+   inherit frontend;
+ 
