@@ -1,59 +1,24 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.maplibre-native-qt: fix build with gcc15
-Date: Sat, 11 Apr 2026 10:20:51 +0000
-Message-ID: <508915.c4229260003@nixpkgs.nixlore.dev>
-In-Reply-To: <508915@nixpkgs.nixlore.dev>
-References: <508915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] libjpeg: 3.1.2 -> 3.1.3
+Date: Sat, 11 Apr 2026 10:22:53 +0000
+Message-ID: <508927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508915#issuecomment-4229260003
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.11`, triggered by a label in #469735.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 508915`
-Commit: [`2efa66267919eb8aad21397b4d916a166964a6bb`](https://github.com/NixOS/nixpkgs/commit/2efa66267919eb8aad21397b4d916a166964a6bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2efa66267919eb8aad21397b4d916a166964a6bb..pull/508915/head))
-Merge: [`48ad00d1489fe18d5e88e793b448bfca93b3c062`](https://github.com/NixOS/nixpkgs/commit/48ad00d1489fe18d5e88e793b448bfca93b3c062)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24279697690
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
-- libsForQt5.mapbox-gl-qml (plasma5Packages.mapbox-gl-qml)
-- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
-- pure-maps
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
-- libsForQt5.mapbox-gl-qml (plasma5Packages.mapbox-gl-qml)
-- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
-- pure-maps
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
-- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
-- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
+GitHub: https://github.com/NixOS/nixpkgs/pull/508927
+base-commit: 1b127eb3ff477087734e31a0aceda8e67257fa5a
