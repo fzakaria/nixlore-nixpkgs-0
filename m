@@ -1,37 +1,27 @@
-From: "azban" <me@azban.net>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fff-nvim: 0.5.1 -> 0.5.2
-Date: Sat, 11 Apr 2026 02:09:36 +0000
-Message-ID: <508809.patch.be45f239d79a@nixpkgs.nixlore.dev>
-In-Reply-To: <508809@nixpkgs.nixlore.dev>
-References: <508809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] cockpit: 359 -> 360
+Date: Sat, 11 Apr 2026 02:22:09 +0000
+Message-ID: <508804.c4227855266@nixpkgs.nixlore.dev>
+In-Reply-To: <508804@nixpkgs.nixlore.dev>
+References: <508804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508809/commits/be45f239d79a23fedde8e048cae33f7ed975b6bb
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508804#issuecomment-4227855266
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/fff-nvim/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-index 75dc05429434..dc0ccce421d1 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-@@ -11,12 +11,12 @@
-   vimUtils,
- }:
- let
--  version = "0.5.1";
-+  version = "0.5.2";
-   src = fetchFromGitHub {
-     owner = "dmtrKovalenko";
-     repo = "fff.nvim";
-     tag = "v${version}";
--    hash = "sha256-pFOmYa6JgGsLefkqgBtS1IvQJ+dVnkyLTXObxrfhZno=";
-+    hash = "sha256-rv33dRf53m9iJwRl56z9oU0EuY1wUChsZyHOi/3gv4A=";
-   };
-   fff-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "fff-nvim-lib";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508804 --package nixosTests.cockpit`
+Commit: `5aa8b64e91bc94d6e6d3e00fa8c8d366f89d24f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit
