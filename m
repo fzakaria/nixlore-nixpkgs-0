@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] xz: 5.8.2 -> 5.8.3
-Date: Sat, 11 Apr 2026 10:46:47 +0000
-Message-ID: <508932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xz: 5.8.2 -> 5.8.3
+Date: Sat, 11 Apr 2026 10:46:48 +0000
+Message-ID: <508932.patch.7b87ff0f32dd@nixpkgs.nixlore.dev>
+In-Reply-To: <508932@nixpkgs.nixlore.dev>
+References: <508932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508932/commits/7b87ff0f32ddd0880014a139acac33b20eefd6e7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #505802.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.3
+(cherry picked from commit 4c12e84d3f3f12456f9b51ed1d1ab5234cb484fd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508932
-base-commit: 39df3458d6a9f6b070785de3862bf203398cab77
+ pkgs/tools/compression/xz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index 756d8f6677a0..a0e1e67a577c 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xz";
+-  version = "5.8.2";
++  version = "5.8.3";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
+-    hash = "sha256-iQlm7D9dXMFRB3h54VfAWTUApSL0E6xQuibSKpoUUhQ=";
++    hash = "sha256-//H/zysNqE0wihTeUToaoj1OmqNGTRfmS5cUv90Lv7Y=";
+   };
+ 
+   strictDeps = true;
