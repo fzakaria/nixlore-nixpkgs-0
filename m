@@ -1,19 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
-Date: Sat, 11 Apr 2026 16:59:15 +0000
-Message-ID: <503933.r4093992934@nixpkgs.nixlore.dev>
-In-Reply-To: <503933@nixpkgs.nixlore.dev>
-References: <503933@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 18:25:55 +0000
+Message-ID: <503933.rc3068396800@nixpkgs.nixlore.dev>
+In-Reply-To: <503933.patch.a783b32e0738@nixpkgs.nixlore.dev>
+References: <503933@nixpkgs.nixlore.dev> <503933.patch.a783b32e0738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#pullrequestreview-4093992934
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3068396800
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
+> @@ -82,7 +82,10 @@ in
+>        allowedTCPPorts =
+>          lib.optional cfg.enable 8097 # Music Assistant stream port
+>          ++ lib.optional (lib.elem "airplay" cfg.providers) 7000
+> -        ++ lib.optional (lib.elem "sendspin" cfg.providers) 8927;
+> +        ++ lib.optional (lib.elem "ariacast" cfg.providers) 12889
 
-Not sure what to do about the size. It seems this is kind of inevitable with so many dependencies and the pace at which mass is moving. I feel like merging bc of this unbreaking others' setups, but don't want to override Emily.
+While you did drop most of the `ariacast` stuff because of https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3034001837, you did not remove it from here.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+```suggestion
+```
