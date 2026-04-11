@@ -1,52 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.compressed-tensors: 0.14.0.1 -> 0.15.0.1
-Date: Sat, 11 Apr 2026 10:02:45 +0000
-Message-ID: <508924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.compressed-tensors: 0.14.0.1 -> 0.15.0.1
+Date: Sat, 11 Apr 2026 10:02:46 +0000
+Message-ID: <508924.patch.11d83ca0722a@nixpkgs.nixlore.dev>
+In-Reply-To: <508924@nixpkgs.nixlore.dev>
+References: <508924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508924/commits/11d83ca0722ad8809a776b613de5618456234a67
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/neuralmagic/compressed-tensors/compare/0.14.0.1...0.15.0.1
+
 Changelog: https://github.com/neuralmagic/compressed-tensors/releases/tag/0.15.0.1
-
-cc @sarahec
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508924
-base-commit: 89d60fb97d5654e9151f902ddaae95bb610d1460
+ .../compressed-tensors/default.nix             | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
+index 1dd61d2e9498..9134ea3380e6 100644
+--- a/pkgs/development/python-modules/compressed-tensors/default.nix
++++ b/pkgs/development/python-modules/compressed-tensors/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonAtLeast,
+ 
+   # build-system
+   setuptools,
+@@ -25,7 +24,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "compressed-tensors";
+-  version = "0.14.0.1";
++  version = "0.15.0.1";
+   pyproject = true;
+ 
+   # Release on PyPI is missing the `utils` directory, which `setup.py` wants to import
+@@ -33,7 +32,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "neuralmagic";
+     repo = "compressed-tensors";
+     tag = finalAttrs.version;
+-    hash = "sha256-bncglC6qRE4D6rjoNOXRKh+7ZMSTc9zc3NVzA+NaXuE=";
++    hash = "sha256-iiYo3Vne2CYlj+wMHxQFTTU7gb8oNwPtCe873nX5KgA=";
+   };
+ 
+   postPatch = ''
+@@ -46,7 +45,9 @@ buildPythonPackage (finalAttrs: {
+     setuptools-scm
+   ];
+ 
+-  buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp;
++  buildInputs = lib.optionals stdenv.cc.isClang [
++    llvmPackages.openmp
++  ];
+ 
+   dependencies = [
+     frozendict
+@@ -56,10 +57,6 @@ buildPythonPackage (finalAttrs: {
+     transformers
+   ];
+ 
+-  pythonRelaxDeps = [ "transformers" ];
+-
+-  doCheck = true;
+-
+   pythonImportsCheck = [ "compressed_tensors" ];
+ 
+   nativeCheckInputs = [
+@@ -89,6 +86,11 @@ buildPythonPackage (finalAttrs: {
+     "test_set_item"
+     "test_set_item_buffers"
+     "test_update_offload_parameter_with_grad"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # torch._inductor.exc.InductorError: ImportError: dlopen(/nix/var/nix/builds/nix-25002-542173852/torchinductor__nixbld1/xo/cxovsevcfanmw7lgoddbnyhoxes3nzlu7ecugxedaq2zr4f6b2qh.main.so, 0x0002):
++    # symbol not found in flat namespace '___kmpc_barrier'
++    "test_compress_decompress_module"
+   ];
+ 
+   disabledTestPaths = [
