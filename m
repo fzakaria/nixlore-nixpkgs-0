@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-stack-client: 0.7.1 -> 0.7.2
-Date: Sat, 11 Apr 2026 11:31:09 +0000
-Message-ID: <508942.patch.036756aadb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <508942@nixpkgs.nixlore.dev>
-References: <508942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: add throw aliases for the removed 2.33 and 2.34
+Date: Sat, 11 Apr 2026 11:32:18 +0000
+Message-ID: <508940.c4229346599@nixpkgs.nixlore.dev>
+In-Reply-To: <508940@nixpkgs.nixlore.dev>
+References: <508940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508942/commits/036756aadb1c595eb1451e3c3886fd0b6a815523
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508940#issuecomment-4229346599
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/llama-stack-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-stack-client/default.nix b/pkgs/development/python-modules/llama-stack-client/default.nix
-index b1afb70f3bec..176d1f26cd39 100644
---- a/pkgs/development/python-modules/llama-stack-client/default.nix
-+++ b/pkgs/development/python-modules/llama-stack-client/default.nix
-@@ -32,13 +32,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-stack-client";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_stack_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-kNipBRnLPvZEvORWbGp1IYT9ablgxXm0GIbXD+R8tE8=";
-+    hash = "sha256-DjRYgAr2oY/Y/F4HYO1iaTGkFvbB/fJK66QAHm/Kmuw=";
-   };
- 
-   postPatch = ''
+Noted in https://github.com/NixOS/nixpkgs/pull/505787#issuecomment-4207823134 by @Frontear
