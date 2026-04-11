@@ -1,51 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kazumi: 2.0.6 -> 2.0.7
-Date: Sat, 11 Apr 2026 08:33:47 +0000
-Message-ID: <508869.patch.9af19e3e7a14@nixpkgs.nixlore.dev>
-In-Reply-To: <508869@nixpkgs.nixlore.dev>
-References: <508869@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?In_udev_in_systemd_before_260,_local_root_execution_can_?= =?utf-8?q?=E2=80=A6?=
+Date: Sat, 11 Apr 2026 08:36:04 +0000
+Message-ID: <508870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508869/commits/9af19e3e7a14802d7ddbaebaa005ba49e4a798a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508870
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kazumi/package.nix       | 4 ++--
- pkgs/by-name/ka/kazumi/pubspec.lock.json | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-40225](https://nvd.nist.gov/vuln/detail/CVE-2026-40225)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1041)
+- affected package maintainers: cc @aanderse, @LordGrimmauld, @infinisil, @nikstur, @arianvp, @balsoft, @pyrox0, @flokli, @ElvishJerricco
 
-diff --git a/pkgs/by-name/ka/kazumi/package.nix b/pkgs/by-name/ka/kazumi/package.nix
-index 92230be507d9..2b726a92541b 100644
---- a/pkgs/by-name/ka/kazumi/package.nix
-+++ b/pkgs/by-name/ka/kazumi/package.nix
-@@ -18,13 +18,13 @@
- }:
- 
- let
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "Predidit";
-     repo = "Kazumi";
-     tag = version;
--    hash = "sha256-GOO98wfIhBHzhCLKfRdwWPgBwyeot1C8Zy0D1cbG5fo=";
-+    hash = "sha256-r3nV7XhwvPoNqobRz/1n6iGjcjGPvcFYch5DQCP6RLE=";
-   };
- in
- flutter338.buildFlutterApplication {
-diff --git a/pkgs/by-name/ka/kazumi/pubspec.lock.json b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-index c9005219240a..b1f87ecf1e29 100644
---- a/pkgs/by-name/ka/kazumi/pubspec.lock.json
-+++ b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-@@ -2235,6 +2235,6 @@
-   },
-   "sdks": {
-     "dart": ">=3.10.3 <4.0.0",
--    "flutter": ">=3.41.5"
-+    "flutter": ">=3.41.6"
-   }
- }
+## Description
+
+In udev in systemd before 260, local root execution can occur via malicious hardware devices and unsanitized kernel output.
+
+## References
+
+- https://github.com/systemd/systemd/security/advisories/GHSA-vpfq-8p5f-jcqx
+
+**6.4 MEDIUM** | CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Physical (P)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `udev` (258.5@nixos-25.11, 259.3@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/508870
