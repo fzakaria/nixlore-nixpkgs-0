@@ -1,108 +1,179 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/59] nixos/tests/initrd-secrets: Use systemd stage 1
-Date: Sat, 11 Apr 2026 14:01:08 +0000
-Message-ID: <508979.patch.61305d14147e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/59] nixos/tests/swap: Use systemd stage 1
+Date: Sat, 11 Apr 2026 14:01:09 +0000
+Message-ID: <508979.patch.1288734d0986@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/61305d14147e05b60c6bad4e7c8d91dfcc7a6e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/1288734d0986dd2f63f172ffd9f0969650b15315
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/initrd-secrets-changing.nix | 21 ++++++++++++++-------
- nixos/tests/initrd-secrets.nix          | 15 +++++++++------
- 2 files changed, 23 insertions(+), 13 deletions(-)
+ nixos/tests/swap-partition.nix         | 47 ++++++++++++------------
+ nixos/tests/swap-random-encryption.nix | 49 ++++++++++++++------------
+ 2 files changed, 51 insertions(+), 45 deletions(-)
 
-diff --git a/nixos/tests/initrd-secrets-changing.nix b/nixos/tests/initrd-secrets-changing.nix
-index f0d6bc4c28b4..1ff8a9aabdcb 100644
---- a/nixos/tests/initrd-secrets-changing.nix
-+++ b/nixos/tests/initrd-secrets-changing.nix
-@@ -24,14 +24,19 @@ testing.makeTest {
+diff --git a/nixos/tests/swap-partition.nix b/nixos/tests/swap-partition.nix
+index d6310be61202..fa370be079c8 100644
+--- a/nixos/tests/swap-partition.nix
++++ b/nixos/tests/swap-partition.nix
+@@ -1,33 +1,35 @@
+-{ lib, pkgs, ... }:
++{ ... }:
+ {
+   name = "swap-partition";
  
-       boot.initrd.secrets = {
-         "/test" = secret1InStore;
--        "/run/keys/test" = secret1InStore;
-+        "/run/test" = secret1InStore;
-+      };
+   nodes.machine =
+-    {
+-      config,
+-      pkgs,
+-      lib,
+-      ...
+-    }:
++    { config, ... }:
+     {
+       virtualisation.useDefaultFilesystems = false;
+ 
+       virtualisation.rootDevice = "/dev/vda1";
+ 
+-      boot.initrd.postDeviceCommands = ''
+-        if ! test -b /dev/vda1; then
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mklabel msdos
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mkpart primary 1MiB -250MiB
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mkpart primary -250MiB 100%
+-          sync
+-        fi
+-
+-        FSTYPE=$(blkid -o value -s TYPE /dev/vda1 || true)
+-        if test -z "$FSTYPE"; then
+-          ${pkgs.e2fsprogs}/bin/mke2fs -t ext4 -L root /dev/vda1
+-          ${pkgs.util-linux}/bin/mkswap --label swap /dev/vda2
+-        fi
+-      '';
 +      boot.initrd.systemd = {
 +        enable = true;
-+        tmpfiles.settings."00-copy-secret" = {
-+          "/sysroot/secret-from-initramfs".C.argument = "/test";
++        repart = {
++          enable = true;
++          device = "/dev/vda";
++          empty = "allow";
 +        };
-       };
--      boot.initrd.postMountCommands = "cp /test /mnt-root/secret-from-initramfs";
++      };
++      systemd.repart.partitions = {
++        "00-root" = {
++          Type = "linux-generic";
++          Format = "ext4";
++          Label = "root";
++        };
++        "10-swap" = {
++          Type = "linux-generic";
++          Label = "swap";
++          SizeMinBytes = "250M";
++          SizeMaxBytes = "250M";
++        };
++      };
  
-       specialisation.secrets2System.configuration = {
-         boot.initrd.secrets = lib.mkForce {
-           "/test" = secret2InStore;
--          "/run/keys/test" = secret2InStore;
-+          "/run/test" = secret2InStore;
-         };
-       };
+       virtualisation.fileSystems = {
+         "/" = {
+@@ -38,7 +40,8 @@
+ 
+       swapDevices = [
+         {
+-          device = "/dev/disk/by-label/swap";
++          device = "/dev/disk/by-partlabel/swap";
++          options = [ "x-systemd.makefs" ];
+         }
+       ];
      };
-@@ -40,21 +45,23 @@ testing.makeTest {
-     start_all()
+diff --git a/nixos/tests/swap-random-encryption.nix b/nixos/tests/swap-random-encryption.nix
+index 80601e89d108..f977104d8dff 100644
+--- a/nixos/tests/swap-random-encryption.nix
++++ b/nixos/tests/swap-random-encryption.nix
+@@ -1,14 +1,9 @@
+-{ lib, pkgs, ... }:
++{ ... }:
+ {
+   name = "swap-random-encryption";
  
-     machine.wait_for_unit("multi-user.target")
--    print(machine.succeed("cat /run/keys/test"))
-+    print(machine.succeed("cat /run/test"))
-     machine.succeed(
-         "cmp ${secret1InStore} /secret-from-initramfs",
--        "cmp ${secret1InStore} /run/keys/test",
-+        "cmp ${secret1InStore} /run/test",
-     )
-     # Select the second boot entry corresponding to the specialisation secrets2System.
-     machine.succeed("grub-reboot 1")
-+    # Remove the rootfs secret so tmpfiles will copy the new one next time
-+    machine.succeed("rm /secret-from-initramfs")
-     machine.shutdown()
+   nodes.machine =
+-    {
+-      config,
+-      pkgs,
+-      lib,
+-      ...
+-    }:
++    { pkgs, ... }:
+     {
+       environment.systemPackages = [ pkgs.cryptsetup ];
  
-     with subtest("Check that the specialisation's secrets are distinct despite identical kernels"):
-         machine.wait_for_unit("multi-user.target")
--        print(machine.succeed("cat /run/keys/test"))
-+        print(machine.succeed("cat /run/test"))
-         machine.succeed(
-             "cmp ${secret2InStore} /secret-from-initramfs",
--            "cmp ${secret2InStore} /run/keys/test",
-+            "cmp ${secret2InStore} /run/test",
-         )
-         machine.shutdown()
-   '';
-diff --git a/nixos/tests/initrd-secrets.nix b/nixos/tests/initrd-secrets.nix
-index e19ac4d6f3dc..ce0a54dac6c0 100644
---- a/nixos/tests/initrd-secrets.nix
-+++ b/nixos/tests/initrd-secrets.nix
-@@ -24,12 +24,15 @@ let
-           boot.initrd.secrets = {
-             "/test" = secretInStore;
+@@ -16,19 +11,27 @@
  
--            # This should *not* need to be copied in postMountCommands
--            "/run/keys/test" = secretInStore;
-+            # This should *not* need to be copied
-+            "/run/test" = secretInStore;
-+          };
-+          boot.initrd.systemd = {
-+            enable = true;
-+            tmpfiles.settings."00-copy-secret" = {
-+              "/sysroot/secret-from-initramfs".C.argument = "/test";
-+            };
-           };
--          boot.initrd.postMountCommands = ''
--            cp /test /mnt-root/secret-from-initramfs
--          '';
-           boot.initrd.compressor = compressor;
-           # zstd compression is only supported from 5.9 onwards. Remove when 5.10 becomes default.
-           boot.kernelPackages = pkgs.linuxPackages_latest;
-@@ -40,7 +43,7 @@ let
-         machine.wait_for_unit("multi-user.target")
-         machine.succeed(
-             "cmp ${secretInStore} /secret-from-initramfs",
--            "cmp ${secretInStore} /run/keys/test",
-+            "cmp ${secretInStore} /run/test",
-         )
-       '';
-     };
+       virtualisation.rootDevice = "/dev/vda1";
+ 
+-      boot.initrd.postDeviceCommands = ''
+-        if ! test -b /dev/vda1; then
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mklabel msdos
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mkpart primary 1MiB -250MiB
+-          ${pkgs.parted}/bin/parted --script /dev/vda -- mkpart primary -250MiB 100%
+-          sync
+-        fi
+-
+-        FSTYPE=$(blkid -o value -s TYPE /dev/vda1 || true)
+-        if test -z "$FSTYPE"; then
+-          ${pkgs.e2fsprogs}/bin/mke2fs -t ext4 -L root /dev/vda1
+-        fi
+-      '';
++      boot.initrd.systemd = {
++        enable = true;
++        repart = {
++          enable = true;
++          device = "/dev/vda";
++          empty = "allow";
++        };
++      };
++      systemd.repart.partitions = {
++        "00-root" = {
++          Type = "linux-generic";
++          Format = "ext4";
++          Label = "root";
++        };
++        "10-swap" = {
++          Type = "linux-generic";
++          Label = "swap";
++          SizeMinBytes = "250M";
++          SizeMaxBytes = "250M";
++        };
++      };
+ 
+       virtualisation.fileSystems = {
+         "/" = {
+@@ -39,7 +42,7 @@
+ 
+       swapDevices = [
+         {
+-          device = "/dev/vda2";
++          device = "/dev/disk/by-partlabel/swap";
+ 
+           randomEncryption = {
+             enable = true;
+@@ -60,7 +63,7 @@
+ 
+     with subtest("Swap device has 4k sector size"):
+       import json
+-      result = json.loads(machine.succeed("lsblk -Jo PHY-SEC,LOG-SEC /dev/mapper/dev-vda2"))
++      result = json.loads(machine.succeed("lsblk -Jo PHY-SEC,LOG-SEC /dev/mapper/dev-disk-by\\x2dpartlabel-swap"))
+       block_devices = result["blockdevices"]
+       if len(block_devices) != 1:
+         raise Exception ("lsblk output did not report exactly one block device")
+@@ -72,7 +75,7 @@
+     with subtest("Swap encrypt has assigned cipher and keysize"):
+       import re
+ 
+-      results = machine.succeed("cryptsetup status dev-vda2").splitlines()
++      results = machine.succeed("cryptsetup status dev-disk-by\\x2dpartlabel-swap").splitlines()
+ 
+       cipher_pattern = re.compile(r"\s*cipher:\s+aes-xts-plain64\s*")
+       if not any(cipher_pattern.fullmatch(line) for line in results):
