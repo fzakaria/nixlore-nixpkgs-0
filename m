@@ -1,15 +1,21 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.meta: Fix erroneous CPE generation and documentation
-Date: Sat, 11 Apr 2026 00:50:01 +0000
-Message-ID: <508061.merged.1775868601@nixpkgs.nixlore.dev>
-In-Reply-To: <508061@nixpkgs.nixlore.dev>
-References: <508061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocelot: init at 0.5.2
+Date: Sat, 11 Apr 2026 01:27:04 +0000
+Message-ID: <508434.c4227610700@nixpkgs.nixlore.dev>
+In-Reply-To: <508434@nixpkgs.nixlore.dev>
+References: <508434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508061
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508434#issuecomment-4227610700
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1ea2652a5ea1bf54edc23dd20b8c26acbed0e5.
+@tbutter 
+
+The issue was caused by a missing `flush` call after `write_all`. On high-latency systems such as CI, the data was not persisted to disk before the subsequent read operation. This has been addressed by updating the test cases to ensure proper synchronization.
+
+Thanks for your guidance and review.
+
+https://github.com/xrelkd/nixpkgs-review-gha/actions/runs/24271295032/job/70877074671
