@@ -1,15 +1,24 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler-cli: init at 0.19.7
-Date: Sat, 11 Apr 2026 21:53:08 +0000
-Message-ID: <509081.c4230243686@nixpkgs.nixlore.dev>
-In-Reply-To: <509081@nixpkgs.nixlore.dev>
-References: <509081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: 2.6.4 -> 2.6.6
+Date: Sat, 11 Apr 2026 21:54:19 +0000
+Message-ID: <509099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509081#issuecomment-4230243686
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed mine because my thoughts was that it was way more elegant to have it part of the main package, especially since it does not support all functions yet and you can't use only the cli at this point
+Bot-based backport to `release-25.11`, triggered by a label in #509032.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509099
+base-commit: 6f5a79800cbe2f1a245f5833168ad5a1c2bfeefb
