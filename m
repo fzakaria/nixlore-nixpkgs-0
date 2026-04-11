@@ -1,15 +1,16 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: sync go patch version
-Date: Sat, 11 Apr 2026 06:01:18 +0000
-Message-ID: <472064.closed.1775887278@nixpkgs.nixlore.dev>
-In-Reply-To: <472064@nixpkgs.nixlore.dev>
-References: <472064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.8.1 -> 5.8.2
+Date: Sat, 11 Apr 2026 10:27:47 +0000
+Message-ID: <472286.c4229268179@nixpkgs.nixlore.dev>
+In-Reply-To: <472286@nixpkgs.nixlore.dev>
+References: <472286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472064
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472286#issuecomment-4229268179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `staging-25.11`:
+- #508928
