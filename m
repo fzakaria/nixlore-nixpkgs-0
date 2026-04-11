@@ -1,59 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] python3Packages.pylitterbot: 2025.2.0 -> 2025.3.0
-Date: Sat, 11 Apr 2026 23:14:47 +0000
-Message-ID: <509124.patch.6410b0715b86@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] python3Packages.qbusmqttapi: 1.4.2 -> 1.4.3
+Date: Sat, 11 Apr 2026 23:14:48 +0000
+Message-ID: <509124.patch.62113403eea6@nixpkgs.nixlore.dev>
 In-Reply-To: <509124@nixpkgs.nixlore.dev>
 References: <509124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/6410b0715b862403857d1a72cf56ee984cff6def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509124/commits/62113403eea6c98cb77ad47bb8696f801fecb034
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/natekspencer/pylitterbot/releases/tag/2025.3.0
+https://github.com/Qbus-iot/qbusmqttapi/releases/tag/v1.4.3
 ---
- pkgs/development/python-modules/pylitterbot/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/qbusmqttapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index c1cdf476130b..dcb2be8baf26 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -9,21 +9,23 @@
-   pycognito,
-   pyjwt,
-   pytest-aiohttp,
-+  pytest-cov-stub,
-   pytest-freezegun,
-+  pytest-timeout,
-   pytestCheckHook,
-   uv-dynamic-versioning,
- }:
+diff --git a/pkgs/development/python-modules/qbusmqttapi/default.nix b/pkgs/development/python-modules/qbusmqttapi/default.nix
+index 81afcca88ab0..7b952bca9dd7 100644
+--- a/pkgs/development/python-modules/qbusmqttapi/default.nix
++++ b/pkgs/development/python-modules/qbusmqttapi/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2025.2.0";
-+  version = "2025.3.0";
+   pname = "qbusmqttapi";
+-  version = "1.4.2";
++  version = "1.4.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "natekspencer";
-     repo = "pylitterbot";
-     tag = version;
--    hash = "sha256-o5A4AWil6FeHjUBgbHaA010kszhuncHHzf8+CH4QL0c=";
-+    hash = "sha256-EK2QiQMHhA69p7xnyeYE+kru0k7eL9EilkAUAN6LukU=";
+     owner = "Qbus-iot";
+     repo = "qbusmqttapi";
+     tag = "v${version}";
+-    hash = "sha256-8TNtfBxJcSwlcAgKF6Gvn+e4NGbOIE3JWBAgFKmNyKA=";
++    hash = "sha256-qwvgc80YIluIwb2532KBnVT8pOkn7a2T9FWX4Z5bG+A=";
    };
  
-   build-system = [
-@@ -41,7 +43,9 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aioresponses
-     pytest-aiohttp
-+    pytest-cov-stub
-     pytest-freezegun
-+    pytest-timeout
-     pytestCheckHook
-   ];
- 
+   postPatch = ''
