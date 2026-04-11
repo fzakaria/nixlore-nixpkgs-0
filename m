@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjpeg8: 3.1.2 -> 3.1.3
-Date: Sat, 11 Apr 2026 10:22:54 +0000
-Message-ID: <508927.patch.b518c99fbbac@nixpkgs.nixlore.dev>
-In-Reply-To: <508927@nixpkgs.nixlore.dev>
-References: <508927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfile-pin: init at 1.3.0
+Date: Sat, 11 Apr 2026 10:23:40 +0000
+Message-ID: <508918.c4229263328@nixpkgs.nixlore.dev>
+In-Reply-To: <508918@nixpkgs.nixlore.dev>
+References: <508918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508927/commits/b518c99fbbacc3154b91f3ef4a7850222a3df51e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508918#issuecomment-4229263328
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5fb6e4cc7d64debda5cf214a37391c1f0e41db1)
----
- pkgs/by-name/li/libjpeg_turbo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libjpeg_turbo/package.nix b/pkgs/by-name/li/libjpeg_turbo/package.nix
-index e30ee22edbd5..deeed0c7d87d 100644
---- a/pkgs/by-name/li/libjpeg_turbo/package.nix
-+++ b/pkgs/by-name/li/libjpeg_turbo/package.nix
-@@ -32,13 +32,13 @@ assert !(enableJpeg7 && enableJpeg8); # pick only one or none, not both
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libjpeg-turbo";
--  version = "3.1.2";
-+  version = "3.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     tag = finalAttrs.version;
--    hash = "sha256-tmeWLJxieV42f9ljSpKJoLER4QOYQLsLFC7jW54YZAk=";
-+    hash = "sha256-jcdoCJlsDEr87i5MN4I6zARZVUxQfzdM0Ltg3IyrNRg=";
-   };
- 
-   patches =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508918`
+Commit: `958abf24e75c54aaf14abd9a32dd4bb45be56001`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dockerfile-pin
