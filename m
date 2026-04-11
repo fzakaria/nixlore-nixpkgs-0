@@ -1,15 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] cockpit: 359 -> 360
-Date: Sat, 11 Apr 2026 01:38:27 +0000
-Message-ID: <508804.c4227660246@nixpkgs.nixlore.dev>
-In-Reply-To: <508804@nixpkgs.nixlore.dev>
-References: <508804@nixpkgs.nixlore.dev>
+Subject: Re: Julia: withPackages causes type comparison to fail
+Date: Sat, 11 Apr 2026 01:49:30 +0000
+Message-ID: <508649.c4227703356@nixpkgs.nixlore.dev>
+In-Reply-To: <508649@nixpkgs.nixlore.dev>
+References: <508649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508804#issuecomment-4227660246
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508649#issuecomment-4227703356
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need this commit: https://github.com/NixOS/nixpkgs/commit/22046fb038598 @lucasew
+Hmm, my first guess is it's precompiling in that this isn't a display? What happens if you do `precompile = false`? See https://nixos.org/manual/nixpkgs/stable/#julia-withpackage
