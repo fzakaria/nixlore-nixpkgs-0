@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ramus: init at 2.0.2
-Date: Sat, 11 Apr 2026 10:29:07 +0000
-Message-ID: <500972.c4229269830@nixpkgs.nixlore.dev>
-In-Reply-To: <500972@nixpkgs.nixlore.dev>
-References: <500972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: Declare runtime dependencies
+Date: Sat, 11 Apr 2026 16:48:20 +0000
+Message-ID: <500949.c4229787660@nixpkgs.nixlore.dev>
+In-Reply-To: <500949@nixpkgs.nixlore.dev>
+References: <500949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972#issuecomment-4229269830
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500949#issuecomment-4229787660
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6721
+have you tested this outside of a `nix-shell`? You may have to prefix/suffix PATH with a wrapper to get the intended effect
