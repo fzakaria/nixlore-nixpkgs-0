@@ -1,45 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CVE-2026-6068
-Date: Sat, 11 Apr 2026 08:51:33 +0000
-Message-ID: <508889@nixpkgs.nixlore.dev>
+Subject: wc_VerifyEccsiHash missing sanity check
+Date: Sat, 11 Apr 2026 08:51:35 +0000
+Message-ID: <508890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508890
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6068](https://nvd.nist.gov/vuln/detail/CVE-2026-6068)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1059)
-- affected package maintainers: cc @pSub
+- [CVE-2026-5466](https://nvd.nist.gov/vuln/detail/CVE-2026-5466)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1060)
+- affected package maintainers: cc @fabaff, @vifino
 
 ## Description
 
-NASM contains a heap use after free vulnerability in response file (-@) processing where a dangling pointer to freed memory is stored in the global depend_file and later dereferenced, as the response-file buffer is freed before the pointer is used, allowing for data corruption or unexpected behavior.
+wolfSSL's ECCSI signature verifier `wc_VerifyEccsiHash` decodes the `r` and `s` scalars from the signature blob via `mp_read_unsigned_bin` with no check that they lie in `[1, q-1]`. A crafted forged signature could verify against any message for any identity, using only publicly-known constants.
 
 ## References
 
-- https://github.com/netwide-assembler/nasm/issues/222
-
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- https://github.com/wolfssl/wolfssl/pull/10102
 
 Affected packages
-- `nasm` (2.16.03@nixos-25.11, 3.01@nixos-unstable)
-
-## Additional comment
-```
-No patch available at the CVE publication
-```
+- `wolfssl` (5.9.0@nixos-25.11, 5.9.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508889
+GitHub: https://github.com/NixOS/nixpkgs/issues/508890
