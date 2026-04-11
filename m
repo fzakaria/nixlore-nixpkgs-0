@@ -1,18 +1,18 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: COSMIC - Remove dependencies that were dropped by upstream.
-Date: Sat, 11 Apr 2026 03:48:36 +0000
-Message-ID: <508830@nixpkgs.nixlore.dev>
+Subject: COSMIC - Wallpaper page in `cosmic-settings` is black
+Date: Sat, 11 Apr 2026 03:52:21 +0000
+Message-ID: <508831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508831
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the title suggests, for all COSMIC packages, ensure that we only depend on derivations that we actually require. Remove ones that neither we nor upstream requires.
+In the `cosmic-settings` app, under the wallpaper page, the wallpaper appears black. This is consistent with the Fedora 43 ISO of their COSMIC spin that I tested (aarch64-linux). But upstream COSMIC (Pop!_OS ISO) doesn't have this quirk. It correctly shows the background wallpaper.
 
-Spring cleaning of dependencies.
+Look into what's going on here.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/508830
+GitHub: https://github.com/NixOS/nixpkgs/issues/508831
