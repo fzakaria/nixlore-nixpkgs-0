@@ -1,17 +1,16 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schildi-revenge: 26.03.03 -> 26.04.04
-Date: Sat, 11 Apr 2026 19:21:13 +0000
-Message-ID: <507023.r4094110138@nixpkgs.nixlore.dev>
-In-Reply-To: <507023@nixpkgs.nixlore.dev>
-References: <507023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 2.3.0.5236 -> 2.3.5.5327
+Date: Sat, 11 Apr 2026 19:55:28 +0000
+Message-ID: <506785.c4230082976@nixpkgs.nixlore.dev>
+In-Reply-To: <506785@nixpkgs.nixlore.dev>
+References: <506785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507023#pullrequestreview-4094110138
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506785#issuecomment-4230082976
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks generally good. Please just put the commit where you add yourself to the maintainers file first.
+Successfully created backport PR for `release-25.11`:
+- #509070
