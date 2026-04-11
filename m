@@ -1,30 +1,51 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: 0-unstable-2025-11-15 -> 0-unstable-2026-04-11, disable strictflexarrays1 to fix build
-Date: Sat, 11 Apr 2026 22:07:59 +0000
-Message-ID: <509090.c4230265283@nixpkgs.nixlore.dev>
-In-Reply-To: <509090@nixpkgs.nixlore.dev>
-References: <509090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox: fix darwin build
+Date: Sat, 11 Apr 2026 22:09:47 +0000
+Message-ID: <509098.c4230267593@nixpkgs.nixlore.dev>
+In-Reply-To: <509098@nixpkgs.nixlore.dev>
+References: <509098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509090#issuecomment-4230265283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509098#issuecomment-4230267593
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please show the error, report upstream if it isn't already, and add a reference to the upstream issue in the code. Fixing the issue instead of disabling a security option would also be preferred…
-```
-======== 19:48:11 /build/source/bld/clib/intel/library/linux.386/mf_r =========
-cc chipbug.obj
-*** buffer overflow detected ***: terminated
-Abort
-Error(E42): Last command making (chipbug.obj) returned a bad status
-Error(E02): Make execution terminated
-<pmake -d build guitool .not .and         -h> => non-zero return: 512
-Build failed
-```
->So is it at compile-time, when OW is being built? Or at run-time, when OW is already built and being used to compile smth else?
+## `nixpkgs-review` result
 
-~Compile time, yes~ Runtime - during the OW build itself. The `cc` in the log is the bootstrapped OW compiler (bwcc386), not GCC. It crashes when compiling OW's own C runtime.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-@OPNA2608 Thanks for the feedback, putting this into draft and opening an issue upstream
+Command: `nixpkgs-review pr 509098 -p dosbox`
+Commit: [`da000bc1fdf44da28670f2ce7a1cc341a8f243fa`](https://github.com/NixOS/nixpkgs/commit/da000bc1fdf44da28670f2ce7a1cc341a8f243fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da000bc1fdf44da28670f2ce7a1cc341a8f243fa..pull/509098/head))
+Merge: [`c06ed09b785c117ce99121dbca9df86511573300`](https://github.com/NixOS/nixpkgs/commit/c06ed09b785c117ce99121dbca9df86511573300)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24292591385
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dosbox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dosbox
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dosbox
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dosbox
