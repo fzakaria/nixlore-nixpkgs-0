@@ -1,36 +1,30 @@
-From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia: withPackages causes type comparison to fail
-Date: Sat, 11 Apr 2026 15:20:09 +0000
-Message-ID: <508649.c4229659823@nixpkgs.nixlore.dev>
-In-Reply-To: <508649@nixpkgs.nixlore.dev>
-References: <508649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: init at 3.8.2
+Date: Sat, 11 Apr 2026 15:20:39 +0000
+Message-ID: <508995.rc3068203273@nixpkgs.nixlore.dev>
+In-Reply-To: <508995.patch.9935cd2442bf@nixpkgs.nixlore.dev>
+References: <508995@nixpkgs.nixlore.dev> <508995.patch.9935cd2442bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508649#issuecomment-4229659823
-X-GitHub-Login: IllustratedMan-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508995#discussion_r3068203273
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `precompile = false` did not seem to have any effect, though now I can't seem to reproduce this example:
-```
-> nix run nixpkgs#julia
-julia> using REPL
-julia> Base.Multimedia.displays[2] isa REPL.REPLDisplay
-true
-```
-It only evaluates to false now. I've only just started to get into julia, but I did find this behavior to be a bit strange:
+> diff --git a/pkgs/by-name/ge/gearboy/package.nix b/pkgs/by-name/ge/gearboy/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,opt/gearboy}
+> +    install -Dm755 platforms/linux/gearboy $out/bin/gearboy
+> +    install -Dm644 platforms/shared/gamecontrollerdb.txt -t $out/opt/gearboy
 
-It appears the objectids of the parent modules (`REPL`) match, but the parent modules themselves don't match.
+```suggestion
+    install -Dm755 platforms/linux/gearboy -t $out/bin
+    install -Dm644 platforms/shared/gamecontrollerdb.txt -t $out/opt/gearboy
 ```
-julia> objectid(parentmodule(REPL.REPLDisplay)) == objectid(parentmodule(typeof(Base.Multimedia.displays[2])))
-true
-
-julia> parentmodule(REPL.REPLDisplay) == parentmodule(typeof(Base.Multimedia.displays[2]))
-false
-
-julia> REPL == REPL
-true
-```
-
-Not sure if this is normal behavior or if it's related.
