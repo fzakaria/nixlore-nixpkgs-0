@@ -1,48 +1,39 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: fix build on Darwin with newer clang
-Date: Sat, 11 Apr 2026 04:04:48 +0000
-Message-ID: <508837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: fix build on Darwin with newer clang
+Date: Sat, 11 Apr 2026 04:04:49 +0000
+Message-ID: <508837.patch.65c388473685@nixpkgs.nixlore.dev>
+In-Reply-To: <508837@nixpkgs.nixlore.dev>
+References: <508837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508837/commits/65c38847368519e9152178b5e6da3f3f64624232
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The discard_const macro casts through uintptr_t, which newer clang rejects as non-constant in static initializers. Use a direct void* cast instead via substituteInPlace.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The discard_const macro casts through uintptr_t, which newer clang
+rejects as non-constant in static initializers. Use a direct void*
+cast instead via substituteInPlace.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/508837
-base-commit: e8c8401aed321baf5c888cd162d58958edbd5b61
+ pkgs/servers/samba/4.x.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index a0a6052ed342..3abacdf4d505 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -199,6 +199,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     patchShebangs ./buildtools/bin
+   ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # The discard_const macro casts through uintptr_t, which newer clang
++    # rejects as non-constant in static initializers. Use a direct cast.
++    substituteInPlace lib/replace/replace.h --replace-fail \
++      '#define discard_const(ptr) ((void *)((uintptr_t)(ptr)))' \
++      '#define discard_const(ptr) ((void *)(ptr))'
++  ''
+   + lib.optionalString isCross ''
+     substituteInPlace wscript source3/wscript nsswitch/wscript_build lib/replace/wscript source4/ntvfs/sysdep/wscript_configure --replace-fail 'sys.platform' '"${stdenv.hostPlatform.parsed.kernel.name}"'
+   '';
