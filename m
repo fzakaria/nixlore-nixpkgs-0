@@ -1,19 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: 1.30.3 -> 1.30.4
-Date: Sat, 11 Apr 2026 11:06:40 +0000
-Message-ID: <508933.r4093667282@nixpkgs.nixlore.dev>
-In-Reply-To: <508933@nixpkgs.nixlore.dev>
-References: <508933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] xz: 5.8.2 -> 5.8.3
+Date: Sat, 11 Apr 2026 11:09:19 +0000
+Message-ID: <508932.merged.1775905759@nixpkgs.nixlore.dev>
+In-Reply-To: <508932@nixpkgs.nixlore.dev>
+References: <508932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508933#pullrequestreview-4093667282
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508932
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+Merged into staging-25.11 as 3fce5c94e553d7092e2b3bf7372584475f53d9e3.
