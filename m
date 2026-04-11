@@ -1,19 +1,15 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-10.0-22 -> dwproton-10.0-23
-Date: Sat, 11 Apr 2026 12:45:41 +0000
-Message-ID: <508802.r4093735198@nixpkgs.nixlore.dev>
-In-Reply-To: <508802@nixpkgs.nixlore.dev>
-References: <508802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-04-02 -> 0-unstable-2026-04-10
+Date: Sat, 11 Apr 2026 12:45:53 +0000
+Message-ID: <508788.c4229444279@nixpkgs.nixlore.dev>
+In-Reply-To: <508788@nixpkgs.nixlore.dev>
+References: <508788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508802#pullrequestreview-4093735198
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508788#issuecomment-4229444279
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Renna42 <Renna42@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
