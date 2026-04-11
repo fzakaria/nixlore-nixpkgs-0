@@ -1,33 +1,32 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/59] nixos/systemd-stage-1: Support rd.systemd.break=
-Date: Sat, 11 Apr 2026 14:00:54 +0000
-Message-ID: <508979.patch.2af908228dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/59] nixos/tests/boot-stage2: Explicitly disable systemd stage 1
+Date: Sat, 11 Apr 2026 14:00:55 +0000
+Message-ID: <508979.patch.1ea02ad83f12@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/2af908228dff2083cff13b5d2c4a95931dc79b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/1ea02ad83f1229cb630317895548c60ee0deee45
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/boot-stage2.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 2c59d224176e..f61d94b7851a 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -29,6 +29,10 @@ let
+diff --git a/nixos/tests/boot-stage2.nix b/nixos/tests/boot-stage2.nix
+index c2aa3730ed4b..08c00d46c6c6 100644
+--- a/nixos/tests/boot-stage2.nix
++++ b/nixos/tests/boot-stage2.nix
+@@ -54,6 +54,9 @@
  
-   upstreamUnits = [
-     "basic.target"
-+    "breakpoint-pre-udev.service"
-+    "breakpoint-pre-basic.service"
-+    "breakpoint-pre-mount.service"
-+    "breakpoint-pre-switch-root.service"
-     "ctrl-alt-del.target"
-     "debug-shell.service"
-     "emergency.service"
+       boot = {
+         initrd = {
++          # TODO: Switch to systemd initrd
++          systemd.enable = false;
++
+           # Format the upper Nix store.
+           postDeviceCommands = ''
+             ${pkgs.e2fsprogs}/bin/mkfs.ext4 /dev/vdb
