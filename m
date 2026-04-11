@@ -1,27 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnss-sdr: fix build against boost 1.89
-Date: Sat, 11 Apr 2026 06:10:59 +0000
-Message-ID: <508646.rc3067678042@nixpkgs.nixlore.dev>
-In-Reply-To: <508646.rc3067160740@nixpkgs.nixlore.dev>
-References: <508646@nixpkgs.nixlore.dev> <508646.rc3067160740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.198.0 -> 3.201.0
+Date: Sat, 11 Apr 2026 06:12:46 +0000
+Message-ID: <508794.c4228323258@nixpkgs.nixlore.dev>
+In-Reply-To: <508794@nixpkgs.nixlore.dev>
+References: <508794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508646#discussion_r3067678042
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508794#issuecomment-4228323258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnss-sdr/boost-1.89.patch b/pkgs/by-name/gn/gnss-sdr/boost-1.89.patch
-> @@ -0,0 +1,28 @@
-> [...]
-> + endif()
-> +@@ -827,6 +827,13 @@ if(POLICY CMP0093)
-> + endif()
-> + set_package_properties(Boost PROPERTIES
-> +     DESCRIPTION "Portable C++ source libraries (found: v${Boost_VERSION_STRING})"
-> + )
-> ++
-> ++if(NOT TARGET Boost::system)
+@aaronjheng wants to merge this PR.
 
-I think fetchpatch from debian is a good choice, ill implement that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
