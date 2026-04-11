@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: 2.6.4 -> 2.6.6
-Date: Sat, 11 Apr 2026 21:54:19 +0000
-Message-ID: <509099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tandoor-recipes: 2.6.4 -> 2.6.6
+Date: Sat, 11 Apr 2026 21:54:20 +0000
+Message-ID: <509099.patch.6c2cd3571bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <509099@nixpkgs.nixlore.dev>
+References: <509099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509099/commits/6c2cd3571bd6c2821ba7824b83b1c85067178698
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #509032.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5658a6277ad88e4b11539d6b63a06df195ae0ff7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509099
-base-commit: 6f5a79800cbe2f1a245f5833168ad5a1c2bfeefb
+ pkgs/by-name/ta/tandoor-recipes/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
+index 79e2f158d8e5..615c092251d0 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/common.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "2.6.4";
++  version = "2.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     tag = version;
+-    hash = "sha256-PPx7rdJREh8qVHTk3a5j1lw3OwHXejravMGBak4u8b8=";
++    hash = "sha256-aRc9fh9O2ZI+9ngKraD3AnkOMPuPVt8evheJ0YvZETE=";
+   };
+ 
+-  yarnHash = "sha256-9Oxp4C0iRaqsQG1e0DEdfUUAfSuZo/fiuQO0ofSJEXY=";
++  yarnHash = "sha256-Un5pHocZZrXajY3AGfqV1kjT9twE8B93rwoJMi4CILg=";
+ 
+   meta = {
+     homepage = "https://tandoor.dev/";
