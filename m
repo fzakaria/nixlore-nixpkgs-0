@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wl-clipboard: 2.2.1 -> 2.3.0
-Date: Sat, 11 Apr 2026 01:00:49 +0000
-Message-ID: <503635.merged.1775869249@nixpkgs.nixlore.dev>
-In-Reply-To: <503635@nixpkgs.nixlore.dev>
-References: <503635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: 3.1.3 -> 3.1.4
+Date: Sat, 11 Apr 2026 10:39:57 +0000
+Message-ID: <503869.c4229283837@nixpkgs.nixlore.dev>
+In-Reply-To: <503869@nixpkgs.nixlore.dev>
+References: <503869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503869#issuecomment-4229283837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f91b2d3cc059027214d30056f26d2b95fca80476.
+Successfully created backport PR for `staging-25.11`:
+- #508930
