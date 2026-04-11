@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.a2a-sdk: 0.3.25 -> 0.3.26
-Date: Sat, 11 Apr 2026 09:15:33 +0000
-Message-ID: <508663.merged.1775898933@nixpkgs.nixlore.dev>
-In-Reply-To: <508663@nixpkgs.nixlore.dev>
-References: <508663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.91.0 -> 1.92.1
+Date: Sat, 11 Apr 2026 09:16:43 +0000
+Message-ID: <508911.c4229172897@nixpkgs.nixlore.dev>
+In-Reply-To: <508911@nixpkgs.nixlore.dev>
+References: <508911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508911#issuecomment-4229172897
+X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bead2e338f40e824b64b560df18201a626e4ef33.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508911`
+Commit: `b5f7ed078924187769407011199cabb62ccfcb76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
