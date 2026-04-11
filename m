@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: --diff is incompatible with --target-host
-Date: Sat, 11 Apr 2026 21:02:16 +0000
-Message-ID: <508766.closed.1775941336@nixpkgs.nixlore.dev>
-In-Reply-To: <508766@nixpkgs.nixlore.dev>
-References: <508766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 2.6.4 -> 2.6.6
+Date: Sat, 11 Apr 2026 21:03:22 +0000
+Message-ID: <509032.c4230175856@nixpkgs.nixlore.dev>
+In-Reply-To: <509032@nixpkgs.nixlore.dev>
+References: <509032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508766
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509032#issuecomment-4230175856
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
