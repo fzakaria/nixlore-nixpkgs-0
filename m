@@ -1,19 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: fix socket `sshd-vsock`
-Date: Sat, 11 Apr 2026 22:12:09 +0000
-Message-ID: <509055.r4094286461@nixpkgs.nixlore.dev>
-In-Reply-To: <509055@nixpkgs.nixlore.dev>
-References: <509055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant-custom-components.homematicip_local: 2.5.2 -> 2.6.0
+Date: Sat, 11 Apr 2026 22:20:44 +0000
+Message-ID: <508652.r4094291917@nixpkgs.nixlore.dev>
+In-Reply-To: <508652@nixpkgs.nixlore.dev>
+References: <508652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509055#pullrequestreview-4094286461
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508652#pullrequestreview-4094291917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
