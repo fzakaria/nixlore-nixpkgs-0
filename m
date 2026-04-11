@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.1 -> 1.26.2
-Date: Sat, 11 Apr 2026 09:12:47 +0000
-Message-ID: <507704.c4229166937@nixpkgs.nixlore.dev>
-In-Reply-To: <507704@nixpkgs.nixlore.dev>
-References: <507704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached-exporter: 0.15.5 -> 0.16.0
+Date: Sat, 11 Apr 2026 09:19:45 +0000
+Message-ID: <507954.merged.1775899185@nixpkgs.nixlore.dev>
+In-Reply-To: <507954@nixpkgs.nixlore.dev>
+References: <507954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507704#issuecomment-4229166937
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507954
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebuild: linux 18975, darwin 3187
-
-OK, sounds acceptable at this stage for a relatively urgent change.  Done as 74d2e9ac6131
+Merged into master as ffb4811c882865e80daa92e957d3ffc484a7f36f.
