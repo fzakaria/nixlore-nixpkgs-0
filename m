@@ -1,15 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] winboat: Fix build by specifying dependency versions
-Date: Sat, 11 Apr 2026 03:12:40 +0000
-Message-ID: <508821.c4228032717@nixpkgs.nixlore.dev>
-In-Reply-To: <508821@nixpkgs.nixlore.dev>
-References: <508821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.5.1 -> 0.5.2
+Date: Sat, 11 Apr 2026 03:13:52 +0000
+Message-ID: <508809.c4228034504@nixpkgs.nixlore.dev>
+In-Reply-To: <508809@nixpkgs.nixlore.dev>
+References: <508809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508821#issuecomment-4228032717
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508809#issuecomment-4228034504
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #507861.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508809`
+Commit: `be45f239d79a23fedde8e048cae33f7ed975b6bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
