@@ -1,46 +1,41 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opl3bankeditor: 1.5.1 -> 1.5.1-unstable-2026-01-03
-Date: Sat, 11 Apr 2026 16:08:36 +0000
-Message-ID: <509013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opl3bankeditor: Add passthru.updateScript
+Date: Sat, 11 Apr 2026 16:08:37 +0000
+Message-ID: <509013.patch.df5f6806da64@nixpkgs.nixlore.dev>
+In-Reply-To: <509013@nixpkgs.nixlore.dev>
+References: <509013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509013/commits/df5f6806da646d47750ff607f698e33a74715a04
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509013
-base-commit: 6cb7aaac428c2acbebd1f945b1b13f48d7098aea
+ pkgs/by-name/op/opl3bankeditor/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/op/opl3bankeditor/package.nix b/pkgs/by-name/op/opl3bankeditor/package.nix
+index 52f3f6372e9d..ac00ee335ffc 100644
+--- a/pkgs/by-name/op/opl3bankeditor/package.nix
++++ b/pkgs/by-name/op/opl3bankeditor/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  unstableGitUpdater,
+   dos2unix,
+   cmake,
+   pkg-config,
+@@ -58,6 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s "$out/Applications/OPL3 Bank Editor.app/Contents/MacOS/OPL3 Bank Editor" $out/bin/opl3_bank_editor
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
++  };
++
+   meta = {
+     mainProgram = "opl3_bank_editor";
+     description = "Small cross-platform editor of the OPL3 FM banks of different formats";
