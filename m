@@ -1,61 +1,60 @@
-From: "den.aspects.pol" <pol.dellaiera@protonmail.com>
+From: "anotherhadi" <anotherhadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.jakestanger.corn: init at 0.1.0
-Date: Sat, 11 Apr 2026 18:57:40 +0000
-Message-ID: <509058.patch.3a0f8b3bf43b@nixpkgs.nixlore.dev>
-In-Reply-To: <509058@nixpkgs.nixlore.dev>
-References: <509058@nixpkgs.nixlore.dev>
+Subject: Update Request: ghunt
+Date: Sat, 11 Apr 2026 19:04:43 +0000
+Message-ID: <509059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509058/commits/3a0f8b3bf43bbecb812317063e675e85e36ff22f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509059
+X-GitHub-Login: anotherhadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../extensions/jakestanger.corn/default.nix   | 22 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/jakestanger.corn/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6ef9add065ec..fb750256bfb6 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2398,6 +2398,8 @@ let
- 
-       jackmacwindows.craftos-pc = callPackage ./jackmacwindows.craftos-pc { };
- 
-+      jakestanger.corn = callPackage ./jakestanger.corn { };
-+
-       james-yu.latex-workshop = callPackage ./james-yu.latex-workshop { };
- 
-       jamesyang999.vscode-emacs-minimum = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/jakestanger.corn/default.nix b/pkgs/applications/editors/vscode/extensions/jakestanger.corn/default.nix
-new file mode 100644
-index 000000000000..00c88b1ab1df
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/jakestanger.corn/default.nix
-@@ -0,0 +1,22 @@
-+{
-+  vscode-utils,
-+  lib,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "corn";
-+    publisher = "JakeStanger";
-+    version = "0.1.0";
-+    hash = "sha256-6c9lxwJDVUuT3VKAbIohd0mRHFbfmfDgKfYJ+XET5hQ=";
-+  };
-+
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/JakeStanger.corn/changelog";
-+    description = "Visual Studio Code extension for Cornlang";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=JakeStanger.corn";
-+    homepage = "https://github.com/corn-config/corn-vscode";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
+- Unstable (26.05)
+
+### Package name
+
+ghunt
+
+### Upstream version
+
+5ee893929c51c7a8a665b199bbae04ce85a662b4
+
+### Nixpkgs version
+
+e8b0669cabb410dc40fb76b8d5d386a3a83fe08c
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Current version is broken.
+
+### Notify maintainers
+
+@fabaff
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509059
