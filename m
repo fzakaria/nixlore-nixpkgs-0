@@ -1,56 +1,48 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] identity: 25.10.1 -> 26.03
-Date: Sat, 11 Apr 2026 12:37:36 +0000
-Message-ID: <508955.patch.3ce568b26a90@nixpkgs.nixlore.dev>
-In-Reply-To: <508955@nixpkgs.nixlore.dev>
-References: <508955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.attrs-strict: fix tests
+Date: Sat, 11 Apr 2026 12:41:28 +0000
+Message-ID: <508956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508955/commits/3ce568b26a90e8360f93535b2f1cff6be2f888e0
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508956
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/YaLTeR/identity/-/releases/v26.03
+## Things done
+Fix expected error message for python 3.14.
 
-diff: https://gitlab.gnome.org/YaLTeR/identity/-/compare/v25.10.1...v26.03
+Tracking: https://github.com/NixOS/nixpkgs/issues/475732
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/id/identity/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
-index 761d26f02dec..3e636485fb7c 100644
---- a/pkgs/by-name/id/identity/package.nix
-+++ b/pkgs/by-name/id/identity/package.nix
-@@ -27,21 +27,27 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "identity";
--  version = "25.10.1";
-+  version = "26.03";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "YaLTeR";
-     repo = "identity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ThccOze4BkqAprk1Yt+Ughts0DFbBwLDYd4iE8ZMwxo=";
-+    hash = "sha256-CVSUk0xhfsMM47L0BVQj69Jw2MhsElBI3mxETCWBqcU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-Do+20wh9F8xE+fA9Sg+8uyRojOF7Ih4taL/pZszU6xc=";
-+    hash = "sha256-AuIAfk6BipUHkIfRiLJf0tjadVxsEIKKvpZgKA11oJE=";
-   };
- 
-+  # The crate can't find our provided gstreamer-gl-egl-1.0.pc in the PKG_CONFIG_PATH otherwise.
-+  postPatch = ''
-+    substituteInPlace $cargoDepsCopy/*/gstreamer-gl-egl-sys-*/Cargo.toml \
-+      --replace-fail 'gstreamer-gl-egl-1.0' 'gstreamer-gl-1.0'
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/508956
+base-commit: 3d4f94f086e44472501b5a689d5c6def2a8aaa0b
