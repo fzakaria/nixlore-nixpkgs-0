@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nerd-fonts.m+: Name prevents building
-Date: Sat, 11 Apr 2026 15:19:03 +0000
-Message-ID: <508908.c4229658158@nixpkgs.nixlore.dev>
-In-Reply-To: <508908@nixpkgs.nixlore.dev>
-References: <508908@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
+Date: Sat, 11 Apr 2026 15:19:07 +0000
+Message-ID: <508998.c4229658261@nixpkgs.nixlore.dev>
+In-Reply-To: <508998@nixpkgs.nixlore.dev>
+References: <508998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508908#issuecomment-4229658158
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4229658261
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nothing to fix in the nixpkgs docs, as it's already documented in nix. https://nix.dev/manual/nix/2.34/language/identifiers#identifiers
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/anki-wont-start/76871/7
