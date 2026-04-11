@@ -1,40 +1,48 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "garry-cairns" <garry-cairns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ao3downloader: 2026.2.0 -> 2026.4.2, fix build
-Date: Sat, 11 Apr 2026 09:35:54 +0000
-Message-ID: <508916.patch.034c50c55052@nixpkgs.nixlore.dev>
-In-Reply-To: <508916@nixpkgs.nixlore.dev>
-References: <508916@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Update convertAttrName function for name sanitization
+Date: Sat, 11 Apr 2026 09:40:25 +0000
+Message-ID: <508917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508916/commits/034c50c55052e47bc4d9cdeed475937de34e9878
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508917
+X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/nianeyna/ao3downloader/compare/v2026.2.0...v2026.4.2
----
- pkgs/by-name/ao/ao3downloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Enhance convertAttrName to sanitize names by replacing '+' with 'plus'.
 
-diff --git a/pkgs/by-name/ao/ao3downloader/package.nix b/pkgs/by-name/ao/ao3downloader/package.nix
-index 7cc0ad9f6be6..b65306338134 100644
---- a/pkgs/by-name/ao/ao3downloader/package.nix
-+++ b/pkgs/by-name/ao/ao3downloader/package.nix
-@@ -8,14 +8,14 @@
- # https://github.com/nianeyna/ao3downloader/blob/f8399bb8aca276ae7359157b90afd13925c90056/pyproject.toml#L8
- python312Packages.buildPythonApplication (finalAttrs: {
-   pname = "ao3downloader";
--  version = "2026.2.0";
-+  version = "2026.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nianeyna";
-     repo = "ao3downloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NrVzRYNxvy8LOvXy0/1go0wEQyLt56inu+f93UFX1CM=";
-+    hash = "sha256-fxrNaApc+vfvQ6JvQBY5PurlCMe5ZapJFl+zbRp/k20=";
-   };
- 
-   build-system = with python312Packages; [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/508917
+base-commit: dce8722fe16964714c35e56f0ddfc07f9fd8add7
