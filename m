@@ -1,32 +1,30 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/59] nixos/tests/qemu-vm-external-disk-image: Increase bootSize
-Date: Sat, 11 Apr 2026 14:01:12 +0000
-Message-ID: <508979.patch.65090b23f6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/59] nixos/luksroot: Unhide crypttabExtraOpts
+Date: Sat, 11 Apr 2026 14:01:13 +0000
+Message-ID: <508979.patch.222ee6e24519@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/65090b23f6ec329bcc1d54eb970299395ed85ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/222ee6e2451960162ef53b5c0c30bc8e64d2c8a3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The systemd initrd is a little larger and it's gone over the threshold.
 ---
- nixos/tests/qemu-vm-external-disk-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/system/boot/luksroot.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/tests/qemu-vm-external-disk-image.nix b/nixos/tests/qemu-vm-external-disk-image.nix
-index b01cabbadb5d..6b6a2ef29a28 100644
---- a/nixos/tests/qemu-vm-external-disk-image.nix
-+++ b/nixos/tests/qemu-vm-external-disk-image.nix
-@@ -32,7 +32,7 @@ let
-         label = rootFslabel;
-         partitionTableType = "efi";
-         format = "qcow2";
--        bootSize = "32M";
-+        bootSize = "128M";
-         additionalSpace = "0M";
-         copyChannel = false;
-       };
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index e925a1e7d2d0..02e39df724c1 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -999,7 +999,6 @@ in
+                   type = with types; listOf singleLineStr;
+                   default = [ ];
+                   example = [ "_netdev" ];
+-                  visible = false;
+                   description = ''
+                     Only used with systemd stage 1.
+ 
