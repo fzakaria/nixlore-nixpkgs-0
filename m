@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apkid: 3.0.0 -> 3.1.0
-Date: Sat, 11 Apr 2026 10:17:25 +0000
-Message-ID: <508926.patch.e8c3cd34b56f@nixpkgs.nixlore.dev>
-In-Reply-To: <508926@nixpkgs.nixlore.dev>
-References: <508926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.maplibre-native-qt: fix build with gcc15
+Date: Sat, 11 Apr 2026 10:20:51 +0000
+Message-ID: <508915.c4229260003@nixpkgs.nixlore.dev>
+In-Reply-To: <508915@nixpkgs.nixlore.dev>
+References: <508915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508926/commits/e8c3cd34b56f2d1cf7b90cfff527bbc4b9da67a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508915#issuecomment-4229260003
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apkid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apkid/package.nix b/pkgs/by-name/ap/apkid/package.nix
-index da25cb718a44..db52137908a9 100644
---- a/pkgs/by-name/ap/apkid/package.nix
-+++ b/pkgs/by-name/ap/apkid/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "apkid";
--  version = "3.0.0";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rednaga";
-     repo = "APKiD";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/8p2qR1je65k1irXFcCre2e16rhGjcu0+u6RChMYTWQ=";
-+    hash = "sha256-sX9HQUW+oB7vmlz3I0I/NwqOVGqR8j1WZXtDCISMkxY=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508915`
+Commit: [`2efa66267919eb8aad21397b4d916a166964a6bb`](https://github.com/NixOS/nixpkgs/commit/2efa66267919eb8aad21397b4d916a166964a6bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2efa66267919eb8aad21397b4d916a166964a6bb..pull/508915/head))
+Merge: [`48ad00d1489fe18d5e88e793b448bfca93b3c062`](https://github.com/NixOS/nixpkgs/commit/48ad00d1489fe18d5e88e793b448bfca93b3c062)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24279697690
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
+- libsForQt5.mapbox-gl-qml (plasma5Packages.mapbox-gl-qml)
+- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
+- pure-maps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
+- libsForQt5.mapbox-gl-qml (plasma5Packages.mapbox-gl-qml)
+- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
+- pure-maps
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
+- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kdePackages.maplibre-native-qt (qt6Packages.maplibre-native-qt)
+- libsForQt5.maplibre-native-qt (plasma5Packages.maplibre-native-qt)
