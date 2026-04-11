@@ -1,37 +1,19 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: fix service `sshd-vsock@`
-Date: Sat, 11 Apr 2026 06:32:19 +0000
-Message-ID: <508855.patch.eaa2277e8d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <508855@nixpkgs.nixlore.dev>
-References: <508855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.5.1 -> 0.5.2
+Date: Sat, 11 Apr 2026 06:33:32 +0000
+Message-ID: <508809.r4093495524@nixpkgs.nixlore.dev>
+In-Reply-To: <508809@nixpkgs.nixlore.dev>
+References: <508809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508855/commits/eaa2277e8d4c03f72926dffa14103e4cdee1f046
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508809#pullrequestreview-4093495524
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 0b9124709f85..2fdd0e1a017a 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -876,6 +876,14 @@ in
-         pamMount = false;
-       };
-     };
-+
-+    # the systemd vmspawn credential dropin executes sshd and expects ExecSearchPath to be set, see:
-+    # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
-+    # this service is used, for example, when NixOS is started via systemd-vmspawn
-+    systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
-+      serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
-+      overrideStrategy = "asDropin";
-+    };
-   };
- 
-   # FIXME: Remove these eventually.
+LGTM, I am not able to merge but it should be merged soon by @GaetanLepage
+
+Reviewed-by: saadndm <saadndm@users.noreply.github.com>
