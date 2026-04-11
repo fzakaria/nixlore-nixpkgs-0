@@ -1,39 +1,39 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diff-so-fancy: add updateScript
-Date: Sat, 11 Apr 2026 00:19:24 +0000
-Message-ID: <508799.patch.b42737cf8a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diff-so-fancy: 1.4.8 -> 1.4.10
+Date: Sat, 11 Apr 2026 00:19:25 +0000
+Message-ID: <508799.patch.e523d5636f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <508799@nixpkgs.nixlore.dev>
 References: <508799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508799/commits/b42737cf8a938d713836d4498c54ba8892691109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508799/commits/e523d5636f2edfa5688d5fa05b3adc64ef6d9a89
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes a regression where `git show` broke since the bump to 1.4.8.
 ---
- pkgs/by-name/di/diff-so-fancy/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/di/diff-so-fancy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/di/diff-so-fancy/package.nix b/pkgs/by-name/di/diff-so-fancy/package.nix
-index 16a2334ce152..c06d0a1859b1 100644
+index c06d0a1859b1..9dce1d9e2438 100644
 --- a/pkgs/by-name/di/diff-so-fancy/package.nix
 +++ b/pkgs/by-name/di/diff-so-fancy/package.nix
-@@ -7,6 +7,7 @@
-   coreutils,
-   fetchFromGitHub,
-   makeWrapper,
-+  nix-update-script,
- }:
+@@ -12,13 +12,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -52,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+   pname = "diff-so-fancy";
+-  version = "1.4.8";
++  version = "1.4.10";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://github.com/so-fancy/diff-so-fancy";
-     description = "Good-looking diffs filter for git";
+   src = fetchFromGitHub {
+     owner = "so-fancy";
+     repo = "diff-so-fancy";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-dsWf7QhdvOfzen3ZOyu00Y869yYqKtgk7yHJvhmFSOs=";
++    sha256 = "sha256-mEVRwkfVK/qmOeU37hSxmO2t0z0TY4MWOjkt6hICQQ4=";
+   };
+ 
+   nativeBuildInputs = [
