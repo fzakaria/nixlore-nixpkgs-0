@@ -1,48 +1,30 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/59] nixos/tests/systemd-shutdown: Explicit systemdStage1 arg
-Date: Sat, 11 Apr 2026 14:01:05 +0000
-Message-ID: <508979.patch.8a6ac4af8d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/59] nixos/tests/envfs: Explicit systemdStage1 arg
+Date: Sat, 11 Apr 2026 14:01:06 +0000
+Message-ID: <508979.patch.58dc3d61dc02@nixpkgs.nixlore.dev>
 In-Reply-To: <508979@nixpkgs.nixlore.dev>
 References: <508979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/8a6ac4af8d4301a0aac6e582627abeae997a85f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508979/commits/58dc3d61dc022b93e548614103e0b37fed9b51b6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix        | 5 ++++-
- nixos/tests/systemd-shutdown.nix | 2 --
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ nixos/tests/envfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 02f1fd0e5583..99c897c23bbe 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1608,7 +1608,10 @@ in
-   systemd-pstore = runTest ./systemd-pstore.nix;
-   systemd-repart = handleTest ./systemd-repart.nix { };
-   systemd-resolved = runTest ./systemd-resolved.nix;
--  systemd-shutdown = runTest ./systemd-shutdown.nix;
-+  systemd-shutdown = runTest {
-+    imports = [ ./systemd-shutdown.nix ];
-+    _module.args.systemdStage1 = false;
-+  };
-   systemd-ssh-proxy = runTest ./systemd-ssh-proxy.nix;
-   systemd-sysupdate = runTest ./systemd-sysupdate.nix;
-   systemd-sysusers-immutable = runTest ./systemd-sysusers-immutable.nix;
-diff --git a/nixos/tests/systemd-shutdown.nix b/nixos/tests/systemd-shutdown.nix
-index 827cbac300d8..7439c9331182 100644
---- a/nixos/tests/systemd-shutdown.nix
-+++ b/nixos/tests/systemd-shutdown.nix
-@@ -11,8 +11,6 @@ in
-   name = "systemd-shutdown";
-   meta.maintainers = with lib.maintainers; [ das_j ];
+diff --git a/nixos/tests/envfs.nix b/nixos/tests/envfs.nix
+index 78946285ed68..a209b2c8db2c 100644
+--- a/nixos/tests/envfs.nix
++++ b/nixos/tests/envfs.nix
+@@ -1,6 +1,6 @@
+ {
+   pkgs,
+-  systemdStage1 ? false,
++  systemdStage1,
+   ...
+ }:
  
--  _module.args.systemdStage1 = lib.mkDefault false;
--
-   nodes.machine = {
-     imports = [ ../modules/profiles/minimal.nix ];
-     systemd.shutdownRamfs.contents."/etc/systemd/system-shutdown/shutdown-message".source =
