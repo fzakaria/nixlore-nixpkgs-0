@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 2.0.1 -> 2.0.2
-Date: Sun, 12 Apr 2026 20:48:18 +0000
-Message-ID: <509373.patch.58d94653f27d@nixpkgs.nixlore.dev>
-In-Reply-To: <509373@nixpkgs.nixlore.dev>
-References: <509373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcegit: 2025.34 -> 2026.07
+Date: Sun, 12 Apr 2026 20:49:16 +0000
+Message-ID: <509214.c4232719169@nixpkgs.nixlore.dev>
+In-Reply-To: <509214@nixpkgs.nixlore.dev>
+References: <509214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509373/commits/58d94653f27da69eaa8a5fedf97a9c9397c821c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509214#issuecomment-4232719169
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudfox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloudfox/package.nix b/pkgs/by-name/cl/cloudfox/package.nix
-index 6b67c2f52cf7..8652103f5ac2 100644
---- a/pkgs/by-name/cl/cloudfox/package.nix
-+++ b/pkgs/by-name/cl/cloudfox/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cloudfox";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = "cloudfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l342y30DFDmq2LDVr5L2ayLNUdC97zBwwL2w8C9MAek=";
-+    hash = "sha256-vP19+COji92pm0a08PCE6KNaXgOWajavSuwhlaaPhl0=";
-   };
- 
--  vendorHash = "sha256-RnAScQlq8GCTYwhugSZC0I8Crf7CYriidICq1PEII+g=";
-+  vendorHash = "sha256-cQxmDyr+K0Gvv4QdWs9A/Ju7X53+zHQ+OXKI+SySUik=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509214`
+Commit: `b2a1bd0533d9c3c2674c61634613fc626477fdc5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sourcegit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sourcegit
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sourcegit
