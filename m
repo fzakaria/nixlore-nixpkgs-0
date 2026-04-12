@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.7.13 -> 2.8.0
-Date: Sun, 12 Apr 2026 20:47:22 +0000
-Message-ID: <509372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.13 -> 2.8.0
+Date: Sun, 12 Apr 2026 20:47:23 +0000
+Message-ID: <509104.c4232716180@nixpkgs.nixlore.dev>
+In-Reply-To: <509104@nixpkgs.nixlore.dev>
+References: <509104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509104#issuecomment-4232716180
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #509104.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/509372
-base-commit: f9e5bbf2ad51a87a09437a2b2c7478dea99d04ff
+Successfully created backport PR for `release-25.11`:
+- #509372
