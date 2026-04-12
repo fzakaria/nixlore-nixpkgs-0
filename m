@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/torrserver: init module
-Date: Sun, 12 Apr 2026 21:39:25 +0000
-Message-ID: <496739.rc3070208683@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 21:39:48 +0000
+Message-ID: <496739.rc3070209199@nixpkgs.nixlore.dev>
 In-Reply-To: <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
 References: <496739@nixpkgs.nixlore.dev> <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496739#discussion_r3070208683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496739#discussion_r3070209199
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/torrserver.nix b/nixos/modules/services/torrent/torrserver.nix
-> @@ -0,0 +1,188 @@
+> diff --git a/nixos/tests/torrserver.nix b/nixos/tests/torrserver.nix
+> @@ -0,0 +1,18 @@
 > [...]
-> +    allowSearchWithoutAuth = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = "Allow search without authentication";
+> +        enable = true;
+> +        port = 1441;
+> +      };
 > +    };
 > +
-> +    maxStreamSize = lib.mkOption {
-> +      type = lib.types.nullOr lib.types.int;
+> +  testScript = ''
+> +    machine.wait_for_unit("torrserver.service")
+> +    machine.wait_for_open_port(1441)
 
-```suggestion
-      type = lib.types.nullOr lib.types.ints.positive;
-```
+Can we check if it is healthy?
