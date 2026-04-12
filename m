@@ -1,8 +1,8 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
-Date: Sun, 12 Apr 2026 13:37:03 +0000
-Message-ID: <498612.closed.1776001023@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 13:37:06 +0000
+Message-ID: <498612.reopened.1776001026@nixpkgs.nixlore.dev>
 In-Reply-To: <498612@nixpkgs.nixlore.dev>
 References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
