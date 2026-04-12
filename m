@@ -1,54 +1,29 @@
-From: "theunpleasantowl" <theunpleasantowl@users.noreply.github.com>
+From: "theunpleasantowl" <theunpleasantowl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cider: mark as broken
-Date: Sun, 12 Apr 2026 16:25:53 +0000
-Message-ID: <509300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cider: mark as broken (fails to launch in any graphical session)
+Date: Sun, 12 Apr 2026 16:25:54 +0000
+Message-ID: <509300.patch.48ea61c648c9@nixpkgs.nixlore.dev>
+In-Reply-To: <509300@nixpkgs.nixlore.dev>
+References: <509300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509300/commits/48ea61c648c9bd957acc00a5eadab2c9cb3b9512
 X-GitHub-Login: theunpleasantowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following up on issue: https://github.com/NixOS/nixpkgs/issues/204488#issuecomment-4148916701
-
-It looks like this package is archived upstream and has failed to launch since circa 2022. I've tried to get it working on Wayland and X11 sessions and neither seem to work. App crashes during startup due to apparent upstream runtime error, not a packaging issue.
-
-This commit marks the package as **broken**. If there's no remedy for this in Nix, we should probably consider removing the package from nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Maintainer @cigrainger
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509300
-base-commit: 176cd43afd003d9dc1ca839e6517b6c2f1589867
+ pkgs/by-name/ci/cider/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ci/cider/package.nix b/pkgs/by-name/ci/cider/package.nix
+index 3b31bce8d851..227c507862e8 100644
+--- a/pkgs/by-name/ci/cider/package.nix
++++ b/pkgs/by-name/ci/cider/package.nix
+@@ -37,5 +37,6 @@ appimageTools.wrapType2 rec {
+     mainProgram = "cider";
+     maintainers = [ lib.maintainers.cigrainger ];
+     platforms = [ "x86_64-linux" ];
++    broken = true;
+   };
+ }
