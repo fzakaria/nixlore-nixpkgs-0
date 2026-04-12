@@ -1,20 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radcli: fix hash
-Date: Sun, 12 Apr 2026 18:37:21 +0000
-Message-ID: <509108.r4095543892@nixpkgs.nixlore.dev>
-In-Reply-To: <509108@nixpkgs.nixlore.dev>
-References: <509108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prismlauncher: 11.0.0 -> 11.0.1
+Date: Sun, 12 Apr 2026 18:38:43 +0000
+Message-ID: <509339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509108#pullrequestreview-4095543892
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #509158.
 
-- Upstream diff looks innocuous: https://github.com/radcli/radcli/compare/5075738f8f47864742103812d63974cea4ff2cfa...c16edf5a37315dc48210bc1accbffcf5aa462e4f
-- Output diff looks fine
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509339
+base-commit: d120083b76a17fffe4a368436dd3330c977dcdf8
