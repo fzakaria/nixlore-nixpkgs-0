@@ -1,27 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.connector-x: init at 0.4.5
-Date: Sat, 11 Apr 2026 20:09:20 +0000
-Message-ID: <478929.c4230102686@nixpkgs.nixlore.dev>
-In-Reply-To: <478929@nixpkgs.nixlore.dev>
-References: <478929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hostapd: set ieee80211w to 2 for wpa3-sae
+Date: Sun, 12 Apr 2026 01:39:28 +0000
+Message-ID: <478616.rc3068829363@nixpkgs.nixlore.dev>
+In-Reply-To: <478616.rc2678561718@nixpkgs.nixlore.dev>
+References: <478616@nixpkgs.nixlore.dev> <478616.rc2678561718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#issuecomment-4230102686
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478616#discussion_r3068829363
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This review has been done with [warden](https://github.com/iogamaster/warden), please report any issues!
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1079,18 +1074,27 @@ in
+> [...]
+> +                          # Per WPA3 spec, MFP is required.
+> +                          ieee80211w = 2;
+>                          }
+>                          // optionalAttrs (bssCfg.authentication.mode == "wpa3-sae-transition") {
+>                            wpa = 2;
+>                            wpa_key_mgmt = "WPA-PSK-SHA256 SAE";
+> +
+> +                          ieee80211w = mkDefault 1;
 
-Packages built
-
-✅ python3Packages.connector-x
-
-### `nix-info -m`
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.5-xanmod1, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.25.3`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
+Done. I've dropped mkDefault.
