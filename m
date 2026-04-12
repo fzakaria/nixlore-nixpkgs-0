@@ -1,37 +1,15 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakoune: 2025.06.03 -> 2026.04.12
-Date: Sun, 12 Apr 2026 13:05:28 +0000
-Message-ID: <509259.patch.64e18cc08059@nixpkgs.nixlore.dev>
-In-Reply-To: <509259@nixpkgs.nixlore.dev>
-References: <509259@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.{openssh,nfs4,samba} failing: "Network is unreachable"
+Date: Sun, 12 Apr 2026 13:09:55 +0000
+Message-ID: <509254.c4231569507@nixpkgs.nixlore.dev>
+In-Reply-To: <509254@nixpkgs.nixlore.dev>
+References: <509254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509259/commits/64e18cc08059588ba555843de98e33ce51fa72ca
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509254#issuecomment-4231569507
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index edf2820fadda..925e2f8d398b 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kakoune-unwrapped";
--  version = "2025.06.03";
-+  version = "2026.04.12";
-   src = fetchFromGitHub {
-     repo = "kakoune";
-     owner = "mawww";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AJvh6NVFpbPsyzfeii/5muE+i4TwfxhwhDVgMLYOJCM=";
-+    hash = "sha256-m8q1+TooDREbQD848ciHxeHwMajmlmhAhCqGmdbThIU=";
-   };
- 
-   makeFlags = [
+Minimal tests passes with 355908755a54d1f0c7311284185fcc5b60fb5f68 and its parent. So,  355908755a54d1f0c7311284185fcc5b60fb5f68 isn't the trigger.
