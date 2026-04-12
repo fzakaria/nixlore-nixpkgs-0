@@ -1,29 +1,50 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.systemd-manager: 19 -> 20
-Date: Sun, 12 Apr 2026 14:06:41 +0000
-Message-ID: <509269.rc3069564661@nixpkgs.nixlore.dev>
-In-Reply-To: <509269.patch.eff8aa55f99b@nixpkgs.nixlore.dev>
-References: <509269@nixpkgs.nixlore.dev> <509269.patch.eff8aa55f99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.emv: refactored code
+Date: Sun, 12 Apr 2026 14:10:04 +0000
+Message-ID: <509273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509269#discussion_r3069564661
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509273
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/systemd-manager/default.nix b/pkgs/desktops/gnome/extensions/systemd-manager/default.nix
-> @@ -18,15 +18,15 @@ assert lib.elem allowPolkitPolicy [
-> [...]
->  stdenvNoCC.mkDerivation rec {
->    pname = "gnome-shell-extension-systemd-manager";
-> -  version = "19";
-> +  version = "20";
->  
->    # Upstream doesn't post new versions in extensions.gnome.org anymore, see also:
-> -  # https://github.com/hardpixel/systemd-manager/issues/19
-> +  # https://github.com/hardpixel/systemd-manager/issues/20
+Switched to Codeberg, because the Repository was officially moved to Codeberg: https://codeberg.org/russss/python-emv
+Switched to finalAttrs
+Switched to pythonRelaxDeps and pythonRemoveDeps
 
-```suggestion
-  # https://github.com/hardpixel/systemd-manager/issues/19
-```
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509273
+base-commit: 0b80b76b45f178d9e2eb12e1c761cbd262eb01f0
