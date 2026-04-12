@@ -1,15 +1,17 @@
-From: "nemith" <nemith@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cloudsmith-api: 2.0.22 -> 2.0.23
-Date: Mon, 06 Apr 2026 23:04:12 +0000
-Message-ID: <478492.closed.1775516652@nixpkgs.nixlore.dev>
-In-Reply-To: <478492@nixpkgs.nixlore.dev>
-References: <478492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
+Date: Sun, 12 Apr 2026 08:52:57 +0000
+Message-ID: <478448.r4094838932@nixpkgs.nixlore.dev>
+In-Reply-To: <478448@nixpkgs.nixlore.dev>
+References: <478448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478492
-X-GitHub-Login: nemith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#pullrequestreview-4094838932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
