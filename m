@@ -1,81 +1,86 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.httpx-curl-cffi: init at 0.1.5
-Date: Sun, 12 Apr 2026 14:13:32 +0000
-Message-ID: <509274.patch.d2ee58813770@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mealie: 3.12.0 -> 3.16.0
+Date: Sun, 12 Apr 2026 14:13:33 +0000
+Message-ID: <509274.patch.5ca7f3d9ee0f@nixpkgs.nixlore.dev>
 In-Reply-To: <509274@nixpkgs.nixlore.dev>
 References: <509274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509274/commits/d2ee588137705c5fa05e262c7dfb9549f1ab1862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509274/commits/5ca7f3d9ee0f7dc576bf4497f4cab4cfa06f6020
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/mealie-recipes/mealie/releases/tag/v3.16.0
 ---
- .../httpx-curl-cffi/default.nix               | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpx-curl-cffi/default.nix
+ pkgs/by-name/me/mealie/mealie-frontend.nix | 4 ++--
+ pkgs/by-name/me/mealie/package.nix         | 8 +++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpx-curl-cffi/default.nix b/pkgs/development/python-modules/httpx-curl-cffi/default.nix
-new file mode 100644
-index 000000000000..8420f97e8c99
---- /dev/null
-+++ b/pkgs/development/python-modules/httpx-curl-cffi/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pdm-backend,
-+  curl-cffi,
-+  httpx,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "httpx-curl-cffi";
-+  version = "0.1.5";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "httpx_curl_cffi";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-F37plo6doUJAcBeBbMP7CKsoGxNPdzqTWbakZQpsgfM=";
-+  };
-+
-+  build-system = [
-+    pdm-backend
-+  ];
-+
-+  dependencies = [
-+    curl-cffi
-+    httpx
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [
-+    "httpx_curl_cffi"
-+  ];
-+
-+  meta = {
-+    description = "Httpx transport for curl_cffi (python bindings for curl-impersonate";
-+    homepage = "https://pypi.org/project/httpx-curl-cffi";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ xanderio ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91208e3b4e53..770c5f723711 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7224,6 +7224,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+index 016541daa23f..b3359fb64271 100644
+--- a/pkgs/by-name/me/mealie/mealie-frontend.nix
++++ b/pkgs/by-name/me/mealie/mealie-frontend.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
  
-   httpx-auth = callPackage ../development/python-modules/httpx-auth { };
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/frontend/yarn.lock";
+-    hash = "sha256-aYgTdHrorLNBYVNwVyYSTfAqtvn1JB0FBAkoem0vNSU=";
++    hash = "sha256-F1dhdBHfT9N1Ejk7WLyz2BbKlTPfqqEDNi7ZTL3phWY=";
+   };
  
-+  httpx-curl-cffi = callPackage ../development/python-modules/httpx-curl-cffi { };
-+
-   httpx-ntlm = callPackage ../development/python-modules/httpx-ntlm { };
+   nativeBuildInputs = [
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+     runHook preBuild
  
-   httpx-oauth = callPackage ../development/python-modules/httpx-oauth { };
+     export NUXT_TELEMETRY_DISABLED=1
+-    yarn --offline generate --env production
++    yarn --offline generate
+     runHook postBuild
+   '';
+ 
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 8200c4b38e1e..765822f5dfa9 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -12,12 +12,12 @@
+ }:
+ 
+ let
+-  version = "3.12.0";
++  version = "3.16.0";
+   src = fetchFromGitHub {
+     owner = "mealie-recipes";
+     repo = "mealie";
+     tag = "v${version}";
+-    hash = "sha256-HjXEoLrjmf4ZfBm6/7f5SJzH7nHSKiMOOMRVrYW0vKY=";
++    hash = "sha256-DUwLCe221MQb6AEYNxNDWXoaEdf9q/dNklOXJncnnJ4=";
+   };
+ 
+   frontend = callPackage (import ./mealie-frontend.nix src version) { };
+@@ -54,6 +54,7 @@ pythonpkgs.buildPythonApplication rec {
+       freezegun
+       html2text
+       httpx
++      httpx-curl-cffi
+       ingredient-parser-nlp
+       isodate
+       itsdangerous
+@@ -83,6 +84,7 @@ pythonpkgs.buildPythonApplication rec {
+       typing-extensions
+       tzdata
+       uvicorn
++      yt-dlp
+     ]
+     ++ uvicorn.optional-dependencies.standard;
+ 
+@@ -90,7 +92,7 @@ pythonpkgs.buildPythonApplication rec {
+     rm -rf dev # Do not need dev scripts & code
+ 
+     substituteInPlace pyproject.toml \
+-     --replace-fail '"setuptools==82.0.0"' '"setuptools"'
++     --replace-fail '"setuptools==82.0.1"' '"setuptools"'
+ 
+     substituteInPlace mealie/__init__.py \
+       --replace-fail '__version__ = ' '__version__ = "v${version}" #'
