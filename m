@@ -1,176 +1,259 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/systemd: use types.record for systemd.units.<name>
-Date: Sun, 12 Apr 2026 07:41:58 +0000
-Message-ID: <509197.patch.94c8cb52a262@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixos/pam: use types.record for security.pam.services.<name>.rules
+Date: Sun, 12 Apr 2026 07:41:59 +0000
+Message-ID: <509197.patch.43f2d2df13b6@nixpkgs.nixlore.dev>
 In-Reply-To: <509197@nixpkgs.nixlore.dev>
 References: <509197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/94c8cb52a262f856ec59a16cdc1f5936bd72f387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/43f2d2df13b676ad1b538344524e74abccf807fe
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The low-level unit-file option (shared by systemd.units,
-systemd.user.units and boot.initrd.systemd.units) instantiates a full
-module fixpoint per unit just to fill in `name` and the rendered
-`unit` derivation. A minimal NixOS system already carries ~80 of these
-and every high-level .services/.timers entry adds one more.
+The per-rule submodule under
+security.pam.services.<name>.rules.<type>.<rule> is pure typed data
+(7 fields, one self-reference for args<-settings) and is instantiated
+~80 times for every PAM service. A minimal NixOS system already
+carries 23 PAM services, so the module fixpoint here runs ~1800 times
+and is the single largest submodule cost in a minimal evaluation.
 
-Replacing the element submodule with a flat types.record removes the
-per-instance module-system overhead while producing a byte-identical
-etc/systemd/system (system .drv hash unchanged).
+Replacing both the per-rule submodule and the 4-slot rules wrapper
+with types.record removes that fixpoint while producing bit-identical
+/etc/pam.d/* output (system / etc drv hashes unchanged,
+nixosTests.pam-file-contents passes).
 
-Minimal system: -96k thunks, -69k calls, -6MB heap.
-+400 synthetic units: -585k thunks, -417k calls, -36MB heap,
-~4.5% faster -A system instantiation.
+Minimal system (-A system, docs disabled):
+  nrThunks         6703169 -> 5525419  (-17.6%)
+  nrFunctionCalls  4455629 -> 3637411  (-18.4%)
+  gc.totalBytes      533MB -> 459MB    (-13.8%)
+  cpuTime (best/3)   4.34s -> 3.86s    (-11.0%)
+
+200 synthetic PAM services:
+  nrThunks        22728010 -> 8537060  (-62.4%)
+  cpuTime (best/3)  15.55s -> 5.62s    (-63.9%)
+
+The outer security.pam.services.<name> submodule is left as-is: it
+carries a mkRenamedOptionModule import (enableKwallet ->
+kwallet.enable) and ~15 nested option groups that types.record cannot
+express without dropping the rename alias and substantial churn, for
+only 23 remaining fixpoints.
+
+rules.<type>.<rule>.name loses readOnly (record has no such flag); the
+field is internal and the whole rules tree is visible=false /
+experimental.
 ---
- nixos/lib/systemd-types.nix | 118 +++++++++++++++++++++++++++++++++---
- 1 file changed, 109 insertions(+), 9 deletions(-)
+ nixos/modules/security/pam.nix | 187 +++++++++++++++++----------------
+ 1 file changed, 95 insertions(+), 92 deletions(-)
 
-diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
-index f156beebf359..b4735e3ac706 100644
---- a/nixos/lib/systemd-types.nix
-+++ b/nixos/lib/systemd-types.nix
-@@ -8,6 +8,7 @@ let
-   inherit (systemdUtils.lib)
-     automountConfig
-     makeUnit
-+    unitNameType
-     mountConfig
-     pathConfig
-     sliceConfig
-@@ -20,7 +21,6 @@ let
-     ;
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index d568b32a45a3..5324264be314 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -24,101 +24,103 @@ let
+     All other values are rendered as key-value pairs.
+   '';
  
-   inherit (systemdUtils.unitOptions)
--    concreteUnitOptions
-     stage1AutomountOptions
-     stage1CommonUnitOptions
-     stage1MountOptions
-@@ -116,16 +116,116 @@ in
- 
- {
-   units = attrsOf (
--    submodule (
--      { name, config, ... }:
--      {
--        options = concreteUnitOptions;
--        config = {
-+    lib.types.record {
-+      declarations = [ ./systemd-unit-options.nix ];
-+      description = "systemd unit";
-+      fields = {
-+
-+        enable = {
+-  mkRulesTypeOption =
+-    type:
+-    lib.mkOption {
+-      # These options are experimental and subject to breaking changes without notice.
+-      description = ''
+-        PAM `${type}` rules for this service.
++  pamRuleType = lib.types.record {
++    declarations = [ ./pam.nix ];
++    fields =
++      let
++        field = lib.id;
++      in
++      {
++        name = field {
++          type = lib.types.str;
++          description = ''
++            Name of this rule.
++          '';
++          internal = true;
++        };
++        enable = field {
 +          type = lib.types.bool;
 +          default = true;
 +          description = ''
-+            If set to false, this unit will be a symlink to
-+            /dev/null. This is primarily useful to prevent specific
-+            template instances
-+            (e.g. `serial-getty@ttyS0`) from being
-+            started. Note that `enable=true` does not
-+            make a unit start by default at boot; if you want that, see
-+            `wantedBy`.
++            Whether this rule is added to the PAM service config file.
 +          '';
 +        };
++        order = field {
++          type = lib.types.int;
++          description = ''
++            Order of this rule in the service file. Rules are arranged in ascending order of this value.
+ 
+-        Attribute keys are the name of each rule.
+-      '';
+-      type = lib.types.attrsOf (
+-        lib.types.submodule (
+-          { name, config, ... }:
+-          {
+-            options = {
+-              name = lib.mkOption {
+-                type = lib.types.str;
+-                description = ''
+-                  Name of this rule.
+-                '';
+-                internal = true;
+-                readOnly = true;
+-              };
+-              enable = lib.mkOption {
+-                type = lib.types.bool;
+-                default = true;
+-                description = ''
+-                  Whether this rule is added to the PAM service config file.
+-                '';
+-              };
+-              order = lib.mkOption {
+-                type = lib.types.int;
+-                description = ''
+-                  Order of this rule in the service file. Rules are arranged in ascending order of this value.
++            ::: {.warning}
++            The `order` values for the built-in rules are subject to change. If you assign a constant value to this option, a system update could silently reorder your rule. You could be locked out of your system, or your system could be left wide open. When using this option, set it to a relative offset from another rule's `order` value:
 +
-+        name = {
++            ```nix
++            {
++              security.pam.services.login.rules.auth.foo.order =
++                config.security.pam.services.login.rules.auth.unix.order + 10;
++            }
++            ```
++            :::
++          '';
++        };
++        control = field {
 +          type = lib.types.str;
 +          description = ''
-+            The name of this systemd unit, including its extension.
-+            This can be used to refer to this unit from other systemd units.
++            Indicates the behavior of the PAM-API should the module fail to succeed in its authentication task. See `control` in {manpage}`pam.conf(5)` for details.
 +          '';
 +        };
-+
-+        overrideStrategy = {
-+          type = lib.types.enum [
-+            "asDropinIfExists"
-+            "asDropin"
-+          ];
-+          default = "asDropinIfExists";
++        modulePath = field {
++          type = lib.types.str;
 +          description = ''
-+            Defines how unit configuration is provided for systemd:
-+
-+            `asDropinIfExists` creates a unit file when no unit file is provided by the package
-+            otherwise it creates a drop-in file named `overrides.conf`.
-+
-+            `asDropin` creates a drop-in file named `overrides.conf`.
-+            Mainly needed to define instances for systemd template units (e.g. `systemd-nspawn@mycontainer.service`).
-+
-+            See also {manpage}`systemd.unit(5)`.
++            Either the full filename of the PAM to be used by the application (it begins with a '/'), or a relative pathname from the default module location. See `module-path` in {manpage}`pam.conf(5)` for details.
 +          '';
 +        };
-+
-+        requiredBy = {
-+          type = lib.types.listOf unitNameType;
-+          default = [ ];
++        args = field {
++          type = lib.types.listOf lib.types.str;
 +          description = ''
-+            Units that require (i.e. depend on and need to go down with) this unit.
-+            As discussed in the `wantedBy` option description this also creates
-+            `.requires` symlinks automatically.
-+          '';
-+        };
-+
-+        upheldBy = {
-+          type = lib.types.listOf unitNameType;
-+          default = [ ];
-+          description = ''
-+            Keep this unit running as long as the listed units are running. This is a continuously
-+            enforced version of wantedBy.
-+          '';
-+        };
-+
-+        wantedBy = {
-+          type = lib.types.listOf unitNameType;
-+          default = [ ];
-+          description = ''
-+            Units that want (i.e. depend on) this unit. The default method for
-+            starting a unit by default at boot time is to set this option to
-+            `["multi-user.target"]` for system services. Likewise for user units
-+            (`systemd.user.<name>.*`) set it to `["default.target"]` to make a unit
-+            start by default when the user `<name>` logs on.
-+
-+            This option creates a `.wants` symlink in the given target that exists
-+            statelessly without the need for running `systemctl enable`.
-+            The `[Install]` section described in {manpage}`systemd.unit(5)` however is
-+            not supported because it is a stateful process that does not fit well
-+            into the NixOS design.
-+          '';
-+        };
-+
-+        aliases = {
-+          type = lib.types.listOf unitNameType;
-+          default = [ ];
-+          description = "Aliases of that unit.";
-+        };
-+
-+        text = {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "Text of this systemd unit.";
-+        };
-+
-+        unit = {
-+          type = lib.types.unspecified;
-+          internal = true;
-+          description = "The generated unit.";
-+        };
-+
-+      };
-+
-+      finalise =
-+        { name, self, ... }:
-+        {
-           name = mkDefault name;
--          unit = mkDefault (makeUnit name config);
-+          unit = mkDefault (makeUnit name self);
-         };
--      }
--    )
-+    }
-   );
++            Tokens that can be used to modify the specific behavior of the given PAM. Such arguments will be documented for each individual module. See `module-arguments` in {manpage}`pam.conf(5)` for details.
  
-   services = attrsOf (submodule [
+-                  ::: {.warning}
+-                  The `order` values for the built-in rules are subject to change. If you assign a constant value to this option, a system update could silently reorder your rule. You could be locked out of your system, or your system could be left wide open. When using this option, set it to a relative offset from another rule's `order` value:
++            Escaping rules for spaces and square brackets are automatically applied.
+ 
+-                  ```nix
+-                  {
+-                    security.pam.services.login.rules.auth.foo.order =
+-                      config.security.pam.services.login.rules.auth.unix.order + 10;
+-                  }
+-                  ```
+-                  :::
+-                '';
+-              };
+-              control = lib.mkOption {
+-                type = lib.types.str;
+-                description = ''
+-                  Indicates the behavior of the PAM-API should the module fail to succeed in its authentication task. See `control` in {manpage}`pam.conf(5)` for details.
+-                '';
+-              };
+-              modulePath = lib.mkOption {
+-                type = lib.types.str;
+-                description = ''
+-                  Either the full filename of the PAM to be used by the application (it begins with a '/'), or a relative pathname from the default module location. See `module-path` in {manpage}`pam.conf(5)` for details.
+-                '';
+-              };
+-              args = lib.mkOption {
+-                type = lib.types.listOf lib.types.str;
+-                description = ''
+-                  Tokens that can be used to modify the specific behavior of the given PAM. Such arguments will be documented for each individual module. See `module-arguments` in {manpage}`pam.conf(5)` for details.
++            {option}`settings` are automatically added as {option}`args`. It's recommended to use the {option}`settings` option whenever possible so that arguments can be overridden.
++          '';
++        };
++        settings = field {
++          type = moduleSettingsType;
++          default = { };
++          description = ''
++            Settings to add as `module-arguments`.
+ 
+-                  Escaping rules for spaces and square brackets are automatically applied.
++            ${moduleSettingsDescription}
++          '';
++        };
++      };
++    finalise =
++      { name, self, ... }:
++      {
++        inherit name;
++        # Formats an attrset of settings as args for use as `module-arguments`.
++        args = lib.concatLists (
++          lib.flip lib.mapAttrsToList self.settings (
++            name: value:
++            if lib.isBool value then
++              lib.optional value name
++            else
++              lib.optional (value != null) "${name}=${toString value}"
++          )
++        );
++      };
++  };
+ 
+-                  {option}`settings` are automatically added as {option}`args`. It's recommended to use the {option}`settings` option whenever possible so that arguments can be overridden.
+-                '';
+-              };
+-              settings = lib.mkOption {
+-                type = moduleSettingsType;
+-                default = { };
+-                description = ''
+-                  Settings to add as `module-arguments`.
+-
+-                  ${moduleSettingsDescription}
+-                '';
+-              };
+-            };
+-            config = {
+-              inherit name;
+-              # Formats an attrset of settings as args for use as `module-arguments`.
+-              args = lib.concatLists (
+-                lib.flip lib.mapAttrsToList config.settings (
+-                  name: value:
+-                  if lib.isBool value then
+-                    lib.optional value name
+-                  else
+-                    lib.optional (value != null) "${name}=${toString value}"
+-                )
+-              );
+-            };
+-          }
+-        )
+-      );
+-    };
++  mkRulesTypeField = type: {
++    # These options are experimental and subject to breaking changes without notice.
++    description = ''
++      PAM `${type}` rules for this service.
++
++      Attribute keys are the name of each rule.
++    '';
++    type = lib.types.attrsOf pamRuleType;
++    default = { };
++  };
+ 
+   package = config.security.pam.package;
+   parentConfig = config;
+@@ -167,8 +169,9 @@ let
+             You may freely use this option within `nixpkgs`, and future changes will account for those use sites.
+             :::
+           '';
+-          type = lib.types.submodule {
+-            options = lib.genAttrs [ "account" "auth" "password" "session" ] mkRulesTypeOption;
++          type = lib.types.record {
++            declarations = [ ./pam.nix ];
++            fields = lib.genAttrs [ "account" "auth" "password" "session" ] mkRulesTypeField;
+           };
+         };
+ 
