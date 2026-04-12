@@ -1,40 +1,49 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {dapl,dapl-native}: migrate to by-name
-Date: Sun, 12 Apr 2026 13:44:56 +0000
-Message-ID: <509148.c4231626579@nixpkgs.nixlore.dev>
-In-Reply-To: <509148@nixpkgs.nixlore.dev>
-References: <509148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linode-cli: removed deprecated terminaltables dependency
+Date: Sun, 12 Apr 2026 13:46:46 +0000
+Message-ID: <509267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509148#issuecomment-4231626579
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509267
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR removes the terminaltables dependency from linode-cli.
+It was removed upstream in: https://github.com/linode/linode-cli/pull/440
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 509148`
-Commit: [`31fec1be1001829f3f569110bbe6b12495da92d7`](https://github.com/NixOS/nixpkgs/commit/31fec1be1001829f3f569110bbe6b12495da92d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31fec1be1001829f3f569110bbe6b12495da92d7..pull/509148/head))
-Merge: [`cb52d0bb194c35160b3a02c7295f74f0114aada2`](https://github.com/NixOS/nixpkgs/commit/cb52d0bb194c35160b3a02c7295f74f0114aada2)
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24308052291
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/509267
+base-commit: 72fc0e361cda966856964b6178ebc2b68cb143ed
