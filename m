@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.4.10 -> 2.4.11
-Date: Sun, 12 Apr 2026 07:26:46 +0000
-Message-ID: <509193.c4230991718@nixpkgs.nixlore.dev>
-In-Reply-To: <509193@nixpkgs.nixlore.dev>
-References: <509193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.beets: 2.8.0 -> 2.9.0
+Date: Sun, 12 Apr 2026 07:27:32 +0000
+Message-ID: <509143.c4230992575@nixpkgs.nixlore.dev>
+In-Reply-To: <509143@nixpkgs.nixlore.dev>
+References: <509143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509193#issuecomment-4230991718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509143#issuecomment-4230992575
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrbbz wants to merge this PR.
+Will also wait a few days for:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wrbbz is a maintainer of all touched packages.
+- https://github.com/snejus/beetcamp/issues/94
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Upstream is usually responsive, as they are also the maintainers of beets itself.
