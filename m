@@ -1,62 +1,195 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmrender-resurrect: migrate to by-name
-Date: Sun, 12 Apr 2026 00:19:42 +0000
-Message-ID: <509137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmrender-resurrect: migrate to by-name
+Date: Sun, 12 Apr 2026 00:19:43 +0000
+Message-ID: <509137.patch.9d397fe1910c@nixpkgs.nixlore.dev>
+In-Reply-To: <509137@nixpkgs.nixlore.dev>
+References: <509137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509137/commits/9d397fe1910cf6f7e6cdc3b4f9f119c4403743f1
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors how the `gmrender-resurrect` package is defined and referenced in the Nixpkgs repository, improving maintainability and consistency with other packages. The most important changes are:
-
-**Package organization and naming:**
-
-* Renamed and moved the `gmrender-resurrect` package definition from `pkgs/tools/networking/gmrender-resurrect/default.nix` to `pkgs/by-name/gm/gmrender-resurrect/package.nix`, aligning with the by-name directory structure.
-
-**Dependency management:**
-
-* Updated the package definition to use the `gst_all_1` attribute set for GStreamer dependencies, making dependency management more consistent and reducing duplication.
-
-**Package reference cleanup:**
-
-* Removed the explicit `gmrender-resurrect` package definition from `pkgs/top-level/all-packages.nix`, as it is now handled through the by-name mechanism.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509137
-base-commit: 3d638b695ebe86b76302056364cab03ae5467b2c
+ .../by-name/gm/gmrender-resurrect/package.nix | 72 +++++++++++++++++++
+ .../networking/gmrender-resurrect/default.nix | 67 -----------------
+ pkgs/top-level/all-packages.nix               | 11 ---
+ 3 files changed, 72 insertions(+), 78 deletions(-)
+ create mode 100644 pkgs/by-name/gm/gmrender-resurrect/package.nix
+ delete mode 100644 pkgs/tools/networking/gmrender-resurrect/default.nix
+
+diff --git a/pkgs/by-name/gm/gmrender-resurrect/package.nix b/pkgs/by-name/gm/gmrender-resurrect/package.nix
+new file mode 100644
+index 000000000000..cff98c690b52
+--- /dev/null
++++ b/pkgs/by-name/gm/gmrender-resurrect/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  makeWrapper,
++  gst_all_1,
++  libupnp,
++}:
++
++let
++  version = "0.3.1";
++
++  inherit (gst_all_1)
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
++    gst-libav
++    ;
++
++  pluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
++    gst-libav
++  ];
++
++in
++stdenv.mkDerivation {
++  pname = "gmrender-resurrect";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "hzeller";
++    repo = "gmrender-resurrect";
++    rev = "v${version}";
++    sha256 = "sha256-e8X/Ab4E6FmPpbRx4y8UZbuPTFaq2hz4Ye8dbKTqGUc=";
++  };
++
++  buildInputs = [
++    gstreamer
++    libupnp
++  ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    makeWrapper
++  ];
++
++  postInstall = ''
++    for prog in "$out/bin/"*; do
++        wrapProgram "$prog" --suffix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pluginPath}"
++    done
++  '';
++
++  meta = {
++    description = "Resource efficient UPnP/DLNA renderer, optimal for Raspberry Pi, CuBox or a general MediaServer";
++    mainProgram = "gmediarender";
++    homepage = "https://github.com/hzeller/gmrender-resurrect";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      koral
++      hzeller
++    ];
++  };
++}
+diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
+deleted file mode 100644
+index b1416829eb39..000000000000
+--- a/pkgs/tools/networking/gmrender-resurrect/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  makeWrapper,
+-  gstreamer,
+-  gst-plugins-base,
+-  gst-plugins-good,
+-  gst-plugins-bad,
+-  gst-plugins-ugly,
+-  gst-libav,
+-  libupnp,
+-}:
+-
+-let
+-  version = "0.3.1";
+-
+-  pluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [
+-    gstreamer
+-    gst-plugins-base
+-    gst-plugins-good
+-    gst-plugins-bad
+-    gst-plugins-ugly
+-    gst-libav
+-  ];
+-in
+-stdenv.mkDerivation {
+-  pname = "gmrender-resurrect";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "hzeller";
+-    repo = "gmrender-resurrect";
+-    rev = "v${version}";
+-    sha256 = "sha256-e8X/Ab4E6FmPpbRx4y8UZbuPTFaq2hz4Ye8dbKTqGUc=";
+-  };
+-
+-  buildInputs = [
+-    gstreamer
+-    libupnp
+-  ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+-  postInstall = ''
+-    for prog in "$out/bin/"*; do
+-        wrapProgram "$prog" --suffix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pluginPath}"
+-    done
+-  '';
+-
+-  meta = {
+-    description = "Resource efficient UPnP/DLNA renderer, optimal for Raspberry Pi, CuBox or a general MediaServer";
+-    mainProgram = "gmediarender";
+-    homepage = "https://github.com/hzeller/gmrender-resurrect";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [
+-      koral
+-      hzeller
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b248a673f435..23738570f1df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2281,17 +2281,6 @@ with pkgs;
+ 
+   gitlab-workhorse = callPackage ../by-name/gi/gitlab/gitlab-workhorse { };
+ 
+-  gmrender-resurrect = callPackage ../tools/networking/gmrender-resurrect {
+-    inherit (gst_all_1)
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-plugins-bad
+-      gst-plugins-ugly
+-      gst-libav
+-      ;
+-  };
+-
+   gnome-panel-with-modules = callPackage ../by-name/gn/gnome-panel/wrapper.nix { };
+ 
+   dapl = callPackage ../development/interpreters/dzaima-apl {
