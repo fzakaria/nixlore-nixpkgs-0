@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/torrserver: init module
-Date: Sun, 12 Apr 2026 21:30:52 +0000
-Message-ID: <496739.rc3070198526@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 21:31:14 +0000
+Message-ID: <496739.rc3070198846@nixpkgs.nixlore.dev>
 In-Reply-To: <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
 References: <496739@nixpkgs.nixlore.dev> <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496739#discussion_r3070198526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496739#discussion_r3070198846
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/torrent/torrserver.nix b/nixos/modules/services/torrent/torrserver.nix
 > @@ -0,0 +1,188 @@
 > [...]
-> +      type = lib.types.nullOr lib.types.path;
-> +      default = null;
-> +      description = "SSL key path. Null generates self-signed key";
+> +      type = lib.types.path;
+> +      default = "/var/lib/torrserver";
+> +      description = "Working directory for TorrServer";
 > +    };
 > +
-> +    dataDir = lib.mkOption {
+> +    logPath = lib.mkOption {
 > +      type = lib.types.nullOr lib.types.path;
 > +      default = null;
 
 ```suggestion
-      default = "/var/lib/torrserver";
+      default = "/var/log/torrserver/";
 ```
