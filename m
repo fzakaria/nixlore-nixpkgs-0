@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/network-interfaces: remove network-setup"
-Date: Sun, 12 Apr 2026 21:07:23 +0000
-Message-ID: <509378.c4232748600@nixpkgs.nixlore.dev>
-In-Reply-To: <509378@nixpkgs.nixlore.dev>
-References: <509378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: enable treesitter tests
+Date: Sun, 12 Apr 2026 21:07:33 +0000
+Message-ID: <509368.r4095713801@nixpkgs.nixlore.dev>
+In-Reply-To: <509368@nixpkgs.nixlore.dev>
+References: <509368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509378#issuecomment-4232748600
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509368#pullrequestreview-4095713801
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt done
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
