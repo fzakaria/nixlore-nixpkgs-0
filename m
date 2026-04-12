@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kagglesdk: 0.1.16 -> 0.1.18
-Date: Sun, 12 Apr 2026 22:39:54 +0000
-Message-ID: <509405.patch.6296268b1450@nixpkgs.nixlore.dev>
-In-Reply-To: <509405@nixpkgs.nixlore.dev>
-References: <509405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdncheck: 1.2.30 -> 1.2.31
+Date: Sun, 12 Apr 2026 22:40:36 +0000
+Message-ID: <509399.c4232898485@nixpkgs.nixlore.dev>
+In-Reply-To: <509399@nixpkgs.nixlore.dev>
+References: <509399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509405/commits/6296268b145058df635ce2720702ab8b75332fb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509399#issuecomment-4232898485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kagglesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kagglesdk/default.nix b/pkgs/development/python-modules/kagglesdk/default.nix
-index 25a5ff60464e..ea5f0c18b3b0 100644
---- a/pkgs/development/python-modules/kagglesdk/default.nix
-+++ b/pkgs/development/python-modules/kagglesdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kagglesdk";
--  version = "0.1.16";
-+  version = "0.1.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kaggle";
-     repo = "kagglesdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MmgX9gQ8fQU8yE/2qpw1Kz/VslVix3qUhaGkRahSxns=";
-+    hash = "sha256-2WmYx4Q8Qx1ZdDzqeYwGsOPf0q1Cxtw9zM0iWK4z2xM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509399`
+Commit: `9992618b854b6bf13a60daf67d13bc9239f231f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cdncheck
