@@ -1,27 +1,41 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porxie: init at 0.1.0, nixos/porxie: init
-Date: Sun, 12 Apr 2026 16:51:19 +0000
-Message-ID: <509305.rc3069772987@nixpkgs.nixlore.dev>
-In-Reply-To: <509305.patch.612363033c4f@nixpkgs.nixlore.dev>
-References: <509305@nixpkgs.nixlore.dev> <509305.patch.612363033c4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.13 -> 2.8.0
+Date: Sun, 12 Apr 2026 16:53:09 +0000
+Message-ID: <509104.c4231965252@nixpkgs.nixlore.dev>
+In-Reply-To: <509104@nixpkgs.nixlore.dev>
+References: <509104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509305#discussion_r3069772987
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509104#issuecomment-4231965252
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/porxie.nix b/nixos/modules/services/networking/porxie.nix
-> @@ -0,0 +1,314 @@
-> [...]
-> +    assertions = [
-> +      {
-> +        assertion =
-> +          (cfg.settings.PORXIE_POLICY_REQUEST_HEADERS != null || cfg.settings.PORXIE_POLICY_FAIL_OPEN != null)
-> +          -> cfg.settings.PORXIE_POLICY_URL != null;
-> +        message = "services.porxie: PORXIE_POLICY_URL must be set when using any other policy options";
-> +      }
-> +    ];
+## `nixpkgs-review` result
 
-usually i'd say its up to upstream to handle these issues. but i suppose theres no harm in having it here
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509104`
+Commit: `66bf21f331468509623c444555742484395edf91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
