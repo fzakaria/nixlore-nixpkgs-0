@@ -1,58 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqmi: enable strictDeps
-Date: Sun, 12 Apr 2026 22:00:15 +0000
-Message-ID: <509396.patch.98d8c8567181@nixpkgs.nixlore.dev>
-In-Reply-To: <509396@nixpkgs.nixlore.dev>
-References: <509396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: 4.13.0 -> 4.13.9
+Date: Sun, 12 Apr 2026 22:00:36 +0000
+Message-ID: <509380.merged.1776031236@nixpkgs.nixlore.dev>
+In-Reply-To: <509380@nixpkgs.nixlore.dev>
+References: <509380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509396/commits/98d8c8567181f5a38badd6cac81b315fdeaad539
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509380
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libqmi/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
-index 9496dfd36be8..d0bd6bb1d99d 100644
---- a/pkgs/by-name/li/libqmi/package.nix
-+++ b/pkgs/by-name/li/libqmi/package.nix
-@@ -15,6 +15,7 @@
-   mesonEmulatorHook,
-   libgudev,
-   bash-completion,
-+  bashNonInteractive,
-   libmbim,
-   libqrtr-glib,
-   buildPackages,
-@@ -41,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
-   };
- 
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -62,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     bash-completion
-+    bashNonInteractive # otherwise $out/bin/qmi-network has impure #!/bin/sh shebang.
-     libmbim
-   ]
-   ++ lib.optionals withIntrospection [
-@@ -75,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libqrtr-glib
-   ];
- 
-+  strictDeps = true;
-+
-   mesonFlags = [
-     "-Dudevdir=${placeholder "out"}/lib/udev"
-     (lib.mesonBool "gtk_doc" withIntrospection)
+Merged into master as 725ea7469ad7e697b330f4e399aedf2b8182d85d.
