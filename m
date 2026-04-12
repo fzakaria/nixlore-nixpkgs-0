@@ -1,39 +1,21 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop: 3.4.1 -> 3.5.0
-Date: Sun, 12 Apr 2026 20:35:32 +0000
-Message-ID: <509369.patch.77e904964672@nixpkgs.nixlore.dev>
-In-Reply-To: <509369@nixpkgs.nixlore.dev>
-References: <509369@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tailscale: autoconnect/reauth seems to fail
+Date: Sun, 12 Apr 2026 20:37:46 +0000
+Message-ID: <509367.c4232701019@nixpkgs.nixlore.dev>
+In-Reply-To: <509367@nixpkgs.nixlore.dev>
+References: <509367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509369/commits/77e9049646721bc67ef47109fc1595d4f987daa1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509367#issuecomment-4232701019
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/htop-dev/htop/blob/3.5.0/ChangeLog
----
- pkgs/by-name/ht/htop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Yea so sounds like I at some point manually set --operator=jasper, adding that to extraUpFlags fixes it for me.
 
-diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-index 55a8c08f49be..8b0dcb321964 100644
---- a/pkgs/by-name/ht/htop/package.nix
-+++ b/pkgs/by-name/ht/htop/package.nix
-@@ -19,13 +19,13 @@ assert systemdSupport -> stdenv.hostPlatform.isLinux;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "htop" + lib.optionalString withVimKeys "-vim";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = "htop";
-     tag = finalAttrs.version;
--    hash = "sha256-fVqQwXbJus2IVE1Bzf3yJJpKK4qcZN/SCTX1XYkiHhU=";
-+    hash = "sha256-RVJH7osffP3vU74A3e2mjGBAB0ZPMBisBL8n2kDMB+Q=";
-   };
- 
-   patches = lib.optional withVimKeys (fetchpatch2 {
+Yep, `tailscale up` requires you to pass all of the same flags for any future invocations, unless you specify otherwise. So it appears you've fixed for your use-case of the nix service for now?
+
+> However according to this comment https://github.com/tailscale/tailscale/issues/12307#issuecomment-2142876698 it seems like using tailscale up to change settings is no longer recommended?
+
+Nice. I hadn't seen `tailscale set`. That definitely looks like a better UX for this kind of configuration and issues that come up with `tailscale up` if you are running commands manually and trying to configure. Although, the constraints with `tailscale up` seem sort of nice for keeping tailscale configuration up-to-date with nix configuration.
