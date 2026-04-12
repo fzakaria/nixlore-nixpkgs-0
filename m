@@ -1,17 +1,33 @@
-From: "leafblowersama" <leafblowersama@users.noreply.github.com>
+From: "yuzeguitarist" <yuzeguitarist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-jellyfin-exporter: init 1.4.0
-Date: Sun, 12 Apr 2026 11:48:15 +0000
-Message-ID: <505978.c4231438636@nixpkgs.nixlore.dev>
-In-Reply-To: <505978@nixpkgs.nixlore.dev>
-References: <505978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck-app: init at 1.4.5
+Date: Sun, 12 Apr 2026 13:17:32 +0000
+Message-ID: <505988.rc3069508310@nixpkgs.nixlore.dev>
+In-Reply-To: <505988.patch.52af425964c6@nixpkgs.nixlore.dev>
+References: <505988@nixpkgs.nixlore.dev> <505988.patch.52af425964c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505978#issuecomment-4231438636
-X-GitHub-Login: leafblowersama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505988#discussion_r3069508310
+X-GitHub-Login: yuzeguitarist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @leafblowersama usually the maintainer name matches the GitHub username, but I don't see any hard rules about this in the contributing guidelines. I just wanted to call it out as it may make tagging you on a GitHub issue marginally more difficult, since a user cannot simply look at the name in the `meta.maintainers` code. I say only marginally more difficult since the information is exposed by the package search or similar.
+> diff --git a/pkgs/by-name/de/deck-app/package.nix b/pkgs/by-name/de/deck-app/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Deck is a modern, native, privacy-first clipboard manager for macOS.";
+> +    homepage = "https://deckclip.app/";
+> +    changelog = "https://github.com/yuzeguitarist/Deck/releases/tag/v${finalAttrs.version}";
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    platforms = [ "aarch64-darwin" ];
 
-I didn't see any rules about it either, I hope that's not a blocking issue - My github is in the maintainers file anyway, so it should not be that problematic IMHO
+Really appreciate you taking the time to package this for nixpkgs!
+
+One small thing: Deck ships as a Universal Binary and supports both Apple Silicon and Intel Macs, so it might be worth updating line 43 to include `x86_64-darwin` as well:
+
+```nix
+platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+```
