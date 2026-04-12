@@ -1,106 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "implr" <implr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lr2oraja-endlessdream: init at 0.3.0
-Date: Thu, 23 Oct 2025 15:42:31 +0000
-Message-ID: <454874.c3437726393@nixpkgs.nixlore.dev>
-In-Reply-To: <454874@nixpkgs.nixlore.dev>
-References: <454874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ltfs: init at 2.4.9.1-10524
+Date: Sun, 12 Apr 2026 21:01:19 +0000
+Message-ID: <509379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454874#issuecomment-3437726393
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379
+X-GitHub-Login: implr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260412210119.3ic-00gPKbpQV341UxRncDDFdoXqi_vuAnEoDnHDqVU@z>
 
-## `nixpkgs-review` result
+We already have `hpe-ltfs`, but it's ancient. Adding the open upstream.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 454874`
-Commit: [`8e8ba93a06b7ae7b9e938a0f5723be1f9663b065`](https://github.com/NixOS/nixpkgs/commit/8e8ba93a06b7ae7b9e938a0f5723be1f9663b065) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e8ba93a06b7ae7b9e938a0f5723be1f9663b065..pull/454874/head))
-Merge: [`6dd36f3b8e113cc56bfef4fdf6b2e3acf18f2a7a`](https://github.com/NixOS/nixpkgs/commit/6dd36f3b8e113cc56bfef4fdf6b2e3acf18f2a7a)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18752607171
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lr2oraja-endlessdream
-- lr2oraja-endlessdream-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lr2oraja-endlessdream
-- lr2oraja-endlessdream-unwrapped
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- lr2oraja-endlessdream
-- lr2oraja-endlessdream-unwrapped
-
----
-
-Error logs: `x86_64-darwin`
-
-lr2oraja-endlessdream-unwrapped
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/psfix9w412g6qz6zca3k65iakgjdl361-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-/nix/build/nix-8537-946315790/tmp.IRFMSE9KtU /nix/build/nix-8537-946315790/source
-Traceback (most recent call last):
-  File &quot;/nix/store/q1zm9gjb8fc079al8v33rk8b39rh95k9-python3.13-ephemeral-port-reserve-1.1.4/bin/.ephemeral-port-reserve-wrapped&quot;, line 9, in &lt;module&gt;
-    sys.exit(main())
-             ~~~~^^
-  File &quot;/nix/store/q1zm9gjb8fc079al8v33rk8b39rh95k9-python3.13-ephemeral-port-reserve-1.1.4/lib/python3.13/site-packages/ephemeral_port_reserve.py&quot;, line 56, in main
-    port = reserve(*argv[1:])
-  File &quot;/nix/store/q1zm9gjb8fc079al8v33rk8b39rh95k9-python3.13-ephemeral-port-reserve-1.1.4/lib/python3.13/site-packages/ephemeral_port_reserve.py&quot;, line 33, in reserve
-    s.bind((ip, port))
-    ~~~~~~^^^^^^^^^^^^
-PermissionError: [Errno 1] Operation not permitted</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- lr2oraja-endlessdream
-- lr2oraja-endlessdream-unwrapped
-
----
-
-Error logs: `aarch64-darwin`
-
-lr2oraja-endlessdream-unwrapped
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/psfix9w412g6qz6zca3k65iakgjdl361-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-/nix/build/nix-5682-2775054398/tmp.K1qTqM16i2 /nix/build/nix-5682-2775054398/source
-Traceback (most recent call last):
-  File &quot;/nix/store/nvskfcsymyyqm431xkyn52aphsxrx3ds-python3.13-ephemeral-port-reserve-1.1.4/bin/.ephemeral-port-reserve-wrapped&quot;, line 9, in &lt;module&gt;
-    sys.exit(main())
-             ~~~~^^
-  File &quot;/nix/store/nvskfcsymyyqm431xkyn52aphsxrx3ds-python3.13-ephemeral-port-reserve-1.1.4/lib/python3.13/site-packages/ephemeral_port_reserve.py&quot;, line 56, in main
-    port = reserve(*argv[1:])
-  File &quot;/nix/store/nvskfcsymyyqm431xkyn52aphsxrx3ds-python3.13-ephemeral-port-reserve-1.1.4/lib/python3.13/site-packages/ephemeral_port_reserve.py&quot;, line 33, in reserve
-    s.bind((ip, port))
-    ~~~~~~^^^^^^^^^^^^
-PermissionError: [Errno 1] Operation not permitted</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/509379
+base-commit: f2ba17c8bf8623ff4ae966a98bf7e50bd2f6997d
