@@ -1,13 +1,13 @@
-From: "leafblowersama" <leafblowersama@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-jellyfin-exporter: init 1.4.0
-Date: Sun, 12 Apr 2026 17:06:11 +0000
-Message-ID: <505978.rc3069809055@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 18:36:18 +0000
+Message-ID: <505978.rc3069976410@nixpkgs.nixlore.dev>
 In-Reply-To: <505978.rc3068847187@nixpkgs.nixlore.dev>
 References: <505978@nixpkgs.nixlore.dev> <505978.rc3068847187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505978#discussion_r3069809055
-X-GitHub-Login: leafblowersama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505978#discussion_r3069976410
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  testpkg = buildGoModule (baseAttrs // { buildTestBinaries = true; });
 
-Uuuh-uh, and this does apparently generate a mass rebuild and CI does not like.
-
-Given that, I'd prefer to revert to my previous iteration really, and make that buildTestBinaries change in another PR, then patch this package def later. What do you think ?
+Oh yeah, that is definitely not the right approach then! My apologies, I seem to have led you down a bad path.
