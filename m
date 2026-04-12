@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-tpc: init 1.0.12
-Date: Sun, 12 Apr 2026 15:28:57 +0000
-Message-ID: <504341.merged.1776007737@nixpkgs.nixlore.dev>
-In-Reply-To: <504341@nixpkgs.nixlore.dev>
-References: <504341@nixpkgs.nixlore.dev>
+Subject: Re: Kestra Vulnerable to Stored Cross-Site Scripting via Flow YAML Fields
+Date: Sun, 12 Apr 2026 18:58:10 +0000
+Message-ID: <504067.c4232518723@nixpkgs.nixlore.dev>
+In-Reply-To: <504067@nixpkgs.nixlore.dev>
+References: <504067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504341
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504067#issuecomment-4232518723
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41ec6704fad06013dc88c0e4221bcd88a879ece8.
+We only package kastra-io/libs and not kestra-io/kestra, we are not impacted.
