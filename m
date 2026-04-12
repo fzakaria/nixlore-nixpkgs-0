@@ -1,43 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-rust-analyzer: 0-unstable-2026-04-01 -> 0-unstable-2026-04-09
-Date: Sun, 12 Apr 2026 13:20:51 +0000
-Message-ID: <509261.patch.ec7504335125@nixpkgs.nixlore.dev>
-In-Reply-To: <509261@nixpkgs.nixlore.dev>
-References: <509261@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.{openssh,nfs4,samba} failing: "Network is unreachable"
+Date: Sun, 12 Apr 2026 13:21:24 +0000
+Message-ID: <509254.c4231589333@nixpkgs.nixlore.dev>
+In-Reply-To: <509254@nixpkgs.nixlore.dev>
+References: <509254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509261/commits/ec7504335125e698b92caf660106508e52fac8ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509254#issuecomment-4231589333
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coc-rust-analyzer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Git bisect:
+```
+$ git bisect start
+$ git bisect good
+$ git bisect bad
+$ git bisect run nix-build -A nixosTests.openssh
+[...]
+b3054f010f9d31eaf040b8961a4780d183738222 is the first bad commit
+commit b3054f010f9d31eaf040b8961a4780d183738222
+Merge: 5e63c4495895 5620d245adf0
+Author: K900 <me@0upti.me>
+Date:   Wed Apr 8 05:08:43 2026 +0000
 
-diff --git a/pkgs/by-name/co/coc-rust-analyzer/package.nix b/pkgs/by-name/co/coc-rust-analyzer/package.nix
-index d704fcd754d8..38154824f603 100644
---- a/pkgs/by-name/co/coc-rust-analyzer/package.nix
-+++ b/pkgs/by-name/co/coc-rust-analyzer/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage {
-   pname = "coc-rust-analyzer";
--  version = "0-unstable-2026-04-01";
-+  version = "0-unstable-2026-04-09";
- 
-   src = fetchFromGitHub {
-     owner = "fannheyward";
-     repo = "coc-rust-analyzer";
--    rev = "569c6c56e815ae29ad7873b472ebb750c19d0d38";
--    hash = "sha256-4IZhCQl+iKChGaT0ghn5MnB+h6U5DJSa7YgPDoObiBg=";
-+    rev = "561aea31f1e263c8386ab7e09b7ffa95e64cd351";
-+    hash = "sha256-Ee/5nkPdQBXwt5jQOMN+2/nHRwk33HigeY/L0NpTLAY=";
-   };
- 
--  npmDepsHash = "sha256-B/EBAhwEEqLgGshK3Fw7nG7Mv9kk0v4ClLglLhooYBM=";
-+  npmDepsHash = "sha256-+3eXdiM0Nll7V6EnDXq88rBjRkPN6GLFASdJ3fMXbq4=";
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+    Enable systemd stage 1 by default (#435781)
+
+ .../manual/administration/boot-problems.section.md |  52 +++++++---
+ .../installing-from-other-distro.section.md        |   9 +-
+ nixos/doc/manual/redirects.json                    |   3 +
+ nixos/doc/manual/release-notes/rl-2605.section.md  |  10 ++
+ nixos/modules/config/users-groups.nix              |  10 ++
+ nixos/modules/services/system/dbus.nix             |  21 +++-
+ nixos/modules/system/boot/luksroot.nix             |   1 -
+ nixos/modules/system/boot/stage-1.nix              |   4 +
+ nixos/modules/system/boot/systemd/initrd.nix       |  88 ++++++++++-------
+ nixos/release-combined.nix                         |  20 ++++
+ nixos/tests/all-tests.nix                          |  22 +++--
+ nixos/tests/boot-stage1.nix                        |   5 +
+ nixos/tests/boot-stage2.nix                        |   3 +
+ nixos/tests/ec2.nix                                |  10 +-
+ nixos/tests/envfs.nix                              |   2 +-
+ nixos/tests/hibernate.nix                          |   2 +-
+ nixos/tests/initrd-luks-empty-passphrase.nix       |   8 +-
+ nixos/tests/initrd-network-openvpn/default.nix     |   2 +-
+ nixos/tests/initrd-network-ssh/default.nix         |   3 +
+ nixos/tests/initrd-network.nix                     |   3 +
+ nixos/tests/initrd-secrets-changing.nix            |  21 ++--
+ nixos/tests/initrd-secrets.nix                     |  15 +--
+ nixos/tests/installer-systemd-stage-1.nix          |  52 ----------
+ nixos/tests/installer.nix                          |  34 +++++--
+ nixos/tests/iscsi-multipath-root.nix               |   1 +
+ nixos/tests/iscsi-root.nix                         |   2 +
+ nixos/tests/luks.nix                               |   4 +
+ nixos/tests/non-default-filesystems.nix            | 108 +++++++++++----------
+ nixos/tests/predictable-interface-names.nix        |  26 ++---
+ nixos/tests/qemu-vm-external-disk-image.nix        |   2 +-
+ nixos/tests/swap-partition.nix                     |  47 ++++-----
+ nixos/tests/swap-random-encryption.nix             |  49 +++++-----
+ nixos/tests/systemd-shutdown.nix                   |   2 -
+ 33 files changed, 380 insertions(+), 261 deletions(-)
+ delete mode 100644 nixos/tests/installer-systemd-stage-1.nix
+bisect found first bad commit
+```
+https://github.com/NixOS/nixpkgs/pull/435781
