@@ -1,13 +1,13 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: add warning on no updated channels
-Date: Sun, 12 Apr 2026 16:33:40 +0000
-Message-ID: <508121.rc3069737420@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 16:46:08 +0000
+Message-ID: <508121.rc3069759572@nixpkgs.nixlore.dev>
 In-Reply-To: <508121.rc3069717597@nixpkgs.nixlore.dev>
 References: <508121@nixpkgs.nixlore.dev> <508121.rc3069717597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508121#discussion_r3069737420
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508121#discussion_r3069759572
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    if flake and (args.upgrade or args.upgrade_all):
 > +        logger.warning("upgrading channels does not upgrade your flake-based system!");
 
-Is the F in "Flake" intentionally capitalized here?
+Yes.
