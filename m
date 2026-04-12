@@ -1,27 +1,15 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spitbol: init at 4.0f
-Date: Sun, 12 Apr 2026 05:41:16 +0000
-Message-ID: <508853.rc3069026046@nixpkgs.nixlore.dev>
-In-Reply-To: <508853.rc3068208475@nixpkgs.nixlore.dev>
-References: <508853@nixpkgs.nixlore.dev> <508853.rc3068208475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] giff: init at 1.2.0
+Date: Sun, 12 Apr 2026 06:06:35 +0000
+Message-ID: <508644.c4230880913@nixpkgs.nixlore.dev>
+In-Reply-To: <508644@nixpkgs.nixlore.dev>
+References: <508644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508853#discussion_r3069026046
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508644#issuecomment-4230880913
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spitbol/package.nix b/pkgs/by-name/sp/spitbol/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    make BASEBOL=./bootsbl spitbol
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 sbl $out/bin/spitbol
-> +    install -Dm644 spitbol.1 $out/share/man/man1/spitbol.1
-
-Thanks, fixed
+If the package hasnt been added before, just squash all of them into a single commit.
