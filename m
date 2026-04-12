@@ -1,36 +1,20 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alt-tab-macos: 10.4.0 -> 10.11.0
-Date: Sun, 12 Apr 2026 18:36:24 +0000
-Message-ID: <509338.patch.8bf079b97841@nixpkgs.nixlore.dev>
-In-Reply-To: <509338@nixpkgs.nixlore.dev>
-References: <509338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radcli: fix hash
+Date: Sun, 12 Apr 2026 18:37:21 +0000
+Message-ID: <509108.r4095543892@nixpkgs.nixlore.dev>
+In-Reply-To: <509108@nixpkgs.nixlore.dev>
+References: <509108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509338/commits/8bf079b97841efde1baff697d6a7777cdd40575f
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509108#pullrequestreview-4095543892
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index b70c74a9f021..807ec4895027 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "10.4.0";
-+  version = "10.11.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-CbeQi50EbGP+GoXLN/M8iLJ65RI6awXjDoPzEB8Pb38=";
-+    hash = "sha256-LLEmcZEC0DaMdp9a5e1wF74oahGvHQpzpKDnbkPqNto=";
-   };
- 
-   sourceRoot = ".";
+- Upstream diff looks innocuous: https://github.com/radcli/radcli/compare/5075738f8f47864742103812d63974cea4ff2cfa...c16edf5a37315dc48210bc1accbffcf5aa462e4f
+- Output diff looks fine
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
