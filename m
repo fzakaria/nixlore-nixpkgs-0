@@ -1,41 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.md-toc: add atheris
-Date: Sun, 12 Apr 2026 23:01:51 +0000
-Message-ID: <509412.patch.d383aa090ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <509412@nixpkgs.nixlore.dev>
-References: <509412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.textual-image: 0.8.5 -> 0.11.0
+Date: Sun, 12 Apr 2026 23:05:29 +0000
+Message-ID: <509309.c4232937137@nixpkgs.nixlore.dev>
+In-Reply-To: <509309@nixpkgs.nixlore.dev>
+References: <509309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509412/commits/d383aa090ec8c0c38810d9afdb3317c78759ce4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509309#issuecomment-4232937137
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/md-toc/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/md-toc/default.nix b/pkgs/development/python-modules/md-toc/default.nix
-index d012fe6a39c8..38019df40883 100644
---- a/pkgs/development/python-modules/md-toc/default.nix
-+++ b/pkgs/development/python-modules/md-toc/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  atheris,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fpyutils,
-@@ -22,7 +23,10 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ fpyutils ];
-+  dependencies = [
-+    atheris
-+    fpyutils
-+  ];
- 
-   nativeCheckInputs = [
-     pyfakefs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509309`
+Commit: `0cc192e5c28b032ddc21c2572bf1d757a5787ce8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- jiratui
+- jiratui.dist
+- oterm
+- oterm.dist
+- python313Packages.textual-image
+- python313Packages.textual-image.dist
+- python314Packages.textual-image
+- python314Packages.textual-image.dist
