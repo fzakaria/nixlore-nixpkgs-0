@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/environment.pointerCursor: init module
-Date: Sat, 11 Apr 2026 22:20:24 +0000
-Message-ID: <496672.c4230281314@nixpkgs.nixlore.dev>
-In-Reply-To: <496672@nixpkgs.nixlore.dev>
-References: <496672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nim: huge refactor of packages
+Date: Sun, 12 Apr 2026 10:34:21 +0000
+Message-ID: <496960.c4231311730@nixpkgs.nixlore.dev>
+In-Reply-To: <496960@nixpkgs.nixlore.dev>
+References: <496960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496672#issuecomment-4230281314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4231311730
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6725
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2941
