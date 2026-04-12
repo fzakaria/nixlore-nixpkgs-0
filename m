@@ -1,112 +1,66 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] nixos/wrappers: use types.record for security.wrappers.<name>
-Date: Sun, 12 Apr 2026 07:41:56 +0000
-Message-ID: <509197.patch.93a1f24c8317@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos/firewall: use types.record for allowed{TCP,UDP}PortRanges
+Date: Sun, 12 Apr 2026 07:41:57 +0000
+Message-ID: <509197.patch.e0bc2213d52a@nixpkgs.nixlore.dev>
 In-Reply-To: <509197@nixpkgs.nixlore.dev>
 References: <509197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/93a1f24c8317157d7e3eccdc7052d4a307d6c9d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/e0bc2213d52a4d4bb35970c079d8dc1aa04c9151
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security.wrappers entries are flat 9-field records whose only piece of
-submodule logic is `program = name` as a default. A handful of these
-exist on every NixOS system and they sit on the hot path of toplevel
-evaluation (assertions, suid-sgid-wrappers script, system.checks).
-
-Replacing the submodule with types.record removes the per-instance
-module-system overhead (~1300 thunks / ~900 calls per wrapper) while
-preserving the docs and the name-derived default via finalise.
+The previous `attrsOf port` accepted arbitrary keys, which both wastes
+the attrsOf merge machinery and silently allowed typos such as
+`{ form = 80; to = 90; }`. A two-field record is the natural fit,
+gives better error messages, and renders the from/to fields in the
+manual.
 ---
- nixos/modules/security/wrappers/default.nix | 35 ++++++++++++---------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+ nixos/modules/services/networking/firewall.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index 20177350a740..98cd0fed0777 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -50,34 +50,34 @@ let
-     in
-     lib.types.strMatching mode // { description = "file mode string"; };
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 95308c2a9cfc..2d3bdbe00e67 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -8,6 +8,20 @@ let
  
--  wrapperType = lib.types.submodule (
--    { name, config, ... }:
--    {
--      options.enable = lib.mkOption {
-+  wrapperType = lib.types.record {
-+    declarations = [ ./default.nix ];
+   cfg = config.networking.firewall;
+ 
++  portRange = lib.types.record {
++    declarations = [ ./firewall.nix ];
 +    fields = {
-+      enable = {
-         type = lib.types.bool;
-         default = true;
-         description = "Whether to enable the wrapper.";
-       };
--      options.source = lib.mkOption {
-+      source = {
-         type = lib.types.path;
-         description = "The absolute path to the program to be wrapped.";
-       };
--      options.program = lib.mkOption {
-+      program = {
-         type = with lib.types; nullOr str;
--        default = name;
-+        defaultText = lib.literalExpression "‹name›";
-         description = ''
-           The name of the wrapper program. Defaults to the attribute name.
-         '';
-       };
--      options.owner = lib.mkOption {
-+      owner = {
-         type = lib.types.str;
-         description = "The owner of the wrapper program.";
-       };
--      options.group = lib.mkOption {
-+      group = {
-         type = lib.types.str;
-         description = "The group of the wrapper program.";
-       };
--      options.permissions = lib.mkOption {
-+      permissions = {
-         type = fileModeType;
-         default = "u+rx,g+x,o+x";
-         example = "a+rx";
-@@ -86,7 +86,7 @@ let
-           symbolic or numeric file mode understood by {command}`chmod`.
-         '';
-       };
--      options.capabilities = lib.mkOption {
-+      capabilities = {
-         type = lib.types.commas;
-         default = "";
-         description = ''
-@@ -106,18 +106,23 @@ let
-           :::
-         '';
-       };
--      options.setuid = lib.mkOption {
-+      setuid = {
-         type = lib.types.bool;
-         default = false;
-         description = "Whether to add the setuid bit the wrapper program.";
-       };
--      options.setgid = lib.mkOption {
-+      setgid = {
-         type = lib.types.bool;
-         default = false;
-         description = "Whether to add the setgid bit the wrapper program.";
-       };
--    }
--  );
-+    };
-+    finalise =
-+      { name, ... }:
-+      {
-+        program = lib.mkOptionDefault name;
++      from = {
++        type = lib.types.port;
++        description = "The start of the port range, inclusive.";
 +      };
++      to = {
++        type = lib.types.port;
++        description = "The end of the port range, inclusive.";
++      };
++    };
 +  };
++
+   canonicalizePortList = ports: lib.unique (builtins.sort builtins.lessThan ports);
  
-   ###### Activation script for the setcap wrappers
-   mkSetcapProgram =
+   commonOptions = {
+@@ -26,7 +40,7 @@ let
+     };
+ 
+     allowedTCPPortRanges = lib.mkOption {
+-      type = lib.types.listOf (lib.types.attrsOf lib.types.port);
++      type = lib.types.listOf portRange;
+       default = [ ];
+       example = [
+         {
+@@ -51,7 +65,7 @@ let
+     };
+ 
+     allowedUDPPortRanges = lib.mkOption {
+-      type = lib.types.listOf (lib.types.attrsOf lib.types.port);
++      type = lib.types.listOf portRange;
+       default = [ ];
+       example = [
+         {
