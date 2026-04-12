@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.synthetic-home: init at 5.0.2, python3Packages.home-assistant-datasets: init at 0.3.0
-Date: Sun, 12 Apr 2026 23:43:24 +0000
-Message-ID: <509407.merged.1776037404@nixpkgs.nixlore.dev>
-In-Reply-To: <509407@nixpkgs.nixlore.dev>
-References: <509407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
+Date: Sun, 12 Apr 2026 23:51:19 +0000
+Message-ID: <509346.c4233011586@nixpkgs.nixlore.dev>
+In-Reply-To: <509346@nixpkgs.nixlore.dev>
+References: <509346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#issuecomment-4233011586
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eb3c802539f72fe7538cb049c65ae2cb27a45e6.
+@l0b0 @fugidev @supermarin pinging you all since you've previously worked on trying to package linkding for Nix. This PR is working end to end so hopefully we can finally get this into nixpkgs 🏄‍♀️
