@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Sun, 12 Apr 2026 01:10:32 +0000
-Message-ID: <444137.c4230494433@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 08:53:01 +0000
+Message-ID: <444137.c4231153889@nixpkgs.nixlore.dev>
 In-Reply-To: <444137@nixpkgs.nixlore.dev>
 References: <444137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#issuecomment-4230494433
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#issuecomment-4231153889
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realise that this PR existed. Apologies for overstepping. I added the package because that's all that _I_ needed but the module is a nice touch.
+No problem, I mean it didn't really move forward here.
