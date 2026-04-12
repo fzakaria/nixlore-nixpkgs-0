@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomore403: 1.3.0 -> 1.4.0
-Date: Sun, 12 Apr 2026 16:04:46 +0000
-Message-ID: <509264.r4095234636@nixpkgs.nixlore.dev>
-In-Reply-To: <509264@nixpkgs.nixlore.dev>
-References: <509264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrio-plus: 0.27.7 -> 0.28.1
+Date: Sun, 12 Apr 2026 16:04:59 +0000
+Message-ID: <509295.c4231878425@nixpkgs.nixlore.dev>
+In-Reply-To: <509295@nixpkgs.nixlore.dev>
+References: <509295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509264#pullrequestreview-4095234636
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509295#issuecomment-4231878425
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We also need to bump `tpsecore`, I've been having trouble since they dropped `wasm-pack`.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Eventually it would be good to build from submodule probably.
