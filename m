@@ -1,15 +1,15 @@
-From: "Compile-Time" <Compile-Time@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: 3.1.0 -> 3.1.1
-Date: Sun, 12 Apr 2026 19:04:15 +0000
-Message-ID: <509189.c4232529557@nixpkgs.nixlore.dev>
-In-Reply-To: <509189@nixpkgs.nixlore.dev>
-References: <509189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.NetCIDRLite: 0.22 -> 0.23
+Date: Sun, 12 Apr 2026 19:07:20 +0000
+Message-ID: <509312.merged.1776020840@nixpkgs.nixlore.dev>
+In-Reply-To: <509312@nixpkgs.nixlore.dev>
+References: <509312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509189#issuecomment-4232529557
-X-GitHub-Login: Compile-Time
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509312
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 0eb8bd7c91b6961be8f56ebc07059bc5b26d5b0e.
