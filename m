@@ -1,15 +1,15 @@
-From: "aljazerzen" <aljazerzen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bencher-cli: init at 0.5.6; Fixes #390884
-Date: Thu, 09 Apr 2026 07:32:45 +0000
-Message-ID: <455920.c4212375475@nixpkgs.nixlore.dev>
-In-Reply-To: <455920@nixpkgs.nixlore.dev>
-References: <455920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_quick-webapps_1.0.2_=E2=86=92_2.0.1?=
+Date: Sun, 12 Apr 2026 00:50:42 +0000
+Message-ID: <455678.closed.1775955042@nixpkgs.nixlore.dev>
+In-Reply-To: <455678@nixpkgs.nixlore.dev>
+References: <455678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455920#issuecomment-4212375475
-X-GitHub-Login: aljazerzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455678
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michaelvanstraten What's the status of this? Can I help?
+Closed as not planned.
