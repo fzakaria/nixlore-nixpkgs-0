@@ -1,50 +1,41 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] systemd: simplify and lose ballast
-Date: Sun, 12 Apr 2026 17:38:22 +0000
-Message-ID: <509324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] systemd: remove unused inputs
+Date: Sun, 12 Apr 2026 17:38:23 +0000
+Message-ID: <509324.patch.4d636a2c3e0d@nixpkgs.nixlore.dev>
+In-Reply-To: <509324@nixpkgs.nixlore.dev>
+References: <509324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509324/commits/4d636a2c3e0daaf506aac307f979fe4b12313e88
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review commit-by-commit.
-
-Each commit explains why this certain thing was removed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509324
-base-commit: 675ce3712d99a6d7ee3fd9bf36515ba517220439
+ pkgs/os-specific/linux/systemd/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 4291432ebffc..019234beb9a9 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -5,7 +5,6 @@
+   pkgsCross,
+   testers,
+   fetchFromGitHub,
+-  fetchzip,
+   buildPackages,
+   makeBinaryWrapper,
+   ninja,
+@@ -14,10 +13,8 @@
+   pkg-config,
+   coreutils,
+   gperf,
+-  getent,
+   glibcLocales,
+   autoPatchelfHook,
+-  fetchpatch,
+ 
+   # glib is only used during tests (test-bus-gvariant, test-bus-marshal)
+   glib,
