@@ -1,110 +1,112 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/tmpfiles: use types.record for systemd.tmpfiles.settings
-Date: Sun, 12 Apr 2026 07:41:55 +0000
-Message-ID: <509197.patch.2dbb89f8527f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/wrappers: use types.record for security.wrappers.<name>
+Date: Sun, 12 Apr 2026 07:41:56 +0000
+Message-ID: <509197.patch.93a1f24c8317@nixpkgs.nixlore.dev>
 In-Reply-To: <509197@nixpkgs.nixlore.dev>
 References: <509197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/2dbb89f8527f4e9448461357846fd4df469309a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/93a1f24c8317157d7e3eccdc7052d4a307d6c9d0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The innermost per-rule attrset is a flat 6-field bag of strings that
-is instantiated once per (config-name, path, tmpfiles-type) triple.
-On a system that defines a few hundred tmpfiles rules the submodule
-machinery (option allocation, type-merging, _module.args, freeform
-handling) dominates the cost of evaluating these rules even though
-none of its features are used here.
+security.wrappers entries are flat 9-field records whose only piece of
+submodule logic is `program = name` as a default. A handful of these
+exist on every NixOS system and they sit on the hot path of toplevel
+evaluation (assertions, suid-sgid-wrappers script, system.checks).
 
-Switching to types.record drops ~1100 thunks / ~800 calls per rule
-while keeping the option docs and the `type = name` default via
-finalise.
+Replacing the submodule with types.record removes the per-instance
+module-system overhead (~1300 thunks / ~900 calls per wrapper) while
+preserving the docs and the name-derived default via finalise.
 ---
- .../modules/system/boot/systemd/tmpfiles.nix  | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ nixos/modules/security/wrappers/default.nix | 35 ++++++++++++---------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index 12eca48f945d..495478605014 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -47,12 +47,11 @@ let
-     type = attrsWith' "config-name" (
-       attrsWith' "path" (
-         attrsWith' "tmpfiles-type" (
--          types.submodule (
--            { name, config, ... }:
--            {
--              options.type = mkOption {
-+          types.record {
-+            declarations = [ ./tmpfiles.nix ];
-+            fields = {
-+              type = {
-                 type = types.str;
--                default = name;
-                 defaultText = "‹tmpfiles-type›";
-                 example = "d";
-                 description = ''
-@@ -66,7 +65,7 @@ let
-                   {manpage}`tmpfiles.d(5)`
-                 '';
-               };
--              options.mode = mkOption {
-+              mode = {
-                 type = types.str;
-                 default = "-";
-                 example = "0755";
-@@ -74,7 +73,7 @@ let
-                   The file access mode to use when creating this file or directory.
-                 '';
-               };
--              options.user = mkOption {
-+              user = {
-                 type = types.str;
-                 default = "-";
-                 example = "root";
-@@ -87,7 +86,7 @@ let
-                   invokes systemd-tmpfiles is used.
-                 '';
-               };
--              options.group = mkOption {
-+              group = {
-                 type = types.str;
-                 default = "-";
-                 example = "root";
-@@ -100,7 +99,7 @@ let
-                   invokes systemd-tmpfiles is used.
-                 '';
-               };
--              options.age = mkOption {
-+              age = {
-                 type = types.str;
-                 default = "-";
-                 example = "10d";
-@@ -113,7 +112,7 @@ let
-                   If set to `"-"` no automatic clean-up is done.
-                 '';
-               };
--              options.argument = mkOption {
-+              argument = {
-                 type = types.str;
-                 default = "";
-                 example = "";
-@@ -125,8 +124,13 @@ let
-                   {manpage}`tmpfiles.d(5)`
-                 '';
-               };
--            }
--          )
-+            };
-+            finalise =
-+              { name, ... }:
-+              {
-+                type = lib.mkOptionDefault name;
-+              };
-+          }
-         )
-       )
-     );
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 20177350a740..98cd0fed0777 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -50,34 +50,34 @@ let
+     in
+     lib.types.strMatching mode // { description = "file mode string"; };
+ 
+-  wrapperType = lib.types.submodule (
+-    { name, config, ... }:
+-    {
+-      options.enable = lib.mkOption {
++  wrapperType = lib.types.record {
++    declarations = [ ./default.nix ];
++    fields = {
++      enable = {
+         type = lib.types.bool;
+         default = true;
+         description = "Whether to enable the wrapper.";
+       };
+-      options.source = lib.mkOption {
++      source = {
+         type = lib.types.path;
+         description = "The absolute path to the program to be wrapped.";
+       };
+-      options.program = lib.mkOption {
++      program = {
+         type = with lib.types; nullOr str;
+-        default = name;
++        defaultText = lib.literalExpression "‹name›";
+         description = ''
+           The name of the wrapper program. Defaults to the attribute name.
+         '';
+       };
+-      options.owner = lib.mkOption {
++      owner = {
+         type = lib.types.str;
+         description = "The owner of the wrapper program.";
+       };
+-      options.group = lib.mkOption {
++      group = {
+         type = lib.types.str;
+         description = "The group of the wrapper program.";
+       };
+-      options.permissions = lib.mkOption {
++      permissions = {
+         type = fileModeType;
+         default = "u+rx,g+x,o+x";
+         example = "a+rx";
+@@ -86,7 +86,7 @@ let
+           symbolic or numeric file mode understood by {command}`chmod`.
+         '';
+       };
+-      options.capabilities = lib.mkOption {
++      capabilities = {
+         type = lib.types.commas;
+         default = "";
+         description = ''
+@@ -106,18 +106,23 @@ let
+           :::
+         '';
+       };
+-      options.setuid = lib.mkOption {
++      setuid = {
+         type = lib.types.bool;
+         default = false;
+         description = "Whether to add the setuid bit the wrapper program.";
+       };
+-      options.setgid = lib.mkOption {
++      setgid = {
+         type = lib.types.bool;
+         default = false;
+         description = "Whether to add the setgid bit the wrapper program.";
+       };
+-    }
+-  );
++    };
++    finalise =
++      { name, ... }:
++      {
++        program = lib.mkOptionDefault name;
++      };
++  };
+ 
+   ###### Activation script for the setcap wrappers
+   mkSetcapProgram =
