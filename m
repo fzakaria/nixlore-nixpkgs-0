@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pce: 0-unstable-2025-06-22 -> 0-unstable-2026-04-11
-Date: Sun, 12 Apr 2026 15:26:46 +0000
-Message-ID: <509288.patch.d73789314a32@nixpkgs.nixlore.dev>
-In-Reply-To: <509288@nixpkgs.nixlore.dev>
-References: <509288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.connect-box3: init at 0.2.1
+Date: Sun, 12 Apr 2026 15:32:58 +0000
+Message-ID: <509263.c4231823524@nixpkgs.nixlore.dev>
+In-Reply-To: <509263@nixpkgs.nixlore.dev>
+References: <509263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509288/commits/d73789314a326c3ef4788f443e22a22d345bd510
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509263#issuecomment-4231823524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-pce.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce.nix
-index bac547cb0458..be90baaa2af6 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-pce.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-pce.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce";
--  version = "0-unstable-2025-06-22";
-+  version = "0-unstable-2026-04-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-libretro";
--    rev = "9a301c0773c53702a882bbaa42ee9cbc6d523787";
--    hash = "sha256-RS5omi6LthQy8fFfouSEpYtaeD7QDlRENm0YuqHzUc0=";
-+    rev = "ae99235c2139c176c1a8d0fde2957bf701d3cab0";
-+    hash = "sha256-3bxKLWivTpCmAPYqu5r7AuwvREXRCndq6JQ4hgd18YU=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509263`
+Commit: `899f25559211671aa5db13b4cd1dd47ea4a58e1e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- connect-box (python313Packages.connect-box3)
+- connect-box.dist (python313Packages.connect-box3.dist)
+- python314Packages.connect-box3
+- python314Packages.connect-box3.dist
