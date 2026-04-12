@@ -1,48 +1,40 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.22-unstable-2026-04-09
-Date: Sun, 12 Apr 2026 21:14:00 +0000
-Message-ID: <509381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsodium: 1.0.21-unstable-2026-02-11 -> 1.0.22-unstable-2026-04-09
+Date: Sun, 12 Apr 2026 21:14:01 +0000
+Message-ID: <509381.patch.8f68ae99df23@nixpkgs.nixlore.dev>
+In-Reply-To: <509381@nixpkgs.nixlore.dev>
+References: <509381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509381/commits/8f68ae99df23469d9cf3402daba23cbfc8c2294d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jedisct1/libsodium/releases/tag/1.0.22-RELEASE
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509381
-base-commit: 6a2ccc11a5076ed95f6d0d7dcdfbdf3d100f3a7b
+ pkgs/by-name/li/libsodium/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsodium/package.nix b/pkgs/by-name/li/libsodium/package.nix
+index ca3294286cfb..7046a0a7d80d 100644
+--- a/pkgs/by-name/li/libsodium/package.nix
++++ b/pkgs/by-name/li/libsodium/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsodium";
+-  version = "1.0.21-unstable-2026-03-29";
++  version = "1.0.22-unstable-2026-04-09";
+ 
+   src = fetchFromGitHub {
+     owner = "jedisct1";
+     repo = "libsodium";
+-    rev = "d1d0bedbac5b415711a92bb4b881cea73f318c93";
+-    hash = "sha256-AL41r5N80rUJYu852qdisTwMbaOQ1vAdB/2j82kGqT0=";
++    rev = "77e1ce5d6dee871c49ef211222ba18ef0c486bda";
++    hash = "sha256-k8u7iNqvjLA0PptbneDyE8zCtutJlV2LirrRb41tmBY=";
+   };
+ 
+   outputs = [
