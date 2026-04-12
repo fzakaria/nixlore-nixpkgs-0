@@ -1,18 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
-Date: Sun, 12 Apr 2026 04:45:38 +0000
-Message-ID: <500850.c4230773393@nixpkgs.nixlore.dev>
-In-Reply-To: <500850@nixpkgs.nixlore.dev>
-References: <500850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gource: 0.55 -> 0.56
+Date: Sun, 12 Apr 2026 09:20:25 +0000
+Message-ID: <500980.c4231197909@nixpkgs.nixlore.dev>
+In-Reply-To: <500980@nixpkgs.nixlore.dev>
+References: <500980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#issuecomment-4230773393
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500980#issuecomment-4231197909
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, previous issues are solved now:
-- clang module cache is moved to a temporary location (until https://github.com/NixOS/nixpkgs/pull/508307 is merged to fix it globally)
-- frameworks are linked in correctly
-- the -mac build is still enabled with new ibtool/actool combo
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2940
