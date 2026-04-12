@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copier: 9.14.1 -> 9.14.3
-Date: Sun, 12 Apr 2026 22:30:15 +0000
-Message-ID: <509404.patch.ac4b29b9f4f0@nixpkgs.nixlore.dev>
-In-Reply-To: <509404@nixpkgs.nixlore.dev>
-References: <509404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyais: 2.20.1 -> 3.0.0
+Date: Sun, 12 Apr 2026 22:37:53 +0000
+Message-ID: <509392.c4232894618@nixpkgs.nixlore.dev>
+In-Reply-To: <509392@nixpkgs.nixlore.dev>
+References: <509392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509404/commits/ac4b29b9f4f0f85b50e5132c66edbf96810346c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509392#issuecomment-4232894618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/copier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
-index d847937a3af8..7087383d8e06 100644
---- a/pkgs/development/python-modules/copier/default.nix
-+++ b/pkgs/development/python-modules/copier/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "copier";
--  version = "9.14.1";
-+  version = "9.14.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm $out/tests/demo/doc/ma*ana.txt
-     '';
--    hash = "sha256-9+GV+y6vgzsEkqIX3lJXJdwFrBxcKbTO1H6LtykIRac=";
-+    hash = "sha256-wRYqpdMsxm2AHaLpdhsdkC6oDZP2a3VXJx/pNNrQieM=";
-   };
- 
-   env.POETRY_DYNAMIC_VERSIONING_BYPASS = version;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509392`
+Commit: `21a5241014422146d8bd6bda0be49336eddaa120`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyais
+- python313Packages.pyais.dist
+- python314Packages.pyais
+- python314Packages.pyais.dist
