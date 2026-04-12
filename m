@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llguidance: 1.7.0 -> 1.7.2
-Date: Sun, 12 Apr 2026 20:33:58 +0000
-Message-ID: <509257.r4095684365@nixpkgs.nixlore.dev>
-In-Reply-To: <509257@nixpkgs.nixlore.dev>
-References: <509257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.7.13 -> 2.8.0
+Date: Sun, 12 Apr 2026 20:35:23 +0000
+Message-ID: <509104.c4232697136@nixpkgs.nixlore.dev>
+In-Reply-To: <509104@nixpkgs.nixlore.dev>
+References: <509104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509257#pullrequestreview-4095684365
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509104#issuecomment-4232697136
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Looks like electron was bumped. Updated PR.
