@@ -1,66 +1,51 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.61.1 -> 0.61.2
-Date: Sun, 12 Apr 2026 18:28:15 +0000
-Message-ID: <509336.patch.9589ac660e97@nixpkgs.nixlore.dev>
-In-Reply-To: <509336@nixpkgs.nixlore.dev>
-References: <509336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfr: build from source
+Date: Sun, 12 Apr 2026 18:29:36 +0000
+Message-ID: <509333.c4232366281@nixpkgs.nixlore.dev>
+In-Reply-To: <509333@nixpkgs.nixlore.dev>
+References: <509333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509336/commits/9589ac660e97e82e974433e1d4c65868931a5bde
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509333#issuecomment-4232366281
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/navidrome/navidrome/releases/tag/v0.61.2
----
- pkgs/by-name/na/navidrome/package.nix | 24 +++++-------------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index c8267ea640d0..242bd807785c 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -20,37 +20,23 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "navidrome";
--  version = "0.61.1";
-+  version = "0.61.2";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BRMJCBQl38AqsCI2UYQ9X36U57pg9uuiHsx8sHpVBKE=";
-+    hash = "sha256-epSgGiDdfNRUaQtWoOd4ADKtF7Ptt3p9UOqsWBzZg7I=";
-   };
- 
--  patches = [
--    # https://github.com/navidrome/navidrome/pull/5276 (waiting on release)
--    (fetchpatch {
--      name = "regenerate-package-lock-json";
--      url = "https://github.com/navidrome/navidrome/compare/v0.61.1...33a05ef662760fd9feb0a3ae43c7fe149eda610b.patch";
--      hash = "sha256-IQ0wJ7vsSaLjBZS/fKIApNM8UV8oj6L2taCQIPhHvwg=";
--    })
--  ];
--
--  vendorHash = "sha256-iVXJPP41rIpC6Tu1P/jWcePYCQ2Z9lEoTOrDLN26kTU=";
-+  vendorHash = "sha256-RmmZudmWBxiw+c9g8KFEX+ALFD0xP/SBsYc6b6RWWO8=";
- 
-   npmRoot = "ui";
- 
-   npmDeps = fetchNpmDeps {
--    inherit (finalAttrs) src patches;
--    # Remove after https://github.com/navidrome/navidrome/pull/5276 is released
--    # patches are applied after we run npmDeps without inheriting patches here
--    # so we have to get out of the sourceRoot to apply it then get back in to it
--    prePatch = "cd ..";
--    postPatch = "cd ui";
-+    inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/ui";
--    hash = "sha256-iXey2XmDwsTR1/bIrBLzm6uvVGzPgQFcDLUtNy8robI=";
-+    hash = "sha256-7hy2vLCEicKzjORpJZ0mrRS8PT3GsJ8DWdvj/7SrB70=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509333`
+Commit: [`eba8933af19842d856886273dcecc4bc50927185`](https://github.com/NixOS/nixpkgs/commit/eba8933af19842d856886273dcecc4bc50927185) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eba8933af19842d856886273dcecc4bc50927185..pull/509333/head))
+Merge: [`5cb97a7430e3fbecd8d82a9305ff78e826e76c25`](https://github.com/NixOS/nixpkgs/commit/5cb97a7430e3fbecd8d82a9305ff78e826e76c25)
+
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/24313332680
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfr
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cfr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cfr
