@@ -1,41 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] drbd: enable strictDeps
-Date: Sun, 12 Apr 2026 19:54:40 +0000
-Message-ID: <509355.patch.66e2ed3fa5e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] drbd: use finalAttrs
+Date: Sun, 12 Apr 2026 19:54:41 +0000
+Message-ID: <509355.patch.4a94259658a1@nixpkgs.nixlore.dev>
 In-Reply-To: <509355@nixpkgs.nixlore.dev>
 References: <509355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509355/commits/66e2ed3fa5e3dd25e94434a023cd7993ea314b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509355/commits/4a94259658a18abc31f6e44db9f388fc1c9cc895
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/drbd/utils.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/drbd/utils.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/drbd/utils.nix b/pkgs/os-specific/linux/drbd/utils.nix
-index 7d16146e4244..e547c659afb8 100644
+index e547c659afb8..623ffe0fa5f8 100644
 --- a/pkgs/os-specific/linux/drbd/utils.nix
 +++ b/pkgs/os-specific/linux/drbd/utils.nix
-@@ -42,14 +42,16 @@ stdenv.mkDerivation rec {
-     keyutils
-     udevCheckHook
-     gettext
-+    perl
-+    perlPackages.Po4a
-   ];
+@@ -25,12 +25,12 @@
+   ocf-resource-agents,
+ }:
  
-   buildInputs = [
--    perl
--    perlPackages.Po4a
-     gettext
-   ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "drbd";
+   version = "9.33.0";
  
-+  strictDeps = true;
-+
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-     "--sbindir=${placeholder "out"}/bin"
+   src = fetchurl {
+-    url = "https://pkg.linbit.com/downloads/drbd/utils/${pname}-utils-${version}.tar.gz";
++    url = "https://pkg.linbit.com/downloads/drbd/utils/drbd-utils-${finalAttrs.version}.tar.gz";
+     hash = "sha256-Ij/gfQtkbpkbM7qepBRo+aZvkDVi59p2bdD8a06jPbk=";
+   };
+ 
+@@ -133,4 +133,4 @@ stdenv.mkDerivation rec {
+       mirroring the content of block devices (hard disks, partitions, logical volumes etc.) between hosts.
+     '';
+   };
+-}
++})
