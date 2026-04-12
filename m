@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Sun, 12 Apr 2026 14:25:31 +0000
-Message-ID: <506150.rc3069586753@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 14:31:33 +0000
+Message-ID: <506150.rc3069593757@nixpkgs.nixlore.dev>
 In-Reply-To: <506150.rc3069494328@nixpkgs.nixlore.dev>
 References: <506150@nixpkgs.nixlore.dev> <506150.rc3069494328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3069586753
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3069593757
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  # see `wrapInFHSEnv` for override nuances
 > +  fhsEnvFlag ? true,
 
-IMO this is less clear, the previous name was fine.
+I rather agree with you. Let's see if I even need to expose a function that is now called `wrapInFHSEnv` instead of this flag (action words suit functions better). If not, I'll roll back easily
