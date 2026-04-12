@@ -1,15 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
-Date: Sun, 12 Apr 2026 13:37:06 +0000
-Message-ID: <498612.reopened.1776001026@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 15:47:59 +0000
+Message-ID: <498612.r4095220053@nixpkgs.nixlore.dev>
 In-Reply-To: <498612@nixpkgs.nixlore.dev>
 References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#pullrequestreview-4095220053
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
