@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "VasiliyS" <VasiliyS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/containers: localAddress blocks gateway configuration (no internet in container)
-Date: Sun, 12 Apr 2026 13:39:28 +0000
-Message-ID: <509247.c4231618283@nixpkgs.nixlore.dev>
-In-Reply-To: <509247@nixpkgs.nixlore.dev>
-References: <509247@nixpkgs.nixlore.dev>
+Subject: Re: antigravity: depends on broken glibc-nolibgcc on aarch64-darwin
+Date: Sun, 12 Apr 2026 13:39:35 +0000
+Message-ID: <509096.c4231618470@nixpkgs.nixlore.dev>
+In-Reply-To: <509096@nixpkgs.nixlore.dev>
+References: <509096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509247#issuecomment-4231618283
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509096#issuecomment-4231618470
+X-GitHub-Login: VasiliyS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/509254#issuecomment-4231589333 for bisection of the VM test failures to https://github.com/NixOS/nixpkgs/commit/b3054f010f9d31eaf040b8961a4780d183738222 ( https://github.com/NixOS/nixpkgs/pull/435781 ).
-
-I'm not sure if this triggers the issues in this issue, but it's very similar looking.
+#507400 has indeed broken the process of building `VSCode`, commenting it out allows `darwin-rebuild` to finish without errors.
