@@ -1,48 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.nix_2_34: 2.34.5 -> 2.34.6
-Date: Sun, 12 Apr 2026 10:57:16 +0000
-Message-ID: <509233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.nix_2_34: 2.34.5 -> 2.34.6
+Date: Sun, 12 Apr 2026 10:57:17 +0000
+Message-ID: <509233.patch.33fa3264c65b@nixpkgs.nixlore.dev>
+In-Reply-To: <509233@nixpkgs.nixlore.dev>
+References: <509233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509233/commits/33fa3264c65b583c9f4f1d9e3d7c5b81b77bda05
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/NixOS/nix/compare/2.34.5...2.34.6
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509233
-base-commit: b651d3b2cd55eafcf4e6ef904c6d12254cfdfec1
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 477dee901c3d..78cbbd8541bf 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -197,14 +197,14 @@ lib.makeExtensible (
+ 
+       nixComponents_2_34 =
+         (nixDependencies.callPackage ./modular/packages.nix rec {
+-          version = "2.34.5";
++          version = "2.34.6";
+           inherit teams;
+           otherSplices = generateSplicesForNixComponents "nixComponents_2_34";
+           src = fetchFromGitHub {
+             owner = "NixOS";
+             repo = "nix";
+             tag = version;
+-            hash = "sha256-/S2bnz+TbRFGmNyR31Hfa70uFvJoMM9wYDjpyEw8I+U=";
++            hash = "sha256-kHMyhuzhLtH3f+wAcNvAL62ct2kmwZOp2B54SHkMMo0=";
+           };
+         }).appendPatches
+           patches_common;
