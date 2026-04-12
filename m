@@ -1,157 +1,90 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.optiland: init at 0.6.0
-Date: Sun, 12 Apr 2026 07:48:27 +0000
-Message-ID: <509199.patch.65f8b591a3b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] optiland: init at 0.6.0
+Date: Sun, 12 Apr 2026 07:48:28 +0000
+Message-ID: <509199.patch.da65b761cc70@nixpkgs.nixlore.dev>
 In-Reply-To: <509199@nixpkgs.nixlore.dev>
 References: <509199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199/commits/65f8b591a3b8dfd0c5cefd721512bb11a7fd1394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199/commits/da65b761cc70374e77bf5a398e6ef3232ca3186d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/optiland/default.nix       | 118 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 120 insertions(+)
- create mode 100644 pkgs/development/python-modules/optiland/default.nix
+ pkgs/by-name/op/optiland/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/op/optiland/package.nix
 
-diff --git a/pkgs/development/python-modules/optiland/default.nix b/pkgs/development/python-modules/optiland/default.nix
+diff --git a/pkgs/by-name/op/optiland/package.nix b/pkgs/by-name/op/optiland/package.nix
 new file mode 100644
-index 000000000000..23a917c6a098
+index 000000000000..e8ca54081124
 --- /dev/null
-+++ b/pkgs/development/python-modules/optiland/default.nix
-@@ -0,0 +1,118 @@
++++ b/pkgs/by-name/op/optiland/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  matplotlib,
-+  numba,
-+  numpy,
-+  pandas,
-+  pyyaml,
-+  requests,
-+  scipy,
-+  seaborn,
-+  tabulate,
-+  typing-extensions,
-+  vtk,
-+
-+  # tests
-+  pytestCheckHook,
-+
-+  # optional-dependencies
-+  pyside6,
-+  qtconsole,
-+  torch,
++  stdenvNoCC,
++  python3Packages,
++  qt6,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "optiland";
-+  version = "0.6.0";
-+  pyproject = true;
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "optiland-python-env";
++  # Inheriting src too, to hint nix-update
++  inherit (python3Packages.optiland) version src;
++  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "HarrisonKramer";
-+    repo = "optiland";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-s+EFsfj+3VIgpqhBv8f6IblyxfxXHWnO/i1lO3bEke4=";
-+  };
-+
-+  patches = [
-+    # wayland is not supported, see:
-+    # https://github.com/optiland/optiland/issues/556
-+    (fetchpatch {
-+      url = "https://github.com/optiland/optiland/commit/9644df6e06bd24c5a3a7cf36c8df9dd83050bccc.patch";
-+      hash = "sha256-a74Z7rp3ji3+9lM8Q/RttMIzwlRBki1N2Y0YtBiVaEA=";
-+    })
-+    # A fixup for the above, see:
-+    #
-+    # - https://github.com/optiland/optiland/pull/564#discussion_r3106831922
-+    # - https://github.com/optiland/optiland/pull/568
-+    (fetchpatch {
-+      url = "https://github.com/optiland/optiland/commit/652922bce5e1854f1d067e292422d95dee129a46.patch";
-+      hash = "sha256-9O+DNbqBDDSAaRkwCy3o76lwy5MJ7WHQqzfcN1fcmnE=";
-+    })
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++  ];
++  buildInputs = [
++    qt6.qtbase
 +  ];
 +
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    matplotlib
-+    numba
-+    numpy
-+    pandas
-+    pyyaml
-+    requests
-+    scipy
-+    seaborn
-+    tabulate
-+    typing-extensions
-+    vtk
-+  ];
++  dontUnpack = true;
++  dontConfigure = true;
 +
 +  passthru = {
-+    optional-dependencies = {
-+      gui = [
-+        pyside6
-+        qtconsole
-+      ];
-+      torch = [
-+        torch
-+      ];
-+    };
++    pythonPaths = python3Packages.requiredPythonModules (
++      [
++        python3Packages.optiland
++        python3Packages.python
++      ]
++      ++ python3Packages.optiland.passthru.optional-dependencies.gui
++      ++ python3Packages.optiland.passthru.optional-dependencies.torch
++    );
++    pythonPath =
++      lib.makeSearchPathOutput "out" python3Packages.python.sitePackages
++        finalAttrs.finalPackage.passthru.pythonPaths;
++    makeWrapperArgs = [
++      # leaving here room for potential additional arguments
++    ];
 +  };
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  # No need for optional-dependencies.gui, as the relevant tests requiring the
-+  # gui dependencies are disabled below.
-+  ++ finalAttrs.finalPackage.passthru.optional-dependencies.torch;
++  # Modelded after `python.buildEnv`'s postBuild, but we don't link paths at
++  # all, only create $out/bin/optiland (and potentially more) executable(s).
++  buildPhase = ''
++    mkdir -p $out/bin
++    cd ${python3Packages.optiland}/bin
++    for prg in *; do
++      if [ -f "$prg" ] && [ -x "$prg" ]; then
++        makeWrapper "${python3Packages.optiland}/bin/$prg" "$out/bin/$prg" \
++          --set NIX_PYTHONPREFIX "$out" \
++          --set NIX_PYTHONEXECUTABLE "${placeholder "out"}/bin/${python3Packages.python.executable}" \
++          --set NIX_PYTHONPATH ${finalAttrs.finalPackage.passthru.pythonPath} \
++          --set PYTHONNOUSERSITE "true" \
++          ${lib.concatStringsSep " " finalAttrs.finalPackage.passthru.makeWrapperArgs}
++      fi
++    done
++  '';
 +
-+  disabledTestPaths = [
-+    # From some reason, importing pyside6 during tests causes a core dump of the
-+    # python interpreter, so we disable all GUI tests.
-+    "tests/gui/"
-+  ];
++  dontInstall = true;
 +
-+  pythonImportsCheck = [
-+    "optiland"
-+  ];
-+
-+  meta = {
-+    description = "Comprehensive optical design, optimization, and analysis in Python, including GPU-accelerated and differentiable ray tracing via PyTorch";
-+    homepage = "https://github.com/HarrisonKramer/optiland";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+    # Intentionally not setting optiland meta.mainProgram, as it is not
-+    # functional without additional qt6 and python libraries available. See
-+    # pkgs/by-name/op/optiland/package.nix for a derivation with a working GUI.
++  meta = python3Packages.optiland.meta // {
++    description = python3Packages.optiland.meta.description + "; The GUI";
++    mainProgram = "optiland";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8bd533f81366..35d5e54d3b26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11851,6 +11851,8 @@ self: super: with self; {
- 
-   optax = callPackage ../development/python-modules/optax { };
- 
-+  optiland = callPackage ../development/python-modules/optiland { };
-+
-   optimistix = callPackage ../development/python-modules/optimistix { };
- 
-   optimum = callPackage ../development/python-modules/optimum { };
