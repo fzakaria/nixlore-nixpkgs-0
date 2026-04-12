@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mobi: exclude standard-imghdr to fix build
-Date: Sun, 12 Apr 2026 22:22:26 +0000
-Message-ID: <509388.merged.1776032546@nixpkgs.nixlore.dev>
-In-Reply-To: <509388@nixpkgs.nixlore.dev>
-References: <509388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcg: init at 4.0.2
+Date: Sun, 12 Apr 2026 22:25:24 +0000
+Message-ID: <509402.c4232873198@nixpkgs.nixlore.dev>
+In-Reply-To: <509402@nixpkgs.nixlore.dev>
+References: <509402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509388
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509402#issuecomment-4232873198
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb41d1ba281fa950f048864ba975c509c9c2406a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509402`
+Commit: `54915146b08dfb1f4c2608a15012bc46b4561daf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcg
