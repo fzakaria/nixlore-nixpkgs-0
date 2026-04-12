@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: 3.1.0 -> 3.1.1
-Date: Sun, 12 Apr 2026 19:26:39 +0000
-Message-ID: <509189.c4232570692@nixpkgs.nixlore.dev>
-In-Reply-To: <509189@nixpkgs.nixlore.dev>
-References: <509189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdformat: init at 0.2.0
+Date: Sun, 12 Apr 2026 19:27:00 +0000
+Message-ID: <509234.rc3070056349@nixpkgs.nixlore.dev>
+In-Reply-To: <509234.rc3070046572@nixpkgs.nixlore.dev>
+References: <509234@nixpkgs.nixlore.dev> <509234.rc3070046572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509189#issuecomment-4232570692
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509234#discussion_r3070056349
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Compile-Time wants to merge this PR.
+> diff --git a/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff b/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff
+> @@ -0,0 +1,39 @@
+> [...]
+> + {
+> + 	int res = EINVAL; // By default assume the given path is not a suitable device.
+> +-	char cmd[64] = "/usr/bin/lsblk -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+> +-	strncpy(&cmd[43], path, sizeof(cmd) - 43);
+> ++	const char cmdPrefix[] = LSBLK_PATH " -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+> ++	char cmd[sizeof(cmdPrefix) + PATH_MAX];
+> ++	memcpy(cmd, cmdPrefix, sizeof(cmdPrefix) - 1);
+> ++	strncpy(&cmd[sizeof(cmdPrefix) - 1], path, sizeof(cmd) - sizeof(cmdPrefix));
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Compile-Time is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Compile-Time is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I wonder if there is no better way to deal with it.
+Something like a "search in PATH" like the Bash shell does, but for C++.
