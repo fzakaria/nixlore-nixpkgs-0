@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] weechat-unwrapped: 4.8.2 -> 4.9.0
-Date: Sun, 12 Apr 2026 11:49:09 +0000
-Message-ID: <509246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-unwrapped: 4.8.2 -> 4.9.0
+Date: Sun, 12 Apr 2026 11:49:10 +0000
+Message-ID: <509246.patch.e2edbd867f0e@nixpkgs.nixlore.dev>
+In-Reply-To: <509246@nixpkgs.nixlore.dev>
+References: <509246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509246/commits/e2edbd867f0ee07b6b3026868118d0a418a22624
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507277.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/weechat/weechat/releases/tag/v4.9.0
+(cherry picked from commit d5992a89c67870c8843bf4898b11b5587c2b6a6b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509246
-base-commit: ed887aa7c16ba3118a793b64744de73c23368b9d
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 4bc22c876f2d..0ad9bcdafde9 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.8.2";
++  version = "4.9.0";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-fi9hnU3NKNnYaGR2NYGhtFNJn43QZSr4Y7VARaiWTWw=";
++    hash = "sha256-fLubJ/JafS8djEJqCPjmJe77wdPlm793WSVET3I5S28=";
+   };
+ 
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
