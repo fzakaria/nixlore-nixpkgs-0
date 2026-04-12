@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ukmm: 0.15.0 -> 0.17.0
-Date: Sun, 12 Apr 2026 15:35:27 +0000
-Message-ID: <509290.patch.a4c8ee22d570@nixpkgs.nixlore.dev>
-In-Reply-To: <509290@nixpkgs.nixlore.dev>
-References: <509290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverpod_cli: 3.4.5 -> 3.4.6
+Date: Sun, 12 Apr 2026 15:35:48 +0000
+Message-ID: <509277.c4231828450@nixpkgs.nixlore.dev>
+In-Reply-To: <509277@nixpkgs.nixlore.dev>
+References: <509277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509290/commits/a4c8ee22d570d7c56075799ef2ff652374a04aab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509277#issuecomment-4231828450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uk/ukmm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@KristijanZic wants to merge this PR.
 
-diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
-index 7bfc0796afef..3be31bfcedad 100644
---- a/pkgs/by-name/uk/ukmm/package.nix
-+++ b/pkgs/by-name/uk/ukmm/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ukmm";
--  version = "0.15.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "NiceneNerd";
-     repo = "ukmm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NZN+T2N+N+oxrjBRvVbRWbB2KY5im9SN7gPHzfvovl8=";
-+    hash = "sha256-nCyaPEa5wYRii9ehFwsLw390AcbjlrdKdGqxKhuk7CQ=";
-   };
- 
--  cargoHash = "sha256-eDYCF+bYh0T/SSrQKjCqZvSd28CSxvGkpHgmBCHLoig=";
-+  cargoHash = "sha256-BzgFzEKsVCvNHaBv0fKgt3lGgDxwi560AkIrk4pSWHA=";
- 
-   nativeBuildInputs = [
-     cmake
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
