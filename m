@@ -1,46 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gdb: enable strictDeps, add versionCheckHook
-Date: Sun, 12 Apr 2026 15:00:43 +0000
-Message-ID: <509286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gdb: enable strictDeps
+Date: Sun, 12 Apr 2026 15:00:44 +0000
+Message-ID: <509286.patch.8985b80c45ce@nixpkgs.nixlore.dev>
+In-Reply-To: <509286@nixpkgs.nixlore.dev>
+References: <509286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509286/commits/8985b80c45ce3c2126965eb969467cad1e4408e0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509286
-base-commit: 76d4390f3c61366869b41d072172b082069f945d
+ pkgs/by-name/gd/gdb/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index 3bc18a548c1d..057a4544676f 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -13,6 +13,7 @@
+   buildPackages,
+ 
+   # Run time
++  bashNonInteractive,
+   readline,
+   expat,
+   libipt,
+@@ -108,9 +109,11 @@ stdenv.mkDerivation (finalAttrs: {
+     texinfo
+     perl
+     setupDebugInfoDirs
+-  ];
++  ]
++  ++ optional pythonSupport python3;
+ 
+   buildInputs = [
++    bashNonInteractive # for shebangs of gcore, gdb-add-index, gstack
+     ncurses
+     readline
+     expat
+@@ -125,7 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optional withTui ncurses
+   ++ optional withMpfr mpfr
+   ++ optional withGmp gmp
+-  ++ optional pythonSupport python3
+   ++ optional withGuile guile
+   ++ optional enableDebuginfod (elfutils.override { enableDebuginfod = true; })
+   ++ optional stdenv.hostPlatform.isDarwin libiconv;
+@@ -134,6 +136,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
++  strictDeps = true;
++
+   enableParallelBuilding = true;
+ 
+   # darwin build fails with format hardening since v7.12
