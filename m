@@ -1,97 +1,109 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.synthetic-home: init at 5.0.2
-Date: Sun, 12 Apr 2026 22:46:54 +0000
-Message-ID: <509407.patch.bcc3b7065c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.home-assistant-datasets: init at 0.3.0
+Date: Sun, 12 Apr 2026 22:46:55 +0000
+Message-ID: <509407.patch.a84374b17038@nixpkgs.nixlore.dev>
 In-Reply-To: <509407@nixpkgs.nixlore.dev>
 References: <509407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509407/commits/bcc3b7065c1ca1a275a498363f5857e7bdf81f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509407/commits/a84374b17038bd8e1ceb8c79140e0c54efbd5030
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for managing synthetic home device registry
+Collection of datasets for evaluating AI Models in the context of
+Home Assistant
 
-https://github.com/allenporter/synthetic-home
+https://github.com/allenporter/home-assistant-datasets
 ---
- .../python-modules/synthetic-home/default.nix | 55 +++++++++++++++++++
+ .../home-assistant-datasets/default.nix       | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/synthetic-home/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/home-assistant-datasets/default.nix
 
-diff --git a/pkgs/development/python-modules/synthetic-home/default.nix b/pkgs/development/python-modules/synthetic-home/default.nix
+diff --git a/pkgs/development/python-modules/home-assistant-datasets/default.nix b/pkgs/development/python-modules/home-assistant-datasets/default.nix
 new file mode 100644
-index 000000000000..6c974e90bdd7
+index 000000000000..256262b4fc22
 --- /dev/null
-+++ b/pkgs/development/python-modules/synthetic-home/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/home-assistant-datasets/default.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  google-generativeai,
++  hass-client,
++  jinja2,
 +  mashumaro,
-+  pytest-asyncio,
++  openai,
++  pyrate-limiter,
 +  pytestCheckHook,
 +  python-slugify,
 +  pyyaml,
++  setuptools-scm,
 +  setuptools,
++  synthetic-home,
 +  syrupy,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "synthetic-home";
-+  version = "5.0.2";
++  pname = "home-assistant-datasets";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "allenporter";
-+    repo = "synthetic-home";
++    repo = "home-assistant-datasets";
 +    tag = finalAttrs.version;
-+    hash = "sha256-u5suLTK7Cdp6IKVxnmiw8p+xQiXV5nfc6QUvpqCyxTk=";
++    hash = "sha256-csvjbPtsl7/olJAFmiLES9GH7wAZHxOADTpqbcQbM3s=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [
-+    aiohttp
++    google-generativeai
++    hass-client
 +    mashumaro
++    openai
++    pyrate-limiter
++    pyyaml
++    synthetic-home
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytest-asyncio
++    jinja2
 +    pytestCheckHook
 +    python-slugify
-+    pyyaml
 +    syrupy
 +  ];
 +
-+  pythonImportsCheck = [ "synthetic_home" ];
++  pythonImportsCheck = [ "home_assistant_datasets" ];
 +
-+  preCheck = ''
-+    export PATH="$PATH:$out/bin";
-+  '';
++  # Tests want to import Home Assistant as a module
++  doCheck = false;
 +
 +  meta = {
-+    description = "Library for managing synthetic home device registry";
-+    homepage = "https://github.com/allenporter/synthetic-home";
-+    changelog = "https://github.com/allenporter/synthetic-home/releases/tag/${finalAttrs.src.tag}";
++    description = "Collection of datasets for evaluating AI Models in the context of Home Assistant";
++    homepage = "https://github.com/allenporter/home-assistant-datasets";
++    changelog = "https://github.com/allenporter/home-assistant-datasets/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91208e3b4e53..fe3d43516de8 100644
+index fe3d43516de8..de8db39d0d0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18904,6 +18904,8 @@ self: super: with self; {
+@@ -7106,6 +7106,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/home-assistant-chip-wheels { }
+   );
  
-   synology-srm = callPackage ../development/python-modules/synology-srm { };
- 
-+  synthetic-home = callPackage ../development/python-modules/synthetic-home { };
++  home-assistant-datasets = callPackage ../development/python-modules/home-assistant-datasets { };
 +
-   syrupy = callPackage ../development/python-modules/syrupy { };
+   home-connect-async = callPackage ../development/python-modules/home-connect-async { };
  
-   syslog-rfc5424-formatter = callPackage ../development/python-modules/syslog-rfc5424-formatter { };
+   homeassistant-stubs = callPackage ../servers/home-assistant/stubs.nix { };
