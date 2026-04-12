@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.4.10 -> 2.4.11
-Date: Sun, 12 Apr 2026 07:31:56 +0000
-Message-ID: <509193.merged.1775979116@nixpkgs.nixlore.dev>
-In-Reply-To: <509193@nixpkgs.nixlore.dev>
-References: <509193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 1.0.0 -> 1.0.1
+Date: Sun, 12 Apr 2026 07:34:00 +0000
+Message-ID: <509157.r4094759011@nixpkgs.nixlore.dev>
+In-Reply-To: <509157@nixpkgs.nixlore.dev>
+References: <509157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509157#pullrequestreview-4094759011
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48e55bc86310fd5b15da7be3abe58079af6d4a9.
+Approved.
+
+Reviewed-by: arikgrahl <arikgrahl@users.noreply.github.com>
