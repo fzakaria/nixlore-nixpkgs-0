@@ -1,45 +1,24 @@
-From: "Jonathan GAYVALLET" <jonathan.mael.gayvallet@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: fix failing `etc` test case
-Date: Sun, 12 Apr 2026 16:50:05 +0000
-Message-ID: <509308.patch.23f0f8cacf3d@nixpkgs.nixlore.dev>
-In-Reply-To: <509308@nixpkgs.nixlore.dev>
-References: <509308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porxie: init at 0.1.0, nixos/porxie: init
+Date: Sun, 12 Apr 2026 16:50:27 +0000
+Message-ID: <509305.rc3069770872@nixpkgs.nixlore.dev>
+In-Reply-To: <509305.patch.612363033c4f@nixpkgs.nixlore.dev>
+References: <509305@nixpkgs.nixlore.dev> <509305.patch.612363033c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509308/commits/23f0f8cacf3d8d6b8beb09ce7f994ed39b51d68d
-X-GitHub-Login: Meallia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509305#discussion_r3069770872
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/examples.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -124,6 +124,8 @@
+>  
+>  - [whois](https://packages.qa.debian.org/w/whois.html), an intelligent WHOIS client. Available as `programs.whois`.
+>  
+> +- [porxie](https://codeberg.org/Blooym/porxie), a correct and efficient ATProto blob proxy for secure content delivery.  Available as [services.porxie](#opt-services.porxie.enable).
 
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index d2ff74ded00b..fbfec4467b3d 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -803,6 +803,10 @@ rec {
-           }
-         )
-       );
-+      etcCmd = pkgs.writeScript "etc-cmd" ''
-+        #!${pkgs.busybox}/bin/sh
-+        ${pkgs.busybox}/bin/cat /etc/some-config-file
-+      '';
-     in
-     pkgs.dockerTools.streamLayeredImage {
-       name = "etc";
-@@ -812,10 +816,7 @@ rec {
-         mkdir -p /etc
-         ${nixosCore.config.system.build.etcActivationCommands}
-       '';
--      config.Cmd = pkgs.writeScript "etc-cmd" ''
--        #!${pkgs.busybox}/bin/sh
--        ${pkgs.busybox}/bin/cat /etc/some-config-file
--      '';
-+      config.Cmd = [ etcCmd ];
-     };
- 
-   # Example export of the bash image
+```suggestion
+- [porxie](https://codeberg.org/Blooym/porxie), a correct and efficient ATProto blob proxy for secure content delivery. Available as [services.porxie](#opt-services.porxie.enable).
+```
