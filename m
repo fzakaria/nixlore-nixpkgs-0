@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin-oidc: 1.35.2 -> 1.36.0
-Date: Sun, 12 Apr 2026 07:49:07 +0000
-Message-ID: <509200.patch.f90ca0c407be@nixpkgs.nixlore.dev>
-In-Reply-To: <509200@nixpkgs.nixlore.dev>
-References: <509200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib/types: add types.record and use it for hot attrsOf-submodule options
+Date: Sun, 12 Apr 2026 07:50:35 +0000
+Message-ID: <509197.c4231025633@nixpkgs.nixlore.dev>
+In-Reply-To: <509197@nixpkgs.nixlore.dev>
+References: <509197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509200/commits/f90ca0c407beb31bf4d3703f140233ebe57ff705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197#issuecomment-4231025633
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I made this as a POC for @hsjobeki / @roberth  who had a similar idea.
 
-diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-index 73639a96d24b..af31b75b4c7f 100644
---- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
-+++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubelogin";
--  version = "1.35.2";
-+  version = "1.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = "kubelogin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jSPNvr+spZvilTooK7s6l8CyvP5tzSWxqJzaoJCA5AM=";
-+    hash = "sha256-v6kNz75+xRQHfTfBKpKaNZodQzZNmJiF+WX0wJfGZ2M=";
-   };
- 
-   subPackages = [ "." ];
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-     "-X main.version=v${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-otzcOmW3mkiJrIv69wme5cHp5/iO2YSH+ecZgeX2aV0=";
-+  vendorHash = "sha256-f9Umpdlb6m38J05CanNJktS1T31SBSy1T1rOCzBUYkQ=";
- 
-   # test all packages
-   preCheck = ''
+Here are the perf numbers for nixos minimal:
+
+   | metric             | master `968bc28` | types-record `89b7464` | Δ           |
+   |--------------------|-----------------:|-----------------------:|------------:|
+   | cpuTime min (s)    |            4.824 |                  3.772 | **−21.8 %** |
+   | cpuTime median (s) |            4.907 |                  3.936 | **−19.8 %** |
+   | nrThunks           |        5,918,099 |              4,467,647 | **−24.5 %** |
+   | nrFunctionCalls    |        3,957,879 |              2,945,412 | **−25.6 %** |
+   | gc.totalBytes      |         488.8 MB |               397.0 MB | **−18.8 %** |
+   | sets.elements      |       10,305,750 |              9,208,483 |    −10.6 %  |
+   | list.concats       |          156,809 |                119,609 |    −23.7 %  |
+   | nrOpUpdates        |          532,685 |                386,861 |    −27.4 %  |
+   | maxRSS (KiB, min)  |          611,588 |                592,928 |     −3.1 %  |
+
+This looks like it's worth it but we have to be careful because it changes the semantics and it also needs a changelog for out-of-tree extensions of submodules.
