@@ -1,44 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramalama: 0.17.1 -> 0.18.0
-Date: Sun, 12 Apr 2026 13:46:29 +0000
-Message-ID: <504234.c4231628962@nixpkgs.nixlore.dev>
-In-Reply-To: <504234@nixpkgs.nixlore.dev>
-References: <504234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-qemu: 0-unstable-2023-06-06 -> 0-unstable-2026-03-24, unbreak
+Date: Sun, 12 Apr 2026 14:09:31 +0000
+Message-ID: <504226.r4095117480@nixpkgs.nixlore.dev>
+In-Reply-To: <504226@nixpkgs.nixlore.dev>
+References: <504226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504234#issuecomment-4231628962
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504226#pullrequestreview-4095117480
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nice this will finally make `systemd.tests` eval again.
 
-Command: `nixpkgs-review pr 504234`
-Commit: `114a612b3911b96f684c83d47d84671f4194a485`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
