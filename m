@@ -1,55 +1,48 @@
-From: "user" <17591696+sand4rt@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.git-dev-nvim: init at 0.11.0-unstable-2026-04-11
-Date: Sun, 12 Apr 2026 17:43:20 +0000
-Message-ID: <509325.patch.c475ea546779@nixpkgs.nixlore.dev>
-In-Reply-To: <509325@nixpkgs.nixlore.dev>
-References: <509325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golazo: Set __structuredAttrs to true
+Date: Sun, 12 Apr 2026 17:45:00 +0000
+Message-ID: <509326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509325/commits/c475ea546779900919c3648ae2fb3e2d8c6fdf3a
-X-GitHub-Login: sand4rt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509326
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+When trying to backport this package to stable (#509319), the PR analysis failed pointing that __structuredAttrs must be set to true for new packages. Thus, this allows the backport PR to eventually pass all tests.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 35c0362b2601..5ae3c1a96072 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5839,6 +5839,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  git-dev-nvim = buildVimPlugin {
-+    pname = "git-dev.nvim";
-+    version = "0.11.0-unstable-2026-04-11";
-+    src = fetchFromGitHub {
-+      owner = "moyiz";
-+      repo = "git-dev.nvim";
-+      rev = "916c7309c34bd8f53da1e30f31cec697e9ac5e52";
-+      hash = "sha256-5KSjh/Gh8sXrQ7YU66XaaM1M1a3LZswamoBtnA6qiKg=";
-+    };
-+    meta.homepage = "https://github.com/moyiz/git-dev.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   git-messenger-vim = buildVimPlugin {
-     pname = "git-messenger.vim";
-     version = "0-unstable-2025-05-30";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 0fef75fa66ed..a452e69d365c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -447,6 +447,7 @@ https://github.com/eagletmt/ghcmod-vim/,,
- https://github.com/f-person/git-blame.nvim/,,
- https://github.com/akinsho/git-conflict.nvim/,HEAD,
- https://github.com/juansalvatore/git-dashboard-nvim/,HEAD,
-+https://github.com/moyiz/git-dev.nvim/,,
- https://github.com/rhysd/git-messenger.vim/,,
- https://github.com/mikesmithgh/git-prompt-string-lualine.nvim/,HEAD,
- https://github.com/polarmutex/git-worktree.nvim/,HEAD,
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509326
+base-commit: 280a0aaf01dc85da3b50c37de3cd73aa8aa855e0
