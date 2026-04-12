@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] perlPackages.NetCIDRLite: 0.22 -> 0.23
-Date: Sun, 12 Apr 2026 16:55:28 +0000
-Message-ID: <509312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.NetCIDRLite: 0.22 -> 0.23
+Date: Sun, 12 Apr 2026 16:55:29 +0000
+Message-ID: <509312.patch.6e73f249315d@nixpkgs.nixlore.dev>
+In-Reply-To: <509312@nixpkgs.nixlore.dev>
+References: <509312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509312/commits/6e73f249315da0f5579559474e20067ed6df363f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508778.
+Fixes CVE-2026-40198 and CVE-2026-40199
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 78fa158c69e35ab2a376faeab6cd911ed508f29d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509312
-base-commit: d120083b76a17fffe4a368436dd3330c977dcdf8
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 0af514d4c397..babadb96b749 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -25283,10 +25283,10 @@ with self;
+ 
+   NetCIDRLite = buildPerlPackage {
+     pname = "Net-CIDR-Lite";
+-    version = "0.22";
++    version = "0.23";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/ST/STIGTSP/Net-CIDR-Lite-0.22.tar.gz";
+-      hash = "sha256-QxfYyzQaYXueCIjaQ8Cc3//8sMnt97jJko10KlY7hRc=";
++      url = "mirror://cpan/authors/id/S/ST/STIGTSP/Net-CIDR-Lite-0.23.tar.gz";
++      hash = "sha256-mlgnjkmgjN65vsAc7N06lb5zbQ59TQXRP5COOj/hDTI=";
+     };
+     meta = {
+       description = "Perl extension for merging IPv4 or IPv6 CIDR addresses";
