@@ -1,84 +1,32 @@
-From: "Zach Thieme" <zach@techsage.org>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grove: init at 0.13.1
-Date: Sun, 12 Apr 2026 00:42:12 +0000
-Message-ID: <509142.patch.eaa0500ee861@nixpkgs.nixlore.dev>
-In-Reply-To: <509142@nixpkgs.nixlore.dev>
-References: <509142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation/modular-services: discover services via introspection
+Date: Sun, 12 Apr 2026 00:46:33 +0000
+Message-ID: <509117.r4094386807@nixpkgs.nixlore.dev>
+In-Reply-To: <509117@nixpkgs.nixlore.dev>
+References: <509117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509142/commits/eaa0500ee861b8bbc3c9b2d5d6ff9fc503f53b1d
-X-GitHub-Login: zachthieme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509117#pullrequestreview-4094386807
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interactive web-based org chart planner with CSV/XLSX import and
-drag-and-drop editing. Go backend with embedded React frontend.
+Changes requested.
 
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
----
- pkgs/by-name/gr/grove/package.nix | 55 +++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/gr/grove/package.nix
+This shallowly evaluates every attr in `pkgs`, which is not acceptable. At the bare minimum, that means evaluating every single `pkgs/by-name/*/*/package.nix` file (and corresponding files for attrs that haven't been moved to `by-name` yet). On IO-bound basis alone, that's too expensive.
 
-diff --git a/pkgs/by-name/gr/grove/package.nix b/pkgs/by-name/gr/grove/package.nix
-new file mode 100644
-index 000000000000..5b088ba61920
---- /dev/null
-+++ b/pkgs/by-name/gr/grove/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "grove";
-+  version = "0.13.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "zachthieme";
-+    repo = "grove";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-O2PIgKkFTOg84WYNvNWcgtkjZprQV8dWmuCCFz61gns=";
-+  };
-+
-+  vendorHash = "sha256-s5odRE+tm4K7dEDJVKVF/3882c6dCygOldJCMqt0wNM=";
-+
-+  frontend = buildNpmPackage {
-+    pname = "grove-frontend";
-+    inherit (finalAttrs) src version;
-+
-+    sourceRoot = "${finalAttrs.src.name}/web";
-+
-+    npmDepsHash = "sha256-b2B6e2nW0tzrNCMGgUOoVNOP3umLh86viHKQ8OPMd44=";
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r dist/* $out/
-+      runHook postInstall
-+    '';
-+  };
-+
-+  preBuild = ''
-+    mkdir -p web/dist
-+    cp -r ${finalAttrs.frontend}/* web/dist/
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/zachthieme/grove/cmd.version=${finalAttrs.version}"
-+  ];
-+
-+  meta = {
-+    description = "Interactive web-based org chart planner with CSV/XLSX import and drag-and-drop editing";
-+    homepage = "https://github.com/zachthieme/grove";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ zachthieme ];
-+    mainProgram = "grove";
-+  };
-+})
+On a mid-range SSD using ext4, evaluating the manual takes ~5x longer, and evaluating a minimal NixOS config takes ~3x longer. This is regardless of whether the kernel page cache has these files cached.
+
+| | Page Cache | Eval | Mean [s] | Min [s] | Max [s] |
+|:---|---:|---:|---:|---:|---:|
+| before | cold | nixos | 3.787 ± 0.727 | 3.524 | 5.854 |
+| after | cold | nixos | 11.883 ± 0.151 | 11.680 | 12.105 |
+| before | cold | manual | 1.948 ± 0.026 | 1.928 | 2.001 |
+| after | cold | manual | 10.721 ± 0.043 | 10.665 | 10.805 |
+| before | warm | nixos | 3.014 ± 0.026 | 2.994 | 3.080 |
+| after | warm | nixos | 6.965 ± 0.032 | 6.892 | 7.016 |
+| before | warm | manual | 1.486 ± 0.014 | 1.461 | 1.503 |
+| after | warm | manual | 5.921 ± 0.040 | 5.864 | 5.990 |
+
+(hi I've discovered hyperfine and have been having too much fun with it, can you tell?)
