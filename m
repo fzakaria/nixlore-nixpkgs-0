@@ -1,17 +1,29 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: fix Vulkan ICD discovery
-Date: Sun, 12 Apr 2026 12:50:43 +0000
-Message-ID: <509225.c4231538702@nixpkgs.nixlore.dev>
-In-Reply-To: <509225@nixpkgs.nixlore.dev>
-References: <509225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.35.2 -> 1.36.0
+Date: Sun, 12 Apr 2026 12:50:57 +0000
+Message-ID: <509200.c4231538980@nixpkgs.nixlore.dev>
+In-Reply-To: <509200@nixpkgs.nixlore.dev>
+References: <509200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509225#issuecomment-4231538702
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509200#issuecomment-4231538980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you test the changes on wayland by any chance? Vivaldi refuses to start saying vulkan isn't compatible with wayland...
+@nevivurn wants to merge this PR.
 
-Let me update my system to latest before jumping head-first into analyzing non-issues.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
