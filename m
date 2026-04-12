@@ -1,15 +1,15 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmtcp: unstable-2022-02-28 -> 4.1.0
-Date: Sat, 11 Apr 2026 21:27:21 +0000
-Message-ID: <490886.c4230208196@nixpkgs.nixlore.dev>
-In-Reply-To: <490886@nixpkgs.nixlore.dev>
-References: <490886@nixpkgs.nixlore.dev>
+Subject: Re: minio: package abandoned by upstream
+Date: Sun, 12 Apr 2026 11:02:19 +0000
+Message-ID: <490996.closed.1775991739@nixpkgs.nixlore.dev>
+In-Reply-To: <490996@nixpkgs.nixlore.dev>
+References: <490996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490886#issuecomment-4230208196
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin Thank you for your comments. They have been addressed
+Closed.
