@@ -1,63 +1,54 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] systemd: remove gnupg dependency
-Date: Sun, 12 Apr 2026 17:38:25 +0000
-Message-ID: <509324.patch.e3165357192a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos/systemd: include gpg in path for relevant units
+Date: Sun, 12 Apr 2026 17:38:26 +0000
+Message-ID: <509324.patch.74f9684a0a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <509324@nixpkgs.nixlore.dev>
 References: <509324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509324/commits/e3165357192a4275e0c4c542cf39465422fb13c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509324/commits/74f9684a0a2f74257795a04190d95f9c64e1de01
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gpg is read via PATH and thus doesn't need to be patched into the
-systemd source. Instead, we can override it via the module system.
+Previously, this was patched directly into the systemd derivation. Now,
+this is done via the module system. To make building systemd and
+maintaining it simpler.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 8 --------
- pkgs/top-level/all-packages.nix            | 5 -----
- 2 files changed, 13 deletions(-)
+ nixos/modules/system/boot/systemd.nix           | 5 ++++-
+ nixos/modules/system/boot/systemd/sysupdate.nix | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index db61ced0f25e..1d859a689af0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -38,7 +38,6 @@
-   libgpg-error,
-   libidn2,
-   curl,
--  gnupg,
-   zlib,
-   xz,
-   zstd,
-@@ -601,13 +600,6 @@ stdenv.mkDerivation (finalAttrs: {
-           where = [ "man/systemd-fsck@.service.xml" ];
-         }
-       ]
--      ++ lib.optionals withImportd [
--        {
--          search = "\"gpg\"";
--          replacement = "\\\"${gnupg}/bin/gpg\\\"";
--          where = [ "src/import/pull-common.c" ];
--        }
--      ]
-       ++ lib.optionals withKmod [
-         {
-           search = "ExecStart=-modprobe";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 585a7e4cf9a8..81bb10d5e8f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8786,11 +8786,6 @@ with pkgs;
-   systemd = callPackage ../os-specific/linux/systemd {
-     # break some cyclic dependencies
-     util-linux = util-linuxMinimal;
--    # provide a super minimal gnupg used for systemd-machined
--    gnupg = gnupg.override {
--      enableMinimal = true;
--      guiSupport = false;
--    };
-   };
-   systemdMinimal = systemd.override {
-     pname = "systemd-minimal";
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 711c75156920..53f002b9078d 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -804,7 +804,10 @@ in
+     systemd.services.systemd-update-utmp.restartIfChanged = false;
+     systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
+     systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
+-    systemd.services.systemd-importd.environment = proxy_env;
++    systemd.services.systemd-importd = lib.mkIf cfg.package.withImportd {
++      environment = proxy_env;
++      path = [ pkgs.gnupg ];
++    };
+     systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
+ 
+     # NixOS has kernel modules in a different location, so override that here.
+diff --git a/nixos/modules/system/boot/systemd/sysupdate.nix b/nixos/modules/system/boot/systemd/sysupdate.nix
+index 0f8bc2dd966b..3fa8dc212ea2 100644
+--- a/nixos/modules/system/boot/systemd/sysupdate.nix
++++ b/nixos/modules/system/boot/systemd/sysupdate.nix
+@@ -136,7 +136,10 @@ in
+       "systemd-sysupdated.service"
+     ];
+ 
+-    systemd.services.systemd-sysupdated.aliases = [ "dbus-org.freedesktop.sysupdate1.service" ];
++    systemd.services.systemd-sysupdated = {
++      aliases = [ "dbus-org.freedesktop.sysupdate1.service" ];
++      path = [ pkgs.gnupg ];
++    };
+ 
+     systemd.timers = {
+       "systemd-sysupdate" = {
