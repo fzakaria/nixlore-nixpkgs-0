@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tsdl-ttf: 0.6 -> 0.7
-Date: Sun, 12 Apr 2026 00:34:38 +0000
-Message-ID: <509139.patch.b68c9a45c2db@nixpkgs.nixlore.dev>
-In-Reply-To: <509139@nixpkgs.nixlore.dev>
-References: <509139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdurl: modernize and fix upstream
+Date: Sun, 12 Apr 2026 00:38:55 +0000
+Message-ID: <509126.c4230453188@nixpkgs.nixlore.dev>
+In-Reply-To: <509126@nixpkgs.nixlore.dev>
+References: <509126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509139/commits/b68c9a45c2db6dbdf9f6307849ab175ae64005cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509126#issuecomment-4230453188
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tsdl-ttf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/tsdl-ttf/default.nix b/pkgs/development/ocaml-modules/tsdl-ttf/default.nix
-index e885d2ce8566..923ab82a764e 100644
---- a/pkgs/development/ocaml-modules/tsdl-ttf/default.nix
-+++ b/pkgs/development/ocaml-modules/tsdl-ttf/default.nix
-@@ -10,7 +10,7 @@
- 
- buildDunePackage rec {
-   pname = "tsdl-ttf";
--  version = "0.6";
-+  version = "0.7";
- 
-   duneVersion = "3";
- 
-@@ -18,7 +18,7 @@ buildDunePackage rec {
-     owner = "sanette";
-     repo = pname;
-     rev = version;
--    hash = "sha256-1MGbsekaBoCz4vAwg+Dfzsl0xUKgs8dUEr+OpLopnig=";
-+    hash = "sha256-ElEZG4btWa9zKEJxYTiiPeTD+neJZlnqBunPgSyK1kI=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509126`
+Commit: `31574f72caf44823b0faf149e5d07376117f3bc2`
