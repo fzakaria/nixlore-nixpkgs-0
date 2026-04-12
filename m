@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] engauge-digitizer: migrate to by-name, refactor
-Date: Sun, 12 Apr 2026 14:41:46 +0000
-Message-ID: <506071.merged.1776004906@nixpkgs.nixlore.dev>
-In-Reply-To: <506071@nixpkgs.nixlore.dev>
-References: <506071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Sun, 12 Apr 2026 14:44:50 +0000
+Message-ID: <506150.rc3069609169@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.patch.076d153c6d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506071
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3069609169
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a01326e16370b9d1d46f2c0f6c81fcad634fcb60.
+> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      ];
+> +      runScript = lib.getExe deriv;
+> +    };
+> +  deriv = stdenvNoCC.mkDerivation (finalAttrs: {
+> +    pname = "mpm";
+> +    version = "2026.3";
+> +
+> +    strictDeps = true;
+
+Added because of the `nixpkgs-vet` workflow
