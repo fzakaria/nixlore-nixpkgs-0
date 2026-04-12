@@ -1,27 +1,22 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golazo: Set __structuredAttrs to true
-Date: Sun, 12 Apr 2026 17:51:35 +0000
-Message-ID: <509326.c4232141606@nixpkgs.nixlore.dev>
-In-Reply-To: <509326@nixpkgs.nixlore.dev>
-References: <509326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-sensor-proxy: 3.8 -> 3.9
+Date: Sun, 12 Apr 2026 17:51:53 +0000
+Message-ID: <509314.rc3069889074@nixpkgs.nixlore.dev>
+In-Reply-To: <509314.rc3069861889@nixpkgs.nixlore.dev>
+References: <509314@nixpkgs.nixlore.dev> <509314.rc3069861889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509326#issuecomment-4232141606
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509314#discussion_r3069889074
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ii/iio-sensor-proxy/package.nix b/pkgs/by-name/ii/iio-sensor-proxy/package.nix
+> @@ -14,19 +13,18 @@
+>    polkit,
+>    udevCheckHook,
+>    libssc,
+> -  libqmi,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509326`
-Commit: `2bb029a32db8cf23d0b3ea79e1f90ec2e44597aa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- golazo
+It's an unused argument.
