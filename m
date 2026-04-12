@@ -1,32 +1,53 @@
-From: "GabrielReynes" <GabrielReynes@users.noreply.github.com>
+From: "Gabriel Reynes" <gabrielreynes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: fix Vulkan ICD discovery
-Date: Sun, 12 Apr 2026 10:10:30 +0000
-Message-ID: <509225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: fix Vulkan ICD discovery
+Date: Sun, 12 Apr 2026 10:10:31 +0000
+Message-ID: <509225.patch.522731526c17@nixpkgs.nixlore.dev>
+In-Reply-To: <509225@nixpkgs.nixlore.dev>
+References: <509225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509225/commits/522731526c17982baa2b7450131fe120d72fef90
 X-GitHub-Login: GabrielReynes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace bundled `libvulkan.so.1` with the one from `vulkan-loader` and add
-`addDriverRunpath.driverLink/share` to `XDG_DATA_DIRS` so the Vulkan loader
-can find ICD manifests in `/run/opengl-driver/share/vulkan/icd.d/`.
+Vivaldi ships its own libvulkan.so.1 which does not know about the
+NixOS-specific /run/opengl-driver/share search path, preventing
+Vulkan ICD discovery. This causes WebGPU's requestAdapter() to
+return null.
 
-Same fix already applied to `google-chrome` (#346215) and `microsoft-edge`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
-- [x] Tested basic functionality of all binary files
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Replace the bundled libvulkan.so.1 with a symlink to the NixOS-patched
+vulkan-loader and add addDriverRunpath.driverLink/share to XDG_DATA_DIRS,
+matching the approach used by google-chrome and microsoft-edge.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509225
-base-commit: 2581ea6fae6b592bf4d3576cf3bb98a610bc51e2
+ pkgs/by-name/vi/vivaldi/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index 60055705301e..f1b333533346 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -47,6 +47,7 @@
+   libdrm,
+   libgbm,
+   vulkan-loader,
++  addDriverRunpath,
+   nss,
+   nspr,
+   patchelf,
+@@ -208,9 +209,13 @@ stdenv.mkDerivation rec {
+         "$out"/opt/vivaldi/product_logo_''${d}.png \
+         "$out"/share/icons/hicolor/''${d}x''${d}/apps/vivaldi.png
+     done
++    # replace bundled vulkan-loader with the NixOS-patched one to enable Vulkan ICD discovery
++    rm $out/opt/vivaldi/libvulkan.so.1
++    ln -s "${lib.getLib vulkan-loader}/lib/libvulkan.so.1" $out/opt/vivaldi/libvulkan.so.1
++
+     wrapProgram "$out/bin/vivaldi" \
+       --add-flags ${lib.escapeShellArg commandLineArgs} \
+-      --prefix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
++      --prefix XDG_DATA_DIRS : "${addDriverRunpath.driverLink}/share:${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+       --prefix LD_LIBRARY_PATH : ${libPath} \
+       --prefix PATH : ${coreutils}/bin \
+       ''${qtWrapperArgs[@]}
