@@ -1,50 +1,87 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Malik" <abdelmalik.najhi@stud.hs-kempten.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-numismat: init at 1.10.5
-Date: Sun, 12 Apr 2026 17:34:49 +0000
-Message-ID: <509322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-numismat: init at 1.11.2
+Date: Sun, 12 Apr 2026 17:34:50 +0000
+Message-ID: <509322.patch.00169cac3417@nixpkgs.nixlore.dev>
+In-Reply-To: <509322@nixpkgs.nixlore.dev>
+References: <509322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509322/commits/00169cac3417d1f8b02487de54c2b5992c705ddb
 X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenNumismat is a handy and reliable application aimed at coin collectors, numismatists or amateurs looking to create a numismatics collection.
-
-With OpenNumismat, you will be able to organize and manage coin collection: create an advanced catalogue of your coins, wish and selling lists, view statistics for your collection.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509322
-base-commit: 45a36dc65a2ace6591d673f8b556cc08da274c80
+ pkgs/by-name/op/open-numismat/package.nix | 62 +++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/op/open-numismat/package.nix
+
+diff --git a/pkgs/by-name/op/open-numismat/package.nix b/pkgs/by-name/op/open-numismat/package.nix
+new file mode 100644
+index 000000000000..98d43ac8abcf
+--- /dev/null
++++ b/pkgs/by-name/op/open-numismat/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "open-numismat";
++  version = "1.11.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "OpenNumismat";
++    repo = "open-numismat";
++    tag = finalAttrs.version;
++    hash = "sha256-nt+vFtYMd6nR/ZOGUeXQCMOG/dv6tRYuo0/mcb4swdM=";
++    fetchSubmodules = true;
++  };
++
++  __structuredAttrs = true;
++
++  build-system = [
++    python3.pkgs.setuptools
++  ];
++
++  dependencies =
++    with python3.pkgs;
++    [
++      imagehash
++      jinja2
++      lxml
++      numpy
++      opencv-python-headless
++      openpyxl
++      pillow
++      pyside6
++      python-dateutil
++      rembg
++      scipy
++      urllib3
++      zxing-cpp
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isWindows [
++      pywin32
++    ];
++
++  pythonImportsCheck = [
++    "OpenNumismat"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "intended primarily for registering a collection of coins, but also suitable for other types of collectibles";
++    homepage = "https://opennumismat.github.io";
++    changelog = "https://opennumismat.github.io/open-numismat/history.html";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ malik ];
++    mainProgram = "open-numismat";
++  };
++})
