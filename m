@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flood: 4.13.0 -> 4.13.9
-Date: Sun, 12 Apr 2026 21:11:38 +0000
-Message-ID: <509380.patch.fb249ab3909e@nixpkgs.nixlore.dev>
-In-Reply-To: <509380@nixpkgs.nixlore.dev>
-References: <509380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: enable treesitter tests
+Date: Sun, 12 Apr 2026 21:13:12 +0000
+Message-ID: <509368.c4232757883@nixpkgs.nixlore.dev>
+In-Reply-To: <509368@nixpkgs.nixlore.dev>
+References: <509368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509380/commits/fb249ab3909e4482502a60bc3f704b0904e0b59c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509368#issuecomment-4232757883
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flood/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>The full functionaltest fails for various reasons. We dont have to run all of it but we can try enabling some of it, starting with the treesitter tests.
 
-diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
-index 431463bf6278..330d72f5f3f0 100644
---- a/pkgs/by-name/fl/flood/package.nix
-+++ b/pkgs/by-name/fl/flood/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage rec {
-   pname = "flood";
--  version = "4.13.0";
-+  version = "4.13.9";
- 
-   src = fetchFromGitHub {
-     owner = "jesec";
-     repo = "flood";
-     rev = "v${version}";
--    hash = "sha256-3q9a3WwTHzKbZTptSBTevReu2q4XIkSmFzX0MJQAbc4=";
-+    hash = "sha256-0jez1JwgE7J4EOm5wC/hFpvaP4+Zl/XvupLYAR/tGJQ=";
-   };
- 
-   nativeBuildInputs = [ pnpm_9 ];
-@@ -31,7 +31,7 @@ buildNpmPackage rec {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 1;
--    hash = "sha256-ukhZ1SCejwi0n3PubBo5qIRE/8snjHSZaGVIbHKvwdI=";
-+    hash = "sha256-CT0e/IaAhFqRG+FdlA6ZIXOcmy1IzDdd677XV81SgHY=";
-   };
- 
-   passthru = {
+Sorry, missed that part. I didn't even realize we were skipping the tests for this long, I appreciate starting to enable them. Would be nice to enable more of the suite there does seem to be quite a bit of test coverage looking at how long this runs with the old `functionaltest`
