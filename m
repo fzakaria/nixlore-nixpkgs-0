@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "tildejustin" <tildejustin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [release-25.11] python3Packages.pymupdf: 1.26.7 -> 1.27.2
-Date: Sun, 12 Apr 2026 19:56:15 +0000
-Message-ID: <508692.c4232627132@nixpkgs.nixlore.dev>
-In-Reply-To: <508692@nixpkgs.nixlore.dev>
-References: <508692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
+Date: Sun, 12 Apr 2026 20:03:43 +0000
+Message-ID: <509002.c4232640584@nixpkgs.nixlore.dev>
+In-Reply-To: <509002@nixpkgs.nixlore.dev>
+References: <509002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508692#issuecomment-4232627132
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-4232640584
+X-GitHub-Login: tildejustin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ~Uhm, doesn't 1.26.7 already have the fix? https://www.kb.cert.org/vuls/id/504749#solution~
-> 
-> Oh, you're updating from 1.26.6, I see. Mind cherry-picking [c88c22e](https://github.com/NixOS/nixpkgs/commit/c88c22e4c305821af1922f689998bf8d2f0d4d10) as well then? Then we'd have clean cherry-picks and correct commit messages.
-
-@thunze done. Please take a look.
+I think it's worth noting that [pointer warp has terrible compositor coverage](https://wayland.app/protocols/pointer-warp-v1#compositor-support), so the old 0003: Implement-glfwSetCursorPosWayland patch which uses [pointer constraints](https://wayland.app/protocols/pointer-constraints-unstable-v1#compositor-support) is a lot better than the [patch that LWJGL-CI included](https://github.com/LWJGL-CI/glfw/commit/3dd05ab6d09405425177706da5fcba9756eafb2c) imo. also, LWJGL GLFW is based on a in-dev version of GLFW 3.5, if it's correct to change the version for glfw3-minecraft independently (idk much about nixpkgs protocol).
