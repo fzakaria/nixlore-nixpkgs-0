@@ -1,40 +1,16 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.1.8.29-36603 -> 4.1.8.106-37335 for darwin
-Date: Sun, 12 Apr 2026 10:32:12 +0000
-Message-ID: <509229.patch.a95d50a60b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <509229@nixpkgs.nixlore.dev>
-References: <509229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.1.8.29-36603 -> 4.1.8.106-37335 for darwin
+Date: Sun, 12 Apr 2026 10:32:13 +0000
+Message-ID: <509176.c4231307402@nixpkgs.nixlore.dev>
+In-Reply-To: <509176@nixpkgs.nixlore.dev>
+References: <509176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509229/commits/a95d50a60b9a879a2c20da4b53d824a140715f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509176#issuecomment-4231307402
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 798535282e137be9e442a889a94a863e270d44db)
----
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index dafc0e61d4d1..2e57b779d37b 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.8.29-36603";
-+          version = "4.1.8.106-37335";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-QwWXDyJjqN2CB1dOZTb5Uv4qU4y8klUlsUS1Ny6M/ac=";
-+            hash = "sha256-lygjqWbNqh9fCnhbyfEhnRdKdfQ9MOwPv5unqwJJsvE=";
-           };
-         };
-     in
+Successfully created backport PR for `release-25.11`:
+- #509229
