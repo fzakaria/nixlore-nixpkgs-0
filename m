@@ -1,48 +1,36 @@
-From: "zachthieme" <zachthieme@users.noreply.github.com>
+From: "Zach Thieme" <zach@techsage.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grove: init at 0.13.1
-Date: Sun, 12 Apr 2026 00:42:10 +0000
-Message-ID: <509142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zachthieme
+Date: Sun, 12 Apr 2026 00:42:11 +0000
+Message-ID: <509142.patch.e1bb2eb23750@nixpkgs.nixlore.dev>
+In-Reply-To: <509142@nixpkgs.nixlore.dev>
+References: <509142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509142/commits/e1bb2eb23750009baa969d840dce50b761b4587f
 X-GitHub-Login: zachthieme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interactive web-based org chart planner with CSV/XLSX import and drag-and-drop editing. Go backend with embedded React frontend via `go:embed`.
-
-Homepage: https://github.com/zachthieme/grove
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509142
-base-commit: f5c6b4fe94d6922e077bbab8f7945843e648e81c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f33011282c60..362e7058e1b1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30099,6 +30099,12 @@
+     githubId = 908716;
+     name = "Zach Coyle";
+   };
++  zachthieme = {
++    name = "Zach Thieme";
++    email = "zach@techsage.org";
++    github = "zachthieme";
++    githubId = 590418;
++  };
+   ZachDavies = {
+     name = "Zach Davies";
+     email = "zdmalta@proton.me";
