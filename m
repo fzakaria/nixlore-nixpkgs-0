@@ -1,48 +1,42 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fetchfossil: do not use nobody
+Subject: [PATCH 1/1] python313Packages.pyais: 2.20.1 -> 3.0.0
 Date: Sun, 12 Apr 2026 21:48:49 +0000
-Message-ID: <509391.patch.b8b939cdcca1@nixpkgs.nixlore.dev>
-In-Reply-To: <509391@nixpkgs.nixlore.dev>
-References: <509391@nixpkgs.nixlore.dev>
+Message-ID: <509392.patch.21a524101442@nixpkgs.nixlore.dev>
+In-Reply-To: <509392@nixpkgs.nixlore.dev>
+References: <509392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509391/commits/b8b939cdcca154895f718f65c33d9abfa1add3a4
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509392/commits/21a5241014422146d8bd6bda0be49336eddaa120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the admin to the current user instead of nobody.
+Diff: https://github.com/M0r13n/pyais/compare/v2.20.1...v3.0.0
 
-Note: this doesn't seem to affect the output hash.
+Changelog: https://github.com/M0r13n/pyais/blob/v3.0.0/CHANGELOG.txt
 ---
- pkgs/build-support/fetchfossil/builder.sh          | 2 +-
- pkgs/build-support/fetchfossil/nix-prefetch-fossil | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyais/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchfossil/builder.sh b/pkgs/build-support/fetchfossil/builder.sh
-index 43462834b19e..0b66a129c3d8 100644
---- a/pkgs/build-support/fetchfossil/builder.sh
-+++ b/pkgs/build-support/fetchfossil/builder.sh
-@@ -6,7 +6,7 @@ echo "Cloning Fossil $url [$rev] into $out"
- export HOME=$(pwd)
+diff --git a/pkgs/development/python-modules/pyais/default.nix b/pkgs/development/python-modules/pyais/default.nix
+index 90a21c204ed8..2242311760c3 100644
+--- a/pkgs/development/python-modules/pyais/default.nix
++++ b/pkgs/development/python-modules/pyais/default.nix
+@@ -11,14 +11,14 @@
  
- # We must explicitly set the admin user for the clone to something reasonable.
--fossil clone -A nobody "$url" fossil-clone.fossil
-+fossil clone -A $(whoami) "$url" fossil-clone.fossil
+ buildPythonPackage (finalAttrs: {
+   pname = "pyais";
+-  version = "2.20.1";
++  version = "3.0.0";
+   pyproject = true;
  
- mkdir fossil-clone
- WORKDIR=$(pwd)
-diff --git a/pkgs/build-support/fetchfossil/nix-prefetch-fossil b/pkgs/build-support/fetchfossil/nix-prefetch-fossil
-index 0e1ce4d9c060..32762f86425f 100755
---- a/pkgs/build-support/fetchfossil/nix-prefetch-fossil
-+++ b/pkgs/build-support/fetchfossil/nix-prefetch-fossil
-@@ -77,7 +77,7 @@ export HOME="$tmpPath"
- echo "Fetching Fossil repository $url at revision $rev..." >&2
+   src = fetchFromGitHub {
+     owner = "M0r13n";
+     repo = "pyais";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZyVXZZd9JXTkfucJ5tAcP813FLWapoiTUrzj27SrLlk=";
++    hash = "sha256-aAmvtCl+rObPkpuKb+FzQfKPfVhXHdbsdCWUytRE6mk=";
+   };
  
- # Clone the repository
--fossil clone -A nobody "$url" "$tmpPath/fossil-clone.fossil" >&2
-+fossil clone -A $(whoami) "$url" "$tmpPath/fossil-clone.fossil" >&2
- 
- # Create directory for checkout
- checkoutDir="$tmpPath/checkout"
+   __darwinAllowLocalNetworking = true;
