@@ -1,72 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.beets: 2.8.0 -> 2.9.0
-Date: Sun, 12 Apr 2026 00:46:39 +0000
-Message-ID: <509143.patch.16684c97179d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.beets-alternatives: fix a test failing with beets 2.9.0
+Date: Sun, 12 Apr 2026 00:46:40 +0000
+Message-ID: <509143.patch.1e645638fbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <509143@nixpkgs.nixlore.dev>
 References: <509143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509143/commits/16684c97179d82d6dbb353bc091acb4838aad34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509143/commits/1e645638fbcb684091ee8555a3d51e67186bc179
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/beets/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/beets-alternatives/default.nix    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-index 0206b6e48488..37f7ee3783cb 100644
---- a/pkgs/development/python-modules/beets/default.nix
-+++ b/pkgs/development/python-modules/beets/default.nix
-@@ -27,7 +27,6 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  pythonAtLeast,
-   fetchFromGitHub,
- 
-   # build-system
-@@ -113,16 +112,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "beets";
--  version = "2.8.0";
-+  version = "2.9.0";
-   src = fetchFromGitHub {
-     owner = "beetbox";
-     repo = "beets";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8sYoy11eocn7UDeTuaPqOxXZLdUqkabU4DMNLBD5Xp4=";
-+    hash = "sha256-dJhWKZwhKXyFQVO9xt2v/NSa7bSg0e78zga/t9dlTyE=";
+diff --git a/pkgs/development/python-modules/beets-alternatives/default.nix b/pkgs/development/python-modules/beets-alternatives/default.nix
+index 3cfc70696255..ec30ac64bade 100644
+--- a/pkgs/development/python-modules/beets-alternatives/default.nix
++++ b/pkgs/development/python-modules/beets-alternatives/default.nix
+@@ -32,6 +32,18 @@ buildPythonPackage rec {
+     hash = "sha256-leZYXf6Oo/jAKbnJbP+rTnuRsh9P1BQXYAbthMNT60A=";
    };
-   pyproject = true;
--  # Waiting for https://github.com/beetbox/beets/pull/6267
--  disabled = pythonAtLeast "3.14";
  
-   patches = extraPatches;
- 
-@@ -181,6 +178,7 @@ buildPythonPackage (finalAttrs: {
++  patches = [
++    # Fixes a failing test, see:
++    # https://github.com/geigerzaehler/beets-alternatives/issues/212
++    (fetchpatch {
++      url = "https://github.com/geigerzaehler/beets-alternatives/commit/8b75974636897aabcf2ca75fb0987f7beb68f50f.patch";
++      hash = "sha256-lIJwuf3UklcJM4m7CO2+aNpPekHXuC5rpPVjK+kb+FQ=";
++      includes = [
++        "test/cli_test.py"
++      ];
++    })
++  ];
++
+   build-system = [
+     hatchling
    ];
- 
-   nativeCheckInputs = [
-+    ffmpeg
-     pytestCheckHook
-     pytest-cov-stub
-     pytest-flask
-@@ -273,13 +271,12 @@ buildPythonPackage (finalAttrs: {
-         bareasc = { };
-         beatport.propagatedBuildInputs = [ requests-oauthlib ];
-         bench.testPaths = [ ];
--        bpd.testPaths = [ ];
-+        bpd = { };
-         bpm.testPaths = [ ];
-         bpsync.testPaths = [ ];
-         bucket = { };
-         chroma = {
-           propagatedBuildInputs = [ pyacoustid ];
--          testPaths = [ ];
-           wrapperBins = [
-             chromaprint
-           ];
