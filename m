@@ -1,17 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc: relax native requirement with 'canExecute'
-Date: Sun, 12 Apr 2026 22:43:55 +0000
-Message-ID: <508737.c4232903682@nixpkgs.nixlore.dev>
-In-Reply-To: <508737@nixpkgs.nixlore.dev>
-References: <508737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.86.0 -> 0.94.0
+Date: Sun, 12 Apr 2026 23:31:04 +0000
+Message-ID: <509049.r4095849611@nixpkgs.nixlore.dev>
+In-Reply-To: <509049@nixpkgs.nixlore.dev>
+References: <509049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508737#issuecomment-4232903682
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509049#pullrequestreview-4095849611
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we expect `pkgsStatic.ghc` to work the same on Darwin? If so, should it block this PR?
+Approved.
 
-EDIT: forgot to mention 'Darwin'
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
