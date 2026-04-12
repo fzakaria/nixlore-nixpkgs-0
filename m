@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-influxdb-exporter: 0.12.0 -> 0.12.1
-Date: Sun, 12 Apr 2026 19:11:00 +0000
-Message-ID: <509343.patch.d8a4c4c0ce20@nixpkgs.nixlore.dev>
-In-Reply-To: <509343@nixpkgs.nixlore.dev>
-References: <509343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdformat: init at 0.2.0
+Date: Sun, 12 Apr 2026 19:19:07 +0000
+Message-ID: <509234.rc3070046572@nixpkgs.nixlore.dev>
+In-Reply-To: <509234.patch.f7afb1dc30fb@nixpkgs.nixlore.dev>
+References: <509234@nixpkgs.nixlore.dev> <509234.patch.f7afb1dc30fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509343/commits/d8a4c4c0ce208cf6d9a51324ae50bd8e668f8fd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509234#discussion_r3070046572
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff b/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff
+> @@ -0,0 +1,39 @@
+> [...]
+> + {
+> + 	int res = EINVAL; // By default assume the given path is not a suitable device.
+> +-	char cmd[64] = "/usr/bin/lsblk -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+> +-	strncpy(&cmd[43], path, sizeof(cmd) - 43);
+> ++	const char cmdPrefix[] = LSBLK_PATH " -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+> ++	char cmd[sizeof(cmdPrefix) + PATH_MAX];
+> ++	memcpy(cmd, cmdPrefix, sizeof(cmdPrefix) - 1);
+> ++	strncpy(&cmd[sizeof(cmdPrefix) - 1], path, sizeof(cmd) - sizeof(cmdPrefix));
 
-diff --git a/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix b/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
-index 299d9f1e403c..c382319158cc 100644
---- a/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-influxdb-exporter/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule rec {
-   pname = "influxdb_exporter";
--  version = "0.12.0";
-+  version = "0.12.1";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "influxdb_exporter";
--    hash = "sha256-O3cH7fX29tr/rhsovoYnmTL6CE+sZQKGNj4mq1IV/5U=";
-+    hash = "sha256-qsZZoBXhh6lfYqh2uuIyOKGyL8u8IK8Gqgmm7cXzQdw=";
-   };
- 
--  vendorHash = "sha256-RCf52lHpF4alljH/CNhCg+zgfvlYbO5WT2rFX63fyyo=";
-+  vendorHash = "sha256-NhodCQVFa/5jxhfdFRe2vxuw8dlSKipfxbzD6NF/Q5w=";
- 
-   ldflags = [
-     "-s"
+This is needed because the previous code hardcoded `/usr/bin/lsblk` and flags and to append the path it would call the `strncpy` based on the hardcoded `lsblk` path + flags. Now that the `/usr/bin/lsblk` can change, we need to calculate the size of the `lsblk` path + flags dynamically.
