@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Merge staging-nixos into master
-Date: Sun, 12 Apr 2026 21:54:37 +0000
-Message-ID: <509394.merged.1776030877@nixpkgs.nixlore.dev>
-In-Reply-To: <509394@nixpkgs.nixlore.dev>
-References: <509394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyworxcloud: 6.3.0 -> 6.3.2
+Date: Sun, 12 Apr 2026 21:55:23 +0000
+Message-ID: <509395.r4095758213@nixpkgs.nixlore.dev>
+In-Reply-To: <509395@nixpkgs.nixlore.dev>
+References: <509395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509394
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509395#pullrequestreview-4095758213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3de9963aa8b0812854aa83a9b797ebe2f184278a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
