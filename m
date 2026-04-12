@@ -1,15 +1,24 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odfdo: 3.22.3 -> 3.22.8
-Date: Sun, 12 Apr 2026 08:57:14 +0000
-Message-ID: <509141.c4231160195@nixpkgs.nixlore.dev>
-In-Reply-To: <509141@nixpkgs.nixlore.dev>
-References: <509141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] koreader: fix Japanese text selection with patched luajit
+Date: Sun, 12 Apr 2026 08:59:05 +0000
+Message-ID: <509215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509141#issuecomment-4231160195
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509215
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #478448.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509215
+base-commit: 2ccb8a04e658b631b7f7d4228f4768f930fafcfd
