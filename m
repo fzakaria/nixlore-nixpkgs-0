@@ -1,31 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pestctrl" <pestctrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Sun, 12 Apr 2026 16:00:28 +0000
-Message-ID: <509296.patch.7bbe80fa7c39@nixpkgs.nixlore.dev>
-In-Reply-To: <509296@nixpkgs.nixlore.dev>
-References: <509296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs-replicate: add pkgs.zfs to PATH
+Date: Sun, 12 Apr 2026 16:02:59 +0000
+Message-ID: <509297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509296/commits/7bbe80fa7c396024a79e90004bde066f91918a4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509297
+X-GitHub-Login: pestctrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+zfs-replicate is written in a tricky way where zfs is invoked both on the local machine *and* some remote machine, which makes the program a little tricky to patch.
 
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index df045bd99945..6069fdd509f4 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Instead of patching the program, the problem can be solved by adding zfs to the path.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509297
+base-commit: 9fcf76718e340de76ab3726e26da4635e62487b3
