@@ -1,19 +1,29 @@
-From: "GabrielReynes" <GabrielReynes@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: fix Vulkan ICD discovery
-Date: Sun, 12 Apr 2026 14:06:04 +0000
-Message-ID: <509225.c4231660739@nixpkgs.nixlore.dev>
-In-Reply-To: <509225@nixpkgs.nixlore.dev>
-References: <509225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.systemd-manager: 19 -> 20
+Date: Sun, 12 Apr 2026 14:06:41 +0000
+Message-ID: <509269.rc3069564661@nixpkgs.nixlore.dev>
+In-Reply-To: <509269.patch.eff8aa55f99b@nixpkgs.nixlore.dev>
+References: <509269@nixpkgs.nixlore.dev> <509269.patch.eff8aa55f99b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509225#issuecomment-4231660739
-X-GitHub-Login: GabrielReynes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509269#discussion_r3069564661
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch — I had `ignore-gpu-blocklist` enabled in `vivaldi://flags` and didn't account for it when testing.
+> diff --git a/pkgs/desktops/gnome/extensions/systemd-manager/default.nix b/pkgs/desktops/gnome/extensions/systemd-manager/default.nix
+> @@ -18,15 +18,15 @@ assert lib.elem allowPolkitPolicy [
+> [...]
+>  stdenvNoCC.mkDerivation rec {
+>    pname = "gnome-shell-extension-systemd-manager";
+> -  version = "19";
+> +  version = "20";
+>  
+>    # Upstream doesn't post new versions in extensions.gnome.org anymore, see also:
+> -  # https://github.com/hardpixel/systemd-manager/issues/19
+> +  # https://github.com/hardpixel/systemd-manager/issues/20
 
-I've now verified with a fresh profile (no flags): `requestAdapter()` still returns `null` without the blocklist override. So the fix is necessary but not sufficient on its own — `ignore-gpu-blocklist` may also be needed depending on the GPU/driver.
-
-That said, the two issues are independent: without this change, Vulkan ICD discovery is broken regardless of the blocklist setting.
+```suggestion
+  # https://github.com/hardpixel/systemd-manager/issues/19
+```
