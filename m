@@ -1,34 +1,17 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.anthropic.claude-code: 2.1.96 -> 2.1.101
-Date: Sun, 12 Apr 2026 07:42:27 +0000
-Message-ID: <509198.patch.8f1269236ac5@nixpkgs.nixlore.dev>
-In-Reply-To: <509198@nixpkgs.nixlore.dev>
-References: <509198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.6.11 -> 0.6.12
+Date: Sun, 12 Apr 2026 07:45:41 +0000
+Message-ID: <509165.r4094780467@nixpkgs.nixlore.dev>
+In-Reply-To: <509165@nixpkgs.nixlore.dev>
+References: <509165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509198/commits/8f1269236ac592f75b266bd785839d161e0f7e9a
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509165#pullrequestreview-4094780467
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 912a15f69a5b..e308dbb2b625 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.96";
--    hash = "sha256-9WVCySGmohmyzTzcskzGCHk6ZFX+/HwkpmX2yudVar8=";
-+    version = "2.1.101";
-+    hash = "sha256-L16rJFwOIK8afKXhZ2ekEEoRIRYfHoHTUHP0+iEL1BI=";
-   };
- 
-   postInstall = ''
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
