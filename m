@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typora: 1.12.4 -> 1.13.2
-Date: Sun, 12 Apr 2026 04:00:07 +0000
-Message-ID: <508971.c4230691456@nixpkgs.nixlore.dev>
-In-Reply-To: <508971@nixpkgs.nixlore.dev>
-References: <508971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lustrate: init module, for systemd initrd
+Date: Sun, 12 Apr 2026 04:00:19 +0000
+Message-ID: <509036.c4230691723@nixpkgs.nixlore.dev>
+In-Reply-To: <509036@nixpkgs.nixlore.dev>
+References: <509036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508971#issuecomment-4230691456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509036#issuecomment-4230691723
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
+I'd rather not reintroduce this if we don't have to. It's a pretty dangerous / fragile installation method and I've never really liked that we recommend it at all. There are better options, and the scenarios where none of them are applicable seem somewhere between incredibly niche and nonexistent. There's kexec, there's installing to another partition on the same disk, and of course there's just using a NixOS disk image in the first place. I'd rather address shortcomings in those options than do things like this. For instance, for systems that don't have enough memory for the NixOS squashfs that the kexec method uses, we could improve support for systemd's `storage-target-mode.target` so you can kexec into just an initrd and format / install NixOS remotely.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chillcicada is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It just seems like something that would be better to keep out-of-tree, and I think the module as it's written in this PR now looks pretty easy to split out like that. But please let me know if I'm wrong about how niche the use case is.
