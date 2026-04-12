@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat-unwrapped: 4.8.2 -> 4.9.0
-Date: Sun, 12 Apr 2026 11:49:10 +0000
-Message-ID: <509246.patch.e2edbd867f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <509246@nixpkgs.nixlore.dev>
-References: <509246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdformat: init at 0.2.0
+Date: Sun, 12 Apr 2026 11:55:13 +0000
+Message-ID: <509234.c4231449302@nixpkgs.nixlore.dev>
+In-Reply-To: <509234@nixpkgs.nixlore.dev>
+References: <509234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509246/commits/e2edbd867f0ee07b6b3026868118d0a418a22624
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509234#issuecomment-4231449302
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weechat/weechat/releases/tag/v4.9.0
-(cherry picked from commit d5992a89c67870c8843bf4898b11b5587c2b6a6b)
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 4bc22c876f2d..0ad9bcdafde9 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
- 
- stdenv.mkDerivation rec {
-   pname = "weechat";
--  version = "4.8.2";
-+  version = "4.9.0";
- 
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-fi9hnU3NKNnYaGR2NYGhtFNJn43QZSr4Y7VARaiWTWw=";
-+    hash = "sha256-fLubJ/JafS8djEJqCPjmJe77wdPlm793WSVET3I5S28=";
-   };
- 
-   # Why is this needed? https://github.com/weechat/weechat/issues/2031
+Fixed the nixpkgs-vet issues and also tried to reduce the diff as much as possible. It should be good to review now.
