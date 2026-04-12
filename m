@@ -1,48 +1,70 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <git@xaviermaso.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remarkable-tablet-driver: init at unstable-2025-10-28
-Date: Sun, 12 Apr 2026 14:05:39 +0000
-Message-ID: <509272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remarkable-tablet-driver: init at unstable-2025-10-28
+Date: Sun, 12 Apr 2026 14:05:40 +0000
+Message-ID: <509272.patch.1cd4de234b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <509272@nixpkgs.nixlore.dev>
+References: <509272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509272/commits/1cd4de234b6b3c046e73095995596bc029205dc1
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the [`remarkable-tablet-driver`](https://github.com/FreeCap23/reMarkable-tablet-driver) package, which allows to use the ReMarkable tablet input as a PC input.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509272
-base-commit: e449e5a2b90bed95ec54e6ac3b50d92225dde25f
+ .../re/remarkable-tablet-driver/package.nix   | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/re/remarkable-tablet-driver/package.nix
+
+diff --git a/pkgs/by-name/re/remarkable-tablet-driver/package.nix b/pkgs/by-name/re/remarkable-tablet-driver/package.nix
+new file mode 100644
+index 000000000000..975a9897734c
+--- /dev/null
++++ b/pkgs/by-name/re/remarkable-tablet-driver/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  libssh,
++}:
++
++stdenv.mkDerivation {
++  pname = "remarkable-tablet-driver";
++  version = "unstable-2025-10-28";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "FreeCap23";
++    repo = "reMarkable-tablet-driver";
++    rev = "dab7a35c2fc82a8c9173b9685dcda4a45d881165";
++    sha256 = "sha256-AQhDKzxN+Gkuv0W+P53Xh4pM/iiq8zvKacPXMPYlbW8=";
++  };
++
++  # Build errors when format hardening is enabled:
++  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
++  hardeningDisable = [ "format" ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libssh
++  ];
++
++  meta = with lib; {
++    description = "A userspace tablet driver on Linux for the reMarkable Paper Table";
++    mainProgram = "rmTabletDriver";
++    homepage = "https://github.com/FreeCap23/reMarkable-tablet-driver";
++    platforms = platforms.linux;
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ pamplemousse ];
++  };
++}
