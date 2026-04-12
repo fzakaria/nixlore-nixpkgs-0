@@ -1,46 +1,66 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pacemaker: enable strictDeps, add versionCheckHook, add manpages
-Date: Sun, 12 Apr 2026 19:45:31 +0000
-Message-ID: <509354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pacemaker: enable strictDeps
+Date: Sun, 12 Apr 2026 19:45:32 +0000
+Message-ID: <509354.patch.1152ae98e34f@nixpkgs.nixlore.dev>
+In-Reply-To: <509354@nixpkgs.nixlore.dev>
+References: <509354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509354/commits/1152ae98e34f9d0a60f62c61339182eaf70f142b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509354
-base-commit: e0266b761042a859a6cde65d640d6ab5b54e461e
+ pkgs/by-name/pa/pacemaker/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pacemaker/package.nix b/pkgs/by-name/pa/pacemaker/package.nix
+index a9e5a0fc5a8b..7a775ee11e54 100644
+--- a/pkgs/by-name/pa/pacemaker/package.nix
++++ b/pkgs/by-name/pa/pacemaker/package.nix
+@@ -8,6 +8,8 @@
+   corosync,
+   dbus,
+   fetchFromGitHub,
++  getopt,
++  gettext,
+   glib,
+   gnutls,
+   libqb,
+@@ -42,25 +44,30 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     autoconf
+     automake
++    gettext
++    getopt
+     libtool
+     pkg-config
++    python3
+   ];
+ 
+   buildInputs = [
+     bash
+     bzip2
+     corosync
+-    dbus.dev
++    dbus
+     glib
+     gnutls
+     libqb
++    libtool
+     libuuid
+-    libxml2.dev
+-    libxslt.dev
++    libxml2
++    libxslt
+     pam
+-    python3
+   ];
+ 
++  strictDeps = true;
++
+   preConfigure = ''
+     ./autogen.sh --prefix="$out"
+   '';
