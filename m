@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 44.9.0 -> 44.13.3
-Date: Sun, 12 Apr 2026 20:57:04 +0000
-Message-ID: <509377.patch.058bc2d16599@nixpkgs.nixlore.dev>
-In-Reply-To: <509377@nixpkgs.nixlore.dev>
-References: <509377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/network-interfaces: remove network-setup"
+Date: Sun, 12 Apr 2026 20:58:05 +0000
+Message-ID: <509378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509377/commits/058bc2d16599f911207382ab8d9ac1820443a4d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509378
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#481473, fixes #509254
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 289f9a16c06d..11cc614d17a5 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioesphomeapi";
--  version = "44.9.0";
-+  version = "44.13.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k6yK0aBHA/BpM6uU93Z47kPvduwSlFTG7Upm0SFXcTg=";
-+    hash = "sha256-PCCz12AAZuhDzqgJGhYpncr2ICN6xWefi/s9icbMSck=";
-   };
- 
-   build-system = [
+Turns out this breaks scripted networking with systemd stage 1. Even if we assumed that systemd stage 1 wasn't now the default, I still think that makes this worthy of a revert, in the absence of a fix. But now that systemd stage 1 is the default, this is also a channel blocker.
+
+The problem is that `wantedBy = [ "foo.device" ];` doesn't work as hoped. If the device appears in stage 1, then the systemd device unit becomes active in stage 1 without pulling in any dependency for configuring it (because that only exists in stage 2). When we transition to stage 2, systemd maintains its information about unit state between stages and remembers that the device units were already active. They do not become reactivated, and consequently their new stage 2 dependencies do not get pulled in.
+
+The fix is probably to do this with `SYSTEMD_WANTS=` in udev rules, rather than with `wantedBy`. The udev rules will re-fire during stage 2, though I'm not 100% clear on exactly which events that includes (e.g. if we'll get new `add` events or if we need to look for a different `ACTION` or anything like that). This is going to require some experimentation and testing that I don't have time for today.
+
+Given that this is addressing a channel blocker, I think this revert should be merged if a fix can't be merged instead before the next unstable-small eval. In either case, staging-nixos should be merged to master right after.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509378
+base-commit: 6f0cbfb390b7d97bca398331b65383f5b860bcf9
