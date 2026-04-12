@@ -1,64 +1,54 @@
-From: "Winnie" <winniehell@users.noreply.github.com>
+From: "theunpleasantowl" <theunpleasantowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playonlinux: pin Python version to 3.12
-Date: Sun, 12 Apr 2026 16:17:11 +0000
-Message-ID: <509299.patch.3e85677fa702@nixpkgs.nixlore.dev>
-In-Reply-To: <509299@nixpkgs.nixlore.dev>
-References: <509299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cider: mark as broken
+Date: Sun, 12 Apr 2026 16:25:53 +0000
+Message-ID: <509300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509299/commits/3e85677fa702783b6d5a8b2b721fd9fad153625c
-X-GitHub-Login: winniehell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509300
+X-GitHub-Login: theunpleasantowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes error on startup:
+Following up on issue: https://github.com/NixOS/nixpkgs/issues/204488#issuecomment-4148916701
 
-```
-/nix/store/1x1nza90hwvnxc57bzizgryjh8hh2bqi-playonlinux-4.4/share/playonlinux/python/mainwindow.py:709: SyntaxWarning: invalid escape sequence '\|'
-  \|XPM (*.xpm)|*.xpm;*.XPM\
-Traceback (most recent call last):
-  File "/nix/store/1x1nza90hwvnxc57bzizgryjh8hh2bqi-playonlinux-4.4/share/playonlinux/python/mainwindow.py", line 39, in <module>
-    import lib.lng as lng
-  File "/nix/store/1x1nza90hwvnxc57bzizgryjh8hh2bqi-playonlinux-4.4/share/playonlinux/python/lib/lng.py", line 6, in <module>
-    from . import Variables
-  File "/nix/store/1x1nza90hwvnxc57bzizgryjh8hh2bqi-playonlinux-4.4/share/playonlinux/python/lib/Variables.py", line 6, in <module>
-    import wx, lib.playonlinux as playonlinux
-  File "/nix/store/1x1nza90hwvnxc57bzizgryjh8hh2bqi-playonlinux-4.4/share/playonlinux/python/lib/playonlinux.py", line 8, in <module>
-    import subprocess, shlex, pipes, wx
-ModuleNotFoundError: No module named 'pipes'
-```
+It looks like this package is archived upstream and has failed to launch since circa 2022. I've tried to get it working on Wayland and X11 sessions and neither seem to work. App crashes during startup due to apparent upstream runtime error, not a packaging issue.
 
-relevant upstream issues:
+This commit marks the package as **broken**. If there's no remedy for this in Nix, we should probably consider removing the package from nixpkgs.
 
-- https://github.com/PhoenicisOrg/phoenicis/issues/2874
-- https://github.com/PhoenicisOrg/phoenicis/issues/2873
-- https://github.com/PlayOnLinux/POL-POM-4/pull/76
+## Things done
 
-see also https://docs.python.org/3.12/library/pipes.html
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Maintainer @cigrainger
+
 ---
- pkgs/by-name/pl/playonlinux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pl/playonlinux/package.nix b/pkgs/by-name/pl/playonlinux/package.nix
-index 7fc0b612e470..442843f63e85 100644
---- a/pkgs/by-name/pl/playonlinux/package.nix
-+++ b/pkgs/by-name/pl/playonlinux/package.nix
-@@ -11,7 +11,7 @@
-   mesa-demos,
-   netcat-gnu,
-   p7zip,
--  python3,
-+  python312,
-   unzip,
-   wget,
-   wine,
-@@ -70,7 +70,7 @@ let
-       libGL
-     ];
- 
--  python = python3.withPackages (
-+  python = python312.withPackages (
-     ps: with ps; [
-       wxpython
-       setuptools
+GitHub: https://github.com/NixOS/nixpkgs/pull/509300
+base-commit: 176cd43afd003d9dc1ca839e6517b6c2f1589867
