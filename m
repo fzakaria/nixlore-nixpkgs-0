@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.8.2 -> 4.9.0
-Date: Sun, 12 Apr 2026 11:49:10 +0000
-Message-ID: <507277.c4231440083@nixpkgs.nixlore.dev>
-In-Reply-To: <507277@nixpkgs.nixlore.dev>
-References: <507277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
+Date: Sun, 12 Apr 2026 13:41:20 +0000
+Message-ID: <507097.c4231621147@nixpkgs.nixlore.dev>
+In-Reply-To: <507097@nixpkgs.nixlore.dev>
+References: <507097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507277#issuecomment-4231440083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-4231621147
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #509246
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6728
