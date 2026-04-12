@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gource: 0.55 -> 0.56
-Date: Sun, 12 Apr 2026 09:20:25 +0000
-Message-ID: <500980.c4231197909@nixpkgs.nixlore.dev>
-In-Reply-To: <500980@nixpkgs.nixlore.dev>
-References: <500980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
+Date: Sun, 12 Apr 2026 15:40:53 +0000
+Message-ID: <500850.rc3069675696@nixpkgs.nixlore.dev>
+In-Reply-To: <500850.patch.2cb9c37ad3a6@nixpkgs.nixlore.dev>
+References: <500850@nixpkgs.nixlore.dev> <500850.patch.2cb9c37ad3a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500980#issuecomment-4231197909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#discussion_r3069675696
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+> @@ -24,14 +24,14 @@
+> [...]
+>    # Build options
+>    enableGTK3 ? false,
+>    gtkmm3,
+>    libpthread-stubs,
+>    wrapGAppsHook3,
+>    enableQt5 ? false,
+>    enableQt6 ? false,
+> +  enableMac ? false,
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2940
+```suggestion
+  enableMacGui ? false,
+```
