@@ -1,13 +1,13 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.certihound: init at 0.3.0
-Date: Sun, 12 Apr 2026 11:44:21 +0000
-Message-ID: <509243.c4231432972@nixpkgs.nixlore.dev>
-In-Reply-To: <509243@nixpkgs.nixlore.dev>
-References: <509243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
+Date: Sun, 12 Apr 2026 11:49:04 +0000
+Message-ID: <509106.c4231439923@nixpkgs.nixlore.dev>
+In-Reply-To: <509106@nixpkgs.nixlore.dev>
+References: <509106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509243#issuecomment-4231432972
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106#issuecomment-4231439923
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,86 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 509243`
-Commit: [`f84b21248f1bdbcc1570df0027a2663afdefac8b`](https://github.com/NixOS/nixpkgs/commit/f84b21248f1bdbcc1570df0027a2663afdefac8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f84b21248f1bdbcc1570df0027a2663afdefac8b..pull/509243/head))
-Merge: [`819b45dc2cfa64c665ec3626d6a0412021bd7a83`](https://github.com/NixOS/nixpkgs/commit/819b45dc2cfa64c665ec3626d6a0412021bd7a83)
+Command: `nixpkgs-review pr 509106`
+Commit: [`43154d576d2e25b2a1c0c459e480f8b826c41392`](https://github.com/NixOS/nixpkgs/commit/43154d576d2e25b2a1c0c459e480f8b826c41392) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43154d576d2e25b2a1c0c459e480f8b826c41392..pull/509106/head))
+Merge: [`801e37bfc6e606a379a4cb24bd217f5fad3cbb37`](https://github.com/NixOS/nixpkgs/commit/801e37bfc6e606a379a4cb24bd217f5fad3cbb37)
 
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/24305866612
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24305636147
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.certihound
-- python313Packages.certihound.dist
-- python314Packages.certihound
-- python314Packages.certihound.dist
+- nono
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.certihound
-- python313Packages.certihound.dist
-- python314Packages.certihound
-- python314Packages.certihound.dist
+- nono
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.certihound
-- python313Packages.certihound.dist
-- python314Packages.certihound
-- python314Packages.certihound.dist
+- nono
+
+---
+
+Error logs: `x86_64-darwin`
+
+nono
+<pre>test update_check::tests::test_state_roundtrip ... ok
+test update_check::tests::test_state_roundtrip_no_cached ... ok
+test update_check::tests::test_update_info_deserialize ... ok
+test trust_scan::tests::multi_subject_untrusted_publisher_blocks ... ok
+
+failures:
+
+---- profile::builtin::tests::test_all_profiles_signal_mode_resolves stdout ----
+
+thread &#x27;profile::builtin::tests::test_all_profiles_signal_mode_resolves&#x27; (120519) panicked at crates/nono-cli/src/profile/builtin.rs:372:37:
+profile &#x27;claude-code&#x27; should build caps: Failed to canonicalize path /home/nono-test/.claude: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    profile::builtin::tests::test_all_profiles_signal_mode_resolves
+
+test result: FAILED. 664 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+error: test failed, to rerun pass `-p nono-cli --bin nono`</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.certihound
-- python313Packages.certihound.dist
-- python314Packages.certihound
-- python314Packages.certihound.dist
+- nono
+
+---
+
+Error logs: `aarch64-darwin`
+
+nono
+<pre>test update_check::tests::test_state_roundtrip_no_cached ... ok
+test update_check::tests::test_update_info_deserialize ... ok
+test trust_scan::tests::multi_subject_untrusted_publisher_blocks ... ok
+test pty_proxy::tests::write_all_fd_retries_after_would_block ... ok
+
+failures:
+
+---- profile::builtin::tests::test_all_profiles_signal_mode_resolves stdout ----
+
+thread &#x27;profile::builtin::tests::test_all_profiles_signal_mode_resolves&#x27; (154980) panicked at crates/nono-cli/src/profile/builtin.rs:372:37:
+profile &#x27;claude-code&#x27; should build caps: Failed to canonicalize path /home/nono-test/.claude: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    profile::builtin::tests::test_all_profiles_signal_mode_resolves
+
+test result: FAILED. 664 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+error: test failed, to rerun pass `-p nono-cli --bin nono`</pre>
