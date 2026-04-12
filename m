@@ -1,83 +1,46 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox: fix darwin build
-Date: Sun, 12 Apr 2026 01:29:23 +0000
-Message-ID: <509098.c4230514985@nixpkgs.nixlore.dev>
-In-Reply-To: <509098@nixpkgs.nixlore.dev>
-References: <509098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/labeler.yml, ci/OWNERS: update and sync linux kernel paths
+Date: Sun, 12 Apr 2026 01:30:21 +0000
+Message-ID: <509147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509098#issuecomment-4230514985
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509147
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 509098`
-Commit: `da000bc1fdf44da28670f2ce7a1cc341a8f243fa`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- open-watcom-v2
-- open-watcom-v2-full
-- open-watcom-v2-full-unwrapped
-- open-watcom-v2-unwrapped
-
-  :white_check_mark: 2 packages built:
-
-- dosbox
-- keen4
-
----
-
-Error logs: `aarch64-darwin`
-
-open-watcom-v2-full-unwrapped
-<pre>cc nexpand.obj
-cc nfree.obj
-cc nheapchk.obj
-cc nheapmin.obj
-cc nheapset.obj
-cc nheapunl.obj
-cc nheapwal.obj
-cc nmalloc.obj
-cc nmemneed.obj
-cc nmsize.obj
-cc nrealloc.obj
-cc sbrkwnt.obj
-lib clib3s.lib
-= 01:29:14 /nix/var/nix/builds/nix-7560-1460681199/source/bld/clib/intel/library/linux.386/mf_r =
-cc chipbug.obj
-Trap
-Error(E42): Last command making (chipbug.obj) returned a bad status
-Error(E02): Make execution terminated
-&lt;pmake -d build          -h&gt; =&gt; non-zero return: 512
-Build failed</pre>
-
-open-watcom-v2-unwrapped
-<pre>cc heapgrow.obj
-cc mem.obj
-cc memavl.obj
-cc memmax.obj
-cc ncalloc.obj
-cc nexpand.obj
-cc nfree.obj
-cc nheapchk.obj
-cc nheapmin.obj
-cc nheapset.obj
-cc nheapunl.obj
-cc nheapwal.obj
-cc nmalloc.obj
-cc nmemneed.obj
-cc nmsize.obj
-cc nrealloc.obj
-cc sbrkwnt.obj
-lib clib3s.lib
-= 01:29:14 /nix/var/nix/builds/nix-7560-1460681198/source/bld/clib/intel/library/linux.386/mf_r =
-cc chipbug.obj</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/509147
+base-commit: 92659ab2738a462d77c43e7d7ca6b86354800c91
