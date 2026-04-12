@@ -1,17 +1,56 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: fix updateScript
-Date: Sun, 12 Apr 2026 09:10:29 +0000
-Message-ID: <504332.c4231182255@nixpkgs.nixlore.dev>
-In-Reply-To: <504332@nixpkgs.nixlore.dev>
-References: <504332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Sun, 12 Apr 2026 12:00:49 +0000
+Message-ID: <504200.c4231458875@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504332#issuecomment-4231182255
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-4231458875
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Now, the checks want me to set `__structuredAttrs = true;` but when I do that, building the package locally fails (the checks all succeed).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6726
+```
+this derivation will be built:
+  /nix/store/rmyqsy6a9j44zn7rzd29830kwwq1a7m6-bulwark-1.4.13.drv
+building '/nix/store/rmyqsy6a9j44zn7rzd29830kwwq1a7m6-bulwark-1.4.13.drv'...
+structuredAttrs is enabled
+Running phase: unpackPhase
+unpacking source archive /nix/store/4ny11lz82gc71mnyrxq4vim2814rbpks-source
+source root is source
+Running phase: patchPhase
+applying patch /nix/store/407ny8r0yqzjbj8whvs173blnffaxlxl-01-localfont.patch
+patching file app/layout.tsx
+Executing npmConfigHook
+Configuring npm
+Validating consistency between /build/source/package-lock.json and /nix/store/mssmg7b1q4946dbww4bwbya6lkc8n6xi-bulwark-1.4.13-npm-deps/package-lock.json
+
+thread 'main' (25) panicked at src/main.rs:326:58:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: Cannot build '/nix/store/rmyqsy6a9j44zn7rzd29830kwwq1a7m6-bulwark-1.4.13.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/in47kv6azdlyrhsriq5c74777h12jb58-bulwark-1.4.13
+       Last 14 log lines:
+       > structuredAttrs is enabled
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/4ny11lz82gc71mnyrxq4vim2814rbpks-source
+       > source root is source
+       > Running phase: patchPhase
+       > applying patch /nix/store/407ny8r0yqzjbj8whvs173blnffaxlxl-01-localfont.patch
+       > patching file app/layout.tsx
+       > Executing npmConfigHook
+       > Configuring npm
+       > Validating consistency between /build/source/package-lock.json and /nix/store/mssmg7b1q4946dbww4bwbya6lkc8n6xi-bulwark-1.4.13-npm-deps/package-lock.json
+       >
+       > thread 'main' (25) panicked at src/main.rs:326:58:
+       > called `Option::unwrap()` on a `None` value
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       For full logs, run:
+         nix log /nix/store/rmyqsy6a9j44zn7rzd29830kwwq1a7m6-bulwark-1.4.13.drv
+```
