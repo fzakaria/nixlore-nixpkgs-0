@@ -1,46 +1,39 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: 4.1.8.29-36603 -> 4.1.8.106-37335 for darwin
-Date: Sun, 12 Apr 2026 04:55:03 +0000
-Message-ID: <509176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: 4.1.8.29-36603 -> 4.1.8.106-37335 for darwin
+Date: Sun, 12 Apr 2026 04:55:04 +0000
+Message-ID: <509176.patch.798535282e13@nixpkgs.nixlore.dev>
+In-Reply-To: <509176@nixpkgs.nixlore.dev>
+References: <509176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509176/commits/798535282e137be9e442a889a94a863e270d44db
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509176
-base-commit: 9d4ffce7a5bc98aa3f5ea63c6ce9c845c163fb0e
+ pkgs/by-name/we/wechat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+index dafc0e61d4d1..2e57b779d37b 100644
+--- a/pkgs/by-name/we/wechat/package.nix
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -30,14 +30,14 @@ let
+       # https://dldir1.qq.com/weixin/mac/mac-release.xml
+       any-darwin =
+         let
+-          version = "4.1.8.29-36603";
++          version = "4.1.8.106-37335";
+           version' = lib.replaceString "-" "_" version;
+         in
+         {
+           inherit version;
+           src = fetchurl {
+             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
+-            hash = "sha256-QwWXDyJjqN2CB1dOZTb5Uv4qU4y8klUlsUS1Ny6M/ac=";
++            hash = "sha256-lygjqWbNqh9fCnhbyfEhnRdKdfQ9MOwPv5unqwJJsvE=";
+           };
+         };
+     in
