@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.posthog: 7.9.12 -> 7.11.0
-Date: Sun, 12 Apr 2026 11:18:56 +0000
-Message-ID: <509240.patch.d46b1af448b6@nixpkgs.nixlore.dev>
-In-Reply-To: <509240@nixpkgs.nixlore.dev>
-References: <509240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] weechat: 4.8.1 -> 4.8.2
+Date: Sun, 12 Apr 2026 11:19:14 +0000
+Message-ID: <509241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509240/commits/d46b1af448b6b7ae438c774202e1a03dac8f10f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/posthog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #497711.
 
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index 745d577be944..e94bf194bd76 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "posthog";
--  version = "7.9.12";
-+  version = "7.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PostHog";
-     repo = "posthog-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RW6klOCYJMyuiPniMfQDNwYAP0Qkjy9m0ztljoPmC0w=";
-+    hash = "sha256-GmwFI23HUp9/p6o+UFCES7WwvnexrBrVTDhLd/YYWOs=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509241
+base-commit: 5260051dc22d64693b7a81eaeb0c310f8ef94e6e
