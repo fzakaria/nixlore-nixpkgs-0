@@ -1,101 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
-Date: Sun, 12 Apr 2026 11:49:04 +0000
-Message-ID: <509106.c4231439923@nixpkgs.nixlore.dev>
-In-Reply-To: <509106@nixpkgs.nixlore.dev>
-References: <509106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] weechat-unwrapped: 4.8.2 -> 4.9.0
+Date: Sun, 12 Apr 2026 11:49:09 +0000
+Message-ID: <509246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106#issuecomment-4231439923
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #507277.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 509106`
-Commit: [`43154d576d2e25b2a1c0c459e480f8b826c41392`](https://github.com/NixOS/nixpkgs/commit/43154d576d2e25b2a1c0c459e480f8b826c41392) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43154d576d2e25b2a1c0c459e480f8b826c41392..pull/509106/head))
-Merge: [`801e37bfc6e606a379a4cb24bd217f5fad3cbb37`](https://github.com/NixOS/nixpkgs/commit/801e37bfc6e606a379a4cb24bd217f5fad3cbb37)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24305636147
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nono
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nono
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- nono
-
----
-
-Error logs: `x86_64-darwin`
-
-nono
-<pre>test update_check::tests::test_state_roundtrip ... ok
-test update_check::tests::test_state_roundtrip_no_cached ... ok
-test update_check::tests::test_update_info_deserialize ... ok
-test trust_scan::tests::multi_subject_untrusted_publisher_blocks ... ok
-
-failures:
-
----- profile::builtin::tests::test_all_profiles_signal_mode_resolves stdout ----
-
-thread &#x27;profile::builtin::tests::test_all_profiles_signal_mode_resolves&#x27; (120519) panicked at crates/nono-cli/src/profile/builtin.rs:372:37:
-profile &#x27;claude-code&#x27; should build caps: Failed to canonicalize path /home/nono-test/.claude: Operation not permitted (os error 1)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    profile::builtin::tests::test_all_profiles_signal_mode_resolves
-
-test result: FAILED. 664 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
-
-error: test failed, to rerun pass `-p nono-cli --bin nono`</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- nono
-
----
-
-Error logs: `aarch64-darwin`
-
-nono
-<pre>test update_check::tests::test_state_roundtrip_no_cached ... ok
-test update_check::tests::test_update_info_deserialize ... ok
-test trust_scan::tests::multi_subject_untrusted_publisher_blocks ... ok
-test pty_proxy::tests::write_all_fd_retries_after_would_block ... ok
-
-failures:
-
----- profile::builtin::tests::test_all_profiles_signal_mode_resolves stdout ----
-
-thread &#x27;profile::builtin::tests::test_all_profiles_signal_mode_resolves&#x27; (154980) panicked at crates/nono-cli/src/profile/builtin.rs:372:37:
-profile &#x27;claude-code&#x27; should build caps: Failed to canonicalize path /home/nono-test/.claude: Operation not permitted (os error 1)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    profile::builtin::tests::test_all_profiles_signal_mode_resolves
-
-test result: FAILED. 664 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
-
-error: test failed, to rerun pass `-p nono-cli --bin nono`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/509246
+base-commit: ed887aa7c16ba3118a793b64744de73c23368b9d
