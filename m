@@ -1,27 +1,17 @@
-From: "leafblowersama" <leafblowersama@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-jellyfin-exporter: init 1.4.0
-Date: Sun, 12 Apr 2026 17:01:29 +0000
-Message-ID: <505978.rc3069798205@nixpkgs.nixlore.dev>
-In-Reply-To: <505978.rc3068847187@nixpkgs.nixlore.dev>
-References: <505978@nixpkgs.nixlore.dev> <505978.rc3068847187@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2026 17:03:12 +0000
+Message-ID: <505978.r4095329524@nixpkgs.nixlore.dev>
+In-Reply-To: <505978@nixpkgs.nixlore.dev>
+References: <505978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505978#discussion_r3069798205
-X-GitHub-Login: leafblowersama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505978#pullrequestreview-4095329524
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-jellyfin-exporter/package.nix b/pkgs/by-name/pr/prometheus-jellyfin-exporter/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      description = "Prometheus exporter for Jellyfin";
-> +      homepage = "https://github.com/rebelcore/jellyfin_exporter";
-> +      license = lib.licenses.asl20;
-> +      maintainers = with lib.maintainers; [ zaz ];
-> +      mainProgram = "jellyfin_exporter";
-> +    };
-> +  };
-> +  testpkg = buildGoModule (baseAttrs // { buildTestBinaries = true; });
-
-As to whether this is cleaner or not, I'm ... not quite sure which I personally like best, really. Yes, this seems a little "cleaner" but it feels harder to read than the previous iteration to my newcomer eyes.
+The PR's base branch is set to `master`, but this PR causes 3689 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
