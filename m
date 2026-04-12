@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2026-03-12 -> 0-unstable-2026-04-11
-Date: Sun, 12 Apr 2026 10:22:36 +0000
-Message-ID: <509226.patch.169751bdf6a1@nixpkgs.nixlore.dev>
-In-Reply-To: <509226@nixpkgs.nixlore.dev>
-References: <509226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.9 -> 2026.4.10
+Date: Sun, 12 Apr 2026 10:22:43 +0000
+Message-ID: <509221.c4231293840@nixpkgs.nixlore.dev>
+In-Reply-To: <509221@nixpkgs.nixlore.dev>
+References: <509221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509226/commits/169751bdf6a1ffd2a69528bde032798c2e3debd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509221#issuecomment-4231293840
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 8d1fe9e9473f..70c867ee72e7 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2026-03-12";
-+  version = "0-unstable-2026-04-11";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "196d94338d382561e7bacb29948ffcfa5ff1b2a1";
--    hash = "sha256-5FKqphXxVSgqGXbqOL3aiZEGFSr5SMjMVIWzB0dA/+I=";
-+    rev = "341154f469b0fbb5bc5b69e591ba97ebf0e58fdb";
-+    hash = "sha256-94u6d6WyyyamUn4a4p8O9Ujl9R56p1JxthuS03B4auw=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509221`
+Commit: [`e77b5e379259446e5de26be4588620ddddaa097e`](https://github.com/NixOS/nixpkgs/commit/e77b5e379259446e5de26be4588620ddddaa097e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e77b5e379259446e5de26be4588620ddddaa097e..pull/509221/head))
+Merge: [`25861c004babd5ff28aadf4f469987ab9878e9d3`](https://github.com/NixOS/nixpkgs/commit/25861c004babd5ff28aadf4f469987ab9878e9d3)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/24304380529
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
