@@ -1,17 +1,29 @@
-From: "cggjaicf" <cggjaicf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc: 0.9.3 -> 0.9.6
-Date: Sun, 12 Apr 2026 13:12:20 +0000
-Message-ID: <496751.r4095065545@nixpkgs.nixlore.dev>
-In-Reply-To: <496751@nixpkgs.nixlore.dev>
-References: <496751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/torrserver: init module
+Date: Sun, 12 Apr 2026 21:21:06 +0000
+Message-ID: <496739.rc3070188486@nixpkgs.nixlore.dev>
+In-Reply-To: <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
+References: <496739@nixpkgs.nixlore.dev> <496739.patch.21e771a73b77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496751#pullrequestreview-4095065545
-X-GitHub-Login: cggjaicf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496739#discussion_r3070188486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/torrent/torrserver.nix b/nixos/modules/services/torrent/torrserver.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +let
+> +  cfg = config.services.torrserver;
+> +
+> +  boolFlag = name: cliName: lib.optional (cfg.${name} or false) cliName;
+> +  optFlag = name: cliName: lib.optional (cfg.${name} != null) "${cliName}=${toString cfg.${name}}";
+> +  args =
+> +    [ ]
+> +    ++ optFlag "port" "--port"
 
-Reviewed-by: cggjaicf <cggjaicf@users.noreply.github.com>
+```suggestion
+  args = optFlag "port" "--port"
+```
