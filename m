@@ -1,44 +1,52 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jolt-tui: init at 1.2.0
-Date: Sun, 12 Apr 2026 17:22:58 +0000
-Message-ID: <509298.c4232046128@nixpkgs.nixlore.dev>
-In-Reply-To: <509298@nixpkgs.nixlore.dev>
-References: <509298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [25.11] Backport golazo: init at 0.23.0
+Date: Sun, 12 Apr 2026 17:28:13 +0000
+Message-ID: <509319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509298#issuecomment-4232046128
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509319
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backported PRs:
+- https://github.com/NixOS/nixpkgs/pull/486479
+- https://github.com/NixOS/nixpkgs/pull/495624
+- https://github.com/NixOS/nixpkgs/pull/509194
+- https://github.com/NixOS/nixpkgs/pull/509326
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 509298`
-Commit: [`fd592a58e0bd0271e193b6732e0d1d183bcc4168`](https://github.com/NixOS/nixpkgs/commit/fd592a58e0bd0271e193b6732e0d1d183bcc4168) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd592a58e0bd0271e193b6732e0d1d183bcc4168..pull/509298/head))
-Merge: [`2599980687983a1c3cb2e7a58019e7b33c9f072a`](https://github.com/NixOS/nixpkgs/commit/2599980687983a1c3cb2e7a58019e7b33c9f072a)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/24310724134
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jolt-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jolt-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jolt-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/509319
+base-commit: 20f0c7cb2bc619311d501e23775ab3825ec6cea5
