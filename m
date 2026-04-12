@@ -1,123 +1,92 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nocturne: init at 0.9.5
-Date: Sun, 12 Apr 2026 21:30:44 +0000
-Message-ID: <509384.patch.9d076f6ce641@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mpris-server: init at 0.9.6
+Date: Sun, 12 Apr 2026 21:30:45 +0000
+Message-ID: <509384.patch.7886aef49a53@nixpkgs.nixlore.dev>
 In-Reply-To: <509384@nixpkgs.nixlore.dev>
 References: <509384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509384/commits/9d076f6ce64174695786974e327c853815d0358c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509384/commits/7886aef49a532866a3327c0fbfc48c325969c5ca
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nocturne/package.nix | 98 ++++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/no/nocturne/package.nix
+ .../python-modules/mpris-server/default.nix   | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mpris-server/default.nix
 
-diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
+diff --git a/pkgs/development/python-modules/mpris-server/default.nix b/pkgs/development/python-modules/mpris-server/default.nix
 new file mode 100644
-index 000000000000..9a8d466934ff
+index 000000000000..e2a52d71de5d
 --- /dev/null
-+++ b/pkgs/by-name/no/nocturne/package.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  wrapGAppsHook4,
-+  gobject-introspection,
-+  yt-dlp,
-+  gst_all_1,
-+  libadwaita,
-+  glib-networking,
-+  nix-update-script,
-+
-+    meson,
-+    ninja,
-+    pkg-config,
-+    desktop-file-utils,
-+    blueprint-compiler,
-+    libsecret,
++++ b/pkgs/development/python-modules/mpris-server/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, emoji
++, pydbus
++, pygobject3
++, strenum
++, unidecode
 +}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "nocturne";
-+  version = "0.9.5";
-+  pyproject = false;
 +
-+  src = fetchFromGitHub {
-+    owner = "Jeffser";
-+    repo = "Nocturne";
-+    tag = finalAttrs.version;
-+    hash = "sha256-xUFg5k58cw0FxUm0bYWvgUncIqvtHQTn+XD/CULWUbo=";
++buildPythonPackage rec {
++  pname = "mpris-server";
++  version = "0.9.6";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "mpris_server";
++    inherit version;
++    hash = "sha256-T0ZeDQiYIAhKR8aw3iv3rtwzc+R0PTQuIh6+Hi4rIHQ=";
 +  };
 +
-+  #sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  dependencies = with python3Packages; [
-+    mprisify
-+    requests
-+    ytmusicapi
-+    logboth
-+
-+    tinytag
-+    favicon
-+    pillow
-+    colorthief
-+    mpris-server
++  build-system = [
++    setuptools
 +  ];
 +
-+  #build-system = with python3Packages; [
-+  #  setuptools
-+  #  pip
-+  #];
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wrapGAppsHook4
-+
-+    meson
-+    ninja
-+    pkg-config
-+    desktop-file-utils
-+    blueprint-compiler
++  dependencies = [
++    emoji
++    pydbus
++    pygobject3
++    strenum
++    unidecode
 +  ];
 +
-+  buildInputs = [
-+    libadwaita
-+    libsecret
-+    # needed for gstreamer https
-+    glib-networking
-+  ]
-+  ++ (with gst_all_1; [
-+    gst-plugins-base
-+    gst-plugins-good
-+    gstreamer
-+  ]);
++  # upstream has no tests
++  doCheck = false;
 +
-+  #postInstall = ''
-+  #  make install prefix=$out
-+  #'';
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      --prefix PATH : "${lib.makeBinPath [ yt-dlp ]}"
-+      "''${gappsWrapperArgs[@]}"
-+    )
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "mpris_server" ];
 +
 +  meta = {
-+    description = "Adwaita Music Player / Library Manager for Jellyfin and Navidrome";
-+    homepage = "https://jeffser.com/nocturne";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.onny ];
-+    mainProgram = "nocturne";
++    description = "Integrate MPRIS Media Player support into your app";
++    longDescription = ''
++      mpris_server provides adapters to integrate MPRIS support in your
++      media player or device. Whereas existing MPRIS libraries for Python
++      implement clients for apps with existing MPRIS support, mpris_server
++      is a library used to implement MPRIS support in apps that don't
++      already have it.
++    '';
++    homepage = "https://github.com/alexdelorenzo/mpris_server";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ ];
 +  };
-+})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91208e3b4e53..af893e413b94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10262,6 +10262,8 @@ self: super: with self; {
+ 
+   mprisify = callPackage ../development/python-modules/mprisify { };
+ 
++  mpris-server = callPackage ../development/python-modules/mpris-server { };
++
+   mpv = callPackage ../development/python-modules/mpv { inherit (pkgs) mpv; };
+ 
+   mpyq = callPackage ../development/python-modules/mpyq { };
