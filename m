@@ -1,51 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemesh: fix build on darwin
-Date: Sun, 12 Apr 2026 15:16:45 +0000
-Message-ID: <509208.c4231783943@nixpkgs.nixlore.dev>
-In-Reply-To: <509208@nixpkgs.nixlore.dev>
-References: <509208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-04-04 -> 0-unstable-2026-04-11
+Date: Sun, 12 Apr 2026 15:16:56 +0000
+Message-ID: <509278.c4231784219@nixpkgs.nixlore.dev>
+In-Reply-To: <509278@nixpkgs.nixlore.dev>
+References: <509278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509208#issuecomment-4231783943
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509278#issuecomment-4231784219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@delafthi wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 509208`
-Commit: [`730c095281df97b5c91b3f46cd2459dd5c166354`](https://github.com/NixOS/nixpkgs/commit/730c095281df97b5c91b3f46cd2459dd5c166354) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/730c095281df97b5c91b3f46cd2459dd5c166354..pull/509208/head))
-Merge: [`72725aa2dbb21895d002f7fb2085ab40c533b147`](https://github.com/NixOS/nixpkgs/commit/72725aa2dbb21895d002f7fb2085ab40c533b147)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24309701316
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schemesh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schemesh
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- schemesh
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- schemesh
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
