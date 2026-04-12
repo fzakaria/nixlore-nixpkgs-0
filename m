@@ -1,49 +1,59 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wootility: 5.2.4 -> 5.2.5
-Date: Sun, 12 Apr 2026 09:52:51 +0000
-Message-ID: <509224.patch.eda0c70a7e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <509224@nixpkgs.nixlore.dev>
-References: <509224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.97 -> 2.1.104
+Date: Sun, 12 Apr 2026 09:56:08 +0000
+Message-ID: <509198.c4231250654@nixpkgs.nixlore.dev>
+In-Reply-To: <509198@nixpkgs.nixlore.dev>
+References: <509198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509224/commits/eda0c70a7e0ccc8a48ae23361571431af85b7f5a
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509198#issuecomment-4231250654
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://wooting.io/wootility/changelogs/5.2.5
----
- pkgs/by-name/wo/wootility/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wootility/package.nix b/pkgs/by-name/wo/wootility/package.nix
-index 961b2dade1a8..3ed0d5691ad1 100644
---- a/pkgs/by-name/wo/wootility/package.nix
-+++ b/pkgs/by-name/wo/wootility/package.nix
-@@ -7,10 +7,10 @@
- 
- let
-   pname = "wootility";
--  version = "5.2.4";
-+  version = "5.2.5";
-   src = fetchurl {
-     url = "https://wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-linux/Wootility-${version}.AppImage";
--    sha256 = "sha256-cmZX6E1Z2RdrB+uDJWeBm3woyVArmLl2+NvWhyEB3BI=";
-+    sha256 = "sha256-bDhwlI+zi13xdMXqT5ztzR7RNOLgTBxNtjGkEFezZsw=";
-   };
- in
- 
-@@ -27,9 +27,9 @@ appimageTools.wrapType2 {
-       wrapProgram $out/bin/wootility \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
- 
--      install -Dm444 ${contents}/Wootility.desktop -t $out/share/applications
--      install -Dm444 ${contents}/Wootility.png -t $out/share/icons/hicolor/1024x1024/apps
--      substituteInPlace $out/share/applications/Wootility.desktop \
-+      install -Dm444 ${contents}/wootility.desktop -t $out/share/applications
-+      install -Dm444 ${contents}/wootility.png -t $out/share/icons/hicolor/1024x1024/apps
-+      substituteInPlace $out/share/applications/wootility.desktop \
-         --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=wootility'
-     '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509198`
+Commit: [`8f1269236ac592f75b266bd785839d161e0f7e9a`](https://github.com/NixOS/nixpkgs/commit/8f1269236ac592f75b266bd785839d161e0f7e9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f1269236ac592f75b266bd785839d161e0f7e9a..pull/509198/head))
+Merge: [`918f2458e11e0e8b4cbcd8cbac520b2aeeed0f9c`](https://github.com/NixOS/nixpkgs/commit/918f2458e11e0e8b4cbcd8cbac520b2aeeed0f9c)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24303901551
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
