@@ -1,46 +1,29 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Several uses of `build-support/setup-hooks/role.bash` not properly substituted.
-Date: Sun, 12 Apr 2026 03:57:35 +0000
-Message-ID: <509166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.15.0 -> 1.18.1
+Date: Sun, 12 Apr 2026 04:00:09 +0000
+Message-ID: <509149.c4230691496@nixpkgs.nixlore.dev>
+In-Reply-To: <509149@nixpkgs.nixlore.dev>
+References: <509149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509166
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509149#issuecomment-4230691496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Such as:
+@chillcicada wants to merge this PR.
 
-https://github.com/NixOS/nixpkgs/blob/6c2e599e636dd65c4c2f0a018ef88e222ace690f/pkgs/build-support/cc-wrapper/default.nix#L594-L596
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
 
-https://github.com/NixOS/nixpkgs/blob/6c2e599e636dd65c4c2f0a018ef88e222ace690f/pkgs/build-support/bintools-wrapper/default.nix#L279-L282
-
-Which results in code like:
-
-```bash
-getTargetRoleWrapper ()
-{
-
-    case $targetOffset in
-        -1)
-            export NIX_@wrapperName@_TARGET_BUILD_@suffixSalt@=1
-        ;;
-        0)
-            export NIX_@wrapperName@_TARGET_HOST_@suffixSalt@=1
-        ;;
-        1)
-            export NIX_@wrapperName@_TARGET_TARGET_@suffixSalt@=1
-        ;;
-        *)
-            echo "gettext-0.26: used as improper sort of dependency" 1>&2;
-            return 1
-        ;;
-    esac
-}
-```
-
-being sourced into the environment. But `NIX_@wrapperName@_TARGET_HOST_@suffixSalt@` is not a valid bash variable name.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/509166
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
