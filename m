@@ -1,19 +1,29 @@
-From: "GabrielReynes" <GabrielReynes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: fix Vulkan ICD discovery
-Date: Sun, 12 Apr 2026 14:11:28 +0000
-Message-ID: <509225.c4231669340@nixpkgs.nixlore.dev>
-In-Reply-To: <509225@nixpkgs.nixlore.dev>
-References: <509225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textcompare: 0.1.9 -> 0.1.10
+Date: Sun, 12 Apr 2026 14:12:02 +0000
+Message-ID: <509213.c4231670170@nixpkgs.nixlore.dev>
+In-Reply-To: <509213@nixpkgs.nixlore.dev>
+References: <509213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509225#issuecomment-4231669340
-X-GitHub-Login: GabrielReynes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509213#issuecomment-4231670170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further testing with a fresh profile, I can confirm that `ignore-gpu-blocklist` is also needed for WebGPU — at least on NVIDIA proprietary drivers. Without it, Chromium's internal blocklist prevents Dawn from exposing a hardware adapter even when the Vulkan ICD is correctly discovered.
+@iamanaws wants to merge this PR.
 
-The feature status on a fresh profile shows `webgpu: enabled` but `vulkan: disabled_off`, which means the API is exposed but Dawn won't use the Vulkan backend.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages.
 
-The two issues are independent: without this change, Vulkan ICD discovery is broken and Vulkan can never work. With this change, ICD discovery works, and `ignore-gpu-blocklist` can then unlock WebGPU on blocklisted GPU/driver combinations.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
