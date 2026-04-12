@@ -1,23 +1,16 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Sun, 12 Apr 2026 17:19:31 +0000
-Message-ID: <444137.rc3069834397@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.rc3069824519@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.rc3069824519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia: build from source on aarch64-darwin
+Date: Sun, 12 Apr 2026 18:08:09 +0000
+Message-ID: <444056.c4232232597@nixpkgs.nixlore.dev>
+In-Reply-To: <444056@nixpkgs.nixlore.dev>
+References: <444056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r3069834397
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444056#issuecomment-4232232597
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -257,6 +257,8 @@
->    ./programs/lazygit.nix
->    ./programs/less.nix
->    ./programs/liboping.nix
-> +  ./programs/librepods.nix
-> +  ./programs/light.nix
-
-Yep, I already wondered why the checks are failing...
+Thanks for the feedback @NickCao, I've dropped the patches to 1.10 and 1.11.
+The zlib patch is based on a patch that I believe is already upstreamed and I will try to upstream the LBT patch.
