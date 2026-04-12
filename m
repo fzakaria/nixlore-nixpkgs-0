@@ -1,66 +1,176 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] nixos/firewall: use types.record for allowed{TCP,UDP}PortRanges
-Date: Sun, 12 Apr 2026 07:41:57 +0000
-Message-ID: <509197.patch.e0bc2213d52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] nixos/systemd: use types.record for systemd.units.<name>
+Date: Sun, 12 Apr 2026 07:41:58 +0000
+Message-ID: <509197.patch.94c8cb52a262@nixpkgs.nixlore.dev>
 In-Reply-To: <509197@nixpkgs.nixlore.dev>
 References: <509197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/e0bc2213d52a4d4bb35970c079d8dc1aa04c9151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509197/commits/94c8cb52a262f856ec59a16cdc1f5936bd72f387
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous `attrsOf port` accepted arbitrary keys, which both wastes
-the attrsOf merge machinery and silently allowed typos such as
-`{ form = 80; to = 90; }`. A two-field record is the natural fit,
-gives better error messages, and renders the from/to fields in the
-manual.
----
- nixos/modules/services/networking/firewall.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+The low-level unit-file option (shared by systemd.units,
+systemd.user.units and boot.initrd.systemd.units) instantiates a full
+module fixpoint per unit just to fill in `name` and the rendered
+`unit` derivation. A minimal NixOS system already carries ~80 of these
+and every high-level .services/.timers entry adds one more.
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 95308c2a9cfc..2d3bdbe00e67 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -8,6 +8,20 @@ let
+Replacing the element submodule with a flat types.record removes the
+per-instance module-system overhead while producing a byte-identical
+etc/systemd/system (system .drv hash unchanged).
+
+Minimal system: -96k thunks, -69k calls, -6MB heap.
++400 synthetic units: -585k thunks, -417k calls, -36MB heap,
+~4.5% faster -A system instantiation.
+---
+ nixos/lib/systemd-types.nix | 118 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 109 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
+index f156beebf359..b4735e3ac706 100644
+--- a/nixos/lib/systemd-types.nix
++++ b/nixos/lib/systemd-types.nix
+@@ -8,6 +8,7 @@ let
+   inherit (systemdUtils.lib)
+     automountConfig
+     makeUnit
++    unitNameType
+     mountConfig
+     pathConfig
+     sliceConfig
+@@ -20,7 +21,6 @@ let
+     ;
  
-   cfg = config.networking.firewall;
+   inherit (systemdUtils.unitOptions)
+-    concreteUnitOptions
+     stage1AutomountOptions
+     stage1CommonUnitOptions
+     stage1MountOptions
+@@ -116,16 +116,116 @@ in
  
-+  portRange = lib.types.record {
-+    declarations = [ ./firewall.nix ];
-+    fields = {
-+      from = {
-+        type = lib.types.port;
-+        description = "The start of the port range, inclusive.";
-+      };
-+      to = {
-+        type = lib.types.port;
-+        description = "The end of the port range, inclusive.";
-+      };
-+    };
-+  };
+ {
+   units = attrsOf (
+-    submodule (
+-      { name, config, ... }:
+-      {
+-        options = concreteUnitOptions;
+-        config = {
++    lib.types.record {
++      declarations = [ ./systemd-unit-options.nix ];
++      description = "systemd unit";
++      fields = {
 +
-   canonicalizePortList = ports: lib.unique (builtins.sort builtins.lessThan ports);
++        enable = {
++          type = lib.types.bool;
++          default = true;
++          description = ''
++            If set to false, this unit will be a symlink to
++            /dev/null. This is primarily useful to prevent specific
++            template instances
++            (e.g. `serial-getty@ttyS0`) from being
++            started. Note that `enable=true` does not
++            make a unit start by default at boot; if you want that, see
++            `wantedBy`.
++          '';
++        };
++
++        name = {
++          type = lib.types.str;
++          description = ''
++            The name of this systemd unit, including its extension.
++            This can be used to refer to this unit from other systemd units.
++          '';
++        };
++
++        overrideStrategy = {
++          type = lib.types.enum [
++            "asDropinIfExists"
++            "asDropin"
++          ];
++          default = "asDropinIfExists";
++          description = ''
++            Defines how unit configuration is provided for systemd:
++
++            `asDropinIfExists` creates a unit file when no unit file is provided by the package
++            otherwise it creates a drop-in file named `overrides.conf`.
++
++            `asDropin` creates a drop-in file named `overrides.conf`.
++            Mainly needed to define instances for systemd template units (e.g. `systemd-nspawn@mycontainer.service`).
++
++            See also {manpage}`systemd.unit(5)`.
++          '';
++        };
++
++        requiredBy = {
++          type = lib.types.listOf unitNameType;
++          default = [ ];
++          description = ''
++            Units that require (i.e. depend on and need to go down with) this unit.
++            As discussed in the `wantedBy` option description this also creates
++            `.requires` symlinks automatically.
++          '';
++        };
++
++        upheldBy = {
++          type = lib.types.listOf unitNameType;
++          default = [ ];
++          description = ''
++            Keep this unit running as long as the listed units are running. This is a continuously
++            enforced version of wantedBy.
++          '';
++        };
++
++        wantedBy = {
++          type = lib.types.listOf unitNameType;
++          default = [ ];
++          description = ''
++            Units that want (i.e. depend on) this unit. The default method for
++            starting a unit by default at boot time is to set this option to
++            `["multi-user.target"]` for system services. Likewise for user units
++            (`systemd.user.<name>.*`) set it to `["default.target"]` to make a unit
++            start by default when the user `<name>` logs on.
++
++            This option creates a `.wants` symlink in the given target that exists
++            statelessly without the need for running `systemctl enable`.
++            The `[Install]` section described in {manpage}`systemd.unit(5)` however is
++            not supported because it is a stateful process that does not fit well
++            into the NixOS design.
++          '';
++        };
++
++        aliases = {
++          type = lib.types.listOf unitNameType;
++          default = [ ];
++          description = "Aliases of that unit.";
++        };
++
++        text = {
++          type = lib.types.nullOr lib.types.str;
++          default = null;
++          description = "Text of this systemd unit.";
++        };
++
++        unit = {
++          type = lib.types.unspecified;
++          internal = true;
++          description = "The generated unit.";
++        };
++
++      };
++
++      finalise =
++        { name, self, ... }:
++        {
+           name = mkDefault name;
+-          unit = mkDefault (makeUnit name config);
++          unit = mkDefault (makeUnit name self);
+         };
+-      }
+-    )
++    }
+   );
  
-   commonOptions = {
-@@ -26,7 +40,7 @@ let
-     };
- 
-     allowedTCPPortRanges = lib.mkOption {
--      type = lib.types.listOf (lib.types.attrsOf lib.types.port);
-+      type = lib.types.listOf portRange;
-       default = [ ];
-       example = [
-         {
-@@ -51,7 +65,7 @@ let
-     };
- 
-     allowedUDPPortRanges = lib.mkOption {
--      type = lib.types.listOf (lib.types.attrsOf lib.types.port);
-+      type = lib.types.listOf portRange;
-       default = [ ];
-       example = [
-         {
+   services = attrsOf (submodule [
