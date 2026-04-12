@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.6.11 -> 0.6.12
-Date: Sun, 12 Apr 2026 03:45:49 +0000
-Message-ID: <509165.patch.2fb24171c546@nixpkgs.nixlore.dev>
-In-Reply-To: <509165@nixpkgs.nixlore.dev>
-References: <509165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mne: 1.11.0 -> 1.12.0
+Date: Sun, 12 Apr 2026 03:52:59 +0000
+Message-ID: <509150.c4230684115@nixpkgs.nixlore.dev>
+In-Reply-To: <509150@nixpkgs.nixlore.dev>
+References: <509150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509165/commits/2fb24171c54699c7e806702d40d10f3eef059074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509150#issuecomment-4230684115
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-flamegraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-flamegraph/package.nix b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-index 950e973d681f..3e821d17758c 100644
---- a/pkgs/by-name/ca/cargo-flamegraph/package.nix
-+++ b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-flamegraph";
--  version = "0.6.11";
-+  version = "0.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WPWS3NX6t8RNNALqYF2JMLI5HWVhsVmhg9ULZKt972I=";
-+    sha256 = "sha256-lFbVv6VN4VsAzLY35KJAQ9YNHPyR1orLBp3QuKVW94U=";
-   };
- 
--  cargoHash = "sha256-U/Cs4HRNuxq7RaWHmmLoWbiZgqumSRFRLpe1N/63q+E=";
-+  cargoHash = "sha256-i9OBHekHDvvcOLH/hQJk7AXmNKpBsekx/cT0axPnGF0=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509150`
+Commit: `4a70dd791a2886e687258efc49ae5c830e87cfdc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mne
+- python313Packages.mne.dist
+- python314Packages.mne
+- python314Packages.mne.dist
