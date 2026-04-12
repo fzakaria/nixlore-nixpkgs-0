@@ -1,81 +1,28 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] flatpak: 1.16.2 -> 1.16.6
-Date: Sun, 12 Apr 2026 11:40:54 +0000
-Message-ID: <507860.c4231427677@nixpkgs.nixlore.dev>
-In-Reply-To: <507860@nixpkgs.nixlore.dev>
-References: <507860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim: support per-plugin lua config
+Date: Sun, 12 Apr 2026 15:34:55 +0000
+Message-ID: <507984.rc3069668537@nixpkgs.nixlore.dev>
+In-Reply-To: <507984.rc3067712575@nixpkgs.nixlore.dev>
+References: <507984@nixpkgs.nixlore.dev> <507984.rc3067712575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507860#issuecomment-4231427677
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507984#discussion_r3069668537
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+> @@ -418,7 +421,11 @@ pkgs.lib.recurseIntoAttrs rec {
+> [...]
+>    inherit nvim_with_rocks_nvim;
+>    rocks_install_plenary = runTest nvim_with_rocks_nvim ''
+> -    ${nvim_with_rocks_nvim}/bin/nvim -V3log.txt -i NONE +'Rocks install plenary.nvim' +quit! -e
+> +    ${nvim_with_rocks_nvim}/bin/nvim -V3rocks-log.txt -i NONE +'Rocks install plenary.nvim' +quit! -e
+> +  '';
+> +
+> +  can_load_lua_config = runTest nvim_with_plugins ''
+> +    ${nvim_with_rocks_nvim}/bin/nvim -V3lua-config-log.txt -i NONE -c 'lua print(vim.g.nixpkgs_test_value)' +quit! -e
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507860`
-Commit: `c21ac045c15c09fc4ceb94984e96f446195830f8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 53 packages built:
-
-- autenticacao-gov-pt-bin
-- bazaar
-- cosmic-store
-- eloquent
-- field-monitor
-- flatpak
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- flatpak.debug
-- flatpak.dev
-- flatpak.devdoc
-- flatpak.doc
-- flatpak.man
-- fractal
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- kdePackages.flatpak-kcm
-- kdePackages.flatpak-kcm.debug
-- kdePackages.flatpak-kcm.dev
-- kdePackages.flatpak-kcm.devtools
-- malcontent-ui
-- malcontent-ui.dev
-- malcontent-ui.lib
-- pantheon.appcenter
-- pantheon.elementary-greeter
-- pantheon.elementary-monitor
-- pantheon.elementary-onboarding
-- pantheon.sideload
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- streamcontroller
-- vala-language-server
-- vscode-extensions.prince781.vala
-- warehouse
-- wemeet
-- xdg-desktop-portal
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-luminous
-- xdg-desktop-portal-phosh
-- xdg-desktop-portal-shana
-- xdg-desktop-portal-termfilechooser
-- xdg-desktop-portal-xapp
-- xdg-desktop-portal.installedTests
-
-My laptop really struggled with this one, gotta love being on the go
+good catch. Test was failing since I was using the wrong neovim. I've changed the test to add the neovim in the first argument to PATH to avoid this. Also added --headless to speed things up a bit. 
+Added a message to explain why it fails otherwise it's quite cryptic. We should capture output from headless and display it back to user to make tests more userfrriendly. Will be for next time though
