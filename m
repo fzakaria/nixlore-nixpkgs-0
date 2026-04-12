@@ -1,15 +1,64 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fixes and corrections
-Date: Sun, 12 Apr 2026 15:10:39 +0000
-Message-ID: <508722.c4231773755@nixpkgs.nixlore.dev>
-In-Reply-To: <508722@nixpkgs.nixlore.dev>
-References: <508722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.system_stats: 3.2.1 -> 4.0
+Date: Sun, 12 Apr 2026 15:16:04 +0000
+Message-ID: <508965.c4231782799@nixpkgs.nixlore.dev>
+In-Reply-To: <508965@nixpkgs.nixlore.dev>
+References: <508965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508722#issuecomment-4231773755
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508965#issuecomment-4231782799
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running with `VK_ICD_FILENAMES=` to suppress Vulkan detection and got the same result as the upstream binaries (through their Flatpak): it detects the Nvidia OpenGL drivers but fails with "no compatible surface formats". As this is the same behavior for both this PR and upstream, that's not a blocker and at least shows libGL itself works. As the feature flag for GLES has definitely been removed upstream, I guess users will have to take it to them if OpenGL needs further work. But if they improve their OpenGL support, it will at least directly benefit NixOS users through this PR too.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508965`
+Commit: `4afdaea00c753810dfa961a3d7f19b0ef249c321`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.system_stats
+- postgresql15Packages.system_stats
+- postgresql16Packages.system_stats
+- postgresqlPackages.system_stats (postgresql17Packages.system_stats)
+- postgresql18Packages.system_stats
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.system_stats
+- postgresql15Packages.system_stats
+- postgresql16Packages.system_stats
+- postgresqlPackages.system_stats (postgresql17Packages.system_stats)
+- postgresql18Packages.system_stats
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.system_stats
+- postgresql15Packages.system_stats
+- postgresql16Packages.system_stats
+- postgresqlPackages.system_stats (postgresql17Packages.system_stats)
+- postgresql18Packages.system_stats
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.system_stats
+- postgresql15Packages.system_stats
+- postgresql16Packages.system_stats
+- postgresqlPackages.system_stats (postgresql17Packages.system_stats)
+- postgresql18Packages.system_stats
