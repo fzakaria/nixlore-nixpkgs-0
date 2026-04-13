@@ -1,15 +1,17 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: grub only re-installing at version change causes security updates to be ineffective
-Date: Mon, 13 Apr 2026 15:08:17 +0000
-Message-ID: <486315.closed.1776092897@nixpkgs.nixlore.dev>
-In-Reply-To: <486315@nixpkgs.nixlore.dev>
-References: <486315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: patch cli stub
+Date: Mon, 13 Apr 2026 18:14:13 +0000
+Message-ID: <486253.c4238618019@nixpkgs.nixlore.dev>
+In-Reply-To: <486253@nixpkgs.nixlore.dev>
+References: <486253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486315
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486253#issuecomment-4238618019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2944
