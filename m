@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlshd: add modular service and test
-Date: Mon, 13 Apr 2026 01:31:13 +0000
-Message-ID: <508462.c4233245198@nixpkgs.nixlore.dev>
-In-Reply-To: <508462@nixpkgs.nixlore.dev>
-References: <508462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.4.6 -> 1.4.9
+Date: Mon, 13 Apr 2026 01:45:07 +0000
+Message-ID: <508082.c4233278872@nixpkgs.nixlore.dev>
+In-Reply-To: <508082@nixpkgs.nixlore.dev>
+References: <508082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508462#issuecomment-4233245198
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508082#issuecomment-4233278872
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixosTests.nfs4 (and various other tests that rely on networking) are failing on master, which is why this PR's tests are failing. Tracked in #509254. I will rebase on the fix #509378 when it's merged.
-
-https://github.com/NixOS/nixpkgs/pull/509378 is now in master. I've rebased this PR, and its testing is now passing.
+In favor of #509435.
