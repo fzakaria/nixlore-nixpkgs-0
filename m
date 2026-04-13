@@ -1,31 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-full: 2.0.3 -> 2.1.1
-Date: Mon, 13 Apr 2026 05:43:49 +0000
-Message-ID: <500658.c4234117814@nixpkgs.nixlore.dev>
-In-Reply-To: <500658@nixpkgs.nixlore.dev>
-References: <500658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_pihole-ftl-setup:_lists_fail_to_add_=E2=80=94_type_sent_in_?= =?utf-8?q?JSON_body_instead_of_query_parameter?=
+Date: Mon, 13 Apr 2026 21:19:47 +0000
+Message-ID: <500852.c4239710511@nixpkgs.nixlore.dev>
+In-Reply-To: <500852@nixpkgs.nixlore.dev>
+References: <500852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500658#issuecomment-4234117814
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500852#issuecomment-4239710511
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Passes [nixos-lima](https://github.com/nixos-lima/nixos-lima) CI: https://github.com/nixos-lima/nixos-lima/actions/runs/24319901611
-
-Actually, I should have qualified this. The configuration I am using is:
-
-```
-        devShells.default = pkgs.mkShell {
-          packages = [
-            pkgs.qemu
-            (pkgs-unstable.lima.override {
-              withAdditionalGuestAgents = true;
-              qemu = pkgs.qemu;
-            })
-          ];
-        };
-```
-
-where `pkgs` is `nixpkgs/nixos-25.11`. I was seeing stability issues in QEMU from current `nixpkgs-unstable`.
+still not working despite the update
