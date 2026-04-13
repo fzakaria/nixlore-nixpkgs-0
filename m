@@ -1,17 +1,17 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meshmc: init at 7.0.1
-Date: Mon, 13 Apr 2026 17:09:24 +0000
-Message-ID: <509620.c4238245140@nixpkgs.nixlore.dev>
-In-Reply-To: <509620@nixpkgs.nixlore.dev>
-References: <509620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-guest: add virtiofs
+Date: Mon, 13 Apr 2026 17:11:01 +0000
+Message-ID: <509628.r4100585719@nixpkgs.nixlore.dev>
+In-Reply-To: <509628@nixpkgs.nixlore.dev>
+References: <509628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509620#issuecomment-4238245140
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509628#pullrequestreview-4100585719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, you might be missing license information: #463257
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Okay, I add this one. Thanks!
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
