@@ -1,17 +1,17 @@
-From: "ranomier" <ranomier@users.noreply.github.com>
+From: "jjacke13" <jjacke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-generate-config` on unstable generates the wrong `system.stateVersion` to not invite random breaking changes
-Date: Sat, 11 Apr 2026 13:56:18 +0000
-Message-ID: <432257.c4229541220@nixpkgs.nixlore.dev>
-In-Reply-To: <432257@nixpkgs.nixlore.dev>
-References: <432257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Mon, 13 Apr 2026 10:11:14 +0000
+Message-ID: <432474.c4235588805@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432257#issuecomment-4229541220
-X-GitHub-Login: ranomier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-4235588805
+X-GitHub-Login: jjacke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am desperately searching the web for hours now, without having a definite answer to this specific question.
+> Hey @jjacke13, thanks for working on this :). If you're still interested, would you be willing to bump the version? (Also noting there was a license change.) If you're willing, I'd also be happy to be a co-maintainer.
 
-If i install a new machine with nixos-unstable, what is the correct initial value for system.stateVersion?
+Yes! Thanks for your interest! I will do it in the next couple of days :)
