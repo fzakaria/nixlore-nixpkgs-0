@@ -1,73 +1,128 @@
 From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/ente: include documentation in manual
-Date: Mon, 13 Apr 2026 20:08:34 +0000
-Message-ID: <509708.patch.f244290cdf64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ente-web: add nixosTests.ente as passthru.tests
+Date: Mon, 13 Apr 2026 20:08:35 +0000
+Message-ID: <509708.patch.98d5ac253018@nixpkgs.nixlore.dev>
 In-Reply-To: <509708@nixpkgs.nixlore.dev>
 References: <509708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708/commits/f244290cdf647436eabcbcbb6cc6d4f2bc44911c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708/commits/98d5ac253018a2a89e3def46656520aa22c3f2d1
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/redirects.json          | 15 +++++++++++++++
- nixos/modules/services/web-apps/ente.md  |  2 +-
- nixos/modules/services/web-apps/ente.nix |  5 ++++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
+ pkgs/by-name/en/ente-web/package.nix | 78 +++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index feb535c2142c..5b1a52588c16 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -1544,6 +1544,21 @@
-   "module-services-emacs-man-pages": [
-     "index.html#module-services-emacs-man-pages"
-   ],
-+  "module-services-ente": [
-+    "index.html#module-services-ente"
-+  ],
-+  "module-services-ente-quickstart": [
-+    "index.html#module-services-ente-quickstart"
-+  ],
-+  "module-services-ente-registering-users": [
-+    "index.html#module-services-ente-registering-users"
-+  ],
-+  "module-services-ente-increasing-storage-limit": [
-+    "index.html#module-services-ente-increasing-storage-limit"
-+  ],
-+  "module-services-ente-ios-background-sync": [
-+    "index.html#module-services-ente-ios-background-sync"
-+  ],
-   "module-services-livebook": [
-     "index.html#module-services-livebook"
-   ],
-diff --git a/nixos/modules/services/web-apps/ente.md b/nixos/modules/services/web-apps/ente.md
-index cb623db653cd..a904461870a9 100644
---- a/nixos/modules/services/web-apps/ente.md
-+++ b/nixos/modules/services/web-apps/ente.md
-@@ -115,7 +115,7 @@ available. While adding new plans is possible in theory, it requires some
- manual database operations which isn't worthwhile. Instead, use `ente-cli`
- with your admin user to modify the storage limit.
+diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+index 4af881060245..e6b77b8d8679 100644
+--- a/pkgs/by-name/en/ente-web/package.nix
++++ b/pkgs/by-name/en/ente-web/package.nix
+@@ -22,6 +22,7 @@
+   # can set this parameter to override these occurrences with your own url. Must include the schema.
+   # Example: https://my-ente.example.com
+   enteMainUrl ? null,
++  nixosTests,
+ }:
  
--## iOS background sync
-+## iOS background sync {#module-services-ente-ios-background-sync}
+ stdenv.mkDerivation (finalAttrs: {
+@@ -104,57 +105,60 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook postInstall
+     '';
  
- On iOS, background sync is achived via a silent notification sent by the server
- every 30 minutes that allows the phone to sync for about 30 seconds, enough for
-diff --git a/nixos/modules/services/web-apps/ente.nix b/nixos/modules/services/web-apps/ente.nix
-index a432996d405b..0eda31d834a6 100644
---- a/nixos/modules/services/web-apps/ente.nix
-+++ b/nixos/modules/services/web-apps/ente.nix
-@@ -359,5 +359,8 @@ in
-     })
-   ];
+-  passthru.updateScript = writeScript "update-ente-web" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p coreutils nix-update gnugrep gnused curl
++  passthru = {
++    tests = { inherit (nixosTests) ente; };
++    updateScript = writeScript "update-ente-web" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p coreutils nix-update gnugrep gnused curl
  
--  meta.maintainers = with lib.maintainers; [ oddlama ];
-+  meta = {
-+    doc = ./ente.md;
-+    maintainers = with lib.maintainers; [ oddlama ];
+-    set -eu -o pipefail
++      set -eu -o pipefail
+ 
+-    # Assume the current working directory is Nixpkgs
+-    file_path="./pkgs/by-name/en/ente-web/package.nix"
++      # Assume the current working directory is Nixpkgs
++      file_path="./pkgs/by-name/en/ente-web/package.nix"
+ 
+-    # Extract version, then update
+-    old_version=$(grep -oP 'version = "\K[^"]+' "$file_path" | head -n1)
+-    if [[ -z "$old_version" ]]; then
+-      echo "Failed to extract old version from $file_path"
+-      exit 1
+-    fi
++      # Extract version, then update
++      old_version=$(grep -oP 'version = "\K[^"]+' "$file_path" | head -n1)
++      if [[ -z "$old_version" ]]; then
++        echo "Failed to extract old version from $file_path"
++        exit 1
++      fi
+ 
+-    nix-update ente-web --version-regex 'photos-v(.*)'
++      nix-update ente-web --version-regex 'photos-v(.*)'
+ 
+-    new_version=$(grep -oP 'version = "\K[^"]+' "$file_path" | head -n1)
+-    if [[ -z "$new_version" ]]; then
+-      echo "Failed to extract new version from $file_path"
+-      exit 1
+-    fi
++      new_version=$(grep -oP 'version = "\K[^"]+' "$file_path" | head -n1)
++      if [[ -z "$new_version" ]]; then
++        echo "Failed to extract new version from $file_path"
++        exit 1
++      fi
+ 
+-    if [[ "$old_version" == "$new_version" ]]; then
+-      echo "No update"
+-      exit 0
+-    fi
++      if [[ "$old_version" == "$new_version" ]]; then
++        echo "No update"
++        exit 0
++      fi
+ 
+-    echo "Updated to version $new_version, checking wasm-bindgen..."
++      echo "Updated to version $new_version, checking wasm-bindgen..."
+ 
+-    # Fetch Cargo.lock from GitHub instead of cloning repository
+-    cargo_lock_url="https://raw.githubusercontent.com/ente-io/ente/photos-v$new_version/web/packages/wasm/Cargo.lock"
++      # Fetch Cargo.lock from GitHub instead of cloning repository
++      cargo_lock_url="https://raw.githubusercontent.com/ente-io/ente/photos-v$new_version/web/packages/wasm/Cargo.lock"
+ 
+-    wasm_bindgen_version=$(curl -s "$cargo_lock_url" | tr -d '\r' | grep -A1 '^name = "wasm-bindgen"$' | grep -oP 'version = "\K[^"]+' | head -n1)
++      wasm_bindgen_version=$(curl -s "$cargo_lock_url" | tr -d '\r' | grep -A1 '^name = "wasm-bindgen"$' | grep -oP 'version = "\K[^"]+' | head -n1)
+ 
+-    if [[ -z "$wasm_bindgen_version" ]]; then
+-      echo "Failed to find wasm-bindgen version in Cargo.lock from $cargo_lock_url"
+-      exit 1
+-    fi
++      if [[ -z "$wasm_bindgen_version" ]]; then
++        echo "Failed to find wasm-bindgen version in Cargo.lock from $cargo_lock_url"
++        exit 1
++      fi
+ 
+-    echo "Found wasm-bindgen version: $wasm_bindgen_version"
++      echo "Found wasm-bindgen version: $wasm_bindgen_version"
+ 
+-    # Construct new attribute name
+-    wasm_bindgen_attr="wasm-bindgen-cli_''${wasm_bindgen_version//./_}"
++      # Construct new attribute name
++      wasm_bindgen_attr="wasm-bindgen-cli_''${wasm_bindgen_version//./_}"
+ 
+-    # Replace old attribute name in file
+-    sed -i "s/wasm-bindgen-cli_[0-9_]\+/$wasm_bindgen_attr/g" "$file_path"
++      # Replace old attribute name in file
++      sed -i "s/wasm-bindgen-cli_[0-9_]\+/$wasm_bindgen_attr/g" "$file_path"
+ 
+-    echo "Successfully updated wasm-bindgen-cli to $wasm_bindgen_attr"
+-  '';
++      echo "Successfully updated wasm-bindgen-cli to $wasm_bindgen_attr"
++    '';
 +  };
- }
+ 
+   meta = {
+     description = "Ente application web frontends";
