@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.29 -> 1.6.30
-Date: Mon, 13 Apr 2026 07:30:33 +0000
-Message-ID: <509465.r4097046474@nixpkgs.nixlore.dev>
-In-Reply-To: <509465@nixpkgs.nixlore.dev>
-References: <509465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
+Date: Mon, 13 Apr 2026 07:32:02 +0000
+Message-ID: <509450.c4234605590@nixpkgs.nixlore.dev>
+In-Reply-To: <509450@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509465#pullrequestreview-4097046474
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-4234605590
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Yeah, that looks like it should be enough for the tooling to follow. And keeping it relatively uncluttered for the humans is a good thing, too. :slightly_smiling_face:
