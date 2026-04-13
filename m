@@ -1,37 +1,31 @@
 From: "Michael Abramo" <abramomichael@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update vikunja
-Date: Mon, 13 Apr 2026 16:17:17 +0000
-Message-ID: <509614.patch.dfc50c52c233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja: 2.2.2 -> 2.3.0
+Date: Mon, 13 Apr 2026 16:17:18 +0000
+Message-ID: <509614.patch.221d37880c11@nixpkgs.nixlore.dev>
 In-Reply-To: <509614@nixpkgs.nixlore.dev>
 References: <509614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509614/commits/dfc50c52c233f417cafb47581781fbb1ba3b791f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509614/commits/221d37880c111663d8f3e0f7d33dba94f933ee5f
 X-GitHub-Login: mabramo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vikunja/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/vikunja/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 7e3d459a88a5..d03d20eea267 100644
+index d03d20eea267..a2aa7c871f36 100644
 --- a/pkgs/by-name/vi/vikunja/package.nix
 +++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -14,12 +14,12 @@
- }:
- 
- let
--  version = "2.2.2";
-+  version = "2.3.0";
-   src = fetchFromGitHub {
+@@ -19,7 +19,7 @@ let
      owner = "go-vikunja";
      repo = "vikunja";
      rev = "v${version}";
--    hash = "sha256-+Tqo9z+QXzcYNWZl+DoHaClkMokTa6a2S1FlazZBDyI=";
-+    hash = lib.fakeHash;
+-    hash = lib.fakeHash;
++    hash = "sha256-bdHiSFaN0vNQMhy6GPlpoFeYrk2CLvO7E30d8J/9GC0=";
    };
  
    frontend = stdenv.mkDerivation (finalAttrs: {
@@ -39,8 +33,8 @@ index 7e3d459a88a5..d03d20eea267 100644
          ;
        pnpm = pnpm_10_29_2;
        fetcherVersion = 3;
--      hash = "sha256-M1bAP9FRrMQ9TggQaXx3+PCZMTPvIxF9QVO0gKr1Irg=";
-+      hash = lib.fakeHash;
+-      hash = lib.fakeHash;
++      hash = "sha256-cDGeIrCxZtcomu3YxikutjXpVe3EeUZ/L3+3y9yx67s=";
      };
  
      nativeBuildInputs = [
@@ -48,8 +42,8 @@ index 7e3d459a88a5..d03d20eea267 100644
        mage
      ];
  
--  vendorHash = "sha256-yRSrsVbIEav+ye7wTehIzEh5/YqfOZpIqx2xFCpTfDo=";
-+  vendorHash = lib.fakeHash;
+-  vendorHash = lib.fakeHash;
++  vendorHash = "sha256-4UMnfbwL2JFnw9KZDO5sq6XCSBUD5ejeqp6vaTbYWJc=";
  
    inherit frontend;
  
