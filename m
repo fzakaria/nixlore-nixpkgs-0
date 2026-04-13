@@ -1,95 +1,40 @@
-From: "rsahwe" <rsahwe@gmx.net>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] piskel: init at 0.15.2-SNAPSHOT-unstable-2026-04-09
-Date: Mon, 13 Apr 2026 18:22:45 +0000
-Message-ID: <509659.patch.dc94bc1059a6@nixpkgs.nixlore.dev>
-In-Reply-To: <509659@nixpkgs.nixlore.dev>
-References: <509659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meshmc: init at 7.0.1
+Date: Mon, 13 Apr 2026 18:24:03 +0000
+Message-ID: <509620.c4238674198@nixpkgs.nixlore.dev>
+In-Reply-To: <509620@nixpkgs.nixlore.dev>
+References: <509620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509659/commits/dc94bc1059a6d1a94364c3524c98445842aecfab
-X-GitHub-Login: rsahwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509620#issuecomment-4238674198
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piskel/package.nix | 70 ++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/pi/piskel/package.nix
+> Now that you mention that, you've indeed written a couple _very_ similar PRs already. https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Ayongdo-hyun
+> 
+> I suggest you try to do something else in nixpkgs first, since I don't think this is going to be accepted by any committer at this point. I commend your persistence, but I think the decision has already been made not to merge your package until the fork constitutes an actual technical difference from multimc/polymc/prismlauncher...
 
-diff --git a/pkgs/by-name/pi/piskel/package.nix b/pkgs/by-name/pi/piskel/package.nix
-new file mode 100644
-index 000000000000..ef95c4c1bd8d
---- /dev/null
-+++ b/pkgs/by-name/pi/piskel/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  makeDesktopItem,
-+  makeWrapper,
-+
-+  nwjs,
-+}:
-+
-+let
-+  desktopItem = makeDesktopItem {
-+    desktopName = "Piskel";
-+    comment = "Easy-to-use sprite editor";
-+    name = "piskel";
-+    exec = "piskel";
-+    icon = "piskel";
-+    terminal = false;
-+    categories = [ "Graphics" ];
-+  };
-+in
-+buildNpmPackage rec {
-+  pname = "piskel";
-+  # Newest version is 0.15.0 and is years old already (also doesn't build correctly)
-+  version = "0.15.2-SNAPSHOT-unstable-2026-04-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "piskelapp";
-+    repo = "piskel";
-+    rev = "a6b9c02daefceb10093f71e92d52d16920ccb16e";
-+    hash = "sha256-AorkV1mqZJ9coRMRCCdYIdAwhedrBRG8GR7Y0/zPPHo=";
-+  };
-+  npmDepsHash = "sha256-tu0A5Xcz2V12pRF0LxHA48czkPR/0SslA3SEGdhdqMQ=";
-+
-+  env = {
-+    "PUPPETEER_SKIP_DOWNLOAD" = "1";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/site/dest/
-+
-+    cp -r dest/prod $out/site/dest/
-+    cp package.json $out/site/
-+
-+    install -Dm644 ${desktopItem}/share/applications/piskel.desktop -t $out/share/applications
-+    install -Dm644 src/logo.png $out/share/icons/hicolor/64x64/apps/piskel.png
-+
-+    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} \
-+      --add-flags $out/site
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Easy-to-use sprite editor";
-+    homepage = "https://github.com/piskelapp/piskel";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      rsahwe
-+    ];
-+    mainProgram = "piskel";
-+    platforms = nwjs.meta.platforms;
-+  };
-+
-+  __structuredAttrs = true;
-+}
+To clarify the point about "lack of technical differences": There are concrete differences I can point out, and this isn't just at the brand level.
+
+The full comparison is here, but GitHub reports it's currently too large to view directly:
+https://github.com/Project-Tick/Project-Tick/compare/63d4486855723290ebbd4b71632f6e54670e07c6...fad6a1066616b69d7f5fef01178efdf014c59537
+
+Yes, I did some formatting, but I want to clarify that it's accurate to the most recent commits. Also, if you look at the commit history and differences in that compare link, you'll see that I'm using my own original implementations.
+
+Here are a few examples related to packaging/compilation:
+
+* After the repository was moved, MeshMC continued with its own active commit history under `meshmc/`, rather than being a dead copy/import.
+
+* Commit `070054f` removes the `libnbtplusplus` submodule and updates both CMake and Nix references accordingly.
+
+* Commit `26f4617` removes the `libnbtplusplus` dependency and the `postUnpack` symbolic link step from `meshmc/nix/unwrapped.nix`.
+
+* Commit `210e3d4` updates the `launcher/updater/UpdateChecker.cpp` file and its tests; this is application behavior/test maintenance work, not just a cosmetic renaming.
+
+Therefore, the current situation is not "no technical difference"; A more precise objection would be "there aren't enough differences yet for nixpkgs," which is a different claim.
+
+If the concern is specifically about the acceptability threshold, I would appreciate it if this were framed as a concrete packaging policy or maturity requirement, rather than a lack of technical differences. If you still find my arguments problematic, I would gladly invite you to Project Tick's main repository.
+
+Thanks,
