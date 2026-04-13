@@ -1,40 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sigma-cli: 2.0.2 -> 3.0.0
-Date: Mon, 13 Apr 2026 23:31:12 +0000
-Message-ID: <509770.patch.15fc03cdc408@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pysigma-backend-qradar: migrate to finalAttrs
+Date: Mon, 13 Apr 2026 23:31:13 +0000
+Message-ID: <509770.patch.e19ff720495a@nixpkgs.nixlore.dev>
 In-Reply-To: <509770@nixpkgs.nixlore.dev>
 References: <509770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509770/commits/15fc03cdc4081499832e75e18b5fb1e9a4bbbb05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509770/commits/e19ff720495a9484b11b2438f1f0c19c42ab6d47
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v3.0.0
 ---
- pkgs/by-name/si/sigma-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysigma-backend-qradar/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/si/sigma-cli/package.nix b/pkgs/by-name/si/sigma-cli/package.nix
-index 4b197c6ff833..12dcdb26e283 100644
---- a/pkgs/by-name/si/sigma-cli/package.nix
-+++ b/pkgs/by-name/si/sigma-cli/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-qradar/default.nix b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
+index 163f7d2eeda7..11c598ef6ab8 100644
+--- a/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "sigma-cli";
--  version = "2.0.2";
-+  version = "3.0.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pysigma-backend-qradar";
+   version = "0.3.3";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "sigma-cli";
-     tag = "v${version}";
--    hash = "sha256-Gd41uNARH9RbyRkTDiXmP9gWTMpS9zlkb4rPF3ikRc8=";
-+    hash = "sha256-eRPOGI/mK1jFAs56MJ+VSuce95gMKEffba3cR9Sl8k0=";
+     owner = "nNipsx-Sec";
+     repo = "pySigma-backend-qradar";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-VymaxX+iqrRlf+WEt4xqEvNt5kg8xI5O/MoYahayu0o=";
    };
  
-   pythonRelaxDeps = [ "click" ];
+@@ -41,8 +41,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to support Qradar for pySigma";
+     homepage = "https://github.com/nNipsx-Sec/pySigma-backend-qradar";
+-    changelog = "https://github.com/nNipsx-Sec/pySigma-backend-qradar/releases/tag/${src.tag}";
++    changelog = "https://github.com/nNipsx-Sec/pySigma-backend-qradar/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.lgpl21Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
