@@ -1,46 +1,64 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xfce4-settings: enable strictDeps
-Date: Mon, 13 Apr 2026 19:58:56 +0000
-Message-ID: <509698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xfce4-settings: enable strictDeps
+Date: Mon, 13 Apr 2026 19:58:57 +0000
+Message-ID: <509698.patch.f87965d13e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <509698@nixpkgs.nixlore.dev>
+References: <509698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509698/commits/f87965d13e9cc5f86232d55a0d754fcbff2d83d3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+bashNonInteractive is added because lib/xfce4/settings/appearance-install-theme
+has a shebang that needs patching.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509698
-base-commit: e787d9e711e78599f0ad3ec517fcef8192efd47e
+ pkgs/by-name/xf/xfce4-settings/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/xf/xfce4-settings/package.nix b/pkgs/by-name/xf/xfce4-settings/package.nix
+index 0bbda06c2a25..dba22d99d135 100644
+--- a/pkgs/by-name/xf/xfce4-settings/package.nix
++++ b/pkgs/by-name/xf/xfce4-settings/package.nix
+@@ -18,6 +18,8 @@
+   libxfce4ui,
+   libxfce4util,
+   libxklavier,
++  libxml2,
++  bashNonInteractive,
+   withXrandr ? true,
+   upower,
+   # Disabled by default on upstream and actually causes issues:
+@@ -44,15 +46,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-EAiu29wctXg0EjdFVJOl+0nh1A0l2E44v+i/o5l/PQ8=";
+   };
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     gettext
+     pkg-config
+     xfce4-dev-tools
+     wayland-scanner
+     wrapGAppsHook3
++    libxml2
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive
+     xfce4-exo
+     garcon
+     glib
+@@ -72,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals withUpower [ upower ]
+   ++ lib.optionals withColord [ colord ];
+ 
++  strictDeps = true;
++
+   configureFlags = [
+     "--enable-maintainer-mode"
+     "--enable-pluggable-dialogs"
