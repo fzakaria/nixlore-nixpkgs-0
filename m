@@ -1,48 +1,45 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openclaw: 2026.4.10 -> 2026.4.11
-Date: Mon, 13 Apr 2026 14:51:38 +0000
-Message-ID: <509592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openclaw: 2026.4.10 -> 2026.4.11
+Date: Mon, 13 Apr 2026 14:51:39 +0000
+Message-ID: <509592.patch.b758f062ef9a@nixpkgs.nixlore.dev>
+In-Reply-To: <509592@nixpkgs.nixlore.dev>
+References: <509592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509592/commits/b758f062ef9a529e2b4c34e1ee74dc1720f1e940
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509592
-base-commit: 1a8de37e147ba3c5d5305e28af09cb4b2bfa80f8
+ pkgs/by-name/op/openclaw/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index f2b5219de215..d552a900be56 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -11,7 +11,7 @@
+   versionCheckHook,
+   rolldown,
+   installShellFiles,
+-  version ? "2026.4.10",
++  version ? "2026.4.11",
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openclaw";
+@@ -21,10 +21,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "openclaw";
+     repo = "openclaw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uQpIdemz/x0KhknVxO4ZVd3+Gg7J+PCdU0Ycc/cLczM=";
++    hash = "sha256-KDRcjb6nuJ67X7ZImjBgyWyS4YXQlv8OOAkZdZa39Ds=";
+   };
+ 
+-  pnpmDepsHash = "sha256-4tisW4TcCXyrFDkQ220cnVWm38L51UnIuDHnx79Eyjc=";
++  pnpmDepsHash = "sha256-fVy4T/JPOX0Ts6/D8pb/2iVxYy/GXJQsdefg84pl4cc=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
