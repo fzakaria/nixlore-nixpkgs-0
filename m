@@ -1,15 +1,23 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: add throw aliases for the removed 2.33 and 2.34
-Date: Mon, 13 Apr 2026 08:04:52 +0000
-Message-ID: <508940.c4234774478@nixpkgs.nixlore.dev>
-In-Reply-To: <508940@nixpkgs.nixlore.dev>
-References: <508940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Single package fixpoint step 2: add `mkPackage`
+Date: Mon, 13 Apr 2026 08:12:32 +0000
+Message-ID: <509008.r4097177024@nixpkgs.nixlore.dev>
+In-Reply-To: <509008@nixpkgs.nixlore.dev>
+References: <509008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508940#issuecomment-4234774478
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509008#pullrequestreview-4097177024
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I typoed the commit descriptions and mentioned 2.33/2.34 instead of 2.32/2.33. Oh well...
+Just first comments by reading through it once. I'll try to review more later.
+
+`mkPackage` was simultaneously intended as a cleanup: simplifying the logic and exposing less internal stuff by default. I feel like some of that was lost.
+
+We should aim to either
+- only fix `mkDerivation` and keep everything as is (perhaps even allowing to opt out of the improved single fixpoint semantics)
+- or provide a *clean* `mkPackage` alternative that's (at least in a way) simpler and more principled
+
+So not something in-between those two.
