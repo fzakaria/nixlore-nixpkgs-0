@@ -1,65 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luizribeiro" <luizribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-httpbin: 2.21.0 -> 2.22.0
-Date: Mon, 13 Apr 2026 22:39:49 +0000
-Message-ID: <509757.patch.c462991f1a64@nixpkgs.nixlore.dev>
-In-Reply-To: <509757@nixpkgs.nixlore.dev>
-References: <509757@nixpkgs.nixlore.dev>
+Subject: github-runner: __noChroot = true breaks Linux builds with sandbox = true
+Date: Mon, 13 Apr 2026 22:42:26 +0000
+Message-ID: <509758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509757/commits/c462991f1a648979ade1615c0307fa05cdc829b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509758
+X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-httpbin/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+#506237 added `__noChroot = true` to the github-runner package to work around darwin sandbox test failures. However, `__noChroot` is set unconditionally — it applies to all platforms, not just darwin.
 
-diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
-index 81bbb2938593..74e956d4ac45 100644
---- a/pkgs/by-name/go/go-httpbin/package.nix
-+++ b/pkgs/by-name/go/go-httpbin/package.nix
-@@ -2,19 +2,20 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
-   nixosTests,
-   nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "go-httpbin";
--  version = "2.21.0";
-+  version = "2.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "mccutchen";
-     repo = "go-httpbin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QJskXXieiFr406WI8gGtgcoL4pHEVzNOwM6JyYk+0EA=";
-+    hash = "sha256-+DeBJoi7bXuXx3HcO9bdGlCXiaETwsS4OawVBi3Q57o=";
-   };
- 
-   vendorHash = null;
-@@ -24,17 +25,14 @@ buildGoModule (finalAttrs: {
-   ldflags = [
-     "-s"
-     "-w"
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
-   # tests are flaky
-   doCheck = false;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--    $out/bin/go-httpbin --help &> /dev/null
--    runHook postInstallCheck
--  '';
- 
-   passthru = {
-     tests = { inherit (nixosTests) go-httpbin; };
+On Linux, where `sandbox = true` is the default, this causes the nix daemon to reject the derivation:
+
+```
+error: derivation '/nix/store/...-github-runner-2.333.1.drv' has '__noChroot' set,
+but that's not allowed when 'sandbox' is 'true'
+```
+
+This means any NixOS system that includes `services.github-runners` cannot be built with the default sandbox setting.
+
+**Proposed fix:**
+
+Gate `__noChroot` behind a platform check so it only applies on darwin where the test failures occur. Note that `__noChroot = false` doesn't work — Nix coerces `false` to an empty string in the derivation env, and the daemon treats the *presence* of the `__noChroot` key (regardless of value) as "set". The fix would need to use the nullable attr name pattern or avoid setting `__noChroot` on non-darwin entirely.
+
+cc @osnyx @veehaitch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509758
