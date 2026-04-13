@@ -1,15 +1,17 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "wq9578" <wq9578@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yggdrasil-ng: init at 0.1.4
-Date: Mon, 13 Apr 2026 10:09:43 +0000
-Message-ID: <509493.c4235580813@nixpkgs.nixlore.dev>
-In-Reply-To: <509493@nixpkgs.nixlore.dev>
-References: <509493@nixpkgs.nixlore.dev>
+Subject: Re: squashfsTools: fails to build
+Date: Mon, 13 Apr 2026 10:10:29 +0000
+Message-ID: <509294.c4235584817@nixpkgs.nixlore.dev>
+In-Reply-To: <509294@nixpkgs.nixlore.dev>
+References: <509294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509493#issuecomment-4235580813
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509294#issuecomment-4235584817
+X-GitHub-Login: wq9578
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've screwed previous PR and closed it by accident. Can't re-open it, so decide to make a new one.
+Thank you very much!
+Now it compiles flawlessly.
+Creating/mounting/unmounting with `mksquashfs`/`squashfuse`/`umount` also worked.
