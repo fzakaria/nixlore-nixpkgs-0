@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.twenty-fortyeight: 0-unstable-2026-03-31 -> 0-unstable-2026-04-10
-Date: Mon, 13 Apr 2026 07:56:05 +0000
-Message-ID: <509477.merged.1776066965@nixpkgs.nixlore.dev>
-In-Reply-To: <509477@nixpkgs.nixlore.dev>
-References: <509477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: fix missing builtin directory
+Date: Mon, 13 Apr 2026 07:56:30 +0000
+Message-ID: <509482.c4234728582@nixpkgs.nixlore.dev>
+In-Reply-To: <509482@nixpkgs.nixlore.dev>
+References: <509482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509477
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#issuecomment-4234728582
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa5223fb4d0372bf3773d0daafae1776d442e73f.
+forgot that https://github.com/NixOS/nixpkgs/pull/508589 isn't merged yet, this only happens in ols `dev-2026-03`
