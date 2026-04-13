@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.7.1 -> 0.7.2
-Date: Mon, 13 Apr 2026 06:24:18 +0000
-Message-ID: <509460.merged.1776061458@nixpkgs.nixlore.dev>
-In-Reply-To: <509460@nixpkgs.nixlore.dev>
-References: <509460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.9.0 -> 1.10.0
+Date: Mon, 13 Apr 2026 06:27:03 +0000
+Message-ID: <509461.merged.1776061623@nixpkgs.nixlore.dev>
+In-Reply-To: <509461@nixpkgs.nixlore.dev>
+References: <509461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509461
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e059c578af9efa1bd7b92ae84e31e61f2add963.
+Merged into master as 7abe6c2bc63e0fe98c0ab4fcaf6985f5547956d2.
