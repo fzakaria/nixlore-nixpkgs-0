@@ -1,15 +1,17 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil-ng: init at 0.1.4
-Date: Mon, 13 Apr 2026 08:58:21 +0000
-Message-ID: <508953.closed.1776070701@nixpkgs.nixlore.dev>
-In-Reply-To: <508953@nixpkgs.nixlore.dev>
-References: <508953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-find-repos: 2.1.0 -> 2.1.1
+Date: Mon, 13 Apr 2026 09:53:49 +0000
+Message-ID: <508986.r4097823348@nixpkgs.nixlore.dev>
+In-Reply-To: <508986@nixpkgs.nixlore.dev>
+References: <508986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508953
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508986#pullrequestreview-4097823348
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>
