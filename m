@@ -1,47 +1,70 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spire-tpm-plugin: init at 1.11.1
-Date: Mon, 13 Apr 2026 11:38:08 +0000
-Message-ID: <509533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spire-tpm-plugin: init at 1.11.1
+Date: Mon, 13 Apr 2026 11:38:09 +0000
+Message-ID: <509533.patch.a958c920524e@nixpkgs.nixlore.dev>
+In-Reply-To: <509533@nixpkgs.nixlore.dev>
+References: <509533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509533/commits/a958c920524e4301653beaefef33b91883202a3b
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509533
-base-commit: e32821a93bf01a7ab80b50011976e33d3b4d00ac
+ pkgs/by-name/sp/spire-tpm-plugin/package.nix | 45 ++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spire-tpm-plugin/package.nix
+
+diff --git a/pkgs/by-name/sp/spire-tpm-plugin/package.nix b/pkgs/by-name/sp/spire-tpm-plugin/package.nix
+new file mode 100644
+index 000000000000..299bae4d1d00
+--- /dev/null
++++ b/pkgs/by-name/sp/spire-tpm-plugin/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  openssl,
++  tpm2-tools,
++  xxd,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "spire-tpm-plugin";
++  version = "1.11.1";
++
++  src = fetchFromGitHub {
++    owner = "spiffe";
++    repo = "spire-tpm-plugin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6hy1aQg0tS2wxOZRbZLv82HQEufVmW/a5L6Da+bNeHU=";
++  };
++
++  proxyVendor = true;
++  vendorHash = "sha256-cENDkx/iz6H/AhAO1lKypHhOFz+F3gC3bMg8Jw7eeo0=";
++
++  ldflags = [ "-s" ];
++
++  buildInputs = [ openssl ];
++
++  nativeCheckInputs = [
++    openssl.bin
++    tpm2-tools
++    xxd
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Provides agent and server plugins for SPIRE to allow TPM 2-based node attestation";
++    homepage = "https://github.com/spiffe/spire-tpm-plugin";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ arianvp ];
++  };
++})
