@@ -1,15 +1,304 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 1.29.3 -> 1.29.8
-Date: Mon, 13 Apr 2026 13:22:55 +0000
-Message-ID: <509487.merged.1776086575@nixpkgs.nixlore.dev>
-In-Reply-To: <509487@nixpkgs.nixlore.dev>
-References: <509487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Mon, 13 Apr 2026 13:23:25 +0000
+Message-ID: <509452.r4098984882@nixpkgs.nixlore.dev>
+In-Reply-To: <509452@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#pullrequestreview-4098984882
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82a41ced88dfb290e9e873e859fa3c4f620d19b1.
+Approved.
+
+LGTM 👍
+
+ ## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509452`
+Commit: `76dd8e314aa2d828be88a1dea9e209c2c2a0d76d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- CuboCore.corestuff
+- haskellPackages.batchd-libvirt
+- haskellPackages.batchd-libvirt.doc
+- haskellPackages.libvirt-hs
+- haskellPackages.libvirt-hs.doc
+- htcondor
+- xmonad_log_applet
+
+  :white_check_mark: 262 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- appvm
+- astal.mpris
+- ayatana-indicator-datetime
+- blivet-gui
+- blivet-gui.dist
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- calamares
+- calamares-nixos
+- calamares-nixos.debug
+- calamares.debug
+- calls
+- calls.devdoc
+- cantata
+- ceph
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph.client)
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
+- exaile
+- f3
+- fatresize
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gitg
+- gnome-applets
+- gnome-boxes
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gparted
+- gparted-full
+- grilo-plugins
+- guestfs-tools
+- guymager
+- gvfs
+- gvfs.debug
+- hardinfo2
+- hyprpanel
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- libblockdev
+- libblockdev.dev
+- libblockdev.devdoc
+- libblockdev.python
+- libguestfs (python313Packages.guestfs)
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- lomiri.lomiri-music-app
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- marble-shell-theme
+- mate-control-center
+- mate-panel-with-applets
+- mate-panel-with-applets.man
+- mate-settings-daemon-wrapped
+- mate-settings-daemon-wrapped.man
+- mate-utils
+- mate-utils.man
+- matrix-gtk-theme
+- mediawriter
+- mgmt
+- minikube
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nemo.man
+- nixpkgs-manual
+- ns-usbloader
+- nwipe
+- ocamlPackages.ocaml_libvirt
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- parted
+- parted.dev
+- parted.info
+- parted.man
+- perl5Packages.SysVirt
+- perl5Packages.SysVirt.devdoc
+- phosh
+- phosh-mobile-settings
+- planify
+- plasticity
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- python313Packages.pyparted
+- python313Packages.pyparted.dist
+- python314Packages.blivet
+- python314Packages.blivet.dist
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.libvirt
+- python314Packages.libvirt.dist
+- python314Packages.pyparted
+- python314Packages.pyparted.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rapidraw
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_3.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
+- solo5
+- solo5.debug
+- swaynotificationcenter
+- swaysettings
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- tparted
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- usbimager
+- usermount
+- vagrant
+- valent
+- vifm-full
+- vimix-gtk-themes
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- woeusb
+- woeusb-ng
+- woeusb-ng.dist
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
