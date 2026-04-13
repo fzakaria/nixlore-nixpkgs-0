@@ -1,49 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.duration: 0.2.1 -> 0.3.1
-Date: Mon, 13 Apr 2026 13:48:22 +0000
-Message-ID: <509580.patch.00a033102d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <509580@nixpkgs.nixlore.dev>
-References: <509580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeal: fix build in aarch64-darwin
+Date: Mon, 13 Apr 2026 13:50:41 +0000
+Message-ID: <509581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509580/commits/00a033102d2d7116b780df996c347674f9d207cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509581
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/duration/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/509569
 
-diff --git a/pkgs/development/ocaml-modules/duration/default.nix b/pkgs/development/ocaml-modules/duration/default.nix
-index ba42a8b3af17..ab27a0aa2bd4 100644
---- a/pkgs/development/ocaml-modules/duration/default.nix
-+++ b/pkgs/development/ocaml-modules/duration/default.nix
-@@ -1,23 +1,20 @@
- {
-   lib,
-   buildDunePackage,
--  ocaml,
-   fetchurl,
-   alcotest,
- }:
- 
- buildDunePackage (finalAttrs: {
-   pname = "duration";
--  version = "0.2.1";
--
--  duneVersion = "3";
-+  version = "0.3.1";
- 
-   src = fetchurl {
-     url = "https://github.com/hannesm/duration/releases/download/v${finalAttrs.version}/duration-${finalAttrs.version}.tbz";
--    hash = "sha256-xzjB84z7mYIMEhzT3fgZ3ksiKPDVDqy9HMPOmefHHis=";
-+    hash = "sha256-zYjaaTlR4SEuqD4kzhf3Z+laOanOKt2gZUsy11zmjBM=";
-   };
- 
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
-   checkInputs = [ alcotest ];
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509581
+base-commit: b2ddf51ccaf42746bf169176dc50f697e2ebbed8
