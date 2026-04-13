@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1, fix build/tests
-Date: Mon, 13 Apr 2026 13:57:57 +0000
-Message-ID: <509255.merged.1776088677@nixpkgs.nixlore.dev>
-In-Reply-To: <509255@nixpkgs.nixlore.dev>
-References: <509255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.5-2 -> 1.17.6-1
+Date: Mon, 13 Apr 2026 13:59:25 +0000
+Message-ID: <509332.c4236942375@nixpkgs.nixlore.dev>
+In-Reply-To: <509332@nixpkgs.nixlore.dev>
+References: <509332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509332#issuecomment-4236942375
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb2933d558e52550497529043db32e580dd6078.
+@NixOS/nixpkgs-merge-bot merge
