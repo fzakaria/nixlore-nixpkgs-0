@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.36 -> 0.3.37
-Date: Mon, 13 Apr 2026 23:56:55 +0000
-Message-ID: <509765.c4240362733@nixpkgs.nixlore.dev>
-In-Reply-To: <509765@nixpkgs.nixlore.dev>
-References: <509765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: hotfix config defaults for sieve-less setups
+Date: Mon, 13 Apr 2026 23:57:07 +0000
+Message-ID: <509558.rc3076432673@nixpkgs.nixlore.dev>
+In-Reply-To: <509558.rc3073178942@nixpkgs.nixlore.dev>
+References: <509558@nixpkgs.nixlore.dev> <509558.rc3073178942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509765#issuecomment-4240362733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509558#discussion_r3076432673
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -163,6 +163,9 @@ let
+>      );
+>  
+>    isPre24 = versionOlder cfg.package.version "2.4";
+> +
+> +  # HACK: We can not auto-add the default for sieve_script_bin_path unless we have the pigeonhole plugin loaded. Solve this in a better way in the future
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yeah, agreed. That's what I was thinking could improve this if nothing else.
