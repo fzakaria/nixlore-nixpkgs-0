@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elements: 23.3.2 -> 23.3.3
-Date: Mon, 13 Apr 2026 21:07:13 +0000
-Message-ID: <509736.patch.b16b4bb8f70f@nixpkgs.nixlore.dev>
-In-Reply-To: <509736@nixpkgs.nixlore.dev>
-References: <509736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.0 -> 0.4.10
+Date: Mon, 13 Apr 2026 21:07:52 +0000
+Message-ID: <509717.r4101955526@nixpkgs.nixlore.dev>
+In-Reply-To: <509717@nixpkgs.nixlore.dev>
+References: <509717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509736/commits/b16b4bb8f70f9979af9667f39f4486d6afacd939
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509717#pullrequestreview-4101955526
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/elements/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/blockchains/elements/default.nix b/pkgs/applications/blockchains/elements/default.nix
-index 3252b1095731..daa9ccd0e04a 100644
---- a/pkgs/applications/blockchains/elements/default.nix
-+++ b/pkgs/applications/blockchains/elements/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = if withGui then "elements" else "elementsd";
--  version = "23.3.2";
-+  version = "23.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "ElementsProject";
-     repo = "elements";
-     rev = "elements-${finalAttrs.version}";
--    sha256 = "sha256-NLLM+stYOXcnAjEfXRerjvgMXM8jFSOyZhu/A0ZTnRw=";
-+    sha256 = "sha256-u0/IVOr6ivN7SrM44NPNqs0yPBDqElD79pKcn+384B4=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
