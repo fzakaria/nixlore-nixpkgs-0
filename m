@@ -1,46 +1,54 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: enable strictDeps
-Date: Mon, 13 Apr 2026 11:45:09 +0000
-Message-ID: <509536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: enable strictDeps
+Date: Mon, 13 Apr 2026 11:45:10 +0000
+Message-ID: <509536.patch.93cfcf1f08ae@nixpkgs.nixlore.dev>
+In-Reply-To: <509536@nixpkgs.nixlore.dev>
+References: <509536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509536/commits/93cfcf1f08ae55cdedb345a6d7bf1526881b0f47
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509536
-base-commit: 83d7d764ff0cecef72c699e534a28c52ffff9552
+ .../networking/instant-messengers/discord/linux.nix  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index be18e03f563d..f4616191e3bd 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -111,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ;
+ 
+   nativeBuildInputs = [
+-    alsa-lib
+     autoPatchelfHook
+     cups
+     libdrm
+@@ -122,14 +121,21 @@ stdenv.mkDerivation (finalAttrs: {
+     libxtst
+     libxcb
+     libxshmfence
+-    libgbm
+-    nss
+     wrapGAppsHook3
+     makeShellWrapper
+   ];
+ 
+   dontWrapGApps = true;
+ 
++  buildInputs = [
++    alsa-lib
++    libgbm
++    nspr
++    nss
++  ];
++
++  strictDeps = true;
++
+   libPath = lib.makeLibraryPath (
+     [
+       libcxx
