@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2026.1.1+0 -> 2026.2.0+0
-Date: Mon, 13 Apr 2026 15:48:03 +0000
-Message-ID: <509539.merged.1776095283@nixpkgs.nixlore.dev>
-In-Reply-To: <509539@nixpkgs.nixlore.dev>
-References: <509539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_gssapi: 10.2p1 -> 10.3p1
+Date: Mon, 13 Apr 2026 15:48:46 +0000
+Message-ID: <509494.r4100016957@nixpkgs.nixlore.dev>
+In-Reply-To: <509494@nixpkgs.nixlore.dev>
+References: <509494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509539
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509494#pullrequestreview-4100016957
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f12587b10300becea359f51f26d3972c47de6ee.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
