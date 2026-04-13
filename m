@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: add meta.changelog
-Date: Mon, 13 Apr 2026 12:19:34 +0000
-Message-ID: <509501.merged.1776082774@nixpkgs.nixlore.dev>
-In-Reply-To: <509501@nixpkgs.nixlore.dev>
-References: <509501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] juju: 3.6.11 -> 3.6.12
+Date: Mon, 13 Apr 2026 12:22:22 +0000
+Message-ID: <509521.r4098627623@nixpkgs.nixlore.dev>
+In-Reply-To: <509521@nixpkgs.nixlore.dev>
+References: <509521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509521#pullrequestreview-4098627623
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed6dfbea24297e3f2e6abd2db6df97aac75652cf.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509521`
+Commit: `c0761bb96ea105dec861d65984f1006d00d860de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- juju
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
