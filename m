@@ -1,58 +1,42 @@
-From: "preArcMed821" <preArcMed821@users.noreply.github.com>
+From: "preArcMed821" <228732420+preArcMed821@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mullvad-vpn: 2025.14 -> 2026.1
-Date: Mon, 13 Apr 2026 12:36:39 +0000
-Message-ID: <509554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvad-vpn: 2025.14 -> 2026.1
+Date: Mon, 13 Apr 2026 12:36:40 +0000
+Message-ID: <509554.patch.dededbba2177@nixpkgs.nixlore.dev>
+In-Reply-To: <509554@nixpkgs.nixlore.dev>
+References: <509554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509554/commits/dededbba2177e308a7e1eb2aba493217d0e18fe5
 X-GitHub-Login: preArcMed821
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am new to updating packages so please be kind :smile:
-
-Updated mullvad-vpn to match that of the daemon when using:
-
-  services.mullvad-vpn = {
-    enable = true;
-  };
-
-The service already uses 2026.1
-
-Notify maintainer: @ymarkus
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509554
-base-commit: 5476296e3a98ec47c116d508e25dca600fb961ec
+ pkgs/by-name/mu/mullvad-vpn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
+index 0f129ae4e6cb..071be7fa44fd 100644
+--- a/pkgs/by-name/mu/mullvad-vpn/package.nix
++++ b/pkgs/by-name/mu/mullvad-vpn/package.nix
+@@ -79,7 +79,7 @@ let
+     systemd
+   ];
+ 
+-  version = "2025.14";
++  version = "2026.1";
+ 
+   selectSystem =
+     attrs:
+@@ -91,8 +91,8 @@ let
+   };
+ 
+   hash = selectSystem {
+-    x86_64-linux = "sha256-JHuYHi4uBHzMopa45ipwsdx/3Ox/FxN3lYhBACQOCkE=";
+-    aarch64-linux = "sha256-miCh1x6sCcAbg9iX7SJzYcxJ8DIQVNdrg6b39ht8gTw=";
++    x86_64-linux = "sha256-HleajbEbw5Z1ab/E4zSR+GxDOIuvegP4N9yRFZYv7z4=";
++    aarch64-linux = "sha256-Mm2F6PB15pHgRpsw1c1PjmIAcuGaqhfAeZS5HXdoWRQ=";
+   };
+ in
+ 
