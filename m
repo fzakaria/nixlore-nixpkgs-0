@@ -1,15 +1,27 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.4.6 -> 1.4.9
-Date: Mon, 13 Apr 2026 01:45:07 +0000
-Message-ID: <508082.closed.1776044707@nixpkgs.nixlore.dev>
-In-Reply-To: <508082@nixpkgs.nixlore.dev>
-References: <508082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fq: 0.16.0 -> 0.17.0
+Date: Mon, 13 Apr 2026 02:42:29 +0000
+Message-ID: <508377.c4233425441@nixpkgs.nixlore.dev>
+In-Reply-To: <508377@nixpkgs.nixlore.dev>
+References: <508377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508082
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508377#issuecomment-4233425441
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508377`
+Commit: `08fc507e5b7d2d82e8be1df69ca743c830c4990f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fq
