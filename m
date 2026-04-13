@@ -1,90 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b-m-f" <b-m-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radarr: 6.0.4.10291 -> 6.1.1.10360
-Date: Mon, 13 Apr 2026 07:43:57 +0000
-Message-ID: <509479.patch.c5675628ce67@nixpkgs.nixlore.dev>
-In-Reply-To: <509479@nixpkgs.nixlore.dev>
-References: <509479@nixpkgs.nixlore.dev>
+Subject: gotools: collision with gopls with modernize
+Date: Mon, 13 Apr 2026 07:44:40 +0000
+Message-ID: <509480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509479/commits/c5675628ce6716ff9b9cad436b30fbe1599e89b7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509480
+X-GitHub-Login: b-m-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8af97e5a8aeda6856fb5a2315b2534255248fc5)
----
- pkgs/by-name/ra/radarr/deps.json   | 16 ++++++++--------
- pkgs/by-name/ra/radarr/package.nix |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ra/radarr/deps.json b/pkgs/by-name/ra/radarr/deps.json
-index 76ff9a8a2913..7a2c58720bfc 100644
---- a/pkgs/by-name/ra/radarr/deps.json
-+++ b/pkgs/by-name/ra/radarr/deps.json
-@@ -11,8 +11,8 @@
-   },
-   {
-     "pname": "BouncyCastle.Cryptography",
--    "version": "2.5.1",
--    "hash": "sha256-ISDd8fS6/cIJIXBFDd7F3FQ0wzWkAo4r8dvycb8iT6c="
-+    "version": "2.6.2",
-+    "hash": "sha256-Yjk2+x/RcVeccGOQOQcRKCiYzyx1mlFnhS5auCII+Ms="
-   },
-   {
-     "pname": "Castle.Core",
-@@ -116,8 +116,8 @@
-   },
-   {
-     "pname": "MailKit",
--    "version": "4.13.0",
--    "hash": "sha256-mDQpvjLB36QFdBW0EK5Ok3+vk59WxbqEsJ3yO1r+Msc="
-+    "version": "4.15.1",
-+    "hash": "sha256-ZI2ASxX1dY53YxWRii0Dow4aojR8VCEWzCWZLrH7wPw="
-   },
-   {
-     "pname": "Microsoft.ApplicationInsights",
-@@ -476,8 +476,8 @@
-   },
-   {
-     "pname": "MimeKit",
--    "version": "4.13.0",
--    "hash": "sha256-mPFMFcK+ks4aoA02JfC6JUhUyc1LTVp5siW9t3wUgNo="
-+    "version": "4.15.1",
-+    "hash": "sha256-MI4Wr+JWoxR9wsYhKmW8j1EdJ59W/O4jv5D9Zb8mEUw="
-   },
-   {
-     "pname": "Mono.Nat",
-@@ -824,8 +824,8 @@
-   },
-   {
-     "pname": "SixLabors.ImageSharp",
--    "version": "3.1.11",
--    "hash": "sha256-MlRF+3SGfahbsB1pZGKMOrsfUCx//hCo7ECrXr03DpA="
-+    "version": "3.1.12",
-+    "hash": "sha256-FR8v74w4P/1AZdW5ARW0y8zgDqLtvhxQmL1CKv68xR0="
-   },
-   {
-     "pname": "SourceGear.sqlite3",
-diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-index c0c3590450c7..af1bea0f0571 100644
---- a/pkgs/by-name/ra/radarr/package.nix
-+++ b/pkgs/by-name/ra/radarr/package.nix
-@@ -21,7 +21,7 @@
-   applyPatches,
- }:
- let
--  version = "6.0.4.10291";
-+  version = "6.1.1.10360";
-   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
-   # the already patched lockfile to `fetchYarnDeps`.
-   src = applyPatches {
-@@ -29,7 +29,7 @@ let
-       owner = "Radarr";
-       repo = "Radarr";
-       tag = "v${version}";
--      hash = "sha256-SDkLVKHTqAnZQ4AYIW9fHvnga8EV/NVfzia/Ce0G+Uc=";
-+      hash = "sha256-AtvuZFAF+KJmEp46KWrA9qHv3+IejSXxUyol2W8BWdk=";
-     };
-     postPatch = ''
-       mv src/NuGet.config NuGet.Config
+- Unstable (26.05)
+
+### Describe the bug
+
+modernize is present in both packages and that leads to a collision? 
+
+### Steps to reproduce
+
+{
+   home.packages = [
+     pkgs.go
+     pkgs.gopls
+     pkgs.gotools
+   ];
+ }
+
+
+### Expected behaviour
+
+Should be possible to install them alongside each other.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+ > pkgs.buildEnv error: two given paths contain a conflicting subpath:
+       >   `/nix/store/nlj0829rrklpg0663pspi32bgvg53jmw-gotools-0.44.0/bin/modernize' and
+       >   `/nix/store/5jmh0ngjcid1ppagdd4wb27c4jnl6bys-gopls-0.21.1/bin/modernize'
+
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.4.0, macOS 26.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.8.2) 2.30.1`
+ - nixpkgs: `/nix/store/rnl26cvpvysyz45r042rrypqm5v2gj3f-source`
+
+
+### Notify maintainers
+
+@mic92
+@rski
+@SuperSandro2000
+@zimbatm
+@SuperSandro2000
+@techknowlogick
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509480
