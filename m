@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] wolfssl: 5.9.0 -> 5.9.1
-Date: Mon, 13 Apr 2026 11:28:09 +0000
-Message-ID: <509526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: 5.9.0 -> 5.9.1
+Date: Mon, 13 Apr 2026 11:28:10 +0000
+Message-ID: <509526.patch.3ef7f58f9040@nixpkgs.nixlore.dev>
+In-Reply-To: <509526@nixpkgs.nixlore.dev>
+References: <509526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509526/commits/3ef7f58f9040a2e6ee918f02cbbd041e5253688d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #508709.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3040774c2f99756cc03c28dd78bbcb2bbd4e73f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509526
-base-commit: 8544d1269a30f8fa52f5fe80509222837cfa312d
+ pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
+index 8418be4e39d4..9712703a5935 100644
+--- a/pkgs/by-name/wo/wolfssl/package.nix
++++ b/pkgs/by-name/wo/wolfssl/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wolfssl-${variant}";
+-  version = "5.9.0";
++  version = "5.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     tag = "v${finalAttrs.version}-stable";
+-    hash = "sha256-Ov59Zt0UskADQThdzr9wni2junSpy3jiABWpiGr8xtg=";
++    hash = "sha256-FyEb94hsO2BaTEi1CJRfCsUiT1xyWCzu7Uys81g2CBE=";
+   };
+ 
+   postPatch = ''
