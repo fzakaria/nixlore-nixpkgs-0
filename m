@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.29.1 -> 1.29.2
-Date: Mon, 13 Apr 2026 22:03:50 +0000
-Message-ID: <509703.r4102211700@nixpkgs.nixlore.dev>
-In-Reply-To: <509703@nixpkgs.nixlore.dev>
-References: <509703@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for NixOS tests breakage after Dovecot 2.4/config changes
+Date: Mon, 13 Apr 2026 22:04:20 +0000
+Message-ID: <509564.c4239920443@nixpkgs.nixlore.dev>
+In-Reply-To: <509564@nixpkgs.nixlore.dev>
+References: <509564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509703#pullrequestreview-4102211700
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509564#issuecomment-4239920443
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Nevermind, builds now with my fix. (Or not, timed out after an hour. But good enough for me, I saw it logging in to dovecot)
