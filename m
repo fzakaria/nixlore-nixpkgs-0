@@ -1,25 +1,33 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
-Date: Mon, 13 Apr 2026 13:10:45 +0000
-Message-ID: <509452.rc3073193858@nixpkgs.nixlore.dev>
-In-Reply-To: <509452.rc3073076824@nixpkgs.nixlore.dev>
-References: <509452@nixpkgs.nixlore.dev> <509452.rc3073076824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.6.12 -> 3.6.21
+Date: Mon, 13 Apr 2026 13:14:19 +0000
+Message-ID: <509419.r4098925931@nixpkgs.nixlore.dev>
+In-Reply-To: <509419@nixpkgs.nixlore.dev>
+References: <509419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#discussion_r3073193858
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509419#pullrequestreview-4098925931
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parted/package.nix b/pkgs/by-name/pa/parted/package.nix
-> @@ -87,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://www.gnu.org/software/parted/";
->      license = lib.licenses.gpl3Plus;
->  
-> -    maintainers = [
-> +    maintainers = with lib.maintainers; [
-> +      kybe236
->        # Add your name here!
+Approved.
 
-adjusted it :-)
+Seems good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509419`
+Commit: `4ba0d409e73ec0fa15bbf9178c8c10a500ebdb14`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- juju
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
