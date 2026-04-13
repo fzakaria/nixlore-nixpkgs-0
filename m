@@ -1,27 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fq: 0.16.0 -> 0.17.0
-Date: Mon, 13 Apr 2026 02:45:30 +0000
-Message-ID: <508377.c4233432350@nixpkgs.nixlore.dev>
-In-Reply-To: <508377@nixpkgs.nixlore.dev>
-References: <508377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: fix login service false-positive status match
+Date: Mon, 13 Apr 2026 04:25:36 +0000
+Message-ID: <508113.c4233831017@nixpkgs.nixlore.dev>
+In-Reply-To: <508113@nixpkgs.nixlore.dev>
+References: <508113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508377#issuecomment-4233432350
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508113#issuecomment-4233831017
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It looks like this issue was fixed in another PR, which has been merged: https://github.com/NixOS/nixpkgs/pull/487609.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508377`
-Commit: `08fc507e5b7d2d82e8be1df69ca743c830c4990f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- fq
+Sorry this wasn't merged sooner!
