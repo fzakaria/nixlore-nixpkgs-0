@@ -1,31 +1,37 @@
 From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] nixosTests.amazon-init: Fix hostname
-Date: Mon, 13 Apr 2026 16:18:21 +0000
-Message-ID: <509615.patch.6323489f8025@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixos/test-driver: fix duplicate names in type check
+Date: Mon, 13 Apr 2026 16:18:22 +0000
+Message-ID: <509615.patch.79100aff14e7@nixpkgs.nixlore.dev>
 In-Reply-To: <509615@nixpkgs.nixlore.dev>
 References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/6323489f80256ac5984b3ed3454090698c1ad438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/79100aff14e76a791c9bb2de0741fb629e887adc
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ignore the NixOS configuration's hostname and only use the test driver
+attribute for the type hints. This allows for setting a different host
+name than the node name in the test without trigggering type errors in
+the typecheck phase.
+
+co-authored-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/tests/amazon-init-shell.nix | 2 +-
+ nixos/lib/testing/driver.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/amazon-init-shell.nix b/nixos/tests/amazon-init-shell.nix
-index e051faa4e2f1..1ab441c40d6c 100644
---- a/nixos/tests/amazon-init-shell.nix
-+++ b/nixos/tests/amazon-init-shell.nix
-@@ -15,7 +15,7 @@
-   meta = with lib.maintainers; {
-     maintainers = [ urbas ];
-   };
--  nodes.machine = {
-+  nodes.unnamed = {
-     imports = [
-       ../modules/profiles/headless.nix
-       ../modules/virtualisation/amazon-init.nix
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 3b082140e935..7421c25b2fbd 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -36,7 +36,7 @@ let
+       theOnlyMachine =
+         let
+           exactlyOneMachine = lib.length (lib.attrValues config.nodes) == 1;
+-          allMachineNames = map (c: c.system.name) (lib.attrValues config.allMachines);
++          allMachineNames = lib.attrNames config.allMachines;
+         in
+         lib.optional (exactlyOneMachine && !lib.elem "machine" allMachineNames) "machine";
+ 
