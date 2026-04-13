@@ -1,15 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlctl: init at 0.1.5
-Date: Mon, 13 Apr 2026 17:39:01 +0000
-Message-ID: <506913.c4238421444@nixpkgs.nixlore.dev>
-In-Reply-To: <506913@nixpkgs.nixlore.dev>
-References: <506913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mas: 5.1.0 -> 6.0.1
+Date: Mon, 13 Apr 2026 18:54:32 +0000
+Message-ID: <506669.c4238858475@nixpkgs.nixlore.dev>
+In-Reply-To: <506669@nixpkgs.nixlore.dev>
+References: <506669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506913#issuecomment-4238421444
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506669#issuecomment-4238858475
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i don't have merge access, so i can't help you more that you can help yourself. if a week has passed, feel free to link this PR in a review request thread on Discord (any of them), Discourse (specifically "Already reviewed" thread, there's a different one for the unreviewed) or Matrix
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-506669-to-release-25.11 origin/release-25.11
+cd .worktree/backport-506669-to-release-25.11
+git switch --create backport-506669-to-release-25.11
+git cherry-pick -x 9b0399489bbc03136409b5ef11714939cadf68ab
+```
