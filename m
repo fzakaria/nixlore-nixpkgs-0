@@ -1,86 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.tunit: init at 1.7.2
-Date: Mon, 13 Apr 2026 00:27:00 +0000
-Message-ID: <509421.patch.d5067b0ccb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.mpris-api: init at 1.3.0
+Date: Mon, 13 Apr 2026 00:27:01 +0000
+Message-ID: <509421.patch.21466e775f54@nixpkgs.nixlore.dev>
 In-Reply-To: <509421@nixpkgs.nixlore.dev>
 References: <509421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/d5067b0ccb628bc020e2e11d69ff558626d8f35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/21466e775f54bd13b5a855f16c750ea9275fda86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tunit/default.nix          | 47 +++++++++++++++++++
+ .../python-modules/mpris-api/default.nix      | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/tunit/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mpris-api/default.nix
 
-diff --git a/pkgs/development/python-modules/tunit/default.nix b/pkgs/development/python-modules/tunit/default.nix
+diff --git a/pkgs/development/python-modules/mpris-api/default.nix b/pkgs/development/python-modules/mpris-api/default.nix
 new file mode 100644
-index 000000000000..b57774181956
+index 000000000000..6616cc8130d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/tunit/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/mpris-api/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  dbus-next,
 +  fetchFromBitbucket,
-+  json-handler-registry,
 +  pytestCheckHook,
-+  pyyaml,
 +  setuptools,
-+  types-pyyaml,
++  tunit,
++  unidecode,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "tunit";
-+  version = "1.7.2";
++  pname = "mpris-api";
++  version = "1.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromBitbucket {
 +    owner = "massultidev";
-+    repo = "tunit";
++    repo = "mpris-api";
 +    tag = finalAttrs.version;
-+    hash = "sha256-S1YEpXQcjQ7gcJPUv4Eo32ypGFkinMjr/x4P/pFMipg=";
++    hash = "sha256-tr1McOBGTKUVLFToFmb6j8NUzl5bCH8XsNgzZT9Jv7s=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    json = [ json-handler-registry ];
-+    yaml = [
-+      pyyaml
-+      types-pyyaml
-+    ];
-+  };
++  dependencies = [
++    dbus-next
++    unidecode
++    tunit
++  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "tunit" ];
++  pythonImportsCheck = [ "mpris_api" ];
 +
 +  meta = {
-+    description = "Module for time unit types";
-+    homepage = "https://bitbucket.org/massultidev/tunit";
++    description = "Module provides an implementation of MPRIS DBus interface";
++    homepage = "https://bitbucket.org/massultidev/mpris-api/src/master/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2659c6281b80..758ca1db74b2 100644
+index 758ca1db74b2..a2ff5fda1631 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19854,6 +19854,8 @@ self: super: with self; {
+@@ -10274,6 +10274,8 @@ self: super: with self; {
  
-   tunigo = callPackage ../development/python-modules/tunigo { };
+   mpmath = callPackage ../development/python-modules/mpmath { };
  
-+  tunit = callPackage ../development/python-modules/tunit { };
++  mpris-api = callPackage ../development/python-modules/mpris-api { };
 +
-   turnt = callPackage ../development/python-modules/turnt { };
+   mprisify = callPackage ../development/python-modules/mprisify { };
  
-   turrishw = callPackage ../development/python-modules/turrishw { };
+   mpv = callPackage ../development/python-modules/mpv { inherit (pkgs) mpv; };
