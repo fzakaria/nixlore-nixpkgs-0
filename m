@@ -1,43 +1,49 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: 2.7.11 -> 2.7.12
-Date: Mon, 13 Apr 2026 18:32:38 +0000
-Message-ID: <509665.patch.2c88127c968c@nixpkgs.nixlore.dev>
-In-Reply-To: <509665@nixpkgs.nixlore.dev>
-References: <509665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fladder: 0.10.2 -> 0.10.3
+Date: Mon, 13 Apr 2026 18:40:13 +0000
+Message-ID: <509664.c4238773014@nixpkgs.nixlore.dev>
+In-Reply-To: <509664@nixpkgs.nixlore.dev>
+References: <509664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509665/commits/2c88127c968c876700c2040e766fbb4437da72ba
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509664#issuecomment-4238773014
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.12
-Diff:
-https://github.com/keepassxreboot/keepassxc/compare/2.7.11...2.7.12
-(cherry picked from commit d208f34977895cc31497d5e28661da8b3f9a960b)
----
- pkgs/by-name/ke/keepassxc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-index 7e839cfc5d01..746263672e21 100644
---- a/pkgs/by-name/ke/keepassxc/package.nix
-+++ b/pkgs/by-name/ke/keepassxc/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keepassxc";
--  version = "2.7.11";
-+  version = "2.7.12";
- 
-   src = fetchFromGitHub {
-     owner = "keepassxreboot";
-     repo = "keepassxc";
-     tag = finalAttrs.version;
--    hash = "sha256-Hec3RBC/f0GV6ZBniy+BjMAkABlg111mShrQv0aYm6g=";
-+    hash = "sha256-eg8jRaSJdRBpEOHQ8E3jXcdwRzsnyq6r4RLyltdpIB8=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509664`
+Commit: [`76784306b04830807ff467f82179c80b003259ba`](https://github.com/NixOS/nixpkgs/commit/76784306b04830807ff467f82179c80b003259ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76784306b04830807ff467f82179c80b003259ba..pull/509664/head))
+Merge: [`ee2c06fe784f4ae44b8d13d4f28271b9f7f15b6d`](https://github.com/NixOS/nixpkgs/commit/ee2c06fe784f4ae44b8d13d4f28271b9f7f15b6d)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24360146270
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fladder
+- fladder.debug
+- fladder.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fladder
+- fladder.debug
+- fladder.pubcache
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
