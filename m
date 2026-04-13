@@ -1,51 +1,46 @@
 From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwe: 0.0.67 -> 0.0.70
-Date: Mon, 13 Apr 2026 19:20:23 +0000
-Message-ID: <509683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwe: 0.0.67 -> 0.0.70
+Date: Mon, 13 Apr 2026 19:20:24 +0000
+Message-ID: <509683.patch.35c8d2dc9c22@nixpkgs.nixlore.dev>
+In-Reply-To: <509683@nixpkgs.nixlore.dev>
+References: <509683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509683/commits/35c8d2dc9c22390dd960e26fdf7bc9ef3a0163c1
 X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/iwe-org/iwe/compare/iwe-v0.0.67...iwe-v0.0.70
-
-- Version `0.0.67` introduced `iwec` (mcp server): https://github.com/iwe-org/iwe/commit/61c17f59a7a6c24bb8d08e365181bd87e0f1b02f
-- Forgot to update the `cargoBuildFlags` in the previous PR https://github.com/NixOS/nixpkgs/pull/508044
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509683
-base-commit: 969f4678d0d067f2c81343134d0c402a6d55b401
+ pkgs/by-name/iw/iwe/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+index 1f7627403802..fac827819b3d 100644
+--- a/pkgs/by-name/iw/iwe/package.nix
++++ b/pkgs/by-name/iw/iwe/package.nix
+@@ -8,19 +8,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iwe";
+-  version = "0.0.67";
++  version = "0.0.70";
+ 
+   src = fetchFromGitHub {
+     owner = "iwe-org";
+     repo = "iwe";
+     tag = "iwe-v${finalAttrs.version}";
+-    hash = "sha256-/irCQgMDuO2boitdTyl4OlkMvuyFPfsTx8Jo/VhLYuw=";
++    hash = "sha256-ehRth5vBUjswn9oM97WuMYvHs0LohXBwrdN23VRELa0=";
+   };
+ 
+-  cargoHash = "sha256-oAIF+ekKzvfT7WzQ+PE4RWUUMMDkBOFBdgwUMXBZsFk=";
++  cargoHash = "sha256-rQre02fRRcf0FCmRpWh1UHsvCpp/iLqCA4QHvSZYBwA=";
+ 
+   cargoBuildFlags = [
+     "--package=iwe"
++    "--package=iwec"
+     "--package=iwes"
+   ];
+ 
