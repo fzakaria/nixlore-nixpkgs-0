@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: 0-unstable-2026-03-25 -> 0-unstable-2026-04-09
-Date: Mon, 13 Apr 2026 21:00:20 +0000
-Message-ID: <509018.merged.1776114020@nixpkgs.nixlore.dev>
-In-Reply-To: <509018@nixpkgs.nixlore.dev>
-References: <509018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.yabause: 0-unstable-2025-12-20 -> 0-unstable-2026-04-10
+Date: Mon, 13 Apr 2026 21:00:37 +0000
+Message-ID: <509019.merged.1776114037@nixpkgs.nixlore.dev>
+In-Reply-To: <509019@nixpkgs.nixlore.dev>
+References: <509019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509019
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 849d4d3da2d149985cb686749677aa296a1061af.
+Merged into master as 1a754face48bd16dc67c19639238f4c1dd740cae.
