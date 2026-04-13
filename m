@@ -1,27 +1,17 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: use typed CLI arguments
-Date: Mon, 13 Apr 2026 18:06:06 +0000
-Message-ID: <508503.rc3074893788@nixpkgs.nixlore.dev>
-In-Reply-To: <508503.rc3071827934@nixpkgs.nixlore.dev>
-References: <508503@nixpkgs.nixlore.dev> <508503.rc3071827934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymitsubishi: 0.5.0 -> 0.5.1
+Date: Mon, 13 Apr 2026 18:08:01 +0000
+Message-ID: <508252.r4100912726@nixpkgs.nixlore.dev>
+In-Reply-To: <508252@nixpkgs.nixlore.dev>
+References: <508252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508503#discussion_r3074893788
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508252#pullrequestreview-4100912726
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-> @@ -266,55 +278,65 @@ def parser_warn(msg: str) -> None:
-> [...]
->          ):
-> -            parser.error(f"--store-path cannot be used with '{args.action}'")
-> -        if args.flake is None:
-> +            parser.error(f"--store-path cannot be used with '{action}'")
-> +        if flake is None:
->              # Disable flake auto-detection since we're using a pre-built store path
-> -            args.flake = False
-> +            flake = False
+Approved.
 
-Yes, that sounds good!
+Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
