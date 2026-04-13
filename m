@@ -1,19 +1,17 @@
-From: "emarcari-visiona" <emarcari-visiona@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
-Date: Mon, 13 Apr 2026 14:35:25 +0000
-Message-ID: <503907.r4099477038@nixpkgs.nixlore.dev>
-In-Reply-To: <503907@nixpkgs.nixlore.dev>
-References: <503907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 4.2.2 -> 5.0.3
+Date: Mon, 13 Apr 2026 14:54:19 +0000
+Message-ID: <504025.r4099612719@nixpkgs.nixlore.dev>
+In-Reply-To: <504025@nixpkgs.nixlore.dev>
+References: <504025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907#pullrequestreview-4099477038
-X-GitHub-Login: emarcari-visiona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504025#pullrequestreview-4099612719
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: emarcari-visiona <emarcari-visiona@users.noreply.github.com>
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
