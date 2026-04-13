@@ -1,27 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Mon, 13 Apr 2026 17:56:32 +0000
-Message-ID: <509346.rc3074844858@nixpkgs.nixlore.dev>
-In-Reply-To: <509346.patch.5c55071c5b8e@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev> <509346.patch.5c55071c5b8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bird2: 2.18 -> 2.18.1
+Date: Mon, 13 Apr 2026 18:02:56 +0000
+Message-ID: <509498.rc3074877466@nixpkgs.nixlore.dev>
+In-Reply-To: <509498.rc3072784404@nixpkgs.nixlore.dev>
+References: <509498@nixpkgs.nixlore.dev> <509498.rc3072784404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#discussion_r3074844858
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509498#discussion_r3074877466
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/linkding.nix b/nixos/modules/services/web-apps/linkding.nix
-> @@ -0,0 +1,404 @@
+> diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+> @@ -12,14 +12,14 @@
 > [...]
-> +        set -a
-> +        source ${environmentFile}
-> +        ${optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
-> +        set +a
-> +        ${loadSecrets}
-> +        sudo=exec
-> +        if [[ "$USER" != "${cfg.user}" ]]; then
-> +          sudo="${config.security.wrapperDir}/sudo -E -u ${cfg.user}"
+> -  version = "2.18";
+> +  version = "2.18.1";
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.nic.cz";
+>      owner = "labs";
+>      repo = "bird";
+>      rev = "v${finalAttrs.version}";
 
-I'd recommend using an [array for a command](https://mywiki.wooledge.org/BashFAQ/050) like this, to avoid any future escaping/quoting issues.
+Done
