@@ -1,51 +1,30 @@
 From: "Malte Neuss" <malteneuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.datasets: Use finalAttrs instead of rec
-Date: Mon, 13 Apr 2026 19:59:05 +0000
-Message-ID: <509699.patch.95f01459d93f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] open-webui: Add datasets_3 dependency local transformers text-to-speech (TTS
+Date: Mon, 13 Apr 2026 19:59:06 +0000
+Message-ID: <509699.patch.b13c4240604d@nixpkgs.nixlore.dev>
 In-Reply-To: <509699@nixpkgs.nixlore.dev>
 References: <509699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699/commits/95f01459d93ffb64e79cc9658aa82dadc08330b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699/commits/b13c4240604d351efa6e0e779ba4518b5e1a3776
 X-GitHub-Login: malteneuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datasets/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 9d40ebea0107..c6e3c172f8a5 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -20,7 +20,7 @@
-   tqdm,
-   xxhash,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "datasets";
-   version = "4.5.0";
-   pyproject = true;
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "datasets";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-K8JqIbYz3ZfT1t1h5dRGCo9kBQp0E+kElqzaw2InaOI=";
-   };
- 
-@@ -75,8 +75,8 @@ buildPythonPackage rec {
-     description = "Open-access datasets and evaluation metrics for natural language processing";
-     mainProgram = "datasets-cli";
-     homepage = "https://github.com/huggingface/datasets";
--    changelog = "https://github.com/huggingface/datasets/releases/tag/${src.tag}";
-+    changelog = "https://github.com/huggingface/datasets/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ osbm ];
-   };
--}
-+})
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index a991041d96ed..1988207236b8 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -110,6 +110,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       chardet
+       chromadb
+       cryptography
++      datasets_3
+       ddgs
+       docx2txt
+       einops
