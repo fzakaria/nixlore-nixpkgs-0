@@ -1,15 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: Fix build on big-endian
-Date: Mon, 13 Apr 2026 17:20:08 +0000
-Message-ID: <509631.closed.1776100808@nixpkgs.nixlore.dev>
-In-Reply-To: <509631@nixpkgs.nixlore.dev>
-References: <509631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] xdg-user-dirs: re-enable xdg autostart
+Date: Mon, 13 Apr 2026 17:20:19 +0000
+Message-ID: <509635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509631
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `staging-25.11`, triggered by a label in #489425.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509635
+base-commit: 1447596f9b640c9a334443c07c08d49ea36cee48
