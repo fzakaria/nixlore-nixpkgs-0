@@ -1,50 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signalbackup-tools: 20260407 -> 20260413
-Date: Mon, 13 Apr 2026 20:01:56 +0000
-Message-ID: <509701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signalbackup-tools: 20260407 -> 20260413
+Date: Mon, 13 Apr 2026 20:01:57 +0000
+Message-ID: <509701.patch.94466d51a76f@nixpkgs.nixlore.dev>
+In-Reply-To: <509701@nixpkgs.nixlore.dev>
+References: <509701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509701/commits/94466d51a76f5f03cf630a3db3e85fd0af33bfe1
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version. No changes that effect build.
-
 Diff: https://github.com/bepaald/signalbackup-tools/compare/20260407...20260413
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509701
-base-commit: 9c762805f6fd868c6a08ddcd7dc21eab58f9b9ef
+ pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
+index f8ed4776cb82..ec2818006a2b 100644
+--- a/pkgs/by-name/si/signalbackup-tools/package.nix
++++ b/pkgs/by-name/si/signalbackup-tools/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "signalbackup-tools";
+-  version = "20260407";
++  version = "20260413";
+ 
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     tag = finalAttrs.version;
+-    hash = "sha256-rkIhaYLRBpqMLpwOHhTAEpgqrKRc3UBMwhS1oiCcbvc=";
++    hash = "sha256-O6hi1L0oMXCJ0MiNZNObcwpszpGdv9gp0gKCjEXZtHw=";
+   };
+ 
+   nativeBuildInputs = [
