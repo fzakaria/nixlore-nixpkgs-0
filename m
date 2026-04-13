@@ -1,15 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.11] authelia: 4.39.12 -> 4.39.18
-Date: Mon, 13 Apr 2026 18:25:27 +0000
-Message-ID: <509069.merged.1776104727@nixpkgs.nixlore.dev>
-In-Reply-To: <509069@nixpkgs.nixlore.dev>
-References: <509069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uncalled-for: init at 0.3.1
+Date: Mon, 13 Apr 2026 18:45:49 +0000
+Message-ID: <509506.rc3075095227@nixpkgs.nixlore.dev>
+In-Reply-To: <509506.patch.78066a571300@nixpkgs.nixlore.dev>
+References: <509506@nixpkgs.nixlore.dev> <509506.patch.78066a571300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509069
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509506#discussion_r3075095227
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6864e9c36f4079b31f04fbbafcc7fb07585dd594.
+> diff --git a/pkgs/development/python-modules/uncalled-for/default.nix b/pkgs/development/python-modules/uncalled-for/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    pytest-cov-stub
+> +    pytest-timeout
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = {
+> +    description = "Async dependency injection for Python functions";
+> +    homepage = "https://github.com/chrisguidry/uncalled-for";
+
+```suggestion
+    homepage = "https://github.com/chrisguidry/uncalled-for";
+    changelog = "https://github.com/chrisguidry/uncalled-for/releases/tag/${finalAttrs.src.tag}";
+```
