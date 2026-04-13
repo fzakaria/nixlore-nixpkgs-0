@@ -1,40 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openbox: add versionCheckHook
-Date: Mon, 13 Apr 2026 11:36:02 +0000
-Message-ID: <509530.patch.249935e48122@nixpkgs.nixlore.dev>
-In-Reply-To: <509530@nixpkgs.nixlore.dev>
-References: <509530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icon-naming-utils: enable strictDeps
+Date: Mon, 13 Apr 2026 11:36:33 +0000
+Message-ID: <509531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509530/commits/249935e48122a7ddcd3e9c21cdb5a4b3490263d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509531
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbox/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/op/openbox/package.nix b/pkgs/by-name/op/openbox/package.nix
-index 2ba2907bada7..eb82b79eaa8f 100644
---- a/pkgs/by-name/op/openbox/package.nix
-+++ b/pkgs/by-name/op/openbox/package.nix
-@@ -18,6 +18,7 @@
-   bashNonInteractive,
-   libstartup_notification,
-   makeWrapper,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -94,6 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapPythonProgramsIn "$out/libexec" "$out ''${pythonPath[*]}"
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = {
-     description = "X window manager for non-desktop embedded systems";
-     homepage = "http://openbox.org/";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509531
+base-commit: 83d7d764ff0cecef72c699e534a28c52ffff9552
