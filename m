@@ -1,54 +1,40 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbedtls: Skip -fzero-init-padding-bits on GCC 14
-Date: Mon, 13 Apr 2026 19:25:14 +0000
-Message-ID: <509686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: Skip -fzero-init-padding-bits on GCC 14
+Date: Mon, 13 Apr 2026 19:25:15 +0000
+Message-ID: <509686.patch.bdcd56c3d695@nixpkgs.nixlore.dev>
+In-Reply-To: <509686@nixpkgs.nixlore.dev>
+References: <509686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509686/commits/bdcd56c3d695a19326f3a9374f77ad2ba9b9fa9c
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This flag is only supported since GCC 15, using it on earlier versions causes a compiler error.
+This flag is only supported since GCC 15, using it on earlier versions
+causes a compiler error.
 
-The flag restores the behaviour of earlier GCC versions when zero initializing the first member of an union. Therefore, GCC 14 and older already compile mbedtls the intended way.
+The flag restores the behaviour of earlier GCC versions when zero
+initializing the first member of an union. Therefore, GCC 14 and older
+already compile mbedtls the intended way.
 
-Fixes #509647
 Link: https://github.com/NixOS/nixpkgs/pull/504318
 Link: https://trofi.github.io/posts/328-c-union-init-and-gcc-15.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509686
-base-commit: 1447596f9b640c9a334443c07c08d49ea36cee48
+ pkgs/development/libraries/mbedtls/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+index 2a7f436e9c67..05e42594795a 100644
+--- a/pkgs/development/libraries/mbedtls/generic.nix
++++ b/pkgs/development/libraries/mbedtls/generic.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     # https://github.com/Mbed-TLS/mbedtls/releases/tag/v3.3.0 below "Requirement changes".
+     "-DGEN_FILES=off"
+   ]
+-  ++ lib.optionals stdenv.cc.isGNU [
++  ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "15.0") [
+     # mbedtls widely uses a pattern of starting unions with an
+     # unsigned int dummy member, and then initializing those unions to
+     # { 0 }.  The problem with this is that it only initializes that
