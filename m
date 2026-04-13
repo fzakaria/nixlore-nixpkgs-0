@@ -1,48 +1,32 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.twisted: disable flaky test on Darwin
-Date: Mon, 13 Apr 2026 17:14:12 +0000
-Message-ID: <509633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.twisted: disable flaky test on Darwin
+Date: Mon, 13 Apr 2026 17:14:13 +0000
+Message-ID: <509633.patch.fd2fba48283c@nixpkgs.nixlore.dev>
+In-Reply-To: <509633@nixpkgs.nixlore.dev>
+References: <509633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509633/commits/fd2fba48283c8818320f975341d4f58c43339abe
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`twisted.internet.test.test_tcp.AbortConnectionTests_SelectReactorTests.test_fullWriteBuffer` fails to complete within 120 seconds on Darwin when under load (load average > 2x number of cores). Disabled.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509633
-base-commit: 81198865596f60d466dea59f50c6eeeeb95fc299
+ pkgs/development/python-modules/twisted/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 316a281a106f..c879159bf7f0 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -191,6 +191,9 @@ buildPythonPackage rec {
+           # https://github.com/twisted/twisted/blob/twisted-25.5.0/src/twisted/internet/test/test_tcp.py
+           "AbortConnectionTests_AsyncioSelectorReactorTests.test_resumeProducingAbort"
+           "AbortConnectionTests_AsyncioSelectorReactorTests.test_resumeProducingAbortLater"
++          # Times out under load
++          # TestTimeoutError: reactor still running after 120.0 seconds
++          "AbortConnectionTests_SelectReactorTests.test_fullWriteBuffer"
+         ];
+       };
+     in
