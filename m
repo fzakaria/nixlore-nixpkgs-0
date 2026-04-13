@@ -1,27 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
-Date: Mon, 13 Apr 2026 04:54:04 +0000
-Message-ID: <503933.rc3070934090@nixpkgs.nixlore.dev>
-In-Reply-To: <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
-References: <503933@nixpkgs.nixlore.dev> <503933.patch.0732ea4fd6a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renpy: 8.4.1.25072401 -> 8.5.2.26010301-unstable-2026-03-27; add ulysseszhan as maintainer
+Date: Mon, 13 Apr 2026 05:07:53 +0000
+Message-ID: <504002.r4096497769@nixpkgs.nixlore.dev>
+In-Reply-To: <504002@nixpkgs.nixlore.dev>
+References: <504002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933#discussion_r3070934090
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504002#pullrequestreview-4096497769
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -32,16 +32,20 @@ let
-> [...]
-> +
-> +assert
-> +  (lib.elem "ariacast" providers) -> throw "music-assistant: ariacast has not been packaged, yet.";
-> +
->  python.pkgs.buildPythonApplication rec {
->    pname = "music-assistant";
-> -  version = "2.7.11";
-> +  version = "2.8.3";
+Approved.
 
-Commit message still says 2.8.0
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
