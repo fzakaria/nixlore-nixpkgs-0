@@ -1,82 +1,60 @@
 From: "Jasper Chan" <jasperchan515@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.license: init at 0.1a3
-Date: Mon, 13 Apr 2026 05:01:45 +0000
-Message-ID: <509455.patch.b9f1850f12ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] inventree-plugin-creator: init at 1.15.1
+Date: Mon, 13 Apr 2026 05:01:46 +0000
+Message-ID: <509455.patch.cfa8e0634ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <509455@nixpkgs.nixlore.dev>
 References: <509455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509455/commits/b9f1850f12ba291fa0f1bac0463496bc917e9e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509455/commits/cfa8e0634ab5fe7fd8747e99f06b062db65c421f
 X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/license/default.nix        | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/license/default.nix
+ .../in/inventree-plugin-creator/package.nix   | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/in/inventree-plugin-creator/package.nix
 
-diff --git a/pkgs/development/python-modules/license/default.nix b/pkgs/development/python-modules/license/default.nix
+diff --git a/pkgs/by-name/in/inventree-plugin-creator/package.nix b/pkgs/by-name/in/inventree-plugin-creator/package.nix
 new file mode 100644
-index 000000000000..b0695424c57a
+index 000000000000..a8e7b047f5d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/license/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/in/inventree-plugin-creator/package.nix
+@@ -0,0 +1,35 @@
 +{
-+  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  jinja2,
-+  pytestCheckHook,
-+  setuptools,
++  lib,
++  python3Packages,
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "license";
-+  version = "0.1a3";
++python3Packages.buildPythonApplication rec {
 +  pyproject = true;
-+
++  pname = "inventree";
++  version = "1.15.1";
 +  src = fetchFromGitHub {
-+    owner = "hroncok";
-+    repo = "license";
-+    tag = "v${version}";
-+    hash = "sha256-T0J54Xq5cBn+zY9mV/rw9AFv97pnOJa+E5mmlkdhi4Y=";
++    owner = "inventree";
++    repo = "plugin-creator";
++    tag = "${version}";
++    hash = "sha256-6sQL2ZizlMVrjhQExp8Piry1C0SxFM8hOn3l9ZlUIDA=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    jinja2
++  dependencies = with python3Packages; [
++    appdirs
++    cookiecutter
++    license
++    questionary
++    twine
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "license" ];
++  build-system = [ python3Packages.setuptools ];
 +
 +  meta = {
-+    description = "Python library that encapsulates free software licenses";
-+    homepage = "https://github.com/hroncok/license";
-+    changelog = "https://github.com/hroncok/license/releases/tag/${src.tag}";
++    description = "Command line tool for scaffolding a new InvenTree plugin";
++    homepage = "https://github.com/inventree/plugin-creator";
++    changelog = "https://github.com/inventree/plugin-creator/releases/tag/${version}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      gigahawk
-+    ];
++    mainProgram = "create-inventree-plugin";
++    maintainers = with lib.maintainers; [ gigahawk ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9dd0eda53f7..23d72574eb27 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8923,6 +8923,8 @@ self: super: with self; {
- 
-   liccheck = callPackage ../development/python-modules/liccheck { };
- 
-+  license = callPackage ../development/python-modules/license { };
-+
-   license-expression = callPackage ../development/python-modules/license-expression { };
- 
-   lida = callPackage ../development/python-modules/lida { };
