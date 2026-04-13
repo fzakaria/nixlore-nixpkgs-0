@@ -1,46 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tinyproxy: add patch for CVE-2026-31842
-Date: Mon, 13 Apr 2026 10:29:13 +0000
-Message-ID: <509511.patch.a0ecf8fa7e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <509511@nixpkgs.nixlore.dev>
-References: <509511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rauthy: 0.34.3 -> 0.35.1
+Date: Mon, 13 Apr 2026 10:31:03 +0000
+Message-ID: <509512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509511/commits/a0ecf8fa7e9d42563bbce0535b3cba8034bff424
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509512
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinyproxy/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Rauthy needs a manual update, since wasm-bindgen-cli has been updated.
+Also simplify the package by using `npmHooks` and unset `meta.platforms`.
 
-diff --git a/pkgs/by-name/ti/tinyproxy/package.nix b/pkgs/by-name/ti/tinyproxy/package.nix
-index 9ab1e4826f0c..035c3194b91e 100644
---- a/pkgs/by-name/ti/tinyproxy/package.nix
-+++ b/pkgs/by-name/ti/tinyproxy/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   autoreconfHook,
-   perl,
-   nixosTests,
-@@ -19,6 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "tinyproxy";
-   };
- 
-+  patches = [
-+    # Fix case-sensitive matching of "chunked" (CVE-2026-31842)
-+    (fetchpatch2 {
-+      name = "fix-chunked-case-sensitivity.patch";
-+      url = "https://github.com/tinyproxy/tinyproxy/commit/879bf844abffa0bf5fae6aff0c73179024dd9f98.patch";
-+      hash = "sha256-Nav3nXyxdoM/tIvfyPJHEYEjAtrRrJlvkMXzsQCZan4=";
-+    })
-+  ];
-+
-   # perl is needed for man page generation.
-   nativeBuildInputs = [
-     autoreconfHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509512
+base-commit: 44b2c9ea72b17678cd0a3fe566e56258617bac2d
