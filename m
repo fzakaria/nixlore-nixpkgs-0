@@ -1,22 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: use log levels
-Date: Mon, 13 Apr 2026 08:17:58 +0000
-Message-ID: <491742.r4097295075@nixpkgs.nixlore.dev>
-In-Reply-To: <491742@nixpkgs.nixlore.dev>
-References: <491742@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 10:03:17 +0000
+Message-ID: <491742.rc3072222277@nixpkgs.nixlore.dev>
+In-Reply-To: <491742.patch.149201a7e37c@nixpkgs.nixlore.dev>
+References: <491742@nixpkgs.nixlore.dev> <491742.patch.149201a7e37c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491742#pullrequestreview-4097295075
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491742#discussion_r3072222277
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 34 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 433884f8c06f04efe15acf32898aeaf994c332c6 abb7d7cbcb559804d27ba1d266852295eb94ef42
-  git push --force-with-lease
-  ```
+> diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+> @@ -151,6 +152,13 @@ def main() -> None:
+>          help="indicates that the interactive SSH backdoor is active and dumps information about it on start",
+>          type=int,
+>      )
+> +    arg_parser.add_argument(
+
+can we limit the `choices` here like described in the argparse docs?
+
+https://docs.python.org/3/library/argparse.html#choices
