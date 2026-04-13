@@ -1,71 +1,32 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] polyml: cleanup and mark cross broken
-Date: Mon, 13 Apr 2026 12:26:25 +0000
-Message-ID: <509550.patch.6e36170c0f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] polyml: replace kovirobi with sempiternal-aurora as maintainer
+Date: Mon, 13 Apr 2026 12:26:26 +0000
+Message-ID: <509550.patch.d9bf2ea7eaef@nixpkgs.nixlore.dev>
 In-Reply-To: <509550@nixpkgs.nixlore.dev>
 References: <509550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509550/commits/6e36170c0f4d6875795bc52d3d5e7e30c9711646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509550/commits/d9bf2ea7eaef208ce218755d80d014c5d38a858b
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation requires running one of the make build targets, so cross
-compilation isn't possible
-Also remove old design patterns in favour of newer ones.
 ---
- pkgs/by-name/po/polyml/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/po/polyml/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/po/polyml/package.nix b/pkgs/by-name/po/polyml/package.nix
-index be8ff324271f..2e0b750e8c1a 100644
+index 2e0b750e8c1a..d8f6aff45d7f 100644
 --- a/pkgs/by-name/po/polyml/package.nix
 +++ b/pkgs/by-name/po/polyml/package.nix
-@@ -7,14 +7,17 @@
-   libffi,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "polyml";
-   version = "5.9.2";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "polyml";
-     repo = "polyml";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-dHP5XNoLcFIqASfZVWu3MtY3B3H66skEl8ohlwTGyyM=";
+@@ -58,8 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # Broken as make target `polyimport.o` requires running code
+     # compiled by the cross-compiler
+     broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+-    maintainers = with lib.maintainers; [
+-      kovirobi
+-    ];
++    maintainers = with lib.maintainers; [ sempiternal-aurora ];
    };
- 
-@@ -44,12 +47,6 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  checkPhase = ''
--    runHook preCheck
--    make check
--    runHook postCheck
--  '';
--
-   meta = {
-     description = "Standard ML compiler and interpreter";
-     longDescription = ''
-@@ -58,8 +55,11 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.polyml.org/";
-     license = lib.licenses.lgpl21;
-     platforms = with lib.platforms; (linux ++ darwin);
-+    # Broken as make target `polyimport.o` requires running code
-+    # compiled by the cross-compiler
-+    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-     maintainers = with lib.maintainers; [
-       kovirobi
-     ];
-   };
--}
-+})
+ })
