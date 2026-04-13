@@ -1,34 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: Fix usage
-Date: Mon, 13 Apr 2026 19:22:04 +0000
-Message-ID: <509509.rc3075280564@nixpkgs.nixlore.dev>
-In-Reply-To: <509509.patch.e2b7c5448a74@nixpkgs.nixlore.dev>
-References: <509509@nixpkgs.nixlore.dev> <509509.patch.e2b7c5448a74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-numismat: init at 1.10.5
+Date: Mon, 13 Apr 2026 19:22:58 +0000
+Message-ID: <509322.rc3075285041@nixpkgs.nixlore.dev>
+In-Reply-To: <509322.patch.00169cac3417@nixpkgs.nixlore.dev>
+References: <509322@nixpkgs.nixlore.dev> <509322.patch.00169cac3417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509509#discussion_r3075280564
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509322#discussion_r3075285041
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-> @@ -27,21 +30,36 @@ buildPythonApplication rec {
+> diff --git a/pkgs/by-name/op/open-numismat/package.nix b/pkgs/by-name/op/open-numismat/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
->      matplotlib
->      numpy
->      opencv-python
->      pymavlink
-> +    pynmeagps
->      pyserial
-> -    setuptools
->      wxpython
+> +    ];
+> +
+> +  pythonImportsCheck = [
+> +    "OpenNumismat"
+> +  ];
+> +
+> +  meta = {
+> +    description = "OpenNumismat, is intended primarily for registering a collection of coins. But it is also suitable for other types of collectibles - stamps, postcards, badges and more exotic things";
 
-But then we actually _do_ need setuptools in `dependencies` (in addition to `build-system`) for the version check to pass because the package imports `pkg_resources` at runtime. My bad, I missed that earlier.
+The description should be shorter and not start with the package name.
 
-```suggestion
-    pynmeagps
-    pyserial
-    setuptools # Imports `pkg_resources` at runtime
-    wxpython
-```
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
