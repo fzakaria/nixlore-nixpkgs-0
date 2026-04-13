@@ -1,20 +1,24 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build maven from source
-Date: Mon, 13 Apr 2026 13:30:40 +0000
-Message-ID: <509571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github/labeler.yml, ci/OWNERS: update and sync linux kernel paths
+Date: Mon, 13 Apr 2026 13:33:07 +0000
+Message-ID: <509572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509571
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509572
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to ant We currently use the upstream-provided maven builds.
+Bot-based backport to `release-25.11`, triggered by a label in #509147.
 
-depend on https://github.com/NixOS/nixpkgs/issues/353512
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Here is a proof of concept of building maven 3.3.9 from ant in nix. Still need to work on dependencies. https://github.com/mio-19/repo/blob/c92370afd3e6c548af0371bd14a7bc2a4430044b/libs/maven_3_3_9_ant/package.nix
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509571
+GitHub: https://github.com/NixOS/nixpkgs/pull/509572
+base-commit: 39a55bd5cd3aea58dd4022b086532acbc242d11e
