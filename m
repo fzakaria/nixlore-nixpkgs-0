@@ -1,27 +1,29 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] itgmania: add new package scope for themes, update to 1.2.1
-Date: Mon, 13 Apr 2026 06:59:12 +0000
-Message-ID: <501591.rc3071323748@nixpkgs.nixlore.dev>
-In-Reply-To: <501591.rc3069606307@nixpkgs.nixlore.dev>
-References: <501591@nixpkgs.nixlore.dev> <501591.rc3069606307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_8: 8.0.1 -> 8.1
+Date: Mon, 13 Apr 2026 13:18:22 +0000
+Message-ID: <501631.rc3073237683@nixpkgs.nixlore.dev>
+In-Reply-To: <501631.patch.4dfc641c2f06@nixpkgs.nixlore.dev>
+References: <501631@nixpkgs.nixlore.dev> <501631.patch.4dfc641c2f06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501591#discussion_r3071323748
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501631#discussion_r3073237683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/it/itgmania/unwrapped.nix b/pkgs/by-name/it/itgmania/unwrapped.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  cmakeFlags = [
-> +    "-DWITH_FULL_RELEASE=on"
-> +    "-DWITH_NIGHTLY_RELEASE=off"
-> +  ]
-> +  ++ lib.optionals (!stdenv.hostPlatform.isx86) [ "-DWITH_MINIMAID=off" ];
-> +
-> +  postInstall = ''
-> +    makeWrapper $out/itgmania/itgmania $out/bin/itgmania \
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -450,7 +450,7 @@ stdenv.mkDerivation (
+>            hash = "sha256-l1t4LcUDSW757diNu69NzvjenW5Mxb5aYtXz64Yl9gs=";
+>          })
+>        ]
+> -      ++ optionals (lib.versionAtLeast version "5.1") [
+> +      ++ optionals (lib.versionAtLeast version "5.1" && lib.versionOlder version "8.1") [
+>          ./nvccflags-cpp14.patch
 
-Should be fixed now, thanks :)
+```suggestion
+      ++ optionals (lib.versionAtLeast version "5.1") [
+        ./nvccflags-cpp14.patch
+      ]
+      ++ optionals (lib.versionAtLeast version "5.1" && lib.versionOlder version "8.1") [
+```
