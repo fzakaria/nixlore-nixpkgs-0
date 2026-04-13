@@ -1,42 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "preArcMed821" <preArcMed821@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vaultwarden: 1.35.6 -> 1.35.7
-Date: Mon, 13 Apr 2026 12:03:33 +0000
-Message-ID: <509542.patch.e2ed2d87649c@nixpkgs.nixlore.dev>
-In-Reply-To: <509542@nixpkgs.nixlore.dev>
-References: <509542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mullvad-vpn: 2025.14 -> 2026.1
+Date: Mon, 13 Apr 2026 12:03:53 +0000
+Message-ID: <509543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509542/commits/e2ed2d87649ca1fa8833783ebb73115999c95159
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509543
+X-GitHub-Login: preArcMed821
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.35.6...1.35.7
+Updated mullvad-vpn to match that of the daemon when using:
 
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.7
-(cherry picked from commit 2c32f66efc44ad2ac74e37e0ed6d546a01eda017)
+      services.mullvad-vpn = {
+        enable = true;
+      };
+
+This already uses 2026.1
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index 2d5e3c6fe0a3..c12d0dd1ae48 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -19,13 +19,13 @@ in
- 
- rustPackages_1_94.rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.35.6";
-+  version = "1.35.7";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     tag = version;
--    hash = "sha256-Q5D/tDE7rC9/iIaD0WlGr2AaoCdAEJQs++8uOdYgRXo=";
-+    hash = "sha256-HJDpGsKLsVbeUPqTAph5luROpz7ioJXs/PV5nwtmAz8=";
-   };
- 
-   cargoHash = "sha256-LSmzR3X04i2dmPwj1ivPm/YeNtxGhfwsEXG93iVvhrI=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/509543
+base-commit: 7715cea9b22bf68b2a8c7bd40f2f11271748b45a
