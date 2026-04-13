@@ -1,23 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: 6.0.0 crashes with `Settings schema 'org.gtk.Settings.FileChooser' is not installed`
-Date: Mon, 13 Apr 2026 15:59:32 +0000
-Message-ID: <509315.c4237819074@nixpkgs.nixlore.dev>
-In-Reply-To: <509315@nixpkgs.nixlore.dev>
-References: <509315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 1.3.2 -> 1.4.6
+Date: Mon, 13 Apr 2026 16:01:44 +0000
+Message-ID: <509447.c4237832564@nixpkgs.nixlore.dev>
+In-Reply-To: <509447@nixpkgs.nixlore.dev>
+References: <509447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509315#issuecomment-4237819074
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509447#issuecomment-4237832564
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I can reproduce this with a minimal gnome NixOS installation
-
-```
-          services.xserver.enable = true;
-          services.xserver.displayManager.gdm.enable = true;
-          services.xserver.desktopManager.gnome.enable = true;
-```
-
-Maybe @NixOS/gnome team would have idea?
+Leaving this hanging open for now. Not bumping to a1.
