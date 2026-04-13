@@ -1,19 +1,50 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/anubis: No way to set challenge type
+Subject: [PATCH 0/1] python3Packages.switchbot-api: 2.11.0 -> 2.11.1
 Date: Mon, 13 Apr 2026 20:46:17 +0000
-Message-ID: <509630.c4239519376@nixpkgs.nixlore.dev>
-In-Reply-To: <509630@nixpkgs.nixlore.dev>
-References: <509630@nixpkgs.nixlore.dev>
+Message-ID: <509726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509630#issuecomment-4239519376
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no, I mean making the type exposed as an option independently. Some way to just indicate, without needing to make other changes, that I'd prefer the non-js challenge.
+Diff: https://github.com/SeraphicCorp/py-switchbot-api/compare/v2.11.0...v2.11.1
 
-Right now, at least to me, it wasn't clear how to get from "I want to use that challenge" to "I am now using that challenge" - The way to change it is buried inside `.policy`/`.botPolicy` and Anubis's own documentation didn't lead me in the direction of thinking that this was where that went, and the comments as seen on nixos.org don't give any hint in that regard either. Even just giving an example in the comment under the option in the search would probably be enough, but a string input just asking for it would be fantastic.
+Changelog: https://github.com/SeraphicCorp/py-switchbot-api/releases/tag/v2.11.1
 
-I hope what I'm saying makes sense.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509726
+base-commit: 639654bb8cc0b92f6c26acbe271775546cbde1b3
