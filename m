@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 3.4.1 -> 3.5.0
-Date: Mon, 13 Apr 2026 17:30:52 +0000
-Message-ID: <509369.c4238376165@nixpkgs.nixlore.dev>
-In-Reply-To: <509369@nixpkgs.nixlore.dev>
-References: <509369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Mon, 13 Apr 2026 17:30:54 +0000
+Message-ID: <509452.c4238376305@nixpkgs.nixlore.dev>
+In-Reply-To: <509452@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509369#issuecomment-4238376165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#issuecomment-4238376305
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
