@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zipline: 4.5.2 -> 4.5.3
-Date: Mon, 13 Apr 2026 20:26:36 +0000
-Message-ID: <509710.merged.1776111996@nixpkgs.nixlore.dev>
-In-Reply-To: <509710@nixpkgs.nixlore.dev>
-References: <509710@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor,mistral-vibe: when clicking "Register your API Key": SyntaxError: invalid syntax
+Date: Mon, 13 Apr 2026 20:26:40 +0000
+Message-ID: <509706.c4239403144@nixpkgs.nixlore.dev>
+In-Reply-To: <509706@nixpkgs.nixlore.dev>
+References: <509706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509710
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509706#issuecomment-4239403144
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4fbd9434151cfc5b48c2a41f6a7a33a75a567d36.
+The button was shown to me, because I had set `MISTRAL_API_KEY` to a Mistral AI Studio API key instead of a Mistral Vibe API key.  (Mentioning it in case it is relevant to reproduce this.)
