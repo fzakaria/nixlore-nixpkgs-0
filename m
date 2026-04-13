@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.6 -> 0.1.0
-Date: Mon, 13 Apr 2026 14:58:59 +0000
-Message-ID: <509594.c4237376731@nixpkgs.nixlore.dev>
-In-Reply-To: <509594@nixpkgs.nixlore.dev>
-References: <509594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.10 -> 2026.4.11
+Date: Mon, 13 Apr 2026 15:00:10 +0000
+Message-ID: <509592.r4099661664@nixpkgs.nixlore.dev>
+In-Reply-To: <509592@nixpkgs.nixlore.dev>
+References: <509592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509594#issuecomment-4237376731
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509592#pullrequestreview-4099661664
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. Could someone package servoshell as well, so we can try it out?
+Approved.
+
+Reviewed-by: chrisportela <chrisportela@users.noreply.github.com>
