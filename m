@@ -1,45 +1,35 @@
 From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixosTests.cloud-init: fix hostname
-Date: Mon, 13 Apr 2026 16:18:19 +0000
-Message-ID: <509615.patch.bdde743d2d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixosTests.ipv6: fix regular expression match conditions
+Date: Mon, 13 Apr 2026 16:18:20 +0000
+Message-ID: <509615.patch.76fd8788cd06@nixpkgs.nixlore.dev>
 In-Reply-To: <509615@nixpkgs.nixlore.dev>
 References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/bdde743d2d347cb90de3d02eda5777364b4bc8e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/76fd8788cd067805d52a460c31bd736b2a626a3e
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cloud-init-hostname.nix | 2 +-
- nixos/tests/cloud-init.nix          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/ipv6.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/cloud-init-hostname.nix b/nixos/tests/cloud-init-hostname.nix
-index 0f0c0b20d426..2d44e8598239 100644
---- a/nixos/tests/cloud-init-hostname.nix
-+++ b/nixos/tests/cloud-init-hostname.nix
-@@ -27,7 +27,7 @@ in
-     illustris
-   ];
+diff --git a/nixos/tests/ipv6.nix b/nixos/tests/ipv6.nix
+index 84c585be0ad4..822dece47722 100644
+--- a/nixos/tests/ipv6.nix
++++ b/nixos/tests/ipv6.nix
+@@ -81,7 +81,11 @@
  
--  nodes.machine2 =
-+  nodes.unnamed =
-     { ... }:
-     {
-       virtualisation.qemu.options = [
-diff --git a/nixos/tests/cloud-init.nix b/nixos/tests/cloud-init.nix
-index 7c8b1c80e251..50da2934ea23 100644
---- a/nixos/tests/cloud-init.nix
-+++ b/nixos/tests/cloud-init.nix
-@@ -60,7 +60,7 @@ in
-     lewo
-     illustris
-   ];
--  nodes.machine = {
-+  nodes.unnamed = {
-     virtualisation.qemu.options = [
-       "-cdrom"
-       "${metadataDrive}/metadata.iso"
+         machine.wait_until_succeeds(f"[ `{cmd} | wc -l` -eq 1 ]")
+         output = machine.succeed(cmd)
+-        ip = re.search(r"inet6 ([0-9a-f:]{2,})/", output).group(1)
++        matches: re.Match | None = re.search(r"inet6 ([0-9a-f:]{2,})/", output)
++        if matches is None:
++            raise Exception(f"Can't match IP out of output: {output}")
++
++        ip = matches.group(1)
+ 
+         if temporary:
+             scope = scope + " temporary"
