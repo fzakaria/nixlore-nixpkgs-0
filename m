@@ -1,46 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imapsync: enable strictDeps
-Date: Mon, 13 Apr 2026 11:46:52 +0000
-Message-ID: <509537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imapsync: enable strictDeps
+Date: Mon, 13 Apr 2026 11:46:53 +0000
+Message-ID: <509537.patch.65881ce87e53@nixpkgs.nixlore.dev>
+In-Reply-To: <509537@nixpkgs.nixlore.dev>
+References: <509537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509537/commits/65881ce87e533762c950daa1aa918af9b4ae114a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509537
-base-commit: 6364676fa0d0ff6d7737a7b4ae8b96c8458e2868
+ pkgs/by-name/im/imapsync/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/im/imapsync/package.nix b/pkgs/by-name/im/imapsync/package.nix
+index fb90b09245f1..6dc57db99845 100644
+--- a/pkgs/by-name/im/imapsync/package.nix
++++ b/pkgs/by-name/im/imapsync/package.nix
+@@ -28,7 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix PATH : ${lib.makeBinPath [ procps ]}
+   '';
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    perl
++  ];
+ 
+   buildInputs = with perlPackages; [
+     Appcpanminus
+@@ -69,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ];
+ 
++  strictDeps = true;
++
+   meta = {
+     description = "Mail folder synchronizer between IMAP servers";
+     homepage = "https://imapsync.lamiral.info";
