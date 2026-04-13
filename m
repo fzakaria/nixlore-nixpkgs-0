@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.6 -> 0.1.0
-Date: Mon, 13 Apr 2026 22:12:20 +0000
-Message-ID: <509594.c4239957565@nixpkgs.nixlore.dev>
-In-Reply-To: <509594@nixpkgs.nixlore.dev>
-References: <509594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-03-01 -> 0-unstable-2026-04-06
+Date: Mon, 13 Apr 2026 22:14:53 +0000
+Message-ID: <509727.merged.1776118493@nixpkgs.nixlore.dev>
+In-Reply-To: <509727@nixpkgs.nixlore.dev>
+References: <509727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509594#issuecomment-4239957565
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509727
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same error as in https://github.com/NixOS/nixpkgs/pull/404597#issuecomment-2859351912.
+Merged into master as fbce544c0148da23996f086548d7e262986a0ab9.
