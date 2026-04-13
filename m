@@ -1,64 +1,72 @@
-From: "tiferrei" <tiferrei@users.noreply.github.com>
+From: "Tiago Ferreira" <me@tiferrei.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mas: add updateScript
-Date: Mon, 13 Apr 2026 22:30:30 +0000
-Message-ID: <509753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mas: add updateScript
+Date: Mon, 13 Apr 2026 22:30:31 +0000
+Message-ID: <509753.patch.cb0155c34e05@nixpkgs.nixlore.dev>
+In-Reply-To: <509753@nixpkgs.nixlore.dev>
+References: <509753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753/commits/cb0155c34e05c17d11911463666ea4ecb8de3367
 X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an updateScript to the `mas` package in the style of `1password-cli`.
-
-Also added myself as a maintainer to be notified of automatic PRs.
-
-Succeeds locally with:
-```
-Going to be running update for following packages:
- - mas-6.0.1
-
-Press Enter key to continue...
-
-Running update for:
-Enqueuing group of 1 packages
- - mas-6.0.1: UPDATING ...
- - mas-6.0.1: DONE.
-
-Packages updated!
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509753
-base-commit: 87ab627b60109332ae5d8630dac868c7a00ad601
+ pkgs/by-name/ma/mas/package.nix |  4 ++++
+ pkgs/by-name/ma/mas/update.sh   | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100755 pkgs/by-name/ma/mas/update.sh
+
+diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+index 5e34f52f41bc..2b46f7eec175 100644
+--- a/pkgs/by-name/ma/mas/package.nix
++++ b/pkgs/by-name/ma/mas/package.nix
+@@ -9,6 +9,7 @@
+   versionCheckHook,
+   zsh,
+ }:
++
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mas";
+   version = "7.0.0";
+@@ -60,6 +61,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     description = "Mac App Store command line interface";
+     homepage = "https://github.com/mas-cli/mas";
+@@ -67,6 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     mainProgram = "mas";
+     maintainers = with lib.maintainers; [
+       zachcoyle
++      tiferrei
+     ];
+     platforms = [
+       "aarch64-darwin"
+diff --git a/pkgs/by-name/ma/mas/update.sh b/pkgs/by-name/ma/mas/update.sh
+new file mode 100755
+index 000000000000..6ed1b5b71a3c
+--- /dev/null
++++ b/pkgs/by-name/ma/mas/update.sh
+@@ -0,0 +1,17 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nurl gnused
++
++set -eu
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++NIX_DRV="$ROOT/package.nix"
++
++VERSION="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/mas-cli/mas/releases/latest \
++  | jq -r '.tag_name | ltrimstr("v")')"
++
++URL="https://github.com/mas-cli/mas/releases/download/v${VERSION}/mas-${VERSION}-arm64.pkg"
++HASH=$(nurl --hash --expr \
++    "(import <nixpkgs> { }).fetchurl { url = \"$URL\"; }")
++
++sed -i "s/version = \".*\"/version = \"$VERSION\"/" "$NIX_DRV"
++sed -i "/arm64.pkg\";/{n; s|hash = \"sha256-.\{44\}\"|hash = \"$HASH\"|}" "$NIX_DRV"
