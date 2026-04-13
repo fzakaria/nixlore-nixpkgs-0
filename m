@@ -1,32 +1,17 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
-Date: Mon, 13 Apr 2026 09:14:15 +0000
-Message-ID: <502388.c4235236120@nixpkgs.nixlore.dev>
-In-Reply-To: <502388@nixpkgs.nixlore.dev>
-References: <502388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saber: 1.31.1 -> 1.33.0
+Date: Mon, 13 Apr 2026 13:43:15 +0000
+Message-ID: <502256.r4099117378@nixpkgs.nixlore.dev>
+In-Reply-To: <502256@nixpkgs.nixlore.dev>
+References: <502256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#issuecomment-4235236120
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502256#pullrequestreview-4099117378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched from the last PR to this one, and I'm getting:
-```
-otbr-agent.service: Failed to execute /nix/store/rz7whg4diwyjiazxbzks9b4nzc890ji2-ot-br-posix-0-unstable-2025-06-12/bin/otbr-firewall: No such file or directory
-otbr-agent.service: Failed at step EXEC spawning /nix/store/rz7whg4diwyjiazxbzks9b4nzc890ji2-ot-br-posix-0-unstable-2025-06-12/bin/otbr-firewall: No such file or directory
-```
+Approved.
 
-I need to make an overlay:
-```nix
-  openthread-border-router = prev.openthread-border-router.overrideAttrs (oldAttrs: {
-    postFixup = lib.concatStringsSep "\n" [
-      (oldAttrs.postFixup or "")
-      ''
-        substituteInPlace $out/bin/otbr-firewall \
-          --replace-fail '#!/bin/bash' '#!${bash}/bin/bash'
-      ''
-    ];
-  });
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
