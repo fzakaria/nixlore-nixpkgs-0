@@ -1,15 +1,15 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use after free when parsing EDNS options in Lua
-Date: Mon, 13 Apr 2026 18:35:28 +0000
-Message-ID: <505615.closed.1776105328@nixpkgs.nixlore.dev>
-In-Reply-To: <505615@nixpkgs.nixlore.dev>
-References: <505615@nixpkgs.nixlore.dev>
+Subject: Re: Out-of-bounds read when parsing DNS packets via Lua
+Date: Mon, 13 Apr 2026 18:35:41 +0000
+Message-ID: <505614.c4238740416@nixpkgs.nixlore.dev>
+In-Reply-To: <505614@nixpkgs.nixlore.dev>
+References: <505614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505614#issuecomment-4238740416
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by https://github.com/NixOS/nixpkgs/pull/507601 and https://github.com/NixOS/nixpkgs/pull/507809.
