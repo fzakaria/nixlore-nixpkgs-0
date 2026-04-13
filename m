@@ -1,85 +1,39 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] equibop: specify electron version
-Date: Mon, 13 Apr 2026 11:21:43 +0000
-Message-ID: <509523.patch.15a1c57994cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] equibop: Add `NIXOS_SPEECH` variable to allow turning off speech without rebuilding
+Date: Mon, 13 Apr 2026 11:21:44 +0000
+Message-ID: <509523.patch.a69628a2e2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <509523@nixpkgs.nixlore.dev>
 References: <509523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509523/commits/15a1c57994cb03e0068ecc0d88e32e227dbbbe50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509523/commits/a69628a2e2b9ca240754086c32ab92c45ca1f0a4
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ports #486865
+Ports #398693
 ---
- pkgs/by-name/eq/equibop/package.nix | 32 ++++++++++++++++++++---------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ pkgs/by-name/eq/equibop/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-index f04a380bce09..5750da37668e 100644
+index 5750da37668e..c4af7cd19250 100644
 --- a/pkgs/by-name/eq/equibop/package.nix
 +++ b/pkgs/by-name/eq/equibop/package.nix
-@@ -6,16 +6,20 @@
-   makeWrapper,
-   makeDesktopItem,
-   copyDesktopItems,
--  electron,
-+  electron_40,
-   python3Packages,
-   pipewire,
-   libpulseaudio,
-+  jq,
-   autoPatchelfHook,
-   bun,
-   nodejs,
-   withTTS ? true,
-   withMiddleClickScroll ? false,
- }:
-+let
-+  electron = electron_40;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "equibop";
-   version = "3.1.8";
-@@ -40,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     bun
-+    jq
-     nodejs
-     # XXX: Equibop *does not* ship venmic as a prebuilt node module. The package
-     # seems to build with or without this hook, but I (NotAShelf) don't have the
-@@ -67,15 +72,22 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -131,10 +131,12 @@ stdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     makeWrapper ${electron}/bin/electron $out/bin/equibop \
+       --add-flags $out/opt/Equibop/resources/app.asar \
+-      ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
++      ${lib.optionalString withTTS ''
++        --run 'if [[ "''${NIXOS_SPEECH:-default}" != "False" ]]; then NIXOS_SPEECH=True; else unset NIXOS_SPEECH; fi' \
++        --add-flags "\''${NIXOS_SPEECH:+--enable-speech-dispatcher}" \
++      ''} \
+       ${lib.optionalString withMiddleClickScroll "--add-flags \"--enable-blink-features=MiddleClickAutoscroll\""} \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
    '';
  
-   # electron builds must be writable to support electron fuses
--  preBuild =
--    lib.optionalString stdenv.hostPlatform.isDarwin ''
--      cp -r ${electron.dist}/Electron.app .
--      chmod -R u+w Electron.app
--    ''
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--      cp -r ${electron.dist} electron-dist
--      chmod -R u+w electron-dist
--    '';
-+  preBuild = ''
-+    # Validate electron version matches upstream package.json
-+    if [ "`jq -r '.devDependencies.electron' < package.json | cut -d. -f1 | tr -d '^'`" != "${lib.versions.major electron.version}" ]
-+    then
-+      echo "ERROR: electron version mismatch between package.json and nixpkgs"
-+      exit 1
-+    fi
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    cp -r ${electron.dist}/Electron.app .
-+    chmod -R u+w Electron.app
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+  '';
- 
-   buildPhase = ''
-     runHook preBuild
+   desktopItems = makeDesktopItem {
