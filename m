@@ -1,54 +1,36 @@
-From: "preArcMed821" <preArcMed821@users.noreply.github.com>
+From: "preArcMed821" <228732420+preArcMed821@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mullvad-vpn: 2025.14 -> 2026.1
-Date: Mon, 13 Apr 2026 12:03:53 +0000
-Message-ID: <509543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add preArcMed821
+Date: Mon, 13 Apr 2026 12:03:54 +0000
+Message-ID: <509543.patch.ccef72571429@nixpkgs.nixlore.dev>
+In-Reply-To: <509543@nixpkgs.nixlore.dev>
+References: <509543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509543/commits/ccef7257142928bb5762804e32521d689e1e607a
 X-GitHub-Login: preArcMed821
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated mullvad-vpn to match that of the daemon when using:
-
-      services.mullvad-vpn = {
-        enable = true;
-      };
-
-This already uses 2026.1
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509543
-base-commit: 7715cea9b22bf68b2a8c7bd40f2f11271748b45a
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cdcb7f59fffc..6b333b84aec2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21702,6 +21702,13 @@
+     name = "Pradyuman Vig";
+     keys = [ { fingerprint = "240B 57DE 4271 2480 7CE3  EAC8 4F74 D536 1C4C A31E"; } ];
+   };
++  preArcMed821 = {
++    email = "228732420+preArcMed821@users.noreply.github.com";
++    github = "preArcMed821";
++    githubId = 228732420;
++    name = "preArcMed821";
++    keys = [ { fingrerprint = "0FF1 4046 5246 E4FB 6C5D  0302 8454 3F17 ADB9 6273"; }];
++  }
+   preisschild = {
+     email = "florian@florianstroeger.com";
+     github = "Preisschild";
