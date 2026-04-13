@@ -1,17 +1,23 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ols: fix missing builtin directory
-Date: Mon, 13 Apr 2026 13:53:33 +0000
-Message-ID: <509482.c4236902911@nixpkgs.nixlore.dev>
-In-Reply-To: <509482@nixpkgs.nixlore.dev>
-References: <509482@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 13:54:21 +0000
+Message-ID: <509482.rc3073455362@nixpkgs.nixlore.dev>
+In-Reply-To: <509482.rc3072390820@nixpkgs.nixlore.dev>
+References: <509482@nixpkgs.nixlore.dev> <509482.rc3072390820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#issuecomment-4236902911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#discussion_r3073455362
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me, not sure if it makes sense to merge this before #508589 is merged, although it might not really matter because until then it just wouldn't do anything
+> diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
+> @@ -39,7 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook preInstall
+>  
+>      install -Dm755 ols odinfmt -t $out/bin/
+> -    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
+> +    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share \
 
-yeah, definitely
+repushed, done
