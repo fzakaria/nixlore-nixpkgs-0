@@ -1,83 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.aiosendspin-mpris: init at 2.1.1
-Date: Mon, 13 Apr 2026 00:27:02 +0000
-Message-ID: <509421.patch.23913554831d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.aiosendspin: migrate to finalAttrs
+Date: Mon, 13 Apr 2026 00:27:03 +0000
+Message-ID: <509421.patch.5ed4058a864c@nixpkgs.nixlore.dev>
 In-Reply-To: <509421@nixpkgs.nixlore.dev>
 References: <509421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/23913554831db4a66b3d70e15412d798b77544d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/5ed4058a864c7b61ec50940ef5b69f40824eef6e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MPRIS integration for aiosendspin
-
-https://github.com/abmantis/aiosendspin-mpris
 ---
- .../aiosendspin-mpris/default.nix             | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiosendspin-mpris/default.nix
+ .../development/python-modules/aiosendspin/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosendspin-mpris/default.nix b/pkgs/development/python-modules/aiosendspin-mpris/default.nix
-new file mode 100644
-index 000000000000..e8cd12ebc0f2
---- /dev/null
-+++ b/pkgs/development/python-modules/aiosendspin-mpris/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  aiosendspin,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  mpris-api,
-+  setuptools,
-+}:
-+
+diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
+index c7cf72fbf1fd..61d956a7c0a7 100644
+--- a/pkgs/development/python-modules/aiosendspin/default.nix
++++ b/pkgs/development/python-modules/aiosendspin/default.nix
+@@ -28,7 +28,7 @@
+   nixosTests,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "aiosendspin-mpris";
-+  version = "2.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "abmantis";
-+    repo = "aiosendspin-mpris";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hOF6rTm0pppk+J7tTVaLDK5C1ofGXz1YU6RVGm92geQ=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiosendspin
-+    mpris-api
-+  ];
-+
-+  pythonImportsCheck = [ "aiosendspin_mpris" ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "MPRIS integration for aiosendspin";
-+    homepage = "https://github.com/abmantis/aiosendspin-mpris";
-+    changelog = "https://github.com/abmantis/aiosendspin-mpris/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
+   pname = "aiosendspin";
+   version = "4.4.0";
+   pyproject = true;
+@@ -36,14 +36,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "Sendspin";
+     repo = "aiosendspin";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-7edFCGNbECW5rrTbF7vJ4lJUc2IrQZD9VTR3IxJRP08=";
+   };
+ 
+   # https://github.com/Sendspin/aiosendspin/blob/4.4.0/pyproject.toml#L7
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
++      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+   '';
+ 
+   build-system = [
+@@ -79,10 +79,10 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/Sendspin/aiosendspin/releases/tag/${src.tag}";
++    changelog = "https://github.com/Sendspin/aiosendspin/releases/tag/${finalAttrs.src.tag}";
+     description = "Async Python library implementing the Sendspin Protocol";
+     homepage = "https://github.com/Sendspin/aiosendspin";
+     license = lib.licenses.asl20;
+     inherit (music-assistant.meta) maintainers;
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a2ff5fda1631..636462beadb6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -510,6 +510,8 @@ self: super: with self; {
- 
-   aiosendspin = callPackage ../development/python-modules/aiosendspin { };
- 
-+  aiosendspin-mpris = callPackage ../development/python-modules/aiosendspin-mpris { };
-+
-   aioserial = callPackage ../development/python-modules/aioserial { };
- 
-   aioshelly = callPackage ../development/python-modules/aioshelly { };
