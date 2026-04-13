@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fauxmight" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pygmo: 2.19.7 -> 2.19.8
-Date: Mon, 13 Apr 2026 00:44:53 +0000
-Message-ID: <509427.patch.775ad87d09a4@nixpkgs.nixlore.dev>
-In-Reply-To: <509427@nixpkgs.nixlore.dev>
-References: <509427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webull-desktop: 8.9.0 -> 9.3.0
+Date: Mon, 13 Apr 2026 00:45:16 +0000
+Message-ID: <509428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509427/commits/775ad87d09a4da05af3856dd357c752a22dc3f45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509428
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygmo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
-index af1195baf61b..f39ce333b865 100644
---- a/pkgs/development/python-modules/pygmo/default.nix
-+++ b/pkgs/development/python-modules/pygmo/default.nix
-@@ -17,13 +17,13 @@
- toPythonModule (
-   stdenv.mkDerivation rec {
-     pname = "pygmo";
--    version = "2.19.7";
-+    version = "2.19.8";
- 
-     src = fetchFromGitHub {
-       owner = "esa";
-       repo = "pygmo2";
-       tag = "v${version}";
--      hash = "sha256-279KNnP11f5ob2senIVmbnlmhRp2p3RoZLsQRE6yJ5Q=";
-+      hash = "sha256-mKdoAnYLw2qWV+dXfrr7T0K9AeifgpthUOF925nMilo=";
-     };
- 
-     cmakeFlags = [ "-DPYGMO_INSTALL_PATH=${placeholder "out"}/${python.sitePackages}" ];
+Update webull-desktop from 8.9.0 -> 9.3.0
+
+Libraries bundled with this binary package have Ubuntu/Debian-specific curl requirements.
+This update includes a modification to the curlWithGnuTls package to accommodate said requirements.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509428
+base-commit: e796c129a6d1ebc73b034e6aaf34d947dbc1fa59
