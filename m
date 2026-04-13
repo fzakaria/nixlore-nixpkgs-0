@@ -1,59 +1,52 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/labeler.yml, ci/OWNERS: update and sync linux kernel paths
-Date: Mon, 13 Apr 2026 13:33:08 +0000
-Message-ID: <509572.patch.2aabb10ada11@nixpkgs.nixlore.dev>
-In-Reply-To: <509572@nixpkgs.nixlore.dev>
-References: <509572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hol: k.14 -> 4-trindemossen-2
+Date: Mon, 13 Apr 2026 13:36:44 +0000
+Message-ID: <509573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509572/commits/2aabb10ada1165ec83c918f91fd13ae936caffac
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509573
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f78a90941e2aabbd96f1a0dfd5f50fef16a9da1b)
----
- .github/labeler.yml | 6 ++++++
- ci/OWNERS           | 8 +++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+Update and combine old hol version bumps. Fixes merge conflicts for those old prs, and also removes a small thing I noticed with polyml.
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 749f3d546816..25900e6d5d7a 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -270,8 +270,14 @@
-   - any:
-       - changed-files:
-           - any-glob-to-any-file:
-+              - doc/packages/linux.section.md
-+              - lib/kernel.nix
-+              - nixos/doc/manual/configuration/linux-kernel.chapter.md
-+              - nixos/modules/system/boot/kernel.nix
-+              - nixos/tests/kernel-generic/**/*
-               - pkgs/build-support/kernel/**/*
-               - pkgs/os-specific/linux/kernel/**/*
-+              - pkgs/top-level/linux-kernels.nix
- 
- "6.topic: lib":
-   - any:
-diff --git a/ci/OWNERS b/ci/OWNERS
-index d0c9e18922be..3552deb27e31 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -306,8 +306,14 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/by-name/es/esphome @mweinelt
- 
- # Linux kernel
--/pkgs/top-level/linux-kernels.nix @NixOS/linux-kernel
-+/doc/packages/linux.section.md @NixOS/linux-kernel
-+/lib/kernel.nix @NixOS/linux-kernel
-+/nixos/doc/manual/configuration/linux-kernel.chapter.md @NixOS/linux-kernel
-+/nixos/modules/system/boot/kernel.nix @NixOS/linux-kernel
-+/nixos/tests/kernel-generic/ @NixOS/linux-kernel
-+/pkgs/build-support/kernel/ @NixOS/linux-kernel
- /pkgs/os-specific/linux/kernel/ @NixOS/linux-kernel
-+/pkgs/top-level/linux-kernels.nix @NixOS/linux-kernel
- 
- # Network Time Daemons
- /pkgs/by-name/ch/chrony @thoughtpolice
+Closes #449915
+Closes #447331
+Fixes #447875
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509573
+base-commit: 1dbad34ec8463a8ff0d425f5c5adc6cc48da2207
