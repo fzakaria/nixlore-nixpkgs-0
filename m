@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] itgmania: add new package scope for themes, update to 1.2.1
-Date: Mon, 13 Apr 2026 13:30:23 +0000
-Message-ID: <501591.r4099032418@nixpkgs.nixlore.dev>
-In-Reply-To: <501591@nixpkgs.nixlore.dev>
-References: <501591@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 13:45:09 +0000
+Message-ID: <501591.rc3073397467@nixpkgs.nixlore.dev>
+In-Reply-To: <501591.rc3073300334@nixpkgs.nixlore.dev>
+References: <501591@nixpkgs.nixlore.dev> <501591.rc3073300334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501591#pullrequestreview-4099032418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501591#discussion_r3073397467
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+> diff --git a/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix b/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "Simply-Love-SM5";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-4EkCR9M8xip2b8ddWyUIom2HM72Ba8KdVodIyc5h4p8=";
+> +  };
+> +
+> +  postInstall = ''
+> +    mkdir -p "$out/itgmania/Themes/${finalAttrs.pname}"
+> +    mv * "$out/itgmania/Themes/${finalAttrs.pname}"
+
+Thanks, fixed (albeit with slightly different directory names).
