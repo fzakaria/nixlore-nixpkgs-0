@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.81.0 -> 0.81.1
-Date: Mon, 13 Apr 2026 20:56:58 +0000
-Message-ID: <509733.patch.b0952e7aff66@nixpkgs.nixlore.dev>
-In-Reply-To: <509733@nixpkgs.nixlore.dev>
-References: <509733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: remove unused imports
+Date: Mon, 13 Apr 2026 20:57:57 +0000
+Message-ID: <509712.c4239584632@nixpkgs.nixlore.dev>
+In-Reply-To: <509712@nixpkgs.nixlore.dev>
+References: <509712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509733/commits/b0952e7aff661fee493843fd8fde341a89d14c7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509712#issuecomment-4239584632
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnsproxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
-index 175aa294a726..de8b54c469e4 100644
---- a/pkgs/by-name/dn/dnsproxy/package.nix
-+++ b/pkgs/by-name/dn/dnsproxy/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsproxy";
--  version = "0.81.0";
-+  version = "0.81.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O3ZwH//NpYEg3BS5Yk4MpkIb6PrsIzINs/Kyt5uKspg=";
-+    hash = "sha256-eY4nmaW3jjDb4RcGWcy2l1RScxZwtBGGYQpC1zh5hVE=";
-   };
- 
--  vendorHash = "sha256-NS7MsK7QXg8tcAytYd9FGvaYZcReYkO5ESPpLbzL0IQ=";
-+  vendorHash = "sha256-liX+AMxVBkxJSv1Ltt924Hjf10fho4G6tyt82tkzWZA=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509712`
+Commit: [`c95ef668a58e3e54719705fc6e366fbd4db3535c`](https://github.com/NixOS/nixpkgs/commit/c95ef668a58e3e54719705fc6e366fbd4db3535c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c95ef668a58e3e54719705fc6e366fbd4db3535c..pull/509712/head))
+Merge: [`b8c482c0724e54f934c4a20845217078307941ad`](https://github.com/NixOS/nixpkgs/commit/b8c482c0724e54f934c4a20845217078307941ad)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24366314450
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
