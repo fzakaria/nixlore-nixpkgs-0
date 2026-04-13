@@ -1,54 +1,63 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmux-snaglord: init at 0.1.7
-Date: Mon, 13 Apr 2026 17:59:17 +0000
-Message-ID: <509649.patch.49a75a6b5521@nixpkgs.nixlore.dev>
-In-Reply-To: <509649@nixpkgs.nixlore.dev>
-References: <509649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] servo: 0.0.6 -> 0.1.0
+Date: Mon, 13 Apr 2026 18:01:15 +0000
+Message-ID: <509609.c4238544651@nixpkgs.nixlore.dev>
+In-Reply-To: <509609@nixpkgs.nixlore.dev>
+References: <509609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509649/commits/49a75a6b5521dc36a84eeac7ebc0c51206b65ae2
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509609#issuecomment-4238544651
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmux-snaglord/package.nix | 29 +++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/tm/tmux-snaglord/package.nix
+## `nixpkgs-review` result for [#509609](https://github.com/NixOS/nixpkgs/pull/509609)
 
-diff --git a/pkgs/by-name/tm/tmux-snaglord/package.nix b/pkgs/by-name/tm/tmux-snaglord/package.nix
-new file mode 100644
-index 000000000000..367f4d8d8cc1
---- /dev/null
-+++ b/pkgs/by-name/tm/tmux-snaglord/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tmux-snaglord";
-+  version = "0.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "raine";
-+    repo = "tmux-snaglord";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-kWlGvUmYBXbHnVohyWxV9oW5FCXd0HgdD/E9wlHfI4A=";
-+  };
-+
-+  cargoHash = "sha256-QtW83eJ7B63rbgoZAbdmdMLlWm27uT4GfoFo7leFV20=";
-+
-+  meta = {
-+    description = "turn your tmux scrollback into a structured, searchable list of commands and their outputs";
-+    homepage = "https://github.com/raine/tmux-snaglord";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      bbigras
-+    ];
-+    mainProgram = "tmux-snaglord";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509609`
+Commit: [`4485f26dce2d5c62b63d11f89650df9f38fa62a9`](https://github.com/NixOS/nixpkgs/commit/4485f26dce2d5c62b63d11f89650df9f38fa62a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4485f26dce2d5c62b63d11f89650df9f38fa62a9..pull/509609/head))
+Merge: [`ca36a12de061e173872905e857cceb2749013419`](https://github.com/NixOS/nixpkgs/commit/ca36a12de061e173872905e857cceb2749013419)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/24355901312
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- servo
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- servo
+
+---
+
+Error logs: `aarch64-linux`
+
+servo
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/wdwy0dqjhjv9vsizll5krxshrqx6ln9y-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Executing cargoSetupPostPatchHook
+Validating consistency between /build/source/Cargo.lock and /build/servo-0.1.0-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing cargoBuildHook
+cargoBuildHook flags: -j 4 --target aarch64-unknown-linux-gnu --offline --profile release --features=servo_allocator/use-system-allocator
+error: the package &#x27;servoshell&#x27; does not contain this feature: servo_allocator/use-system-allocator</pre>
