@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gupnp-tools : Build Failiure
-Date: Sun, 12 Apr 2026 11:38:21 +0000
-Message-ID: <464829.c4231423743@nixpkgs.nixlore.dev>
-In-Reply-To: <464829@nixpkgs.nixlore.dev>
-References: <464829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.6.11 -> 3.6.12
+Date: Mon, 13 Apr 2026 11:08:29 +0000
+Message-ID: <464949.c4235906408@nixpkgs.nixlore.dev>
+In-Reply-To: <464949@nixpkgs.nixlore.dev>
+References: <464949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464829#issuecomment-4231423743
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464949#issuecomment-4235906408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is an upstream issue https://gitlab.gnome.org/GNOME/gupnp-tools/-/issues/29, submitted a patch https://gitlab.gnome.org/GNOME/gupnp-tools/-/merge_requests/8
+Successfully created backport PR for `release-25.11`:
+- #509521
