@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rns: 1.1.4 -> 1.1.5
-Date: Mon, 13 Apr 2026 20:46:08 +0000
-Message-ID: <509725.patch.b32d62efd7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <509725@nixpkgs.nixlore.dev>
-References: <509725@nixpkgs.nixlore.dev>
+Subject: Re: nixos/anubis: No way to set challenge type
+Date: Mon, 13 Apr 2026 20:46:17 +0000
+Message-ID: <509630.c4239519376@nixpkgs.nixlore.dev>
+In-Reply-To: <509630@nixpkgs.nixlore.dev>
+References: <509630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509725/commits/b32d62efd7d4c63aaf4557d7b4c6461ca133666f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509630#issuecomment-4239519376
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/1.1.4...1.1.5
+Oh no, I mean making the type exposed as an option independently. Some way to just indicate, without needing to make other changes, that I'd prefer the non-js challenge.
 
-Changelog: https://github.com/markqvist/Reticulum/blob/1.1.5/Changelog.md
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Right now, at least to me, it wasn't clear how to get from "I want to use that challenge" to "I am now using that challenge" - The way to change it is buried inside `.policy`/`.botPolicy` and Anubis's own documentation didn't lead me in the direction of thinking that this was where that went, and the comments as seen on nixos.org don't give any hint in that regard either. Even just giving an example in the comment under the option in the search would probably be enough, but a string input just asking for it would be fantastic.
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 09f90e758c0f..f795814512a7 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rns";
--  version = "1.1.4";
-+  version = "1.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = finalAttrs.version;
--    hash = "sha256-nhReZXZdquXBpuD7ymfe6uHBpUqfLYfl3rnsY38NPZc=";
-+    hash = "sha256-cgDL27KyDS8wPgyZ1ez6k9DRD2m9cJxms6w76Haalkg=";
-   };
- 
-   patches = [
+I hope what I'm saying makes sense.
