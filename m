@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qt6Packages.pyotherside: init at 1.6.2
-Date: Mon, 13 Apr 2026 13:45:09 +0000
-Message-ID: <504125.rc3073397466@nixpkgs.nixlore.dev>
-In-Reply-To: <504125.rc3066374826@nixpkgs.nixlore.dev>
-References: <504125@nixpkgs.nixlore.dev> <504125.rc3066374826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canokey-qemu: 0-unstable-2023-06-06 -> 0-unstable-2026-03-24, unbreak
+Date: Mon, 13 Apr 2026 13:45:10 +0000
+Message-ID: <504226.merged.1776087910@nixpkgs.nixlore.dev>
+In-Reply-To: <504226@nixpkgs.nixlore.dev>
+References: <504226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125#discussion_r3073397466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504226
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pyotherside/default.nix b/pkgs/development/libraries/pyotherside/default.nix
-> @@ -5,11 +5,15 @@
-> [...]
->    qtsvg,
->    ncurses,
->  }:
->  
-> +let
-> +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
-> +in
->  stdenv.mkDerivation rec {
-
-We can do that in another PR
+Merged into staging-nixos as 3fc3a755080f75ef788faca9f488ee28aa3a9c34.
