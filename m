@@ -1,46 +1,37 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libxklavier: use finalAttrs, tag, hash
-Date: Mon, 13 Apr 2026 13:56:20 +0000
-Message-ID: <509583.patch.4feb588e157b@nixpkgs.nixlore.dev>
-In-Reply-To: <509583@nixpkgs.nixlore.dev>
-References: <509583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara-x: 1.14.0 -> 1.15.0
+Date: Mon, 13 Apr 2026 14:00:17 +0000
+Message-ID: <509566.r4099235803@nixpkgs.nixlore.dev>
+In-Reply-To: <509566@nixpkgs.nixlore.dev>
+References: <509566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509583/commits/4feb588e157bd03a839938aca89f7332ed35d5df
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509566#pullrequestreview-4099235803
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxklavier/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libxklavier/package.nix b/pkgs/by-name/li/libxklavier/package.nix
-index 26d48fc5dc05..f506e8beb53b 100644
---- a/pkgs/by-name/li/libxklavier/package.nix
-+++ b/pkgs/by-name/li/libxklavier/package.nix
-@@ -20,14 +20,14 @@
-   withDoc ? (stdenv.buildPlatform == stdenv.hostPlatform),
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libxklavier";
-   version = "5.4";
- 
-   src = fetchgit {
-     url = "https://gitlab.freedesktop.org/archived-projects/libxklavier.git";
--    rev = "${pname}-${version}";
--    sha256 = "1w1x5mrgly2ldiw3q2r6y620zgd89gk7n90ja46775lhaswxzv7a";
-+    tag = "libxklavier-${finalAttrs.version}";
-+    hash = "sha256-6uzfuVaQlnMMURIke+ZLqL0PhPEmCzx4bFR4+nItPfA=";
-   };
- 
-   patches = [
-@@ -90,4 +90,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.lgpl2Plus;
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+A quick shows no issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509566`
+Commit: `2bb4d0324f34d049cab2d35c93d5cf08bdb61093`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.yara-x
+- python313Packages.yara-x.dist
+- python314Packages.yara-x
+- python314Packages.yara-x.dist
+- yara-x
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
