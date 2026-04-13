@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.yabause: 0-unstable-2025-12-20 -> 0-unstable-2026-04-10
-Date: Mon, 13 Apr 2026 21:00:37 +0000
-Message-ID: <509019.merged.1776114037@nixpkgs.nixlore.dev>
-In-Reply-To: <509019@nixpkgs.nixlore.dev>
-References: <509019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lustrate: init module, for systemd initrd
+Date: Mon, 13 Apr 2026 21:24:56 +0000
+Message-ID: <509036.c4239736035@nixpkgs.nixlore.dev>
+In-Reply-To: <509036@nixpkgs.nixlore.dev>
+References: <509036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509019
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509036#issuecomment-4239736035
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a754face48bd16dc67c19639238f4c1dd740cae.
+@ElvishJerricco thanks for the detailed and thoughtful answer. i am especially glad to hear the are people who want to work on this (❤️ @dramforever and @whitequark). it sounds like this work can be coordinated so this is very promising.
+
+to everyone involved - what is the best way to track/coordinate work going forward? an issue perhaps?
