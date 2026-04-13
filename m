@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.stable: 2.31.4 -> 2.34.6
-Date: Sun, 12 Apr 2026 22:27:13 +0000
-Message-ID: <505121.merged.1776032833@nixpkgs.nixlore.dev>
-In-Reply-To: <505121@nixpkgs.nixlore.dev>
-References: <505121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.discid: 1.3.0 -> 1.4.0
+Date: Mon, 13 Apr 2026 10:06:59 +0000
+Message-ID: <505135.r4097893202@nixpkgs.nixlore.dev>
+In-Reply-To: <505135@nixpkgs.nixlore.dev>
+References: <505135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505121
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505135#pullrequestreview-4097893202
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 37f4d8418a20dfdab6dd20d57d9334ddcbfb4dd0.
+Consider splitting the output into `out` and `doc` to reduce runtime closure sizes. See the reference manual on [multiple-output packages](https://nixos.org/manual/nixpkgs/unstable/#chap-multiple-output) and [using `sphinxHook`](https://nixos.org/manual/nixpkgs/unstable/#using-sphinxhook).
