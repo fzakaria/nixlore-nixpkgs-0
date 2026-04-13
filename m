@@ -1,76 +1,46 @@
-From: "lassulus" <git@lassul.us>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snid: use process.flags to construct process.argv
-Date: Mon, 13 Apr 2026 14:56:33 +0000
-Message-ID: <509595.patch.272320aec5f3@nixpkgs.nixlore.dev>
-In-Reply-To: <509595@nixpkgs.nixlore.dev>
-References: <509595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] linux_7_0: init at 7.0
+Date: Mon, 13 Apr 2026 14:56:46 +0000
+Message-ID: <509596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509595/commits/272320aec5f360966de842c0349f5e8f79eb004e
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509596
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snid/service.nix | 38 +++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sn/snid/service.nix b/pkgs/by-name/sn/snid/service.nix
-index f536cdb54825..5e4d279b87c2 100644
---- a/pkgs/by-name/sn/snid/service.nix
-+++ b/pkgs/by-name/sn/snid/service.nix
-@@ -10,10 +10,8 @@
- }:
- let
-   inherit (lib)
--    concatMap
-     getExe
-     mkOption
--    optional
-     types
-     ;
-   cfg = config.snid;
-@@ -141,22 +139,26 @@ in
- 
-     process.argv = [
-       (getExe cfg.package)
--      "-mode"
--      cfg.mode
--    ]
--    ++ concatMap (l: [
--      "-listen"
--      l
--    ]) cfg.listen
--    ++ concatMap (c: [
--      "-backend-cidr"
--      c
--    ]) cfg.backendCidrs
--    ++ optional (cfg.defaultHostname != null) "-default-hostname=${cfg.defaultHostname}"
--    ++ optional (cfg.nat46Prefix != null) "-nat46-prefix=${cfg.nat46Prefix}"
--    ++ optional (cfg.backendPort != null) "-backend-port=${toString cfg.backendPort}"
--    ++ optional (cfg.unixDirectory != null) "-unix-directory=${cfg.unixDirectory}"
--    ++ optional cfg.proxyProto "-proxy-proto";
-+    ];
-+
-+    process.flagFormat = flag: {
-+      option = "-${flag}";
-+      explicitBool = false;
-+      sep = null;
-+    };
-+
-+    process.flags = lib.mkMerge [
-+      {
-+        mode = cfg.mode;
-+        default-hostname = cfg.defaultHostname;
-+        nat46-prefix = cfg.nat46Prefix;
-+        backend-port = cfg.backendPort;
-+        unix-directory = cfg.unixDirectory;
-+        proxy-proto = cfg.proxyProto;
-+      }
-+      (map (v: { listen = v; }) cfg.listen)
-+      (map (v: { backend-cidr = v; }) cfg.backendCidrs)
-+    ];
-   }
-   // lib.optionalAttrs (options ? systemd) {
-     systemd.service = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509596
+base-commit: 168a4c33423e5988493c7e7a78674d73fdadbd8b
