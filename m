@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/network-interfaces: remove network-setup"
-Date: Mon, 13 Apr 2026 06:01:13 +0000
-Message-ID: <509378.c4234180433@nixpkgs.nixlore.dev>
-In-Reply-To: <509378@nixpkgs.nixlore.dev>
-References: <509378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-crev: 0.26.5 -> 0.27.1
+Date: Mon, 13 Apr 2026 06:06:39 +0000
+Message-ID: <509374.c4234202361@nixpkgs.nixlore.dev>
+In-Reply-To: <509374@nixpkgs.nixlore.dev>
+References: <509374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509378#issuecomment-4234180433
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509374#issuecomment-4234202361
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  When we transition to stage 2, systemd maintains its information about unit state between stages and remembers that the device units were already active.
+## `nixpkgs-review` result
 
-This is likely to cause more problems: there isn't just network-interfaces.nix using .device unit to start services in stage-2. wpa_supplicant and hostapd could probably be affected too. From a quick grep I also see `infnoise`, `freefall`, `consul`, `virtualbox-host` are doing this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509374`
+Commit: `cc4c73ecfa36cf3beb900603b8efaafd3441af3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-crev
