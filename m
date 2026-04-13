@@ -1,35 +1,31 @@
 From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixosTests.ipv6: fix regular expression match conditions
-Date: Mon, 13 Apr 2026 16:18:20 +0000
-Message-ID: <509615.patch.76fd8788cd06@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixosTests.amazon-init: Fix hostname
+Date: Mon, 13 Apr 2026 16:18:21 +0000
+Message-ID: <509615.patch.6323489f8025@nixpkgs.nixlore.dev>
 In-Reply-To: <509615@nixpkgs.nixlore.dev>
 References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/76fd8788cd067805d52a460c31bd736b2a626a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615/commits/6323489f80256ac5984b3ed3454090698c1ad438
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ipv6.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ nixos/tests/amazon-init-shell.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/ipv6.nix b/nixos/tests/ipv6.nix
-index 84c585be0ad4..822dece47722 100644
---- a/nixos/tests/ipv6.nix
-+++ b/nixos/tests/ipv6.nix
-@@ -81,7 +81,11 @@
- 
-         machine.wait_until_succeeds(f"[ `{cmd} | wc -l` -eq 1 ]")
-         output = machine.succeed(cmd)
--        ip = re.search(r"inet6 ([0-9a-f:]{2,})/", output).group(1)
-+        matches: re.Match | None = re.search(r"inet6 ([0-9a-f:]{2,})/", output)
-+        if matches is None:
-+            raise Exception(f"Can't match IP out of output: {output}")
-+
-+        ip = matches.group(1)
- 
-         if temporary:
-             scope = scope + " temporary"
+diff --git a/nixos/tests/amazon-init-shell.nix b/nixos/tests/amazon-init-shell.nix
+index e051faa4e2f1..1ab441c40d6c 100644
+--- a/nixos/tests/amazon-init-shell.nix
++++ b/nixos/tests/amazon-init-shell.nix
+@@ -15,7 +15,7 @@
+   meta = with lib.maintainers; {
+     maintainers = [ urbas ];
+   };
+-  nodes.machine = {
++  nodes.unnamed = {
+     imports = [
+       ../modules/profiles/headless.nix
+       ../modules/virtualisation/amazon-init.nix
