@@ -1,17 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fetch distros at build time
-Date: Mon, 13 Apr 2026 06:59:08 +0000
-Message-ID: <507728.c4234432554@nixpkgs.nixlore.dev>
-In-Reply-To: <507728@nixpkgs.nixlore.dev>
-References: <507728@nixpkgs.nixlore.dev>
+Subject: Re: mpi: doesn't provide mpicc / mpic++ / ... executables, FindMPI.cmake not working
+Date: Mon, 13 Apr 2026 07:45:41 +0000
+Message-ID: <507669.c4234674435@nixpkgs.nixlore.dev>
+In-Reply-To: <507669@nixpkgs.nixlore.dev>
+References: <507669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#issuecomment-4234432554
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507669#issuecomment-4234674435
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In that case our only option is probably FHSenv or (!)an wrapper
+I'm not sure if that's what you are doing @RaphaelTarita, but I wouldn't put `openmpi.dev` or `openmpi` in `environment.systemPackages`. Usually, if you use a `flake.nix` or `shell.nix` for development, I'd put `openmpi` (and not `openmpi.dev`) in `nativeBuildInputs` of the `mkShell` arguments - this should naturally include in your shell all the `.dev` executables of all `nativeBuildInputs`.
 
-@Scrumplex What about https://github.com/NixOS/nixpkgs/pull/507728/changes/0e6d04f6d45350bdc0c61a857608bb788fee2478 ? We can just boostrap ourselves, Discord has only just just moved away what we need to a different end point and added annoying cli in the way that we can entirely bypass, if in the future they improve their CLI to be able to do versioning then we can switch back to it
+As it seems this is resolved for you, I'll close the issue :).
