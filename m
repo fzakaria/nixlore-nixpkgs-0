@@ -1,48 +1,48 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeal: fix build in aarch64-darwin
-Date: Mon, 13 Apr 2026 13:50:41 +0000
-Message-ID: <509581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeal: fix build in aarch64-darwin
+Date: Mon, 13 Apr 2026 13:50:42 +0000
+Message-ID: <509581.patch.f4b2fb6091a7@nixpkgs.nixlore.dev>
+In-Reply-To: <509581@nixpkgs.nixlore.dev>
+References: <509581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509581/commits/f4b2fb6091a75d417f4ab9d7b5a550be1c302c0f
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/509569
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509581
-base-commit: b2ddf51ccaf42746bf169176dc50f697e2ebbed8
+ pkgs/by-name/ze/zeal/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ze/zeal/package.nix b/pkgs/by-name/ze/zeal/package.nix
+index d8138090e767..94ea145d5056 100644
+--- a/pkgs/by-name/ze/zeal/package.nix
++++ b/pkgs/by-name/ze/zeal/package.nix
+@@ -11,6 +11,7 @@
+   libpthread-stubs,
+   libxcb-keysyms,
+   qt6,
++  fetchpatch,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zeal";
+@@ -23,6 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-FGg89bluN2IJJtkjwPa6dC83CBLdOr+LW5ArUKp4awk=";
+   };
+ 
++  patches = [
++    # https://github.com/zealdocs/zeal/issues/1813
++    # Can likely remove with 0.9
++    (fetchpatch {
++      name = "fix-activateShortcut-protected.patch";
++      url = "https://github.com/zealdocs/zeal/commit/f3714111ecad65ddedde43fc7c4f8c5bd240ff64.patch";
++      hash = "sha256-DKTvanO14NRFhiHayJIWXWO7gQSRyjCQ1XFAiEN86XI=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
