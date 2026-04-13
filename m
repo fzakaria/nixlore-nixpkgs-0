@@ -1,51 +1,39 @@
-From: "username-generic" <username-generic@tuta.io>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter: add shell completions
-Date: Mon, 13 Apr 2026 20:44:09 +0000
-Message-ID: <509723.patch.9c3db7cffbc4@nixpkgs.nixlore.dev>
-In-Reply-To: <509723@nixpkgs.nixlore.dev>
-References: <509723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
+Date: Mon, 13 Apr 2026 20:44:15 +0000
+Message-ID: <509615.rc3075708310@nixpkgs.nixlore.dev>
+In-Reply-To: <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev> <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509723/commits/9c3db7cffbc448ec3f1c5c1c1ab3a02a6d5c170c
-X-GitHub-Login: username-generic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3075708310
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/flutter.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+> @@ -75,40 +84,33 @@ let
+> [...]
+>  
+> -          PYFLAKES_BUILTINS="$(
+> -            echo -n ${
+> -              lib.escapeShellArg (lib.concatStringsSep "," (pythonizedVmNames ++ pythonizedContainerNames))
+> -            },
+> -            cat ${lib.escapeShellArg "driver-symbols"}
+> -          )" ${hostPkgs.python3Packages.pyflakes}/bin/pyflakes $out/test-script
+> +          ruff check testScriptWithTypes
 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index 80bc56cd149d..e14f5948fc0b 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -26,6 +26,7 @@
-   which,
-   jq,
-   writableTmpDirAsHomeHook,
-+  installShellFiles,
-   flutterTools ? null,
- }@args:
- 
-@@ -70,6 +71,7 @@ let
-       makeWrapper
-       jq
-       gitMinimal
-+      installShellFiles
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
-     strictDeps = true;
-@@ -158,6 +160,12 @@ let
-       runHook postInstall
-     '';
- 
-+    postInstall = ''
-+      $out/bin/flutter bash-completion "$TMPDIR/flutter.bash"
-+      installShellCompletion --bash "$TMPDIR/flutter.bash"
-+      installShellCompletion --zsh "$TMPDIR/flutter.bash"
-+    '';
-+
-     doInstallCheck = true;
-     nativeInstallCheckInputs = [
-       which
+```suggestion
+          ruff check --select ALL testScriptWithTypes
+```
+
+Ruff only runs a subset of its checks by default. Should we enable them all?
+
+These are the groups:
+* flakes (these are enabled by default, I'd keep them)
+* pycodestyle (enabled by default, but these are about styling, so in this use case when we use ty to detect broken code so we can fail before spending time on building test VMs, I would skip them)
+* isort (probably we don't care about it?)
+* pyupgrade (meh?)
+* bugbear (these are usefull)
+* bandit ("security checks" we can probably skip
