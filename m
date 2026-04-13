@@ -1,15 +1,15 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/anubis: No way to set challenge type
-Date: Mon, 13 Apr 2026 19:28:01 +0000
-Message-ID: <509630.c4239067698@nixpkgs.nixlore.dev>
-In-Reply-To: <509630@nixpkgs.nixlore.dev>
-References: <509630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: Skip -fzero-init-padding-bits on GCC 14
+Date: Mon, 13 Apr 2026 19:28:40 +0000
+Message-ID: <509686.c4239072376@nixpkgs.nixlore.dev>
+In-Reply-To: <509686@nixpkgs.nixlore.dev>
+References: <509686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509630#issuecomment-4239067698
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509686#issuecomment-4239072376
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh! Good to know! Thanks, I'll implement that now. Still though, I feel like that should be exposed in the module? If nothing else that feels like an important option to surface.
+Not cherry picking because master is already on GCC 15.
