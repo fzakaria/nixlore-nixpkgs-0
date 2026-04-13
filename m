@@ -1,70 +1,29 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire-tpm-plugin: init at 1.11.1
-Date: Mon, 13 Apr 2026 11:38:09 +0000
-Message-ID: <509533.patch.a958c920524e@nixpkgs.nixlore.dev>
-In-Reply-To: <509533@nixpkgs.nixlore.dev>
-References: <509533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.111.0 -> 0.112.1
+Date: Mon, 13 Apr 2026 11:40:34 +0000
+Message-ID: <509448.c4236087269@nixpkgs.nixlore.dev>
+In-Reply-To: <509448@nixpkgs.nixlore.dev>
+References: <509448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509533/commits/a958c920524e4301653beaefef33b91883202a3b
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509448#issuecomment-4236087269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spire-tpm-plugin/package.nix | 45 ++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/sp/spire-tpm-plugin/package.nix
+@JohnTitor wants to merge this PR.
 
-diff --git a/pkgs/by-name/sp/spire-tpm-plugin/package.nix b/pkgs/by-name/sp/spire-tpm-plugin/package.nix
-new file mode 100644
-index 000000000000..299bae4d1d00
---- /dev/null
-+++ b/pkgs/by-name/sp/spire-tpm-plugin/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  openssl,
-+  tpm2-tools,
-+  xxd,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "spire-tpm-plugin";
-+  version = "1.11.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "spiffe";
-+    repo = "spire-tpm-plugin";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6hy1aQg0tS2wxOZRbZLv82HQEufVmW/a5L6Da+bNeHU=";
-+  };
-+
-+  proxyVendor = true;
-+  vendorHash = "sha256-cENDkx/iz6H/AhAO1lKypHhOFz+F3gC3bMg8Jw7eeo0=";
-+
-+  ldflags = [ "-s" ];
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeCheckInputs = [
-+    openssl.bin
-+    tpm2-tools
-+    xxd
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Provides agent and server plugins for SPIRE to allow TPM 2-based node attestation";
-+    homepage = "https://github.com/spiffe/spire-tpm-plugin";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ arianvp ];
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: JohnTitor is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JohnTitor is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
