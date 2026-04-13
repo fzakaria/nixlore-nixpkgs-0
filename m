@@ -1,31 +1,72 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: link to fstab(5) for common fsType values
-Date: Mon, 13 Apr 2026 23:58:20 +0000
-Message-ID: <509776.patch.8f1993adfaf0@nixpkgs.nixlore.dev>
-In-Reply-To: <509776@nixpkgs.nixlore.dev>
-References: <509776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pysigma: 1.2.0 -> 1.3.1
+Date: Mon, 13 Apr 2026 23:59:19 +0000
+Message-ID: <509770.c4240370979@nixpkgs.nixlore.dev>
+In-Reply-To: <509770@nixpkgs.nixlore.dev>
+References: <509770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509776/commits/8f1993adfaf096a579cc654694ac7a9825a91808
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509770#issuecomment-4240370979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index e7c7d13e1c0a..17a5bb5cb010 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -155,7 +155,7 @@
- 
- - The packages `iw` and `wirelesstools` (`iwconfig`, `iwlist`, etc.) are no longer installed implicitly if wireless networking has been enabled.
- 
--- The `fileSystems.<name>.fsType` option no longer has a default value and must be specified by the user. The value `"auto"` still works as before, though its use is generally discouraged.
-+- The `fileSystems.<name>.fsType` option no longer has a default value and must be specified by the user. The value `"auto"` still works as before, though its use is generally discouraged. See [fstab(5)](https://man7.org/linux/man-pages/man5/fstab.5.html) for common values.
- 
- - `services.uptime` has been removed because the package it relies on does not exist anymore in nixpkgs.
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509770`
+Commit: `e19ff720495a9484b11b2438f1f0c19c42ab6d47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- python313Packages.pysigma
+- python313Packages.pysigma-backend-elasticsearch
+- python313Packages.pysigma-backend-elasticsearch.dist
+- python313Packages.pysigma-backend-insightidr
+- python313Packages.pysigma-backend-insightidr.dist
+- python313Packages.pysigma-backend-loki
+- python313Packages.pysigma-backend-loki.dist
+- python313Packages.pysigma-backend-opensearch
+- python313Packages.pysigma-backend-opensearch.dist
+- python313Packages.pysigma-backend-qradar
+- python313Packages.pysigma-backend-qradar.dist
+- python313Packages.pysigma-backend-splunk
+- python313Packages.pysigma-backend-splunk.dist
+- python313Packages.pysigma-backend-sqlite
+- python313Packages.pysigma-backend-sqlite.dist
+- python313Packages.pysigma-pipeline-crowdstrike
+- python313Packages.pysigma-pipeline-crowdstrike.dist
+- python313Packages.pysigma-pipeline-sysmon
+- python313Packages.pysigma-pipeline-sysmon.dist
+- python313Packages.pysigma-pipeline-windows
+- python313Packages.pysigma-pipeline-windows.dist
+- python313Packages.pysigma.dist
+- python314Packages.pysigma
+- python314Packages.pysigma-backend-elasticsearch
+- python314Packages.pysigma-backend-elasticsearch.dist
+- python314Packages.pysigma-backend-insightidr
+- python314Packages.pysigma-backend-insightidr.dist
+- python314Packages.pysigma-backend-loki
+- python314Packages.pysigma-backend-loki.dist
+- python314Packages.pysigma-backend-opensearch
+- python314Packages.pysigma-backend-opensearch.dist
+- python314Packages.pysigma-backend-qradar
+- python314Packages.pysigma-backend-qradar.dist
+- python314Packages.pysigma-backend-splunk
+- python314Packages.pysigma-backend-splunk.dist
+- python314Packages.pysigma-backend-sqlite
+- python314Packages.pysigma-backend-sqlite.dist
+- python314Packages.pysigma-pipeline-crowdstrike
+- python314Packages.pysigma-pipeline-crowdstrike.dist
+- python314Packages.pysigma-pipeline-sysmon
+- python314Packages.pysigma-pipeline-sysmon.dist
+- python314Packages.pysigma-pipeline-windows
+- python314Packages.pysigma-pipeline-windows.dist
+- python314Packages.pysigma.dist
+- sigma-cli
+- sigma-cli.dist
