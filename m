@@ -1,19 +1,15 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Mon, 13 Apr 2026 16:44:19 +0000
-Message-ID: <509346.r4100423035@nixpkgs.nixlore.dev>
-In-Reply-To: <509346@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Add option to disable serial output
+Date: Mon, 13 Apr 2026 16:44:32 +0000
+Message-ID: <509496.closed.1776098672@nixpkgs.nixlore.dev>
+In-Reply-To: <509496@nixpkgs.nixlore.dev>
+References: <509496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#pullrequestreview-4100423035
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509496
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-all looks good to me and it works on my machine 🎉
-
-Reviewed-by: fugidev <fugidev@users.noreply.github.com>
+Closed without merging.
