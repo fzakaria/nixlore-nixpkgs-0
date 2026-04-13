@@ -1,40 +1,29 @@
-From: "Max" <max@privatevoid.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-away: use buildGo125Module
-Date: Mon, 13 Apr 2026 19:48:51 +0000
-Message-ID: <509695.patch.4b065c03d865@nixpkgs.nixlore.dev>
-In-Reply-To: <509695@nixpkgs.nixlore.dev>
-References: <509695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keepassxc: 2.7.11 -> 2.7.12
+Date: Mon, 13 Apr 2026 19:53:25 +0000
+Message-ID: <509665.c4239214286@nixpkgs.nixlore.dev>
+In-Reply-To: <509665@nixpkgs.nixlore.dev>
+References: <509665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509695/commits/4b065c03d8650f6e2304d58845c68d06bd0faf4a
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509665#issuecomment-4239214286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-away/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/go-away/package.nix b/pkgs/by-name/go/go-away/package.nix
-index 55b31be7e04b..1336e28df751 100644
---- a/pkgs/by-name/go/go-away/package.nix
-+++ b/pkgs/by-name/go/go-away/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
--  buildGoModule,
-+  # tinygo currently only supports Go <=1.25
-+  buildGo125Module,
-   fetchFromGitea,
-   nix-update-script,
- 
-@@ -13,7 +14,7 @@
-   tinygo,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo125Module (finalAttrs: {
-   pname = "go-away";
-   version = "0.7.0";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
