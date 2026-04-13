@@ -1,15 +1,23 @@
-From: "ikselven" <ikselven@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mise has a local settings bypass config trust checks
-Date: Mon, 13 Apr 2026 08:22:47 +0000
-Message-ID: <507882.c4234903175@nixpkgs.nixlore.dev>
-In-Reply-To: <507882@nixpkgs.nixlore.dev>
-References: <507882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwhois: fix build with gcc15
+Date: Mon, 13 Apr 2026 11:53:01 +0000
+Message-ID: <508021.rc3072784282@nixpkgs.nixlore.dev>
+In-Reply-To: <508021.patch.63e81d508c89@nixpkgs.nixlore.dev>
+References: <508021@nixpkgs.nixlore.dev> <508021.patch.63e81d508c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507882#issuecomment-4234903175
-X-GitHub-Login: ikselven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508021#discussion_r3072784282
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue should not have been closed, since the security issue still hasn't been addressed by mise. The PoC mentioned in https://github.com/jdx/mise/security/advisories/GHSA-436v-8fw5-4mj8 still leads to a trust settings bypass when run with mise `2026.4.10` (which is the current version as of writing).
+> diff --git a/pkgs/by-name/jw/jwhois/package.nix b/pkgs/by-name/jw/jwhois/package.nix
+> @@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      ./connect.patch
+>      ./service-name.patch
+> +    # https://src.fedoraproject.org/rpms/jwhois/raw/422e2326397c7a48df61acb8ef649864a874272b/f/jwhois-4.0-gcc15-fix.patch
+> +    ./fix-gcc15.patch
+
+Do you think using `fetchpatch` is better in this case?
