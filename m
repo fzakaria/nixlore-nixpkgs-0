@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gitpython: 3.1.45 -> 3.1.46
-Date: Mon, 13 Apr 2026 07:46:51 +0000
-Message-ID: <477177.closed.1776066411@nixpkgs.nixlore.dev>
-In-Reply-To: <477177@nixpkgs.nixlore.dev>
-References: <477177@nixpkgs.nixlore.dev>
+Subject: Re: GSmartControl: error on launch
+Date: Mon, 13 Apr 2026 14:11:28 +0000
+Message-ID: <477289.c4237032422@nixpkgs.nixlore.dev>
+In-Reply-To: <477289@nixpkgs.nixlore.dev>
+References: <477289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477177
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477289#issuecomment-4237032422
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It looks like the way my PR (#491101) was merged kept it from auto-closing this issue. Feel free to check again, but this should be fixed now.
