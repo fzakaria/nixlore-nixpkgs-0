@@ -2,14 +2,14 @@ From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.1.12 -> 3.6.6
 Date: Mon, 13 Apr 2026 16:39:52 +0000
-Message-ID: <508116.c4238078679@nixpkgs.nixlore.dev>
+Message-ID: <508116.closed.1776098392@nixpkgs.nixlore.dev>
 In-Reply-To: <508116@nixpkgs.nixlore.dev>
 References: <508116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508116#issuecomment-4238078679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508116
 X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #509623
+Closed without merging.
