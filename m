@@ -1,13 +1,13 @@
-From: "awauck-sensonix" <awauck-sensonix@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] surf: fix build and force use of X11
-Date: Mon, 13 Apr 2026 14:15:34 +0000
-Message-ID: <508345.rc3073584820@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 14:49:40 +0000
+Message-ID: <508345.rc3073802237@nixpkgs.nixlore.dev>
 In-Reply-To: <508345.rc3068014638@nixpkgs.nixlore.dev>
 References: <508345@nixpkgs.nixlore.dev> <508345.rc3068014638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508345#discussion_r3073584820
-X-GitHub-Login: awauck-sensonix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508345#discussion_r3073802237
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "48517e586cdc98bc1af7115674b554cc70c8bc2e";
 > +    sha256 = "0lnbr8c41npv5fi436b35lgb5k8h90ndrk9f1cqidzjpbsc3ba7s";
 
-I have also made this change.
+It should be `hash =`.
