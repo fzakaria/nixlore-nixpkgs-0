@@ -1,32 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meshmc: init at 7.0.1
-Date: Mon, 13 Apr 2026 16:42:43 +0000
-Message-ID: <509620.rc3074464771@nixpkgs.nixlore.dev>
-In-Reply-To: <509620.patch.4e46e8c45639@nixpkgs.nixlore.dev>
-References: <509620@nixpkgs.nixlore.dev> <509620.patch.4e46e8c45639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.4.4 -> 1.4.4.1
+Date: Mon, 13 Apr 2026 16:45:18 +0000
+Message-ID: <509622.c4238109369@nixpkgs.nixlore.dev>
+In-Reply-To: <509622@nixpkgs.nixlore.dev>
+References: <509622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509620#discussion_r3074464771
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509622#issuecomment-4238109369
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meshmc/package.nix b/pkgs/by-name/me/meshmc/package.nix
+## `nixpkgs-review` result
 
-Since this wrapper is equivalent to [`prismlauncher`'s](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/pr/prismlauncher/package.nix#L123), you might want to use:
-```nix
-args@{ prismlauncher, meshmc-unwrapped, ... }:
-(prismlauncher.override (
-  (removeAttrs args [
-    "prismlauncher"
-    "meshmc-unwrapped"
-  ])
-  // {
-    prismlauncher-unwrapped = meshmc-unwrapped;
-  }
-)).overrideAttrs
-  {
-    pname = "meshmc";
-  }
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509622`
+Commit: `1166aab11c9b096213b9ea5db46fdaf772bf11e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dms-shell
