@@ -1,43 +1,76 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyberchef: 10.21.0 -> 10.23.0
-Date: Mon, 13 Apr 2026 23:31:20 +0000
-Message-ID: <509771.patch.5a9f46ac7744@nixpkgs.nixlore.dev>
-In-Reply-To: <509771@nixpkgs.nixlore.dev>
-References: <509771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigsum: fix build
+Date: Mon, 13 Apr 2026 23:32:56 +0000
+Message-ID: <509768.c4240271834@nixpkgs.nixlore.dev>
+In-Reply-To: <509768@nixpkgs.nixlore.dev>
+References: <509768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509771/commits/5a9f46ac77449128a06e074db9d5ebdd49dfff8e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509768#issuecomment-4240271834
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gchq/CyberChef/compare/v10.21.0...v10.23.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/gchq/CyberChef/blob/v10.23.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509768`
+Commit: [`b1f2768ca17c2c651dc5a2dc4eb81cbbfc471641`](https://github.com/NixOS/nixpkgs/commit/b1f2768ca17c2c651dc5a2dc4eb81cbbfc471641) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1f2768ca17c2c651dc5a2dc4eb81cbbfc471641..pull/509768/head))
+Merge: [`50ffe0967c3719c76905fd2f05062379f7f3fe1f`](https://github.com/NixOS/nixpkgs/commit/50ffe0967c3719c76905fd2f05062379f7f3fe1f)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/24372186159
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-509768-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/8dah3g92l8dr4llfawl8h952ww8fawj3-sigsum-0.14.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-509768-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/w4znvqlg096rvfrjaxp2apb6vpbabyca-sigsum-0.14.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-509768-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/f9v30skylrn5r83ycb0lmf3ac4hacxrx-sigsum-0.14.0
+```
 ---
- pkgs/by-name/cy/cyberchef/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cy/cyberchef/package.nix b/pkgs/by-name/cy/cyberchef/package.nix
-index 8a47c17b1849..5b113a258f39 100644
---- a/pkgs/by-name/cy/cyberchef/package.nix
-+++ b/pkgs/by-name/cy/cyberchef/package.nix
-@@ -21,7 +21,7 @@ let
-       categories = [ "Development" ];
-     }
-   );
--  version = "10.21.0";
-+  version = "10.23.0";
- in
- stdenv.mkDerivation {
-   pname = "cyberchef";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_v${version}.zip";
--    hash = "sha256-5w5Bl8LAmpx3dHAwfq4ALKKoS6zRBsh1X7p7ek4dy/s=";
-+    hash = "sha256-O2nPVWhKbXkfPNLcfrP3iZmB4uG7F3pgMB/Nt52/h38=";
-     stripRoot = false;
-   };
- 
+  :white_check_mark: 1 package built:
+
+- sigsum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sigsum
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sigsum
