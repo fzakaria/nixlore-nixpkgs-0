@@ -1,21 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.6 -> 0.1.0
-Date: Mon, 13 Apr 2026 15:34:25 +0000
-Message-ID: <509594.c4237647516@nixpkgs.nixlore.dev>
-In-Reply-To: <509594@nixpkgs.nixlore.dev>
-References: <509594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-obfuscator: 0.0.2 -> 0.1.0
+Date: Mon, 13 Apr 2026 15:34:44 +0000
+Message-ID: <509565.c4237649450@nixpkgs.nixlore.dev>
+In-Reply-To: <509565@nixpkgs.nixlore.dev>
+References: <509565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509594#issuecomment-4237647516
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509565#issuecomment-4237649450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i see the mainProgram is now servoshell
+## `nixpkgs-review` result
 
-[Servoshell](https://book.servo.org/trying/getting-servoshell.html) is the test browser and is what we already have in Nixpkgs. In this release, the [executable has been renamed](https://github.com/servo/servo/commit/1632e61ed624aab03226d1364338c40f54613b50) to avoid confusion between it and the library.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> i expected this to be only the library
+Command: `nixpkgs-review pr 509565`
+Commit: `fe0b8e32075958ea2832871b914e707b5df978e8`
 
-AFAIK, we don't package Rust libraries in Nixpkgs.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.python-obfuscator
+- python313Packages.python-obfuscator.dist
+- python314Packages.python-obfuscator
+- python314Packages.python-obfuscator.dist
