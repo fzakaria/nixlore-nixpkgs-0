@@ -1,123 +1,66 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opernfermion: init at 1.7.1
-Date: Mon, 13 Apr 2026 17:06:38 +0000
-Message-ID: <509629.patch.6d16b04e49db@nixpkgs.nixlore.dev>
-In-Reply-To: <509629@nixpkgs.nixlore.dev>
-References: <509629@nixpkgs.nixlore.dev>
+Subject: nixos/anubis: No way to set challenge type
+Date: Mon, 13 Apr 2026 17:08:25 +0000
+Message-ID: <509630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509629/commits/6d16b04e49db9f78d07aa4de9d9ab21587f3d8ca
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509630
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/openfermion/default.nix    | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/openfermion/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/openfermion/default.nix b/pkgs/development/python-modules/openfermion/default.nix
-new file mode 100644
-index 000000000000..8a556af64dec
---- /dev/null
-+++ b/pkgs/development/python-modules/openfermion/default.nix
-@@ -0,0 +1,84 @@
-+{
-+  buildPythonPackage,
-+  cirq-core,
-+  deprecation,
-+  fetchFromGitHub,
-+  h5py,
-+  lib,
-+  nbformat,
-+  networkx,
-+  numpy,
-+  pubchempy,
-+  pytestCheckHook,
-+  requests,
-+  setuptools,
-+  scipy,
-+  sympy,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "openfermion";
-+  version = "1.7.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "quantumlib";
-+    repo = "OpenFermion";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rUTAvijAXPD3kTj44Ban4h9gYkr4TtiGOEk/Ft/PT0g=";
-+  };
-+
-+  postPatch = ''
-+    # Required for pytest markers to work
-+    cp dev_tools/conf/pytest.ini pytest.ini
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cirq-core
-+    deprecation
-+    h5py
-+    networkx
-+    numpy
-+    pubchempy
-+    requests
-+    scipy
-+    sympy
-+  ];
-+
-+  nativeCheckInputs = [
-+    nbformat
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Require Network
-+    "test_helium"
-+    "test_none"
-+    "test_water"
-+    "test_water_2d"
-+    # ValueError
-+    "test_dissolve"
-+    "test_transform"
-+    "test_bravyi_kitaev"
-+    "test_checksum_code"
-+    "test_interleaved_code"
-+    "test_jordan_wigner"
-+    "test_parity_code"
-+    "test_tranform_function"
-+    "test_weight_one_binary_addressing_code"
-+    "test_weight_one_segment_code"
-+    "test_weight_two_segment_code"
-+  ];
-+
-+  pythonImportsCheck = [ "openfermion" ];
-+
-+  meta = {
-+    changelog = "https://github.com/quantumlib/OpenFermion/releases/tag/v${finalAttrs.version}";
-+    description = "Python package for compiling and analyzing quantum algorithms to simulate electronic structures";
-+    homepage = "https://quantumai.google/openfermion";
-+    license = lib.licenses.apsl20;
-+    maintainers = with lib.maintainers; [ hythera ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20e3101c67bd..1fd700670218 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11584,6 +11584,8 @@ self: super: with self; {
- 
-   openevsewifi = callPackage ../development/python-modules/openevsewifi { };
- 
-+  openfermion = callPackage ../development/python-modules/openfermion { };
-+
-   openfga-sdk = callPackage ../development/python-modules/openfga-sdk { };
- 
-   openhomedevice = callPackage ../development/python-modules/openhomedevice { };
+- Stable (25.11)
+
+### Describe the bug
+
+There's doesn't seem to be a way to configure https://anubis.techaro.lol/docs/admin/configuration/challenges/metarefresh via the NixOS/Anubis module, unless I'm missing somthing.
+
+### Steps to reproduce
+
+Perhaps a [services.anubis.instances.<name>.](https://search.nixos.org/options?channel=25.11&include_modular_service_options=1&include_nixos_options=1&query=anubis).challengeType or somthing?
+
+### Expected behaviour
+
+I should be able to allow people not using Javascript access to the site.
+
+### Screenshots
+
+N/A
+
+### Relevant log output
+```console
+N/A
+```
+### Additional context
+
+It's a supported feature in Anubis, but I can't find any exposed way to configure said feature.
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@knightpp @soopyc @ryand56 @SigmaSquadron @Defelo
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509630
