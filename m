@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "raingloom" <raingloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: disable arrow-cpp S3 tests needing Minio
-Date: Sun, 12 Apr 2026 17:29:54 +0000
-Message-ID: <492149.closed.1776014994@nixpkgs.nixlore.dev>
-In-Reply-To: <492149@nixpkgs.nixlore.dev>
-References: <492149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scanservjs: package the backend with the frontend
+Date: Mon, 13 Apr 2026 13:23:05 +0000
+Message-ID: <492318.c4236699961@nixpkgs.nixlore.dev>
+In-Reply-To: <492318@nixpkgs.nixlore.dev>
+References: <492318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492149
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492318#issuecomment-4236699961
+X-GitHub-Login: raingloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for working on this!  I just ran into this issue a few days ago and was so glad to see that there is already a fix for it.
