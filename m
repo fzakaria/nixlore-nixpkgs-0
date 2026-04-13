@@ -1,19 +1,28 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.certipy: relax beautifulsoup4
-Date: Mon, 13 Apr 2026 01:12:48 +0000
-Message-ID: <509303.r4095989081@nixpkgs.nixlore.dev>
-In-Reply-To: <509303@nixpkgs.nixlore.dev>
-References: <509303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sendspin-go: init at 1.1.0
+Date: Mon, 13 Apr 2026 01:15:20 +0000
+Message-ID: <509429.c4233206517@nixpkgs.nixlore.dev>
+In-Reply-To: <509429@nixpkgs.nixlore.dev>
+References: <509429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509303#pullrequestreview-4095989081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509429#issuecomment-4233206517
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 509429`
+Commit: `35655ba41d19b066a4a456f20291a0657ae7c9b2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opus
+- sendspin-go
