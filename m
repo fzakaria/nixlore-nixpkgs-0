@@ -1,42 +1,47 @@
-From: "yuannan" <brandon@emergence.ltd>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.88.1 -> 2.90.0
-Date: Mon, 13 Apr 2026 15:10:06 +0000
-Message-ID: <509602.patch.746f98668928@nixpkgs.nixlore.dev>
-In-Reply-To: <509602@nixpkgs.nixlore.dev>
-References: <509602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netexec: refactored code
+Date: Mon, 13 Apr 2026 15:11:18 +0000
+Message-ID: <509598.c4237468419@nixpkgs.nixlore.dev>
+In-Reply-To: <509598@nixpkgs.nixlore.dev>
+References: <509598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509602/commits/746f98668928a599db0542ddaf9c2f885d7768a8
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509598#issuecomment-4237468419
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 04206a38e8bd..12e133a58c9b 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supabase-cli";
--  version = "2.88.1";
-+  version = "2.90.0";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v4H+sABhR53vKreq+yX9iJK7+5xlM+KXcuEUawDFZto=";
-+    hash = "sha256-JaI5I+1rAdyHoct+ac6hayptfC5CK0otI1bIfr9s3CA=";
-   };
- 
--  vendorHash = "sha256-5DWsFaZ700FGb6AnqTs3ewhieHuTl4SrnQHdbiNZBY4=";
-+  vendorHash = "sha256-cVnhOmkhbhMh+1faFDJz/yGfYsqubHXglVUJXVZKfAQ=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509598`
+Commit: [`06332ef02f919e56b55c5cf4e569fb85c64be6c1`](https://github.com/NixOS/nixpkgs/commit/06332ef02f919e56b55c5cf4e569fb85c64be6c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06332ef02f919e56b55c5cf4e569fb85c64be6c1..pull/509598/head))
+Merge: [`a91955cf1d7f51e8a7a6770693718bf5fe1cf94c`](https://github.com/NixOS/nixpkgs/commit/a91955cf1d7f51e8a7a6770693718bf5fe1cf94c)
+
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/24350823037
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netexec
+- netexec.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netexec
+- netexec.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
