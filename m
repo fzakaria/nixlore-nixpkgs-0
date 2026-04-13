@@ -1,30 +1,21 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/: fix various tests after #500271's dovecot changes
-Date: Mon, 13 Apr 2026 12:10:49 +0000
-Message-ID: <509499.rc3072874649@nixpkgs.nixlore.dev>
-In-Reply-To: <509499.patch.3229f309e40c@nixpkgs.nixlore.dev>
-References: <509499@nixpkgs.nixlore.dev> <509499.patch.3229f309e40c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: build from source
+Date: Mon, 13 Apr 2026 12:10:57 +0000
+Message-ID: <509331.c4236260837@nixpkgs.nixlore.dev>
+In-Reply-To: <509331@nixpkgs.nixlore.dev>
+References: <509331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509499#discussion_r3072874649
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509331#issuecomment-4236260837
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gitlab/gitlab.nix b/nixos/tests/gitlab/gitlab.nix
-> @@ -75,7 +75,12 @@ in
->  
->          services.dovecot2 = {
->            enable = true;
-> -          enableImap = true;
-> +          settings = {
-> +            dovecot_config_version = "2.4.3";
-> +            dovecot_storage_version = "2.4.3";
-> +            enablePAM = true;
+> ibtool was abandoned 11 years ago, yet here we are
 
-```suggestion
-            protocols.imap = true;
-```
+I'm really glad we are! And again thanks a lot for your work ❤️
 
-This goes under services.dovecot2 :^)
+I'm just curious how viable would be to "revive" xcbuild, I haven't dived too much into their code but I'm sure it will definitely be much harder scope than ibtool or actool 🤔
+
+But in any case I'm willing to help you tho if you think it's worth it
