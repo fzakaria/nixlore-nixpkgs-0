@@ -1,15 +1,27 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lightway: 0-unstable-2026-01-02 -> 0-unstable-2026-04-10
-Date: Mon, 13 Apr 2026 05:39:47 +0000
-Message-ID: <509459.c4234101145@nixpkgs.nixlore.dev>
-In-Reply-To: <509459@nixpkgs.nixlore.dev>
-References: <509459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfr: build from source
+Date: Mon, 13 Apr 2026 05:40:35 +0000
+Message-ID: <509333.rc3071053065@nixpkgs.nixlore.dev>
+In-Reply-To: <509333.rc3070369007@nixpkgs.nixlore.dev>
+References: <509333@nixpkgs.nixlore.dev> <509333.rc3070369007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509459#issuecomment-4234101145
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509333#discussion_r3071053065
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds Hi, can you take a look at this backport too? Thanks.
+> diff --git a/pkgs/by-name/cf/cfr/package.nix b/pkgs/by-name/cf/cfr/package.nix
+> @@ -1,39 +1,50 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://www.benf.org/other/cfr/cfr_${finalAttrs.version}.jar";
+> -    sha256 = "sha256-9obo897Td9e8h9IWqQ6elRLfQVbnWwbGVaFmSK6HZbI=";
+> +  src = fetchFromGitHub {
+> +    owner = "leibnitz27";
+> +    repo = "cfr";
+> +    tag = version;
+
+maven.buildMavenPackage does not support using finalAttrs
