@@ -1,24 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Mon, 13 Apr 2026 02:38:44 +0000
-Message-ID: <494583.rc3070631445@nixpkgs.nixlore.dev>
-In-Reply-To: <494583.patch.d767cd1c72f8@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev> <494583.patch.d767cd1c72f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xrt: init at 2.21.75; fastflowlm: init at 0.9.34
+Date: Mon, 13 Apr 2026 14:26:43 +0000
+Message-ID: <494907.c4237141586@nixpkgs.nixlore.dev>
+In-Reply-To: <494907@nixpkgs.nixlore.dev>
+References: <494907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3070631445
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494907#issuecomment-4237141586
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/rocksdb.nix b/pkgs/by-name/ce/ceph/rocksdb.nix
-> @@ -0,0 +1,14 @@
-> +{
-> +  rocksdb,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rocksdb.overrideAttrs rec {
+> ## License Fix
+> 
+> `xdna-driver` has `license = lib.licenses.unfree`, but it's Apache 2.0: [amd/xdna-driver@`main`/LICENSE](https://github.com/amd/xdna-driver/blob/main/LICENSE)
+> 
+> Should be `lib.licenses.asl20`.
 
-Please add a package instead. We don't do `overrideAttrs` anymore.
+That does not exist. You are "a helpful agent"?
