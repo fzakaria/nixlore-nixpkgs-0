@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.257 -> 2.15.264
-Date: Mon, 13 Apr 2026 08:53:16 +0000
-Message-ID: <509490.patch.c7b840ca5999@nixpkgs.nixlore.dev>
-In-Reply-To: <509490@nixpkgs.nixlore.dev>
-References: <509490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.5.3 -> 8.5.4
+Date: Mon, 13 Apr 2026 08:55:12 +0000
+Message-ID: <509472.c4235110910@nixpkgs.nixlore.dev>
+In-Reply-To: <509472@nixpkgs.nixlore.dev>
+References: <509472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509490/commits/c7b840ca599968a0cf7b9fafc08539d9046faf96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509472#issuecomment-4235110910
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index f99dffe5e6c0..06263c18c7c8 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "files-cli";
--  version = "2.15.257";
-+  version = "2.15.264";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ym9rmgs5TO24+rgtNyCD+r7Spxo5y0WK+ly3AVLwj2g=";
-+    hash = "sha256-yfcGyGdCeRkMQS21B7vZPVRVvphhKVqUSN1Sw7CnhwM=";
-   };
- 
--  vendorHash = "sha256-iOAyeIA0eyE9sPoR2EM7477WcIH5GkPdCKs14oL52uE=";
-+  vendorHash = "sha256-p6awrajP5n+QJLwMDMGd8U1yPwS9EP0dAhkQJF+ppzI=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509472 -p nzbhydra2 -p nixosTests.nzbhydra2`
+Commit: [`f243a23777735602de42dfc110e4ae6c7d448294`](https://github.com/NixOS/nixpkgs/commit/f243a23777735602de42dfc110e4ae6c7d448294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f243a23777735602de42dfc110e4ae6c7d448294..pull/509472/head))
+Merge: [`adf2d5c702ac1057e9158dd62b9f8e120a81563b`](https://github.com/NixOS/nixpkgs/commit/adf2d5c702ac1057e9158dd62b9f8e120a81563b)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24334331475
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbhydra2
+
+  :white_check_mark: 1 package built:
+
+- nzbhydra2
