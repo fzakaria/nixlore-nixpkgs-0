@@ -1,15 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor,mistral-vibe: when clicking "Register your API Key": SyntaxError: invalid syntax
-Date: Mon, 13 Apr 2026 20:26:40 +0000
-Message-ID: <509706.c4239403144@nixpkgs.nixlore.dev>
-In-Reply-To: <509706@nixpkgs.nixlore.dev>
-References: <509706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.51.2 -> 3.53.0
+Date: Mon, 13 Apr 2026 20:29:21 +0000
+Message-ID: <509716.r4101716386@nixpkgs.nixlore.dev>
+In-Reply-To: <509716@nixpkgs.nixlore.dev>
+References: <509716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509706#issuecomment-4239403144
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509716#pullrequestreview-4101716386
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The button was shown to me, because I had set `MISTRAL_API_KEY` to a Mistral AI Studio API key instead of a Mistral Vibe API key.  (Mentioning it in case it is relevant to reproduce this.)
+The PR's base branch is set to `master`, but this PR causes 64719 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
