@@ -1,21 +1,46 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: build from source
-Date: Mon, 13 Apr 2026 11:45:03 +0000
-Message-ID: <509331.c4236115395@nixpkgs.nixlore.dev>
-In-Reply-To: <509331@nixpkgs.nixlore.dev>
-References: <509331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: enable strictDeps
+Date: Mon, 13 Apr 2026 11:45:09 +0000
+Message-ID: <509536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509331#issuecomment-4236115395
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509536
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viraptor It's not practical with current tooling
- 
-Rectangle uses a `.xcodeproj` (Xcode 15+), and its deps like MASShortcut and Sparkle are `XCRemoteSwiftPackageReference`s, there's no `Package.swift`, it's a pure Xcode project
+## Things done
 
-`swift build` operates on `Package.swift`, which Rectangle doesn't have. Even if we wrote one, `swift build` can't compile storyboards, xibs, asset catalogs, or bundle `.app` packages, it's only for libraries and CLI tools
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I'd say maybe the build process can be made more manageable with better helpers and abstractions tho
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509536
+base-commit: 83d7d764ff0cecef72c699e534a28c52ffff9552
