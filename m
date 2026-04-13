@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.11.92 -> 0.11.93
-Date: Mon, 13 Apr 2026 15:28:35 +0000
-Message-ID: <509607.patch.d7b5f8513772@nixpkgs.nixlore.dev>
-In-Reply-To: <509607@nixpkgs.nixlore.dev>
-References: <509607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.10 -> 2026.4.11
+Date: Mon, 13 Apr 2026 15:29:56 +0000
+Message-ID: <509592.c4237615307@nixpkgs.nixlore.dev>
+In-Reply-To: <509592@nixpkgs.nixlore.dev>
+References: <509592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509607/commits/d7b5f85137720a9811937afaad0511296107dbc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509592#issuecomment-4237615307
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index 7653cca489a6..f3e002decb83 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "arkade";
--  version = "0.11.92";
-+  version = "0.11.93";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     tag = finalAttrs.version;
--    hash = "sha256-7xBtmpi4Mm9C9HSGsuluu7N4IglZisw3fWSgK9DFizo=";
-+    hash = "sha256-VWdWlUBSyRqHtApX2n/eBVBMw34zt+I2hi0Nmvx901o=";
-   };
- 
-   env.CGO_ENABLED = 0;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509592`
+Commit: `b758f062ef9a529e2b4c34e1ee74dc1720f1e940`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
