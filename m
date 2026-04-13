@@ -1,37 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dinga92" <dinga92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara-x: 1.14.0 -> 1.15.0
-Date: Mon, 13 Apr 2026 14:00:17 +0000
-Message-ID: <509566.r4099235803@nixpkgs.nixlore.dev>
-In-Reply-To: <509566@nixpkgs.nixlore.dev>
-References: <509566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.nireports: init at 25.3.0
+Date: Mon, 13 Apr 2026 14:00:24 +0000
+Message-ID: <509584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509566#pullrequestreview-4099235803
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509584
+X-GitHub-Login: dinga92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Init nireports, the NiPreps reporting and visualization system used by neuroimaging preprocessing pipelines.
 
-A quick shows no issue.
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 509566`
-Commit: `2bb4d0324f34d049cab2d35c93d5cf08bdb61093`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.yara-x
-- python313Packages.yara-x.dist
-- python314Packages.yara-x
-- python314Packages.yara-x.dist
-- yara-x
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/509584
+base-commit: 4a1fb01818e58a85c2db6efe94b6d2de240bf57a
