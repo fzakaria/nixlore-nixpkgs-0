@@ -1,10 +1,12 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glib: remove util-linuxMinimal assertion when building for Linux
-Date: Mon, 13 Apr 2026 07:34:34 +0000
-Message-ID: <509478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: remove util-linuxMinimal assertion when building for Linux
+Date: Mon, 13 Apr 2026 07:34:35 +0000
+Message-ID: <509478.patch.9da8edf8648b@nixpkgs.nixlore.dev>
+In-Reply-To: <509478@nixpkgs.nixlore.dev>
+References: <509478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509478/commits/9da8edf8648b93099d8e41f08ca003e36adac478
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,50 +18,40 @@ it still supports building without libmount and without this dependency
 on Linux and this assertion prohibits doing this using overrides.
 
 This changes fixes that and does not affect the builds output.
+
 ```
 % nix-build -A glib
-this path will be fetched (0.17 MiB download, 0.57 MiB unpacked):
-    /nix/store/hak3031i8bpmvdqfla85q6q3bgwqppb0-glib-2.86.3-bin
-copying path '/nix/store/hak3031i8bpmvdqfla85q6q3bgwqppb0-glib-2.86.3-bin' from 'https://cache.nixos.org'...
-/nix/store/hak3031i8bpmvdqfla85q6q3bgwqppb0-glib-2.86.3-bin
+[...]
+/nix/store/c6p0n1xsd7zj2dnxm2d4m85nx5fgbjbj-glib-2.88.3-bin
 % git checkout HEAD^
 [...]
-HEAD is now at 9b275f8667d8 nixVersions.nix_2_34: 2.34.5 -> 2.34.6 (#509233)
 % nix-build -A glib
-/nix/store/hak3031i8bpmvdqfla85q6q3bgwqppb0-glib-2.86.3-binn
+/nix/store/c6p0n1xsd7zj2dnxm2d4m85nx5fgbjbj-glib-2.88.3-bin
 %
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509478
-base-commit: 6b0a0f8c71e9947bc650653fafe813c69c40186b
+ pkgs/by-name/gl/glib/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index d504331900ce..45f1a1c85d8a 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -23,7 +23,7 @@
+   docutils,
+   gi-docgen,
+   # use util-linuxMinimal to avoid circular dependency (util-linux, systemd, glib)
+-  util-linuxMinimal ? null,
++  util-linuxMinimal,
+   buildPackages,
+ 
+   # this is just for tests (not in the closure of any regular package)
+@@ -43,8 +43,6 @@
+     && stdenv.hostPlatform.isLittleEndian == stdenv.buildPlatform.isLittleEndian,
+ }:
+ 
+-assert stdenv.hostPlatform.isLinux -> util-linuxMinimal != null;
+-
+ let
+   glib-untested = glib.overrideAttrs { doCheck = false; };
+   # break dependency cycles
