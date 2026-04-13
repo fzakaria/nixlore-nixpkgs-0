@@ -1,48 +1,29 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.colcon: 0.19.0 -> 0.20.1
-Date: Mon, 13 Apr 2026 02:55:20 +0000
-Message-ID: <509445.patch.a0e383d071ae@nixpkgs.nixlore.dev>
-In-Reply-To: <509445@nixpkgs.nixlore.dev>
-References: <509445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.15.0 -> 1.18.1
+Date: Mon, 13 Apr 2026 02:58:56 +0000
+Message-ID: <509149.c4233465304@nixpkgs.nixlore.dev>
+In-Reply-To: <509149@nixpkgs.nixlore.dev>
+References: <509149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509445/commits/a0e383d071aea21a943f6d12d5d2ecf07a370473
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509149#issuecomment-4233465304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colcon/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-index 8c53dc78bfed..b1d355ddf6a0 100644
---- a/pkgs/development/python-modules/colcon/default.nix
-+++ b/pkgs/development/python-modules/colcon/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "colcon-core";
--  version = "0.19.0";
-+  version = "0.20.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-core";
-     tag = version;
--    hash = "sha256-R/TVHPT305PwaVSisP0TtbgjCFBwCZkXOAgkYhCKpyY=";
-+    hash = "sha256-FV/G2FcnBgr7mUY/Jr+bVAdEfhHL9qAnpc92hpTfy7Y=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -62,6 +62,8 @@ buildPythonPackage rec {
-   pythonRemoveDeps = [
-     # We use pytest-cov-stub instead (and it is not a runtime dependency anyways)
-     "pytest-cov"
-+    # Upper bound on setuptools is too strict for nixpkgs
-+    "setuptools"
-   ];
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
