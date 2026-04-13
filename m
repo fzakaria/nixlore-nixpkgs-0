@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnx: 1.20.1 -> 1.21.0
-Date: Mon, 13 Apr 2026 23:47:38 +0000
-Message-ID: <504718.c4240328254@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 23:49:44 +0000
+Message-ID: <504718.c4240336239@nixpkgs.nixlore.dev>
 In-Reply-To: <504718@nixpkgs.nixlore.dev>
 References: <504718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504718#issuecomment-4240328254
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504718#issuecomment-4240336239
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Does this make sense to backport because of https://github.com/NixOS/nixpkgs/issues/508657? ~I can make the cherry-pick commit but wanted to check in case folks are about the number of rebuilds.~ 
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-504718-to-release-25.11 origin/release-25.11
-cd .worktree/backport-504718-to-release-25.11
-git switch --create backport-504718-to-release-25.11
-git cherry-pick -x a7620c8fa2c0f977477e41a86712df0c87d1c4a7 5cba620458d9e7132af0d442a4bf22ac5880f192
-```
+Edit: I see that this is a new package setup so this can't be easily cherry picked. There have been a good amount of changes since 1.19.0 that will need to get ported. Happy to do that if that seems like the move, but will defer on if that makes sense or not.
