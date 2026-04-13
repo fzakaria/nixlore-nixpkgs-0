@@ -1,42 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry: 2.3.3 -> 2.3.4
-Date: Mon, 13 Apr 2026 17:51:02 +0000
-Message-ID: <509642.patch.216289424fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <509642@nixpkgs.nixlore.dev>
-References: <509642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.48.0 -> 2.49.0
+Date: Mon, 13 Apr 2026 17:53:23 +0000
+Message-ID: <509641.c4238501743@nixpkgs.nixlore.dev>
+In-Reply-To: <509641@nixpkgs.nixlore.dev>
+References: <509641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509642/commits/216289424fe71f60822dfec8b73aaac2f6baf131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509641#issuecomment-4238501743
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry/compare/2.3.3...2.3.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/python-poetry/poetry/blob/2.3.4/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509641`
+Commit: `a9ae9560b0282a81caaa02556a79b8658c3cf216`
+
 ---
- pkgs/by-name/po/poetry/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
-index cbea33c31a17..f40c9f6dcf56 100644
---- a/pkgs/by-name/po/poetry/unwrapped.nix
-+++ b/pkgs/by-name/po/poetry/unwrapped.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "poetry";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry";
-     tag = version;
--    hash = "sha256-+8zVe2JeQbbqmKOydQw1tZM2PYa5H/5ImBcVpoxYC5w=";
-+    hash = "sha256-2qREmUJpoOPh8QHQErLwn9M5TuEzjoruHJ8qmwlEjyI=";
-   };
- 
-   build-system = [
+  :white_check_mark: 17 packages built:
+
+- arcanechat-tui
+- arcanechat-tui.dist
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat-rpc-client.dist
+- python313Packages.deltachat.dist
+- python313Packages.deltachat2
+- python313Packages.deltachat2.dist
+- python314Packages.deltachat
+- python314Packages.deltachat-rpc-client
+- python314Packages.deltachat-rpc-client.dist
+- python314Packages.deltachat.dist
+- python314Packages.deltachat2
+- python314Packages.deltachat2.dist
