@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juju: 3.6.12 -> 3.6.21
-Date: Mon, 13 Apr 2026 13:20:12 +0000
-Message-ID: <509419.c4236681774@nixpkgs.nixlore.dev>
-In-Reply-To: <509419@nixpkgs.nixlore.dev>
-References: <509419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnumake: cleanup, enable strictDeps
+Date: Mon, 13 Apr 2026 13:20:36 +0000
+Message-ID: <509079.r4098965528@nixpkgs.nixlore.dev>
+In-Reply-To: <509079@nixpkgs.nixlore.dev>
+References: <509079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509419#issuecomment-4236681774
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509079#pullrequestreview-4098965528
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-509419-to-release-25.11 origin/release-25.11
-cd .worktree/backport-509419-to-release-25.11
-git switch --create backport-509419-to-release-25.11
-git cherry-pick -x 4ba0d409e73ec0fa15bbf9178c8c10a500ebdb14
-```
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
