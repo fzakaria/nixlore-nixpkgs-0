@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jid: 0.7.6 -> 1.1.2
-Date: Mon, 13 Apr 2026 01:53:16 +0000
-Message-ID: <502440.c4233298063@nixpkgs.nixlore.dev>
-In-Reply-To: <502440@nixpkgs.nixlore.dev>
-References: <502440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsteam_api: init at 1.65
+Date: Mon, 13 Apr 2026 05:03:15 +0000
+Message-ID: <502080.c4233964710@nixpkgs.nixlore.dev>
+In-Reply-To: <502080@nixpkgs.nixlore.dev>
+References: <502080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502440#issuecomment-4233298063
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502080#issuecomment-4233964710
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6730
+I made a [mirror](https://github.com/UlyssesZh/steamworks-sdk) that uses GitHub Actions to auto-update, and I tried my best to ensure reproducibility to reduce the possibility of supply-chain attacks. I use it in the update script and mention it in the `requireFile` message.
