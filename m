@@ -1,64 +1,67 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.cramjam: 2.11.0.post1 -> 2.12.0
-Date: Mon, 13 Apr 2026 18:13:30 +0000
-Message-ID: <509656.patch.98fd1b90d233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.celery: 5.6.2 -> 5.6.3
+Date: Mon, 13 Apr 2026 18:13:31 +0000
+Message-ID: <509656.patch.5486f98e6295@nixpkgs.nixlore.dev>
 In-Reply-To: <509656@nixpkgs.nixlore.dev>
 References: <509656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509656/commits/98fd1b90d233be35529601ea7a64a3328efa62ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509656/commits/5486f98e62953d5a5649b7672f1074bf7cde1683
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/milesgranger/cramjam/compare/v2.11.0.post1...v2.12.0
+Diff: https://github.com/celery/celery/compare/v5.6.2...v5.6.3
 
-Changelog: https://github.com/milesgranger/cramjam/releases/tag/v2.12.0
+Changelog: https://github.com/celery/celery/blob/v5.6.3/Changelog.rst
 ---
- .../python-modules/cramjam/default.nix           | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
-index c6bf9311cc24..cd35c8fee54e 100644
---- a/pkgs/development/python-modules/cramjam/default.nix
-+++ b/pkgs/development/python-modules/cramjam/default.nix
-@@ -11,21 +11,21 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index d44dadbff007..2d76c8c237c3 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -51,16 +51,16 @@
+   withAmqpRepl ? false,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "cramjam";
--  version = "2.11.0.post1";
-+  version = "2.12.0";
+   pname = "celery";
+-  version = "5.6.2";
++  version = "5.6.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "milesgranger";
-     repo = "cramjam";
+     owner = "celery";
+     repo = "celery";
 -    tag = "v${version}";
--    hash = "sha256-iYx/cPQpZVVPAH+HTiYH/E9tmdnHvKf3Cel4yZpXSIA=";
+-    hash = "sha256-S84hLGwVVgxnUB6wnqU58tN56t/tQ79ZUni/iP5sx94=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vGT57ou9nnCVCw8LR+w+5MV54EqwT2R+ww9acRQk8Lc=";
++    hash = "sha256-5YPM8/AnCSjeDDMQ30kTNjPr6QdlUiqzzBadtmjqoNg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname src version;
--    hash = "sha256-jLGCyrVHtauWhiDghtYgt5MhgOl8wNiM7TAQhrCk2xU=";
-+    inherit (finalAttrs) pname src version;
-+    hash = "sha256-evXYLbv+GwSBUJBb0upjQTFtMPdQbKka8KfJltMUmDs=";
-   };
+   patches = lib.optionals (!withAmqpRepl) [
+@@ -157,7 +157,7 @@ buildPythonPackage rec {
+     pytest-xdist
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   nativeBuildInputs = with rustPlatform; [
-@@ -61,8 +61,8 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # test_eventlet touches network
+@@ -212,9 +212,9 @@ buildPythonPackage rec {
    meta = {
-     description = "Thin Python bindings to de/compression algorithms in Rust";
-     homepage = "https://github.com/milesgranger/pyrus-cramjam";
--    changelog = "https://github.com/milesgranger/cramjam/releases/tag/v${version}";
-+    changelog = "https://github.com/milesgranger/cramjam/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ veprbl ];
+     description = "Distributed task queue";
+     homepage = "https://github.com/celery/celery/";
+-    changelog = "https://github.com/celery/celery/blob/${src.tag}/Changelog.rst";
++    changelog = "https://github.com/celery/celery/blob/${finalAttrs.src.tag}/Changelog.rst";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "celery";
    };
 -}
 +})
