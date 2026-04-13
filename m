@@ -1,55 +1,43 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bird2: 2.18 -> 2.18.1
-Date: Mon, 13 Apr 2026 09:46:17 +0000
-Message-ID: <509498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bird2: 2.18 -> 2.18.1
+Date: Mon, 13 Apr 2026 09:46:18 +0000
+Message-ID: <509498.patch.f8330c08fb82@nixpkgs.nixlore.dev>
+In-Reply-To: <509498@nixpkgs.nixlore.dev>
+References: <509498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509498/commits/f8330c08fb82f1f84b3e6b3d826950536a6e6738
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-  - ASPA: Fix downstream validation
-  - Filters: Fix string attributes
-  - Logging: Fix error handling
-
-Source: https://gitlab.nic.cz/labs/bird/-/blob/v2.18.1/NEWS
-
 Diff: https://gitlab.nic.cz/labs/bird/-/compare/v2.18...v2.18.1
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.18.1/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509498
-base-commit: 7715cea9b22bf68b2a8c7bd40f2f11271748b45a
+ pkgs/by-name/bi/bird2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+index b4ae44f954a0..0ab5f5eb73fb 100644
+--- a/pkgs/by-name/bi/bird2/package.nix
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bird";
+-  version = "2.18";
++  version = "2.18.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.nic.cz";
+     owner = "labs";
+     repo = "bird";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Kta8zzM/EYC3Mz3mLptaJ+pFgs1Hi7MBsWjwkR4hwL8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tYICTipTzugtb7kv/zwsChM8v+zJ2TVsotEkJDcZCto=";
+   };
+ 
+   nativeBuildInputs = [
