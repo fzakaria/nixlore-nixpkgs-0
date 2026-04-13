@@ -1,17 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ente: migrate test from minio to garage, minor fixes
-Date: Mon, 13 Apr 2026 21:35:47 +0000
-Message-ID: <509708.r4102090127@nixpkgs.nixlore.dev>
-In-Reply-To: <509708@nixpkgs.nixlore.dev>
-References: <509708@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for NixOS tests breakage after Dovecot 2.4/config changes
+Date: Mon, 13 Apr 2026 21:36:41 +0000
+Message-ID: <509564.c4239793408@nixpkgs.nixlore.dev>
+In-Reply-To: <509564@nixpkgs.nixlore.dev>
+References: <509564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708#pullrequestreview-4102090127
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509564#issuecomment-4239793408
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not so sure about documenting quite a lot of garage specifics inside ente docs. Seems like something that should probably be just a link to either some nixos garage docs or some wiki.
-
-In general: i don't think the md is reachable in any other way then then the GitHub Code Browser? So maybe this whole thing would be better served with beeing inside wiki.nixos.org? 🙈
+Ah, it timed out for me waiting for gitlab.service but running it again I see that it was just about to get there. Could you check if #509558+#509688 builds for you?
