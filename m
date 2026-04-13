@@ -1,27 +1,41 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapid-photo-downloader: 0.9.36 -> 0.9.37
-Date: Mon, 13 Apr 2026 11:44:46 +0000
-Message-ID: <502798.rc3072745517@nixpkgs.nixlore.dev>
-In-Reply-To: <502798.patch.3e262999eebc@nixpkgs.nixlore.dev>
-References: <502798@nixpkgs.nixlore.dev> <502798.patch.3e262999eebc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmail-desktop: 1.1.0 -> 1.2.1
+Date: Mon, 13 Apr 2026 13:41:51 +0000
+Message-ID: <503002.c4236824364@nixpkgs.nixlore.dev>
+In-Reply-To: <503002@nixpkgs.nixlore.dev>
+References: <503002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502798#discussion_r3072745517
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503002#issuecomment-4236824364
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rapid-photo-downloader/package.nix b/pkgs/by-name/ra/rapid-photo-downloader/package.nix
-> @@ -100,11 +83,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +  # Package has no generally usable unit tests.
-> +  # The included doctests expect specific, hardcoded hardware to be present.
-> +  # Instead, we just make sure the program runs enough to report its version.
-> +  checkPhase = ''
-> +    export XDG_DATA_HOME=$(mktemp -d)
-> +    export QT_QPA_PLATFORM=offscreen
-> +    $out/bin/rapid-photo-downloader --detailed-version
-> +  '';
+## `nixpkgs-review` result
 
-We could use `versionCheckHook` for this and skip the check phase entirely.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503002`
+Commit: [`e6cdd1cc34a7f7ee415242a07faeb8333563a443`](https://github.com/NixOS/nixpkgs/commit/e6cdd1cc34a7f7ee415242a07faeb8333563a443) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6cdd1cc34a7f7ee415242a07faeb8333563a443..pull/503002/head))
+Merge: [`93edb0d5983cabdf394339ac8b631f9f1552cee6`](https://github.com/NixOS/nixpkgs/commit/93edb0d5983cabdf394339ac8b631f9f1552cee6)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/24346450613
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fastmail-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- fastmail-desktop
