@@ -1,19 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 13.3.3 -> 13.4.1
-Date: Mon, 13 Apr 2026 11:04:04 +0000
-Message-ID: <509515.r4098199627@nixpkgs.nixlore.dev>
-In-Reply-To: <509515@nixpkgs.nixlore.dev>
-References: <509515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.certihound: init at 0.3.0
+Date: Mon, 13 Apr 2026 11:05:44 +0000
+Message-ID: <509243.c4235889536@nixpkgs.nixlore.dev>
+In-Reply-To: <509243@nixpkgs.nixlore.dev>
+References: <509243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509515#pullrequestreview-4098199627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509243#issuecomment-4235889536
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 509243`
+Commit: `b887779f249114e1448f530ad3328e58071210ce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.certihound
+- python313Packages.certihound.dist
+- python314Packages.certihound
+- python314Packages.certihound.dist
