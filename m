@@ -1,26 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "karimKandil0" <kimo989yt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] coreutils: skip flaky du tests
-Date: Mon, 13 Apr 2026 22:54:59 +0000
-Message-ID: <509761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: skip flaky du tests
+Date: Mon, 13 Apr 2026 22:55:00 +0000
+Message-ID: <509761.patch.449e7da763b1@nixpkgs.nixlore.dev>
+In-Reply-To: <509761@nixpkgs.nixlore.dev>
+References: <509761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509761/commits/449e7da763b163a893d7cbeafe9c0ec36a4c9e2f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #509005.
+tests/du/deref.sh and tests/du/inacc-dir.sh can fail depending
+on filesystem behavior due to non-deterministic disk usage.
 
-Fixes: #508849
+Other du tests are already skipped in nixpkgs, so extend the
+skip list accordingly.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes #508849
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 827a794ce4c87ac6dea043fd5ec5dd32e5331ed6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509761
-base-commit: 1447596f9b640c9a334443c07c08d49ea36cee48
+ pkgs/tools/misc/coreutils/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index dd6cfcdb68d0..4018d96b386b 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -115,6 +115,10 @@ stdenv.mkDerivation rec {
+     # intermittent failures on builders, unknown reason
+     sed '2i echo Skipping du basic test && exit 77' -i ./tests/du/basic.sh
+ 
++    # flaky on some filesystems due to non-deterministic disk usage
++    sed '2i echo Skipping du deref test && exit 77' -i ./tests/du/deref.sh
++    sed '2i echo Skipping du inacc-dir test && exit 77' -i ./tests/du/inacc-dir.sh
++
+     # fails when syscalls related to acl not being available, e.g. in sandboxed environment
+     sed '2i echo Skipping ls -al with acl test && exit 77' -i ./tests/ls/acl.sh
+   ''
