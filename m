@@ -1,27 +1,17 @@
 From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfr: build from source
-Date: Mon, 13 Apr 2026 00:06:14 +0000
-Message-ID: <509333.rc3070372523@nixpkgs.nixlore.dev>
-In-Reply-To: <509333.patch.a8853705c896@nixpkgs.nixlore.dev>
-References: <509333@nixpkgs.nixlore.dev> <509333.patch.a8853705c896@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 00:07:43 +0000
+Message-ID: <509333.r4095881481@nixpkgs.nixlore.dev>
+In-Reply-To: <509333@nixpkgs.nixlore.dev>
+References: <509333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509333#discussion_r3070372523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509333#pullrequestreview-4095881481
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cf/cfr/package.nix b/pkgs/by-name/cf/cfr/package.nix
-> @@ -1,39 +1,50 @@
-> [...]
-> +      --add-flags "-jar $out/share/cfr/cfr-${version}.jar"
-> +
-> +    runHook postInstall
->    '';
->  
->    meta = {
->      description = "Another java decompiler";
-> -    mainProgram = "cfr";
+Changes requested.
 
-Why remove the description and mainProgram?
+I'm not sure why I was requested to review this, I know nothing about Java and I'm not a nixpkgs maintainer.
