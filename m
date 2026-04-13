@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cotp: 1.9.7 -> 1.9.9
-Date: Mon, 13 Apr 2026 21:56:18 +0000
-Message-ID: <509318.merged.1776117378@nixpkgs.nixlore.dev>
-In-Reply-To: <509318@nixpkgs.nixlore.dev>
-References: <509318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] vaultwarden: 1.35.4 -> 1.35.6; vaultwarden.webvault: 2026.1.1+0 -> 2026.2.0+0
+Date: Mon, 13 Apr 2026 21:57:38 +0000
+Message-ID: <509542.c4239890329@nixpkgs.nixlore.dev>
+In-Reply-To: <509542@nixpkgs.nixlore.dev>
+References: <509542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509542#issuecomment-4239890329
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bb0e803455dc760a2fe7053692650ff96ab3f17.
+1.35.7 released: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.7
