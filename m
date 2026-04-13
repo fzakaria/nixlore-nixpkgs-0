@@ -1,19 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor,mistral-vibe: when clicking "Register your API Key": SyntaxError: invalid syntax
-Date: Mon, 13 Apr 2026 20:09:27 +0000
-Message-ID: <509706.c4239305586@nixpkgs.nixlore.dev>
-In-Reply-To: <509706@nixpkgs.nixlore.dev>
-References: <509706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devShell interface
+Date: Mon, 13 Apr 2026 20:10:22 +0000
+Message-ID: <509697.c4239310847@nixpkgs.nixlore.dev>
+In-Reply-To: <509697@nixpkgs.nixlore.dev>
+References: <509697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509706#issuecomment-4239305586
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#issuecomment-4239310847
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related Zed bugs, even though they are about NodeJS instead of Python and they don't appear to be NixOS related:
-* https://github.com/zed-industries/zed/issues/52310
-* https://github.com/zed-industries/zed/issues/52324
-* https://github.com/zed-industries/zed/issues/48572
-* https://github.com/zed-industries/zed/issues/45241
+So far this is just a rebase and extension of Robert's POC patch from https://github.com/NixOS/nixpkgs/pull/206728, I wanted to collect feedback from some maintainers on if there are any gaps or if I'm doing anything unnecessary.
