@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] azure-cli-extensions.workload-orchestration: 5.1.0 -> 5.1.1
-Date: Mon, 13 Apr 2026 16:59:39 +0000
-Message-ID: <509627.patch.1b12779e0da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] azure-cli-extensions.neon: remove
+Date: Mon, 13 Apr 2026 16:59:40 +0000
+Message-ID: <509627.patch.ac793e14dcd0@nixpkgs.nixlore.dev>
 In-Reply-To: <509627@nixpkgs.nixlore.dev>
 References: <509627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509627/commits/1b12779e0da14927ac8dea014fb1cd868edbb241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509627/commits/ac793e14dcd0bf10ef2327959e5309abe974df2f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,46 +17,37 @@ Co-authored-by: Amp <amp@ampcode.com>
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json |  7 -------
- pkgs/by-name/az/azure-cli/extensions-manual.nix     | 10 ++++++++++
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 7 -------
+ pkgs/by-name/az/azure-cli/extensions-manual.nix     | 1 +
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 1a938c126902..9aa7b5a2d69b 100644
+index 9aa7b5a2d69b..df571b6d90cf 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -1147,13 +1147,6 @@
-     "hash": "sha256-kIsN8HzvZSF2oPK/D9z1i10W+0kD7jwG9z8Ls5E6XA8=",
-     "description": "Additional commands for Azure AppService"
+@@ -769,13 +769,6 @@
+     "hash": "sha256-q5tuqnN94FS1opr9oLx2LHFYuFX6PTDaBmuvrByXTsI=",
+     "description": "Microsoft Azure Command-Line Tools MulticloudConnector Extension"
    },
--  "workload-orchestration": {
--    "pname": "workload-orchestration",
--    "version": "5.1.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_orchestration-5.1.0-py3-none-any.whl",
--    "hash": "sha256-/9MGhiqQpEUPJ9AgVM0tZ/SQiRdVvOsXVgdnqAtfSMw=",
--    "description": "Microsoft Azure Command-Line Tools WorkloadOperations Extension"
+-  "neon": {
+-    "pname": "neon",
+-    "version": "1.0.1b1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/neon-1.0.1b1-py3-none-any.whl",
+-    "hash": "sha256-JG8Y+6/aF8xtsnBledcvxfJ4K+yhS47CS6pIvK7orm8=",
+-    "description": "Microsoft Azure Command-Line Tools Neon Extension"
 -  },
-   "workloads": {
-     "pname": "workloads",
-     "version": "1.1.0",
+   "network-analytics": {
+     "pname": "network-analytics",
+     "version": "1.0.0b1",
 diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 8d361268f807..0774e4acc239 100644
+index 0774e4acc239..6bbf6691b8b3 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -359,6 +359,16 @@
-     ];
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
-   };
-+  workload-orchestration = mkAzExtension {
-+    pname = "workload-orchestration";
-+    version = "5.1.1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/workload_orchestration-5.1.1-py3-none-any.whl";
-+    hash = "sha256-mtmFRd6K2uOpzgKezdAoBDD7mGFh7blkUGvMqSajdSQ=";
-+    description = "Microsoft Azure Command-Line Tools WorkloadOperations Extension";
-+    propagatedBuildInputs = with python3Packages; [
-+      kubernetes
-+    ];
-+  };
- }
- // lib.optionalAttrs config.allowAliases {
-   # Removed extensions
+@@ -383,6 +383,7 @@
+   hdinsightonaks = throw "The 'hdinsightonaks' extension for azure-cli was removed upstream"; # https://github.com/Azure/azure-cli-extensions/pull/8956
+   logz = throw "The 'logz' extension for azure-cli was deprecated upstream"; # Added 2024-11-02, https://github.com/Azure/azure-cli-extensions/pull/8459
+   mobile-network = throw "The 'mobile-network' extension for azure-cli was removed upstream"; # https://github.com/Azure/azure-cli-extensions/pull/9453
++  neon = throw "The 'neon' extension for azure-cli was removed upstream"; # Added 2026-04-13, https://github.com/Azure/azure-cli-extensions/pull/9661
+   pinecone = throw "The 'pinecone' extension for azure-cli was removed upstream"; # Added 2025-06-03, https://github.com/Azure/azure-cli-extensions/pull/8763
+   playwright-cli-extension = throw "The 'playwright-cli-extension' extension for azure-cli was removed upstream"; # https://github.com/Azure/azure-cli-extensions/pull/9156
+   sap-hana = throw "The 'sap-hana' extension for azure-cli was deprecated upstream"; # Added 2025-07-01, https://github.com/Azure/azure-cli-extensions/pull/8904
