@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Juju CloudSpec API could leak senstive information
-Date: Mon, 13 Apr 2026 13:19:29 +0000
-Message-ID: <508879.closed.1776086369@nixpkgs.nixlore.dev>
-In-Reply-To: <508879@nixpkgs.nixlore.dev>
-References: <508879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.28 -> 1.3.32
+Date: Mon, 13 Apr 2026 13:20:38 +0000
+Message-ID: <508935.c4236684687@nixpkgs.nixlore.dev>
+In-Reply-To: <508935@nixpkgs.nixlore.dev>
+References: <508935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508879
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508935#issuecomment-4236684687
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
