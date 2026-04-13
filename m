@@ -1,81 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.json-handler-registry: init at 1.5.1
-Date: Mon, 13 Apr 2026 00:26:59 +0000
-Message-ID: <509421.patch.7b981585608d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.tunit: init at 1.7.2
+Date: Mon, 13 Apr 2026 00:27:00 +0000
+Message-ID: <509421.patch.d5067b0ccb62@nixpkgs.nixlore.dev>
 In-Reply-To: <509421@nixpkgs.nixlore.dev>
 References: <509421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/7b981585608da1d0f6571a105d21a6fd58daa14c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509421/commits/d5067b0ccb628bc020e2e11d69ff558626d8f35a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Registry for JSON handlers
-
-https://bitbucket.org/massultidev/json-handler-registry
 ---
- .../json-handler-registry/default.nix         | 39 +++++++++++++++++++
+ .../python-modules/tunit/default.nix          | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/json-handler-registry/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tunit/default.nix
 
-diff --git a/pkgs/development/python-modules/json-handler-registry/default.nix b/pkgs/development/python-modules/json-handler-registry/default.nix
+diff --git a/pkgs/development/python-modules/tunit/default.nix b/pkgs/development/python-modules/tunit/default.nix
 new file mode 100644
-index 000000000000..f3eedf0565ea
+index 000000000000..b57774181956
 --- /dev/null
-+++ b/pkgs/development/python-modules/json-handler-registry/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/tunit/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  dataclasses-json,
 +  fetchFromBitbucket,
-+  pytest-mock,
++  json-handler-registry,
 +  pytestCheckHook,
++  pyyaml,
 +  setuptools,
++  types-pyyaml,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "json-handler-registry";
-+  version = "1.5.1";
++  pname = "tunit";
++  version = "1.7.2";
 +  pyproject = true;
 +
 +  src = fetchFromBitbucket {
 +    owner = "massultidev";
-+    repo = "json-handler-registry";
++    repo = "tunit";
 +    tag = finalAttrs.version;
-+    hash = "sha256-oB2zsA6H1D27m87+mBKCDaN/kuxtc74RY29zSXovBKU=";
++    hash = "sha256-S1YEpXQcjQ7gcJPUv4Eo32ypGFkinMjr/x4P/pFMipg=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    dataclasses-json
-+    pytest-mock
-+    pytestCheckHook
-+  ];
++  optional-dependencies = {
++    json = [ json-handler-registry ];
++    yaml = [
++      pyyaml
++      types-pyyaml
++    ];
++  };
 +
-+  pythonImportsCheck = [ "json_handler_registry" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  pythonImportsCheck = [ "tunit" ];
 +
 +  meta = {
-+    description = "Registry for JSON handlers";
-+    homepage = "https://bitbucket.org/massultidev/json-handler-registry";
++    description = "Module for time unit types";
++    homepage = "https://bitbucket.org/massultidev/tunit";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19766c3d076b..2659c6281b80 100644
+index 2659c6281b80..758ca1db74b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7951,6 +7951,8 @@ self: super: with self; {
+@@ -19854,6 +19854,8 @@ self: super: with self; {
  
-   json-flatten = callPackage ../development/python-modules/json-flatten { };
+   tunigo = callPackage ../development/python-modules/tunigo { };
  
-+  json-handler-registry = callPackage ../development/python-modules/json-handler-registry { };
++  tunit = callPackage ../development/python-modules/tunit { };
 +
-   json-home-client = callPackage ../development/python-modules/json-home-client { };
+   turnt = callPackage ../development/python-modules/turnt { };
  
-   json-logging = callPackage ../development/python-modules/json-logging { };
+   turrishw = callPackage ../development/python-modules/turrishw { };
