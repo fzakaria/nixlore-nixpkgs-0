@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic-desktop-video: 15.3.1 -> 16.0
-Date: Mon, 13 Apr 2026 15:59:02 +0000
-Message-ID: <509415.c4237815897@nixpkgs.nixlore.dev>
-In-Reply-To: <509415@nixpkgs.nixlore.dev>
-References: <509415@nixpkgs.nixlore.dev>
+Subject: Re: krita: 6.0.0 crashes with `Settings schema 'org.gtk.Settings.FileChooser' is not installed`
+Date: Mon, 13 Apr 2026 15:59:32 +0000
+Message-ID: <509315.c4237819074@nixpkgs.nixlore.dev>
+In-Reply-To: <509315@nixpkgs.nixlore.dev>
+References: <509315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509415#issuecomment-4237815897
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509315#issuecomment-4237819074
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Naxdy wants to merge this PR.
+Okay I can reproduce this with a minimal gnome NixOS installation
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Naxdy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Naxdy is a maintainer of all touched packages.
+```
+          services.xserver.enable = true;
+          services.xserver.displayManager.gdm.enable = true;
+          services.xserver.desktopManager.gnome.enable = true;
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Maybe @NixOS/gnome team would have idea?
