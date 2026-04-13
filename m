@@ -1,15 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: journalctl datasources stop immediately when PrivateUsers=true hides the systemd-journal group
-Date: Mon, 13 Apr 2026 08:14:57 +0000
-Message-ID: <509038.c4234858382@nixpkgs.nixlore.dev>
-In-Reply-To: <509038@nixpkgs.nixlore.dev>
-References: <509038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: init at 0.1.4
+Date: Mon, 13 Apr 2026 08:58:21 +0000
+Message-ID: <508953.closed.1776070701@nixpkgs.nixlore.dev>
+In-Reply-To: <508953@nixpkgs.nixlore.dev>
+References: <508953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509038#issuecomment-4234858382
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508953
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's already fixed in the PR you linked :)
+Closed without merging.
