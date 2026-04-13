@@ -1,46 +1,32 @@
-From: "azban" <me@azban.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gleam: 1.15.2 -> 1.15.4
-Date: Mon, 13 Apr 2026 14:03:18 +0000
-Message-ID: <509585.patch.892ea1cf8e33@nixpkgs.nixlore.dev>
-In-Reply-To: <509585@nixpkgs.nixlore.dev>
-References: <509585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 7.2.3 -> 7.3.3
+Date: Mon, 13 Apr 2026 14:05:05 +0000
+Message-ID: <509560.c4236983291@nixpkgs.nixlore.dev>
+In-Reply-To: <509560@nixpkgs.nixlore.dev>
+References: <509560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509585/commits/892ea1cf8e33c2f86f1223d9784b7786829b9176
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509560#issuecomment-4236983291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/509292
-Fixes https://nvd.nist.gov/vuln/detail/CVE-2026-32146
+@MiniHarinn wants to merge this PR.
 
-(cherry picked from commit 99cfdd764636e90d82d4eb9500ba7993e248da9b)
----
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 061d2abf4b8b..94b734c0240a 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.15.2";
-+  version = "1.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A5rss4+hTLiE0mylzTT1sw18MmDdYBIyu6xLTvMJ1YY=";
-+    hash = "sha256-BTbBcmGOoII7GP68RNl/U2PCNQdG2vdwq1/3/brMuIc=";
-   };
- 
--  cargoHash = "sha256-VyVcBAqwrgwiyUXkKPbfP4qTKtFOMCUD0Tho79xJxC8=";
-+  cargoHash = "sha256-+5sGYrqF8CKG5/G1QEQEnMZDFnE8D40TBGygdHBBthA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
