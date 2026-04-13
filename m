@@ -1,39 +1,28 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing: fix unix socket guiAddress handling
-Date: Mon, 13 Apr 2026 13:56:53 +0000
-Message-ID: <504070.c4236925463@nixpkgs.nixlore.dev>
-In-Reply-To: <504070@nixpkgs.nixlore.dev>
-References: <504070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt6Packages.pyotherside: init at 1.6.2
+Date: Mon, 13 Apr 2026 14:07:44 +0000
+Message-ID: <504125.c4237003490@nixpkgs.nixlore.dev>
+In-Reply-To: <504125@nixpkgs.nixlore.dev>
+References: <504125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504070#issuecomment-4236925463
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504125#issuecomment-4237003490
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ```
+> ./run: line 3: /nix/build/nix-5016-519311699/source/qtquicktests/qtquicktests: No such file or directory
+> ./run: line 3: exec: /nix/build/nix-5016-519311699/source/qtquicktests/qtquicktests: cannot execute: No such file or directory
+> ```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Can you show the `buildPhase` output? The target for that *should* be getting built, but maybe the binary gets put somewhere / named something else…
 
-Command: `nixpkgs-review pr 504070`
-Commit: [`6708130feb4f98429da27ef7727f95b94062757a`](https://github.com/NixOS/nixpkgs/commit/6708130feb4f98429da27ef7727f95b94062757a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6708130feb4f98429da27ef7727f95b94062757a..pull/504070/head))
-Merge: [`9ec8c111200a84e7c686f998ca3693916fdc13a7`](https://github.com/NixOS/nixpkgs/commit/9ec8c111200a84e7c686f998ca3693916fdc13a7)
+Edit: Nvm, full logs are linked.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/24347251154
+```
+2026-04-13T13:48:50.1906770Z pyotherside> /nix/store/s7qlr26bmc6n4r607scz8iiwcg6yg4ic-clang-wrapper-21.1.8/bin/clang++ -stdlib=libc++ -headerpad_max_install_names  -arch arm64 -isysroot /nix/store/q2dccg26bm7bn6ia1q30qkl5jck7wwgb-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.4.sdk -mmacosx-version-min=13 -o qtquicktests.app/Contents/MacOS/qtquicktests  qtquicktests.o   -F/nix/store/wjardn0gln6bm81nj5rvqbh62iwg2ybb-qtbase-6.10.2/lib -F/nix/store/zmm73zccm79js7a4z541v00mh2x29vih-qtdeclarative-6.10.2/lib -framework QtGui -framework ImageIO -framework Metal -framework QtQml -framework QtNetwork -framework QtQuickTest -framework QtTest -framework Security -framework AppKit -framework ApplicationServices -framework Foundation -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL
+```
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+*grr, Mac-isms…*
