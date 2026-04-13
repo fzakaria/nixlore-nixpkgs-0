@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.20.0
-Date: Fri, 10 Apr 2026 01:07:40 +0000
-Message-ID: <482034.closed.1775783260@nixpkgs.nixlore.dev>
-In-Reply-To: <482034@nixpkgs.nixlore.dev>
-References: <482034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: migrate to by-name, switch to finalAttrs
+Date: Mon, 13 Apr 2026 21:12:31 +0000
+Message-ID: <481675.merged.1776114751@nixpkgs.nixlore.dev>
+In-Reply-To: <481675@nixpkgs.nixlore.dev>
+References: <481675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481675
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a8ad2f78c2477deab05b0fa5c3f07e291668bf46.
