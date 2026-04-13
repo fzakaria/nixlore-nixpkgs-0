@@ -1,59 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-03-25 -> 0-unstable-2026-04-13
-Date: Mon, 13 Apr 2026 07:49:08 +0000
-Message-ID: <506895.r4097135588@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 08:02:21 +0000
+Message-ID: <506895.c4234759601@nixpkgs.nixlore.dev>
 In-Reply-To: <506895@nixpkgs.nixlore.dev>
 References: <506895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506895#pullrequestreview-4097135588
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506895#issuecomment-4234759601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eljamm wants to merge this PR.
 
-## `nixpkgs-review` result for [#506895](https://github.com/NixOS/nixpkgs/pull/506895)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 506895`
-Commit: [`421f79c3bb77c13836ebb3313b338e4d92f54e15`](https://github.com/NixOS/nixpkgs/commit/421f79c3bb77c13836ebb3313b338e4d92f54e15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/421f79c3bb77c13836ebb3313b338e4d92f54e15..pull/506895/head))
-Merge: [`5884d2e6120a5c49d79a9273ecff3ef518aa83a7`](https://github.com/NixOS/nixpkgs/commit/5884d2e6120a5c49d79a9273ecff3ef518aa83a7)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/24331285810
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dokieli
-
----
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
