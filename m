@@ -1,48 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-obfuscator: 0.0.2 -> 0.1.0
-Date: Mon, 13 Apr 2026 13:01:29 +0000
-Message-ID: <509565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-obfuscator: 0.0.2 -> 0.1.0
+Date: Mon, 13 Apr 2026 13:01:30 +0000
+Message-ID: <509565.patch.fe0b8e320759@nixpkgs.nixlore.dev>
+In-Reply-To: <509565@nixpkgs.nixlore.dev>
+References: <509565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509565/commits/fe0b8e32075958ea2832871b914e707b5df978e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/davidteather/python-obfuscator/releases/tag/vv0.1.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509565
-base-commit: 8c6d1284abfe1f084e86eb9ac5fdf0ec8b8652e1
+ .../python-obfuscator/default.nix             | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-obfuscator/default.nix b/pkgs/development/python-modules/python-obfuscator/default.nix
+index 4f1a8cba456e..af3c6b530e0f 100644
+--- a/pkgs/development/python-modules/python-obfuscator/default.nix
++++ b/pkgs/development/python-modules/python-obfuscator/default.nix
+@@ -4,24 +4,30 @@
+   fetchFromGitHub,
+   pytestCheckHook,
+   regex,
+-  setuptools,
++  typer,
++  poetry-core,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "python-obfuscator";
+-  version = "0.0.2";
++  version = "0.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "davidteather";
+     repo = "python-obfuscator";
+-    tag = "V${version}";
+-    hash = "sha256-LUD+9vNd1sdigbKG2tm5hE3zLtmor/2LqsIarUWS2Ek=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ddFmlNBtITMPJszLjD2FNjSFF8TrawOv0q7iB3EIdAY=";
+   };
+ 
+-  build-system = [ setuptools ];
++  pythonRelaxDeps = [ "typer" ];
+ 
+-  dependencies = [ regex ];
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    regex
++    typer
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -30,8 +36,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to obfuscate code";
+     homepage = "https://github.com/davidteather/python-obfuscator";
+-    changelog = "https://github.com/davidteather/python-obfuscator/releases/tag/${src.tag}";
++    changelog = "https://github.com/davidteather/python-obfuscator/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
