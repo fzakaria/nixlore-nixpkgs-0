@@ -1,15 +1,28 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for NixOS tests breakage after Dovecot 2.4/config changes
-Date: Mon, 13 Apr 2026 18:21:00 +0000
-Message-ID: <509564.c4238655046@nixpkgs.nixlore.dev>
-In-Reply-To: <509564@nixpkgs.nixlore.dev>
-References: <509564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] bird2: 2.18 -> 2.18.1
+Date: Mon, 13 Apr 2026 18:21:36 +0000
+Message-ID: <509651.c4238658267@nixpkgs.nixlore.dev>
+In-Reply-To: <509651@nixpkgs.nixlore.dev>
+References: <509651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509564#issuecomment-4238655046
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509651#issuecomment-4238658267
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitLab test was broken before #500271 already.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509651 --additional-package bird2.passthru.tests`
+Commit: `1193f04ee25743360820d61eab260c8400c4392f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bird2
+- bird2.passthru.tests.twoNodeOSPF
