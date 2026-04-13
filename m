@@ -1,36 +1,23 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.22.0 -> 0.22.1
-Date: Mon, 13 Apr 2026 21:15:19 +0000
-Message-ID: <509738.c4239685801@nixpkgs.nixlore.dev>
-In-Reply-To: <509738@nixpkgs.nixlore.dev>
-References: <509738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: hotfix config defaults for sieve-less setups
+Date: Mon, 13 Apr 2026 21:20:22 +0000
+Message-ID: <509558.rc3075890426@nixpkgs.nixlore.dev>
+In-Reply-To: <509558.rc3073178942@nixpkgs.nixlore.dev>
+References: <509558@nixpkgs.nixlore.dev> <509558.rc3073178942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509738#issuecomment-4239685801
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509558#discussion_r3075890426
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -163,6 +163,9 @@ let
+>      );
+>  
+>    isPre24 = versionOlder cfg.package.version "2.4";
+> +
+> +  # HACK: We can not auto-add the default for sieve_script_bin_path unless we have the pigeonhole plugin loaded. Solve this in a better way in the future
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package libraw --package libraw.passthru.tests`
-Commit: `e2bbe4ff80b0b4511db7a90a9cd54cad26ea6334`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- libraw
-- libraw.dev (libraw.dev.dev, libraw.dev.doc, libraw.dev.lib)
-- libraw.doc (libraw.doc.dev, libraw.doc.doc, libraw.doc.lib)
-- libraw.lib (libraw.lib.dev, libraw.lib.doc, libraw.lib.lib)
-- libraw.passthru.tests.hdrmerge
-- libraw.passthru.tests.imagemagick
-- libraw.passthru.tests.imagemagick.dev (libraw.passthru.tests.imagemagick.dev.dev, libraw.passthru.tests.imagemagick.dev.doc)
-- libraw.passthru.tests.imagemagick.doc (libraw.passthru.tests.imagemagick.doc.dev, libraw.passthru.tests.imagemagick.doc.doc)
-- libraw.passthru.tests.rawkit
-- libraw.passthru.tests.rawkit.dist (libraw.passthru.tests.rawkit.dist.dist)
+yeah fair enough... ig at some point we'd want to redo the way modules are handled because adding them to environment.systemPackages is not ideal
