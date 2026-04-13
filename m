@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.26.5 -> 0.27.1
-Date: Mon, 13 Apr 2026 06:18:58 +0000
-Message-ID: <509374.c4234252180@nixpkgs.nixlore.dev>
-In-Reply-To: <509374@nixpkgs.nixlore.dev>
-References: <509374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.7.1 -> 0.7.2
+Date: Mon, 13 Apr 2026 06:18:59 +0000
+Message-ID: <509460.c4234252249@nixpkgs.nixlore.dev>
+In-Reply-To: <509460@nixpkgs.nixlore.dev>
+References: <509460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509374#issuecomment-4234252180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509460#issuecomment-4234252249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
