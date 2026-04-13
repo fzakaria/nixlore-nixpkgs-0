@@ -1,424 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awesome: migrate to by-name
-Date: Mon, 13 Apr 2026 13:38:27 +0000
-Message-ID: <509575.patch.aa243c4dd245@nixpkgs.nixlore.dev>
-In-Reply-To: <509575@nixpkgs.nixlore.dev>
-References: <509575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filezilla: enable strictDeps, fix xdg-utils
+Date: Mon, 13 Apr 2026 13:38:39 +0000
+Message-ID: <509576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509575/commits/aa243c4dd245ed7b4f254cd544e4ce9aa703a7a0
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509576
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/awesome/default.nix       | 186 -----------------
- pkgs/by-name/aw/awesome/package.nix           | 188 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   5 -
- 3 files changed, 188 insertions(+), 191 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/awesome/default.nix
- create mode 100644 pkgs/by-name/aw/awesome/package.nix
+xdg-utils should be on the PATH at runtime
 
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-deleted file mode 100644
-index 2891e7a9f529..000000000000
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ /dev/null
-@@ -1,186 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  lua,
--  cairo,
--  librsvg,
--  cmake,
--  imagemagick,
--  pkg-config,
--  gdk-pixbuf,
--  libxcb-util,
--  libxcb-wm,
--  libxcb-render-util,
--  libxcb-keysyms,
--  libxcb-image,
--  libxdmcp,
--  libxau,
--  libxshmfence,
--  libxcb,
--  libstartup_notification,
--  libxdg_basedir,
--  libpthread-stubs,
--  libxcb-cursor,
--  makeWrapper,
--  pango,
--  gobject-introspection,
--  which,
--  dbus,
--  net-tools,
--  doxygen,
--  xmlto,
--  docbook_xml_dtd_45,
--  docbook_xsl,
--  findXMLCatalogs,
--  libxkbcommon,
--  xcbutilxrm,
--  hicolor-icon-theme,
--  asciidoctor,
--  fontsConf,
--  gtk3Support ? false,
--  gtk3 ? null,
--}:
--
--# needed for beautiful.gtk to work
--assert gtk3Support -> gtk3 != null;
--
--let
--  luaEnv = lua.withPackages (ps: [
--    ps.lgi
--    ps.ldoc
--  ]);
--in
--
--stdenv.mkDerivation rec {
--  pname = "awesome";
--  version = "4.3";
--
--  src = fetchFromGitHub {
--    owner = "awesomewm";
--    repo = "awesome";
--    rev = "v${version}";
--    sha256 = "1i7ajmgbsax4lzpgnmkyv35x8vxqi0j84a14k6zys4blx94m9yjf";
--  };
--
--  patches = [
--    # Pull upstream fix for -fno-common toolchain support:
--    #   https://github.com/awesomeWM/awesome/pull/3065
--    (fetchpatch {
--      name = "fno-common-prerequisite.patch";
--      url = "https://github.com/awesomeWM/awesome/commit/c5202a48708585cc33528065af8d1b1d28b1a6e0.patch";
--      sha256 = "0sv36xf0ibjcm63gn9k3bl039sqavb2b5i6d65il4bdclkc0n08b";
--    })
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/awesomeWM/awesome/commit/d256d9055095f27a33696e0aeda4ee20ed4fb1a0.patch";
--      sha256 = "1n3y4wnjra8blss7642jgpxnm9n92zhhjj541bb9i60m4b7bgfzz";
--    })
--
--    # lib, tests: use GioUnix to use platform-specific Gio classes
--    # https://github.com/awesomeWM/awesome/pull/4022
--    (fetchpatch {
--      name = "glib-2.86.0.patch";
--      url = "https://github.com/void-linux/void-packages/raw/933b305b313a2c7d971d746835deb9f49b652204/srcpkgs/awesome/patches/glib-2.86.0.patch";
--      hash = "sha256-qVzD8O34sULcV6S4daDUBPnxVDd8T6ZyLOE+gYxCmf0=";
--    })
--  ];
--
--  # Fix build with CMake 4
--  # https://github.com/awesomeWM/awesome/pull/4030#issuecomment-3370822668
--  postPatch = ''
--    substituteInPlace {,tests/examples/}CMakeLists.txt \
--      --replace-fail 'cmake_minimum_required(VERSION 3.0.0)' 'cmake_minimum_required(VERSION 3.10)' \
--      --replace-warn 'cmake_policy(VERSION 2.6)' 'cmake_policy(VERSION 3.10)'
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    doxygen
--    imagemagick
--    makeWrapper
--    pkg-config
--    xmlto
--    docbook_xml_dtd_45
--    docbook_xsl
--    findXMLCatalogs
--    asciidoctor
--    gobject-introspection
--  ];
--
--  outputs = [
--    "out"
--    "doc"
--  ];
--
--  propagatedUserEnvPkgs = [ hicolor-icon-theme ];
--  buildInputs = [
--    cairo
--    librsvg
--    dbus
--    gdk-pixbuf
--    luaEnv
--    libpthread-stubs
--    libstartup_notification
--    libxdg_basedir
--    lua
--    net-tools
--    pango
--    libxcb-cursor
--    libxau
--    libxdmcp
--    libxcb
--    libxshmfence
--    libxcb-util
--    libxcb-image
--    libxcb-keysyms
--    libxcb-render-util
--    libxcb-wm
--    libxkbcommon
--    xcbutilxrm
--  ]
--  ++ lib.optional gtk3Support gtk3;
--
--  cmakeFlags = [
--    #"-DGENERATE_MANPAGES=ON"
--    "-DOVERRIDE_VERSION=${version}"
--  ]
--  ++ lib.optional lua.pkgs.isLuaJIT "-DLUA_LIBRARY=${lua}/lib/libluajit-5.1.so";
--
--  env = {
--    FONTCONFIG_FILE = toString fontsConf;
--    GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
--    # LUA_CPATH and LUA_PATH are used only for *building*, see the --search flags
--    # below for how awesome finds the libraries it needs at runtime.
--    LUA_CPATH = "${luaEnv}/lib/lua/${lua.luaversion}/?.so";
--    LUA_PATH = "${luaEnv}/share/lua/${lua.luaversion}/?.lua;;";
--  };
--
--  postInstall = ''
--    # Don't use wrapProgram or the wrapper will duplicate the --search
--    # arguments every restart
--    mv "$out/bin/awesome" "$out/bin/.awesome-wrapped"
--    makeWrapper "$out/bin/.awesome-wrapped" "$out/bin/awesome" \
--      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--      --add-flags '--search ${luaEnv}/lib/lua/${lua.luaversion}' \
--      --add-flags '--search ${luaEnv}/share/lua/${lua.luaversion}' \
--      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
--
--    wrapProgram $out/bin/awesome-client \
--      --prefix PATH : "${which}/bin"
--  '';
--
--  passthru = {
--    inherit lua;
--  };
--
--  meta = {
--    description = "Highly configurable, dynamic window manager for X";
--    homepage = "https://awesomewm.org/";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [
--    ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/aw/awesome/package.nix b/pkgs/by-name/aw/awesome/package.nix
-new file mode 100644
-index 000000000000..ee838e6c236e
---- /dev/null
-+++ b/pkgs/by-name/aw/awesome/package.nix
-@@ -0,0 +1,188 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  lua,
-+  cairo,
-+  librsvg,
-+  cmake,
-+  imagemagick,
-+  pkg-config,
-+  gdk-pixbuf,
-+  libxcb-util,
-+  libxcb-wm,
-+  libxcb-render-util,
-+  libxcb-keysyms,
-+  libxcb-image,
-+  libxdmcp,
-+  libxau,
-+  libxshmfence,
-+  libxcb,
-+  libstartup_notification,
-+  libxdg_basedir,
-+  libpthread-stubs,
-+  libxcb-cursor,
-+  makeWrapper,
-+  pango,
-+  gobject-introspection,
-+  which,
-+  dbus,
-+  net-tools,
-+  doxygen,
-+  xmlto,
-+  docbook_xml_dtd_45,
-+  docbook_xsl,
-+  findXMLCatalogs,
-+  libxkbcommon,
-+  xcbutilxrm,
-+  hicolor-icon-theme,
-+  asciidoctor,
-+  texFunctions,
-+  gtk3Support ? false,
-+  gtk3 ? null,
-+}:
-+
-+# needed for beautiful.gtk to work
-+assert gtk3Support -> gtk3 != null;
-+
-+let
-+  luaEnv = lua.withPackages (ps: [
-+    ps.lgi
-+    ps.ldoc
-+  ]);
-+
-+  inherit (texFunctions) fontsConf;
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "awesome";
-+  version = "4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "awesomewm";
-+    repo = "awesome";
-+    rev = "v${version}";
-+    sha256 = "1i7ajmgbsax4lzpgnmkyv35x8vxqi0j84a14k6zys4blx94m9yjf";
-+  };
-+
-+  patches = [
-+    # Pull upstream fix for -fno-common toolchain support:
-+    #   https://github.com/awesomeWM/awesome/pull/3065
-+    (fetchpatch {
-+      name = "fno-common-prerequisite.patch";
-+      url = "https://github.com/awesomeWM/awesome/commit/c5202a48708585cc33528065af8d1b1d28b1a6e0.patch";
-+      sha256 = "0sv36xf0ibjcm63gn9k3bl039sqavb2b5i6d65il4bdclkc0n08b";
-+    })
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/awesomeWM/awesome/commit/d256d9055095f27a33696e0aeda4ee20ed4fb1a0.patch";
-+      sha256 = "1n3y4wnjra8blss7642jgpxnm9n92zhhjj541bb9i60m4b7bgfzz";
-+    })
-+
-+    # lib, tests: use GioUnix to use platform-specific Gio classes
-+    # https://github.com/awesomeWM/awesome/pull/4022
-+    (fetchpatch {
-+      name = "glib-2.86.0.patch";
-+      url = "https://github.com/void-linux/void-packages/raw/933b305b313a2c7d971d746835deb9f49b652204/srcpkgs/awesome/patches/glib-2.86.0.patch";
-+      hash = "sha256-qVzD8O34sULcV6S4daDUBPnxVDd8T6ZyLOE+gYxCmf0=";
-+    })
-+  ];
-+
-+  # Fix build with CMake 4
-+  # https://github.com/awesomeWM/awesome/pull/4030#issuecomment-3370822668
-+  postPatch = ''
-+    substituteInPlace {,tests/examples/}CMakeLists.txt \
-+      --replace-fail 'cmake_minimum_required(VERSION 3.0.0)' 'cmake_minimum_required(VERSION 3.10)' \
-+      --replace-warn 'cmake_policy(VERSION 2.6)' 'cmake_policy(VERSION 3.10)'
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+    imagemagick
-+    makeWrapper
-+    pkg-config
-+    xmlto
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    findXMLCatalogs
-+    asciidoctor
-+    gobject-introspection
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
-+
-+  propagatedUserEnvPkgs = [ hicolor-icon-theme ];
-+  buildInputs = [
-+    (cairo.override { xcbSupport = true; })
-+    librsvg
-+    dbus
-+    gdk-pixbuf
-+    luaEnv
-+    libpthread-stubs
-+    libstartup_notification
-+    libxdg_basedir
-+    lua
-+    net-tools
-+    pango
-+    libxcb-cursor
-+    libxau
-+    libxdmcp
-+    libxcb
-+    libxshmfence
-+    libxcb-util
-+    libxcb-image
-+    libxcb-keysyms
-+    libxcb-render-util
-+    libxcb-wm
-+    libxkbcommon
-+    xcbutilxrm
-+  ]
-+  ++ lib.optional gtk3Support gtk3;
-+
-+  cmakeFlags = [
-+    #"-DGENERATE_MANPAGES=ON"
-+    "-DOVERRIDE_VERSION=${version}"
-+  ]
-+  ++ lib.optional lua.pkgs.isLuaJIT "-DLUA_LIBRARY=${lua}/lib/libluajit-5.1.so";
-+
-+  env = {
-+    FONTCONFIG_FILE = toString fontsConf;
-+    GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
-+    # LUA_CPATH and LUA_PATH are used only for *building*, see the --search flags
-+    # below for how awesome finds the libraries it needs at runtime.
-+    LUA_CPATH = "${luaEnv}/lib/lua/${lua.luaversion}/?.so";
-+    LUA_PATH = "${luaEnv}/share/lua/${lua.luaversion}/?.lua;;";
-+  };
-+
-+  postInstall = ''
-+    # Don't use wrapProgram or the wrapper will duplicate the --search
-+    # arguments every restart
-+    mv "$out/bin/awesome" "$out/bin/.awesome-wrapped"
-+    makeWrapper "$out/bin/.awesome-wrapped" "$out/bin/awesome" \
-+      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-+      --add-flags '--search ${luaEnv}/lib/lua/${lua.luaversion}' \
-+      --add-flags '--search ${luaEnv}/share/lua/${lua.luaversion}' \
-+      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
-+
-+    wrapProgram $out/bin/awesome-client \
-+      --prefix PATH : "${which}/bin"
-+  '';
-+
-+  passthru = {
-+    inherit lua;
-+  };
-+
-+  meta = {
-+    description = "Highly configurable, dynamic window manager for X";
-+    homepage = "https://awesomewm.org/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 412eb9b256dd..253fb8408d44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8940,11 +8940,6 @@ with pkgs;
- 
-   bambootracker-qt6 = bambootracker.override { withQt6 = true; };
- 
--  awesome = callPackage ../applications/window-managers/awesome {
--    cairo = cairo.override { xcbSupport = true; };
--    inherit (texFunctions) fontsConf;
--  };
--
-   backintime = backintime-qt;
- 
-   bespokesynth-with-vst2 = bespokesynth.override {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509576
+base-commit: b74d787d7a87a13cb786c4f576bae8b72101f262
