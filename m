@@ -1,30 +1,17 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "raingloom" <raingloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages.tree-dvips:broken derivation, missing 'out' directory structure for texlive.combine
-Date: Wed, 08 Apr 2026 16:07:51 +0000
-Message-ID: <474987.c4207694728@nixpkgs.nixlore.dev>
-In-Reply-To: <474987@nixpkgs.nixlore.dev>
-References: <474987@nixpkgs.nixlore.dev>
+Subject: Re: nixos/scanservjs: settings (host/port) ignored in v3.0.4
+Date: Mon, 13 Apr 2026 13:36:17 +0000
+Message-ID: <475043.c4236786547@nixpkgs.nixlore.dev>
+In-Reply-To: <475043@nixpkgs.nixlore.dev>
+References: <475043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474987#issuecomment-4207694728
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475043#issuecomment-4236786547
+X-GitHub-Login: raingloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latex packages that don't include binaries aren't intended to have "out" outputs. The following shell.nix works fine for me:
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-  pkgs.mkShell {
-    nativeBuildInputs = with pkgs; [
-    (texlive.withPackages (
-      ps: with ps; [
-        scheme-small
-        tree-dvips
-        kpathsea
-      ]
-    ))
-  ];
-}
-```
-and then running: ``nix-shell --command "kpsewhich lingmacros.sty"`` returns ``/nix/store/j33w33d7dgfx8f5pmddjr9gf1a1x1gcg-texlive-2025-r77567-env/tex/latex/tree-dvips/lingmacros.sty``
+There seem to be no `package` parameter for `services.scanservjs`, could that be added to the PR?
+
+Also, how would I test this PR without rebuilding lots of packages?  The [Mesa example](https://wiki.nixos.org/wiki/Nixpkgs/Reviewing_changes#:~:text=mesa%20updates%2Fchanges) doesn't work due to the aforementioned issue.
