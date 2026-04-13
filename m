@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lustrate: init module, for systemd initrd
-Date: Mon, 13 Apr 2026 23:39:36 +0000
-Message-ID: <509036.c4240298357@nixpkgs.nixlore.dev>
-In-Reply-To: <509036@nixpkgs.nixlore.dev>
-References: <509036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ONNX_Untrusted_Model_Repository_Warnings_Suppressed_by_sile?= =?utf-8?q?nt=3DTrue_in_onnx.hub.load()_=E2=80=94_Silent_Supply-Chain_Atta?= =?utf-8?q?ck?=
+Date: Mon, 13 Apr 2026 23:47:23 +0000
+Message-ID: <508657.c4240327420@nixpkgs.nixlore.dev>
+In-Reply-To: <508657@nixpkgs.nixlore.dev>
+References: <508657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509036#issuecomment-4240298357
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508657#issuecomment-4240327420
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm starting to wonder if many? most? users of nixos-infect don't even know they're using lustration...
-
-i have read through the code a number of times, worked with it extensively at one point, even made changes to it... and somehow completely forgot it did :melting_face:
+Fixed by https://github.com/NixOS/nixpkgs/pull/504718
