@@ -1,8 +1,8 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] servo: fix feature flag
-Date: Mon, 13 Apr 2026 22:57:05 +0000
-Message-ID: <509748.closed.1776121025@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 22:57:09 +0000
+Message-ID: <509748.reopened.1776121029@nixpkgs.nixlore.dev>
 In-Reply-To: <509748@nixpkgs.nixlore.dev>
 References: <509748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
