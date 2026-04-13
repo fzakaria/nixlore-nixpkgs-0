@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ToppDev" <ToppDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 4.9.3 -> 4.10.1
-Date: Mon, 13 Apr 2026 20:48:10 +0000
-Message-ID: <509056.r4101850830@nixpkgs.nixlore.dev>
-In-Reply-To: <509056@nixpkgs.nixlore.dev>
-References: <509056@nixpkgs.nixlore.dev>
+Subject: Re: nixos/containers: localAddress blocks gateway configuration (no internet in container)
+Date: Mon, 13 Apr 2026 20:48:35 +0000
+Message-ID: <509247.c4239532673@nixpkgs.nixlore.dev>
+In-Reply-To: <509247@nixpkgs.nixlore.dev>
+References: <509247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509056#pullrequestreview-4101850830
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509247#issuecomment-4239532673
+X-GitHub-Login: ToppDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+yes, after switching to master i could reenable `localAddress` and delete the manual interface config. 
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks for your help @tomfitzhenry and @ElvishJerricco
