@@ -1,120 +1,64 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mbedtls
-Date: Mon, 13 Apr 2026 17:57:50 +0000
-Message-ID: <509647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces: don't write net.ipv4.conf.all.forwarding=0
+Date: Mon, 13 Apr 2026 17:59:07 +0000
+Message-ID: <509648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509647
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509648
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+`net.ipv4.conf.all.forwarding` is an alias for `net.ipv4.ip_forward`. The kernel default is already 0, so emitting `=0` from `sysctl.d` is at best a no-op.
 
-- Stable (25.11)
+It is actively harmful when systemd-networkd manages forwarding via `networkd.conf [Network] IPv4Forwarding=yes` (i.e. `systemd.network.config.networkConfig.IPv4Forwarding = true`): on a cold boot `systemd-sysctl` runs before networkd and networkd's write wins, but on a `nixos-rebuild switch` that restarts both services the ordering is undefined and `systemd-sysctl` can run last, silently flipping a router back to `ip_forward=0`. Any systemd package change triggers exactly this, since `kernel.poweroff_cmd` in `60-nixos.conf` follows the systemd store path and lands `systemd-sysctl` in the restart set alongside networkd.
 
-### Steps to reproduce
+Only emit the sysctl when at least one interface has `proxyARP = true`, matching every other in-tree setter of this key (`nat`, `docker`, `tailscale`, `netbird`, …) which only ever write `true`. The previous value was already `mkDefault`, so nothing could have been relying on it to force forwarding off.
 
-failure on staging-25.11
+Eval-tested both branches:
 
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-error: Cannot build '/nix/store/paczfsp0rlzph19vm8qvxh4mh8grrdwi-mbedtls-3.6.5.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5
-       Last 51 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/bk0pjl2wbqrzv2xi51sq3z457p8kxjsk-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/2lk3ha364aakq8w85nz13app4jfmdd13-100-fix-gcc14-build.patch
-       > patching file library/common.h
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > cmake flags: -GNinja -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LOCALEDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/share/doc/Mbed -DCMAKE_INSTALL_INFODIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/include -DCMAKE_INSTALL_SBINDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5/lib -DCMAKE_STRIP=/nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/ranlib -DCMAKE_AR=/nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/m9gwd78mm4d6xgiys0cnclwxd3l3dki1-mbedtls-3.6.5 -DUSE_SHARED_MBEDTLS_LIBRARY=on -DGEN_FILES=off -DCMAKE_C_FLAGS=-fzero-init-padding-bits=unions
-       > CMake Deprecation Warning at CMakeLists.txt:21 (cmake_minimum_required):
-       >   Compatibility with CMake < 3.10 will be removed from a future version of
-       >   CMake.
-       >
-       >   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-       >   to tell CMake that the project requires at least <min> but has been updated
-       >   to work with policies introduced by <max> or earlier.
-       >
-       > 
-       > -- The C compiler identification is GNU 14.3.0
-       > -- Detecting C compiler ABI info
-       > -- Detecting C compiler ABI info - failed
-       > -- Check for working C compiler: /nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/gcc
-       > -- Check for working C compiler: /nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/gcc - broken
-       > CMake Error at /nix/store/i3590ryd16kpjr07m57n7b0gws0kd3nj-cmake-4.1.2/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:67 (message):
-       >   The C compiler
-       >
-       >     "/nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/gcc"
-       >
-       >   is not able to compile a simple test program.
-       >
-       >   It fails with the following output:
-       >
-       >     Change Dir: '/build/source/build/CMakeFiles/CMakeScratch/TryCompile-6PiARC'
-       >
-       >     Run Build Command(s): /nix/store/na838sk0jgzc9h1ncjjra9cl297n405v-ninja-1.13.1/bin/ninja -v cmTC_d596b
-       >     [1/2] /nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/gcc   -fzero-init-padding-bits=unions -o CMakeFiles/cmTC_d596b.dir/testCCompiler.c.o -c /build/source/build/CMakeFiles/CMakeScratch/TryCompile-6PiARC/testCCompiler.c
-       >     FAILED: [code=1] CMakeFiles/cmTC_d596b.dir/testCCompiler.c.o
-       >     /nix/store/ian5gigl7wb820snlri0pqcclszzb09w-gcc-wrapper-14.3.0/bin/gcc   -fzero-init-padding-bits=unions -o CMakeFiles/cmTC_d596b.dir/testCCompiler.c.o -c /build/source/build/CMakeFiles/CMakeScratch/TryCompile-6PiARC/testCCompiler.c
-       >     gcc: error: unrecognized command-line option '-fzero-init-padding-bits=unions'
-       >     ninja: build stopped: subcommand failed.
-       >
-       >
-       >
-       >
-       >
-       >   CMake will not be able to correctly generate this project.
-       > Call Stack (most recent call first):
-       >   CMakeLists.txt:46 (project)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       For full logs, run:
-         nix log /nix/store/paczfsp0rlzph19vm8qvxh4mh8grrdwi-mbedtls-3.6.5.drv
 ```
-### Additional context
+# no proxyARP -> key absent
+nix-instantiate --eval --strict --json -E '(import ./nixos { configuration = { networking.interfaces.eth0 = {}; }; }).config.boot.kernel.sysctl' | jq 'has("net.ipv4.conf.all.forwarding")'
+false
 
-_No response_
+# proxyARP=true -> key = true
+nix-instantiate --eval --strict --json -E '(import ./nixos { configuration = { networking.interfaces.eth0.proxyARP = true; }; }).config.boot.kernel.sysctl' | jq '."net.ipv4.conf.all.forwarding"'
+true
+```
 
-### System metadata
+## Things done
 
-x64-86
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Notify maintainers
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@raphaelr
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/509647
+GitHub: https://github.com/NixOS/nixpkgs/pull/509648
+base-commit: 43176600210fde423b9c95dca5f5c69e346122cd
