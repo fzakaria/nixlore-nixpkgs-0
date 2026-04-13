@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyproxy: 1.11.2 -> 1.11.3, tinyproxy: add patch for CVE-2026-31842
-Date: Mon, 13 Apr 2026 12:16:29 +0000
-Message-ID: <509511.r4098592923@nixpkgs.nixlore.dev>
-In-Reply-To: <509511@nixpkgs.nixlore.dev>
-References: <509511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.16.1-unstable-2026-04-03 -> 1.16.1-unstable-2026-04-12
+Date: Mon, 13 Apr 2026 12:16:33 +0000
+Message-ID: <509341.merged.1776082593@nixpkgs.nixlore.dev>
+In-Reply-To: <509341@nixpkgs.nixlore.dev>
+References: <509341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509511#pullrequestreview-4098592923
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 43e1574f53a4dc8f795c618e792b12c2e1cb572c.
