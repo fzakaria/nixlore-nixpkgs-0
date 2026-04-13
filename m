@@ -1,32 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dnsight: init at 1.0.1
-Date: Mon, 13 Apr 2026 20:31:13 +0000
-Message-ID: <509684.c4239428228@nixpkgs.nixlore.dev>
-In-Reply-To: <509684@nixpkgs.nixlore.dev>
-References: <509684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
+Date: Mon, 13 Apr 2026 20:31:43 +0000
+Message-ID: <509615.rc3075636480@nixpkgs.nixlore.dev>
+In-Reply-To: <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev> <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509684#issuecomment-4239428228
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3075636480
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+> @@ -75,40 +84,33 @@ let
+> [...]
+>            echo "Running type check (enable/disable: config.skipTypeCheck)"
+>            echo "See https://nixos.org/manual/nixos/stable/#test-opt-skipTypeCheck"
+>  
+> -          mypy  --no-implicit-optional \
+> -                --pretty \
+> -                --no-color-output \
+> -                testScriptWithTypes
+> +          ty check testScriptWithTypes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+          ty check --error-on-warning testScriptWithTypes 
+```
 
-Command: `nixpkgs-review pr 509684`
-Commit: `ef9d5133540f95b1146a895546eb87a80d5ea6ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- dnsight
-- dnsight.dist
-- python313Packages.dnsight
-- python313Packages.dnsight.dist
-- python314Packages.dnsight
-- python314Packages.dnsight.dist
+I always use `--error-on-warning` in my projects so I don't have good intuition on what violations are warnings instead of errors, so this needs to be checked before we use it here.
