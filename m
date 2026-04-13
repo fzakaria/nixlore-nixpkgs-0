@@ -1,48 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkov: 3.2.513 -> 3.2.521
-Date: Mon, 13 Apr 2026 20:12:05 +0000
-Message-ID: <509711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkov: 3.2.513 -> 3.2.521
+Date: Mon, 13 Apr 2026 20:12:06 +0000
+Message-ID: <509711.patch.facac4e9dc6c@nixpkgs.nixlore.dev>
+In-Reply-To: <509711@nixpkgs.nixlore.dev>
+References: <509711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509711/commits/facac4e9dc6cb4f32d50717288d7ccaa319cae7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.521
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509711
-base-commit: 530657b9a3c70d070b596b0c8bfe8899e4a1ffd5
+ pkgs/by-name/ch/checkov/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
+index d38e7c7c9d9c..b1e76369c259 100644
+--- a/pkgs/by-name/ch/checkov/package.nix
++++ b/pkgs/by-name/ch/checkov/package.nix
+@@ -35,14 +35,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "checkov";
+-  version = "3.2.513";
++  version = "3.2.521";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     tag = finalAttrs.version;
+-    hash = "sha256-diPsVe8fhWKHMn02qKK91MwPqXNVFpmE8n5e9JJsDCM=";
++    hash = "sha256-xRVA5VPDevdq4LIcJRl/fbCn9iZA+pnw2hvDfHi0MIo=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -106,6 +106,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     networkx
+     openai
+     packaging
++    platformdirs
+     policyuniverse
+     prettytable
+     pycep-parser
+@@ -158,6 +159,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "test_sast_js_filtered_files_by_ts"
+     # Timing sensitive
+     "test_non_multiline_pair_time_limit_creating_report"
++    # Tests want to run bash script
++    "test_entrypoint"
+   ];
+ 
+   disabledTestPaths = [
