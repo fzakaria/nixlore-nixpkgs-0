@@ -1,51 +1,36 @@
 From: "Jay Turner" <jaynicholasturner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gitkraken: 11.10.0 -> 12.0.0
-Date: Mon, 13 Apr 2026 11:44:13 +0000
-Message-ID: <509534.patch.09852fe80963@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gitkraken: fix syntax
+Date: Mon, 13 Apr 2026 11:44:14 +0000
+Message-ID: <509534.patch.d1873d4c702d@nixpkgs.nixlore.dev>
 In-Reply-To: <509534@nixpkgs.nixlore.dev>
 References: <509534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509534/commits/09852fe8096381522e72a8d8fe54602991e4f0d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509534/commits/d1873d4c702de2cc40e0ca9ea6f91573460e7179
 X-GitHub-Login: TurnrDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/gi/gitkraken/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gi/gitkraken/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
-index 1ddbc08e7832..2d24fe3b2010 100644
+index 2d24fe3b2010..5d8e3fef06f6 100644
 --- a/pkgs/by-name/gi/gitkraken/package.nix
 +++ b/pkgs/by-name/gi/gitkraken/package.nix
-@@ -56,24 +56,24 @@
+@@ -211,9 +211,9 @@ let
+       if [ -e nodegit-x64-ubuntu-20.node ]; then
+         nodegitBinary=nodegit-x64-ubuntu-20
+       fi
+-      mv ''${nodegitBinary}.node ''${nodegitBinary}-ssl-1.1.1.node
+-      mv ''${nodegitBinary}-ssl-static.node ''${nodegitBinary}.node
+-      chmod 755 ''${nodegitBinary}.node
++      mv $nodegitBinary.node $nodegitBinary-ssl-1.1.1.node
++      mv $nodegitBinary-ssl-static.node $nodegitBinary.node
++      chmod 755 $nodegitBinary.node
+       popd
  
- let
-   pname = "gitkraken";
--  version = "11.10.0";
-+  version = "12.0.0";
- 
-   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchzip {
-       url = "https://api.gitkraken.dev/releases/production/linux/x64/${version}/gitkraken-amd64.tar.gz";
--      hash = "sha256-t7baPue255rpC/7NpO9PNVOorEp/w44sJl98Jl8x7VU=";
-+      hash = "sha256-O0w8FbwPzviDeDlN/BeN63ibSOKgJjHoL/r69jg0lGI=";
-     };
- 
-     x86_64-darwin = fetchzip {
-       url = "https://api.gitkraken.dev/releases/production/darwin/x64/${version}/GitKraken-v${version}.zip";
--      hash = "sha256-0BZ7tTobB1ut0AQekBNBwVWlMBO8cDXotzOhEoLlONs=";
-+      hash = "sha256-nP47MGVIikj/MZk4875lhc1B2Q1ccCAvrssxiyWozos=";
-     };
- 
-     aarch64-darwin = fetchzip {
-       url = "https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip";
--      hash = "sha256-CZitCSL3T8bkwas6/+LJ78/HJd6LlWOimS60WMf5xXU=";
-+      hash = "sha256-asC7VmTb7zCMsSAiccqrzWkpzS6W0ZxErDCLzNGS85Q=";
-     };
-   };
- 
+       # Devendor bundled git
