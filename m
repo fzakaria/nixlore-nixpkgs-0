@@ -1,31 +1,52 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: fix missing builtin directory
-Date: Mon, 13 Apr 2026 10:37:43 +0000
-Message-ID: <509482.rc3072390820@nixpkgs.nixlore.dev>
-In-Reply-To: <509482.patch.59a6f24fdbe0@nixpkgs.nixlore.dev>
-References: <509482@nixpkgs.nixlore.dev> <509482.patch.59a6f24fdbe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zapper: init at 1.1
+Date: Mon, 13 Apr 2026 10:38:48 +0000
+Message-ID: <509514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#discussion_r3072390820
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-> @@ -39,7 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook preInstall
->  
->      install -Dm755 ols odinfmt -t $out/bin/
-> -    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
-> +    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share \
+Zaps arguments and environment from the process list
 
-can you put the ODIN_ROOT also on a new line?
+https://github.com/hackerschoice/zapper
 
-I find something like this easier to read:
+Related to https://github.com/NixOS/nixpkgs/issues/81418
 
-```
-wrapProgram $out/bin/ols \
-  --set-default ODIN_ROOT "${odin}/share" \
-  --set-default OLS_BUILTIN_FOLDER "${odin}/share/base/builtin"
-```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509514
+base-commit: fbb4cb95f81097fa79dae76545e2e7f6dc311f93
