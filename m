@@ -1,17 +1,24 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
-Date: Mon, 13 Apr 2026 05:49:40 +0000
-Message-ID: <509450.c4234139229@nixpkgs.nixlore.dev>
-In-Reply-To: <509450@nixpkgs.nixlore.dev>
-References: <509450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-03-29_->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 13 Apr 2026 05:56:06 +0000
+Message-ID: <509462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-4234139229
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great to see a PR on this. I love the idea, as I've said before. Whether it ultimately ends with abolishing stateVersion entirely, or that turns out to be an unrealistic goal, this is a step in the right direction either way.
+Bot-based backport to `release-25.11`, triggered by a label in #507163.
 
-The one problem I see with the architecture here is that the future tooling for managing migration will almost certainly want access to those docstrings describing how to migrate, and the current architecture doesn't expose them where the tooling would be able to get at them. Ideally, that information would be right alongside the state version numbers in `system.moduleStateVersions`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509462
+base-commit: 20f0c7cb2bc619311d501e23775ab3825ec6cea5
