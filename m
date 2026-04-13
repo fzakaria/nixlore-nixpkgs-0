@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-obfuscator: 0.0.2 -> 0.1.0
-Date: Mon, 13 Apr 2026 15:34:44 +0000
-Message-ID: <509565.c4237649450@nixpkgs.nixlore.dev>
-In-Reply-To: <509565@nixpkgs.nixlore.dev>
-References: <509565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.10 -> 2026.4.11
+Date: Mon, 13 Apr 2026 15:36:19 +0000
+Message-ID: <509592.merged.1776094579@nixpkgs.nixlore.dev>
+In-Reply-To: <509592@nixpkgs.nixlore.dev>
+References: <509592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509565#issuecomment-4237649450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509592
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509565`
-Commit: `fe0b8e32075958ea2832871b914e707b5df978e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.python-obfuscator
-- python313Packages.python-obfuscator.dist
-- python314Packages.python-obfuscator
-- python314Packages.python-obfuscator.dist
+Merged into master as 8970cc8995ec2e70ad8dbc5e704309fc4a160d7f.
