@@ -1,15 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package at 0-unstable-2022-01-19 and init module
-Date: Sat, 11 Apr 2026 06:23:39 +0000
-Message-ID: <466474.closed.1775888619@nixpkgs.nixlore.dev>
-In-Reply-To: <466474@nixpkgs.nixlore.dev>
-References: <466474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bandcamp-dl: init at 0.0.17
+Date: Mon, 13 Apr 2026 13:27:07 +0000
+Message-ID: <466547.rc3073289210@nixpkgs.nixlore.dev>
+In-Reply-To: <466547.rc2940482656@nixpkgs.nixlore.dev>
+References: <466547@nixpkgs.nixlore.dev> <466547.rc2940482656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466474
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466547#discussion_r3073289210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ba/bandcamp-dl/package.nix b/pkgs/by-name/ba/bandcamp-dl/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +      src = fetchFromGitHub {
+> +        owner = "mozilla";
+> +        repo = "unicode-slugify";
+> +        rev = "74d175dd4c9d21b1586842a3909118c7ec58f4ce";
+> +        hash = "sha256-m67ZvXr/iDOWL8UcRbKGWIw+zvV1WCUjMc3Y2hvzY0E=";
+> +      };
+> +
+> +      propagatedBuildInputs = with python3Packages; [
+
+We are not going to package that unmaintained unicode-slugify dependency with a PR. Sorry.
