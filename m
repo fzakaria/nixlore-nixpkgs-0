@@ -1,50 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] govulncheck: 1.1.4 -> 1.2.0
-Date: Mon, 13 Apr 2026 23:11:16 +0000
-Message-ID: <509764.patch.18406b996419@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] govulncheck: migrate to finalAttrs
+Date: Mon, 13 Apr 2026 23:11:17 +0000
+Message-ID: <509764.patch.df9fea878923@nixpkgs.nixlore.dev>
 In-Reply-To: <509764@nixpkgs.nixlore.dev>
 References: <509764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509764/commits/18406b99641936d7269b8870bc11561440575dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509764/commits/df9fea8789230d754d49af48635b82fed5041333
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golang/vuln/compare/v1.1.4...v1.2.0
-
-Changelog: https://github.com/golang/vuln/releases/tag/v1.2.0
 ---
- pkgs/by-name/go/govulncheck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/govulncheck/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/go/govulncheck/package.nix b/pkgs/by-name/go/govulncheck/package.nix
-index a6d2d6e8f365..665a9508cdee 100644
+index 665a9508cdee..cedb1ce863c0 100644
 --- a/pkgs/by-name/go/govulncheck/package.nix
 +++ b/pkgs/by-name/go/govulncheck/package.nix
-@@ -7,13 +7,13 @@
+@@ -5,21 +5,21 @@
+   replaceVars,
+ }:
  
- buildGoLatestModule rec {
+-buildGoLatestModule rec {
++buildGoLatestModule (finalAttrs: {
    pname = "govulncheck";
--  version = "1.1.4";
-+  version = "1.2.0";
+   version = "1.2.0";
  
    src = fetchFromGitHub {
      owner = "golang";
      repo = "vuln";
-     tag = "v${version}";
--    hash = "sha256-d1JWh/K+65p0TP5vAQbSyoatjN4L5nm3VEA+qBSrkAA=";
-+    hash = "sha256-15DTxzlK7mkUt7KCwsV5+E5dPopCwFylI0fmVB0LDEo=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-15DTxzlK7mkUt7KCwsV5+E5dPopCwFylI0fmVB0LDEo=";
    };
  
    patches = [
-@@ -23,7 +23,7 @@ buildGoLatestModule rec {
+     # patch in version information
+     (replaceVars ./version.patch {
+-      inherit version;
++      inherit (finalAttrs) version;
      })
    ];
  
--  vendorHash = "sha256-MSTKDeWVxD2Fa6fNoku4EwFwC90XZ5acnM67crcgXDg=";
-+  vendorHash = "sha256-+hJtGG9GGDb3D9Cgm7hreySjOlXXsc7HxHcoS2Cxfbs=";
- 
-   subPackages = [
-     "cmd/govulncheck"
+@@ -40,7 +40,7 @@ buildGoLatestModule rec {
+   meta = {
+     homepage = "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck";
+     downloadPage = "https://github.com/golang/vuln";
+-    changelog = "https://github.com/golang/vuln/releases/tag/v${version}";
++    changelog = "https://github.com/golang/vuln/releases/tag/${finalAttrs.src.tag}";
+     description = "Database client and tools for the Go vulnerability database, also known as vuln";
+     mainProgram = "govulncheck";
+     longDescription = ''
+@@ -64,10 +64,10 @@ buildGoLatestModule rec {
+       example, a dependency with a Windows-specific vulnerability will not be
+       reported for a Linux build.
+     '';
+-    license = with lib.licenses; [ bsd3 ];
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       jk
+       SuperSandro2000
+     ];
+   };
+-}
++})
