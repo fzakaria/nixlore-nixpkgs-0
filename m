@@ -1,23 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: fix missing builtin directory
-Date: Mon, 13 Apr 2026 13:54:21 +0000
-Message-ID: <509482.rc3073455362@nixpkgs.nixlore.dev>
-In-Reply-To: <509482.rc3072390820@nixpkgs.nixlore.dev>
-References: <509482@nixpkgs.nixlore.dev> <509482.rc3072390820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1, fix build/tests
+Date: Mon, 13 Apr 2026 13:57:57 +0000
+Message-ID: <509255.merged.1776088677@nixpkgs.nixlore.dev>
+In-Reply-To: <509255@nixpkgs.nixlore.dev>
+References: <509255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#discussion_r3073455362
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-> @@ -39,7 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook preInstall
->  
->      install -Dm755 ols odinfmt -t $out/bin/
-> -    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
-> +    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share \
-
-repushed, done
+Merged into master as ffb2933d558e52550497529043db32e580dd6078.
