@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatekeeper: 3.22.0 -> 3.22.1
-Date: Mon, 13 Apr 2026 22:21:21 +0000
-Message-ID: <509713.merged.1776118881@nixpkgs.nixlore.dev>
-In-Reply-To: <509713@nixpkgs.nixlore.dev>
-References: <509713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.0 -> 0.4.10
+Date: Mon, 13 Apr 2026 22:22:29 +0000
+Message-ID: <509717.merged.1776118949@nixpkgs.nixlore.dev>
+In-Reply-To: <509717@nixpkgs.nixlore.dev>
+References: <509717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509717
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4bed9dab198b8d95780df8215a872f399e8b4a9.
+Merged into master as d997511c6eb0504849309fd1aeaccb36cae44909.
