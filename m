@@ -1,79 +1,45 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfermion: init at 1.7.1
-Date: Mon, 13 Apr 2026 18:01:33 +0000
-Message-ID: <509629.c4238546215@nixpkgs.nixlore.dev>
-In-Reply-To: <509629@nixpkgs.nixlore.dev>
-References: <509629@nixpkgs.nixlore.dev>
+Subject: Re: nixos/anubis: No way to set challenge type
+Date: Mon, 13 Apr 2026 18:03:20 +0000
+Message-ID: <509630.c4238555528@nixpkgs.nixlore.dev>
+In-Reply-To: <509630@nixpkgs.nixlore.dev>
+References: <509630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509629#issuecomment-4238546215
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509630#issuecomment-4238555528
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm pretty sure this can be done with botPolicy, correct me if I'm wrong.
+Edit: This is working for me:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```nix
+services.anubis = {
+  defaultOptions.settings = {
+    BIND_NETWORK = "tcp";
+    METRICS_BIND_NETWORK = "tcp";
+  };
 
-Command: `nixpkgs-review pr 509629`
-Commit: [`19b3dfb89a45753c4328b12311325a79b10e7d08`](https://github.com/NixOS/nixpkgs/commit/19b3dfb89a45753c4328b12311325a79b10e7d08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19b3dfb89a45753c4328b12311325a79b10e7d08..pull/509629/head))
-Merge: [`2b131d684509ded747216011ced2288b41b63ff9`](https://github.com/NixOS/nixpkgs/commit/2b131d684509ded747216011ced2288b41b63ff9)
+  instances.buildbot = {
+    settings = {
+      BIND = ":61238";
+      METRICS_BIND = ":61239";
+      TARGET = "http://127.0.0.1:8010";
+    };
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24356362325
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.openfermion
-- python313Packages.openfermion.dist
-- python313Packages.pubchempy
-- python313Packages.pubchempy.dist
-- python314Packages.openfermion
-- python314Packages.openfermion.dist
-- python314Packages.pubchempy
-- python314Packages.pubchempy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.openfermion
-- python313Packages.openfermion.dist
-- python313Packages.pubchempy
-- python313Packages.pubchempy.dist
-- python314Packages.openfermion
-- python314Packages.openfermion.dist
-- python314Packages.pubchempy
-- python314Packages.pubchempy.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.openfermion
-- python313Packages.openfermion.dist
-- python313Packages.pubchempy
-- python313Packages.pubchempy.dist
-- python314Packages.openfermion
-- python314Packages.openfermion.dist
-- python314Packages.pubchempy
-- python314Packages.pubchempy.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.openfermion
-- python313Packages.openfermion.dist
-- python313Packages.pubchempy
-- python313Packages.pubchempy.dist
-- python314Packages.openfermion
-- python314Packages.openfermion.dist
-- python314Packages.pubchempy
-- python314Packages.pubchempy.dist
+    botPolicy.bots = [
+      {
+        name = "generic-browser";
+        user_agent_regex = "Mozilla|Opera";
+        action = "CHALLENGE";
+        challenge = {
+          difficulty = 1;
+          algorithm = "metarefresh";
+        };
+      }
+    ];
+  };
+};
+```
