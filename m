@@ -1,39 +1,44 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.9.0 -> 5.9.1
-Date: Mon, 13 Apr 2026 11:28:10 +0000
-Message-ID: <509526.patch.3ef7f58f9040@nixpkgs.nixlore.dev>
-In-Reply-To: <509526@nixpkgs.nixlore.dev>
-References: <509526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.5 -> 1.5.7
+Date: Mon, 13 Apr 2026 11:28:20 +0000
+Message-ID: <509071.c4236023495@nixpkgs.nixlore.dev>
+In-Reply-To: <509071@nixpkgs.nixlore.dev>
+References: <509071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509526/commits/3ef7f58f9040a2e6ee918f02cbbd041e5253688d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509071#issuecomment-4236023495
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3040774c2f99756cc03c28dd78bbcb2bbd4e73f9)
----
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index 8418be4e39d4..9712703a5935 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.9.0";
-+  version = "5.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-Ov59Zt0UskADQThdzr9wni2junSpy3jiABWpiGr8xtg=";
-+    hash = "sha256-FyEb94hsO2BaTEi1CJRfCsUiT1xyWCzu7Uys81g2CBE=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509071`
+Commit: `6416786e324801f52af809f9e3a042a3135c451e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- open-webui
+- open-webui.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python314Packages.chromadb
+- python314Packages.chromadb.dist
+- python314Packages.crewai
+- python314Packages.crewai.dist
+- python314Packages.langchain-chroma
+- python314Packages.langchain-chroma.dist
+- seagoat
+- seagoat.dist
