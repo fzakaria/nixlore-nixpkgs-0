@@ -1,17 +1,50 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.92 -> 0.11.93
-Date: Mon, 13 Apr 2026 21:49:01 +0000
-Message-ID: <509607.r4102140810@nixpkgs.nixlore.dev>
-In-Reply-To: <509607@nixpkgs.nixlore.dev>
-References: <509607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] s5cmd: inject version
+Date: Mon, 13 Apr 2026 21:50:16 +0000
+Message-ID: <509745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509607#pullrequestreview-4102140810
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509745
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Make sure that `s5cmd version` shows the right version, and not just `v0.0.0-dev`. Unfortunately, they also expect you to hardcode the Git commit, which we do not readily have, so we get `v2.3.0-dev` instead of the expected `v2.3.0-991c9fb` as in the upstream.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+While we are here, I've also added a check that `s5cmd version` does return the right version (so if the required `ldflags` argument will change — we will catch that), and also fixed Darwin build with sandbox enabled.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509745
+base-commit: 4d74d7bfa727023c88daec6f93ef59217dcbd897
