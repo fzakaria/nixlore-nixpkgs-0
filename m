@@ -1,19 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Fri, 03 Apr 2026 19:08:14 +0000
-Message-ID: <427723.r4056936406@nixpkgs.nixlore.dev>
-In-Reply-To: <427723@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: copy signatures into container
+Date: Mon, 13 Apr 2026 15:53:34 +0000
+Message-ID: <427694.c4237781595@nixpkgs.nixlore.dev>
+In-Reply-To: <427694@nixpkgs.nixlore.dev>
+References: <427694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#pullrequestreview-4056936406
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427694#issuecomment-4237781595
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Been using this for a few weeks now. Works great!
-
-Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
+@roberth i overlooked a detail and enhanced the tests, so that a specific path is tested for signature, which makes the test more reliable (hello build locally vs substituted)
