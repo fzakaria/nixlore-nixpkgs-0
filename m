@@ -1,170 +1,58 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rust_1_94: init
-Date: Mon, 13 Apr 2026 12:03:30 +0000
-Message-ID: <509542.patch.6e8e5e152502@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vaultwarden: 1.35.4 -> 1.35.6
+Date: Mon, 13 Apr 2026 12:03:31 +0000
+Message-ID: <509542.patch.a78fef6468d6@nixpkgs.nixlore.dev>
 In-Reply-To: <509542@nixpkgs.nixlore.dev>
 References: <509542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509542/commits/6e8e5e1525021daccf1ee77d701bfc8622777f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509542/commits/a78fef6468d6a4eb03325d063954c5b1230c92b0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/1_94.nix      | 105 ++++++++++++++++++
- .../compilers/rust/ignore-missing-docs.patch  |  11 ++
- pkgs/top-level/all-packages.nix               |   2 +
- 3 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/1_94.nix
- create mode 100644 pkgs/development/compilers/rust/ignore-missing-docs.patch
+Diff: https://github.com/dani-garcia/vaultwarden/compare/1.35.4...1.35.6
 
-diff --git a/pkgs/development/compilers/rust/1_94.nix b/pkgs/development/compilers/rust/1_94.nix
-new file mode 100644
-index 000000000000..d4d3a2482e6a
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1_94.nix
-@@ -0,0 +1,105 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+#    Check the version number in the src/llvm-project git submodule in:
-+#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
-+
-+# Note: The way this is structured is:
-+# 1. Import default.nix, and apply arguments as needed for the file-defined function
-+# 2. Implicitly, all arguments to this file are applied to the function that is imported.
-+#    if you want to add an argument to default.nix's top-level function, but not the function
-+#    it instantiates, add it to the `removeAttrs` call below.
-+{
-+  stdenv,
-+  lib,
-+  newScope,
-+  callPackage,
-+  pkgsBuildTarget,
-+  pkgsBuildBuild,
-+  pkgsBuildHost,
-+  pkgsHostTarget,
-+  pkgsTargetTarget,
-+  makeRustPlatform,
-+  wrapRustcWith,
-+  llvmPackages,
-+  llvm,
-+  cargo-auditable,
-+  wrapCCWith,
-+  overrideCC,
-+  fetchpatch,
-+}@args:
-+let
-+  llvmSharedFor =
-+    pkgSet:
-+    pkgSet.llvmPackages.libllvm.override (
-+      {
-+        enableSharedLibraries = true;
-+      }
-+      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-+        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-+        stdenv = pkgSet.stdenv.override {
-+          allowedRequisites = null;
-+          cc = pkgSet.pkgsBuildHost.llvmPackages.clangUseLLVM;
-+        };
-+      }
-+    );
-+in
-+import ./default.nix
-+  {
-+    rustcVersion = "1.94.0";
-+    rustcSha256 = "sha256-uD+SHNPzIf9hT5wGqLhw2JKZ/AKIi0ilVJaDo2gjR0w=";
-+    rustcPatches = [ ./ignore-missing-docs.patch ];
-+
-+    llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-+    llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-+    llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-+
-+    inherit llvmPackages;
-+
-+    # For use at runtime
-+    llvmShared = llvmSharedFor pkgsHostTarget;
-+
-+    # Note: the version MUST be the same version that we are building. Upstream
-+    # ensures that each released compiler can compile itself:
-+    # https://github.com/NixOS/nixpkgs/pull/351028#issuecomment-2438244363
-+    bootstrapVersion = "1.94.0";
-+
-+    # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
-+    bootstrapHashes = {
-+      i686-unknown-linux-gnu = "4c309c178f96770968ce79226af935996b1715389abf4bc08bdd4f596660201d";
-+      x86_64-unknown-linux-gnu = "3bb1925a0a5ad2c17be731ee6e977e4a68490ab2182086db897bd28be21e965f";
-+      x86_64-unknown-linux-musl = "57a78e193b11573da839c7177b8d29552aeb2c4751973179a384d472210f9c89";
-+      arm-unknown-linux-gnueabihf = "2abf1ca017b0762f0750bcebff1c4814805a28c66935c09139d2adf3565105c6";
-+      armv7-unknown-linux-gnueabihf = "338514f8c7adccb67c851ce220baceef0cec53b26291ae805094dbdbb5ceaad1";
-+      aarch64-unknown-linux-gnu = "a0dc5a65ab337421347533e5be11d3fab11f119683a0dbd257ef3fe968bd2d72";
-+      aarch64-unknown-linux-musl = "8ff50ffcf1da9aaea29767864abcdc4cce2eb840d3200e9a3ff585ad17f002b8";
-+      x86_64-apple-darwin = "97724032da92646194a802a7991f1166c4dc9f0a63f3bb01a53860e98f31d08c";
-+      aarch64-apple-darwin = "94903e93a4334d42bb6d92377a39903349c07f3709c792864bcdf7959f3c8c7d";
-+      powerpc64-unknown-linux-gnu = "34dcc95d487f5a7da33ec05abf394515f80559d030e45b1c1744e2005690d720";
-+      powerpc64le-unknown-linux-gnu = "fc6fa22878c5d12cb60e0ebaffdad70161965719bcc5d0b6793b132a0de8f759";
-+      powerpc64le-unknown-linux-musl = "52472bac4cdecb95e7a091ad9bb328747a09b8cfe7082a90511d5250a330cdbc";
-+      riscv64gc-unknown-linux-gnu = "ee71279fee2755d7f613597b24c8b168cc4e404d17e4e966c6b92aaf4d3c21ef";
-+      s390x-unknown-linux-gnu = "a27d205e95d9e1ec3f14d94c2cc28b1b6d3b64dda50c1f25a787a30989782a18";
-+      loongarch64-unknown-linux-gnu = "12361da66b693b848f6908d2321d03bb53ee9037bcc3d406876e6fc7b945e23d";
-+      loongarch64-unknown-linux-musl = "42278996624153a2b872905be08796515e49079dfcdee5f28d4c389f18c2f0e5";
-+      x86_64-unknown-freebsd = "6fba7bf41553e67b6d0f2014f7e128818b92f215b1e96a100ac5eaed06a41a04";
-+    };
-+
-+    selectRustPackage = pkgs: pkgs.rust_1_94;
-+  }
-+
-+  (
-+    removeAttrs args [
-+      "llvmPackages"
-+      "llvm"
-+      "wrapCCWith"
-+      "overrideCC"
-+      "pkgsHostTarget"
-+      "fetchpatch"
-+      "cargo-auditable"
-+    ]
-+  )
-diff --git a/pkgs/development/compilers/rust/ignore-missing-docs.patch b/pkgs/development/compilers/rust/ignore-missing-docs.patch
-new file mode 100644
-index 000000000000..1d433a59713d
---- /dev/null
-+++ b/pkgs/development/compilers/rust/ignore-missing-docs.patch
-@@ -0,0 +1,11 @@
-+index 897f59f530..c94a4a804f 100644
-+--- a/library/core/src/os/mod.rs
-++++ b/library/core/src/os/mod.rs
-+@@ -1,6 +1,7 @@
-+ //! OS-specific functionality.
-+
-+ #![unstable(feature = "darwin_objc", issue = "145496")]
-++#[allow(missing_docs)]
-+
-+ #[cfg(all(
-+     doc,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9507e9862d5c..f44b2082d168 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5241,6 +5241,7 @@ with pkgs;
-   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
+Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.6
+(cherry picked from commit f21739e2f9925d0c023238a6619e98a821aa3aae)
+---
+ pkgs/by-name/va/vaultwarden/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
+index 066dda183d66..2d5e3c6fe0a3 100644
+--- a/pkgs/by-name/va/vaultwarden/package.nix
++++ b/pkgs/by-name/va/vaultwarden/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   callPackage,
+-  rustPlatform,
++  rustPackages_1_94,
+   fetchFromGitHub,
+   nixosTests,
+   pkg-config,
+@@ -17,18 +17,18 @@ let
+   webvault = callPackage ./webvault.nix { };
+ in
  
-   rust_1_91 = callPackage ../development/compilers/rust/1_91.nix { };
-+  rust_1_94 = callPackage ../development/compilers/rust/1_94.nix { };
-   rust = rust_1_91;
+-rustPlatform.buildRustPackage rec {
++rustPackages_1_94.rustPlatform.buildRustPackage rec {
+   pname = "vaultwarden";
+-  version = "1.35.4";
++  version = "1.35.6";
  
-   mrustc = callPackage ../development/compilers/mrustc { };
-@@ -5248,6 +5249,7 @@ with pkgs;
-   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = "vaultwarden";
+     tag = version;
+-    hash = "sha256-NphgKTlyVsH42TEGU8unhL798jTQMkS5JyNckKhk8YM=";
++    hash = "sha256-Q5D/tDE7rC9/iIaD0WlGr2AaoCdAEJQs++8uOdYgRXo=";
+   };
  
-   rustPackages_1_91 = rust_1_91.packages.stable;
-+  rustPackages_1_94 = rust_1_94.packages.stable;
-   rustPackages = rustPackages_1_91;
+-  cargoHash = "sha256-PkFxHhFrdVB/hfSoT6j87K4IEknl+ZO1omGHrXBWEMg=";
++  cargoHash = "sha256-LSmzR3X04i2dmPwj1ivPm/YeNtxGhfwsEXG93iVvhrI=";
  
-   inherit (rustPackages)
+   # used for "Server Installed" version in admin panel
+   env.VW_VERSION = version;
