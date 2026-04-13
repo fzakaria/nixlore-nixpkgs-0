@@ -1,135 +1,408 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.pulsar-client: 3.9.0 -> 3.10.0
-Date: Mon, 13 Apr 2026 18:13:35 +0000
-Message-ID: <509656.patch.02d1c9ad58d5@nixpkgs.nixlore.dev>
-In-Reply-To: <509656@nixpkgs.nixlore.dev>
-References: <509656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] azure-cli: 2.84.0 -> 2.85.0
+Date: Mon, 13 Apr 2026 18:15:07 +0000
+Message-ID: <509627.c4238623204@nixpkgs.nixlore.dev>
+In-Reply-To: <509627@nixpkgs.nixlore.dev>
+References: <509627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509656/commits/02d1c9ad58d56732a5ae2412981aca62ac4777fa
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509627#issuecomment-4238623204
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apache/pulsar-client-python/compare/v3.9.0...v3.10.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/apache/pulsar-client-python/releases/tag/v3.10.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509627`
+Commit: [`ac793e14dcd0bf10ef2327959e5309abe974df2f`](https://github.com/NixOS/nixpkgs/commit/ac793e14dcd0bf10ef2327959e5309abe974df2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac793e14dcd0bf10ef2327959e5309abe974df2f..pull/509627/head))
+Merge: [`589e634eeff047df77c10e04b48503bfcad88af8`](https://github.com/NixOS/nixpkgs/commit/589e634eeff047df77c10e04b48503bfcad88af8)
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/24356829989
+
 ---
- .../python-modules/pulsar-client/default.nix  | 28 +++++++++++--------
- .../pulsar-client/fix-libpulsar-4.patch       | 23 +++++++++++++++
- 2 files changed, 40 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/python-modules/pulsar-client/fix-libpulsar-4.patch
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
-index cfe1cfa6b322..cc79373e4e85 100644
---- a/pkgs/development/python-modules/pulsar-client/default.nix
-+++ b/pkgs/development/python-modules/pulsar-client/default.nix
-@@ -3,8 +3,10 @@
-   buildPythonPackage,
-   fetchFromGitHub,
- 
--  # build
-+  # build-system
-   setuptools,
-+
-+  # nativeBuildInputs
-   cmake,
-   pkg-config,
- 
-@@ -13,29 +15,34 @@
-   pybind11,
-   certifi,
- 
--  # optional dependencies
-+  # optional-dependencies
-   fastavro,
-   grpcio,
-   prometheus-client,
-   protobuf,
-   ratelimit,
- 
--  # test
-+  # tests
-   unittestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pulsar-client";
--  version = "3.9.0";
-+  version = "3.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "pulsar-client-python";
--    tag = "v${version}";
--    hash = "sha256-TxX+om+uKjZlgG10qcLAddiUisBWLxBfBSHEHGix1d4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ZmuZskkviHantE5vOJd0Di8aqu086G36TQJoEFW2VaY=";
-   };
- 
-+  patches = [
-+    # Remove TLS bindings removed in libpulsar 4.x
-+    ./fix-libpulsar-4.patch
-+  ];
-+
-   build-system = [
-     setuptools
-   ];
-@@ -67,13 +74,12 @@ buildPythonPackage rec {
-       ratelimit
-     ];
-     avro = [ fastavro ];
--    all = lib.concatAttrValues (lib.removeAttrs optional-dependencies [ "all" ]);
-   };
- 
-   nativeCheckInputs = [
-     unittestCheckHook
-   ]
--  ++ optional-dependencies.all;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   unittestFlagsArray = [
-     "-s"
-@@ -87,8 +93,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Apache Pulsar Python client library";
-     homepage = "https://pulsar.apache.org/docs/next/client-libraries-python/";
--    changelog = "https://github.com/apache/pulsar-client-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/apache/pulsar-client-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/pulsar-client/fix-libpulsar-4.patch b/pkgs/development/python-modules/pulsar-client/fix-libpulsar-4.patch
-new file mode 100644
-index 000000000000..dfa55fb64dc8
---- /dev/null
-+++ b/pkgs/development/python-modules/pulsar-client/fix-libpulsar-4.patch
-@@ -0,0 +1,23 @@
-+Remove TLS bindings that were removed in libpulsar 4.x.
-+
-+isUseTls/setUseTls were removed because TLS is now inferred from the
-+service URL scheme. getTlsTrustCertsFilePath getter was also removed.
-+
-+This matches upstream's fix in v3.11.0-candidate-1.
-+
-+--- a/src/config.cc
-++++ b/src/config.cc
-+@@ -174,11 +174,8 @@ void export_config(module_& m) {
-+         .def("stats_interval_in_seconds", &ClientConfiguration::getStatsIntervalInSeconds)
-+         .def("stats_interval_in_seconds", &ClientConfiguration::setStatsIntervalInSeconds,
-+              return_value_policy::reference)
-+-        .def("use_tls", &ClientConfiguration::isUseTls)
-+-        .def("use_tls", &ClientConfiguration::setUseTls, return_value_policy::reference)
-+-        .def("tls_trust_certs_file_path", &ClientConfiguration::getTlsTrustCertsFilePath,
-+-             return_value_policy::copy)
-+-        .def("tls_trust_certs_file_path", &ClientConfiguration::setTlsTrustCertsFilePath,
-++        .def("tls_trust_certs_file_path",
-++             &ClientConfiguration::setTlsTrustCertsFilePath,
-+              return_value_policy::reference)
-+         .def("tls_private_key_file_path", &ClientConfiguration::getTlsPrivateKeyFilePath,
-+              return_value_policy::copy)
+  :x: 2 packages failed to build:
+
+- azure-cli-extensions.stack-hci-vm
+- azure-cli-extensions.stack-hci-vm.dist
+
+  :white_check_mark: 60 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli-extensions.acrtransfer
+- azure-cli-extensions.acrtransfer.dist
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.amlfs
+- azure-cli-extensions.amlfs.dist
+- azure-cli-extensions.appnet-preview
+- azure-cli-extensions.appnet-preview.dist
+- azure-cli-extensions.azure-firewall
+- azure-cli-extensions.azure-firewall.dist
+- azure-cli-extensions.computelimit
+- azure-cli-extensions.computelimit.dist
+- azure-cli-extensions.confluent
+- azure-cli-extensions.confluent.dist
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.dataprotection.dist
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.durabletask.dist
+- azure-cli-extensions.edge-action
+- azure-cli-extensions.edge-action.dist
+- azure-cli-extensions.managednetworkfabric
+- azure-cli-extensions.managednetworkfabric.dist
+- azure-cli-extensions.migrate
+- azure-cli-extensions.migrate.dist
+- azure-cli-extensions.networkcloud
+- azure-cli-extensions.networkcloud.dist
+- azure-cli-extensions.new-relic
+- azure-cli-extensions.new-relic.dist
+- azure-cli-extensions.nginx
+- azure-cli-extensions.nginx.dist
+- azure-cli-extensions.oracle-database
+- azure-cli-extensions.oracle-database.dist
+- azure-cli-extensions.standbypool
+- azure-cli-extensions.standbypool.dist
+- azure-cli-extensions.stream-analytics
+- azure-cli-extensions.stream-analytics.dist
+- azure-cli-extensions.workload-orchestration
+- azure-cli-extensions.workload-orchestration.dist
+- azure-cli.dist
+- prowler
+- prowler.dist
+- python313Packages.azure-mgmt-appconfiguration
+- python313Packages.azure-mgmt-appconfiguration.dist
+- python313Packages.azure-mgmt-containerregistry
+- python313Packages.azure-mgmt-containerregistry.dist
+- python313Packages.azure-mgmt-containerregistrytasks
+- python313Packages.azure-mgmt-containerregistrytasks.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist
+- python314Packages.azure-mgmt-appconfiguration
+- python314Packages.azure-mgmt-appconfiguration.dist
+- python314Packages.azure-mgmt-containerregistry
+- python314Packages.azure-mgmt-containerregistry.dist
+- python314Packages.azure-mgmt-containerregistrytasks
+- python314Packages.azure-mgmt-containerregistrytasks.dist
+- python314Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-containerservice.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+
+Error logs: `x86_64-linux`
+
+azure-cli-extensions.stack-hci-vm
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+Executing wheelUnpackPhase
+Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for stack_hci_vm-1.13.0-py3-none-any.whl
+  - kubernetes not installed
+  - websocket-client not installed
+  - pyyaml not installed</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- azure-cli-extensions.stack-hci-vm
+- azure-cli-extensions.stack-hci-vm.dist
+
+  :white_check_mark: 59 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli-extensions.acrtransfer
+- azure-cli-extensions.acrtransfer.dist
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.amlfs
+- azure-cli-extensions.amlfs.dist
+- azure-cli-extensions.appnet-preview
+- azure-cli-extensions.appnet-preview.dist
+- azure-cli-extensions.azure-firewall
+- azure-cli-extensions.azure-firewall.dist
+- azure-cli-extensions.computelimit
+- azure-cli-extensions.computelimit.dist
+- azure-cli-extensions.confluent
+- azure-cli-extensions.confluent.dist
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.dataprotection.dist
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.durabletask.dist
+- azure-cli-extensions.edge-action
+- azure-cli-extensions.edge-action.dist
+- azure-cli-extensions.managednetworkfabric
+- azure-cli-extensions.managednetworkfabric.dist
+- azure-cli-extensions.migrate
+- azure-cli-extensions.migrate.dist
+- azure-cli-extensions.networkcloud
+- azure-cli-extensions.networkcloud.dist
+- azure-cli-extensions.new-relic
+- azure-cli-extensions.new-relic.dist
+- azure-cli-extensions.nginx
+- azure-cli-extensions.nginx.dist
+- azure-cli-extensions.oracle-database
+- azure-cli-extensions.oracle-database.dist
+- azure-cli-extensions.standbypool
+- azure-cli-extensions.standbypool.dist
+- azure-cli-extensions.stream-analytics
+- azure-cli-extensions.stream-analytics.dist
+- azure-cli-extensions.workload-orchestration
+- azure-cli-extensions.workload-orchestration.dist
+- azure-cli.dist
+- prowler
+- prowler.dist
+- python313Packages.azure-mgmt-appconfiguration
+- python313Packages.azure-mgmt-appconfiguration.dist
+- python313Packages.azure-mgmt-containerregistry
+- python313Packages.azure-mgmt-containerregistry.dist
+- python313Packages.azure-mgmt-containerregistrytasks
+- python313Packages.azure-mgmt-containerregistrytasks.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist
+- python314Packages.azure-mgmt-appconfiguration
+- python314Packages.azure-mgmt-appconfiguration.dist
+- python314Packages.azure-mgmt-containerregistry
+- python314Packages.azure-mgmt-containerregistry.dist
+- python314Packages.azure-mgmt-containerregistrytasks
+- python314Packages.azure-mgmt-containerregistrytasks.dist
+- python314Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-containerservice.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+azure-cli-extensions.stack-hci-vm
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+Executing wheelUnpackPhase
+Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for stack_hci_vm-1.13.0-py3-none-any.whl
+  - kubernetes not installed
+  - websocket-client not installed
+  - pyyaml not installed</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- azure-cli-extensions.stack-hci-vm
+- azure-cli-extensions.stack-hci-vm.dist
+
+  :white_check_mark: 58 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli-extensions.acrtransfer
+- azure-cli-extensions.acrtransfer.dist
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.amlfs
+- azure-cli-extensions.amlfs.dist
+- azure-cli-extensions.appnet-preview
+- azure-cli-extensions.appnet-preview.dist
+- azure-cli-extensions.azure-firewall
+- azure-cli-extensions.azure-firewall.dist
+- azure-cli-extensions.computelimit
+- azure-cli-extensions.computelimit.dist
+- azure-cli-extensions.confluent
+- azure-cli-extensions.confluent.dist
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.dataprotection.dist
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.durabletask.dist
+- azure-cli-extensions.edge-action
+- azure-cli-extensions.edge-action.dist
+- azure-cli-extensions.managednetworkfabric
+- azure-cli-extensions.managednetworkfabric.dist
+- azure-cli-extensions.migrate
+- azure-cli-extensions.migrate.dist
+- azure-cli-extensions.networkcloud
+- azure-cli-extensions.networkcloud.dist
+- azure-cli-extensions.new-relic
+- azure-cli-extensions.new-relic.dist
+- azure-cli-extensions.nginx
+- azure-cli-extensions.nginx.dist
+- azure-cli-extensions.oracle-database
+- azure-cli-extensions.oracle-database.dist
+- azure-cli-extensions.standbypool
+- azure-cli-extensions.standbypool.dist
+- azure-cli-extensions.stream-analytics
+- azure-cli-extensions.stream-analytics.dist
+- azure-cli-extensions.workload-orchestration
+- azure-cli-extensions.workload-orchestration.dist
+- azure-cli.dist
+- python313Packages.azure-mgmt-appconfiguration
+- python313Packages.azure-mgmt-appconfiguration.dist
+- python313Packages.azure-mgmt-containerregistry
+- python313Packages.azure-mgmt-containerregistry.dist
+- python313Packages.azure-mgmt-containerregistrytasks
+- python313Packages.azure-mgmt-containerregistrytasks.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist
+- python314Packages.azure-mgmt-appconfiguration
+- python314Packages.azure-mgmt-appconfiguration.dist
+- python314Packages.azure-mgmt-containerregistry
+- python314Packages.azure-mgmt-containerregistry.dist
+- python314Packages.azure-mgmt-containerregistrytasks
+- python314Packages.azure-mgmt-containerregistrytasks.dist
+- python314Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-containerservice.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+
+Error logs: `x86_64-darwin`
+
+azure-cli-extensions.stack-hci-vm
+<pre>Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+Executing wheelUnpackPhase
+Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for stack_hci_vm-1.13.0-py3-none-any.whl
+  - kubernetes not installed
+  - websocket-client not installed
+  - pyyaml not installed</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- azure-cli-extensions.stack-hci-vm
+- azure-cli-extensions.stack-hci-vm.dist
+- prowler
+- prowler.dist
+
+  :white_check_mark: 58 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli-extensions.acrtransfer
+- azure-cli-extensions.acrtransfer.dist
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.amlfs
+- azure-cli-extensions.amlfs.dist
+- azure-cli-extensions.appnet-preview
+- azure-cli-extensions.appnet-preview.dist
+- azure-cli-extensions.azure-firewall
+- azure-cli-extensions.azure-firewall.dist
+- azure-cli-extensions.computelimit
+- azure-cli-extensions.computelimit.dist
+- azure-cli-extensions.confluent
+- azure-cli-extensions.confluent.dist
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.dataprotection.dist
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.durabletask.dist
+- azure-cli-extensions.edge-action
+- azure-cli-extensions.edge-action.dist
+- azure-cli-extensions.managednetworkfabric
+- azure-cli-extensions.managednetworkfabric.dist
+- azure-cli-extensions.migrate
+- azure-cli-extensions.migrate.dist
+- azure-cli-extensions.networkcloud
+- azure-cli-extensions.networkcloud.dist
+- azure-cli-extensions.new-relic
+- azure-cli-extensions.new-relic.dist
+- azure-cli-extensions.nginx
+- azure-cli-extensions.nginx.dist
+- azure-cli-extensions.oracle-database
+- azure-cli-extensions.oracle-database.dist
+- azure-cli-extensions.standbypool
+- azure-cli-extensions.standbypool.dist
+- azure-cli-extensions.stream-analytics
+- azure-cli-extensions.stream-analytics.dist
+- azure-cli-extensions.workload-orchestration
+- azure-cli-extensions.workload-orchestration.dist
+- azure-cli.dist
+- python313Packages.azure-mgmt-appconfiguration
+- python313Packages.azure-mgmt-appconfiguration.dist
+- python313Packages.azure-mgmt-containerregistry
+- python313Packages.azure-mgmt-containerregistry.dist
+- python313Packages.azure-mgmt-containerregistrytasks
+- python313Packages.azure-mgmt-containerregistrytasks.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist
+- python314Packages.azure-mgmt-appconfiguration
+- python314Packages.azure-mgmt-appconfiguration.dist
+- python314Packages.azure-mgmt-containerregistry
+- python314Packages.azure-mgmt-containerregistry.dist
+- python314Packages.azure-mgmt-containerregistrytasks
+- python314Packages.azure-mgmt-containerregistrytasks.dist
+- python314Packages.azure-mgmt-containerservice
+- python314Packages.azure-mgmt-containerservice.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+
+Error logs: `aarch64-darwin`
+
+azure-cli-extensions.stack-hci-vm
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+Executing wheelUnpackPhase
+Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for stack_hci_vm-1.13.0-py3-none-any.whl
+  - kubernetes not installed
+  - websocket-client not installed
+  - pyyaml not installed</pre>
