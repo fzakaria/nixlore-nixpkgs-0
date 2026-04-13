@@ -1,39 +1,24 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Mon, 13 Apr 2026 20:44:15 +0000
-Message-ID: <509615.rc3075708310@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.11] openafs: improve CellServDB options and add test
+Date: Mon, 13 Apr 2026 20:44:49 +0000
+Message-ID: <509724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3075708310
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-> @@ -75,40 +84,33 @@ let
-> [...]
->  
-> -          PYFLAKES_BUILTINS="$(
-> -            echo -n ${
-> -              lib.escapeShellArg (lib.concatStringsSep "," (pythonizedVmNames ++ pythonizedContainerNames))
-> -            },
-> -            cat ${lib.escapeShellArg "driver-symbols"}
-> -          )" ${hostPkgs.python3Packages.pyflakes}/bin/pyflakes $out/test-script
-> +          ruff check testScriptWithTypes
+Bot-based backport to `release-25.11`, triggered by a label in #424753.
 
-```suggestion
-          ruff check --select ALL testScriptWithTypes
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Ruff only runs a subset of its checks by default. Should we enable them all?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-These are the groups:
-* flakes (these are enabled by default, I'd keep them)
-* pycodestyle (enabled by default, but these are about styling, so in this use case when we use ty to detect broken code so we can fail before spending time on building test VMs, I would skip them)
-* isort (probably we don't care about it?)
-* pyupgrade (meh?)
-* bugbear (these are usefull)
-* bandit ("security checks" we can probably skip
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509724
+base-commit: d81112f87d1a1535a1447bf5db983b53350705ae
