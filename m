@@ -1,36 +1,32 @@
-From: "Jonas Bewig" <jomosoto@proton.me>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runit: 2.2.0 -> 2.3.1
-Date: Mon, 13 Apr 2026 21:30:33 +0000
-Message-ID: <509740.patch.0f31c714ad56@nixpkgs.nixlore.dev>
-In-Reply-To: <509740@nixpkgs.nixlore.dev>
-References: <509740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/ente: migrate test from minio to garage, minor fixes
+Date: Mon, 13 Apr 2026 21:35:36 +0000
+Message-ID: <509708.c4239788383@nixpkgs.nixlore.dev>
+In-Reply-To: <509708@nixpkgs.nixlore.dev>
+References: <509708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509740/commits/0f31c714ad56b5b4067719d7e250440c68e72eb3
-X-GitHub-Login: Jomosoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708#issuecomment-4239788383
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/runit/package.nix b/pkgs/by-name/ru/runit/package.nix
-index 7975e253be52..b9523760a021 100644
---- a/pkgs/by-name/ru/runit/package.nix
-+++ b/pkgs/by-name/ru/runit/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "runit";
--  version = "2.2.0";
-+  version = "2.3.1";
- 
-   src = fetchurl {
-     url = "https://smarden.org/runit/${pname}-${version}.tar.gz";
--    sha256 = "sha256-le9NKGi5eMcXn+R5AeXFeOEc8nPSkr1iCL06fMsCkpA=";
-+    sha256 = "sha256-Y08jyMTR1EAEO+D+ko3fkEYmKJ6Xv+fFgm6TqvLMb+k=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509708 --additional-package nixosTests.ente`
+Commit: `ede42c75f752e1a4f43084881633e22a1a86c641`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.ente
