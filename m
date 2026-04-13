@@ -1,57 +1,55 @@
-From: "Katalin Rebhan" <me@dblsaiko.net>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.opensmtpd: fixup for new dovecot module
-Date: Mon, 13 Apr 2026 13:23:01 +0000
-Message-ID: <509568.patch.4ad50d60631d@nixpkgs.nixlore.dev>
-In-Reply-To: <509568@nixpkgs.nixlore.dev>
-References: <509568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.18.1 -> 1.19.0
+Date: Mon, 13 Apr 2026 13:24:58 +0000
+Message-ID: <509557.r4098995212@nixpkgs.nixlore.dev>
+In-Reply-To: <509557@nixpkgs.nixlore.dev>
+References: <509557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509568/commits/4ad50d60631d5ef12f487081e36a6b9b4c56f3c3
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509557#pullrequestreview-4098995212
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/opensmtpd.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
-index f613c7241134..3911bd4f29cc 100644
---- a/nixos/tests/opensmtpd.nix
-+++ b/nixos/tests/opensmtpd.nix
-@@ -48,7 +48,7 @@ import ./make-test-python.nix {
-       };
- 
-     smtp2 =
--      { pkgs, ... }:
-+      { config, pkgs, ... }:
-       {
-         imports = [ common/user-account.nix ];
-         networking = {
-@@ -71,15 +71,21 @@ import ./make-test-python.nix {
-           serverConfiguration = ''
-             listen on 0.0.0.0
-             action dovecot_deliver mda \
--              "${pkgs.dovecot}/libexec/dovecot/deliver -d %{user.username}"
-+              "${config.services.dovecot2.package}/libexec/dovecot/deliver -d %{user.username}"
-             match from any for local action dovecot_deliver
-           '';
-         };
-         services.dovecot2 = {
-           enable = true;
--          enableImap = true;
--          mailLocation = "maildir:~/mail";
--          protocols = [ "imap" ];
-+          enablePAM = true;
-+          settings = {
-+            dovecot_config_version = "2.4.3";
-+            dovecot_storage_version = config.services.dovecot2.package.version;
-+            mail_driver = "maildir";
-+            mail_path = "~/mail";
-+            protocols.imap = true;
-+            auth_allow_cleartext = true;
-+          };
-         };
-       };
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509557`
+Commit: [`c9dddb8541772fd3fd4e41db4e30523c043b5064`](https://github.com/NixOS/nixpkgs/commit/c9dddb8541772fd3fd4e41db4e30523c043b5064) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9dddb8541772fd3fd4e41db4e30523c043b5064..pull/509557/head))
+Merge: [`efa2f32739c8162385ab9ded8c49b17ee13bae1d`](https://github.com/NixOS/nixpkgs/commit/efa2f32739c8162385ab9ded8c49b17ee13bae1d)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24344255165
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mago
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mago
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mago
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mago
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
