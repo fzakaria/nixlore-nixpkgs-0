@@ -1,22 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
-Date: Mon, 13 Apr 2026 14:43:32 +0000
-Message-ID: <509452.rc3073764380@nixpkgs.nixlore.dev>
-In-Reply-To: <509452.patch.d0625f347ee0@nixpkgs.nixlore.dev>
-References: <509452@nixpkgs.nixlore.dev> <509452.patch.d0625f347ee0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uncalled-for: init at 0.3.1
+Date: Mon, 13 Apr 2026 14:44:55 +0000
+Message-ID: <509506.c4237272728@nixpkgs.nixlore.dev>
+In-Reply-To: <509506@nixpkgs.nixlore.dev>
+References: <509506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#discussion_r3073764380
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509506#issuecomment-4237272728
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parted/package.nix b/pkgs/by-name/pa/parted/package.nix
-> @@ -46,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    buildInputs = [
-> +    pkg-config
-
-Forgot to mention it but `pkg-config` doesn't need to be linked and should go into `nativeBuildInputs` instead.
+@fabaff thanks for the pointer! I ended up adding `pytest-cov-stub` and `pytest-timeout` and that fixed it. `nixpkgs#nixpkgs-review pr 509506` runs cleanly now :tada:
