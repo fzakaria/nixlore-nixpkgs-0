@@ -1,15 +1,25 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 1.29.3 -> 1.29.8
-Date: Mon, 13 Apr 2026 13:04:48 +0000
-Message-ID: <509487.c4236583885@nixpkgs.nixlore.dev>
-In-Reply-To: <509487@nixpkgs.nixlore.dev>
-References: <509487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Mon, 13 Apr 2026 13:10:45 +0000
+Message-ID: <509452.rc3073193858@nixpkgs.nixlore.dev>
+In-Reply-To: <509452.rc3073076824@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev> <509452.rc3073076824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509487#issuecomment-4236583885
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#discussion_r3073193858
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/pa/parted/package.nix b/pkgs/by-name/pa/parted/package.nix
+> @@ -87,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://www.gnu.org/software/parted/";
+>      license = lib.licenses.gpl3Plus;
+>  
+> -    maintainers = [
+> +    maintainers = with lib.maintainers; [
+> +      kybe236
+>        # Add your name here!
+
+adjusted it :-)
