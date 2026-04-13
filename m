@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms-shell: 1.4.4 -> 1.4.4.1
-Date: Mon, 13 Apr 2026 17:18:21 +0000
-Message-ID: <509622.merged.1776100701@nixpkgs.nixlore.dev>
-In-Reply-To: <509622@nixpkgs.nixlore.dev>
-References: <509622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: Fix build on big-endian
+Date: Mon, 13 Apr 2026 17:19:24 +0000
+Message-ID: <509631.c4238307015@nixpkgs.nixlore.dev>
+In-Reply-To: <509631@nixpkgs.nixlore.dev>
+References: <509631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509631#issuecomment-4238307015
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4380ec8ff7418cd93d318405e9dd016f5938342d.
+We've disabled ldac-dec by default on staging-next.
