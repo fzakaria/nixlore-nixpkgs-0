@@ -1,50 +1,33 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Artem Leshchev" <matshch@avride.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] s5cmd: inject version
-Date: Mon, 13 Apr 2026 21:50:16 +0000
-Message-ID: <509745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] s5cmd: inject version in the binary
+Date: Mon, 13 Apr 2026 21:50:17 +0000
+Message-ID: <509745.patch.b986c4fd2899@nixpkgs.nixlore.dev>
+In-Reply-To: <509745@nixpkgs.nixlore.dev>
+References: <509745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509745/commits/b986c4fd2899033626c411c6aa69008e7a6d8864
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure that `s5cmd version` shows the right version, and not just `v0.0.0-dev`. Unfortunately, they also expect you to hardcode the Git commit, which we do not readily have, so we get `v2.3.0-dev` instead of the expected `v2.3.0-991c9fb` as in the upstream.
-
-While we are here, I've also added a check that `s5cmd version` does return the right version (so if the required `ldflags` argument will change — we will catch that), and also fixed Darwin build with sandbox enabled.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Make s5cmd version output the right version. It is also supposed to output
+the git commit hash, but I'm not sure how to get it in a sane way.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509745
-base-commit: 4d74d7bfa727023c88daec6f93ef59217dcbd897
+ pkgs/by-name/s5/s5cmd/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/s5/s5cmd/package.nix b/pkgs/by-name/s5/s5cmd/package.nix
+index 28614a5a4ded..866de467bdde 100644
+--- a/pkgs/by-name/s5/s5cmd/package.nix
++++ b/pkgs/by-name/s5/s5cmd/package.nix
+@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = null;
+ 
++  ldflags = [ "-X github.com/peak/s5cmd/v2/version.Version=v${finalAttrs.version}" ];
++
+   # Skip e2e tests requiring network access
+   excludedPackages = [ "./e2e" ];
+ 
