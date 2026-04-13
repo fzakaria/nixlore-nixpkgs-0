@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpstan: 2.1.46 -> 2.1.47
-Date: Mon, 13 Apr 2026 19:18:37 +0000
-Message-ID: <509682.patch.64886b11dd78@nixpkgs.nixlore.dev>
-In-Reply-To: <509682@nixpkgs.nixlore.dev>
-References: <509682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.45.0 -> 5.46.0
+Date: Mon, 13 Apr 2026 19:19:49 +0000
+Message-ID: <509604.c4239010960@nixpkgs.nixlore.dev>
+In-Reply-To: <509604@nixpkgs.nixlore.dev>
+References: <509604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509682/commits/64886b11dd780e2d12f5481f8d23f0a9a31845a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509604#issuecomment-4239010960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpstan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@vringar wants to merge this PR.
 
-diff --git a/pkgs/by-name/ph/phpstan/package.nix b/pkgs/by-name/ph/phpstan/package.nix
-index 8d8a3053d1c3..1e658c1c71d6 100644
---- a/pkgs/by-name/ph/phpstan/package.nix
-+++ b/pkgs/by-name/ph/phpstan/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "phpstan";
--  version = "2.1.46";
-+  version = "2.1.47";
- 
-   src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan";
-     tag = finalAttrs.version;
--    hash = "sha256-VZQhL9w2/eyMQJhnLTU50wVVjS1gGNKLcPkuEkE5ZaA=";
-+    hash = "sha256-xRDNpz01LvhY44Bwvb9MO6YvRpY5kgWIDxED1Yklvxw=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vringar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vringar is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
