@@ -1,49 +1,49 @@
-From: "Katalin Rebhan" <me@dblsaiko.net>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dovecot: hotfix config defaults for sieve-less setups
-Date: Mon, 13 Apr 2026 12:48:37 +0000
-Message-ID: <509558.patch.cf431ef62bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <509558@nixpkgs.nixlore.dev>
-References: <509558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aqtinstall: init at 3.3.0
+Date: Mon, 13 Apr 2026 12:50:31 +0000
+Message-ID: <509559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509558/commits/cf431ef62bd8d4b90819e2267b35f7255fd8e0cd
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509559
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sieve_script_bin_path setting can only be set when the plugin is
-loaded, so on sieve-less setups dovecot will refuse to start since
-sieve_script_bin_path is an invalid setting. Don't set it there.
----
- nixos/modules/services/mail/dovecot.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Adds the unofficial qt installer https://github.com/miurahr/aqtinstall
+This is useful in nixpkgs as it can help with installing qt android toolchains used for cross compiling, for example.
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index a9dd9531fadf..7f7cc10d15d5 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -163,6 +163,11 @@ let
-     );
- 
-   isPre24 = versionOlder cfg.package.version "2.4";
-+
-+  # HACK: We can not auto-add the default for sieve_script_bin_path unless we have the pigeonhole plugin loaded. Solve this in a better way in the future
-+  hasPigeonhole = builtins.any (
-+    pkg: pkg.pname or null == "dovecot-pigeonhole"
-+  ) config.environment.systemPackages;
- in
- {
-   imports = [
-@@ -579,9 +584,9 @@ in
-               # 2.4-only options
- 
-               sieve_script_bin_path = mkOption {
--                default = if isPre24 then null else "/tmp/dovecot-%{user|username|lower}";
-+                default = if isPre24 || !hasPigeonhole then null else "/tmp/dovecot-%{user|username|lower}";
-                 defaultText = literalExpression ''
--                  if isPre24
-+                  if isPre24 || !hasPigeonhole
-                   then null
-                   else "/tmp/dovecot-%{user|username|lower}"
-                 '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509559
+base-commit: 8c6d1284abfe1f084e86eb9ac5fdf0ec8b8652e1
