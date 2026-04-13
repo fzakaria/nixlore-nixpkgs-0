@@ -1,46 +1,40 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icon-naming-utils: enable strictDeps
-Date: Mon, 13 Apr 2026 11:36:33 +0000
-Message-ID: <509531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icon-naming-utils: enable strictDeps
+Date: Mon, 13 Apr 2026 11:36:34 +0000
+Message-ID: <509531.patch.a6e5ff5e50da@nixpkgs.nixlore.dev>
+In-Reply-To: <509531@nixpkgs.nixlore.dev>
+References: <509531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509531/commits/a6e5ff5e50da8f152f520a2e2003a95b64e65a52
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509531
-base-commit: 83d7d764ff0cecef72c699e534a28c52ffff9552
+ pkgs/by-name/ic/iconnamingutils/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ic/iconnamingutils/package.nix b/pkgs/by-name/ic/iconnamingutils/package.nix
+index ff242e85a2e5..66b8a239e97a 100644
+--- a/pkgs/by-name/ic/iconnamingutils/package.nix
++++ b/pkgs/by-name/ic/iconnamingutils/package.nix
+@@ -15,11 +15,16 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "071fj2jm5kydlz02ic5sylhmw6h2p3cgrm3gwdfabinqkqcv4jh4";
+   };
+ 
++  nativeBuildInputs = [
++    (perl.withPackages (p: [ p.XMLSimple ]))
++  ];
++
+   buildInputs = [
+     librsvg
+-    (perl.withPackages (p: [ p.XMLSimple ]))
+   ];
+ 
++  strictDeps = true;
++
+   meta = {
+     homepage = "https://tango.freedesktop.org/Standard_Icon_Naming_Specification";
+     platforms = with lib.platforms; linux ++ darwin;
