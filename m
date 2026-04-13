@@ -1,29 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "awauck-sensonix" <awauck-sensonix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: use typed CLI arguments
-Date: Mon, 13 Apr 2026 17:56:37 +0000
-Message-ID: <508503.rc3074845272@nixpkgs.nixlore.dev>
-In-Reply-To: <508503.rc3072018916@nixpkgs.nixlore.dev>
-References: <508503@nixpkgs.nixlore.dev> <508503.rc3072018916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surf: fix build and force use of X11
+Date: Mon, 13 Apr 2026 18:03:51 +0000
+Message-ID: <508345.rc3074882420@nixpkgs.nixlore.dev>
+In-Reply-To: <508345.rc3068014638@nixpkgs.nixlore.dev>
+References: <508345@nixpkgs.nixlore.dev> <508345.rc3068014638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508503#discussion_r3074845272
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508345#discussion_r3074882420
+X-GitHub-Login: awauck-sensonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-> @@ -196,6 +196,46 @@ def from_parsed_args_groups(cls, args_groups: dict[str, Namespace]) -> Self:
+> diff --git a/pkgs/by-name/su/surf/package.nix b/pkgs/by-name/su/surf/package.nix
+> @@ -20,16 +19,15 @@
 > [...]
-> +    file: str | None
-> +    attr: str | None
-> +    flake: str | bool | None
-> +    install_bootloader: bool
-> +    profile_name: str
-> +    specialisation: str | None
-> +    rollback: bool
-> +    store_path: str | None
+>  
+>    # tarball is missing file common.h
+>    src = fetchgit {
+>      url = "git://git.suckless.org/surf";
+> -    rev = version;
+> -    sha256 = "1v926hiayddylq79n8l7dy51bm0dsa9n18nx9bkhg666cx973x4z";
+> +    rev = "48517e586cdc98bc1af7115674b554cc70c8bc2e";
+> +    sha256 = "0lnbr8c41npv5fi436b35lgb5k8h90ndrk9f1cqidzjpbsc3ba7s";
 
-I like the idea, but I have a question which is: does it make sense for us to put a validator in a type of a field when the validator doesn't have any explicit relation to the field? What I mean is that `store_path_validator` receives the full arguments and parser, and so is not really specific to `store_path`. Furthermore, if we put the same validator on any other field, the same errors would appear, further confirming the idea that this validator is not really specific to `store_path` itself.
-
-We could, though, have a field `__validators__` which would be a list of functions to further validate the arguments. Personally, I think it's easier to wrap my head around that. What do you think?
+Whoops!  Fixed.
