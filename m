@@ -1,17 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfr: init at 0.9.6
-Date: Mon, 13 Apr 2026 11:43:23 +0000
-Message-ID: <498626.c4236105215@nixpkgs.nixlore.dev>
-In-Reply-To: <498626@nixpkgs.nixlore.dev>
-References: <498626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add system-wide atuin program option
+Date: Mon, 13 Apr 2026 11:50:26 +0000
+Message-ID: <498887.c4236144938@nixpkgs.nixlore.dev>
+In-Reply-To: <498887@nixpkgs.nixlore.dev>
+References: <498887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498626#issuecomment-4236105215
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#issuecomment-4236144938
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's do this then. I'm a bit torn whether i actually want to maintain it so co-maintainers would be appreciated :)
+FWIW, home-manager supports daemon on macOS using launchd. https://github.com/nix-community/home-manager/blob/287f84846c1eb3b72c986f5f6bebcff0bd67440d/modules/programs/atuin.nix#L291-L303
 
-Network tools in rust, count me in. Just add me.
+My only other concerns are that this will (I believe) not work correctly with the root user, as systemd user units do not run for root. home-manager also suffers this problem, but it would be great if we could solve it here.
