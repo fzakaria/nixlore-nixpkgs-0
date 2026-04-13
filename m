@@ -1,12 +1,12 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcove: 1.5.1 -> 1.7.2
-Date: Mon, 13 Apr 2026 20:12:34 +0000
-Message-ID: <509702.r4101631251@nixpkgs.nixlore.dev>
-In-Reply-To: <509702@nixpkgs.nixlore.dev>
-References: <509702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: fix user service ExecStart when systemService = false
+Date: Mon, 13 Apr 2026 20:12:38 +0000
+Message-ID: <509705.r4101631634@nixpkgs.nixlore.dev>
+In-Reply-To: <509705@nixpkgs.nixlore.dev>
+References: <509705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509702#pullrequestreview-4101631251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509705#pullrequestreview-4101631634
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 ## Pull request overview
 
-Updates the `alcove` package in nixpkgs to the latest upstream release, keeping the pinned source and hash aligned with the new version.
+Fixes the Syncthing NixOS module so that when `services.syncthing.systemService = false`, the user unit’s `ExecStart` matches the NixOS-evaluated configuration (config/data/gui paths and extra flags) rather than relying on the upstream unit’s defaults.
 
 **Changes:**
-- Bump `alcove` from `1.5.1` to `1.7.2`.
-- Update the `fetchurl` `sha256` hash to match the new release artifact.
+- Refactors the Syncthing `ExecStart` command into a shared `execStart` let-binding.
+- Reuses `execStart` in the system service definition.
+- Adds a `systemd.user.services.syncthing` override (when `systemService = false`) that resets the upstream `ExecStart` and sets the NixOS-evaluated one.
 
 ---
 
