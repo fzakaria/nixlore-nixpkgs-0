@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyhetzner: 1.1.1 -> 1.2.0
-Date: Mon, 13 Apr 2026 06:32:06 +0000
-Message-ID: <509467.patch.fcb8241fade6@nixpkgs.nixlore.dev>
-In-Reply-To: <509467@nixpkgs.nixlore.dev>
-References: <509467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
+Date: Mon, 13 Apr 2026 06:32:11 +0000
+Message-ID: <509450.c4234310683@nixpkgs.nixlore.dev>
+In-Reply-To: <509450@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509467/commits/fcb8241fade6a448634815c878dbe5043f0fa900
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-4234310683
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyhetzner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> the future tooling for managing migration will almost certainly want access to those docstrings describing how to migrate
 
-diff --git a/pkgs/by-name/la/lazyhetzner/package.nix b/pkgs/by-name/la/lazyhetzner/package.nix
-index fb7e20ce1003..03ab775dbc4d 100644
---- a/pkgs/by-name/la/lazyhetzner/package.nix
-+++ b/pkgs/by-name/la/lazyhetzner/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazyhetzner";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "grammeaway";
-     repo = "lazyhetzner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QFtlcio3yVyltoTqYH8RJknx/tKpn6dNu1WwnLLJY/A=";
-+    hash = "sha256-G7IfB/tnhPKf/tG0b2HKUshc4x+AySiHlJZNSlOJr2I=";
- 
-     leaveDotGit = true;
-     postFetch = ''
+Good shout. I want to keep `system.moduleStateVersions` relatively clean so that even without sophisticated tooling, you could do an eyeball diff on it. But the commits I just pushed should make it so that a tool could use the attrnames in `moduleStateVersions` to find the corresponding option and then consume its `migrations` attribute.
