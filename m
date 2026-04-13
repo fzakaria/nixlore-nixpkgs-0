@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowblade: 2.24 -> 2.24.1
-Date: Mon, 13 Apr 2026 21:38:36 +0000
-Message-ID: <509359.r4102101132@nixpkgs.nixlore.dev>
-In-Reply-To: <509359@nixpkgs.nixlore.dev>
-References: <509359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 1.15.1 -> 1.15.2
+Date: Mon, 13 Apr 2026 21:39:43 +0000
+Message-ID: <509366.r4102105515@nixpkgs.nixlore.dev>
+In-Reply-To: <509366@nixpkgs.nixlore.dev>
+References: <509366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509359#pullrequestreview-4102101132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509366#pullrequestreview-4102105515
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
