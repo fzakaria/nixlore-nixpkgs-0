@@ -1,48 +1,48 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.20.5 -> 0.20.6
-Date: Mon, 13 Apr 2026 15:31:55 +0000
-Message-ID: <509608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.20.5 -> 0.20.6
+Date: Mon, 13 Apr 2026 15:31:56 +0000
+Message-ID: <509608.patch.d7f2dfe6bff0@nixpkgs.nixlore.dev>
+In-Reply-To: <509608@nixpkgs.nixlore.dev>
+References: <509608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509608/commits/d7f2dfe6bff0d63e361df324d526355734edc3bf
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509608
-base-commit: 05350dbd8f02bbc8898868bf74aa0571d0b9824a
+ pkgs/by-name/ol/ollama/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index b526cc61d335..aa37c6b22f01 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -94,7 +94,7 @@ let
+ 
+   cudaToolkit = buildEnv {
+     # ollama hardcodes the major version in the Makefile to support different variants.
+-    # - https://github.com/ollama/ollama/blob/v0.20.5/CMakePresets.json#L21-L47
++    # - https://github.com/ollama/ollama/blob/v0.20.6/CMakePresets.json#L21-L47
+     name = "cuda-merged-${cudaMajorVersion}";
+     paths = map lib.getLib cudaLibs ++ [
+       (lib.getOutput "static" cudaPackages.cuda_cudart)
+@@ -140,13 +140,13 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.20.5";
++  version = "0.20.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/H4DZ/aRB04lKSke9XsK+vb76pcy940scoTunXO4pf4=";
++    hash = "sha256-ol+LsKRxOR37Rpwc9/NouwMg0GOpaeh6zmN5quIBgnA=";
+   };
+ 
+   vendorHash = "sha256-Lc1Ktdqtv2VhJQssk8K1UOimeEjVNvDWePE9WkamCos=";
