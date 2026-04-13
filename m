@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grooveauthor: 1.1.3 -> 1.1.4
-Date: Mon, 13 Apr 2026 14:25:27 +0000
-Message-ID: <509587.patch.2aad5c22a1b0@nixpkgs.nixlore.dev>
-In-Reply-To: <509587@nixpkgs.nixlore.dev>
-References: <509587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] evilwm: migrate to by-name, use strictDeps and structuredAttrs
+Date: Mon, 13 Apr 2026 14:27:14 +0000
+Message-ID: <509588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509587/commits/2aad5c22a1b020979e36059f80d0a29ef4c74afd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509588
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grooveauthor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request reorganizes and modernizes the packaging of the `evilwm` window manager. The package definition is moved to the new by-name directory, and the package expression is updated to use the latest Nix conventions. The way patches are handled is also improved for better configurability.
 
-diff --git a/pkgs/by-name/gr/grooveauthor/package.nix b/pkgs/by-name/gr/grooveauthor/package.nix
-index 261ac7b44723..52e5c182aa15 100644
---- a/pkgs/by-name/gr/grooveauthor/package.nix
-+++ b/pkgs/by-name/gr/grooveauthor/package.nix
-@@ -13,11 +13,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grooveauthor";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchzip {
-     url = "https://github.com/PerryAsleep/GrooveAuthor/releases/download/v${finalAttrs.version}/GrooveAuthor-v${finalAttrs.version}-linux-x64.tar.gz";
--    hash = "sha256-XuELs7Sj/M32ros5clKxKuVo/CdCja39Lwc+zsFGvFU=";
-+    hash = "sha256-LjOOI1cUbYpl4tmY1eAZV3S99yQOb4V6LU9Gu/hTtnY=";
-     stripRoot = false;
-   };
- 
+Key changes:
+
+**Package location and structure updates:**
+* Moved the `evilwm` package definition from `pkgs/applications/window-managers/evilwm/default.nix` to `pkgs/by-name/ev/evilwm/package.nix`, aligning with the by-name directory structure.
+
+**Modernization and patch handling:**
+* Updated the package to use the `mkDerivation` lambda form (`mkDerivation (finalAttrs: { ... })`) and replaced direct string interpolation with `finalAttrs.version` for clarity and consistency.
+* Improved patch handling by combining user-specified patches from `config.evilwm.patches` with the default `patches` argument, making it more flexible and idiomatic.
+
+* Removed the explicit inheritance of `patches` in favor of the new patch handling approach.
+
+**Top-level package cleanup:**
+* Removed the now-unnecessary explicit patch configuration for `evilwm` in `all-packages.nix`, since patch handling is now encapsulated in the package definition itself.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509588
+base-commit: b3ea70d6d2b4912d54beffbf4cce9739581e8ed3
