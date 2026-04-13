@@ -1,12 +1,12 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: use log levels
-Date: Mon, 13 Apr 2026 10:03:17 +0000
-Message-ID: <491742.rc3072222277@nixpkgs.nixlore.dev>
-In-Reply-To: <491742.patch.149201a7e37c@nixpkgs.nixlore.dev>
-References: <491742@nixpkgs.nixlore.dev> <491742.patch.149201a7e37c@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2026 10:04:27 +0000
+Message-ID: <491742.rc3072228361@nixpkgs.nixlore.dev>
+In-Reply-To: <491742.rc3072222277@nixpkgs.nixlore.dev>
+References: <491742@nixpkgs.nixlore.dev> <491742.rc3072222277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491742#discussion_r3072222277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491742#discussion_r3072228361
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      )
 > +    arg_parser.add_argument(
 
-can we limit the `choices` here like described in the argparse docs?
-
-https://docs.python.org/3/library/argparse.html#choices
+while on this, it seems like we would duplicate the strings as used in the log level map later. maybe a to-string method in the enum class might help there.
