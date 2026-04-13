@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nominatim-api: 5.3.0 -> 5.3.1
-Date: Mon, 13 Apr 2026 05:57:01 +0000
-Message-ID: <509463.patch.33241219884d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nominatim: migrate to finalAttrs
+Date: Mon, 13 Apr 2026 05:57:02 +0000
+Message-ID: <509463.patch.ec64070f7f45@nixpkgs.nixlore.dev>
 In-Reply-To: <509463@nixpkgs.nixlore.dev>
 References: <509463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509463/commits/33241219884dd5a539e872b70acfa1c308ad0c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509463/commits/ec64070f7f45b81197ce245e7ca5545eb965280a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/nominatim/nominatim-api.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/nominatim/nominatim-api.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/no/nominatim/nominatim-api.nix b/pkgs/by-name/no/nominatim/nominatim-api.nix
-index 0280d402f82b..6ae83eec07eb 100644
+index 6ae83eec07eb..762257db1d96 100644
 --- a/pkgs/by-name/no/nominatim/nominatim-api.nix
 +++ b/pkgs/by-name/no/nominatim/nominatim-api.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   sqlalchemy,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "nominatim";
--  version = "5.3.0";
-+  version = "5.3.1";
+   version = "5.3.1";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "osm-search";
      repo = "Nominatim";
-     tag = "v${version}";
--    hash = "sha256-cICDzsEJ2yRi8PaQpjfVC9ZI3KeQPiqGu4U1nTxxBvk=";
-+    hash = "sha256-3WU8n121JbFFZTntcKG6t0x2mC1AzI97q/fMe/UTGTs=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-3WU8n121JbFFZTntcKG6t0x2mC1AzI97q/fMe/UTGTs=";
    };
  
-   postPatch = ''
+@@ -34,9 +34,7 @@ buildPythonPackage rec {
+     cd packaging/nominatim-api
+   '';
+ 
+-  build-system = [
+-    hatchling
+-  ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     async-timeout
+@@ -61,4 +59,4 @@ buildPythonPackage rec {
+       ngi
+     ];
+   };
+-}
++})
