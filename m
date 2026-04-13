@@ -1,38 +1,38 @@
-From: "tiferrei" <tiferrei@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] backport: mas 2.2.2 -> 6.0.1
-Date: Mon, 13 Apr 2026 20:08:19 +0000
-Message-ID: <509707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/ente: migrate test from minio to garage, minor fixes
+Date: Mon, 13 Apr 2026 20:08:31 +0000
+Message-ID: <509708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509707
-X-GitHub-Login: tiferrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #506669.
+- https://github.com/NixOS/nixpkgs/issues/490996
 
-The old `mas` version is causing [issues in nix-darwin](https://github.com/nix-darwin/nix-darwin/issues/1722).
+And fixes #510450
 
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -46,5 +46,5 @@ The old `mas` version is causing [issues in nix-darwin](https://github.com/nix-d
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509707
-base-commit: 81bc6bb29280ef7a735d4a598c3bb00267f82e2a
+GitHub: https://github.com/NixOS/nixpkgs/pull/509708
+base-commit: ca8c62a50e124cbc28bb118bdbd307be8186decd
