@@ -1,48 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filezilla: enable strictDeps, fix xdg-utils
-Date: Mon, 13 Apr 2026 13:38:39 +0000
-Message-ID: <509576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filezilla: enable strictDeps, fix xdg-utils
+Date: Mon, 13 Apr 2026 13:38:40 +0000
+Message-ID: <509576.patch.214e752eb0f1@nixpkgs.nixlore.dev>
+In-Reply-To: <509576@nixpkgs.nixlore.dev>
+References: <509576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509576/commits/214e752eb0f135ada16134bfc49c4ed9e02f0cce
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 xdg-utils should be on the PATH at runtime
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509576
-base-commit: b74d787d7a87a13cb786c4f576bae8b72101f262
+ pkgs/by-name/fi/filezilla/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
+index b83886dcdbab..ba6c22929f61 100644
+--- a/pkgs/by-name/fi/filezilla/package.nix
++++ b/pkgs/by-name/fi/filezilla/package.nix
+@@ -33,12 +33,14 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--disable-manualupdatecheck"
+     "--disable-autoupdatecheck"
++    "--with-wx-prefix=${wxwidgets_3_2}"
+   ];
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+     wrapGAppsHook3
++    xdg-utils
+   ];
+ 
+   buildInputs = [
+@@ -52,13 +54,19 @@ stdenv.mkDerivation {
+     pugixml
+     sqlite
+     tinyxml
+-    wxwidgets_3_2
+     gtk3
+-    xdg-utils
+   ];
+ 
++  strictDeps = true;
++
+   enableParallelBuilding = true;
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}"
++    )
++  '';
++
+   meta = {
+     homepage = "https://filezilla-project.org/";
+     description = "Graphical FTP, FTPS and SFTP client";
