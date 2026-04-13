@@ -1,31 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.bcachefs: allow kernel 7.0
-Date: Mon, 13 Apr 2026 15:14:20 +0000
-Message-ID: <509603.patch.fd1f7efde060@nixpkgs.nixlore.dev>
-In-Reply-To: <509603@nixpkgs.nixlore.dev>
-References: <509603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia-ilspy: migrate to by-name
+Date: Mon, 13 Apr 2026 15:14:38 +0000
+Message-ID: <509601.c4237493277@nixpkgs.nixlore.dev>
+In-Reply-To: <509601@nixpkgs.nixlore.dev>
+References: <509601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509603/commits/fd1f7efde060b9805af9b90ec40d6e0087f6f46f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509601#issuecomment-4237493277
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is supported starting from 1.37.
----
- pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-index 6889353cec9c..ad9e4a9c5483 100644
---- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation {
-       platforms
-       ;
- 
--    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.20");
-+    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.1");
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509601`
+Commit: [`49051a8dab88094305a66d3e30018420012f46fc`](https://github.com/NixOS/nixpkgs/commit/49051a8dab88094305a66d3e30018420012f46fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49051a8dab88094305a66d3e30018420012f46fc..pull/509601/head))
+Merge: [`dc0b181ffd60272d49346adef72614e77d7747c0`](https://github.com/NixOS/nixpkgs/commit/dc0b181ffd60272d49346adef72614e77d7747c0)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24350919548
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
