@@ -1,29 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcm: 202509 -> 202604
-Date: Mon, 13 Apr 2026 22:50:08 +0000
-Message-ID: <508614.c4240111858@nixpkgs.nixlore.dev>
-In-Reply-To: <508614@nixpkgs.nixlore.dev>
-References: <508614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: skip flaky du tests
+Date: Mon, 13 Apr 2026 22:55:00 +0000
+Message-ID: <509005.c4240129996@nixpkgs.nixlore.dev>
+In-Reply-To: <509005@nixpkgs.nixlore.dev>
+References: <509005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508614#issuecomment-4240111858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509005#issuecomment-4240129996
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roosemberth wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: roosemberth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: roosemberth is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Successfully created backport PR for `staging-25.11`:
+- #509761
