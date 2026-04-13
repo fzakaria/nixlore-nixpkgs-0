@@ -1,19 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
-Date: Mon, 13 Apr 2026 19:42:11 +0000
-Message-ID: <445289.r4101458502@nixpkgs.nixlore.dev>
-In-Reply-To: <445289@nixpkgs.nixlore.dev>
-References: <445289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcegit: 2025.34 -> 2025.38
+Date: Mon, 13 Apr 2026 23:41:11 +0000
+Message-ID: <445417.closed.1776123671@nixpkgs.nixlore.dev>
+In-Reply-To: <445417@nixpkgs.nixlore.dev>
+References: <445417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#pullrequestreview-4101458502
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445417
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs.
-
-Reviewed-by: liff <liff@users.noreply.github.com>
+Closed without merging.
