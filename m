@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zipline: 4.5.2 -> 4.5.3
-Date: Mon, 13 Apr 2026 20:00:50 +0000
-Message-ID: <509700.patch.54c3dd12b808@nixpkgs.nixlore.dev>
-In-Reply-To: <509700@nixpkgs.nixlore.dev>
-References: <509700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20260407 -> 20260413
+Date: Mon, 13 Apr 2026 20:01:56 +0000
+Message-ID: <509701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509700/commits/54c3dd12b80823ae77169204b3b940d6d9002060
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509701
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zipline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update to latest version. No changes that effect build.
 
-diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index ba7d5cd39991..943eece50309 100644
---- a/pkgs/by-name/zi/zipline/package.nix
-+++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -36,13 +36,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zipline";
--  version = "4.5.2";
-+  version = "4.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "diced";
-     repo = "zipline";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-StseTNZAmJzd+uk5FaBvDXr1wF/AahQp1GXFsZDzSz0=";
-+    hash = "sha256-uZnN+kqtCGydrqnOVkhlNiCNSz4g2qLPiYTXpdmv/Mc=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm';
-     fetcherVersion = 2;
--    hash = "sha256-d1EvqV+WiLE4mzn4Ewpi9A42xxyIPMewB6CKpSnipi8=";
-+    hash = "sha256-eoZi4JMN9PiiRRd/z/HjqSHX9ta33cL4+d1GMGxJ33U=";
-   };
- 
-   buildInputs = [
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20260407...20260413
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509701
+base-commit: 9c762805f6fd868c6a08ddcd7dc21eab58f9b9ef
