@@ -1,51 +1,40 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "FlameFlag" <github@flameflag.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stats: refactor build to data-driven Nix functions
-Date: Mon, 13 Apr 2026 14:56:49 +0000
-Message-ID: <509597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stats: 2.12.7 -> 2.12.9
+Date: Mon, 13 Apr 2026 14:56:50 +0000
+Message-ID: <509597.patch.d73308842ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <509597@nixpkgs.nixlore.dev>
+References: <509597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509597/commits/d73308842ca352e4702f324b585c1ffb698033b8
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bumped to 2.12.9
-
 Changelog: https://github.com/exelban/stats/releases/tag/v2.12.9
 Diff: https://github.com/exelban/stats/compare/v2.12.7...v2.12.9
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509597
-base-commit: 9ea4556f477f7f9eb248c2613032682affe01261
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index ab288d597aed..176466cb98ac 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stats";
+-  version = "2.12.7";
++  version = "2.12.9";
+ 
+   src = fetchFromGitHub {
+     owner = "exelban";
+     repo = "Stats";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qx4FI+MnFknIrTOPP+8wyy1wqFMWyaunmags023ay6A=";
++    hash = "sha256-Yp8B2VdOkt8hWp0jR2CActZw2Q/NWLPeTRmEGdvAyhc=";
+   };
+ 
+   nativeBuildInputs = [
