@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] juju: 3.6.11 -> 3.6.12
-Date: Mon, 13 Apr 2026 11:08:28 +0000
-Message-ID: <509521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] juju: 3.6.11 -> 3.6.12
+Date: Mon, 13 Apr 2026 11:08:29 +0000
+Message-ID: <509521.patch.c0761bb96ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <509521@nixpkgs.nixlore.dev>
+References: <509521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509521/commits/c0761bb96ea105dec861d65984f1006d00d860de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #464949.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2a9799a93e4fa64c71b44e944ec77195ee27cedc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509521
-base-commit: 7e495b747b51f95ae15e74377c5ce1fe69c1765f
+ pkgs/by-name/ju/juju/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
+index 4c2c65650dcf..e2bd9d30452f 100644
+--- a/pkgs/by-name/ju/juju/package.nix
++++ b/pkgs/by-name/ju/juju/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "juju";
+-  version = "3.6.11";
++  version = "3.6.12";
+ 
+   src = fetchFromGitHub {
+     owner = "juju";
+     repo = "juju";
+     rev = "v${version}";
+-    hash = "sha256-jeRA2HwXJt1FLQrUsE/OrpeRib5VRbNk84FTHCBeHiM=";
++    hash = "sha256-c47+BmknMWoZr5xFGkR0Y8m7aNBm26441qOAsrHhUk8=";
+   };
+ 
+-  vendorHash = "sha256-pa6NOoC4OakJdKB2cWtQVoEt2UX/xv8mDOHmlDSk8Z8=";
++  vendorHash = "sha256-v460n6UnaXrimyYCmSgVmWlvkhRn6mYBm1KbH4fMxqM=";
+ 
+   subPackages = [
+     "cmd/juju"
