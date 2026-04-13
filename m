@@ -1,24 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
-Date: Mon, 13 Apr 2026 13:51:05 +0000
-Message-ID: <505244.rc3073434803@nixpkgs.nixlore.dev>
-In-Reply-To: <505244.patch.e7912e767871@nixpkgs.nixlore.dev>
-References: <505244@nixpkgs.nixlore.dev> <505244.patch.e7912e767871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okapi-ed: init at 0.4.1
+Date: Mon, 13 Apr 2026 13:54:31 +0000
+Message-ID: <505206.rc3073456370@nixpkgs.nixlore.dev>
+In-Reply-To: <505206.patch.24db1431ef2d@nixpkgs.nixlore.dev>
+References: <505206@nixpkgs.nixlore.dev> <505206.patch.24db1431ef2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#discussion_r3073434803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505206#discussion_r3073456370
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
-> @@ -18,8 +18,7 @@ let
->      ++ lib.optionals (gimp.majorVersion == "2.0") [
->        ''--prefix GTK_PATH : "${gnome-themes-extra}/lib/gtk-2.0"''
->      ];
-> -  exeVersion =
-> -    if gimp.majorVersion == "2.0" then lib.versions.majorMinor gimp.version else gimp.majorVersion;
-> +  exeVersion = lib.versions.majorMinor gimp.version;
+> diff --git a/pkgs/by-name/ok/okapi-ed/package.nix b/pkgs/by-name/ok/okapi-ed/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-Xnckb3CMB8lE1oaEbmy8etRGJB5BuSoHts0phXm48uM";
+> +  };
+> +in
+> +rustPlatform.buildRustPackage {
+> +  pname = "okapi";
+> +
+> +  inherit src version;
 
-We still have the 2.0 version for darwin around
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "okapi";
+  version = "0.4.1";
+
+  src = fetchFromGitHub {
+    owner = "nk9";
+    repo = "okapi";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Xnckb3CMB8lE1oaEbmy8etRGJB5BuSoHts0phXm48uM";
+  };
+```
