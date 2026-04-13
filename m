@@ -1,37 +1,48 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ghdl: 5.1.1 -> 6.0.0, fix gcc build, various fixes
-Date: Mon, 13 Apr 2026 02:33:43 +0000
-Message-ID: <509436.c4233404290@nixpkgs.nixlore.dev>
-In-Reply-To: <509436@nixpkgs.nixlore.dev>
-References: <509436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] offlineimap: 8.0.1 -> 8.0.2
+Date: Mon, 13 Apr 2026 02:39:00 +0000
+Message-ID: <509441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509436#issuecomment-4233404290
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509441
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Changelog](https://github.com/OfflineIMAP/offlineimap3/releases/tag/v8.0.2). Since https://github.com/NixOS/nixpkgs/pull/484822 the PRs have been merged and https://github.com/OfflineIMAP/offlineimap3/commit/461ea973f651a7c8b3ba9409a3852cf6bcd601ce fixes the duplicate bin issue (https://github.com/OfflineIMAP/offlineimap3/pull/225).
 
-Command: `nixpkgs-review pr 509436`
-Commit: `ce608c8d4fc8fde03b192500d31613c191b6e4fc`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- ghdl (ghdl-mcode)
-- ghdl-gcc
-- ghdl-llvm
-- nixpkgs-manual
-- python313Packages.cocotb
-- python313Packages.cocotb.dist
-- python313Packages.myhdl
-- python313Packages.myhdl.dist
-- python314Packages.myhdl
-- python314Packages.myhdl.dist
-- yosys-ghdl
+GitHub: https://github.com/NixOS/nixpkgs/pull/509441
+base-commit: f1c02fa0bb175026bcd4f703ac786b69fad8cef7
