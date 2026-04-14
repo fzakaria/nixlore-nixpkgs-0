@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Johanl001" <Johanl001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker: 2.15.2 -> 2.16.0
-Date: Tue, 14 Apr 2026 10:53:48 +0000
-Message-ID: <509816.merged.1776164028@nixpkgs.nixlore.dev>
-In-Reply-To: <509816@nixpkgs.nixlore.dev>
-References: <509816@nixpkgs.nixlore.dev>
+Subject: Re: prefetch-npm-deps: `npmDeps` variable unset with `__structuredAttrs` set to false
+Date: Tue, 14 Apr 2026 10:54:56 +0000
+Message-ID: <509881.c4243321880@nixpkgs.nixlore.dev>
+In-Reply-To: <509881@nixpkgs.nixlore.dev>
+References: <509881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509881#issuecomment-4243321880
+X-GitHub-Login: Johanl001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09c6c5a949e11b75f16e97b78a4aec0a8c49ae5d.
+hey! I want to work on this issue
