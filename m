@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dtfabric: 20251118 -> 20260411
-Date: Tue, 14 Apr 2026 07:26:52 +0000
-Message-ID: <509788.merged.1776151612@nixpkgs.nixlore.dev>
-In-Reply-To: <509788@nixpkgs.nixlore.dev>
-References: <509788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xfr: init at 0.9.6
+Date: Tue, 14 Apr 2026 07:27:00 +0000
+Message-ID: <509829.r4104101444@nixpkgs.nixlore.dev>
+In-Reply-To: <509829@nixpkgs.nixlore.dev>
+References: <509829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509829#pullrequestreview-4104101444
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10fa5fe84042335b5555037aa2774d369f7032f0.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
