@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nomadium" <nomadium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jemalloc,clightning,objfw,ulogd: remove unnecessary `autogen` dependency
-Date: Tue, 14 Apr 2026 00:11:30 +0000
-Message-ID: <501519.c4240411800@nixpkgs.nixlore.dev>
-In-Reply-To: <501519@nixpkgs.nixlore.dev>
-References: <501519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: 3.3.0 -> 3.4.0
+Date: Tue, 14 Apr 2026 20:59:29 +0000
+Message-ID: <501432.c4247113647@nixpkgs.nixlore.dev>
+In-Reply-To: <501432@nixpkgs.nixlore.dev>
+References: <501432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501519#issuecomment-4240411800
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501432#issuecomment-4247113647
+X-GitHub-Login: nomadium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jemalloc is also done in the 5.3.1 update in #509774
+@nicknovitski Hi! Just wanted to check whether you’re the right reviewer for this PR.
