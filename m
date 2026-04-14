@@ -1,41 +1,105 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twilio: 9.10.4 -> 9.10.5
-Date: Tue, 14 Apr 2026 22:25:52 +0000
-Message-ID: <510114.patch.d408d5bb1129@nixpkgs.nixlore.dev>
-In-Reply-To: <510114@nixpkgs.nixlore.dev>
-References: <510114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchcodec: 0.11.0 -> 0.11.1
+Date: Tue, 14 Apr 2026 22:26:34 +0000
+Message-ID: <510060.c4247571801@nixpkgs.nixlore.dev>
+In-Reply-To: <510060@nixpkgs.nixlore.dev>
+References: <510060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510114/commits/d408d5bb1129d3a3eb3c1c5c03d0781b080d05f1
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510060#issuecomment-4247571801
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twilio/twilio-python/blob/9.10.5/CHANGES.md
-Diff: https://github.com/twilio/twilio-python/compare/9.10.4...9.10.5
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index b9f8fe15250a..3a1ab16d7216 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "twilio";
--  version = "9.10.4";
-+  version = "9.10.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "twilio";
-     repo = "twilio-python";
-     tag = finalAttrs.version;
--    hash = "sha256-g3GcKHsLcSBJPhpEVi9ue8rSrxD65GID9F40ndH2ho0=";
-+    hash = "sha256-WLgx8kAHfLf7BHhu4A7b4gI3pB7WODb/CPV1qw7oNXM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510060`
+Commit: `9a2b538eb977956e55666567691371439af5a25d`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+
+  :white_check_mark: 44 packages built:
+
+- python313Packages.encodec
+- python313Packages.encodec.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.speechbrain
+- python313Packages.speechbrain.dist
+- python313Packages.torch-audiomentations
+- python313Packages.torch-audiomentations.dist
+- python313Packages.torch-pitch-shift
+- python313Packages.torch-pitch-shift.dist
+- python313Packages.torchaudio
+- python313Packages.torchaudio.dist
+- python313Packages.torchcodec
+- python313Packages.torchcodec.dist
+- python313Packages.torchcrepe
+- python313Packages.torchcrepe.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.encodec
+- python314Packages.encodec.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.speechbrain
+- python314Packages.speechbrain.dist
+- python314Packages.torch-audiomentations
+- python314Packages.torch-audiomentations.dist
+- python314Packages.torch-pitch-shift
+- python314Packages.torch-pitch-shift.dist
+- python314Packages.torchaudio
+- python314Packages.torchaudio.dist
+- python314Packages.torchcodec
+- python314Packages.torchcodec.dist
+- python314Packages.torchcrepe
+- python314Packages.torchcrepe.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+vllm
+<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
+    super().run_command(command)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
+    cmd_obj.run()
+    ~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 370, in run
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
+    _build_ext.run(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
+    self.build_extensions()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
+  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=64&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
