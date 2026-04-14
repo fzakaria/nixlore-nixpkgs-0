@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wsjtx: 2.7.0 -> 3.0.0
-Date: Tue, 14 Apr 2026 22:09:38 +0000
-Message-ID: <507145.r4109502024@nixpkgs.nixlore.dev>
-In-Reply-To: <507145@nixpkgs.nixlore.dev>
-References: <507145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.afdko: remove ~65 MB of unnecessary tests, cache and source code
+Date: Tue, 14 Apr 2026 22:19:08 +0000
+Message-ID: <507473.c4247541486@nixpkgs.nixlore.dev>
+In-Reply-To: <507473@nixpkgs.nixlore.dev>
+References: <507473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507145#pullrequestreview-4109502024
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507473#issuecomment-4247541486
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+I'm attempting the upgrade to 5.0.0 in https://github.com/NixOS/nixpkgs/pull/510112 but I'm hitting some roadblocks.
