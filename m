@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 9.2.1 -> 9.2.3
-Date: Tue, 14 Apr 2026 22:54:22 +0000
-Message-ID: <510100.merged.1776207262@nixpkgs.nixlore.dev>
-In-Reply-To: <510100@nixpkgs.nixlore.dev>
-References: <510100@nixpkgs.nixlore.dev>
+Subject: Re: mpv/ffmpeg: `mpv` fails in checkInstall due to signature issue, fixed by `ffmpeg` overlay
+Date: Tue, 14 Apr 2026 22:55:36 +0000
+Message-ID: <510121.c4247740578@nixpkgs.nixlore.dev>
+In-Reply-To: <510121@nixpkgs.nixlore.dev>
+References: <510121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510100
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510121#issuecomment-4247740578
+X-GitHub-Login: tennysontbardwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bec1e4ef279c005a17025f83be639b027f9cc3ff.
+FYI: This investigation was helped by ai. The overlay of ffmpeg is entirely vib coded. The write up, including all commands/logs posted, are mine.
