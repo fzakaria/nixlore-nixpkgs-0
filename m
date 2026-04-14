@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] balena-cli: 24.0.4 -> 24.1.3
-Date: Tue, 14 Apr 2026 18:43:43 +0000
-Message-ID: <510058.patch.944cba20fc0a@nixpkgs.nixlore.dev>
-In-Reply-To: <510058@nixpkgs.nixlore.dev>
-References: <510058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: migrate to pytest-cov-stub
+Date: Tue, 14 Apr 2026 18:46:12 +0000
+Message-ID: <510057.c4246326027@nixpkgs.nixlore.dev>
+In-Reply-To: <510057@nixpkgs.nixlore.dev>
+References: <510057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510058/commits/944cba20fc0a16d8a03152a721ca971343c3d248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057#issuecomment-4246326027
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/balena-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/balena-cli/package.nix b/pkgs/by-name/ba/balena-cli/package.nix
-index ca62ff1acd54..20ccf82b3bdd 100644
---- a/pkgs/by-name/ba/balena-cli/package.nix
-+++ b/pkgs/by-name/ba/balena-cli/package.nix
-@@ -21,16 +21,16 @@ let
- in
- buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "24.0.4";
-+  version = "24.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-LJGsAkFL5mjN80dxOSi4V5cutKL8/ErBM8ADE/+UOQQ=";
-+    hash = "sha256-omx6nGHoo0yfmSTe4ikVQZ4zWU0drDzuM3gEKZo4G+k=";
-   };
- 
--  npmDepsHash = "sha256-GRGioh51P25W4ISj5plY+zO5CCEiTL97W+gKFAvlxUs=";
-+  npmDepsHash = "sha256-sCQgzXUuJtM5CfHb2czvdn7ZoyME3dWz96wmvJopsCk=";
- 
-   makeCacheWritable = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510057`
+Commit: `f0f6a526c232b62c28feb727344d9c91c18a8030`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- python313Packages.bugsnag
+- python313Packages.bugsnag.dist
+- python313Packages.dj-static
+- python313Packages.dj-static.dist
+- python313Packages.openevsewifi
+- python313Packages.openevsewifi.dist
+- python313Packages.pyairtable
+- python313Packages.pyairtable.dist
+- python313Packages.returns
+- python313Packages.returns.dist
+- python313Packages.static3
+- python313Packages.static3.dist
+- python314Packages.bugsnag
+- python314Packages.bugsnag.dist
+- python314Packages.dj-static
+- python314Packages.dj-static.dist
+- python314Packages.openevsewifi
+- python314Packages.openevsewifi.dist
+- python314Packages.pyairtable
+- python314Packages.pyairtable.dist
+- python314Packages.returns
+- python314Packages.returns.dist
+- python314Packages.static3
+- python314Packages.static3.dist
+- yutto
+- yutto.dist
