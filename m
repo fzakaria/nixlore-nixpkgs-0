@@ -1,34 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GIMP PSP File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability
-Date: Tue, 14 Apr 2026 11:24:14 +0000
-Message-ID: <509913@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?LibreNMS_versions_before_26.3.0_are_affected_by_an_authenticate?= =?utf-8?q?d_remote_=E2=80=A6?=
+Date: Tue, 14 Apr 2026 11:24:17 +0000
+Message-ID: <509914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509914
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-4153](https://nvd.nist.gov/vuln/detail/CVE-2026-4153)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1092)
-- affected package maintainers: cc @jtojnar
+- [CVE-2026-6204](https://nvd.nist.gov/vuln/detail/CVE-2026-6204)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1093)
+- affected package maintainers: cc @yuyuyureka, @n0emis, @johannwagner, @NetaliDev
 
 ## Description
 
-GIMP PSP File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GIMP. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
-
-The specific flaw exists within the parsing of PSP files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28874.
+LibreNMS versions before 26.3.0 are affected by an authenticated remote code execution vulnerability by abusing the Binary Locations config and the Netcommand feature. Successful exploitation requires administrative privileges. Exploitation could result in compromise of the underlying web server.
 
 ## References
 
-- [ZDI-26-220](https://www.zerodayinitiative.com/advisories/ZDI-26-220/) (`x_research-advisory`)
-- [vendor-provided URL](https://gitlab.gnome.org/GNOME/gimp/-/commit/98cb1371fd4e22cca75017ea3252dc32fc218712) (`vendor-advisory`)
+- https://github.com/librenms/librenms/security/advisories/GHSA-pr3g-phhr-h8fh (`vendor-advisory`)
+- https://projectblack.io/blog/librenms-authenticated-rce-and-xss/#binary-path-rce-poc (`exploit`)
 
 Affected packages
-- `gimp` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
-- `gimp2` (2.10.38@nixos-25.11, 2.10.38@nixos-unstable)
-- `gimp3` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
+- `librenms` (25.10.0@nixos-25.11, 26.2.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509913
+GitHub: https://github.com/NixOS/nixpkgs/issues/509914
