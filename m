@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayle: init at 0.2.1
-Date: Tue, 14 Apr 2026 17:04:16 +0000
-Message-ID: <503416.rc3081156317@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 17:36:25 +0000
+Message-ID: <503416.rc3081320238@nixpkgs.nixlore.dev>
 In-Reply-To: <503416.rc3081111103@nixpkgs.nixlore.dev>
 References: <503416@nixpkgs.nixlore.dev> <503416.rc3081111103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#discussion_r3081156317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#discussion_r3081320238
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
 > +      # bash
 
-LSP issue? Works for me.
-
-You could try running nixfmt.
+Pushed an update.
