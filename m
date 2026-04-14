@@ -1,29 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.29 -> 0.0.30
-Date: Tue, 14 Apr 2026 18:04:35 +0000
-Message-ID: <509994.c4246090534@nixpkgs.nixlore.dev>
-In-Reply-To: <509994@nixpkgs.nixlore.dev>
-References: <509994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] container: 0.9.0 -> 0.10.0
+Date: Tue, 14 Apr 2026 18:05:06 +0000
+Message-ID: <510044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509994#issuecomment-4246090534
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510044
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bengsparks wants to merge this PR.
+## Description
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bengsparks is a maintainer of all touched packages.
+  Update [apple/container](https://github.com/apple/container) from 0.9.0 to 0.10.0.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+  Fix URL template: starting with 0.10.0, Apple changed the release asset naming
+  from `container-installer-signed.pkg` to
+  `container-${version}-installer-signed.pkg`. The old unversioned URL 404s for
+  0.10.0+.
+
+  [Changelog](https://github.com/apple/container/releases/tag/0.10.0)
+
+  ## Things done
+
+  - Built on platform:
+    - [x] aarch64-darwin
+  - Tested, as applicable:
+    - [ ] NixOS tests in `nixos/tests`
+    - [x] Package tests at `passthru.tests`
+    - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality
+  - [ ] Ran `nixpkgs-review` on this PR
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`
+  - Nixpkgs Release Notes
+    - [ ] Package update: when the change is major or breaking
+  - NixOS Release Notes
+    - [ ] Module addition: when adding a new NixOS module
+    - [ ] Module update: when the change is significant
+  - [x] Fits
+  [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md),
+  `pkgs/README.md`, `maintainers/README.md` and other READMEs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510044
+base-commit: e69c67bf09aed9a07fa5d3f00f54ec026008a5f9
