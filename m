@@ -1,55 +1,31 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.exllamav3: 0.0.26 -> 0.0.38
-Date: Tue, 14 Apr 2026 15:31:20 +0000
-Message-ID: <510004.patch.ac3f75b1bb68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.exllamav2: fix build after g++ bump
+Date: Tue, 14 Apr 2026 15:31:21 +0000
+Message-ID: <510004.patch.ecd566a91fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <510004@nixpkgs.nixlore.dev>
 References: <510004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510004/commits/ac3f75b1bb68b9320680ae512243eb96aa4ba028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510004/commits/ecd566a91fe9349846bdd6edf611a87e47eb1b20
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/exllamav3/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/exllamav2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index d7f2b13eb33f..c734222c2421 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -21,20 +21,21 @@
-   tokenizers,
+diff --git a/pkgs/development/python-modules/exllamav2/default.nix b/pkgs/development/python-modules/exllamav2/default.nix
+index 9c14dfb1cbaf..2014fb621c26 100644
+--- a/pkgs/development/python-modules/exllamav2/default.nix
++++ b/pkgs/development/python-modules/exllamav2/default.nix
+@@ -25,7 +25,7 @@
    torch,
-   typing-extensions,
-+  xformers,
+   websockets,
  }:
- let
-   newerThanTuring = lib.filter (version: lib.versionOlder "7.9" version) torch.cudaCapabilities;
- in
 -buildPythonPackage (finalAttrs: {
 +buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "exllamav3";
--  version = "0.0.25";
-+  version = "0.0.38";
+   pname = "exllamav2";
+   version = "0.3.2";
    pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "turboderp-org";
-     repo = "exllamav3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CltM0bQ3mvQwUYulsVByS7mcIIy6O/P1+nq4h5UAO6E=";
-+    hash = "sha256-WlHIbnQX1Jd7y5yQzlqXVgBLQ92rnDSWy4z9bEm3WLA=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -71,6 +72,7 @@ buildPythonPackage (finalAttrs: {
-     tokenizers
-     torch
-     typing-extensions
-+    xformers
-   ];
- 
-   env = lib.optionalAttrs torch.cudaSupport {
