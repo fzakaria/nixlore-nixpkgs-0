@@ -1,60 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uncalled-for: init at 0.3.1
-Date: Tue, 14 Apr 2026 18:58:33 +0000
-Message-ID: <509506.c4246394834@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 18:58:47 +0000
+Message-ID: <509506.r4108418755@nixpkgs.nixlore.dev>
 In-Reply-To: <509506@nixpkgs.nixlore.dev>
 References: <509506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509506#issuecomment-4246394834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509506#pullrequestreview-4108418755
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 509506`
-Commit: `78066a5713003ba86b6a5f7ec72bc2cf6c19b646`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.uncalled-for
-- python313Packages.uncalled-for.dist
-- python314Packages.uncalled-for
-- python314Packages.uncalled-for.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.uncalled-for
-- python313Packages.uncalled-for.dist
-- python314Packages.uncalled-for
-- python314Packages.uncalled-for.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.uncalled-for
-- python313Packages.uncalled-for.dist
-- python314Packages.uncalled-for
-- python314Packages.uncalled-for.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.uncalled-for
-- python313Packages.uncalled-for.dist
-- python314Packages.uncalled-for
-- python314Packages.uncalled-for.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
