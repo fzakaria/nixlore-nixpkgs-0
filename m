@@ -1,61 +1,71 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.swh-core: cleanup, skip failing tests on python>=3.14
-Date: Tue, 14 Apr 2026 21:03:50 +0000
-Message-ID: <510097.patch.98847c8e089e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.netbox-qrcode: cleanup, skip failing tests on python<=3.14
+Date: Tue, 14 Apr 2026 21:03:51 +0000
+Message-ID: <510097.patch.4658cd67e31f@nixpkgs.nixlore.dev>
 In-Reply-To: <510097@nixpkgs.nixlore.dev>
 References: <510097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/98847c8e089e7e58290444b45bfc550e6da8a139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/4658cd67e31f996a13493f0d39520dc1c9df7259
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-core/default.nix        | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../python-modules/netbox-qrcode/default.nix  | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
-index 4752ec338fcd..8f0e90a34136 100644
---- a/pkgs/development/python-modules/swh-core/default.nix
-+++ b/pkgs/development/python-modules/swh-core/default.nix
-@@ -3,6 +3,13 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
+index f42b7cd7c69c..f213ebf55fee 100644
+--- a/pkgs/development/python-modules/netbox-qrcode/default.nix
++++ b/pkgs/development/python-modules/netbox-qrcode/default.nix
+@@ -1,16 +1,22 @@
+ {
+   lib,
    buildPythonPackage,
-   fetchFromGitLab,
-+  pythonAtLeast,
+-  django,
+   fetchFromGitHub,
+-  netaddr,
+-  netbox,
 +
 +  # build-system
 +  setuptools,
-+  setuptools-scm,
 +
 +  # dependencies
-   backports-entry-points-selectable,
-   click,
-   deprecated,
-@@ -11,8 +18,8 @@
-   requests,
-   sentry-sdk,
-   tenacity,
+   pillow,
+   qrcode,
 -  setuptools,
--  setuptools-scm,
 +
-+  # tests
-   aiohttp-utils,
-   flask,
-   hypothesis,
-@@ -114,6 +121,13 @@ buildPythonPackage (finalAttrs: {
-     pkgs.zstd
-   ];
++  # nativeCheckInputs
++  django,
++  netaddr,
++  netbox,
+ }:
  
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
-+    # shutil.RegistryError: .tar.zst is already registered for "zstdtar"
-+    "swh/core/tests/test_cli_nar.py"
-+    "swh/core/tests/test_nar.py"
-+    "swh/core/tests/test_tarball.py"
-+  ];
-+
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # FileExistsError: [Errno 17] File exists:
-     "test_uncompress_upper_archive_extension"
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "netbox-qrcode";
+   version = "0.0.20";
+   pyproject = true;
+@@ -18,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "netbox-community";
+     repo = "netbox-qrcode";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7dPMpuJ2nuj9rRmVrfthD+xrEHoUaLFqDJWC6cGGCwY=";
+   };
+ 
+@@ -44,9 +50,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Netbox plugin for generate QR codes for objects: Rack, Device, Cable";
+     homepage = "https://github.com/netbox-community/netbox-qrcode";
+-    changelog = "https://github.com/netbox-community/netbox-qrcode/releases/tag/${src.tag}";
++    changelog = "https://github.com/netbox-community/netbox-qrcode/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ felbinger ];
+   };
+-}
++})
