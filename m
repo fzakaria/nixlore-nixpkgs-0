@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: 1.1.2 -> 1.1.3
-Date: Tue, 14 Apr 2026 18:43:57 +0000
-Message-ID: <509896.merged.1776192237@nixpkgs.nixlore.dev>
-In-Reply-To: <509896@nixpkgs.nixlore.dev>
-References: <509896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 26.3.0-0 -> 26.3.1-0
+Date: Tue, 14 Apr 2026 18:44:05 +0000
+Message-ID: <510053.r4108339000@nixpkgs.nixlore.dev>
+In-Reply-To: <510053@nixpkgs.nixlore.dev>
+References: <510053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509896
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510053#pullrequestreview-4108339000
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d34c5b42c1ec2a4f3ceb582ddff91a53b542092.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
