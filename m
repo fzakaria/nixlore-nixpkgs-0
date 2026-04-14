@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604131 -> 0.1.202604141
-Date: Tue, 14 Apr 2026 07:17:38 +0000
-Message-ID: <509833.c4241963683@nixpkgs.nixlore.dev>
-In-Reply-To: <509833@nixpkgs.nixlore.dev>
-References: <509833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: reenable darwin build
+Date: Tue, 14 Apr 2026 07:18:17 +0000
+Message-ID: <509838.c4241967375@nixpkgs.nixlore.dev>
+In-Reply-To: <509838@nixpkgs.nixlore.dev>
+References: <509838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509833#issuecomment-4241963683
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509838#issuecomment-4241967375
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 509833`
-Commit: `09062456773fc944e299ed2f310207d68686dd5a`
+Command: `nixpkgs-review pr 509838`
+Commit: `487107c07612b502a159ba900a051c3ec0a4a24f`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- blender
+- nixpkgs-manual
+
+https://github.com/user-attachments/assets/64ccd601-661e-4ca8-aac7-66bec705d461
