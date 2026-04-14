@@ -1,29 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
-Date: Tue, 14 Apr 2026 14:46:04 +0000
-Message-ID: <509836.rc3080319059@nixpkgs.nixlore.dev>
-In-Reply-To: <509836.rc3080274801@nixpkgs.nixlore.dev>
-References: <509836@nixpkgs.nixlore.dev> <509836.rc3080274801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.25.2 -> 1.26.0
+Date: Tue, 14 Apr 2026 14:46:05 +0000
+Message-ID: <509985.c4244814495@nixpkgs.nixlore.dev>
+In-Reply-To: <509985@nixpkgs.nixlore.dev>
+References: <509985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#discussion_r3080319059
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509985#issuecomment-4244814495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -10,15 +10,13 @@
-> [...]
-> -  szipSupport ? false,
-> -  szip,
-> +  szipSupport ? true,
-> +  libaec,
->    mpiSupport ? false,
->    mpi,
-> -  enableShared ? !stdenv.hostPlatform.isStatic,
-> -  enableStatic ? stdenv.hostPlatform.isStatic,
+@tembleking wants to merge this PR.
 
-> As I said, I am not sure why this construction exists. However, there are some fringe scenarios where this might be needed (scientific software is unfortunately full of fringe scenarios). In general, I have tried not to change too much on HDF5 since countless packages depend on it unless I am very sure it does not break anything. I suggest we keep it here, since the idea is anyway to replace it with v2.1 at some point in the not too far future.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tembleking is a maintainer of all touched packages.
 
-OK I won't insist on this one.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
