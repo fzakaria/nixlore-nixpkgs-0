@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nexusrpc: 1.3.0 -> 1.4.0
-Date: Tue, 14 Apr 2026 10:29:51 +0000
-Message-ID: <495719.closed.1776162591@nixpkgs.nixlore.dev>
-In-Reply-To: <495719@nixpkgs.nixlore.dev>
-References: <495719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.4.31 -> 0.5.0, add update script
+Date: Tue, 14 Apr 2026 13:56:22 +0000
+Message-ID: <495854.r4106474748@nixpkgs.nixlore.dev>
+In-Reply-To: <495854@nixpkgs.nixlore.dev>
+References: <495854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495719
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495854#pullrequestreview-4106474748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
