@@ -1,20 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
-Date: Tue, 14 Apr 2026 21:52:20 +0000
-Message-ID: <510065.r4109430960@nixpkgs.nixlore.dev>
-In-Reply-To: <510065@nixpkgs.nixlore.dev>
-References: <510065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xwayland: 24.1.9 -> 24.1.10
+Date: Tue, 14 Apr 2026 21:53:33 +0000
+Message-ID: <510106.merged.1776203613@nixpkgs.nixlore.dev>
+In-Reply-To: <510106@nixpkgs.nixlore.dev>
+References: <510106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065#pullrequestreview-4109430960
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510106
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ✅ minicom
-- ❌ openssl (build fails)
-- ❌ linux (eval fails)
-- ✅ libselinux
-- ✅ mingetty
-- ✅ zsh
+Merged into release-25.11 as ff4141059a459a59de5916c0282ceb28541b8a3f.
