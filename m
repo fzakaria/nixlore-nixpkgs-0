@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asmrepl: migrate to by-name and fix racc, upgrade
-Date: Mon, 13 Apr 2026 21:46:43 +0000
-Message-ID: <464594.merged.1776116803@nixpkgs.nixlore.dev>
-In-Reply-To: <464594@nixpkgs.nixlore.dev>
-References: <464594@nixpkgs.nixlore.dev>
+Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
+Date: Tue, 14 Apr 2026 04:32:11 +0000
+Message-ID: <464575.c4241314139@nixpkgs.nixlore.dev>
+In-Reply-To: <464575@nixpkgs.nixlore.dev>
+References: <464575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464594
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-4241314139
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d5a2a074ca9f4e3320c9ffd55e3708597ff1f4e.
+@corngood If you're happy to carry that patch, until upstream merges https://github.com/dotnet/sdk/pull/52665, then that's totally fine with me 😄 I honestly just wasn't sure you'd want to carry such a large out-of-tree patch.
