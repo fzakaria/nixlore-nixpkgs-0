@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-pre-push: 0.3.5 -> 0.4.0
-Date: Tue, 14 Apr 2026 20:42:17 +0000
-Message-ID: <510091.patch.0786fe56dca5@nixpkgs.nixlore.dev>
-In-Reply-To: <510091@nixpkgs.nixlore.dev>
-References: <510091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 24.1.9 -> 24.1.10
+Date: Tue, 14 Apr 2026 20:42:19 +0000
+Message-ID: <510083.merged.1776199339@nixpkgs.nixlore.dev>
+In-Reply-To: <510083@nixpkgs.nixlore.dev>
+References: <510083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510091/commits/0786fe56dca56bd1670fd82288404f4041fb9026
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510083
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-pre-push/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index 06f70563b978..1ff5b8512f3a 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "jj-pre-push";
--  version = "0.3.5";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "acarapetis";
-     repo = "jj-pre-push";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T9IKPFGswwrszGkBCIz8et2vTgRpQ2l6ta2UfojGj7A=";
-+    hash = "sha256-LULCTpsxTflqWm5ZVFHbnTI/2+4xI9MX4kbAtYzBIAI=";
-   };
- 
-   postPatch = ''
+Merged into master as d7a9e6d344335b2980738d519f71da15a69fd629.
