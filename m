@@ -1,19 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.7.3 -> 2.9.2
-Date: Tue, 14 Apr 2026 20:51:35 +0000
-Message-ID: <508679.c4247067548@nixpkgs.nixlore.dev>
-In-Reply-To: <508679@nixpkgs.nixlore.dev>
-References: <508679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drift: 0.11.0 -> 1.0.1
+Date: Tue, 14 Apr 2026 21:06:56 +0000
+Message-ID: <509045.c4247155356@nixpkgs.nixlore.dev>
+In-Reply-To: <509045@nixpkgs.nixlore.dev>
+References: <509045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508679#issuecomment-4247067548
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509045#issuecomment-4247155356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A nice development is that `textual-speedups` finally got a license: [willmcgugan/textual-speedups@5f01ad0](https://github.com/willmcgugan/textual-speedups/commit/5f01ad052564ca1ac14ecf33a69c6d39be17a8af)
-> But no release with that license has been made, yet. I assume we cannot set a license in nixpkgs until the release artifact itself contains the license file?
-> See [willmcgugan/textual-speedups#2](https://github.com/willmcgugan/textual-speedups/issues/2).
+@yzhou216 wants to merge this PR.
 
-Yes, I've seen it (I opened the issue). Let's wait for the next release.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
