@@ -1,15 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-reader: 1.2.0 -> 1.2.1
-Date: Tue, 14 Apr 2026 10:13:21 +0000
-Message-ID: <509793.c4243092169@nixpkgs.nixlore.dev>
-In-Reply-To: <509793@nixpkgs.nixlore.dev>
-References: <509793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.6.0 -> 8.6.1
+Date: Tue, 14 Apr 2026 10:14:30 +0000
+Message-ID: <509840.r4105117113@nixpkgs.nixlore.dev>
+In-Reply-To: <509840@nixpkgs.nixlore.dev>
+References: <509840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509793#issuecomment-4243092169
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509840#pullrequestreview-4105117113
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+diff: https://github.com/signalapp/Signal-Desktop/compare/v8.6.0...v8.6.1
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
