@@ -1,17 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plasma6-mobile: add module
-Date: Tue, 14 Apr 2026 21:57:32 +0000
-Message-ID: <510025.c4247450563@nixpkgs.nixlore.dev>
-In-Reply-To: <510025@nixpkgs.nixlore.dev>
-References: <510025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-tuwunel: 1.5.1 -> 1.6.0
+Date: Tue, 14 Apr 2026 22:00:50 +0000
+Message-ID: <510007.r4109468430@nixpkgs.nixlore.dev>
+In-Reply-To: <510007@nixpkgs.nixlore.dev>
+References: <510007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510025#issuecomment-4247450563
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510007#pullrequestreview-4109468430
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/NixOS/nixpkgs/pull/459790
+Approved.
 
-There's some stuff I like in there, and some stuff I like in here. I'll try to organize my thoughts a bit, but not tonight.
+Changes look good.  I built and deployed this on arm64 linux and it seems to work fine.
+
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>
