@@ -1,45 +1,35 @@
-From: "OddMagnet" <michael@bruenen.cloud>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tmux-fzf: unstable-2023-10-24 -> unstable-2025-09-24
-Date: Tue, 14 Apr 2026 14:11:09 +0000
-Message-ID: <509983.patch.9192e4bce1c0@nixpkgs.nixlore.dev>
-In-Reply-To: <509983@nixpkgs.nixlore.dev>
-References: <509983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meshmc: init at 7.0.1
+Date: Tue, 14 Apr 2026 14:11:48 +0000
+Message-ID: <509620.c4244556273@nixpkgs.nixlore.dev>
+In-Reply-To: <509620@nixpkgs.nixlore.dev>
+References: <509620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509983/commits/9192e4bce1c0179ec9854eac8c932551cc758d8b
-X-GitHub-Login: OddMagnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509620#issuecomment-4244556273
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update tmux-fzf to latest upstream.
+Every one of your PRs has had feedback from many community members explaining why your project is not suitable for packaging in Nixpkgs, which you have been repeatedly unwilling to accept even after your counterarguments are responded to. All four of your previous PRs for this package have ended up closed and locked, including [by the moderation team](https://github.com/NixOS/nixpkgs/pull/469082#event-21604715007), after which you still [opened another within days](https://github.com/NixOS/nixpkgs/pull/472712) to circumvent the lock and continue being combative.
 
-Notable changes include:
-- Bundled fzf-tmux script updated with --no-tmux flag (compatibility with fzf 0.53.0+ --tmux option)
-- Fix for previewing windows and panes (sainnhe/tmux-fzf#95, sainnhe/tmux-fzf#99)
+This has now been going on for over 4 months, and it’s not acceptable; even if your project was to meet our requirements, your behaviour as a prospective contributor and maintainer do not. Nixpkgs is not a platform to aggressively advertise your project and your behaviour is completely at odds with our [Code of Conduct](https://github.com/NixOS/.github/blob/f4f268fd04262ccc3fbbe3561364b930acbd621d/CODE_OF_CONDUCT.md):
 
-Full changelog: sainnhe/tmux-fzf@d62b686...05af76d
----
- pkgs/misc/tmux-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Examples of behavior that contributes to creating a positive environment include:
+>
+> * […]
+> * Being respectful of differing viewpoints and experiences
+> * Gracefully accepting constructive criticism
+> * Focusing on what is best for the community
+> * Showing empathy towards other community members
+> * Being considerate of other people's time and energy, and leaving space for others to be heard
+>
+> […]
+>
+> Examples of unacceptable behavior by participants include:
+>
+> * […]
+> * Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index b1f63011bbfe..4cf43164956b 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -925,12 +925,12 @@ in
-   tmux-fzf = mkTmuxPlugin {
-     pluginName = "tmux-fzf";
-     rtpFilePath = "main.tmux";
--    version = "unstable-2023-10-24";
-+    version = "unstable-2025-09-24";
-     src = fetchFromGitHub {
-       owner = "sainnhe";
-       repo = "tmux-fzf";
--      rev = "d62b6865c0e7c956ad1f0396823a6f34cf7452a7";
--      hash = "sha256-hVkSQYvBXrkXbKc98V9hwwvFp6z7/mX1K4N3N9j4NN4=";
-+      rev = "05af76daa2487575b93a4f604693b00969f19c2f";
-+      hash = "sha256-ay7z0MkeDCpxdwNTKFrkxi/hUE7a5K7P7oFhfn94aLA=";
-     };
-     postInstall = ''
-       find $target -type f -print0 | xargs -0 sed -i -e 's|fzf |${pkgs.fzf}/bin/fzf |g'
+I am closing and locking this PR, and request @NixOS/moderation consider taking stronger action here as it is clear that your intent is to continue disrupting the project regardless of how many times this is explained to you.
