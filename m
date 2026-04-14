@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame: 0-unstable-2026-04-06 -> 0-unstable-2026-04-08
-Date: Tue, 14 Apr 2026 12:59:44 +0000
-Message-ID: <509959.patch.f98e254f220e@nixpkgs.nixlore.dev>
-In-Reply-To: <509959@nixpkgs.nixlore.dev>
-References: <509959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.2-18 -> 7.1.2-19
+Date: Tue, 14 Apr 2026 13:01:00 +0000
+Message-ID: <509960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509959/commits/f98e254f220e9b9303f213861793a295c89275b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509960
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/mame.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-18...7.1.2-19
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame.nix b/pkgs/applications/emulators/libretro/cores/mame.nix
-index 7028b41a63b7..22ee3ef17097 100644
---- a/pkgs/applications/emulators/libretro/cores/mame.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame.nix
-@@ -9,13 +9,13 @@
- }:
- mkLibretroCore {
-   core = "mame";
--  version = "0-unstable-2026-04-06";
-+  version = "0-unstable-2026-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame";
--    rev = "4162ead798f816b4f08b1af9eafefe3d022331bf";
--    hash = "sha256-doujon1GCXrmgYRWf3aGIpOFyOtj2U1DoaClGpaS1L0=";
-+    rev = "a891bc3b98c5a9f00848c953c8768007c6d339cb";
-+    hash = "sha256-u8vmZY9097h66bsZ71qoq+D+sZDkkgLukEayYVK7UI4=";
-     fetchSubmodules = true;
-   };
- 
+Closes #509919
+Closes #509931
+Closes #509928
+Closes #509918
+Closes #509924
+Closes #509917
+Closes #509921
+Closes #509926
+Closes #509925
+Closes #509922
+Closes #509923
+Closes #509927
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509960
+base-commit: 9ef46f358c19f5f8dae68c7c9c981c93baf4bbb8
