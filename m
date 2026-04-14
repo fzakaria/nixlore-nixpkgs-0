@@ -1,33 +1,60 @@
-From: "Michael Schneider" <michael@m1-s.com>
+From: "pakhrom" <pakhrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github/workflows: build nixos manual on PRs targeting staging-nixos
-Date: Tue, 14 Apr 2026 09:52:11 +0000
-Message-ID: <509875.patch.da6b84dbdc27@nixpkgs.nixlore.dev>
-In-Reply-To: <509875@nixpkgs.nixlore.dev>
-References: <509875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_telegram-desktop_6.6.2_=E2=86=92_6.7.5?=
+Date: Tue, 14 Apr 2026 09:53:29 +0000
+Message-ID: <509876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509875/commits/da6b84dbdc276815bf3d3dadd6998f5700549b42
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509876
+X-GitHub-Login: pakhrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/build.yml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index bf48232c15c8..4aa2f898c49e 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -85,7 +85,9 @@ jobs:
-       - name: Build NixOS manual
-         if: |
-           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
--          contains(fromJSON(inputs.baseBranch).type, 'primary')
-+          (contains(fromJSON(inputs.baseBranch).type, 'primary')
-+            || startsWith(fromJSON(inputs.baseBranch).branch, 'staging-nixos')
-+          )
-         run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A manual-nixos --out-link nixos-manual
- 
-       - name: Build Nixpkgs manual
+- Unstable (26.05)
+
+### Package name
+
+telegram-desktop
+
+### Upstream version
+
+6.7.5
+
+### Nixpkgs version
+
+6.6.2
+
+### Changelog
+
+https://telegramdesktop.github.io/tdesktop/changelog/#v6.7.5
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@NickCao
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509876
