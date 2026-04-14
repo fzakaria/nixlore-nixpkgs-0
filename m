@@ -1,39 +1,48 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: fully revert commit causing miscompilations
-Date: Tue, 14 Apr 2026 13:10:23 +0000
-Message-ID: <509964.patch.3997337eed9d@nixpkgs.nixlore.dev>
-In-Reply-To: <509964@nixpkgs.nixlore.dev>
-References: <509964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss: 3.112.3 -> 3.112.4
+Date: Tue, 14 Apr 2026 13:11:52 +0000
+Message-ID: <509965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509964/commits/3997337eed9d7c3dce9d21297a3df9d73c4f7e9a
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509965
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/openblas/default.nix          | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_112_4.rst
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index a645c4a068e0..799e4927f6c6 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -197,11 +197,12 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
--    # Backport https://github.com/OpenMathLib/OpenBLAS/pull/5710
--    # Work around miscompilation of the ARM64 non-SVE DDOT kernel
-+    # This commit led to miscompilation of certain ASIMD extensions code paths.
-+    # There was an attempted fix in upstream but this still leaves some scipy tests failing.
-     (fetchpatch {
--      url = "https://github.com/OpenMathLib/OpenBLAS/commit/e3ce4623c299068bbd47c35ee87aab334bac73b1.patch";
--      hash = "sha256-j0zIJjNiAdIVPgdxB+pXiOrOtedDu6Yq+dgaJ/wCquk=";
-+      url = "https://github.com/OpenMathLib/OpenBLAS/commit/3f6e928d34aca977bd5d4191e6d2c2338a342.patch";
-+      revert = true;
-+      hash = "sha256-EccgzxgyfAjVbV+HPemGHmzkRe0kpixu3eS3BZWr0g4=";
-     })
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509965
+base-commit: 3a620a73b63d73e55c44b324fa940e129f6d4eec
