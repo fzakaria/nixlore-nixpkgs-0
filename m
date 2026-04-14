@@ -1,15 +1,22 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "state-plumber" <state-plumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk3: fall back to packaged schemas for internal settings
-Date: Tue, 14 Apr 2026 06:51:43 +0000
-Message-ID: <507455.c4241816418@nixpkgs.nixlore.dev>
-In-Reply-To: <507455@nixpkgs.nixlore.dev>
-References: <507455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequoia-chameleon-gnupg: add wrappers to mimic gpg
+Date: Tue, 14 Apr 2026 07:32:42 +0000
+Message-ID: <507547.rc3077814379@nixpkgs.nixlore.dev>
+In-Reply-To: <507547.rc3071713956@nixpkgs.nixlore.dev>
+References: <507547@nixpkgs.nixlore.dev> <507547.rc3071713956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507455#issuecomment-4241816418
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547#discussion_r3077814379
+X-GitHub-Login: state-plumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: This fixes the same problem for KMyMoney, too. See https://github.com/NixOS/nixpkgs/pull/509718#issuecomment-4241794024
+> diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+> @@ -66,5 +66,6 @@ rustPlatform.buildRustPackage rec {
+>      license = lib.licenses.gpl3Plus;
+>      maintainers = with lib.maintainers; [ nickcao ];
+>      mainProgram = "gpg-sq";
+> +    priority = 5;
+
+Comment added.
