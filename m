@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drift: 0.11.0 -> 1.0.1
-Date: Tue, 14 Apr 2026 21:12:20 +0000
-Message-ID: <509045.merged.1776201140@nixpkgs.nixlore.dev>
-In-Reply-To: <509045@nixpkgs.nixlore.dev>
-References: <509045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crewai: 1.14.1 -> 1.14.2a2
+Date: Tue, 14 Apr 2026 22:26:12 +0000
+Message-ID: <508752.c4247569790@nixpkgs.nixlore.dev>
+In-Reply-To: <508752@nixpkgs.nixlore.dev>
+References: <508752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509045
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508752#issuecomment-4247569790
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e05c3d3714d2b5ab4d0e62633f633e9bd3cda41.
+Let's keep it open for now, otherwise r-ryantm will keep re-opening PRs.
