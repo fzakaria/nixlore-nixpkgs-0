@@ -1,19 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
-Date: Tue, 14 Apr 2026 09:41:02 +0000
-Message-ID: <482818.c4242896611@nixpkgs.nixlore.dev>
-In-Reply-To: <482818@nixpkgs.nixlore.dev>
-References: <482818@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 09:46:34 +0000
+Message-ID: <482818.rc3078565246@nixpkgs.nixlore.dev>
+In-Reply-To: <482818.patch.7a9f57176d2c@nixpkgs.nixlore.dev>
+References: <482818@nixpkgs.nixlore.dev> <482818.patch.7a9f57176d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#issuecomment-4242896611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#discussion_r3078565246
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all, a small change to version 1.x of hdf5 is suggested here:
+> diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  zlib,
+> +  cppSupport ? true,
+> +  fortranSupport ? false,
+> +  gfortran,
+> +  mpiSupport ? false,
+> +  mpi,
+> +  enableShared ? !stdenv.hostPlatform.isStatic,
+> +  enableStatic ? stdenv.hostPlatform.isStatic,
 
-- https://github.com/NixOS/nixpkgs/pull/509836
-
-Thanks for enabling szip support by default for `hdf5_2`.
+Why did you enable to modify these? Maybe hard-coding it below to `stdenv.hostPlatform.is*` flags will be better?
