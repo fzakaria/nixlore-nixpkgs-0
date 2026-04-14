@@ -1,24 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
-Date: Tue, 14 Apr 2026 17:52:53 +0000
-Message-ID: <509106.c4246023389@nixpkgs.nixlore.dev>
-In-Reply-To: <509106@nixpkgs.nixlore.dev>
-References: <509106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] tectonic{-unwrapped,}: 0.15.0 -> 0.16.9
+Date: Tue, 14 Apr 2026 17:58:28 +0000
+Message-ID: <509216.rc3081433436@nixpkgs.nixlore.dev>
+In-Reply-To: <509216.patch.75ec8afea2e1@nixpkgs.nixlore.dev>
+References: <509216@nixpkgs.nixlore.dev> <509216.patch.75ec8afea2e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106#issuecomment-4246023389
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509216#discussion_r3081433436
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've set off a new nixpkgs-review run.
+> diff --git a/pkgs/by-name/te/texpresso/package.nix b/pkgs/by-name/te/texpresso/package.nix
+> @@ -48,36 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    buildFlags = [ "texpresso" ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = toString (
+> -    lib.optionals stdenv.hostPlatform.isDarwin [
+> -      "-Wno-error=implicit-function-declaration"
+> -    ]
+> -  );
+> -
 
-Also BTW the email you commit with doesn't appear to be fully registered to your account so you weren't showing before as a co-committer
-
-https://github.com/user-attachments/assets/963746a5-0764-41cc-bf96-0ab7d4976440
-
-I've switched it to the built in noreply ones and now you're properly attributed :smile:
-https://github.com/user-attachments/assets/7fc01a11-6a5d-475b-81d7-b915cd3e37c1
-
-https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address
+I think these are necessary, otherwise the darwin build of texpresso fails with:
+```console
+texpresso> cc -O2 -ggdb -I. -fPIC -I/include -c -o ../../build/frontend/driver.o -I../dvi/ -I../include driver.c
+texpresso> driver.c:92:7: error: call to undeclared function '_NSGetExecutablePath'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+texpresso>    92 |   if (_NSGetExecutablePath(exe_path, &size) != 0)
+texpresso>       |       ^
+texpresso> 1 error generated.
+```
+See e.g. https://github.com/bryango/nixpkgs-review-gha/actions/runs/24410591294 (I can also reproduce locally). With these lines restored the build succeeds.
