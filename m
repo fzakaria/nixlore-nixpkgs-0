@@ -1,15 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prefetch-npm-deps: `npmDeps` variable unset with `__structuredAttrs` set to false
-Date: Tue, 14 Apr 2026 18:01:22 +0000
-Message-ID: <509881.c4246071075@nixpkgs.nixlore.dev>
-In-Reply-To: <509881@nixpkgs.nixlore.dev>
-References: <509881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] apacheHttpdPackages.php: 8.4.19 -> 8.4.20
+Date: Tue, 14 Apr 2026 18:01:34 +0000
+Message-ID: <510041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509881#issuecomment-4246071075
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SFrijters
+Bot-based backport to `release-25.11`, triggered by a label in #508857.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510041
+base-commit: dbdf9c2e960834b150d1d7b1fe2eefafd05d20fe
