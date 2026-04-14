@@ -1,37 +1,40 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] immich: 2.7.4 -> 2.7.5
-Date: Tue, 14 Apr 2026 22:04:24 +0000
-Message-ID: <510082.r4109482489@nixpkgs.nixlore.dev>
-In-Reply-To: <510082@nixpkgs.nixlore.dev>
-References: <510082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: migrate to by-name
+Date: Tue, 14 Apr 2026 22:09:50 +0000
+Message-ID: <510108.c4247503189@nixpkgs.nixlore.dev>
+In-Reply-To: <510108@nixpkgs.nixlore.dev>
+References: <510108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510082#pullrequestreview-4109482489
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510108#issuecomment-4247503189
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 510082 --additional-package immich.tests`
-Commit: `c93e2a21af352cf490f6a53e3a50d9a7b9c6af9e`
+Command: `nixpkgs-review pr 510108`
+Commit: [`23ab6cce9e9afe48eb3e80c9aad36d2eb8b1e372`](https://github.com/NixOS/nixpkgs/commit/23ab6cce9e9afe48eb3e80c9aad36d2eb8b1e372) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23ab6cce9e9afe48eb3e80c9aad36d2eb8b1e372..pull/510108/head))
+Merge: [`ed159aec78a9902b49593f146312a12646777ebb`](https://github.com/NixOS/nixpkgs/commit/ed159aec78a9902b49593f146312a12646777ebb)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24425206058
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 7 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-migration
-- immich.tests.immich-vectorchord-reindex
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
