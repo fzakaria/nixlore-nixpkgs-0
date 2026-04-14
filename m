@@ -1,15 +1,15 @@
-From: "alexphanna" <alexphanna@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
-Date: Tue, 14 Apr 2026 16:22:45 +0000
-Message-ID: <508998.c4245497623@nixpkgs.nixlore.dev>
-In-Reply-To: <508998@nixpkgs.nixlore.dev>
-References: <508998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3proxy: 0.9.5 -> 0.9.6
+Date: Tue, 14 Apr 2026 16:32:31 +0000
+Message-ID: <508990.merged.1776184351@nixpkgs.nixlore.dev>
+In-Reply-To: <508990@nixpkgs.nixlore.dev>
+References: <508990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4245497623
-X-GitHub-Login: alexphanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508990
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same issue with jellyfin-desktop. The window never appears. I suspect it is the same issue, and a nvidia thing because it works fine on my laptop without a nvidia gpu.
+Merged into master as 5f1cea8d8f9eeebc01f359f709e1f21a00ff2893.
