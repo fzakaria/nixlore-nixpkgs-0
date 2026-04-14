@@ -1,111 +1,100 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.pytest-flask: cleanup, skip failing tests python>=3.14
-Date: Tue, 14 Apr 2026 21:03:48 +0000
-Message-ID: <510097.patch.a9ecac3dac33@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.flask-restx: cleanup, skip failing tests on python>=3.14
+Date: Tue, 14 Apr 2026 21:03:49 +0000
+Message-ID: <510097.patch.fd6614f81198@nixpkgs.nixlore.dev>
 In-Reply-To: <510097@nixpkgs.nixlore.dev>
 References: <510097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/a9ecac3dac33b882ab17379aba074999864bfff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/fd6614f811983fc4abaa94da1cab2cda5387f38f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-flask/default.nix   | 58 +++++++++++++------
- 1 file changed, 41 insertions(+), 17 deletions(-)
+ .../python-modules/flask-restx/default.nix    | 37 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
-index 02cc3bc68959..f6d7c5653d56 100644
---- a/pkgs/development/python-modules/pytest-flask/default.nix
-+++ b/pkgs/development/python-modules/pytest-flask/default.nix
-@@ -1,47 +1,71 @@
- {
-   lib,
--  stdenv,
+diff --git a/pkgs/development/python-modules/flask-restx/default.nix b/pkgs/development/python-modules/flask-restx/default.nix
+index 8c144bb26a31..09a70f8d5f54 100644
+--- a/pkgs/development/python-modules/flask-restx/default.nix
++++ b/pkgs/development/python-modules/flask-restx/default.nix
+@@ -3,25 +3,32 @@
+   stdenv,
    buildPythonPackage,
--  fetchPypi,
--  flask,
--  pytest,
--  pytestCheckHook,
-+  fetchFromGitHub,
+   fetchFromGitHub,
++  pythonAtLeast,
 +
 +  # build-system
-   setuptools-scm,
-+
-+  # buildInputs
-+  pytest,
++  setuptools,
 +
 +  # dependencies
-+  flask,
-   werkzeug,
+   aniso8601,
+-  jsonschema,
+   flask,
+   importlib-resources,
+-  werkzeug,
++  jsonschema,
+   pytz,
++  werkzeug,
 +
 +  # tests
-+  pytestCheckHook,
-+  pythonAtLeast,
++  blinker,
+   faker,
+   mock,
+-  blinker,
+   py,
++  pytest-benchmark,
+   pytest-flask,
+   pytest-mock,
+-  pytest-benchmark,
+   pytest-vcr,
+   pytestCheckHook,
+-  setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pytest-flask";
-   version = "1.3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-WL4cl7Ibo8TUfgp2ketBAHdIUGw2v1EAT3jfEGkfqV4=";
-+  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = "pytest-flask";
+   pname = "flask-restx";
+   version = "1.3.2";
+   pyproject = true;
+@@ -30,7 +37,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "python-restx";
+     repo = "flask-restx";
+-    tag = version;
 +    tag = finalAttrs.version;
-+    hash = "sha256-mcBHpP6A+ehqowDccfcn+wv6WXRrF0cY9ez7kqkb3Hc=";
+     hash = "sha256-KSHRfGX6M/w09P35A68u7uzMKaRioytScPh0Sw8JBfw=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
- 
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     flask
-     werkzeug
+@@ -80,6 +87,18 @@ buildPythonPackage rec {
+     # we disable the tests in the meanwhile and let upstream decide
+     "test_rfc822_value"
+     "test_iso8601_value"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # TypeError: Wildcard.__init__() takes 2 positional arguments but 3 were given
++    "test_description"
++    "test_max_length"
++    "test_max_length_as_callable"
++    "test_min_length"
++    "test_min_length_as_callable"
++    "test_pattern"
++    "test_readonly"
++    "test_required"
++    "test_title"
    ];
  
-+  pythonImportsCheck = [ "pytest_flask" ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [ "pytest_flask" ];
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    # Failed: nomatch: '*PASSED*'
-+    "test_add_endpoint_to_live_server"
-+    "test_clean_stop_live_server"
-+    "test_live_server_fixed_host"
-+    "test_live_server_fixed_port"
-+    "test_rewrite_application_server_name"
-+    "test_start_live_server"
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    "tests/test_live_server.py"
-+    # _pickle.PicklingError: Can't pickle local object
-+    "test_init"
-+    "test_server_is_alive"
-+    "test_server_listening"
-+    "test_set_application_server_name"
-+    "test_stop_cleanly_join_exception"
-+    "test_url_for"
-   ];
- 
+   pythonImportsCheck = [ "flask_restx" ];
+@@ -87,8 +106,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Set of pytest fixtures to test Flask applications";
-     homepage = "https://pytest-flask.readthedocs.io/";
--    changelog = "https://github.com/pytest-dev/pytest-flask/blob/${version}/docs/changelog.rst";
-+    changelog = "https://github.com/pytest-dev/pytest-flask/blob/${finalAttrs.src.tag}/docs/changelog.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ vanschelven ];
+     description = "Fully featured framework for fast, easy and documented API development with Flask";
+     homepage = "https://github.com/python-restx/flask-restx";
+-    changelog = "https://github.com/python-restx/flask-restx/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/python-restx/flask-restx/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
    };
 -}
 +})
