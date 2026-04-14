@@ -1,15 +1,60 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-18 -> 7.1.2-19
-Date: Tue, 14 Apr 2026 22:03:30 +0000
-Message-ID: <510076.merged.1776204210@nixpkgs.nixlore.dev>
-In-Reply-To: <510076@nixpkgs.nixlore.dev>
-References: <510076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencpn: migrate to by-name
+Date: Tue, 14 Apr 2026 22:04:11 +0000
+Message-ID: <510108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510076
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510108
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as f31b6fbb97522677d3e61dbd6fa8a658b34baf8c.
+This pull request reorganizes the packaging of the `opencpn` application in the Nixpkgs repository. The main change is moving the `opencpn` package definition to a new location under the by-name directory structure, and updating how Darwin-specific dependencies are handled. Below are the most important changes:
+
+**Package relocation and refactoring:**
+
+* Renamed and moved the `opencpn` package definition file from `pkgs/applications/misc/opencpn/default.nix` to `pkgs/by-name/op/opencpn/package.nix`, aligning it with the by-name package structure.
+
+**Dependency handling improvements:**
+
+* Refactored the way `DarwinTools` is imported by using `inherit (darwin) DarwinTools` in a `let` block, instead of passing it directly as an argument. This makes the dependency injection more idiomatic and maintainable.
+
+**Top-level package set update:**
+
+* Removed the explicit `opencpn` package entry from `pkgs/top-level/all-packages.nix`, reflecting the new by-name package organization.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510108
+base-commit: 3d638b695ebe86b76302056364cab03ae5467b2c
