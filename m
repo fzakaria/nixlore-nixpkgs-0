@@ -1,30 +1,50 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JakeHPark" <JakeHPark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/workflows: build nixos manual on PRs targeting staging-nixos
-Date: Tue, 14 Apr 2026 10:22:06 +0000
-Message-ID: <509875.rc3078758214@nixpkgs.nixlore.dev>
-In-Reply-To: <509875.patch.da6b84dbdc27@nixpkgs.nixlore.dev>
-References: <509875@nixpkgs.nixlore.dev> <509875.patch.da6b84dbdc27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] motivewave: init at 7.0.22
+Date: Tue, 14 Apr 2026 10:23:07 +0000
+Message-ID: <509883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509875#discussion_r3078758214
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509883
+X-GitHub-Login: JakeHPark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-> @@ -83,9 +83,7 @@ jobs:
->          run: echo "${{ matrix.systems }}" | xargs -n1 nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A shell --argstr system
->  
->        - name: Build NixOS manual
-> -        if: |
-> -          contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-> -          contains(fromJSON(inputs.baseBranch).type, 'primary')
-> +        if: contains(matrix.builds, 'manual-nixos') && !cancelled()
+[MotiveWave](https://www.motivewave.com/)'s trading software is broker-neutral and equips active and professional traders with a leading edge trading platform for analysis of stocks, equities, futures and forex and many other financial instruments.
 
-cc @NixOS/nixpkgs-ci 
+https://github.com/user-attachments/assets/7614b847-dc27-46bd-ac0c-80e3c80a9fc2
 
-Doesn't that mean we try to schedule manual builds for staging which will timeout anyways after consuming a whole lot of resources?
+## Things done
 
-Perhaps we should explicitly allow staging-nixos here as well?
-(Mostly a question to the CI team, not a proposal since I'm not sure I understand it correctly)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509883
+base-commit: c9e3f05be8e6c32718dbe4d57ce4a4b17b4ac089
