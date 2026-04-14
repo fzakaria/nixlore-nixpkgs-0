@@ -1,19 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] optiland: init at 0.6.0
-Date: Tue, 14 Apr 2026 10:10:26 +0000
-Message-ID: <509199.c4243074868@nixpkgs.nixlore.dev>
-In-Reply-To: <509199@nixpkgs.nixlore.dev>
-References: <509199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Tue, 14 Apr 2026 10:19:36 +0000
+Message-ID: <509452.c4243130077@nixpkgs.nixlore.dev>
+In-Reply-To: <509452@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199#issuecomment-4243074868
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#issuecomment-4243130077
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In this case I would probably drop the full customization completely and use your second alternative and explicitly override `dependencies` to add `python3.pkgs.optiland.passthru.optional-dependencies.{gui, torch}` inside the top-level application.
 
-The 2nd alternative is building an environment that will use the existing `python3.pkgs.optiland` package and wrap the executables of it with Qt and other python dependencies - not _overriding_ `python3.pkgs.optiland` with the additional dependencies.
 
-I wrote something using `buildEnv`, your review will be appreciated. If this is good in your opinion I will squash the last commit to the `optiland: init` commit.
+> > Why is `pkg-config` added? I suggest to document that in the commit message (but for me, can also be merged without this).
+> 
+> I’m unsure why exactly builds only started failing due to pkg-config missing in this version. It should be because of [this line (503)](https://cgit.git.savannah.gnu.org/cgit/parted.git/tree/configure.ac#n503), but that didn’t change in the update. It definitely fails without it, though.
+
+Umm, in that case, I would just document that in the commit message (but again, this is certainly a non-blocking suggestion only).
