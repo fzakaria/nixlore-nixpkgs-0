@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: use ty for typechecking test driver package instead of mypy
-Date: Tue, 14 Apr 2026 16:50:40 +0000
-Message-ID: <509654.merged.1776185440@nixpkgs.nixlore.dev>
-In-Reply-To: <509654@nixpkgs.nixlore.dev>
-References: <509654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
+Date: Tue, 14 Apr 2026 16:52:05 +0000
+Message-ID: <509719.c4245678111@nixpkgs.nixlore.dev>
+In-Reply-To: <509719@nixpkgs.nixlore.dev>
+References: <509719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509654
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4245678111
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2eb65bcbfe641d6376822d6a15971f935362d450.
+I'd prefer that `zig_0_16` is merged ASAP. Zig 0.16.1 is likely going to happen soon. `zls_0_16` can be added once it's ready. Once `zig_0_16` and `zls_0_16` have baked for a while, _then_ they can be made the default in `unstable`.
