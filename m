@@ -1,44 +1,87 @@
-From: "klea" <klea@iwnp.org>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.2.0106 -> 9.2.0340
-Date: Tue, 14 Apr 2026 16:34:20 +0000
-Message-ID: <510019.patch.9ee15cb23d06@nixpkgs.nixlore.dev>
-In-Reply-To: <510019@nixpkgs.nixlore.dev>
-References: <510019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.13.0 -> 9.13.1
+Date: Tue, 14 Apr 2026 16:36:53 +0000
+Message-ID: <510016.c4245583767@nixpkgs.nixlore.dev>
+In-Reply-To: <510016@nixpkgs.nixlore.dev>
+References: <510016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510019/commits/9ee15cb23d067993cf1c029feb9ae9a892b734c0
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510016#issuecomment-4245583767
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes several security issues:
+## `nixpkgs-review` result
 
-CVE-2026-34982 https://github.com/vim/vim/security/advisories/GHSA-8h6p-m6gr-mpw9
-https://github.com/vim/vim/security/advisories/GHSA-2gmj-rpqf-pxvh
-https://github.com/vim/vim/security/advisories/GHSA-jc86-w7vm-8p24
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510016`
+Commit: [`76c84802512c1024a4ba213910c4dd9a00d5fb61`](https://github.com/NixOS/nixpkgs/commit/76c84802512c1024a4ba213910c4dd9a00d5fb61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76c84802512c1024a4ba213910c4dd9a00d5fb61..pull/510016/head))
+Merge: [`5739be1399129b7d8ae83582ca2bfd107d92f4d4`](https://github.com/NixOS/nixpkgs/commit/5739be1399129b7d8ae83582ca2bfd107d92f4d4)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24410645276
+
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index afce0284b722..e34d28ccd302 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.2.0106";
-+  version = "9.2.0340";
- 
-   outputs = [
-     "out"
-@@ -11,7 +11,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-byOf2Gr1vA7xQw3YHV454te1QrVxRy3sXrLdFUp2XRg=";
-+    hash = "sha256-jCnOVIafx+0o1nlHv7QJQrmxs1IAxh9BBshDOFdZdCM=";
-   };
- 
-   enableParallelBuilding = true;
+  :white_check_mark: 14 packages built:
+
+- open-webui
+- open-webui.dist
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- open-webui
+- open-webui.dist
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
