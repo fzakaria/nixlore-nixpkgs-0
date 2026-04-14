@@ -1,32 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.43.3 -> 1.44.0
-Date: Tue, 14 Apr 2026 14:02:28 +0000
-Message-ID: <509963.c4244488845@nixpkgs.nixlore.dev>
-In-Reply-To: <509963@nixpkgs.nixlore.dev>
-References: <509963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Tue, 14 Apr 2026 14:03:36 +0000
+Message-ID: <509970.rc3080025613@nixpkgs.nixlore.dev>
+In-Reply-To: <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev> <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509963#issuecomment-4244488845
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3080025613
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cimm wants to merge this PR.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -511,6 +511,11 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
+>  
+>  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
+>  
+> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
+> +
+> +`__structuredAttrs` changes the way derivation attributes are passed to the builder. If set to true, attributes are passed as proper bash data types, not unstructured strings.
+> +This means that builders can reason better about the types of attributes, and don't have to resort to the default string parsing.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: cimm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cimm is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Environment variables should be passed in the `env` attribute set on mkDerivation
