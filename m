@@ -1,61 +1,60 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: Add missing datasets dependency for local "transformers" text-to-speech (TTS)
-Date: Tue, 14 Apr 2026 20:10:00 +0000
-Message-ID: <509699.c4246806368@nixpkgs.nixlore.dev>
-In-Reply-To: <509699@nixpkgs.nixlore.dev>
-References: <509699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.31.2 -> 0.31.3
+Date: Tue, 14 Apr 2026 20:12:49 +0000
+Message-ID: <510000.c4246822994@nixpkgs.nixlore.dev>
+In-Reply-To: <510000@nixpkgs.nixlore.dev>
+References: <510000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699#issuecomment-4246806368
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510000#issuecomment-4246822994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 509699`
-Commit: [`b13c4240604d351efa6e0e779ba4518b5e1a3776`](https://github.com/NixOS/nixpkgs/commit/b13c4240604d351efa6e0e779ba4518b5e1a3776) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b13c4240604d351efa6e0e779ba4518b5e1a3776..pull/509699/head))
-Merge: [`adb15179feb303d1032aeadc8be36175c24016f5`](https://github.com/NixOS/nixpkgs/commit/adb15179feb303d1032aeadc8be36175c24016f5)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24420249609
+Command: `nixpkgs-review pr 510000`
+Commit: `4432e86be45503af7f2ab1c2fd56b24e3506934d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 8 packages built:
 
-- open-webui
-- open-webui.dist
-- python313Packages.datasets_3
-- python313Packages.datasets_3.dist
-- python314Packages.datasets_3
-- python314Packages.datasets_3.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
 
 ---
 ### `aarch64-linux`
 
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
+
+---
+### `aarch64-darwin`
+
   :white_check_mark: 6 packages built:
 
-- open-webui
-- open-webui.dist
-- python313Packages.datasets_3
-- python313Packages.datasets_3.dist
-- python314Packages.datasets_3
-- python314Packages.datasets_3.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.datasets_3
-- python313Packages.datasets_3.dist
-- python314Packages.datasets_3
-- python314Packages.datasets_3.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- python314Packages.rerun-sdk
+- python314Packages.rerun-sdk.dist
+- rerun
+- rerun.dev
