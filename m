@@ -1,17 +1,27 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: import attrsets with `.outPath` as paths
-Date: Tue, 14 Apr 2026 06:09:42 +0000
-Message-ID: <509749.c4241633653@nixpkgs.nixlore.dev>
-In-Reply-To: <509749@nixpkgs.nixlore.dev>
-References: <509749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.7.1 -> 1.7.2
+Date: Tue, 14 Apr 2026 06:10:07 +0000
+Message-ID: <509600.rc3077437007@nixpkgs.nixlore.dev>
+In-Reply-To: <509600.rc3077350298@nixpkgs.nixlore.dev>
+References: <509600@nixpkgs.nixlore.dev> <509600.rc3077350298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509749#issuecomment-4241633653
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509600#discussion_r3077437007
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I had initially only implemented `outPath` but someone I was discussing this with later remarked that `__toString` had much the same behaviour, so I was inclined to also support it, though I had guessed that might be more controversial and I didn't feel strongly about it either way.
+> diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
+> @@ -26,19 +28,13 @@ let
+> [...]
+> -    hash = "sha256-T3Y9eWwBVxGPISZ3EZndAR6mwsq4g67RRCPpoZPuh+0=";
+> -  };
+> +  pname = "${pdfding.pname}-frontend";
+> +  inherit (pdfding) src version;
+>  
+>    npmDeps = fetchNpmDeps {
+>      inherit (finalAttrs) src;
+>      name = "pdfding-frontend-${finalAttrs.version}-npm-deps";
 
-I do agree that it seems somewhat weird to have `__toString` return a path value when `outPath` is right there and "meant for that"; I also didn't think about the option case. I don't think the value of adding this support is worth the weirdness and worst error messages, so I've reverted these changes back to only `outPath`.
+@Prince213 looks like `finalAttrs.name` doesn't exist for `stdenv.mkDerivation`
