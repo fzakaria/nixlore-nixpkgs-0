@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.22.0 -> 0.22.1
-Date: Mon, 13 Apr 2026 23:59:24 +0000
-Message-ID: <509767.c4240371240@nixpkgs.nixlore.dev>
-In-Reply-To: <509767@nixpkgs.nixlore.dev>
-References: <509767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.36 -> 0.3.37
+Date: Tue, 14 Apr 2026 00:02:11 +0000
+Message-ID: <509765.merged.1776124931@nixpkgs.nixlore.dev>
+In-Reply-To: <509765@nixpkgs.nixlore.dev>
+References: <509765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509767#issuecomment-4240371240
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509767`
-Commit: `5433d1f81dcecaa0a47cffced83fb34355831334`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-audit
+Merged into master as 0f1ed4ec26232bfa9115f6ad99bba17267728aad.
