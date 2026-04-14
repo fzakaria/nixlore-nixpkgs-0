@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.513 -> 3.2.521
-Date: Tue, 14 Apr 2026 07:33:06 +0000
-Message-ID: <509711.merged.1776151986@nixpkgs.nixlore.dev>
-In-Reply-To: <509711@nixpkgs.nixlore.dev>
-References: <509711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnsight: init at 1.0.1
+Date: Tue, 14 Apr 2026 07:33:53 +0000
+Message-ID: <509684.merged.1776152033@nixpkgs.nixlore.dev>
+In-Reply-To: <509684@nixpkgs.nixlore.dev>
+References: <509684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509684
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74eb4c1e8079859392a4c43f710d5f8b391cdbe2.
+Merged into master as d311fc1289f81c26fd7639ad2e591267443c72b5.
