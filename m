@@ -1,51 +1,32 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.6.8 -> 3.8.3, disable tests on macOS
-Date: Tue, 14 Apr 2026 14:01:54 +0000
-Message-ID: <509972.c4244484861@nixpkgs.nixlore.dev>
-In-Reply-To: <509972@nixpkgs.nixlore.dev>
-References: <509972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.43.3 -> 1.44.0
+Date: Tue, 14 Apr 2026 14:02:28 +0000
+Message-ID: <509963.c4244488845@nixpkgs.nixlore.dev>
+In-Reply-To: <509963@nixpkgs.nixlore.dev>
+References: <509963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509972#issuecomment-4244484861
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509963#issuecomment-4244488845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cimm wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: cimm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cimm is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 509972`
-Commit: [`1fabe528b2ba44c12c425a8e27474dc25ee9a55a`](https://github.com/NixOS/nixpkgs/commit/1fabe528b2ba44c12c425a8e27474dc25ee9a55a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fabe528b2ba44c12c425a8e27474dc25ee9a55a..pull/509972/head))
-Merge: [`0537b5373138cc3b91f03ebda8f0d78d91c45689`](https://github.com/NixOS/nixpkgs/commit/0537b5373138cc3b91f03ebda8f0d78d91c45689)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/24401868620
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- motrix-next
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
