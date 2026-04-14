@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fli: init at 0.8.4
-Date: Tue, 14 Apr 2026 07:15:00 +0000
-Message-ID: <509495.rc3077723062@nixpkgs.nixlore.dev>
-In-Reply-To: <509495.patch.0c3df06508aa@nixpkgs.nixlore.dev>
-References: <509495@nixpkgs.nixlore.dev> <509495.patch.0c3df06508aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
+Date: Tue, 14 Apr 2026 07:16:09 +0000
+Message-ID: <509068.c4241954918@nixpkgs.nixlore.dev>
+In-Reply-To: <509068@nixpkgs.nixlore.dev>
+References: <509068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509495#discussion_r3077723062
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#issuecomment-4241954918
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fli/default.nix b/pkgs/development/python-modules/fli/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  pythonImportsCheck = [ "fli" ];
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  patches = [
-> +    # Fix regression in shell completion generation.
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/punitarani/fli/pull/130.patch";
+## `nixpkgs-review` result
 
-Prefer a stable URL with a commit hash instead.
-If this is submitted in a PR, then provide a link to it in a comment.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509068`
+Commit: `5c20d0bb8c397de548971dd7252a7bafe32c1e97`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
