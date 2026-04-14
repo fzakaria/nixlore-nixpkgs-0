@@ -1,19 +1,17 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ausweisapp: 2.4.1 -> 2.5.1
-Date: Tue, 14 Apr 2026 07:06:46 +0000
-Message-ID: <507946.r4103953531@nixpkgs.nixlore.dev>
-In-Reply-To: <507946@nixpkgs.nixlore.dev>
-References: <507946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
+Date: Tue, 14 Apr 2026 11:38:08 +0000
+Message-ID: <508042.c4243568980@nixpkgs.nixlore.dev>
+In-Reply-To: <508042@nixpkgs.nixlore.dev>
+References: <508042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507946#pullrequestreview-4103953531
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#issuecomment-4243568980
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changes look fine and app runs under Wayland for me.
-
-Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6733
