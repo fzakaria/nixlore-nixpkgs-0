@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] xfr: init at 0.9.6
-Date: Tue, 14 Apr 2026 07:47:16 +0000
-Message-ID: <509829.c4242126725@nixpkgs.nixlore.dev>
-In-Reply-To: <509829@nixpkgs.nixlore.dev>
-References: <509829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.6.0 -> 8.6.1
+Date: Tue, 14 Apr 2026 07:47:37 +0000
+Message-ID: <509840.c4242128646@nixpkgs.nixlore.dev>
+In-Reply-To: <509840@nixpkgs.nixlore.dev>
+References: <509840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509829#issuecomment-4242126725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509840#issuecomment-4242128646
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@herbetom wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: herbetom is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 509840`
+Commit: [`b3055b6b3a9cc0c1f131aa127c12516988274ce7`](https://github.com/NixOS/nixpkgs/commit/b3055b6b3a9cc0c1f131aa127c12516988274ce7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3055b6b3a9cc0c1f131aa127c12516988274ce7..pull/509840/head))
+Merge: [`855243c3fd12f8be776ca3c5f1c871494cc5835a`](https://github.com/NixOS/nixpkgs/commit/855243c3fd12f8be776ca3c5f1c871494cc5835a)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24386595869
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
