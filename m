@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: stabilize fetchpatch GitHub compare URLs
-Date: Tue, 14 Apr 2026 09:32:39 +0000
-Message-ID: <509752.closed.1776159159@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 09:32:41 +0000
+Message-ID: <509752.reopened.1776159161@nixpkgs.nixlore.dev>
 In-Reply-To: <509752@nixpkgs.nixlore.dev>
 References: <509752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
