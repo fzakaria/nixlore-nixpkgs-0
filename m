@@ -1,148 +1,53 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildstream-plugins-community: run the test suite as a NixOS VM test
-Date: Tue, 14 Apr 2026 19:48:01 +0000
-Message-ID: <510072.patch.5c51708c8c96@nixpkgs.nixlore.dev>
-In-Reply-To: <510072@nixpkgs.nixlore.dev>
-References: <510072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildstream-plugins: Use `finalAttrs` pattern, fix `meta.changelog`
+Date: Tue, 14 Apr 2026 19:48:43 +0000
+Message-ID: <510073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072/commits/5c51708c8c961d5ccdd3f7301eb54f4726c04ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream pytest suite needs `buildstream` present (including its
-shared source-plugin test helpers and templated repo-kind tests) and
-needs buildbox-casd's real FUSE-based staging, which needs `/dev/fuse`
-and a working mount path that the Nix build sandbox doesn't provide.
+We switch to using `finalAttrs` for referring to declared attributes within the derivation, and fix the `meta.changelog` attribute, which pointed at a nonexistent GitHub Release for this tag; it now points at the `NEWS` file at the tag instead.
 
-Add nixosTests.buildstream-plugins-community and point
-passthru.tests.pytest at it instead: programs.fuse.enable gives real
-/dev/fuse access, so the suite exercises the actual FUSE-backed
-staging path. `buildstream`'s own `bst` entry point bakes its
-dependencies' site-packages directories into that script rather than
-exposing them under its own site-packages directory, so
-`toPythonModule` is used to pull `buildstream` and its dependencies
-into a shared environment that `pytest` can import from.
+> [!NOTE]
+> This was produced with the assistance of an LLM (Claude Code, model claude-sonnet-5), reviewed and taken responsibility for by me. See the `Assisted-by` trailer on the commit.
 
-Deselect the handful of tests that reach out to gitlab.com for real
-network fetches (bazel/bazel_file manifest downloads, the git-lfs test
-repo), since network access isn't available in the test VM either.
+## Things done
 
-Pass `tests` as an explicit path to pytest: buildstream's
-sourcetests_collection_hook only pulls in the shared repo-kind tests
-from buildstream._testing._sourcetests when no test path is given on
-the command line, and those shared tests fail with a stray
-PermissionError (pytest-datafiles copies their fixtures from
-buildstream's read-only Nix store package data). Giving an explicit
-path avoids collecting them at all, rather than deselecting them
-individually.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Assisted-by: Claude <noreply@anthropic.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/buildstream-plugins-community.nix | 56 +++++++++++++++++++
- .../buildstream-plugins-community/default.nix |  7 ++-
- 3 files changed, 63 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/buildstream-plugins-community.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b92bd580594a..c14e4b206fea 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -382,6 +382,7 @@ in
-   buildbot = runTest ./buildbot.nix;
-   buildkite-agents = runTest ./buildkite-agents.nix;
-   buildstream = runTest ./buildstream.nix;
-+  buildstream-plugins-community = runTest ./buildstream-plugins-community.nix;
-   bulwark = runTest ./bulwark.nix;
-   c2fmzq = runTest ./c2fmzq.nix;
-   caddy = runTest ./caddy.nix;
-diff --git a/nixos/tests/buildstream-plugins-community.nix b/nixos/tests/buildstream-plugins-community.nix
-new file mode 100644
-index 000000000000..eb7b301f415f
---- /dev/null
-+++ b/nixos/tests/buildstream-plugins-community.nix
-@@ -0,0 +1,56 @@
-+{
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  bstPluginsCommunity = pkgs.python3Packages.buildstream-plugins-community;
-+
-+  deselectedTests = [
-+    # These reach out to gitlab.com to download real files (bazel manifest
-+    # fetches, git-lfs test repo), which isn't possible in this VM either.
-+    "tests/sources/bazel.py::test_basic"
-+    "tests/sources/bazel.py::test_multi_url"
-+    "tests/sources/bazel_file.py::test_basic"
-+    "tests/sources/bazel_file.py::test_multi_url"
-+    "tests/sources/git_tag.py::test_gitlfs"
-+    "tests/sources/git_tag.py::test_gitlfs_off"
-+    "tests/sources/git_tag.py::test_gitlfs_notset"
-+  ];
-+
-+  pythonEnv = pkgs.python3.withPackages (
-+    ps: with ps; [
-+      (ps.toPythonModule pkgs.buildstream)
-+      bstPluginsCommunity
-+      pytest
-+      pytest-datafiles
-+      pytest-env
-+      pytest-xdist
-+      pyftpdlib
-+    ]
-+  );
-+in
-+{
-+  name = "buildstream-plugins-community";
-+
-+  meta.maintainers = with pkgs.lib.maintainers; [ shymega ];
-+
-+  nodes.machine = { pkgs, ... }: {
-+    programs.fuse.enable = true;
-+
-+    environment.systemPackages = [
-+      pythonEnv
-+      pkgs.buildbox
-+      pkgs.gitMinimal
-+      pkgs.ostree
-+    ];
-+  };
-+
-+  testScript = ''
-+    machine.succeed("cp -r ${bstPluginsCommunity.src} /tmp/src && chmod -R u+w /tmp/src")
-+    machine.succeed(
-+        "cd /tmp/src && HOME=/root ${pythonEnv}/bin/pytest tests"
-+        + " ${lib.concatStringsSep " " (map (t: "--deselect=${t}") deselectedTests)}"
-+    )
-+  '';
-+}
-diff --git a/pkgs/development/python-modules/buildstream-plugins-community/default.nix b/pkgs/development/python-modules/buildstream-plugins-community/default.nix
-index ea6559fa06ca..9264e37259e4 100644
---- a/pkgs/development/python-modules/buildstream-plugins-community/default.nix
-+++ b/pkgs/development/python-modules/buildstream-plugins-community/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitLab,
-   gitUpdater,
-+  nixosTests,
-   setuptools,
-   setuptools-scm,
-   # Optional plugin dependencies, matching upstream's pyproject.toml extras.
-@@ -44,7 +45,11 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "buildstream_plugins_community" ];
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    updateScript = gitUpdater { };
-+
-+    tests.pytest = nixosTests.buildstream-plugins-community;
-+  };
- 
-   meta = {
-     changelog = "https://gitlab.com/BuildStream/buildstream-plugins-community/-/blob/${finalAttrs.src.tag}/NEWS";
+GitHub: https://github.com/NixOS/nixpkgs/pull/510073
+base-commit: 20ec98c2884f832636babcb98739392b21a8c9b9
