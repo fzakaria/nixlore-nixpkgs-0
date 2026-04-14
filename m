@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-numismat: init at 1.10.5
-Date: Tue, 14 Apr 2026 09:16:46 +0000
-Message-ID: <509322.c4242727141@nixpkgs.nixlore.dev>
-In-Reply-To: <509322@nixpkgs.nixlore.dev>
-References: <509322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yggdrasil-ng: init at 0.1.4
+Date: Tue, 14 Apr 2026 09:23:47 +0000
+Message-ID: <509493.r4104794383@nixpkgs.nixlore.dev>
+In-Reply-To: <509493@nixpkgs.nixlore.dev>
+References: <509493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509322#issuecomment-4242727141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509493#pullrequestreview-4104794383
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6732
+LGTM
+
+would you mind adding me `malik` to list of maintainers? I am also very interested in this topic
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
