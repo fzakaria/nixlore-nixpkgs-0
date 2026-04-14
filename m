@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsight: 1.0.1 -> 1.0.2
-Date: Tue, 14 Apr 2026 18:01:08 +0000
-Message-ID: <510040.patch.d6765b970ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <510040@nixpkgs.nixlore.dev>
-References: <510040@nixpkgs.nixlore.dev>
+Subject: Re: prefetch-npm-deps: `npmDeps` variable unset with `__structuredAttrs` set to false
+Date: Tue, 14 Apr 2026 18:01:22 +0000
+Message-ID: <509881.c4246071075@nixpkgs.nixlore.dev>
+In-Reply-To: <509881@nixpkgs.nixlore.dev>
+References: <509881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510040/commits/d6765b970ff2005ca9c8e64f308d9d5b768d90ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509881#issuecomment-4246071075
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dnsight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dnsight/default.nix b/pkgs/development/python-modules/dnsight/default.nix
-index b62625bad763..0da61c71b7d6 100644
---- a/pkgs/development/python-modules/dnsight/default.nix
-+++ b/pkgs/development/python-modules/dnsight/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dnsight";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dnsight";
-     repo = "dnsight";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WoYLAqNTbMVe+kd/cG1MPRSlYMMYPWP8wm96qr3IdY8=";
-+    hash = "sha256-TirYLziPa1xRm7D54Unl5oVjsnsv6Gl0LRVUXzd9o/E=";
-   };
- 
-   pythonRelaxDeps = [ "typer" ];
+cc @SFrijters
