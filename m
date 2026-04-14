@@ -1,34 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.122 -> 3.122.1
-Date: Tue, 14 Apr 2026 13:06:04 +0000
-Message-ID: <509962.patch.b6776bbdd6e2@nixpkgs.nixlore.dev>
-In-Reply-To: <509962@nixpkgs.nixlore.dev>
-References: <509962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tools: fix riscv64-linux build
+Date: Tue, 14 Apr 2026 13:07:00 +0000
+Message-ID: <509958.c4244107340@nixpkgs.nixlore.dev>
+In-Reply-To: <509958@nixpkgs.nixlore.dev>
+References: <509958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509962/commits/b6776bbdd6e23196a316d22a1732111ef6687e74
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509958#issuecomment-4244107340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_122_1.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 38c9da81b18c..0edde5a0bf7f 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.122";
--  hash = "sha256-RJUaC1LZvmfUK/4D6/fD2ge9I4bm1+UGxgKG1mX1Fjc=";
-+  version = "3.122.1";
-+  hash = "sha256-ujWCx1fm5JbAUX90+3pekNxh12X9vJHRzHDKgP3UwL8=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509958 --package tpm2-tools`
+Commit: `1cbd87976c146c7cf3800c2ae29709e2fa31f9ff`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tpm2-tools
