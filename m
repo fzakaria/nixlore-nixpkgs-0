@@ -1,119 +1,297 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/systems: add SH4 (SuperH) cross-compilation target
-Date: Tue, 14 Apr 2026 19:29:58 +0000
-Message-ID: <510065.patch.0fcb031c250f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gcc, libgcc: fix cross-compilation for SH4
+Date: Tue, 14 Apr 2026 19:29:59 +0000
+Message-ID: <510065.patch.0f420e96c4d2@nixpkgs.nixlore.dev>
 In-Reply-To: <510065@nixpkgs.nixlore.dev>
 References: <510065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065/commits/0fcb031c250ffecf6abcc69b78ac7d1cc805de39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065/commits/0f420e96c4d2f7e465f816efeb98802f111d9d6d
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add sh4 CPU type (32-bit, little-endian, family "sh"), isSh4 predicate,
-"sh4-linux" system double, cross-compilation example (sh4-unknown-linux-gnu),
-linuxArch mapping to "sh", and test entry.
----
- lib/systems/default.nix  | 2 ++
- lib/systems/doubles.nix  | 2 ++
- lib/systems/examples.nix | 4 ++++
- lib/systems/inspect.nix  | 5 +++++
- lib/systems/parse.nix    | 6 ++++++
- lib/tests/systems.nix    | 1 +
- 6 files changed, 20 insertions(+)
+- Pass --with-multilib-list=m4,m4-nofpu for SH4 so the kernel can use
+  -m4-nofpu. Move libraries out of !m4/ multilib subdirectory in
+  postInstall before moveToOutput.
+- Generate sysroot-suffix.h for SH4 in the standalone libgcc builder.
+- Add linux-kernel.target = "vmlinux" and installTarget for SH4.
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index eb06f12f25a0..f60ece0c8f5c 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -300,6 +300,8 @@ let
-             "powerpc"
-           else if final.isRiscV then
-             "riscv"
-+          else if final.isSh4 then
-+            "sh"
-           else if final.isS390 then
-             "s390"
-           else if final.isLoongArch64 then
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 10d72f0f6c10..e9fa908dfc88 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -40,6 +40,7 @@ let
-     "i686-linux"
-     "loongarch64-linux"
-     "m68k-linux"
-+    "sh4-linux"
-     "microblaze-linux"
-     "microblazeel-linux"
-     "mips-linux"
-@@ -145,6 +146,7 @@ in
-   or1k = filterDoubles predicates.isOr1k;
-   m68k = filterDoubles predicates.isM68k;
-   arc = filterDoubles predicates.isArc;
-+  sh4 = filterDoubles predicates.isSh4;
-   s390 = filterDoubles predicates.isS390;
-   s390x = filterDoubles predicates.isS390x;
-   loongarch64 = filterDoubles predicates.isLoongArch64;
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 274d6a1af729..14693ca44e97 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -243,6 +243,10 @@ rec {
-     config = "arc-unknown-linux-gnu";
-   };
+All changes scoped to isSh4 to avoid rebuilds on other platforms.
+---
+ lib/systems/platforms.nix                     |   9 +
+ .../compilers/gcc/common/builder.nix          | 211 +++++++++---------
+ .../compilers/gcc/common/configure-flags.nix  |   3 +
+ .../libraries/gcc/libgcc/default.nix          |   2 +-
+ 4 files changed, 124 insertions(+), 101 deletions(-)
+
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index e230888d9fcb..b80ed1efc8e8 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -632,6 +632,15 @@ rec {
+     else if platform.isPower64 then
+       if platform.isLittleEndian then powernv else ppc64
  
-+  sh4 = {
-+    config = "sh4-unknown-linux-gnu";
-+  };
++    else if platform.isSh4 then
++      {
++        linux-kernel = {
++          target = "vmlinux";
++          # SH arch doesn't have a 'make install' target.
++          installTarget = "vmlinux";
++        };
++      }
 +
-   s390 = {
-     config = "s390-unknown-linux-gnu";
-   };
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 499f0ce774d5..36a4036f210a 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -234,6 +234,11 @@ rec {
-         family = "arc";
-       };
-     };
-+    isSh4 = {
-+      cpu = {
-+        family = "sh";
-+      };
-+    };
-     isS390 = {
-       cpu = {
-         family = "s390";
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 974bcbdc2465..626b5bcb41ac 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -284,6 +284,12 @@ rec {
-         family = "m68k";
-       };
+     else
+       { };
+ }
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 1e90828a6643..edd28a26ce95 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -278,106 +278,117 @@ originalAttrs:
+           makeCompatibilitySymlink lib $targetConfig/lib64
+         '';
  
-+      sh4 = {
-+        bits = 32;
-+        significantByte = littleEndian;
-+        family = "sh";
-+      };
+-    postInstall = ''
+-      # Clean up our compatibility symlinks (see above)
+-      for link in "''${compatibilitySymlinks[@]}"; do
+-        echo "Removing compatibility symlink: $link"
+-        rm -f "$link"
+-      done
+-
+-      # Move target runtime libraries to lib output.
+-      # For non-cross, they're in $out/lib; for cross, they're in $out/$targetConfig/lib.
+-      targetLibDir="''${targetConfig+$targetConfig/}lib"
+-
+-      moveToOutput "$targetLibDir/lib*.so*" "''${!outputLib}"
+-      moveToOutput "$targetLibDir/lib*.dylib" "''${!outputLib}"
+-      moveToOutput "$targetLibDir/lib*.dll.a" "''${!outputLib}"
+-      moveToOutput "$targetLibDir/lib*.dll" "''${!outputLib}"
+-      moveToOutput "share/gcc-*/python" "''${!outputLib}"
+-
+-      if [ -z "$enableShared" ]; then
+-          moveToOutput "$targetLibDir/lib*.a" "''${!outputLib}"
+-      fi
+-
+-      for i in "''${!outputLib}"/$targetLibDir/*.py; do
+-          substituteInPlace "$i" --replace "$out" "''${!outputLib}"
+-      done
+-
+-      # Multilib and cross can't exist at the same time, so just use lib64 here
+-      if [ -n "$enableMultilib" ]; then
+-          moveToOutput "lib64/lib*.so*" "''${!outputLib}"
+-          moveToOutput "lib64/lib*.dylib" "''${!outputLib}"
+-          moveToOutput "lib64/lib*.dll.a" "''${!outputLib}"
+-          moveToOutput "lib64/lib*.dll" "''${!outputLib}"
+-
+-          for i in "''${!outputLib}"/lib64/*.py; do
+-              substituteInPlace "$i" --replace "$out" "''${!outputLib}"
+-          done
+-      fi
+-
+-      # Remove `fixincl' to prevent a retained dependency on the
+-      # previous gcc.
+-      rm -rf $out/libexec/gcc/*/*/install-tools
+-      rm -rf $out/lib/gcc/*/*/install-tools
+-
+-      # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+-      rm -rf $out/bin/gccbug
+-
+-      # Remove .la files, they're not adjusted for the makeCompatibilitySymlink magic,
+-      # which confuses libtool and leads to weird linking errors.
+-      # Removing the files just makes libtool link .so files directly, which is usually
+-      # what we want anyway.
+-      find $out -name '*.la' -delete
+-
+-      if type "install_name_tool"; then
+-          for i in "''${!outputLib}"/lib/*.*.dylib "''${!outputLib}"/lib/*.so.[0-9]; do
+-              install_name_tool -id "$i" "$i" || true
+-              for old_path in $(otool -L "$i" | grep "$out" | awk '{print $1}'); do
+-                new_path=`echo "$old_path" | sed "s,$out,''${!outputLib},"`
+-                install_name_tool -change "$old_path" "$new_path" "$i" || true
+-              done
+-          done
+-      fi
+-
+-      # Get rid of some "fixed" header files
+-      rm -rfv $out/lib/gcc/*/*/include-fixed/{root,linux,sys/mount.h,bits/statx.h,pthread.h}
+-
+-      # Replace hard links for i686-pc-linux-gnu-gcc etc. with symlinks.
+-      for i in $out/bin/*-gcc*; do
+-          if cmp -s $out/bin/gcc $i; then
+-              ln -sfn gcc $i
+-          fi
+-      done
+-
+-      for i in $out/bin/c++ $out/bin/*-c++* $out/bin/*-g++*; do
+-          if cmp -s $out/bin/g++ $i; then
+-              ln -sfn g++ $i
+-          fi
+-      done
+-
+-      # Two identical man pages are shipped (moving and compressing is done later)
+-      for i in "$out"/share/man/man1/*g++.1; do
+-          if test -e "$i"; then
+-              man_prefix=`echo "$i" | sed "s,.*/\(.*\)g++.1,\1,"`
+-              ln -sf "$man_prefix"gcc.1 "$i"
++    postInstall =
++      # SH installs libraries into a multilib subdirectory (e.g. lib/!m4/)
++      # even with --disable-multilib; move them to the expected location.
++      lib.optionalString stdenv.targetPlatform.isSh4 ''
++        for _mdir in $out/''${targetConfig+$targetConfig/}lib/!*/; do
++          if [ -d "$_mdir" ]; then
++            mv "$_mdir"/* $out/''${targetConfig+$targetConfig/}lib/
++            rmdir "$_mdir"
+           fi
+-      done
+-    ''
+-    + lib.optionalString stdenv.targetPlatform.isCygwin ''
+-      targetBinDir="''${targetConfig+$targetConfig/}bin"
+-      for i in "''${!outputBin}/$targetLibDir"/cyg*.dll; do
+-        mkdir -p "''${!outputLib}/$targetBinDir"
+-        mv "$i" "''${!outputLib}/$targetBinDir"/
+-      done
+-    ''
+-    # if cross-compiling, link from $lib/lib to $lib/${targetConfig}.
+-    # since native-compiles have $lib/lib as a directory (not a
+-    # symlink), this ensures that in every case we can assume that
+-    # $lib/lib contains the .so files
+-    + lib.optionalString isCross ''
+-      if [ -e "$lib/$targetConfig/lib" ]; then
+-        ln -s "$lib/$targetConfig/lib" "$lib/lib"
+-      fi
+-    '';
++        done
++      ''
++      + ''
++        # Clean up our compatibility symlinks (see above)
++        for link in "''${compatibilitySymlinks[@]}"; do
++          echo "Removing compatibility symlink: $link"
++          rm -f "$link"
++        done
 +
-       powerpc = {
-         bits = 32;
-         significantByte = bigEndian;
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index 9348e37a9d7b..e912d18cc73c 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -171,6 +171,7 @@ lib.runTests (
-       "i686-linux"
-       "loongarch64-linux"
-       "m68k-linux"
-+      "sh4-linux"
-       "microblaze-linux"
-       "microblazeel-linux"
-       "mips-linux"
++        # Move target runtime libraries to lib output.
++        # For non-cross, they're in $out/lib; for cross, they're in $out/$targetConfig/lib.
++        targetLibDir="''${targetConfig+$targetConfig/}lib"
++
++        moveToOutput "$targetLibDir/lib*.so*" "''${!outputLib}"
++        moveToOutput "$targetLibDir/lib*.dylib" "''${!outputLib}"
++        moveToOutput "$targetLibDir/lib*.dll.a" "''${!outputLib}"
++        moveToOutput "$targetLibDir/lib*.dll" "''${!outputLib}"
++        moveToOutput "share/gcc-*/python" "''${!outputLib}"
++
++        if [ -z "$enableShared" ]; then
++            moveToOutput "$targetLibDir/lib*.a" "''${!outputLib}"
++        fi
++
++        for i in "''${!outputLib}"/$targetLibDir/*.py; do
++            substituteInPlace "$i" --replace "$out" "''${!outputLib}"
++        done
++
++        # Multilib and cross can't exist at the same time, so just use lib64 here
++        if [ -n "$enableMultilib" ]; then
++            moveToOutput "lib64/lib*.so*" "''${!outputLib}"
++            moveToOutput "lib64/lib*.dylib" "''${!outputLib}"
++            moveToOutput "lib64/lib*.dll.a" "''${!outputLib}"
++            moveToOutput "lib64/lib*.dll" "''${!outputLib}"
++
++            for i in "''${!outputLib}"/lib64/*.py; do
++                substituteInPlace "$i" --replace "$out" "''${!outputLib}"
++            done
++        fi
++
++        # Remove `fixincl' to prevent a retained dependency on the
++        # previous gcc.
++        rm -rf $out/libexec/gcc/*/*/install-tools
++        rm -rf $out/lib/gcc/*/*/install-tools
++
++        # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
++        rm -rf $out/bin/gccbug
++
++        # Remove .la files, they're not adjusted for the makeCompatibilitySymlink magic,
++        # which confuses libtool and leads to weird linking errors.
++        # Removing the files just makes libtool link .so files directly, which is usually
++        # what we want anyway.
++        find $out -name '*.la' -delete
++
++        if type "install_name_tool"; then
++            for i in "''${!outputLib}"/lib/*.*.dylib "''${!outputLib}"/lib/*.so.[0-9]; do
++                install_name_tool -id "$i" "$i" || true
++                for old_path in $(otool -L "$i" | grep "$out" | awk '{print $1}'); do
++                  new_path=`echo "$old_path" | sed "s,$out,''${!outputLib},"`
++                  install_name_tool -change "$old_path" "$new_path" "$i" || true
++                done
++            done
++        fi
++
++        # Get rid of some "fixed" header files
++        rm -rfv $out/lib/gcc/*/*/include-fixed/{root,linux,sys/mount.h,bits/statx.h,pthread.h}
++
++        # Replace hard links for i686-pc-linux-gnu-gcc etc. with symlinks.
++        for i in $out/bin/*-gcc*; do
++            if cmp -s $out/bin/gcc $i; then
++                ln -sfn gcc $i
++            fi
++        done
++
++        for i in $out/bin/c++ $out/bin/*-c++* $out/bin/*-g++*; do
++            if cmp -s $out/bin/g++ $i; then
++                ln -sfn g++ $i
++            fi
++        done
++
++        # Two identical man pages are shipped (moving and compressing is done later)
++        for i in "$out"/share/man/man1/*g++.1; do
++            if test -e "$i"; then
++                man_prefix=`echo "$i" | sed "s,.*/\(.*\)g++.1,\1,"`
++                ln -sf "$man_prefix"gcc.1 "$i"
++            fi
++        done
++      ''
++      + lib.optionalString stdenv.targetPlatform.isCygwin ''
++        targetBinDir="''${targetConfig+$targetConfig/}bin"
++        for i in "''${!outputBin}/$targetLibDir"/cyg*.dll; do
++          mkdir -p "''${!outputLib}/$targetBinDir"
++          mv "$i" "''${!outputLib}/$targetBinDir"/
++        done
++      ''
++      # if cross-compiling, link from $lib/lib to $lib/${targetConfig}.
++      # since native-compiles have $lib/lib as a directory (not a
++      # symlink), this ensures that in every case we can assume that
++      # $lib/lib contains the .so files
++      + lib.optionalString isCross ''
++        if [ -e "$lib/$targetConfig/lib" ]; then
++          ln -s "$lib/$targetConfig/lib" "$lib/lib"
++        fi
++      '';
+   }
+ ))
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 98da0be6322e..e2c735c0751f 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -227,6 +227,9 @@ let
+         ]
+       else
+         [ "--disable-multilib" ]
++        # SH targets need m4 and m4-nofpu variants (the kernel uses -m4-nofpu).
++        # An empty list disables -m4-nofpu entirely.
++        ++ lib.optional targetPlatform.isSh4 "--with-multilib-list=m4,m4-nofpu"
+     )
+     ++ lib.optional (!enableShared) "--disable-shared"
+     ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+index 022b766d9097..6895f555ddc7 100644
+--- a/pkgs/development/libraries/gcc/libgcc/default.nix
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+         options.h \
+         insn-constants.h \
+   ''
+-  + lib.optionalString stdenv.targetPlatform.isM68k ''
++  + lib.optionalString (stdenv.targetPlatform.isM68k || stdenv.targetPlatform.isSh4) ''
+     sysroot-suffix.h \
+   ''
+   + lib.optionalString stdenv.targetPlatform.isAarch32 ''
