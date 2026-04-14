@@ -1,25 +1,17 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Mon, 13 Apr 2026 18:43:23 +0000
-Message-ID: <494583.rc3075081675@nixpkgs.nixlore.dev>
-In-Reply-To: <494583.rc3070631445@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev> <494583.rc3070631445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tableaunoir: init at 0.1-unstable-2026-03-11
+Date: Tue, 14 Apr 2026 07:46:24 +0000
+Message-ID: <494879.c4242121949@nixpkgs.nixlore.dev>
+In-Reply-To: <494879@nixpkgs.nixlore.dev>
+References: <494879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3075081675
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494879#issuecomment-4242121949
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/rocksdb.nix b/pkgs/by-name/ce/ceph/rocksdb.nix
-> @@ -0,0 +1,14 @@
-> +{
-> +  rocksdb,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rocksdb.overrideAttrs rec {
+The CI (nixpkgs-vet) wants `__structuredAttrs = true` but I don't understand what it does, and the documentation is missing on this (had to go to https://github.com/NixOS/nix/issues/7429 then https://github.com/NixOS/nix/pull/7714 to find something, but it's not helpful at all why it's **required** in the CI)
 
-I had another try at compiling against 7.10, alas that still breaks.
-Instead I'm vendoring the full package 1:1 in #509666, avoiding any change of the derivation meaning it should be a noop.
+I tend to not write code that I don't understand, hopefully someone can help me understand ?
