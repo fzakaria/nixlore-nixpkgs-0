@@ -1,27 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.afdko: 4.0.2 -> 5.0.1
-Date: Tue, 14 Apr 2026 22:18:18 +0000
-Message-ID: <510112.rc3082818347@nixpkgs.nixlore.dev>
-In-Reply-To: <510112.patch.7081881569af@nixpkgs.nixlore.dev>
-References: <510112@nixpkgs.nixlore.dev> <510112.patch.7081881569af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: 9.2.1 -> 9.2.3
+Date: Tue, 14 Apr 2026 22:19:15 +0000
+Message-ID: <510100.c4247541969@nixpkgs.nixlore.dev>
+In-Reply-To: <510100@nixpkgs.nixlore.dev>
+References: <510100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510112#discussion_r3082818347
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510100#issuecomment-4247541969
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/afdko/dont-fetch-third-party-libs.patch b/pkgs/development/python-modules/afdko/dont-fetch-third-party-libs.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 2549e5f0..8835658f 100644
-> +--- a/third_party/LibXml2/CMakeLists.txt
-> ++++ b/third_party/LibXml2/CMakeLists.txt
-> +@@ -12,6 +12,7 @@ FetchContent_Declare(LibXml2
-> +         GIT_REPOSITORY https://gitlab.gnome.org/GNOME/libxml2.git
-> +         GIT_TAG ${LIBXML2_TAG}
-> +         EXCLUDE_FROM_ALL
-> ++        ${fetch_content_args}
+## `nixpkgs-review` result
 
-This should be upstreamed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510100`
+Commit: [`c1ee78d9654389cbfc5dbdfd916f2a61d67cea88`](https://github.com/NixOS/nixpkgs/commit/c1ee78d9654389cbfc5dbdfd916f2a61d67cea88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1ee78d9654389cbfc5dbdfd916f2a61d67cea88..pull/510100/head))
+Merge: [`a7abc4c8f14046469436ae70411b338e9922773b`](https://github.com/NixOS/nixpkgs/commit/a7abc4c8f14046469436ae70411b338e9922773b)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24423289902
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
