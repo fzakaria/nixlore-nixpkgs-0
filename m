@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rapidraw: 1.5.2 -> 1.5.3
-Date: Tue, 14 Apr 2026 18:41:17 +0000
-Message-ID: <508762.c4246299158@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 18:52:05 +0000
+Message-ID: <508762.merged.1776192725@nixpkgs.nixlore.dev>
 In-Reply-To: <508762@nixpkgs.nixlore.dev>
 References: <508762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508762#issuecomment-4246299158
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508762
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508762`
-Commit: `df256c9333010db58aabb891812491754d9a0f1e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+Merged into master as 585960ebc0542b833881ba36be0624e0a02e7a09.
