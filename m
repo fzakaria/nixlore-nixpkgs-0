@@ -1,27 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: 1.7.1 -> 1.7.2
-Date: Tue, 14 Apr 2026 06:10:07 +0000
-Message-ID: <509600.rc3077437007@nixpkgs.nixlore.dev>
-In-Reply-To: <509600.rc3077350298@nixpkgs.nixlore.dev>
-References: <509600@nixpkgs.nixlore.dev> <509600.rc3077350298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.35.6 -> 1.35.7
+Date: Tue, 14 Apr 2026 06:15:41 +0000
+Message-ID: <509827.r4103693300@nixpkgs.nixlore.dev>
+In-Reply-To: <509827@nixpkgs.nixlore.dev>
+References: <509827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509600#discussion_r3077437007
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509827#pullrequestreview-4103693300
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
-> @@ -26,19 +28,13 @@ let
-> [...]
-> -    hash = "sha256-T3Y9eWwBVxGPISZ3EZndAR6mwsq4g67RRCPpoZPuh+0=";
-> -  };
-> +  pname = "${pdfding.pname}-frontend";
-> +  inherit (pdfding) src version;
->  
->    npmDeps = fetchNpmDeps {
->      inherit (finalAttrs) src;
->      name = "pdfding-frontend-${finalAttrs.version}-npm-deps";
+Approved.
 
-@Prince213 looks like `finalAttrs.name` doesn't exist for `stdenv.mkDerivation`
+Builds and deploys fine. 2FA also seems to be working, but I never had the bug allegedly fixed by the patch.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
