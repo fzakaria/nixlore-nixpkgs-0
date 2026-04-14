@@ -1,19 +1,59 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: add support for __structuredAttrs & strictDeps
-Date: Tue, 14 Apr 2026 11:26:31 +0000
-Message-ID: <509888.r4105499205@nixpkgs.nixlore.dev>
-In-Reply-To: <509888@nixpkgs.nixlore.dev>
-References: <509888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.104 -> 2.1.107
+Date: Tue, 14 Apr 2026 11:30:35 +0000
+Message-ID: <509920.c4243526755@nixpkgs.nixlore.dev>
+In-Reply-To: <509920@nixpkgs.nixlore.dev>
+References: <509920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509888#pullrequestreview-4105499205
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509920#issuecomment-4243526755
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-`buildEnv` recently got a refactor merged into staging, And the changes here are in conflict with the changes done in `staging`/`staging-next`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-See #432957 and #434815 for those changes.
+Command: `nixpkgs-review pr 509920`
+Commit: [`438805e7c5e76f717a5274f5755dccbe2d5264af`](https://github.com/NixOS/nixpkgs/commit/438805e7c5e76f717a5274f5755dccbe2d5264af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/438805e7c5e76f717a5274f5755dccbe2d5264af..pull/509920/head))
+Merge: [`1b116e222145bd4fac46d077ee76379d5c9bea24`](https://github.com/NixOS/nixpkgs/commit/1b116e222145bd4fac46d077ee76379d5c9bea24)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/24396278411
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
