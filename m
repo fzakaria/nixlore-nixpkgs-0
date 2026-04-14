@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: Disable DAX on 32-bit hosts
-Date: Tue, 14 Apr 2026 21:54:50 +0000
-Message-ID: <510107.merged.1776203690@nixpkgs.nixlore.dev>
-In-Reply-To: <510107@nixpkgs.nixlore.dev>
-References: <510107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-18 -> 7.1.2-19
+Date: Tue, 14 Apr 2026 21:56:19 +0000
+Message-ID: <510076.r4109448304@nixpkgs.nixlore.dev>
+In-Reply-To: <510076@nixpkgs.nixlore.dev>
+References: <510076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510107
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510076#pullrequestreview-4109448304
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489c6ee5cefb2e178aad9b29096f16005136b6cf.
+Approved.
+
+Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
