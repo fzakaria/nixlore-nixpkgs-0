@@ -1,48 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deltachat2: 0.9.0 -> 0.10.0
-Date: Tue, 14 Apr 2026 21:11:08 +0000
-Message-ID: <510102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deltachat2: 0.9.0 -> 0.10.0
+Date: Tue, 14 Apr 2026 21:11:09 +0000
+Message-ID: <510102.patch.2134dd24de15@nixpkgs.nixlore.dev>
+In-Reply-To: <510102@nixpkgs.nixlore.dev>
+References: <510102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510102/commits/2134dd24de15ea29450a850a5e34c4645b98a918
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/adbenitez/deltachat2/compare/0.9.0...0.10.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510102
-base-commit: 0b11effd60a3686b3a2a905670a0875f0f6517d9
+ pkgs/development/python-modules/deltachat2/default.nix | 4 ++--
+ pkgs/development/python-modules/deltachat2/paths.patch | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deltachat2/default.nix b/pkgs/development/python-modules/deltachat2/default.nix
+index d23e2f8b6105..806195e0bb71 100644
+--- a/pkgs/development/python-modules/deltachat2/default.nix
++++ b/pkgs/development/python-modules/deltachat2/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "deltachat2";
+-  version = "0.9.0";
++  version = "0.10.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "adbenitez";
+     repo = "deltachat2";
+     tag = version;
+-    hash = "sha256-/Q524yoY25kcRNYgFw2k/lJJ3ydVN3hhoaC571nh1cw=";
++    hash = "sha256-04MXh1p2xRRnvyu5GrPqMuaraP08WQbFzXYhkXRznA4=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/deltachat2/paths.patch b/pkgs/development/python-modules/deltachat2/paths.patch
+index 92cfe11fc6f0..98c236ae4fc8 100644
+--- a/pkgs/development/python-modules/deltachat2/paths.patch
++++ b/pkgs/development/python-modules/deltachat2/paths.patch
+@@ -1,11 +1,11 @@
+ diff --git a/deltachat2/transport.py b/deltachat2/transport.py
+-index a93dc7e..251947b 100644
++index c48827e..bfbc390 100644
+ --- a/deltachat2/transport.py
+ +++ b/deltachat2/transport.py
+ @@ -71,7 +71,7 @@ class IOTransport:
+              # `process_group` is not supported before Python 3.11.
+              kwargs = {"preexec_fn": os.setpgrp, **self._kwargs}  # noqa: PLW1509
+-         self.process = subprocess.Popen(  # noqa: R1732
++         self.process = subprocess.Popen(  # pylint:disable=consider-using-with
+ -            "deltachat-rpc-server",
+ +            "@deltachatrpcserver@",
+              stdin=subprocess.PIPE,
