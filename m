@@ -1,55 +1,55 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.exllamav3: 0.0.26 -> 0.0.38; python3Packages.exllamav2: fix build after g++ bump; tabbyapi: 0-unstable-2026-01-20 -> 0-unstable-2026-05-29
-Date: Tue, 14 Apr 2026 15:31:19 +0000
-Message-ID: <510004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.exllamav3: 0.0.26 -> 0.0.38
+Date: Tue, 14 Apr 2026 15:31:20 +0000
+Message-ID: <510004.patch.ac3f75b1bb68@nixpkgs.nixlore.dev>
+In-Reply-To: <510004@nixpkgs.nixlore.dev>
+References: <510004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510004/commits/ac3f75b1bb68b9320680ae512243eb96aa4ba028
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumps exllamav3 to latest version.
-- Exllamav2 needs a slight fix to account for the compiler version bump in nixpkgs.
-- Bumped tabbyapi to latest version that targets this exllamav3 version.
-
-Tested inference on tabbyapi works nicely 👍
-
-https://github.com/turboderp-org/exllamav3/releases
-https://github.com/turboderp-org/exllamav3/compare/v0.0.26...v0.0.38
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510004
-base-commit: 277ddb23b944b428de18d0ebf996d1dc463076ea
+ pkgs/development/python-modules/exllamav3/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
+index d7f2b13eb33f..c734222c2421 100644
+--- a/pkgs/development/python-modules/exllamav3/default.nix
++++ b/pkgs/development/python-modules/exllamav3/default.nix
+@@ -21,20 +21,21 @@
+   tokenizers,
+   torch,
+   typing-extensions,
++  xformers,
+ }:
+ let
+   newerThanTuring = lib.filter (version: lib.versionOlder "7.9" version) torch.cudaCapabilities;
+ in
+-buildPythonPackage (finalAttrs: {
++buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "exllamav3";
+-  version = "0.0.25";
++  version = "0.0.38";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "turboderp-org";
+     repo = "exllamav3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CltM0bQ3mvQwUYulsVByS7mcIIy6O/P1+nq4h5UAO6E=";
++    hash = "sha256-WlHIbnQX1Jd7y5yQzlqXVgBLQ92rnDSWy4z9bEm3WLA=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -71,6 +72,7 @@ buildPythonPackage (finalAttrs: {
+     tokenizers
+     torch
+     typing-extensions
++    xformers
+   ];
+ 
+   env = lib.optionalAttrs torch.cudaSupport {
