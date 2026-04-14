@@ -1,100 +1,61 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.flask-restx: cleanup, skip failing tests on python>=3.14
-Date: Tue, 14 Apr 2026 21:03:49 +0000
-Message-ID: <510097.patch.fd6614f81198@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.swh-core: cleanup, skip failing tests on python>=3.14
+Date: Tue, 14 Apr 2026 21:03:50 +0000
+Message-ID: <510097.patch.98847c8e089e@nixpkgs.nixlore.dev>
 In-Reply-To: <510097@nixpkgs.nixlore.dev>
 References: <510097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/fd6614f811983fc4abaa94da1cab2cda5387f38f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510097/commits/98847c8e089e7e58290444b45bfc550e6da8a139
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-restx/default.nix    | 37 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 9 deletions(-)
+ .../python-modules/swh-core/default.nix        | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-restx/default.nix b/pkgs/development/python-modules/flask-restx/default.nix
-index 8c144bb26a31..09a70f8d5f54 100644
---- a/pkgs/development/python-modules/flask-restx/default.nix
-+++ b/pkgs/development/python-modules/flask-restx/default.nix
-@@ -3,25 +3,32 @@
+diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
+index 4752ec338fcd..8f0e90a34136 100644
+--- a/pkgs/development/python-modules/swh-core/default.nix
++++ b/pkgs/development/python-modules/swh-core/default.nix
+@@ -3,6 +3,13 @@
    stdenv,
    buildPythonPackage,
-   fetchFromGitHub,
+   fetchFromGitLab,
 +  pythonAtLeast,
 +
 +  # build-system
 +  setuptools,
++  setuptools-scm,
 +
 +  # dependencies
-   aniso8601,
--  jsonschema,
-   flask,
-   importlib-resources,
--  werkzeug,
-+  jsonschema,
-   pytz,
-+  werkzeug,
+   backports-entry-points-selectable,
+   click,
+   deprecated,
+@@ -11,8 +18,8 @@
+   requests,
+   sentry-sdk,
+   tenacity,
+-  setuptools,
+-  setuptools-scm,
 +
 +  # tests
-+  blinker,
-   faker,
-   mock,
--  blinker,
-   py,
-+  pytest-benchmark,
-   pytest-flask,
-   pytest-mock,
--  pytest-benchmark,
-   pytest-vcr,
-   pytestCheckHook,
--  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flask-restx";
-   version = "1.3.2";
-   pyproject = true;
-@@ -30,7 +37,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "python-restx";
-     repo = "flask-restx";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-KSHRfGX6M/w09P35A68u7uzMKaRioytScPh0Sw8JBfw=";
-   };
- 
-@@ -80,6 +87,18 @@ buildPythonPackage rec {
-     # we disable the tests in the meanwhile and let upstream decide
-     "test_rfc822_value"
-     "test_iso8601_value"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    # TypeError: Wildcard.__init__() takes 2 positional arguments but 3 were given
-+    "test_description"
-+    "test_max_length"
-+    "test_max_length_as_callable"
-+    "test_min_length"
-+    "test_min_length_as_callable"
-+    "test_pattern"
-+    "test_readonly"
-+    "test_required"
-+    "test_title"
+   aiohttp-utils,
+   flask,
+   hypothesis,
+@@ -114,6 +121,13 @@ buildPythonPackage (finalAttrs: {
+     pkgs.zstd
    ];
  
-   pythonImportsCheck = [ "flask_restx" ];
-@@ -87,8 +106,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fully featured framework for fast, easy and documented API development with Flask";
-     homepage = "https://github.com/python-restx/flask-restx";
--    changelog = "https://github.com/python-restx/flask-restx/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/python-restx/flask-restx/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
--}
-+})
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
++    # shutil.RegistryError: .tar.zst is already registered for "zstdtar"
++    "swh/core/tests/test_cli_nar.py"
++    "swh/core/tests/test_nar.py"
++    "swh/core/tests/test_tarball.py"
++  ];
++
+   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+     # FileExistsError: [Errno 17] File exists:
+     "test_uncompress_upper_archive_extension"
