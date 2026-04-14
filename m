@@ -1,30 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbox: enable strictDeps
-Date: Tue, 14 Apr 2026 16:37:51 +0000
-Message-ID: <509530.c4245589567@nixpkgs.nixlore.dev>
-In-Reply-To: <509530@nixpkgs.nixlore.dev>
-References: <509530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.13.0 -> 15.14.0
+Date: Tue, 14 Apr 2026 16:46:19 +0000
+Message-ID: <509093.merged.1776185179@nixpkgs.nixlore.dev>
+In-Reply-To: <509093@nixpkgs.nixlore.dev>
+References: <509093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509530#issuecomment-4245589567
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509093
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509530`
-Commit: `249935e48122a7ddcd3e9c21cdb5a4b3490263d2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- lxqt.obconf-qt
-- obconf
-- openbox
-- selinux-sandbox (selinuxPackages.selinux-sandbox)
+Merged into master as 034d627c6ed9953667621bc33a25bb68e220bfa2.
