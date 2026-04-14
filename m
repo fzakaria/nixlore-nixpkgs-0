@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-04-06 -> 0-unstable-2026-04-14
-Date: Tue, 14 Apr 2026 14:18:07 +0000
-Message-ID: <509979.merged.1776176287@nixpkgs.nixlore.dev>
-In-Reply-To: <509979@nixpkgs.nixlore.dev>
-References: <509979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Tue, 14 Apr 2026 14:18:22 +0000
+Message-ID: <509970.rc3080111635@nixpkgs.nixlore.dev>
+In-Reply-To: <509970.rc3080025613@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev> <509970.rc3080025613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509979
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3080111635
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c8a914e9272db1d9ddcb1dc2b0046866c520e5b.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -511,6 +511,11 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
+>  
+>  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
+>  
+> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
+> +
+> +`__structuredAttrs` changes the way derivation attributes are passed to the builder. If set to true, attributes are passed as proper bash data types, not unstructured strings.
+> +This means that builders can reason better about the types of attributes, and don't have to resort to the default string parsing.
+
+wym? __structuredAttrs isn't an env var AFIAK
