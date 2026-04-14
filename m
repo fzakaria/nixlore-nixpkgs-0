@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayle: init at 0.2.1
-Date: Tue, 14 Apr 2026 17:45:35 +0000
-Message-ID: <503416.rc3081368880@nixpkgs.nixlore.dev>
-In-Reply-To: <503416.rc3081111103@nixpkgs.nixlore.dev>
-References: <503416@nixpkgs.nixlore.dev> <503416.rc3081111103@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 18:18:37 +0000
+Message-ID: <503416.rc3081540556@nixpkgs.nixlore.dev>
+In-Reply-To: <503416.rc3081122272@nixpkgs.nixlore.dev>
+References: <503416@nixpkgs.nixlore.dev> <503416.rc3081122272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#discussion_r3081368880
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#discussion_r3081540556
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
 > @@ -0,0 +1,129 @@
 > [...]
-> +  preInstall = ''
-> +    mkdir -p "$out/share/icons/hicolor/scalable/apps"
-> +    cp -r resources/icons "$out/share"
-> +    cp resources/wayle-settings.svg "$out/share/icons/hicolor/scalable/apps"
-> +  '';
-> +  postInstall =
-> +    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-> +      # bash
+> +    owner = "wayle-rs";
+> +    repo = "wayle";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-jvga9yBhr7qaGipVtECJeB5jn6HShv4zoRJogYFIeCU=";
+> +  };
+> +
+> +  cargoHash = "sha256-2mlBz0tMC5dv/BE1RYor265+784bzCAGRklN3A/qhPc=";
+> +  RUSTC_BOOTSTRAP = true;
 
-I am actually using Zed editor right now. But why keep the comment?
+The package seems to work fine without this flag, disabled it
