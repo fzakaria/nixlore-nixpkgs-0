@@ -1,48 +1,32 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: Disable DAX on 32-bit hosts
-Date: Tue, 14 Apr 2026 21:42:33 +0000
-Message-ID: <510107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: Disable DAX on 32-bit hosts
+Date: Tue, 14 Apr 2026 21:42:34 +0000
+Message-ID: <510107.patch.4e37394a11df@nixpkgs.nixlore.dev>
+In-Reply-To: <510107@nixpkgs.nixlore.dev>
+References: <510107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510107/commits/4e37394a11df4abb3adbb3dfa49429b9c38b66cd
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We once again have an option that is incompatible with `i686`, yeet it (when on `i686`).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510107
-base-commit: b6fb7fa7cd8ae566026133bc65d2085b8199878d
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 6d1015afdcfe..970bb43b9b2a 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -685,7 +685,8 @@ let
+       FANOTIFY = yes;
+       FANOTIFY_ACCESS_PERMISSIONS = yes;
+ 
+-      FS_DAX = yes;
++      # DAX requires 64BIT via ZONE_DEVICE and MEMORY_HOTPLUG.
++      FS_DAX = lib.mkIf stdenv.hostPlatform.is64bit yes;
+ 
+       TMPFS = yes;
+       TMPFS_POSIX_ACL = yes;
