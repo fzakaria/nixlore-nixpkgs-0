@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librenms: 26.2.0 -> 26.3.1
-Date: Tue, 14 Apr 2026 14:58:22 +0000
-Message-ID: <509989.c4244914181@nixpkgs.nixlore.dev>
-In-Reply-To: <509989@nixpkgs.nixlore.dev>
-References: <509989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.20.6 -> 0.20.7
+Date: Tue, 14 Apr 2026 14:59:49 +0000
+Message-ID: <509842.merged.1776178789@nixpkgs.nixlore.dev>
+In-Reply-To: <509842@nixpkgs.nixlore.dev>
+References: <509842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509989#issuecomment-4244914181
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509842
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already opened PR https://github.com/NixOS/nixpkgs/pull/509943 2 hours ago
+Merged into master as ebc4a6af7774139ab4f746b35308781155dd9ada.
