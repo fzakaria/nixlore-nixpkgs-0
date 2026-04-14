@@ -1,22 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_4_0: init at 4.0.0
-Date: Tue, 14 Apr 2026 14:52:14 +0000
-Message-ID: <509987.r4106928461@nixpkgs.nixlore.dev>
-In-Reply-To: <509987@nixpkgs.nixlore.dev>
-References: <509987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
+Date: Tue, 14 Apr 2026 14:52:41 +0000
+Message-ID: <509719.r4106931614@nixpkgs.nixlore.dev>
+In-Reply-To: <509719@nixpkgs.nixlore.dev>
+References: <509719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509987#pullrequestreview-4106928461
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#pullrequestreview-4106931614
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 72 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 8568fa964f10d795abdce4cf96a501f43b0efad5 0a3565064889c1ec237af785d32a8e79cc9fd0c9
-  git push --force-with-lease
-  ```
+Approved.
+
+https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4239993773 is a known issue that should be fixed in a followup pr. CC https://github.com/NixOS/nixpkgs/issues/205690
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
