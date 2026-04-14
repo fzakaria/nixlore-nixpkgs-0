@@ -1,56 +1,37 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gegl: enable strictDeps
-Date: Tue, 14 Apr 2026 20:36:25 +0000
-Message-ID: <509618.c4246972686@nixpkgs.nixlore.dev>
-In-Reply-To: <509618@nixpkgs.nixlore.dev>
-References: <509618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.7.1 -> 1.7.2
+Date: Tue, 14 Apr 2026 20:39:10 +0000
+Message-ID: <509600.c4246990659@nixpkgs.nixlore.dev>
+In-Reply-To: <509600@nixpkgs.nixlore.dev>
+References: <509600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509618#issuecomment-4246972686
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509600#issuecomment-4246990659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@uninsane wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: uninsane is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: uninsane is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 509618`
-Commit: `3de61ea5e0721aebe03e67bfd02f13c99f90384c`
+> [!TIP]
+> Maintainers eligible to merge are:
+> - wegank
+> - Prince213
+> - phanirithvij
+> - ethancedwards8
+> - eljamm
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp-with-plugins.man
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimp.devdoc (gimpPlugins.gimp.devdoc)
-- gimp.man (gimpPlugins.gimp.man)
-- gimp2 (gimp2Plugins.gimp)
-- gimp2-with-plugins
-- gimp2-with-plugins.man
-- gimp2.dev (gimp2Plugins.gimp.dev)
-- gimp2.man (gimp2Plugins.gimp.man)
-- gimp2Plugins.bimp
-- gimp2Plugins.farbfeld
-- gimp2Plugins.fourier
-- gimp2Plugins.gimplensfun
-- gimp2Plugins.gmic
-- gimp2Plugins.lightning
-- gimp2Plugins.lqrPlugin
-- gimp2Plugins.texturize
-- gimp2Plugins.waveletSharpen
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.resynthesizer
-- gnome-photos
-- gnome-photos.installedTests
-- toppler
-- xapp-thumbnailers
+:x: Pull Request could not be merged (#305350)
