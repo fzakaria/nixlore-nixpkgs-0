@@ -1,85 +1,60 @@
-From: "MCB-SMART-BOY" <2720838051@qq.com>
+From: "dinga92" <dinga92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neve: init at 2.0.0
-Date: Tue, 14 Apr 2026 19:39:02 +0000
-Message-ID: <510066.patch.37bf7d87b860@nixpkgs.nixlore.dev>
-In-Reply-To: <510066@nixpkgs.nixlore.dev>
-References: <510066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fsl-avwutils: init at 2209.6
+Date: Tue, 14 Apr 2026 19:39:07 +0000
+Message-ID: <510067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510066/commits/37bf7d87b8600e48c32b8e25a9bb12c8b9ab99ed
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510067
+X-GitHub-Login: dinga92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neve/package.nix | 60 ++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ne/neve/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ne/neve/package.nix b/pkgs/by-name/ne/neve/package.nix
-new file mode 100644
-index 000000000000..2acdbcdf4255
---- /dev/null
-+++ b/pkgs/by-name/ne/neve/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libgit2,
-+  libssh2,
-+  openssl,
-+  zlib,
-+  xz,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "neve";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "MCB-SMART-BOY";
-+    repo = "Neve";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EeN5KrJkrHcdBf/qBPhySDGpYqB6CWEgjuYSbYwuU+E=";
-+  };
-+
-+  cargoHash = "sha256-U7mUFiAG2JIO47Ym9sICLWXVhY/EF5PoeHugHMcZswg=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libgit2
-+    libssh2
-+    openssl
-+    zlib
-+    xz
-+  ];
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "neve"
-+  ];
-+
-+  doCheck = false;
-+
-+  env = {
-+    LIBGIT2_NO_VENDOR = true;
-+    LIBSSH2_SYS_USE_PKG_CONFIG = true;
-+    OPENSSL_NO_VENDOR = true;
-+  };
-+
-+  meta = {
-+    description = "Standalone language for system configuration, builds, and shell automation";
-+    homepage = "https://github.com/MCB-SMART-BOY/Neve";
-+    changelog = "https://github.com/MCB-SMART-BOY/Neve/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mpl20;
-+    mainProgram = "neve";
-+    platforms = lib.platforms.unix;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+  };
-+})
+fsl-base: init at 2604.1
+fsl-armawrap: init at 0.7.0
+fsl-utils: init at 2412.6
+fsl-znzlib: init at 2511.3
+fsl-cprob: init at 2111.0
+fsl-newnifti: init at 5.0.0
+fsl-miscmaths: init at 2412.6
+fsl-newimage: init at 2601.0
+fsl-avwutils: init at 2209.6
+
+Add FSL image analysis tools: fsl-avwutils and dependencies. Those are core FSL image utilities used to manipulate clinical imaging data, either by users directly or as a part of other FSL tools. All other packages are non-user facing libraries that avwutils depends on.
+
+FSL uses a custom non-free license (free to use and redistribute for non-commercial purposes): https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510067
+base-commit: c408d50fc119a61726752aa192a04edbac4f01ad
