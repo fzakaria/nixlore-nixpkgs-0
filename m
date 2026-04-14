@@ -1,19 +1,30 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 26.3.0-0 -> 26.3.1-0
-Date: Tue, 14 Apr 2026 18:44:05 +0000
-Message-ID: <510053.r4108339000@nixpkgs.nixlore.dev>
-In-Reply-To: <510053@nixpkgs.nixlore.dev>
-References: <510053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitime: unbreak
+Date: Tue, 14 Apr 2026 18:44:16 +0000
+Message-ID: <510046.c4246315470@nixpkgs.nixlore.dev>
+In-Reply-To: <510046@nixpkgs.nixlore.dev>
+References: <510046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510053#pullrequestreview-4108339000
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510046#issuecomment-4246315470
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+Command: `nixpkgs-review pr 510046`
+Commit: `fc78ff4d81bf513f6ae893f5744b0473d308a0b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.nitime
+- python313Packages.nitime.dist
+- python314Packages.nitime
+- python314Packages.nitime.dist
