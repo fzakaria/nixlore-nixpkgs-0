@@ -1,17 +1,154 @@
-From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iio-niri: 1.3.0 -> 2.0.0
-Date: Tue, 14 Apr 2026 15:58:50 +0000
-Message-ID: <509329.c4245345337@nixpkgs.nixlore.dev>
-In-Reply-To: <509329@nixpkgs.nixlore.dev>
-References: <509329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib2geom: enable strictDeps
+Date: Tue, 14 Apr 2026 16:28:22 +0000
+Message-ID: <509529.c4245530815@nixpkgs.nixlore.dev>
+In-Reply-To: <509529@nixpkgs.nixlore.dev>
+References: <509529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509329#issuecomment-4245345337
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509529#issuecomment-4245530815
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also, since the update breaks the module, let's also squash the commits into one
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509529`
+Commit: `227053736e8a45bac6b69aa0480d5e810b7c62e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 128 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- cinnamon-screensaver
+- clevis
+- clevis.man
+- convertx
+- coreboot-configurator
+- cosmic-settings-daemon
+- dblatexFull
+- diagrams-as-code
+- diagrams-as-code.dist
+- disorderfs
+- fim
+- find-billy
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- inkscape-with-extensions.man
+- inkscape.man
+- iso-flags
+- iso-flags-png-320x240
+- k40-whisperer
+- rep (kakounePlugins.rep)
+- lib2geom
+- lib2geom.dev
+- luksmeta
+- lyra-cursors
+- mate-panel-with-applets
+- mate-panel-with-applets.man
+- mate-utils
+- mate-utils.man
+- material-cursors
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pdftowrite
+- pdftowrite.dist
+- plata-theme
+- pop-gtk-theme
+- python313Packages.diagrams
+- python313Packages.diagrams.dist
+- python313Packages.osc-diagram
+- python313Packages.osc-diagram.dist
+- python314Packages.diagrams
+- python314Packages.diagrams.dist
+- python314Packages.osc-diagram
+- python314Packages.osc-diagram.dist
+- tang
+- tang.man
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui
