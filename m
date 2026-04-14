@@ -1,160 +1,50 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/types: reduce attrset merges in type constructors
-Date: Tue, 14 Apr 2026 22:17:52 +0000
-Message-ID: <510111.patch.e138f7e01587@nixpkgs.nixlore.dev>
-In-Reply-To: <510111@nixpkgs.nixlore.dev>
-References: <510111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.afdko: 4.0.2 -> 5.0.1
+Date: Tue, 14 Apr 2026 22:17:56 +0000
+Message-ID: <510112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510111/commits/e138f7e01587c449c138c3f4b29cde43085b0fc4
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510112
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inline `defaultFunctor name // { ... }` into single attribute sets for
-the type constructors that override all of type/payload/binOp
-(strMatching, separatedString, path, attrTag, deferredModuleWith,
-submoduleWith, enum), avoiding an intermediate attrset allocation and
-`//` merge per constructor. Hoist the shared elemType binOp into
-`elemTypeBinOp` so it is allocated once rather than on every
-`elemTypeFunctor` call. Replace the `optionalAttrs`-based merges in
-`submoduleWith` with plain conditionals.
+Diff: https://github.com/adobe-type-tools/afdko/compare/4.0.2...5.0.1
 
-lib/modules: skip the `optional` + `++` in `mergeDefinitions` when the
-option has no default.
+Changelog: https://github.com/adobe-type-tools/afdko/blob/5.0.1/NEWS.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- lib/types.nix | 57 ++++++++++++++++++++++++++++++---------------------
- 1 file changed, 34 insertions(+), 23 deletions(-)
-
-diff --git a/lib/types.nix b/lib/types.nix
-index 8ed7bec21713..3f243fd468bd 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -91,6 +91,14 @@ let
-     in
-     if pos == null then "" else " at ${pos.file}:${toString pos.line}:${toString pos.column}";
- 
-+  # Shared binOp for elemType-based functors, allocated once instead of per call.
-+  elemTypeBinOp =
-+    a: b:
-+    let
-+      merged = a.elemType.typeMerge b.elemType.functor;
-+    in
-+    if merged == null then null else { elemType = merged; };
-+
-   # Internal functor to help for migrating functor.wrapped to functor.payload.elemType
-   # Note that individual attributes can be overridden if needed.
-   elemTypeFunctor =
-@@ -99,12 +107,7 @@ let
-     {
-       inherit name payload;
-       type = types.${name};
--      binOp =
--        a: b:
--        let
--          merged = a.elemType.typeMerge b.elemType.functor;
--        in
--        if merged == null then null else { elemType = merged; };
-+      binOp = elemTypeBinOp;
-     };
- 
-   checkDefsForError =
-@@ -550,7 +553,8 @@ rec {
-       descriptionClass = "noun";
-       check = x: str.check x && builtins.match pattern x != null;
-       inherit (str) merge;
--      functor = defaultFunctor "strMatching" // {
-+      functor = {
-+        name = "strMatching";
-         type = payload: strMatching payload.pattern;
-         payload = { inherit pattern; };
-         binOp = lhs: rhs: if lhs == rhs then lhs else null;
-@@ -567,7 +571,8 @@ rec {
-       descriptionClass = "noun";
-       check = isString;
-       merge = loc: defs: concatStringsSep sep (getValues defs);
--      functor = (defaultFunctor name) // {
-+      functor = {
-+        inherit name;
-         payload = { inherit sep; };
-         type = payload: lib.types.separatedString payload.sep;
-         binOp = lhs: rhs: if lhs.sep == rhs.sep then { inherit (lhs) sep; } else null;
-@@ -674,7 +679,8 @@ rec {
-         descriptionClass = "noun";
- 
-         merge = mergeEqualOption;
--        functor = defaultFunctor "path" // {
-+        functor = {
-+          name = "path";
-           type = pathWith;
-           payload = { inherit inStore absolute; };
-           binOp = lhs: rhs: if lhs == rhs then lhs else null;
-@@ -1161,7 +1167,8 @@ rec {
-             tag: opt: opt // (optionalAttrs (tagsWithNewTypes ? ${tag}) { type = tagsWithNewTypes.${tag}; })
-           ) tags
-         );
--      functor = defaultFunctor "attrTag" // {
-+      functor = {
-+        name = "attrTag";
-         type = { tags, ... }: lib.types.attrTag tags;
-         payload = { inherit tags; };
-         binOp =
-@@ -1334,7 +1341,8 @@ rec {
-             staticModules = m;
-           }
-         );
--      functor = defaultFunctor "deferredModuleWith" // {
-+      functor = {
-+        name = "deferredModuleWith";
-         type = lib.types.deferredModuleWith;
-         payload = {
-           inherit staticModules;
-@@ -1497,13 +1505,16 @@ rec {
-           # configuration. See `noCheckForDocsModule` comment.
-           inherit (docsEval._module) freeformType;
-         in
--        docsEval.options
--        // optionalAttrs (freeformType != null) {
--          # Expose the sub options of the freeform type. Note that the option
--          # discovery doesn't care about the attribute name used here, so this
--          # is just to avoid conflicts with potential options from the submodule
--          _freeformOptions = freeformType.getSubOptions prefix;
--        };
-+        if freeformType != null then
-+          docsEval.options
-+          // {
-+            # Expose the sub options of the freeform type. Note that the option
-+            # discovery doesn't care about the attribute name used here, so this
-+            # is just to avoid conflicts with potential options from the submodule
-+            _freeformOptions = freeformType.getSubOptions prefix;
-+          }
-+        else
-+          docsEval.options;
-       getSubModules = modules;
-       substSubModules =
-         m:
-@@ -1513,10 +1524,9 @@ rec {
-             modules = m;
-           }
-         );
--      nestedTypes = lib.optionalAttrs (freeformType != null) {
--        freeformType = freeformType;
--      };
--      functor = defaultFunctor name // {
-+      nestedTypes = if freeformType != null then { inherit freeformType; } else { };
-+      functor = {
-+        inherit name;
-         type = lib.types.submoduleWith;
-         payload = {
-           inherit
-@@ -1602,7 +1612,8 @@ rec {
-       descriptionClass = if builtins.length values < 2 then "noun" else "conjunction";
-       check = flip elem values;
-       merge = mergeEqualOption;
--      functor = (defaultFunctor name) // {
-+      functor = {
-+        inherit name;
-         payload = { inherit values; };
-         type = payload: lib.types.enum payload.values;
-         binOp = a: b: { values = unique (a.values ++ b.values); };
+GitHub: https://github.com/NixOS/nixpkgs/pull/510112
+base-commit: b4e8c68cbfd4003e08958086d8fe5dd968c03c25
