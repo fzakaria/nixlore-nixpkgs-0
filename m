@@ -1,42 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/release-haskell.nix: don't test microhs on musl, add hugs
-Date: Tue, 14 Apr 2026 09:54:59 +0000
-Message-ID: <509877.patch.2be5dcd9dbbd@nixpkgs.nixlore.dev>
-In-Reply-To: <509877@nixpkgs.nixlore.dev>
-References: <509877@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: __noChroot = true breaks Linux builds with sandbox = true
+Date: Tue, 14 Apr 2026 09:55:03 +0000
+Message-ID: <509758.c4242983805@nixpkgs.nixlore.dev>
+In-Reply-To: <509758@nixpkgs.nixlore.dev>
+References: <509758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509877/commits/2be5dcd9dbbd47e9e18c023160798ced6932a9f6
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509758#issuecomment-4242983805
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index a516108461d9..6ed29a18e494 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -293,6 +293,7 @@ let
-         hlint
-         hpack
-         hscolour
-+        hugs
-         icepeak
-         ihaskell
-         jacinda
-@@ -376,7 +377,10 @@ let
-             "aarch64-darwin"
-           ]
-           {
--            haskell.compiler = packagePlatforms pkgs.pkgsMusl.haskell.compiler;
-+            haskell.compiler = packagePlatforms (
-+              # hugs doesn't build on musl yet
-+              lib.filterAttrs (name: _: !(lib.hasPrefix "microhs" name)) pkgs.pkgsMusl.haskell.compiler
-+            );
- 
-             # Get some cache going for MUSL-enabled GHC.
-             haskellPackages = {
+https://github.com/NixOS/nixpkgs/pull/508010
