@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jetbrains.*-oss: 2025.3 -> 2026.1
-Date: Mon, 13 Apr 2026 22:05:26 +0000
-Message-ID: <506152.c4239925624@nixpkgs.nixlore.dev>
-In-Reply-To: <506152@nixpkgs.nixlore.dev>
-References: <506152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.submoduleWith: prevent duplication from reimport
+Date: Tue, 14 Apr 2026 00:50:57 +0000
+Message-ID: <506165.closed.1776127857@nixpkgs.nixlore.dev>
+In-Reply-To: <506165@nixpkgs.nixlore.dev>
+References: <506165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506152#issuecomment-4239925624
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506165
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For installer what I did is to build patched vendorDir and then did manual `bazel run --vendor_dir=/nix/store/... @community//build:i_build_target -- ...` to see what it does
+Closed without merging.
