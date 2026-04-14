@@ -1,41 +1,34 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jq: Integer overflow in jvp_string_append() allows Heap-based Buffer Overflow
-Date: Tue, 14 Apr 2026 11:24:10 +0000
-Message-ID: <509911@nixpkgs.nixlore.dev>
+Subject: GIMP XPM File Parsing Integer Overflow Remote Code Execution Vulnerability
+Date: Tue, 14 Apr 2026 11:24:12 +0000
+Message-ID: <509912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509912
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32316](https://nvd.nist.gov/vuln/detail/CVE-2026-32316)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1090)
-- affected package maintainers: cc @ncfavier, @Artturin, @7c6f434c, @06kellyjac
+- [CVE-2026-4154](https://nvd.nist.gov/vuln/detail/CVE-2026-4154)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1091)
+- affected package maintainers: cc @jtojnar
 
 ## Description
 
-jq is a command-line JSON processor. An integer overflow vulnerability exists through version 1.8.1 within the jvp_string_append() and jvp_string_copy_replace_bad functions, where concatenating strings with a combined length exceeding 2^31 bytes causes a 32-bit unsigned integer overflow in the buffer allocation size calculation, resulting in a drastically undersized heap buffer. Subsequent memory copy operations then write the full string data into this undersized buffer, causing a heap buffer overflow classified as CWE-190 (Integer Overflow) leading to CWE-122 (Heap-based Buffer Overflow). Any system evaluating untrusted jq queries is affected, as an attacker can crash the process or potentially achieve further exploitation through heap corruption by crafting queries that produce extremely large strings. The root cause is the absence of string size bounds checking, unlike arrays and objects which already have size limits. The issue has been addressed in commit e47e56d226519635768e6aab2f38f0ab037c09e5.
+GIMP XPM File Parsing Integer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GIMP. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
+
+The specific flaw exists within the parsing of XPM files. The issue results from the lack of proper validation of user-supplied data, which can result in an integer overflow before allocating a buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28901.
 
 ## References
 
-- [https://github.com/jqlang/jq/security/advisories/GHSA-q3h9-m34w-h76f](https://github.com/jqlang/jq/security/advisories/GHSA-q3h9-m34w-h76f) (`x_refsource_CONFIRM`)
-- [https://github.com/jqlang/jq/commit/e47e56d226519635768e6aab2f38f0ab037c09e5](https://github.com/jqlang/jq/commit/e47e56d226519635768e6aab2f38f0ab037c09e5) (`x_refsource_MISC`)
-
-**8.2 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): High (H)
+- [ZDI-26-221](https://www.zerodayinitiative.com/advisories/ZDI-26-221/) (`x_research-advisory`)
+- [vendor-provided URL](https://gitlab.gnome.org/GNOME/gimp/-/commit/2e7ed91793792d9e980b2df4c829e9aa60459253) (`vendor-advisory`)
 
 Affected packages
-- `jq` (1.8.1@nixos-25.11, 1.8.1@nixos-unstable)
+- `gimp` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
+- `gimp2` (2.10.38@nixos-25.11, 2.10.38@nixos-unstable)
+- `gimp3` (3.0.4@nixos-25.11, 3.0.8@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509911
+GitHub: https://github.com/NixOS/nixpkgs/issues/509912
