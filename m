@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] readest: 0.9.100 -> 0.10.6
-Date: Tue, 14 Apr 2026 12:46:34 +0000
-Message-ID: <505855.c4243976236@nixpkgs.nixlore.dev>
-In-Reply-To: <505855@nixpkgs.nixlore.dev>
-References: <505855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_117: init at 0.2.117
+Date: Tue, 14 Apr 2026 17:33:03 +0000
+Message-ID: <505968.merged.1776187983@nixpkgs.nixlore.dev>
+In-Reply-To: <505968@nixpkgs.nixlore.dev>
+References: <505968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505855#issuecomment-4243976236
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505968
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2949
+Merged into master as 99f97eb873d2205f78666bf26527b72ea289ab36.
