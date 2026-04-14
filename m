@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.81.0 -> 0.81.1
-Date: Tue, 14 Apr 2026 16:13:09 +0000
-Message-ID: <509733.c4245439057@nixpkgs.nixlore.dev>
-In-Reply-To: <509733@nixpkgs.nixlore.dev>
-References: <509733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-18 -> 7.1.2-19
+Date: Tue, 14 Apr 2026 16:14:55 +0000
+Message-ID: <509960.r4107506038@nixpkgs.nixlore.dev>
+In-Reply-To: <509960@nixpkgs.nixlore.dev>
+References: <509960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509733#issuecomment-4245439057
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509960#pullrequestreview-4107506038
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
