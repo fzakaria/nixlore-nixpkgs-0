@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
-Date: Tue, 14 Apr 2026 16:56:42 +0000
-Message-ID: <509719.c4245703568@nixpkgs.nixlore.dev>
-In-Reply-To: <509719@nixpkgs.nixlore.dev>
-References: <509719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 18.9.0 -> 18.10.1
+Date: Tue, 14 Apr 2026 16:56:53 +0000
+Message-ID: <509854.r4107754831@nixpkgs.nixlore.dev>
+In-Reply-To: <509854@nixpkgs.nixlore.dev>
+References: <509854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4245703568
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509854#pullrequestreview-4107754831
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'll be some time before ZLS even supports 0.16 after looking at the commits. They only recently bumped to a newer pre-release 0.16 dev version. This should be good to merge imo.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
