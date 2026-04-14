@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] optiland: init at 0.6.0
-Date: Tue, 14 Apr 2026 12:08:08 +0000
-Message-ID: <509199.closed.1776168488@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 12:08:09 +0000
+Message-ID: <509199.reopened.1776168489@nixpkgs.nixlore.dev>
 In-Reply-To: <509199@nixpkgs.nixlore.dev>
 References: <509199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
