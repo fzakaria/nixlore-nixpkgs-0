@@ -1,48 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri-qt6.geonames: init at 0.3.2
-Date: Tue, 14 Apr 2026 08:26:52 +0000
-Message-ID: <509858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri-qt6.geonames: init at 0.3.2
+Date: Tue, 14 Apr 2026 08:26:53 +0000
+Message-ID: <509858.patch.af7bfba1fe0d@nixpkgs.nixlore.dev>
+In-Reply-To: <509858@nixpkgs.nixlore.dev>
+References: <509858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509858/commits/af7bfba1fe0d19c2ab49b1a3ddfa44b1af398800
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same as `lomiri.geonames`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The same as lomiri.geonames.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509858
-base-commit: 7a0aafa5f9665ddc676a3c1f17c53603eae7ea03
+ pkgs/desktops/lomiri/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index c4fc4757226e..f5594b7a942d 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -25,6 +25,7 @@ let
+       #### Development tools / libraries
+       cmake-extras = callPackage ./development/cmake-extras { };
+       deviceinfo = callPackage ./development/deviceinfo { };
++      geonames = callPackage ./development/geonames { };
+       gsettings-qt = callPackage ./development/gsettings-qt { };
+       lomiri-api = callPackage ./development/lomiri-api { };
+       lomiri-app-launch = callPackage ./development/lomiri-app-launch { };
+@@ -78,7 +79,6 @@ let
+       lomiri-session = callPackage ./data/lomiri-session { };
+ 
+       #### Development tools / libraries
+-      geonames = callPackage ./development/geonames { };
+       gmenuharness = callPackage ./development/gmenuharness { };
+       libusermetrics = callPackage ./development/libusermetrics { };
+       qtmir = callPackage ./development/qtmir { };
