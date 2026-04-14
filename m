@@ -1,20 +1,15 @@
-From: "RSWilli" <RSWilli@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: COSMIC desktop launches VSCode without new privileges
-Date: Tue, 14 Apr 2026 16:53:20 +0000
-Message-ID: <509500.c4245684669@nixpkgs.nixlore.dev>
-In-Reply-To: <509500@nixpkgs.nixlore.dev>
-References: <509500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offlineimap: 8.0.1 -> 8.0.2
+Date: Tue, 14 Apr 2026 16:54:29 +0000
+Message-ID: <509441.merged.1776185669@nixpkgs.nixlore.dev>
+In-Reply-To: <509441@nixpkgs.nixlore.dev>
+References: <509441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509500#issuecomment-4245684669
-X-GitHub-Login: RSWilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509441
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exact log message of the sudo command:
-
-```
-sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
-sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
-```
+Merged into master as d69eaa436ed1ab3d8e4c8bb2fbaf3fa3df975ae8.
