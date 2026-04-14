@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: 0.26.3 -> 0.27.0
-Date: Tue, 14 Apr 2026 17:32:16 +0000
-Message-ID: <510030.patch.e688c8e81b47@nixpkgs.nixlore.dev>
-In-Reply-To: <510030@nixpkgs.nixlore.dev>
-References: <510030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: skip optional + ++ in evalOptionValue when no default
+Date: Tue, 14 Apr 2026 17:32:55 +0000
+Message-ID: <510028.c4245909179@nixpkgs.nixlore.dev>
+In-Reply-To: <510028@nixpkgs.nixlore.dev>
+References: <510028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510030/commits/e688c8e81b470d2c6750fe453e0fd3ef09592231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510028#issuecomment-4245909179
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index db3775c431ad..e85fed6926aa 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.26.3";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/Bgt5dROZVbtRHhRiwGzNdZgXb5KSmRV0S9sXyETF/k=";
-+    hash = "sha256-rJhY2U7GMzt8/yoXKyHc0no38nfdYTnGn8ghdeNhM2Q=";
-   };
- 
--  cargoHash = "sha256-blyzKp25kWFrVo+FCfYp5Kd3LPqmNuSYgBdiibzMX1c=";
-+  cargoHash = "sha256-n/KVarvd3gcWLYZD5Ww7XoMRHRuTcldxI/HB4Wta5NA=";
- 
-   meta = {
-     homepage = "https://github.com/CramBL/mdns-scanner";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510028`
+Commit: `1bec8475a6d34b8ae60bb1c3ba91a95798c919b1`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- extra-container
+- nixos-container
+- nixpkgs-manual
+- tests.lib-tests
