@@ -1,47 +1,70 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] motrix-next: 3.6.8 -> 3.8.3, disable tests on macOS
-Date: Tue, 14 Apr 2026 13:29:39 +0000
-Message-ID: <509972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] motrix-next: 3.6.8 -> 3.8.3, disable tests on macOS
+Date: Tue, 14 Apr 2026 13:29:40 +0000
+Message-ID: <509972.patch.123ddea7a94a@nixpkgs.nixlore.dev>
+In-Reply-To: <509972@nixpkgs.nixlore.dev>
+References: <509972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509972/commits/123ddea7a94abfe357a1e28fad55505a5fcda828
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #509936.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509972
-base-commit: bc0d297a87c5245f2c076cfba06afad1dec85898
+ pkgs/by-name/mo/motrix-next/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/mo/motrix-next/package.nix b/pkgs/by-name/mo/motrix-next/package.nix
+index a8df486edd5f..9a5d2900bb90 100644
+--- a/pkgs/by-name/mo/motrix-next/package.nix
++++ b/pkgs/by-name/mo/motrix-next/package.nix
+@@ -25,16 +25,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "motrix-next";
+-  version = "3.6.8";
++  version = "3.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "AnInsomniacy";
+     repo = "motrix-next";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nn1YivQ7UCRpWnWa2w0F06n6bQrMJ1d8Gb84hY6K5WE=";
++    hash = "sha256-PPzNdhRYKwABKH7Fh0l0gdZEDn0ZljshAeetetPxXHQ=";
+   };
+ 
+-  cargoHash = "sha256-mrzyIvHlfs3epOm3ZKPetmJOCKpZdHlfosOP7iLlu1k=";
++  cargoHash = "sha256-lvfmhYx7HSk3SrCJ03pZwq3ZAXnGtv2MIKX8+N5lQMc=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs)
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       src
+       ;
+     inherit pnpm;
+-    hash = "sha256-WvcN4LLRKiOxYEjImZ7VerwHFj33ELJvDKyP3F2UYG8=";
++    hash = "sha256-s/xKVhY6NRIGbVkaXOei9z9n0CQkoK5eGhc5/WcEGFI=";
+     fetcherVersion = 3;
+   };
+ 
+@@ -73,7 +73,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  checkFlags = lib.optional stdenv.hostPlatform.isDarwin "--skip=commands::protocol::tests::macos_tests::get_default_handler_bundle_id_returns_some_for_https";
++  # Some tests on macOS attempt to retrieve system settings, such as the default browser and system proxy.
++  doCheck = !stdenv.hostPlatform.isDarwin;
+ 
+   # Deactivate the upstream update mechanism
+   postPatch = ''
+@@ -98,7 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         ]
+       }
+       # Tricky way to make the protocol handler desktop file point to the wrapper
+-      --set-default APPIMAGE $out/bin/motrix-next
++      --set-default APPIMAGE motrix-next
+     )
+     wrapGApp $out/bin/motrix-next
+   '';
