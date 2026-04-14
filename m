@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nextcloud{31,32}.packages.apps.recognize: fix taskset command not found
-Date: Tue, 14 Apr 2026 20:01:06 +0000
-Message-ID: <510077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud{31,32}.packages.apps.recognize: fix taskset command not found
+Date: Tue, 14 Apr 2026 20:01:07 +0000
+Message-ID: <510077.patch.f2b9d4db30cc@nixpkgs.nixlore.dev>
+In-Reply-To: <510077@nixpkgs.nixlore.dev>
+References: <510077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510077/commits/f2b9d4db30cc4511d634b4689a005cb81d2f6f92
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #509891.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 64d4587f629a37b54799c93c37b5f681f1633b30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510077
-base-commit: ed028b301235430ab6b8b923ed99c9a3a4ff3b21
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+index 93a5db0a52cd..824e88222ec7 100644
+--- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
++++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+@@ -81,6 +81,11 @@ stdenv.mkDerivation rec {
+     sed  -i '/public function run/areturn ; //skip' recognize/lib/Migration/InstallDeps.php
+ 
+     ln -s ${lib.getExe ffmpeg-headless} recognize/node_modules/ffmpeg-static/ffmpeg
++
++    substituteInPlace recognize/lib/Classifiers/Classifier.php \
++      --replace-fail \
++        'taskset' \
++        '${lib.getExe' util-linux "taskset"}'
+   '';
+ 
+   nativeBuildInputs = lib.optionals useLibTensorflow [
