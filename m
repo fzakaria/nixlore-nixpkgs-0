@@ -1,17 +1,89 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: short-circuit mergeDefinitions for plain singletons
-Date: Tue, 14 Apr 2026 12:54:38 +0000
-Message-ID: <509195.c4244028347@nixpkgs.nixlore.dev>
-In-Reply-To: <509195@nixpkgs.nixlore.dev>
-References: <509195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocf-resource-agents: enable strictDeps, modernize
+Date: Tue, 14 Apr 2026 13:12:48 +0000
+Message-ID: <509237.c4244144551@nixpkgs.nixlore.dev>
+In-Reply-To: <509237@nixpkgs.nixlore.dev>
+References: <509237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509195#issuecomment-4244028347
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509237#issuecomment-4244144551
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+## `nixpkgs-review` result
 
-Would appreciate more time for `NixOS/module-system` maintainers to have a chance to review
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509237`
+Commit: `327fd39fabecd7a18140b644f6d78199045b0c18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 63 packages built:
+
+- appvm
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- drbd
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- gnome-boxes
+- kraft
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- ocf-resource-agents
+- pacemaker
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl5Packages.SysVirt.devdoc)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- xen (python313Packages.xen)
+- xen.boot (python313Packages.xen.boot)
+- xen.dev (python313Packages.xen.dev)
+- xen.doc (python313Packages.xen.doc)
+- xen.man (python313Packages.xen.man)
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.libvirt
+- python314Packages.libvirt.dist
+- python314Packages.xen
+- python314Packages.xen.boot
+- python314Packages.xen.dev
+- python314Packages.xen.doc
+- python314Packages.xen.man
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_3_3.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- xen-guest-agent
