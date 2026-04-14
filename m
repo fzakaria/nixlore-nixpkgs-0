@@ -1,41 +1,46 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jq: Missing runtime type checks for _strindices lead to crash and limited memory disclosure
-Date: Tue, 14 Apr 2026 11:25:01 +0000
-Message-ID: <509930@nixpkgs.nixlore.dev>
+Subject: ImageMagick: Stack Overflow via Recursive FX Expression Parsing
+Date: Tue, 14 Apr 2026 11:25:04 +0000
+Message-ID: <509931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509931
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-39956](https://nvd.nist.gov/vuln/detail/CVE-2026-39956)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1108)
-- affected package maintainers: cc @ncfavier, @Artturin, @7c6f434c, @06kellyjac
+- [CVE-2026-33902](https://nvd.nist.gov/vuln/detail/CVE-2026-33902)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1109)
+- affected package maintainers: cc @dotlambda, @rhendric, @faukah
 
 ## Description
 
-jq is a command-line JSON processor. In commits after 69785bf77f86e2ea1b4a20ca86775916889e91c9, the _strindices builtin in jq's src/builtin.c passes its arguments directly to jv_string_indexes() without verifying they are strings, and jv_string_indexes() in src/jv.c relies solely on assert() checks that are stripped in release builds compiled with -DNDEBUG. This allows an attacker to crash jq trivially with input like _strindices(0), and by crafting a numeric value whose IEEE-754 bit pattern maps to a chosen pointer, achieve a controlled pointer dereference and limited memory read/probe primitive. Any deployment that evaluates untrusted jq filters against a release build is vulnerable. This issue has been patched in commit fdf8ef0f0810e3d365cdd5160de43db46f57ed03.
+ImageMagick is free and open-source software used for editing and manipulating digital images. In versions below both 7.1.2-19 and 6.9.13-44, a stack overflow vulnerability in ImageMagick's FX expression parser allows an attacker to crash the process by providing a deeply nested expression. This issue has been fixed in versions 6.9.13-44 and 7.1.2-19.
 
 ## References
 
-- [https://github.com/jqlang/jq/security/advisories/GHSA-6gc3-3g9p-xx28](https://github.com/jqlang/jq/security/advisories/GHSA-6gc3-3g9p-xx28) (`x_refsource_CONFIRM`)
-- [https://github.com/jqlang/jq/commit/fdf8ef0f0810e3d365cdd5160de43db46f57ed03](https://github.com/jqlang/jq/commit/fdf8ef0f0810e3d365cdd5160de43db46f57ed03) (`x_refsource_MISC`)
+- [https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f4qm-vj5j-9xpw](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f4qm-vj5j-9xpw) (`x_refsource_CONFIRM`)
+- [https://github.com/ImageMagick/ImageMagick/commit/d3c0a37485314c5ccef72efb18f3847cd53868ba](https://github.com/ImageMagick/ImageMagick/commit/d3c0a37485314c5ccef72efb18f3847cd53868ba) (`x_refsource_MISC`)
 
-**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
+- Confidentiality (C): None (N)
 - Integrity (I): None (N)
 - Availability (A): High (H)
 
 Affected packages
-- `jq` (1.8.1@nixos-25.11, 1.8.1@nixos-unstable)
+- `imagemagick` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6` (6.9.13-38@nixos-25.11)
+- `imagemagickBig` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6Big` (6.9.13-38@nixos-25.11)
+- `imagemagick_light` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6_light` (6.9.13-38@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509930
+GitHub: https://github.com/NixOS/nixpkgs/issues/509931
