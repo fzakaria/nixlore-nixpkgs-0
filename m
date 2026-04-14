@@ -1,17 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: short-circuit mergeDefinitions for plain singletons
-Date: Tue, 14 Apr 2026 05:38:35 +0000
-Message-ID: <509195.r4103559242@nixpkgs.nixlore.dev>
-In-Reply-To: <509195@nixpkgs.nixlore.dev>
-References: <509195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] vaultwarden: 1.35.4 -> 1.35.6; vaultwarden.webvault: 2026.1.1+0 -> 2026.2.0+0
+Date: Tue, 14 Apr 2026 05:40:34 +0000
+Message-ID: <509542.r4103568176@nixpkgs.nixlore.dev>
+In-Reply-To: <509542@nixpkgs.nixlore.dev>
+References: <509542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509195#pullrequestreview-4103559242
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509542#pullrequestreview-4103568176
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+You're not actually using `rust_1_94`.
