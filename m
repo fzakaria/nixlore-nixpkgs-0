@@ -1,15 +1,17 @@
-From: "malteneuss" <malteneuss@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: Add missing datasets dependency for local "transformers" text-to-speech (TTS)
-Date: Tue, 14 Apr 2026 19:46:07 +0000
-Message-ID: <509699.c4246676608@nixpkgs.nixlore.dev>
-In-Reply-To: <509699@nixpkgs.nixlore.dev>
-References: <509699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.6.0 -> 8.6.1
+Date: Tue, 14 Apr 2026 19:46:17 +0000
+Message-ID: <509894.r4108675386@nixpkgs.nixlore.dev>
+In-Reply-To: <509894@nixpkgs.nixlore.dev>
+References: <509894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699#issuecomment-4246676608
-X-GitHub-Login: malteneuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509894#pullrequestreview-4108675386
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
