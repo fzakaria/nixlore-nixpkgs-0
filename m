@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 22.40.0 -> 22.41.0
-Date: Tue, 14 Apr 2026 21:00:22 +0000
-Message-ID: <510035.r4109191819@nixpkgs.nixlore.dev>
-In-Reply-To: <510035@nixpkgs.nixlore.dev>
-References: <510035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm-py: relax all dependencies
+Date: Tue, 14 Apr 2026 21:01:47 +0000
+Message-ID: <509884.r4109198730@nixpkgs.nixlore.dev>
+In-Reply-To: <509884@nixpkgs.nixlore.dev>
+References: <509884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510035#pullrequestreview-4109191819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509884#pullrequestreview-4109198730
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
