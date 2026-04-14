@@ -1,22 +1,27 @@
-From: "state-plumber" <state-plumber@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sequoia-chameleon-gnupg: add wrappers to mimic gpg
-Date: Tue, 14 Apr 2026 07:32:42 +0000
-Message-ID: <507547.rc3077814379@nixpkgs.nixlore.dev>
-In-Reply-To: <507547.rc3071713956@nixpkgs.nixlore.dev>
-References: <507547@nixpkgs.nixlore.dev> <507547.rc3071713956@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 08:53:07 +0000
+Message-ID: <507547.rc3078241103@nixpkgs.nixlore.dev>
+In-Reply-To: <507547.patch.ceb5ad8e3243@nixpkgs.nixlore.dev>
+References: <507547@nixpkgs.nixlore.dev> <507547.patch.ceb5ad8e3243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547#discussion_r3077814379
-X-GitHub-Login: state-plumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547#discussion_r3078241103
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-> @@ -66,5 +66,6 @@ rustPlatform.buildRustPackage rec {
->      license = lib.licenses.gpl3Plus;
->      maintainers = with lib.maintainers; [ nickcao ];
->      mainProgram = "gpg-sq";
-> +    priority = 5;
+> @@ -33,6 +37,26 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      --subst-var-by gpgconf ${lib.getExe' gnupg "gpgconf"} \
+> +      --subst-var-by sed ${lib.getExe' gnused "sed"} \
+> +      --subst-var out
+> +
+> +    # Additional wrappers.
+> +    chmod +x $out/bin/gpgconf
+> +    ln -s gpg $out/bin/gpg2
+> +    ln -s ${gnupg}/bin/gpg $out/bin/gpg-g10code
 
-Comment added.
+Maybe use `lib.getExe'` here too? Sorry I noticed this only now.
