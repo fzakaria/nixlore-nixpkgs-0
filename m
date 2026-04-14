@@ -1,31 +1,25 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/restic: allow passing global flags to the restic binary
-Date: Tue, 14 Apr 2026 11:29:13 +0000
-Message-ID: <453881.c4243518601@nixpkgs.nixlore.dev>
-In-Reply-To: <453881@nixpkgs.nixlore.dev>
-References: <453881@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 12:28:51 +0000
+Message-ID: <453881.rc3079420936@nixpkgs.nixlore.dev>
+In-Reply-To: <453881.patch.bfbd2165440c@nixpkgs.nixlore.dev>
+References: <453881@nixpkgs.nixlore.dev> <453881.patch.bfbd2165440c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453881#issuecomment-4243518601
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453881#discussion_r3079420936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -227,6 +227,18 @@ in
+>                ];
+>              };
+>  
+> +            extraOpts = lib.mkOption {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453881 --package nixosTests.restic --package restic`
-Commit: `bfbd2165440c7ed076b50cbc5e4f3b0dbf276e15`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.restic
-
-  :white_check_mark: 1 package built:
-
-- restic
+```suggestion
+            extraArgs = lib.mkOption {
+```
+Aren't thos args?
