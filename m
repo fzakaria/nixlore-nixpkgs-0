@@ -1,59 +1,40 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter: avoid deprecated hostPlatform default
-Date: Tue, 14 Apr 2026 18:25:48 +0000
-Message-ID: <510049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter: avoid deprecated hostPlatform default
+Date: Tue, 14 Apr 2026 18:25:49 +0000
+Message-ID: <510049.patch.095f7867e02d@nixpkgs.nixlore.dev>
+In-Reply-To: <510049@nixpkgs.nixlore.dev>
+References: <510049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510049/commits/095f7867e02dcd51b6a3696791cec57997ca51ae
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- remove the deprecated `hostPlatform ? stdenv.hostPlatform` default from `pkgs/development/compilers/flutter/host-artifacts.nix`
-- bind `hostPlatform` from `stdenv.hostPlatform` locally instead, preserving behavior while avoiding the warning during evaluation
-- this was reproduced through `pkgs.localsend`
+Evaluate Flutter host artifacts through stdenv.hostPlatform directly instead of using a deprecated hostPlatform default argument.
 
-## Original warning
-```text
+This warning is easy to hit through pkgs.localsend evaluation:
+
 evaluation warning: 'hostPlatform' has been renamed to/replaced by 'stdenv.hostPlatform'
-```
-## Verification
-```text
-NIX_ABORT_ON_WARN=1 nix-instantiate --eval --strict --expr 'let pkgs = import /home/bob.vanderlinden/projects/nixpkgs-hostplatform-fix {}; in pkgs.localsend.drvPath'
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510049
-base-commit: 9f01bdb6632a2c82b5db92239e4028446842841d
+ pkgs/development/compilers/flutter/host-artifacts.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/flutter/host-artifacts.nix b/pkgs/development/compilers/flutter/host-artifacts.nix
+index 444e5cabd764..cc584d08ee00 100644
+--- a/pkgs/development/compilers/flutter/host-artifacts.nix
++++ b/pkgs/development/compilers/flutter/host-artifacts.nix
+@@ -7,11 +7,11 @@
+   useNixpkgsEngine,
+   engines,
+   fetchurl,
+-  hostPlatform ? stdenv.hostPlatform,
+   supportedTargetFlutterPlatforms,
+ }:
+ 
+ let
++  hostPlatform = stdenv.hostPlatform;
+   hostConstants = constants.makeConstants hostPlatform;
+ 
+   engineBaseUrl = "https://storage.googleapis.com/flutter_infra_release/flutter/${engineVersion}/";
