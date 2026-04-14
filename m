@@ -1,15 +1,59 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.41 -> 1.42
-Date: Tue, 14 Apr 2026 18:25:09 +0000
-Message-ID: <509754.merged.1776191109@nixpkgs.nixlore.dev>
-In-Reply-To: <509754@nixpkgs.nixlore.dev>
-References: <509754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter: avoid deprecated hostPlatform default
+Date: Tue, 14 Apr 2026 18:25:48 +0000
+Message-ID: <510049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509754
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510049
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca5fa3c5034be3c988dcd4186808fd21deed27d7.
+## Summary
+- remove the deprecated `hostPlatform ? stdenv.hostPlatform` default from `pkgs/development/compilers/flutter/host-artifacts.nix`
+- bind `hostPlatform` from `stdenv.hostPlatform` locally instead, preserving behavior while avoiding the warning during evaluation
+- this was reproduced through `pkgs.localsend`
+
+## Original warning
+```text
+evaluation warning: 'hostPlatform' has been renamed to/replaced by 'stdenv.hostPlatform'
+```
+## Verification
+```text
+NIX_ABORT_ON_WARN=1 nix-instantiate --eval --strict --expr 'let pkgs = import /home/bob.vanderlinden/projects/nixpkgs-hostplatform-fix {}; in pkgs.localsend.drvPath'
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510049
+base-commit: 9f01bdb6632a2c82b5db92239e4028446842841d
