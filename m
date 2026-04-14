@@ -1,66 +1,31 @@
-From: "ayushthoren" <ayushthoren@users.noreply.github.com>
+From: "Ayush Thoren" <ayushthoren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares-nixos-extensions: quote username in users.users attribute
-Date: Tue, 14 Apr 2026 05:23:42 +0000
-Message-ID: <509820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares-nixos-extensions: quote username in users.users attribute
+Date: Tue, 14 Apr 2026 05:23:43 +0000
+Message-ID: <509820.patch.351c44a8dc50@nixpkgs.nixlore.dev>
+In-Reply-To: <509820@nixpkgs.nixlore.dev>
+References: <509820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509820/commits/351c44a8dc509cb9c3a0d38a1eaee307d7d9c34b
 X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Calamares NixOS module generates a `configuration.nix` snippet of the form:
-```
-users.users.<username> = { ... };
-```
-This assumes that `<username>` is a valid unquoted Nix identifier, which isn't always the case.
-
-For example, usernames such as `else` (a reserved keyword) cause a syntax error during installation:
-```
-error: syntax error, **unexpected ELSE**
-```
-This results in the installation process aborting.
-
-The solution is to place the username attribute in quotes:
-```
-users.users."<username>" = { ... };
-```
-This ensures that all usernames are handled correctly by Nix.
-
-Fixes #509356
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509820
-base-commit: 94edd57da0e9e894031be199d527ef648c302b18
+ .../ca/calamares-nixos-extensions/src/modules/nixos/main.py     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+index 40815d27b4ac..b078774f4c6c 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+@@ -247,7 +247,7 @@ cfgmisc = """  # Enable CUPS to print documents.
+ 
+ """
+ cfgusers = """  # Define a user account. Don't forget to set a password with ‘passwd’.
+-  users.users.@@username@@ = {
++  users.users."@@username@@" = {
+     isNormalUser = true;
+     description = "@@fullname@@";
+     extraGroups = [ @@groups@@ ];
