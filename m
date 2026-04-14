@@ -1,15 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] firefox-devedition-unwrapped: 150.0b3 -> 150.0b7
-Date: Tue, 14 Apr 2026 10:26:34 +0000
-Message-ID: <508561.merged.1776162394@nixpkgs.nixlore.dev>
-In-Reply-To: <508561@nixpkgs.nixlore.dev>
-References: <508561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangareader: 2.3.0 -> 2.4.0
+Date: Tue, 14 Apr 2026 10:47:59 +0000
+Message-ID: <508757.c4243285457@nixpkgs.nixlore.dev>
+In-Reply-To: <508757@nixpkgs.nixlore.dev>
+References: <508757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508561
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508757#issuecomment-4243285457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e03734e2ab3d10e9e513a6ff4524c42e0f555ccd.
+@zendo wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
