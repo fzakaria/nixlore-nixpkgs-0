@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagref: 1.11.0 -> 1.12.1
-Date: Tue, 14 Apr 2026 05:29:11 +0000
-Message-ID: <509823.patch.02a6b77eb48e@nixpkgs.nixlore.dev>
-In-Reply-To: <509823@nixpkgs.nixlore.dev>
-References: <509823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-unifi-access: 1.1.4 -> 1.1.5
+Date: Tue, 14 Apr 2026 05:30:48 +0000
+Message-ID: <509821.c4241495425@nixpkgs.nixlore.dev>
+In-Reply-To: <509821@nixpkgs.nixlore.dev>
+References: <509821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509823/commits/02a6b77eb48ec5644dd00843c1bca92da056d476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509821#issuecomment-4241495425
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tagref/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tagref/package.nix b/pkgs/by-name/ta/tagref/package.nix
-index d4165f220a2d..cf1979f0f06d 100644
---- a/pkgs/by-name/ta/tagref/package.nix
-+++ b/pkgs/by-name/ta/tagref/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tagref";
--  version = "1.11.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "stepchowfun";
-     repo = "tagref";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-DjxRK3Ih58vzxvPM0YmRkFU4fogiFsI/WrdHyAonQ7A=";
-+    sha256 = "sha256-tsiotSQsf3wlp5wlzV0MHavCieW9LMb3Ei+eKve0O/4=";
-   };
- 
--  cargoHash = "sha256-Pj86GQoIAf20F7z18Er7frX0aRacGNDQpeyUdr5kwz4=";
-+  cargoHash = "sha256-3nGdM3Qv3y5byQI1Txv0VNi2cQZ7RP5tEXFWuom2SOY=";
- 
-   meta = {
-     description = "Manage cross-references in your code";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509821`
+Commit: [`65ea35e65114eec4d8d69a0ea314d0a921a94b33`](https://github.com/NixOS/nixpkgs/commit/65ea35e65114eec4d8d69a0ea314d0a921a94b33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65ea35e65114eec4d8d69a0ea314d0a921a94b33..pull/509821/head))
+Merge: [`be3f8c4280f28b8d95fd0ca2020a10a7ee510301`](https://github.com/NixOS/nixpkgs/commit/be3f8c4280f28b8d95fd0ca2020a10a7ee510301)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/24382531585
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.py-unifi-access
+- python313Packages.py-unifi-access.dist
+- python314Packages.py-unifi-access
+- python314Packages.py-unifi-access.dist
+- tests.home-assistant-components.unifi_access
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.py-unifi-access
+- python313Packages.py-unifi-access.dist
+- python314Packages.py-unifi-access
+- python314Packages.py-unifi-access.dist
+- tests.home-assistant-components.unifi_access
