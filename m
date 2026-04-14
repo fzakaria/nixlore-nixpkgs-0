@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.81.0 -> 0.81.1
-Date: Tue, 14 Apr 2026 16:26:31 +0000
-Message-ID: <509733.c4245519755@nixpkgs.nixlore.dev>
-In-Reply-To: <509733@nixpkgs.nixlore.dev>
-References: <509733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.9577.43 -> 1.9600.41
+Date: Tue, 14 Apr 2026 16:26:32 +0000
+Message-ID: <509832.c4245519852@nixpkgs.nixlore.dev>
+In-Reply-To: <509832@nixpkgs.nixlore.dev>
+References: <509832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509733#issuecomment-4245519755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509832#issuecomment-4245519852
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diogotcorreia wants to merge this PR.
+@sarahec wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,8 +23,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: diogotcorreia is a maintainer of all touched packages.
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
