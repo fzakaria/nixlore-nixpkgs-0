@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.37.0 -> 0.37.2
-Date: Tue, 14 Apr 2026 05:40:33 +0000
-Message-ID: <509815.c4241527974@nixpkgs.nixlore.dev>
-In-Reply-To: <509815@nixpkgs.nixlore.dev>
-References: <509815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.7.1 -> 1.7.2
+Date: Tue, 14 Apr 2026 05:44:14 +0000
+Message-ID: <509600.rc3077350298@nixpkgs.nixlore.dev>
+In-Reply-To: <509600.patch.8cc2abe52487@nixpkgs.nixlore.dev>
+References: <509600@nixpkgs.nixlore.dev> <509600.patch.8cc2abe52487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509815#issuecomment-4241527974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509600#discussion_r3077350298
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@caverav wants to merge this PR.
+> diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
+> @@ -26,19 +28,13 @@ let
+> [...]
+> -    hash = "sha256-T3Y9eWwBVxGPISZ3EZndAR6mwsq4g67RRCPpoZPuh+0=";
+> -  };
+> +  pname = "${pdfding.pname}-frontend";
+> +  inherit (pdfding) src version;
+>  
+>    npmDeps = fetchNpmDeps {
+>      inherit (finalAttrs) src;
+>      name = "pdfding-frontend-${finalAttrs.version}-npm-deps";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: caverav is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: caverav is a maintainer of all touched packages.
+Some nitpick would be to change this to:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    name = "${finalAttrs.name}-npm-deps";
+```
