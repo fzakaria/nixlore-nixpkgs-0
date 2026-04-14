@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etherape: 0.9.21 -> 0.9.22
-Date: Tue, 14 Apr 2026 12:46:32 +0000
-Message-ID: <509955.patch.9e45b43c5374@nixpkgs.nixlore.dev>
-In-Reply-To: <509955@nixpkgs.nixlore.dev>
-References: <509955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-ergo: 2.6.2 -> 2.6.3
+Date: Tue, 14 Apr 2026 12:47:48 +0000
+Message-ID: <509948.r4105991830@nixpkgs.nixlore.dev>
+In-Reply-To: <509948@nixpkgs.nixlore.dev>
+References: <509948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509955/commits/9e45b43c5374a27799394c5b5d149c14581bd055
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509948#pullrequestreview-4105991830
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etherape/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/et/etherape/package.nix b/pkgs/by-name/et/etherape/package.nix
-index 6dd181e18be8..2ea73e51fbfc 100644
---- a/pkgs/by-name/et/etherape/package.nix
-+++ b/pkgs/by-name/et/etherape/package.nix
-@@ -13,10 +13,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "etherape";
--  version = "0.9.21";
-+  version = "0.9.22";
-   src = fetchurl {
-     url = "mirror://sourceforge/etherape/etherape-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-SckN87uIDTxg36xERMqPxdaLqPNrgg7V+Hc4HJoHF1w=";
-+    sha256 = "sha256-6UxVArQKeyKMCsptMa/eyQELx/0QG6ZIpiacEBXnIGs=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
