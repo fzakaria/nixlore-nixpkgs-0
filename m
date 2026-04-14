@@ -1,82 +1,86 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firewalld: 2.4.0 -> 2.4.2
-Date: Tue, 14 Apr 2026 04:16:46 +0000
-Message-ID: <509812.patch.bc9cc199e432@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firewalld: don't depend on nm-connection-editor
+Date: Tue, 14 Apr 2026 04:16:47 +0000
+Message-ID: <509812.patch.737356d7d9fe@nixpkgs.nixlore.dev>
 In-Reply-To: <509812@nixpkgs.nixlore.dev>
 References: <509812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509812/commits/bc9cc199e43200282c4cecdfa70df146a4a48652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509812/commits/737356d7d9fe7b046a61189358ee41a936b35aae
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firewalld/package.nix | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ .../fi/firewalld/nm-connection-editor.patch   | 19 +++++++++++++++++++
+ pkgs/by-name/fi/firewalld/package.nix         | 10 ++--------
+ 2 files changed, 21 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/fi/firewalld/nm-connection-editor.patch
 
+diff --git a/pkgs/by-name/fi/firewalld/nm-connection-editor.patch b/pkgs/by-name/fi/firewalld/nm-connection-editor.patch
+new file mode 100644
+index 000000000000..b12ef91354f7
+--- /dev/null
++++ b/pkgs/by-name/fi/firewalld/nm-connection-editor.patch
+@@ -0,0 +1,19 @@
++--- a/src/firewall-applet.in
+++++ b/src/firewall-applet.in
++@@ -59,14 +59,8 @@
++ 
++ NM_CONNECTION_EDITOR = ""
++ for binary in [
++-    "/usr/bin/systemsettings",
++-    "/bin/systemsettings",
++-    "/usr/bin/nm-connection-editor",
++-    "/bin/nm-connection-editor",
++-    "/usr/bin/kde5-nm-connection-editor",
++-    "/bin/kde5-nm-connection-editor",
++-    "/usr/bin/kde-nm-connection-editor",
++-    "/bin/kde-nm-connection-editor",
+++    "/run/current-system/sw/bin/systemsettings",
+++    "/run/current-system/sw/bin/nm-connection-editor",
++ ]:
++     if os.path.exists(binary):
++         NM_CONNECTION_EDITOR = binary
 diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
-index e2f637639772..853ea60a0220 100644
+index 853ea60a0220..0d7e5ea21f23 100644
 --- a/pkgs/by-name/fi/firewalld/package.nix
 +++ b/pkgs/by-name/fi/firewalld/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   autoconf,
-   automake,
-   docbook_xml_dtd_42,
-@@ -46,13 +45,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "firewalld";
--  version = "2.4.0";
-+  version = "2.4.2";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "firewalld";
-     repo = "firewalld";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-P48qdgvcF3BQZ5h+HaylHb70ECa2bmEvYiAi9CeH0qs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RUDDUvpGfWEKI+VtC4SBMLKsAHkStV1qAYpHLQbN5HM=";
-   };
- 
-   patches = [
-@@ -61,20 +63,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -12,14 +12,12 @@
+   intltool,
+   ipset,
+   iptables,
+-  kdePackages,
+   kmod,
+   libnotify,
+   librsvg,
+   libxml2,
+   libxslt,
+   networkmanager,
+-  networkmanagerapplet,
+   pkg-config,
+   python3,
+   qt6,
+@@ -63,7 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
      ./specify-localedir.patch
  
      ./gettext-0.25.patch
--
--    # CVE-2026-4948: https://github.com/NixOS/nixpkgs/issues/505280
--    (fetchpatch2 {
--      url = "https://github.com/Prince213/firewalld/commit/e621b4b54be7cd8d77ce549ec17c6f814f9bd337.patch?full_index=1";
--      hash = "sha256-8auXNPVYnNk1UI0jM82IEQrMBhG189/I+DbaXt0VEhc=";
--    })
-   ];
+-  ];
++  ]
++  ++ lib.optional withGui ./nm-connection-editor.patch;
  
    postPatch = ''
      substituteInPlace config/xmlschema/check.sh \
-       --replace-fail /usr/bin/ ""
- 
--    for file in src/{firewall-offline-cmd.in,firewall/config/__init__.py.in} \
--      config/firewall-{applet,config}.desktop.in; do
-+    for file in src/{firewall-offline-cmd.in,firewall/config/__init__.py.in}; do
+@@ -73,11 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
          substituteInPlace $file \
            --replace-fail /usr "$out"
      done
-@@ -162,8 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  ''
+-  + lib.optionalString withGui ''
+-    substituteInPlace src/firewall-applet.in \
+-      --replace-fail "/usr/bin/systemsettings" "${kdePackages.systemsettings}/bin/systemsettings" \
+-      --replace-fail "/usr/bin/nm-connection-editor" "${networkmanagerapplet}/bin/nm-connection-editor"
    '';
  
-   passthru.tests = {
--    firewalld = nixosTests.firewalld;
--    firewall-firewalld = nixosTests.firewall-firewalld;
-+    inherit (nixosTests) firewalld firewall-firewalld;
-   };
- 
-   meta = {
+   nativeBuildInputs = [
