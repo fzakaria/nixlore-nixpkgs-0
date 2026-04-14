@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-esr-140-unwrapped: 140.9.0esr -> 140.9.1esr
-Date: Tue, 14 Apr 2026 07:51:12 +0000
-Message-ID: <509847.patch.a39a49a04a51@nixpkgs.nixlore.dev>
-In-Reply-To: <509847@nixpkgs.nixlore.dev>
-References: <509847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elfutils: always depend on pkg-config
+Date: Tue, 14 Apr 2026 07:53:59 +0000
+Message-ID: <509848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509847/commits/a39a49a04a5191f4ec37ac6b0b0a05e641195135
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509848
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/140.9.1/releasenotes/
-https://www.mozilla.org/security/advisories/mfsa2026-27/
+This elfutils commit:
+https://github.com/roolebo/elfutils/commit/30b5592a34a69b43018763428a0bfbe29d91ab68 moved the pkg-config check to the top level, causing the build to fail with debuginfod disabled. Fix it by making our pkg-config depdendency unconditional.
 
-Fixes: CVE-2026-5732, CVE-2026-5731, CVE-2026-5734
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index c920d47bb04c..76661f7d88d8 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.9.0esr";
-+  version = "140.9.1esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "bc03fd2a73d00a88bd0a3c9eeaefe618ffb34226fb7bc2fac4a02246ff29fe038423bf77538273ee6fac25fb1e3e4fa98bb522026ae3427a0ad5f41d2ec6ba98";
-+    sha512 = "119a4e4e536fd4534adcc4a546a988e553285f9326bf16e9771854ec2dc7d039a729aedc5925623e172260a5e154172c56a011f131068736eb2a89a8de611840";
-   };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/509848
+base-commit: 980fada073075e2aed40c3abd463b88bcc1c4b91
