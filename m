@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: Add missing datasets dependency for local "transformers" text-to-speech (TTS)
-Date: Tue, 14 Apr 2026 20:13:45 +0000
-Message-ID: <509699.r4108828495@nixpkgs.nixlore.dev>
-In-Reply-To: <509699@nixpkgs.nixlore.dev>
-References: <509699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.7.4 -> 2.7.5
+Date: Tue, 14 Apr 2026 20:14:24 +0000
+Message-ID: <509636.merged.1776197664@nixpkgs.nixlore.dev>
+In-Reply-To: <509636@nixpkgs.nixlore.dev>
+References: <509636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699#pullrequestreview-4108828495
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509636
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM - But I would wait a bit until someone else give a review.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 9f01bdb6632a2c82b5db92239e4028446842841d.
