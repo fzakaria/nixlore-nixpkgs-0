@@ -1,17 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix loongarch64-linux build
-Date: Tue, 14 Apr 2026 11:30:50 +0000
-Message-ID: <509871.c4243527972@nixpkgs.nixlore.dev>
-In-Reply-To: <509871@nixpkgs.nixlore.dev>
-References: <509871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] firefox-beta-unwrapped: 150.0b2 -> 150.0b5
+Date: Tue, 14 Apr 2026 11:31:47 +0000
+Message-ID: <509932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509871#issuecomment-4243527972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that on LoongArch64 one has [`CONFIG_PSTORE=m`](https://github.com/torvalds/linux/blob/d60bc140158342716e13ff0f8aa65642f43ba053/arch/loongarch/configs/loongson64_defconfig#L1060), so `CONFIG_EFI_VARS_PSTORE=y` is not a valid option.
+Bot-based backport to `release-25.11`, triggered by a label in #507153.
 
-Also, since #499077 hasn't landed on master, we can't really target staging-nixos (I think?)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509932
+base-commit: 2f1332fab2fb5ef3b082687f1d870e861bb9e8d6
