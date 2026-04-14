@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.3.3 -> 0.6.0
-Date: Tue, 14 Apr 2026 14:56:01 +0000
-Message-ID: <509996.c4244895511@nixpkgs.nixlore.dev>
-In-Reply-To: <509996@nixpkgs.nixlore.dev>
-References: <509996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
+Date: Tue, 14 Apr 2026 14:56:32 +0000
+Message-ID: <509836.c4244899567@nixpkgs.nixlore.dev>
+In-Reply-To: <509836@nixpkgs.nixlore.dev>
+References: <509836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509996#issuecomment-4244895511
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#issuecomment-4244899567
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6736
+Now CI is green.
