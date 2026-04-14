@@ -1,24 +1,83 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] xfr: init at 0.9.6
-Date: Tue, 14 Apr 2026 06:22:06 +0000
-Message-ID: <509829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfr: init at 0.9.6
+Date: Tue, 14 Apr 2026 06:22:07 +0000
+Message-ID: <509829.patch.b1011a9fbf35@nixpkgs.nixlore.dev>
+In-Reply-To: <509829@nixpkgs.nixlore.dev>
+References: <509829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509829/commits/b1011a9fbf353f83c81510b0d7bc5bd66baf0759
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #498626.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5fa08ada63593b3afdff9e25afeab79d086332fe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509829
-base-commit: 24ed476e4f8e33e124526fa645ea8e81189e4fee
+ pkgs/by-name/xf/xfr/package.nix | 57 +++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/xf/xfr/package.nix
+
+diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
+new file mode 100644
+index 000000000000..ba28136c9743
+--- /dev/null
++++ b/pkgs/by-name/xf/xfr/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xfr";
++  version = "0.9.6";
++
++  src = fetchFromGitHub {
++    owner = "lance0";
++    repo = "xfr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wYhwDSL9C4rtWgkhaXimk3u03c9UHj2O9eEe8pRlj6c=";
++  };
++
++  cargoHash = "sha256-f8m5vFNk62iXyK1Sh3Dda0pV6rUNErymS6QxiCuZ8DA=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  postInstall = ''
++    installShellCompletion --cmd xfr \
++      --bash <($out/bin/xfr --completions bash) \
++      --fish <($out/bin/xfr --completions fish) \
++      --zsh <($out/bin/xfr --completions zsh)
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Modern iperf3 alternative with a live TUI, multi-client server, and QUIC support.";
++    mainProgram = "xfr";
++    homepage = "https://github.com/lance0/xfs";
++    changelog = "https://github.com/lance0/xfr/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [
++      _0x4A6F
++      herbetom
++    ];
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
