@@ -1,74 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.neorg: 9.6 -> 9.6
-Date: Tue, 14 Apr 2026 18:04:31 +0000
-Message-ID: <510031.c4246090158@nixpkgs.nixlore.dev>
-In-Reply-To: <510031@nixpkgs.nixlore.dev>
-References: <510031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.29 -> 0.0.30
+Date: Tue, 14 Apr 2026 18:04:35 +0000
+Message-ID: <509994.c4246090534@nixpkgs.nixlore.dev>
+In-Reply-To: <509994@nixpkgs.nixlore.dev>
+References: <509994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510031#issuecomment-4246090158
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509994#issuecomment-4246090534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@bengsparks wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 510031`
-Commit: `1e3374ff73265cdcb3c7fa94291a80e9c38ea22e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- lua51Packages.neorg
-- lua51Packages.neorg-interim-ls
-- lua51Packages.tree-sitter-norg-meta
-- luaPackages.tree-sitter-norg-meta (lua52Packages.tree-sitter-norg-meta)
-- lua53Packages.tree-sitter-norg-meta
-- lua54Packages.tree-sitter-norg-meta
-- lua55Packages.tree-sitter-norg-meta
-- luajitPackages.neorg
-- luajitPackages.neorg-interim-ls
-- luajitPackages.tree-sitter-norg-meta
-- vimPlugins.neorg
-- vimPlugins.neorg-interim-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- lua51Packages.neorg
-- lua51Packages.neorg-interim-ls
-- lua51Packages.tree-sitter-norg-meta
-- luaPackages.tree-sitter-norg-meta (lua52Packages.tree-sitter-norg-meta)
-- lua53Packages.tree-sitter-norg-meta
-- lua54Packages.tree-sitter-norg-meta
-- lua55Packages.tree-sitter-norg-meta
-- luajitPackages.neorg
-- luajitPackages.neorg-interim-ls
-- luajitPackages.tree-sitter-norg-meta
-- vimPlugins.neorg
-- vimPlugins.neorg-interim-ls
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- lua51Packages.neorg
-- lua51Packages.neorg-interim-ls
-- lua51Packages.tree-sitter-norg-meta
-- luaPackages.tree-sitter-norg-meta (lua52Packages.tree-sitter-norg-meta)
-- lua53Packages.tree-sitter-norg-meta
-- lua54Packages.tree-sitter-norg-meta
-- lua55Packages.tree-sitter-norg-meta
-- luajitPackages.neorg
-- luajitPackages.neorg-interim-ls
-- luajitPackages.tree-sitter-norg-meta
-- vimPlugins.neorg
-- vimPlugins.neorg-interim-ls
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
