@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: propagate streamImage's passthru
-Date: Tue, 14 Apr 2026 15:22:45 +0000
-Message-ID: <509625.merged.1776180165@nixpkgs.nixlore.dev>
-In-Reply-To: <509625@nixpkgs.nixlore.dev>
-References: <509625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.66.0 -> 0.67.0
+Date: Tue, 14 Apr 2026 15:23:18 +0000
+Message-ID: <509639.c4245090470@nixpkgs.nixlore.dev>
+In-Reply-To: <509639@nixpkgs.nixlore.dev>
+References: <509639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509625
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509639#issuecomment-4245090470
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a30355561ad8d4b526916d676f684d605849274.
+@NixOS/nixpkgs-merge-bot merge
