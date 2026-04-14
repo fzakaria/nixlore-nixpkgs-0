@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: patch to fix CVE-2026-32146
-Date: Tue, 14 Apr 2026 03:38:25 +0000
-Message-ID: <509416.c4241157380@nixpkgs.nixlore.dev>
-In-Reply-To: <509416@nixpkgs.nixlore.dev>
-References: <509416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Tue, 14 Apr 2026 04:43:41 +0000
+Message-ID: <509452.c4241348001@nixpkgs.nixlore.dev>
+In-Reply-To: <509452@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509416#issuecomment-4241157380
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#issuecomment-4241348001
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're going to start backporting all gleam, so they'll be in sync moving forward.
+> Why is `pkg-config` added? I suggest to document that in the commit message (but for me, can also be merged without this).
+
+I’m unsure why exactly builds only started failing due to pkg-config missing in this version. It should be because of [this line (503)](https://cgit.git.savannah.gnu.org/cgit/parted.git/tree/configure.ac#n503), but that didn’t change in the update. It definitely fails without it, though.
