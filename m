@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.magicgui: 0.10.1 -> 0.10.2
-Date: Tue, 14 Apr 2026 19:22:17 +0000
-Message-ID: <490852.r4108556629@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 19:27:43 +0000
+Message-ID: <490852.merged.1776194863@nixpkgs.nixlore.dev>
 In-Reply-To: <490852@nixpkgs.nixlore.dev>
 References: <490852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490852#pullrequestreview-4108556629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490852
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 93ebf067ef446ee116a99602fe5d3c58956c6bdc.
