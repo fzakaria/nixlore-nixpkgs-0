@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chef-cli: migrate to by-name, upgrade
-Date: Mon, 13 Apr 2026 17:44:02 +0000
-Message-ID: <489573.merged.1776102242@nixpkgs.nixlore.dev>
-In-Reply-To: <489573@nixpkgs.nixlore.dev>
-References: <489573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] prismlauncher: add jdk25 support
+Date: Tue, 14 Apr 2026 21:00:32 +0000
+Message-ID: <489574.merged.1776200432@nixpkgs.nixlore.dev>
+In-Reply-To: <489574@nixpkgs.nixlore.dev>
+References: <489574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489573
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489574
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a3ff8ee607320e3329f67ab83d293ea84761ed5.
+Merged into release-25.11 as 5f8af73e3dfd380fd7aff818e3c1a6db9d1783cb.
