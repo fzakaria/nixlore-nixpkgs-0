@@ -1,278 +1,244 @@
 From: "Eric Wheeler" <eric@amplifyingvoices.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] convertx: init at 0.16.1
-Date: Tue, 14 Apr 2026 04:20:45 +0000
-Message-ID: <509813.patch.bec05f8d6644@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] convertx: apply nixfmt formatting
+Date: Tue, 14 Apr 2026 04:20:46 +0000
+Message-ID: <509813.patch.730a9bb40b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <509813@nixpkgs.nixlore.dev>
 References: <509813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509813/commits/bec05f8d6644f236c21d794b2e5bd6d1f5716617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509813/commits/730a9bb40b5dc384ae0263597be6442b18f767d1
 X-GitHub-Login: onehumankindness
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Self-hosted file converter supporting 1000+ formats via FFmpeg,
-LibreOffice, Pandoc, Calibre, and 15+ other backends.
-
-Packaged for Aurora Edge - digital sovereignty infrastructure.
-
-Development team:
-- Architect & Maintainer: Eric Wheeler
-- Code Consciousness Orchestrator: Claude Sonnet (Anthropic)
-- Codevolutionary: Claude Code (Anthropic)
 ---
- maintainers/maintainer-list.nix      |   7 +
- pkgs/by-name/co/convertx/package.nix | 225 +++++++++++++++++++++++++++
- 2 files changed, 232 insertions(+)
- create mode 100644 pkgs/by-name/co/convertx/package.nix
+ pkgs/by-name/co/convertx/package.nix | 191 ++++++++++++++-------------
+ 1 file changed, 100 insertions(+), 91 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4084ba2a735d..7d8d4151d916 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7990,6 +7990,13 @@
-     githubId = 323436;
-     name = "Eric Yen";
-   };
-+  ericwheeler = {
-+    email = "eric@onehumankindness.com";
-+    github = "onehumankindness";
-+    githubId = 148178062;
-+    name = "Eric Wheeler";
-+    matrix = "@eric:aurora.unstoppable";
-+  };
-   eriedaberrie = {
-     email = "eriedaberrie@gmail.com";
-     matrix = "@eriedaberrie:matrix.org";
 diff --git a/pkgs/by-name/co/convertx/package.nix b/pkgs/by-name/co/convertx/package.nix
-new file mode 100644
-index 000000000000..da042264beab
---- /dev/null
+index da042264beab..b7d5b6e85543 100644
+--- a/pkgs/by-name/co/convertx/package.nix
 +++ b/pkgs/by-name/co/convertx/package.nix
-@@ -0,0 +1,225 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, bun
-+, nodejs
-+, makeBinaryWrapper
-+, cacert
-+# Runtime dependencies (converters)
-+, ffmpeg-full
-+, imagemagick
-+, graphicsmagick
-+, libreoffice
-+, pandoc
-+, calibre
-+, inkscape
-+, ghostscript
-+, poppler-utils
-+, vips
-+, libheif
-+, potrace
-+, resvg
-+, assimp
-+, vtracer
-+, dasel
-+, libjxl
-+, mupdf
-+# , dcraw  # Marked insecure - enable with permittedInsecurePackages if needed
-+# , texliveFull  # Large (~4GB) - enable for LaTeX support
-+# Python dependencies for markitdown
-+, python3
-+}:
+@@ -1,44 +1,47 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, bun
+-, nodejs
+-, makeBinaryWrapper
+-, cacert
+-# Runtime dependencies (converters)
+-, ffmpeg-full
+-, imagemagick
+-, graphicsmagick
+-, libreoffice
+-, pandoc
+-, calibre
+-, inkscape
+-, ghostscript
+-, poppler-utils
+-, vips
+-, libheif
+-, potrace
+-, resvg
+-, assimp
+-, vtracer
+-, dasel
+-, libjxl
+-, mupdf
+-# , dcraw  # Marked insecure - enable with permittedInsecurePackages if needed
+-# , texliveFull  # Large (~4GB) - enable for LaTeX support
+-# Python dependencies for markitdown
+-, python3
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bun,
++  nodejs,
++  makeBinaryWrapper,
++  cacert,
++  # Runtime dependencies (converters)
++  ffmpeg-full,
++  imagemagick,
++  graphicsmagick,
++  libreoffice,
++  pandoc,
++  calibre,
++  inkscape,
++  ghostscript,
++  poppler-utils,
++  vips,
++  libheif,
++  potrace,
++  resvg,
++  assimp,
++  vtracer,
++  dasel,
++  libjxl,
++  mupdf,
++  # , dcraw  # Marked insecure - enable with permittedInsecurePackages if needed
++  # , texliveFull  # Large (~4GB) - enable for LaTeX support
++  # Python dependencies for markitdown
++  python3,
+ }:
+ 
+ let
+   version = "0.16.1";
+ 
+   # Python environment with markitdown
+-  pythonEnv = python3.withPackages (ps: with ps; [
+-    # markitdown dependencies
+-    numpy
+-    tinycss2
+-  ]);
++  pythonEnv = python3.withPackages (
++    ps: with ps; [
++      # markitdown dependencies
++      numpy
++      tinycss2
++    ]
++  );
+ 
+   # Source from GitHub
+   src = fetchFromGitHub {
+@@ -54,7 +57,10 @@ let
+     pname = "convertx-node_modules";
+     inherit version src;
+ 
+-    nativeBuildInputs = [ bun cacert ];
++    nativeBuildInputs = [
++      bun
++      cacert
++    ];
+     buildInputs = [ nodejs ];
+ 
+     dontConfigure = true;
+@@ -84,7 +90,8 @@ let
+     outputHash = "sha256-JzKbMk6mvnd+zOhFqSmCzGE4v5vOuUbKQLDE7Nk5/es=";
+   };
+ 
+-in stdenv.mkDerivation rec {
++in
++stdenv.mkDerivation rec {
+   pname = "convertx";
+   inherit version src;
+ 
+@@ -158,60 +165,62 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/lib/convertx
+-    mkdir -p $out/bin
+-
+-    # Copy built application
+-    cp -R dist $out/lib/convertx/
+-    cp -R public $out/lib/convertx/
+-    cp -R node_modules $out/lib/convertx/
+-    cp package.json $out/lib/convertx/
+-
+-    # Create wrapper script with all converters in PATH
+-    # Uses shell script to capture original cwd for DATA_DIR before chdir
+-    cat > $out/bin/convertx << 'WRAPPER'
+-#!/bin/sh
+-# ConvertX wrapper - sets up environment and runs the server
+-# DATA_DIR defaults to current directory's ./data if not set
+-export DATA_DIR="''${DATA_DIR:-$(pwd)/data}"
+-export NODE_ENV="''${NODE_ENV:-production}"
+-export QTWEBENGINE_CHROMIUM_FLAGS="''${QTWEBENGINE_CHROMIUM_FLAGS:---no-sandbox}"
+-WRAPPER
+-
+-    # Add PATH with all converters
+-    echo "export PATH=\"${lib.makeBinPath [
+-        ffmpeg-full
+-        imagemagick
+-        graphicsmagick
+-        libreoffice
+-        pandoc
+-        calibre
+-        inkscape
+-        ghostscript
+-        poppler-utils
+-        vips
+-        libheif
+-        potrace
+-        resvg
+-        assimp
+-        vtracer
+-        dasel
+-        libjxl
+-        mupdf
+-        pythonEnv
+-      ]}:\$PATH\"" >> $out/bin/convertx
+-
+-    # Change to lib directory and run bun
+-    cat >> $out/bin/convertx << WRAPPER
+-cd $out/lib/convertx
+-exec ${bun}/bin/bun run dist/src/index.js "\$@"
+-WRAPPER
+-
+-    chmod +x $out/bin/convertx
+-
+-    runHook postInstall
++        runHook preInstall
 +
-+let
-+  version = "0.16.1";
++        mkdir -p $out/lib/convertx
++        mkdir -p $out/bin
 +
-+  # Python environment with markitdown
-+  pythonEnv = python3.withPackages (ps: with ps; [
-+    # markitdown dependencies
-+    numpy
-+    tinycss2
-+  ]);
++        # Copy built application
++        cp -R dist $out/lib/convertx/
++        cp -R public $out/lib/convertx/
++        cp -R node_modules $out/lib/convertx/
++        cp package.json $out/lib/convertx/
 +
-+  # Source from GitHub
-+  src = fetchFromGitHub {
-+    owner = "C4illin";
-+    repo = "ConvertX";
-+    rev = "v${version}";
-+    hash = "sha256-+9dV4Vxj8uVg7UG6CJpL4cKZot1UX7T8LdPauavG4+o=";
-+  };
++        # Create wrapper script with all converters in PATH
++        # Uses shell script to capture original cwd for DATA_DIR before chdir
++        cat > $out/bin/convertx << 'WRAPPER'
++    #!/bin/sh
++    # ConvertX wrapper - sets up environment and runs the server
++    # DATA_DIR defaults to current directory's ./data if not set
++    export DATA_DIR="''${DATA_DIR:-$(pwd)/data}"
++    export NODE_ENV="''${NODE_ENV:-production}"
++    export QTWEBENGINE_CHROMIUM_FLAGS="''${QTWEBENGINE_CHROMIUM_FLAGS:---no-sandbox}"
++    WRAPPER
 +
-+  # Fixed-output derivation for node_modules
-+  # This allows caching of dependencies
-+  node_modules = stdenv.mkDerivation {
-+    pname = "convertx-node_modules";
-+    inherit version src;
++        # Add PATH with all converters
++        echo "export PATH=\"${
++          lib.makeBinPath [
++            ffmpeg-full
++            imagemagick
++            graphicsmagick
++            libreoffice
++            pandoc
++            calibre
++            inkscape
++            ghostscript
++            poppler-utils
++            vips
++            libheif
++            potrace
++            resvg
++            assimp
++            vtracer
++            dasel
++            libjxl
++            mupdf
++            pythonEnv
++          ]
++        }:\$PATH\"" >> $out/bin/convertx
 +
-+    nativeBuildInputs = [ bun cacert ];
-+    buildInputs = [ nodejs ];
++        # Change to lib directory and run bun
++        cat >> $out/bin/convertx << WRAPPER
++    cd $out/lib/convertx
++    exec ${bun}/bin/bun run dist/src/index.js "\$@"
++    WRAPPER
 +
-+    dontConfigure = true;
-+    dontFixup = true;
++        chmod +x $out/bin/convertx
 +
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      export HOME=$TMPDIR
-+      bun install --no-progress --frozen-lockfile
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -R ./node_modules $out/
-+
-+      runHook postInstall
-+    '';
-+
-+    # Fixed output derivation settings
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+    outputHash = "sha256-JzKbMk6mvnd+zOhFqSmCzGE4v5vOuUbKQLDE7Nk5/es=";
-+  };
-+
-+in stdenv.mkDerivation rec {
-+  pname = "convertx";
-+  inherit version src;
-+
-+  nativeBuildInputs = [
-+    bun
-+    nodejs
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    # All converter tools need to be available at runtime
-+    ffmpeg-full
-+    imagemagick
-+    graphicsmagick
-+    libreoffice
-+    pandoc
-+    calibre
-+    inkscape
-+    ghostscript
-+    poppler-utils
-+    vips
-+    libheif
-+    potrace
-+    resvg
-+    assimp
-+    vtracer
-+    dasel
-+    libjxl
-+    mupdf
-+    # dcraw  # Insecure
-+    # texliveFull  # Large - uncomment for LaTeX
-+    pythonEnv
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    # Copy pre-built node_modules
-+    cp -R ${node_modules}/node_modules .
-+    chmod -R u+w node_modules
-+
-+    # Patch shebangs for sandbox (no /usr/bin/env)
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME=$TMPDIR
-+
-+    # Run tailwindcss directly from node_modules (bun x tries to download)
-+    ./node_modules/.bin/tailwindcss -i ./src/main.css -o ./public/generated.css
-+
-+    # Run TypeScript compiler
-+    bun run build:js
-+
-+    # Patch hardcoded ./data paths to use DATA_DIR environment variable
-+    # This allows the NixOS service to configure the data directory
-+    substituteInPlace dist/src/db/db.js \
-+      --replace-fail 'mkdirSync("./data"' 'mkdirSync((process.env.DATA_DIR || "./data")' \
-+      --replace-fail '"./data/mydb.sqlite"' '((process.env.DATA_DIR || "./data") + "/mydb.sqlite")'
-+
-+    # Patch the uploads and output directory paths in index.js
-+    substituteInPlace dist/src/index.js \
-+      --replace-fail '"./data/uploads/"' '((process.env.DATA_DIR || "./data") + "/uploads/")' \
-+      --replace-fail '"./data/output/"' '((process.env.DATA_DIR || "./data") + "/output/")'
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/convertx
-+    mkdir -p $out/bin
-+
-+    # Copy built application
-+    cp -R dist $out/lib/convertx/
-+    cp -R public $out/lib/convertx/
-+    cp -R node_modules $out/lib/convertx/
-+    cp package.json $out/lib/convertx/
-+
-+    # Create wrapper script with all converters in PATH
-+    # Uses shell script to capture original cwd for DATA_DIR before chdir
-+    cat > $out/bin/convertx << 'WRAPPER'
-+#!/bin/sh
-+# ConvertX wrapper - sets up environment and runs the server
-+# DATA_DIR defaults to current directory's ./data if not set
-+export DATA_DIR="''${DATA_DIR:-$(pwd)/data}"
-+export NODE_ENV="''${NODE_ENV:-production}"
-+export QTWEBENGINE_CHROMIUM_FLAGS="''${QTWEBENGINE_CHROMIUM_FLAGS:---no-sandbox}"
-+WRAPPER
-+
-+    # Add PATH with all converters
-+    echo "export PATH=\"${lib.makeBinPath [
-+        ffmpeg-full
-+        imagemagick
-+        graphicsmagick
-+        libreoffice
-+        pandoc
-+        calibre
-+        inkscape
-+        ghostscript
-+        poppler-utils
-+        vips
-+        libheif
-+        potrace
-+        resvg
-+        assimp
-+        vtracer
-+        dasel
-+        libjxl
-+        mupdf
-+        pythonEnv
-+      ]}:\$PATH\"" >> $out/bin/convertx
-+
-+    # Change to lib directory and run bun
-+    cat >> $out/bin/convertx << WRAPPER
-+cd $out/lib/convertx
-+exec ${bun}/bin/bun run dist/src/index.js "\$@"
-+WRAPPER
-+
-+    chmod +x $out/bin/convertx
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Self-hosted online file converter supporting 1000+ formats";
-+    homepage = "https://github.com/C4illin/ConvertX";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ ericwheeler ];
-+    platforms = platforms.linux;
-+    mainProgram = "convertx";
-+  };
-+}
++        runHook postInstall
+   '';
+ 
+   meta = with lib; {
