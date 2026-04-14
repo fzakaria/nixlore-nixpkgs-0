@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sonarsource.sonarlint-vscode: 5.0.0 -> 5.1.0
-Date: Tue, 14 Apr 2026 18:49:34 +0000
-Message-ID: <509784.merged.1776192574@nixpkgs.nixlore.dev>
-In-Reply-To: <509784@nixpkgs.nixlore.dev>
-References: <509784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitime: unbreak
+Date: Tue, 14 Apr 2026 18:50:02 +0000
+Message-ID: <510046.rc3081702603@nixpkgs.nixlore.dev>
+In-Reply-To: <510046.rc3081684781@nixpkgs.nixlore.dev>
+References: <510046@nixpkgs.nixlore.dev> <510046.rc3081684781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509784
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510046#discussion_r3081702603
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce72adf5141debacb445ab7d2863fa22a44e7b2a.
+> diff --git a/pkgs/development/python-modules/nitime/default.nix b/pkgs/development/python-modules/nitime/default.nix
+> @@ -40,10 +41,22 @@ buildPythonPackage rec {
+> [...]
+>    doCheck = !stdenv.hostPlatform.isDarwin; # tests hang indefinitely
+>  
+> +  disabledTests = [
+> +    # [doctest] nitime.tests.test_timeseries.test_UniformTime_repr
+> +    # Expected:
+> +    #     UniformTime([    0.,  1000.,  2000.,  3000.,  4000.], time_unit='ms')
+> +    # Got:
+> +    #     UniformTime([   0., 1000., 2000., 3000., 4000.], time_unit='ms')
+
+whitespace, it's a string comparision
