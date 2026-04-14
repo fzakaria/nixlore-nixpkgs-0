@@ -1,136 +1,335 @@
 From: "Michael Schneider" <michael@m1-s.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/test-driver: add golden test for junitXml test report
-Date: Tue, 14 Apr 2026 16:34:18 +0000
-Message-ID: <510018.patch.1d0d653824c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/test-driver: use junitparser to generate junit reports
+Date: Tue, 14 Apr 2026 16:34:19 +0000
+Message-ID: <510018.patch.dbdda78773dc@nixpkgs.nixlore.dev>
 In-Reply-To: <510018@nixpkgs.nixlore.dev>
 References: <510018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510018/commits/1d0d653824c9d37ce55ff20779dfc5061fa40e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510018/commits/dbdda78773dcfc1fffcc5727bbd3f677eb40d5b5
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/default.nix             |  3 ++
- nixos/lib/test-driver/src/pyproject.toml      |  3 ++
- .../src/tests/golden/junit_xml_output.xml     | 21 ++++++++
- .../test-driver/src/tests/test_junit_xml.py   | 49 +++++++++++++++++++
- 4 files changed, 76 insertions(+)
- create mode 100644 nixos/lib/test-driver/src/tests/golden/junit_xml_output.xml
- create mode 100644 nixos/lib/test-driver/src/tests/test_junit_xml.py
+ nixos/lib/test-driver/default.nix             |  4 +-
+ .../test-driver/src/test_driver/__init__.py   |  8 +-
+ .../lib/test-driver/src/test_driver/driver.py | 11 +++
+ .../lib/test-driver/src/test_driver/logger.py | 88 +------------------
+ .../src/test_driver/test_reporter.py          | 36 ++++++++
+ nixos/lib/testing/run.nix                     | 15 +++-
+ 6 files changed, 69 insertions(+), 93 deletions(-)
+ create mode 100644 nixos/lib/test-driver/src/test_driver/test_reporter.py
 
 diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index 69967ccf325e..222e3d3e7ac8 100644
+index 222e3d3e7ac8..9d73c3f7725a 100644
 --- a/nixos/lib/test-driver/default.nix
 +++ b/nixos/lib/test-driver/default.nix
-@@ -74,6 +74,7 @@ buildPythonApplication {
-   doCheck = true;
+@@ -6,7 +6,7 @@
+   coreutils,
+   imagemagick_light,
+   ipython,
+-  junit-xml,
++  junitparser,
+   ptpython,
+   python,
+   remote-pdb,
+@@ -44,7 +44,7 @@ buildPythonApplication {
+   dependencies = [
+     colorama
+     ipython
+-    junit-xml
++    junitparser
+     ptpython
+     remote-pdb
+   ]
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+index 2000bcdbcc2c..c188678fa5ff 100644
+--- a/nixos/lib/test-driver/src/test_driver/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/__init__.py
+@@ -11,11 +11,11 @@ from test_driver.debug import Debug, DebugAbstract, DebugNop
+ from test_driver.driver import Driver
+ from test_driver.logger import (
+     CompositeLogger,
+-    JunitXMLLogger,
+     LogLevel,
+     TerminalLogger,
+     XMLLogger,
+ )
++from test_driver.test_reporter import TestReporter
  
-   nativeCheckInputs = [
-+    python.pkgs.pytest
-     ruff
-     ty
-   ];
-@@ -85,5 +86,7 @@ buildPythonApplication {
-     ruff check .
-     echo -e "\x1b[32m## run ruff format\x1b[0m"
-     ruff format --check --diff .
-+    echo -e "\x1b[32m## run pytest\x1b[0m"
-+    pytest
-   '';
- }
-diff --git a/nixos/lib/test-driver/src/pyproject.toml b/nixos/lib/test-driver/src/pyproject.toml
-index c348bf1e4dfb..c87a153ed10f 100644
---- a/nixos/lib/test-driver/src/pyproject.toml
-+++ b/nixos/lib/test-driver/src/pyproject.toml
-@@ -22,3 +22,6 @@ line-length = 88
  
- lint.select = ["E", "F", "I", "U", "N"]
- lint.ignore = ["E501", "N818"]
-+
-+[tool.pytest.ini_options]
-+testpaths = ["tests"]
-diff --git a/nixos/lib/test-driver/src/tests/golden/junit_xml_output.xml b/nixos/lib/test-driver/src/tests/golden/junit_xml_output.xml
+ class EnvDefault(argparse.Action):
+@@ -176,8 +176,9 @@ def main() -> None:
+     if "LOGFILE" in os.environ.keys():
+         logger.add_logger(XMLLogger(os.environ["LOGFILE"]))
+ 
+-    if args.junit_xml:
+-        logger.add_logger(JunitXMLLogger(output_directory / args.junit_xml))
++    reporter = (
++        TestReporter(output_directory / args.junit_xml) if args.junit_xml else None
++    )
+ 
+     if args.log_level:
+         logger.set_log_level(log_level_map[args.log_level])
+@@ -211,6 +212,7 @@ def main() -> None:
+         global_timeout=args.global_timeout,
+         debug=debugger,
+         enable_ssh_backdoor=args.enable_ssh_backdoor,
++        reporter=reporter,
+     ) as driver:
+         if args.enable_ssh_backdoor:
+             driver.dump_machine_ssh()
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 50b6fdb2170d..7f7809249106 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -25,6 +25,7 @@ from test_driver.machine import (
+     retry,
+ )
+ from test_driver.polling_condition import PollingCondition
++from test_driver.test_reporter import TestReporter
+ from test_driver.vlan import VLan
+ 
+ SENTINEL = object()
+@@ -119,6 +120,7 @@ class Driver:
+     vlan_ids: list[int]
+     keep_machine_state: bool
+     logger: AbstractLogger
++    reporter: TestReporter | None
+     debug: DebugAbstract
+     vhost_vsock: VHostDeviceVsock | None = None
+     enable_ssh_backdoor: bool
+@@ -137,11 +139,13 @@ class Driver:
+         global_timeout: int = 24 * 60 * 60 * 7,
+         debug: DebugAbstract = DebugNop(),
+         enable_ssh_backdoor: bool = False,
++        reporter: TestReporter | None = None,
+     ):
+         self.tests = tests
+         self.out_dir = out_dir
+         self.global_timeout = global_timeout
+         self.logger = logger
++        self.reporter = reporter
+         self.debug = debug
+         self.vlan_ids = list(set(vlans))
+         self.polling_conditions = []
+@@ -289,12 +293,19 @@ class Driver:
+ 
+     def subtest(self, name: str) -> Iterator[None]:
+         """Group logs under a given test name"""
++        reporter = self.reporter
++        tc = reporter.start(name) if reporter else None
+         with self.logger.subtest(name):
+             try:
+                 yield
+             except Exception as e:
++                if reporter and tc:
++                    reporter.finish(tc, str(e))
+                 self.logger.log_test_error(f'Test "{name}" failed with error: "{e}"')
+                 raise e
++            else:
++                if reporter and tc:
++                    reporter.finish(tc)
+ 
+     def test_symbols(self) -> dict[str, Any]:
+         @contextmanager
+diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
+index a5bf7c61c1a4..eb5bbb4b156b 100644
+--- a/nixos/lib/test-driver/src/test_driver/logger.py
++++ b/nixos/lib/test-driver/src/test_driver/logger.py
+@@ -1,5 +1,4 @@
+-import atexit
+-import os
++import codecs
+ import sys
+ import time
+ import unicodedata
+@@ -7,14 +6,12 @@ from abc import ABC, abstractmethod
+ from collections.abc import Iterator
+ from contextlib import ExitStack, contextmanager
+ from enum import IntEnum
+-from pathlib import Path
+ from queue import Empty, Queue
+ from typing import Any
+ from xml.sax.saxutils import XMLGenerator
+ from xml.sax.xmlreader import AttributesImpl
+ 
+ from colorama import Fore, Style
+-from junit_xml import TestCase, TestSuite
+ 
+ 
+ class LogLevel(IntEnum):
+@@ -72,89 +69,6 @@ class AbstractLogger(ABC):
+         pass
+ 
+ 
+-class JunitXMLLogger(AbstractLogger):
+-    class TestCaseState:
+-        def __init__(self) -> None:
+-            self.stdout = ""
+-            self.stderr = ""
+-            self.failure = False
+-
+-    def __init__(self, outfile: Path) -> None:
+-        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {
+-            "main": self.TestCaseState()
+-        }
+-        self.currentSubtest = "main"
+-        self.outfile: Path = outfile
+-        self._print_serial_logs = True
+-        self._log_level = LogLevel.INFO
+-        atexit.register(self.close)
+-
+-    def log(self, message: str, attributes: dict[str, str] = {}) -> None:
+-        self.tests[self.currentSubtest].stdout += message + os.linesep
+-
+-    @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
+-        old_test = self.currentSubtest
+-        self.tests.setdefault(name, self.TestCaseState())
+-        self.currentSubtest = name
+-
+-        yield
+-
+-        self.currentSubtest = old_test
+-
+-    @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
+-        self.log(message)
+-        yield
+-
+-    def debug(self, *args, **kwargs) -> None:
+-        if self._log_level <= LogLevel.DEBUG:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+-
+-    def info(self, *args, **kwargs) -> None:
+-        if self._log_level <= LogLevel.INFO:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+-
+-    def warning(self, *args, **kwargs) -> None:
+-        if self._log_level <= LogLevel.WARNING:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+-
+-    def error(self, *args, **kwargs) -> None:
+-        self.tests[self.currentSubtest].stderr += args[0] + os.linesep
+-        self.tests[self.currentSubtest].failure = True
+-
+-    def log_test_error(self, *args, **kwargs) -> None:
+-        self.error(*args, **kwargs)
+-
+-    def log_serial(self, message: str, machine: str) -> None:
+-        if not self._print_serial_logs:
+-            return
+-
+-        self.log(f"{machine} # {message}")
+-
+-    def print_serial_logs(self, enable: bool) -> None:
+-        self._print_serial_logs = enable
+-
+-    def set_log_level(self, level: LogLevel) -> None:
+-        self._log_level = level
+-
+-    def close(self) -> None:
+-        with open(self.outfile, "w") as f:
+-            test_cases = []
+-            for name, test_case_state in self.tests.items():
+-                tc = TestCase(
+-                    name,
+-                    stdout=test_case_state.stdout,
+-                    stderr=test_case_state.stderr,
+-                )
+-                if test_case_state.failure:
+-                    tc.add_failure_info("test case failed")
+-
+-                test_cases.append(tc)
+-            ts = TestSuite("NixOS integration test", test_cases)
+-            f.write(TestSuite.to_xml_string([ts]))
+-
+-
+ class CompositeLogger(AbstractLogger):
+     def __init__(self, logger_list: list[AbstractLogger]) -> None:
+         self.logger_list = logger_list
+diff --git a/nixos/lib/test-driver/src/test_driver/test_reporter.py b/nixos/lib/test-driver/src/test_driver/test_reporter.py
 new file mode 100644
-index 000000000000..b13bad6e8b96
+index 000000000000..bcd401d52488
 --- /dev/null
-+++ b/nixos/lib/test-driver/src/tests/golden/junit_xml_output.xml
-@@ -0,0 +1,21 @@
-+<?xml version="1.0" ?>
-+<testsuites disabled="0" errors="0" failures="1" tests="3" time="0.0">
-+	<testsuite disabled="0" errors="0" failures="1" name="NixOS integration test" skipped="0" tests="3" time="0">
-+		<testcase name="main">
-+			<system-out>Starting test...
-+Log message 1
-+</system-out>
-+		</testcase>
-+		<testcase name="my subtest">
-+			<system-out>Subtest log
-+</system-out>
-+		</testcase>
-+		<testcase name="failing subtest">
-+			<failure type="failure" message="test case failed"/>
-+			<system-out>Some output
-+</system-out>
-+			<system-err>Error occurred
-+</system-err>
-+		</testcase>
-+	</testsuite>
-+</testsuites>
-diff --git a/nixos/lib/test-driver/src/tests/test_junit_xml.py b/nixos/lib/test-driver/src/tests/test_junit_xml.py
-new file mode 100644
-index 000000000000..54afd037fd1c
---- /dev/null
-+++ b/nixos/lib/test-driver/src/tests/test_junit_xml.py
-@@ -0,0 +1,49 @@
-+import tempfile
++++ b/nixos/lib/test-driver/src/test_driver/test_reporter.py
+@@ -0,0 +1,36 @@
++import atexit
++import time
 +from pathlib import Path
 +
-+from test_driver.logger import JunitXMLLogger
-+
-+GOLDEN_DIR = Path(__file__).parent / "golden"
++from junitparser import Failure, JUnitXml, TestCase, TestSuite
 +
 +
-+def test_junit_xml_output() -> None:
-+    """Test that JunitXMLLogger produces expected JUnit XML output."""
-+    with tempfile.NamedTemporaryFile(mode="w", suffix=".xml", delete=False) as f:
-+        outfile = Path(f.name)
++class TestReporter:
++    """Records test results and writes JUnit XML on close."""
 +
-+    logger = JunitXMLLogger(outfile)
++    def __init__(self, outfile: Path) -> None:
++        self.outfile = outfile
++        self._suite = TestSuite("NixOS integration test")
++        self._main = TestCase("main")
++        self._main_start = time.time()
++        atexit.register(self.close)
 +
-+    # Log some messages to main test case
-+    logger.log("Starting test...")
-+    logger.info("Log message 1")
++    def start(self, name: str) -> TestCase:
++        tc = TestCase(name)
++        tc.time = time.time()  # store start time, replaced with duration on finish
++        self._suite.add_testcase(tc)
++        return tc
 +
-+    # Create a subtest
-+    with logger.subtest("my subtest"):
-+        logger.log("Subtest log")
++    def finish(self, tc: TestCase, failure_message: str | None = None) -> None:
++        tc.time = time.time() - tc.time
++        if failure_message:
++            tc.result = [Failure(failure_message)]
 +
-+    # Create a failing subtest
-+    with logger.subtest("failing subtest"):
-+        logger.log("Some output")
-+        logger.error("Error occurred")
++    def close(self) -> None:
++        self._main.time = time.time() - self._main_start
++        self._suite.add_testcase(self._main)
 +
-+    # Manually close to write the file (normally done via atexit)
-+    import atexit
++        xml = JUnitXml()
++        xml.add_testsuite(self._suite)
++        self.outfile.parent.mkdir(parents=True, exist_ok=True)
++        xml.write(str(self.outfile))
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index fcdd81412123..1881560bc2c7 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -98,6 +98,11 @@ in
+       {
+         name = "vm-test-run-${config.name}";
+ 
++        outputs = [
++          "out"
++          "junitXmlReport"
++        ];
 +
-+    atexit.unregister(logger.close)
-+    logger.close()
+         requiredSystemFeatures = [
+           "nixos-test"
+         ]
+@@ -126,7 +131,11 @@ in
+ 
+           ${config.driver}/bin/nixos-test-driver \
+             -o $out \
+-            ${lib.optionalString config.enableDebugHook "--debug-hook=${hostPkgs.breakpointHook.attach}"}
++            ${lib.optionalString config.enableDebugHook "--debug-hook=${hostPkgs.breakpointHook.attach}"} \
++            --junit-xml results.xml
 +
-+    actual = outfile.read_text()
-+    golden_file = GOLDEN_DIR / "junit_xml_output.xml"
-+
-+    if not golden_file.exists():
-+        golden_file.parent.mkdir(parents=True, exist_ok=True)
-+        golden_file.write_text(actual)
-+        raise AssertionError(
-+            f"Golden file did not exist, created it at {golden_file}. "
-+            "Please verify the output and re-run the test."
-+        )
-+
-+    expected = golden_file.read_text()
-+    assert actual == expected, f"JUnit XML output differs from golden file:\n{actual}"
-+
-+    outfile.unlink()
++          mkdir -p $junitXmlReport
++          cp $out/results.xml $junitXmlReport/
+         '';
+ 
+         passthru = config.passthru;
+@@ -137,6 +146,10 @@ in
+       # lazyDerivation improves performance when only passthru items and/or meta are used.
+       derivation = lib.asserts.checkAssertWarn config.assertions config.warnings config.rawTestDerivation;
+       inherit (config) passthru meta;
++      outputs = [
++        "out"
++        "junitXmlReport"
++      ];
+     };
+ 
+     # useful for inspection (debugging / exploration)
