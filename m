@@ -1,35 +1,26 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: reduce allocations in evalModules and mergeModules
-Date: Tue, 14 Apr 2026 18:30:22 +0000
-Message-ID: <510048.c4246236556@nixpkgs.nixlore.dev>
-In-Reply-To: <510048@nixpkgs.nixlore.dev>
-References: <510048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: fix build in aarch64-darwin
+Date: Tue, 14 Apr 2026 18:30:41 +0000
+Message-ID: <509581.rc3081605306@nixpkgs.nixlore.dev>
+In-Reply-To: <509581.patch.f4b2fb6091a7@nixpkgs.nixlore.dev>
+References: <509581@nixpkgs.nixlore.dev> <509581.patch.f4b2fb6091a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510048#issuecomment-4246236556
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509581#discussion_r3081605306
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ze/zeal/package.nix b/pkgs/by-name/ze/zeal/package.nix
+> @@ -23,6 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-FGg89bluN2IJJtkjwPa6dC83CBLdOr+LW5ArUKp4awk=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isDarwin [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  patches = [
+```
 
-Command: `nixpkgs-review pr 510048`
-Commit: `912e6e6429db44b5ba7d1022177e7a67ee557b21`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- extra-container
-- nixos-container
-- nixpkgs-manual
-- tests.lib-tests
+Apply the patch unconditionally.
