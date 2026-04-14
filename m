@@ -1,31 +1,42 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fosrl-olm: enable __structuredAttrs
-Date: Tue, 14 Apr 2026 10:19:25 +0000
-Message-ID: <509882.patch.ee800e745ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <509882@nixpkgs.nixlore.dev>
-References: <509882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 407 -> 409
+Date: Tue, 14 Apr 2026 10:20:42 +0000
+Message-ID: <509746.r4105153649@nixpkgs.nixlore.dev>
+In-Reply-To: <509746@nixpkgs.nixlore.dev>
+References: <509746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509882/commits/ee800e745ed3791b8f8f26129bb62eecb966e98e
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509746#pullrequestreview-4105153649
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-olm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-index b3373d8a6f59..ea332c138ace 100644
---- a/pkgs/by-name/fo/fosrl-olm/package.nix
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
- 
-   doInstallCheck = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Tunneling client for Pangolin";
-     homepage = "https://github.com/fosrl/olm";
+#### Review per https://github.com/NixOS/nixpkgs/tree/4c1018dae018162ec878d42fec712642d214fdfa/pkgs#package-updates
+
+Everything below built/tested on `x86_64-linux`, within NixOS 25.11 (X11/Plasma6), after cherry-picking the commit onto [current nixos-unstable](https://github.com/NixOS/nixpkgs/tree/4c1018dae018162ec878d42fec712642d214fdfa).
+
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [ ] executables tested on `x86_64-linux` (*only `bin/xterm`*)
+- [x] any change of upstream are verified  (*none*)
+- [x] the motives for any special packaging choices are documented  (*none*)
+- [ ] all depending packages build  (*too many*)
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
+- [x] patches that are remotely available are fetched rather than vendored  (*none*)
+
+More:
+
+- [x] license still matches upstream
+- [x] `xterm.tests` build/pass
+- [x] `xterm` starts and shows window
+- [x] `xterm` respects color settings in `.Xresources`
+- [x] `xterm -n my-title` uses proper window name
+- [x] `xterm python3` starts Python in terminal
+
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
