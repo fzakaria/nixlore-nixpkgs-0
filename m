@@ -1,17 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: remove 'banner' option, in favour of settings.Banner
-Date: Tue, 14 Apr 2026 00:22:12 +0000
-Message-ID: <509507.r4102659908@nixpkgs.nixlore.dev>
-In-Reply-To: <509507@nixpkgs.nixlore.dev>
-References: <509507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patroni: 4.1.0 -> 4.1.1
+Date: Tue, 14 Apr 2026 02:14:15 +0000
+Message-ID: <509280.c4240871987@nixpkgs.nixlore.dev>
+In-Reply-To: <509280@nixpkgs.nixlore.dev>
+References: <509280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509507#pullrequestreview-4102659908
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509280#issuecomment-4240871987
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> A test defined in `passthru.tests` did not pass.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Does @r-ryantm not link the logs? AFAIK they are hosted *somewhere*.
+Guess I'll just run the tests locally.
