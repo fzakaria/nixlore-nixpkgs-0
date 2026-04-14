@@ -1,35 +1,159 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] tectonic{-unwrapped,}: 0.15.0 -> 0.16.9
-Date: Tue, 14 Apr 2026 17:58:28 +0000
-Message-ID: <509216.rc3081433436@nixpkgs.nixlore.dev>
-In-Reply-To: <509216.patch.75ec8afea2e1@nixpkgs.nixlore.dev>
-References: <509216@nixpkgs.nixlore.dev> <509216.patch.75ec8afea2e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mavproxy: Fix usage
+Date: Tue, 14 Apr 2026 17:59:30 +0000
+Message-ID: <509509.c4246060437@nixpkgs.nixlore.dev>
+In-Reply-To: <509509@nixpkgs.nixlore.dev>
+References: <509509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509216#discussion_r3081433436
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509509#issuecomment-4246060437
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/texpresso/package.nix b/pkgs/by-name/te/texpresso/package.nix
-> @@ -48,36 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    buildFlags = [ "texpresso" ];
->  
-> -  env.NIX_CFLAGS_COMPILE = toString (
-> -    lib.optionals stdenv.hostPlatform.isDarwin [
-> -      "-Wno-error=implicit-function-declaration"
-> -    ]
-> -  );
-> -
+## `nixpkgs-review` result for [#509509](https://github.com/NixOS/nixpkgs/pull/509509)
 
-I think these are necessary, otherwise the darwin build of texpresso fails with:
-```console
-texpresso> cc -O2 -ggdb -I. -fPIC -I/include -c -o ../../build/frontend/driver.o -I../dvi/ -I../include driver.c
-texpresso> driver.c:92:7: error: call to undeclared function '_NSGetExecutablePath'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-texpresso>    92 |   if (_NSGetExecutablePath(exe_path, &size) != 0)
-texpresso>       |       ^
-texpresso> 1 error generated.
-```
-See e.g. https://github.com/bryango/nixpkgs-review-gha/actions/runs/24410591294 (I can also reproduce locally). With these lines restored the build succeeds.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509509`
+Commit: [`0e3c7eb602a3ba8f16031dcf2b887edab033c352`](https://github.com/NixOS/nixpkgs/commit/0e3c7eb602a3ba8f16031dcf2b887edab033c352) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e3c7eb602a3ba8f16031dcf2b887edab033c352..pull/509509/head))
+Merge: [`c602976c65049989c372a3594943913d54bee076`](https://github.com/NixOS/nixpkgs/commit/c602976c65049989c372a3594943913d54bee076)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/24414262137
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- mavproxy
+- mavproxy.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+mavproxy
+<pre>patching script interpreter paths in /nix/store/d6pp56bsw0cy7rnwhhr1rnv9cy7l24vw-MAVProxy-1.8.74-dist
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/MAVExplorer.py&#x27;...
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/mavflightview.py&#x27;...
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/mavpicviewer.py&#x27;...
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/mavproxy.py&#x27;...
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/mp_slipmap.py&#x27;...
+Rewriting #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13 to #!/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12
+wrapping `/nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/mp_tile.py&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+versionCheckHook: Package `MAVProxy` does not have the `meta.mainProgram` attribute. We&#x27;ll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Should the binary that outputs the intended version differ from `meta.mainProgram`, consider setting `versionCheckProgram` instead.
+versionCheckHook: /nix/store/3py6mkd2sw5kgfcj61pqm8i17gqp4fgf-MAVProxy-1.8.74/bin/MAVProxy was not found, or is not an executable</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- mavproxy
+- mavproxy.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+mavproxy
+<pre>patching script interpreter paths in /nix/store/0kr605qm06wiywwlc6p2hihlr9mrgdjc-MAVProxy-1.8.74-dist
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/MAVExplorer.py&#x27;...
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/mavflightview.py&#x27;...
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/mavpicviewer.py&#x27;...
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/mavproxy.py&#x27;...
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/mp_slipmap.py&#x27;...
+Rewriting #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12/bin/python3.13 to #!/nix/store/nnz5k19wbai97d7y2x11qaq6dgxzhq4w-python3-3.13.12
+wrapping `/nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/mp_tile.py&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+versionCheckHook: Package `MAVProxy` does not have the `meta.mainProgram` attribute. We&#x27;ll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Should the binary that outputs the intended version differ from `meta.mainProgram`, consider setting `versionCheckProgram` instead.
+versionCheckHook: /nix/store/v0jbdrr7c1n1m214ijyy9q5nmwajfjlz-MAVProxy-1.8.74/bin/MAVProxy was not found, or is not an executable</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- mavproxy
+- mavproxy.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+mavproxy
+<pre>Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/mp_tile.py&#x27;...
+Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/mavflightview.py&#x27;...
+Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/MAVExplorer.py&#x27;...
+Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/mavproxy.py&#x27;...
+Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/mp_slipmap.py&#x27;...
+Rewriting #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12/bin/python3.13 to #!/nix/store/qcpx0pjlgkigibqijdy1wsy2kmc8shd2-python3-3.13.12
+wrapping `/nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/mavpicviewer.py&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+fixupPhase completed in 1 minutes 46 seconds
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+versionCheckHook: Package `MAVProxy` does not have the `meta.mainProgram` attribute. We&#x27;ll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Should the binary that outputs the intended version differ from `meta.mainProgram`, consider setting `versionCheckProgram` instead.
+versionCheckHook: /nix/store/6k4szahll5iic054zdjnllfvlxsxhpz4-MAVProxy-1.8.74/bin/MAVProxy was not found, or is not an executable</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- mavproxy
+- mavproxy.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+mavproxy
+<pre>patching script interpreter paths in /nix/store/m002ksqm80g23qdivn13vp2pwv3m22dk-MAVProxy-1.8.74-dist
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/mp_tile.py&#x27;...
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/mavflightview.py&#x27;...
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/MAVExplorer.py&#x27;...
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/mavproxy.py&#x27;...
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/mp_slipmap.py&#x27;...
+Rewriting #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12/bin/python3.13 to #!/nix/store/qabiwfbf61gaky68k0klvyjvd8zavmxb-python3-3.13.12
+wrapping `/nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/mavpicviewer.py&#x27;...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+versionCheckHook: Package `MAVProxy` does not have the `meta.mainProgram` attribute. We&#x27;ll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Should the binary that outputs the intended version differ from `meta.mainProgram`, consider setting `versionCheckProgram` instead.
+versionCheckHook: /nix/store/qr1mkr5pw0c90aqi2ycibwk4in1jcl1s-MAVProxy-1.8.74/bin/MAVProxy was not found, or is not an executable</pre>
