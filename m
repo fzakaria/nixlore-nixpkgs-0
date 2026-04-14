@@ -1,48 +1,29 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildEnv: add support for __structuredAttrs & strictDeps
-Date: Tue, 14 Apr 2026 10:44:38 +0000
-Message-ID: <509888.patch.b6ae3c1a3b92@nixpkgs.nixlore.dev>
-In-Reply-To: <509888@nixpkgs.nixlore.dev>
-References: <509888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walker: 2.15.2 -> 2.16.0
+Date: Tue, 14 Apr 2026 10:48:08 +0000
+Message-ID: <509816.c4243286312@nixpkgs.nixlore.dev>
+In-Reply-To: <509816@nixpkgs.nixlore.dev>
+References: <509816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509888/commits/b6ae3c1a3b927c571a195e940331d4c353d15c32
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509816#issuecomment-4243286312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable adding new packages to nixpkgs that are defined using buildEnv,
-without triggering new nixpkgs-vet CI failures. See:
+@saadndm wants to merge this PR.
 
-https://github.com/NixOS/nixpkgs-vet/pull/203
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: saadndm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saadndm is a maintainer of all touched packages.
 
-In the future, enable `__structuredAttrs` and `strictDeps` by default.
----
- pkgs/build-support/buildenv/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index e694a9b838e1..58d9c10af778 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -64,6 +64,10 @@ lib.makeOverridable (
- 
-     passthru ? { },
-     meta ? { },
-+
-+    __structuredAttrs ? false,
-+    # TODO(@Artturin): enable strictDeps always
-+    strictDeps ? false,
-   }:
-   let
-     chosenOutputs = map (drv: {
-@@ -106,6 +110,8 @@ lib.makeOverridable (
-           postBuild
-           nativeBuildInputs
-           buildInputs
-+          __structuredAttrs
-+          strictDeps
-           ;
-         pathsToLinkJSON = builtins.toJSON pathsToLink;
-         pkgs = builtins.toJSON chosenOutputs;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
