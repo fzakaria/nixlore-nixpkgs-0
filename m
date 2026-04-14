@@ -1,51 +1,169 @@
 From: "Leu" <61083894+leuflatworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kdePackages.plasma-mobile: fix keyboard on NixOS
-Date: Tue, 14 Apr 2026 17:12:09 +0000
-Message-ID: <510025.patch.72914147d3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/plasma6-mobile: add module
+Date: Tue, 14 Apr 2026 17:12:10 +0000
+Message-ID: <510025.patch.b25d8445d0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <510025@nixpkgs.nixlore.dev>
 References: <510025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510025/commits/72914147d3b409e2b387cf278123315ad798a341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510025/commits/b25d8445d0f832113920d607fa505f8ca1966f5e
 X-GitHub-Login: leuflatworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-plasma-mobile-envmanager writes `/usr/share/applications/org.kde.plasma.keyboard.desktop`
-to ~/.config/plasma-mobile/kwinrc as the default InputMethod. This FHS
-path does not exist on NixOS, so KWin cannot load the virtual keyboard
-plugin and the on-screen keyboard never appears on first boot.
+Add services.desktopManager.plasma6.mobile.enable option providing
+the Plasma 6 Mobile shell as a session on top of plasma6.
 
-The entry is written with the KConfig immutable ($i) marker, which
-prevents overriding it via /etc/xdg/kwinrc. Rewriting the path prefix
-in envmanager/config.h at build time is the only working fix.
+The module:
+- Enables Plasma 6 as a dependency
+- Installs plasma-mobile and plasma-keyboard (required) plus the
+  Plasma Mobile Gear application suite (opt-out via
+  environment.plasma6.mobile.excludePackages)
+- Sets plasma-mobile as the default display manager session
+  (mkOverride 900 to defer to plasma6's mkDefault "plasma")
+- Enables PipeWire + pulse bridge (plasmashell crashes without
+  a PulseAudio-compatible sound server)
+- Enables Bluetooth, NetworkManager, and IIO sensors for mobile
+  hardware (all mkDefault, user-overridable)
+- Warns if no PulseAudio-compatible sound server is configured
 
-Tested on Panasonic TOUGHBOOK FZ-G2 with nixos-unstable; on-screen
-keyboard now appears automatically in text fields on clean first boot.
+Replaces the stalled Plasma 5 mobile module removed in #430298.
+Resolves the on-screen keyboard issue tracked in #432702.
+
+Tested on Panasonic TOUGHBOOK FZ-G2 (touchscreen, Bluetooth,
+accelerometer, WiFi) with NixOS unstable.
 ---
- pkgs/kde/plasma/plasma-mobile/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../manual/release-notes/rl-2605.section.md   |  4 +
+ .../desktop-managers/plasma6-mobile.nix       | 94 +++++++++++++++++++
+ .../services/x11/desktop-managers/default.nix |  1 +
+ 3 files changed, 99 insertions(+)
+ create mode 100644 nixos/modules/services/desktop-managers/plasma6-mobile.nix
 
-diff --git a/pkgs/kde/plasma/plasma-mobile/default.nix b/pkgs/kde/plasma/plasma-mobile/default.nix
-index f0af2072c00a..d196dff8fca0 100644
---- a/pkgs/kde/plasma/plasma-mobile/default.nix
-+++ b/pkgs/kde/plasma/plasma-mobile/default.nix
-@@ -17,6 +17,17 @@ mkKdeDerivation {
-   # FIXME: work around Qt 6.10 cmake API changes
-   cmakeFlags = [ "-DQT_FIND_PRIVATE_MODULES=1" ];
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 1f9e5f780491..d724aabdf6c4 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -54,6 +54,10 @@
  
-+  # Upstream hardcodes an FHS path in envmanager/config.h for the default
-+  # kwinrc InputMethod. plasma-mobile-envmanager writes this to
-+  # ~/.config/plasma-mobile/kwinrc as an immutable ([$i]) entry, so it cannot
-+  # be overridden by /etc/xdg. Rewrite the prefix to the NixOS system path so
-+  # the on-screen keyboard loads on first boot.
-+  postPatch = ''
-+    substituteInPlace envmanager/config.h \
-+      --replace-fail "/usr/share/applications/org.kde.plasma.keyboard.desktop" \
-+      "/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop"
-+  '';
+ - [knot-resolver](https://www.knot-resolver.cz/) in version 6. Available as `services.knot-resolver`. A module for knot-resolver 5 was already available as `services.kresd`.
+ 
++- [Plasma Mobile 6](https://plasma-mobile.org/), KDE's mobile shell
++  for smartphones and tablets, built on top of Plasma 6. Available as
++  [services.desktopManager.plasma6.mobile](#opt-services.desktopManager.plasma6.mobile.enable).
 +
-   postFixup = ''
-     substituteInPlace "$out/share/wayland-sessions/plasma-mobile.desktop" \
-       --replace-fail \
+ - [ImmichFrame](https://immichframe.dev/), display your photos from Immich as a digital photo frame. Available as `services.immichframe`.
+ 
+ - [PdfDing](https://www.pdfding.com/), manage, view and edit your PDFs seamlessly on all your devices wherever you are. Available as [services.pdfding](#opt-services.pdfding.enable).
+diff --git a/nixos/modules/services/desktop-managers/plasma6-mobile.nix b/nixos/modules/services/desktop-managers/plasma6-mobile.nix
+new file mode 100644
+index 000000000000..0d786bfd18d6
+--- /dev/null
++++ b/nixos/modules/services/desktop-managers/plasma6-mobile.nix
+@@ -0,0 +1,94 @@
++{
++  config,
++  lib,
++  pkgs,
++  utils,
++  ...
++}:
++
++let
++  cfg = config.services.desktopManager.plasma6.mobile;
++  inherit (lib)
++    mkDefault
++    mkEnableOption
++    mkIf
++    mkOption
++    types
++    ;
++  inherit (pkgs) kdePackages;
++in
++{
++  options.services.desktopManager.plasma6.mobile = {
++    enable = mkEnableOption "Plasma Mobile shell (Plasma 6)";
++  };
++
++  options.environment.plasma6.mobile.excludePackages = mkOption {
++    description = "List of Plasma Mobile packages to exclude from the default installation.";
++    type = types.listOf types.package;
++    default = [ ];
++    example = lib.literalExpression "[ pkgs.kdePackages.kclock ]";
++  };
++
++  config = mkIf cfg.enable {
++    services.desktopManager.plasma6.enable = mkDefault true;
++
++    # plasmashell crashes without a PulseAudio-compatible sound server.
++    warnings =
++      lib.optionals
++        (
++          !(
++            config.services.pulseaudio.enable
++            || (config.services.pipewire.enable && config.services.pipewire.pulse.enable)
++          )
++        )
++        [
++          ''
++            Plasma Mobile requires a PulseAudio-compatible sound server.
++            Without one, plasmashell will crash on startup.
++            Enable services.pipewire with services.pipewire.pulse.enable = true,
++            or enable services.pulseaudio.
++          ''
++        ];
++
++    services.pipewire.enable = mkDefault true;
++    services.pipewire.pulse.enable = mkDefault true;
++
++    environment.systemPackages =
++      let
++        requiredPackages = with kdePackages; [
++          plasma-mobile
++          plasma-keyboard # .desktop file referenced by envmanager's kwinrc InputMethod
++        ];
++        optionalPackages = with kdePackages; [
++          alligator
++          audiotube
++          calindori
++          kalk
++          kasts
++          kclock
++          keysmith
++          koko
++          kongress
++          krecorder
++          ktrip
++          kweather
++          plasma-dialer
++          qmlkonsole
++          spacebar
++        ];
++      in
++      requiredPackages
++      ++ utils.removePackagesByName optionalPackages config.environment.plasma6.mobile.excludePackages;
++
++    services.displayManager = {
++      sessionPackages = [ kdePackages.plasma-mobile ];
++      defaultSession = lib.mkOverride 900 "plasma-mobile";
++    };
++    services.displayManager.sddm.settings.General.InputMethod = mkDefault "qtvirtualkeyboard";
++
++    hardware.bluetooth.enable = mkDefault true;
++    networking.networkmanager.enable = mkDefault true;
++    hardware.sensor.iio.enable = mkDefault true;
++  };
++  meta.maintainers = with lib.maintainers; [ leuflatworm ];
++}
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index 7ff8cabe244a..55fab41b3895 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -27,6 +27,7 @@ in
+     ./phosh.nix
+     ./xfce.nix
+     ../../desktop-managers/plasma6.nix
++    ../../desktop-managers/plasma6-mobile.nix
+     ./lumina.nix
+     ./lxqt.nix
+     ./enlightenment.nix
