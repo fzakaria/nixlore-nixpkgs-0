@@ -1,25 +1,89 @@
-From: "OpalBolt" <OpalBolt@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
-Date: Tue, 14 Apr 2026 19:53:07 +0000
-Message-ID: <509106.c4246714819@nixpkgs.nixlore.dev>
-In-Reply-To: <509106@nixpkgs.nixlore.dev>
-References: <509106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subversion: enable strictDeps
+Date: Tue, 14 Apr 2026 19:54:39 +0000
+Message-ID: <509535.c4246722539@nixpkgs.nixlore.dev>
+In-Reply-To: <509535@nixpkgs.nixlore.dev>
+References: <509535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106#issuecomment-4246714819
-X-GitHub-Login: OpalBolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509535#issuecomment-4246722539
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've set off a new nixpkgs-review run.
+## `nixpkgs-review` result
 
-You are a BAMF! Thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Also BTW the email you commit with doesn't appear to be fully registered to your account so you weren't showing before as a co-committer
+Command: `nixpkgs-review pr 509535`
+Commit: `f202833213d64c3cd8e1c0c08d41bc978ff409d9`
 
-Shoot! Thank you for fixing my mistakes! Its always humbling to get help from other volunteers. 
+---
+### `x86_64-linux`
 
-> This one is failing ironically because of the special handling `nono` does for nix/nixos but breaks the test inside the nix build sandbox
+  :white_check_mark: 63 packages built:
 
-And here i was thinking this would be a "easy" bump of version numbers. Could be awesome, but something that seems beyond my skill level. :sweat_smile:
+- apacheHttpdPackages.subversion (apacheHttpdPackages_2_4.subversion)
+- apacheHttpdPackages.subversion.dev (apacheHttpdPackages_2_4.subversion.dev)
+- apacheHttpdPackages.subversion.man (apacheHttpdPackages_2_4.subversion.man)
+- cabal2nix
+- git-doc (git-doc.debug, git-doc.doc, gitFull.doc)
+- gitFull
+- gitFull.debug
+- gitSVN
+- gitSVN.debug
+- gitSVN.doc
+- hydra
+- hydra.doc
+- ikiwiki-full
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- kdesvn
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- nix-update-source.dist
+- patroni
+- patroni.dist
+- perlPackages.SVNSimple (perl5Packages.SVNSimple)
+- perlPackages.SVNSimple.devdoc (perl5Packages.SVNSimple.devdoc)
+- python313Packages.pysvn
+- python313Packages.rbtools
+- python313Packages.rbtools.dist
+- ydiff (python313Packages.ydiff)
+- ydiff.dist (python313Packages.ydiff.dist)
+- python314Packages.pysvn
+- python314Packages.rbtools
+- python314Packages.rbtools.dist
+- python314Packages.ydiff
+- python314Packages.ydiff.dist
+- rapidsvn
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- svn-all-fast-export
+- svn2git
+- svnfs
+- thcrap-steam-proton-wrapper
+- vcs2l
+- vcs2l.dist
+- weblate
+- weblate.dist
+- weblate.static
+- wp4nix
