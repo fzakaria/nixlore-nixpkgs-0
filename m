@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bleak-esphome: 3.7.1 -> 3.7.3
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.5 -> 2.1.6
 Date: Tue, 14 Apr 2026 14:15:56 +0000
-Message-ID: <509737.merged.1776176156@nixpkgs.nixlore.dev>
-In-Reply-To: <509737@nixpkgs.nixlore.dev>
-References: <509737@nixpkgs.nixlore.dev>
+Message-ID: <509791.merged.1776176156@nixpkgs.nixlore.dev>
+In-Reply-To: <509791@nixpkgs.nixlore.dev>
+References: <509791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509791
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8db5698a25ef01073ce982760f00faddc498d1f.
+Merged into master as 61c396156798c9d03ad0c03346de40b7db6c7d0a.
