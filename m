@@ -1,15 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.6.0 -> 8.6.1
-Date: Tue, 14 Apr 2026 11:09:47 +0000
-Message-ID: <509840.merged.1776164987@nixpkgs.nixlore.dev>
-In-Reply-To: <509840@nixpkgs.nixlore.dev>
-References: <509840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.6.0 -> 8.6.1
+Date: Tue, 14 Apr 2026 11:10:24 +0000
+Message-ID: <509894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509840
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db63dd656a0d0d490d30f41ccc2829b23b8a995e.
+Bot-based backport to `release-25.11`, triggered by a label in #509840.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509894
+base-commit: 2f1332fab2fb5ef3b082687f1d870e861bb9e8d6
