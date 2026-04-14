@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] music-assistant: 2.7.11 -> 2.8.4
-Date: Tue, 14 Apr 2026 13:01:06 +0000
-Message-ID: <503933.merged.1776171666@nixpkgs.nixlore.dev>
-In-Reply-To: <503933@nixpkgs.nixlore.dev>
-References: <503933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fs-watcher-lsp: init at 0.1.0
+Date: Tue, 14 Apr 2026 13:26:35 +0000
+Message-ID: <503907.c4244235179@nixpkgs.nixlore.dev>
+In-Reply-To: <503907@nixpkgs.nixlore.dev>
+References: <503907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503933
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503907#issuecomment-4244235179
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f9efb2593d2f8db2e464e6e902519d52d23b314.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6735
