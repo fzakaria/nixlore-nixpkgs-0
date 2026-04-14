@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-03-30 -> 0-unstable-2026-04-08
-Date: Tue, 14 Apr 2026 02:29:32 +0000
-Message-ID: <509668.c4240926218@nixpkgs.nixlore.dev>
-In-Reply-To: <509668@nixpkgs.nixlore.dev>
-References: <509668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: 3.0.3 -> 3.0.4
+Date: Tue, 14 Apr 2026 02:29:34 +0000
+Message-ID: <509759.c4240926311@nixpkgs.nixlore.dev>
+In-Reply-To: <509759@nixpkgs.nixlore.dev>
+References: <509759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509668#issuecomment-4240926218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509759#issuecomment-4240926311
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sudosubin wants to merge this PR.
+@ern775 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: sudosubin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sudosubin is a maintainer of all touched packages.
+- :white_check_mark: ern775 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ern775 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
