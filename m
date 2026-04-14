@@ -1,60 +1,46 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] claude-code: 2.1.104 -> 2.1.107
-Date: Tue, 14 Apr 2026 11:24:33 +0000
-Message-ID: <509920.patch.c49d2483125f@nixpkgs.nixlore.dev>
-In-Reply-To: <509920@nixpkgs.nixlore.dev>
-References: <509920@nixpkgs.nixlore.dev>
+Subject: ImageMagick is vulnerable to Stack Overflow in DestroyXMLTree()
+Date: Tue, 14 Apr 2026 11:24:38 +0000
+Message-ID: <509922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509920/commits/c49d2483125f58453f0aa80ead070310fd99aac8
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509922
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+- [CVE-2026-33908](https://nvd.nist.gov/vuln/detail/CVE-2026-33908)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1100)
+- affected package maintainers: cc @dotlambda, @rhendric, @faukah
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index fe02f59494f8..73bd27acb3d5 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.1.104",
-+  "version": "2.1.107",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.1.104",
-+      "version": "2.1.107",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 4d9ea2762219..3d2f96407aa0 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -15,14 +15,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.1.104";
-+  version = "2.1.107";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-Cjf7xYaIPR0xrwEG91/HIt0/2sU+t2mXbadzP2VFucU=";
-+    hash = "sha256-FpJ7grsXbBJxzbqSZTN6uICd1sGxizMEpHbs1n9yW3s=";
-   };
- 
--  npmDepsHash = "sha256-o9eaCZpAuoa9pCpEOmIKK3MlvBXSCuSENrbqXV21X1Q=";
-+  npmDepsHash = "sha256-OVmbHfANAqNe6QLzQaSH1oZP50InstIW6RmN2crvQJw=";
- 
-   strictDeps = true;
- 
+## Description
+
+ImageMagick is free and open-source software used for editing and manipulating digital images. In versions below both 7.1.2-19 and 6.9.13-44, Magick frees the memory of the XML tree via the `DestroyXMLTree()` function; however, this process is executed recursively with no depth limit imposed. When Magick processes an XML file with deeply nested structures, it will exhaust the stack memory, resulting in a Denial of Service (DoS) attack. This issue has been fixed in versions 6.9.13-44 and 7.1.2-19.
+
+## References
+
+- [https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fwvm-ggf6-2p4x](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fwvm-ggf6-2p4x) (`x_refsource_CONFIRM`)
+- [https://github.com/ImageMagick/ImageMagick/commit/ccdc01180276aa2cb3d4a32a611aa4f417061cd8](https://github.com/ImageMagick/ImageMagick/commit/ccdc01180276aa2cb3d4a32a611aa4f417061cd8) (`x_refsource_MISC`)
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `imagemagick` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6` (6.9.13-38@nixos-25.11)
+- `imagemagickBig` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6Big` (6.9.13-38@nixos-25.11)
+- `imagemagick_light` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
+- `imagemagick6_light` (6.9.13-38@nixos-25.11)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/509922
