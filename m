@@ -1,30 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipyniivue: add package-lock.json
-Date: Tue, 14 Apr 2026 14:55:30 +0000
-Message-ID: <509991.c4244891590@nixpkgs.nixlore.dev>
-In-Reply-To: <509991@nixpkgs.nixlore.dev>
-References: <509991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.3.3 -> 0.6.0
+Date: Tue, 14 Apr 2026 14:56:01 +0000
+Message-ID: <509996.c4244895511@nixpkgs.nixlore.dev>
+In-Reply-To: <509996@nixpkgs.nixlore.dev>
+References: <509996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509991#issuecomment-4244891590
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509996#issuecomment-4244895511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509991`
-Commit: `e9c6c029ee79d718e7801a179e6268248386d8aa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ipyniivue
-- python313Packages.ipyniivue.dist
-- python314Packages.ipyniivue
-- python314Packages.ipyniivue.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6736
