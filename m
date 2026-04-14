@@ -1,15 +1,24 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valdi: 1.0.8 -> 1.0.11
-Date: Tue, 14 Apr 2026 06:17:15 +0000
-Message-ID: <509809.c4241661204@nixpkgs.nixlore.dev>
-In-Reply-To: <509809@nixpkgs.nixlore.dev>
-References: <509809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xfr: init at 0.9.6
+Date: Tue, 14 Apr 2026 06:22:06 +0000
+Message-ID: <509829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509809#issuecomment-4241661204
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #498626.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509829
+base-commit: 24ed476e4f8e33e124526fa645ea8e81189e4fee
