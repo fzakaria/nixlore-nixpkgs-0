@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 7.1.22 -> 7.2.0
-Date: Tue, 14 Apr 2026 18:59:52 +0000
-Message-ID: <510045.merged.1776193192@nixpkgs.nixlore.dev>
-In-Reply-To: <510045@nixpkgs.nixlore.dev>
-References: <510045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.neorg: 9.6 -> 9.6
+Date: Tue, 14 Apr 2026 19:01:26 +0000
+Message-ID: <510031.r4108432120@nixpkgs.nixlore.dev>
+In-Reply-To: <510031@nixpkgs.nixlore.dev>
+References: <510031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510045
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510031#pullrequestreview-4108432120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7e5380d0a6e58b2e58c5c490299578e3e21f3f1.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
