@@ -1,19 +1,26 @@
-From: "helgeu" <helgeu@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64-darwin: dotnet-sdk 8.0.419 aborts in ICU during `dotnet --info` (breaks wrapped installCheck)
-Date: Tue, 14 Apr 2026 06:03:07 +0000
-Message-ID: <502224.c4241610070@nixpkgs.nixlore.dev>
-In-Reply-To: <502224@nixpkgs.nixlore.dev>
-References: <502224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: 2.1.3 -> 2.5.1; upstream fixes for tests using hardcoded /tmp/ paths
+Date: Tue, 14 Apr 2026 06:45:35 +0000
+Message-ID: <502188.rc3077574559@nixpkgs.nixlore.dev>
+In-Reply-To: <502188.rc3066197845@nixpkgs.nixlore.dev>
+References: <502188@nixpkgs.nixlore.dev> <502188.rc3066197845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502224#issuecomment-4241610070
-X-GitHub-Login: helgeu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502188#discussion_r3077574559
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed the fix from #506470 resolves this on macOS 26.4.1 (25E253), aarch64-darwin.
+> diff --git a/pkgs/by-name/bo/borgmatic/fix-hardcoded-tmp-in-tests.patch b/pkgs/by-name/bo/borgmatic/fix-hardcoded-tmp-in-tests.patch
+> @@ -0,0 +1,115 @@
+> +--- a/tests/unit/test_logger.py
+> ++++ b/tests/unit/test_logger.py
+> +@@ -699,7 +699,7 @@
+> +     )
+> + 
+> + 
+> +-def test_configure_logging_to_log_file_instead_of_syslog():
+> ++def test_configure_logging_to_log_file_instead_of_syslog(tmp_path):
 
-Applied the PR's changes to `darwin.ICU` (C++ symbol namespacing via `U_ICU_VERSION_SUFFIX _nix` + enabling symbol renaming) on top of current nixpkgs master. Built `dotnetCorePackages.sdk_10_0` from source — `dotnet --info` completes successfully, no more SIGABRT.
-
-Before the fix, the crash also affects all .NET-based tools (e.g. `git-credential-manager` from the `git-credential-manager` package, which runs on dotnet runtime 8.0.25).
+me too 🙏
