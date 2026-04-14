@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: 0-unstable-2026-04-06 -> 0-unstable-2026-04-14
-Date: Tue, 14 Apr 2026 13:49:01 +0000
-Message-ID: <509979.patch.d55309d47c57@nixpkgs.nixlore.dev>
-In-Reply-To: <509979@nixpkgs.nixlore.dev>
-References: <509979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: backport patch for flaky TestBleveDeleteIssue test from v15
+Date: Tue, 14 Apr 2026 13:51:17 +0000
+Message-ID: <509969.c4244406831@nixpkgs.nixlore.dev>
+In-Reply-To: <509969@nixpkgs.nixlore.dev>
+References: <509969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509979/commits/d55309d47c57d541a93b4e1439ebb0d9849d8602
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509969#issuecomment-4244406831
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fbneo.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+How about
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fbneo.nix b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-index 60dcc1e0b3bb..9c6d23f2df54 100644
---- a/pkgs/applications/emulators/libretro/cores/fbneo.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-@@ -5,13 +5,13 @@
+```diff
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index 7941ab8de3b5..9873ea72fac6 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -25,6 +25,7 @@
+   runCommand,
+   stdenv,
+   fetchFromCodeberg,
++  fetchpatch,
+   buildNpmPackage,
+   writableTmpDirAsHomeHook,
  }:
- mkLibretroCore {
-   core = "fbneo";
--  version = "0-unstable-2026-04-06";
-+  version = "0-unstable-2026-04-14";
+@@ -82,6 +83,14 @@ buildGoModule rec {
  
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbneo";
--    rev = "f659af2c3bec122d3e628e1e1634e746e67005e4";
--    hash = "sha256-cK2c611fBEDcRK1I7VMLL+Ih76FMWlEGhmhg53KampU=";
-+    rev = "e869c6a2033b135e7fcbea4a50695e97755feae1";
-+    hash = "sha256-YIva50UWylsDmAaJZI85LCphrgjh7jDYQZkpAlQr1HM=";
-   };
+   patches = [
+     ./static-root-path.patch
++  ]
++  ++ lib.optionals (lib.versionAtLeast version "14") [
++    # Backport fix for flaky TestBleveDeleteIssue test from v15.
++    # https://codeberg.org/forgejo/forgejo/pulls/11686
++    (fetchpatch {
++      url = "https://codeberg.org/forgejo/forgejo/commit/a32b0da87c10bb628a9d2203b700f0683e1ae966.patch";
++      hash = "sha256-mY1b35aKsiLNU56Ut/qiLrYj+IR8M2W8dZQiDqkDNxg=";
++    })
+   ];
  
-   makefile = "Makefile";
+   postPatch = ''
+
+```
