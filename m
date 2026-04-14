@@ -1,25 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Tue, 14 Apr 2026 14:03:36 +0000
-Message-ID: <509970.rc3080025613@nixpkgs.nixlore.dev>
-In-Reply-To: <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev> <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] darwin.ICU: avoid conflicts with the system libicucore
+Date: Tue, 14 Apr 2026 14:03:40 +0000
+Message-ID: <509982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3080025613
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -511,6 +511,11 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
->  
->  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
->  
-> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
-> +
-> +`__structuredAttrs` changes the way derivation attributes are passed to the builder. If set to true, attributes are passed as proper bash data types, not unstructured strings.
-> +This means that builders can reason better about the types of attributes, and don't have to resort to the default string parsing.
+Bot-based backport to `release-25.11`, triggered by a label in #506470.
 
-Environment variables should be passed in the `env` attribute set on mkDerivation
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509982
+base-commit: 815e70f3e90d325bfa3d5e83a78715d356f6eb33
