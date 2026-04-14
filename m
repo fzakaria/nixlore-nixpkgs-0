@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.31 -> 0.5.0, add update script
-Date: Tue, 14 Apr 2026 14:01:53 +0000
-Message-ID: <495854.merged.1776175313@nixpkgs.nixlore.dev>
-In-Reply-To: <495854@nixpkgs.nixlore.dev>
-References: <495854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/installFonts: init hook docs in manual
+Date: Tue, 14 Apr 2026 20:23:17 +0000
+Message-ID: <495663.c4246883812@nixpkgs.nixlore.dev>
+In-Reply-To: <495663@nixpkgs.nixlore.dev>
+References: <495663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495854
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495663#issuecomment-4246883812
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c78a08eac8dd25fd4442e4deb21f8b666d0780b4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-local-personal-fonts-with-home-manager/31595/9
