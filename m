@@ -1,52 +1,42 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-grip: 0.5.6 -> 0.9.0
-Date: Tue, 14 Apr 2026 17:35:17 +0000
-Message-ID: <510032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-grip: 0.5.6 -> 0.9.0
+Date: Tue, 14 Apr 2026 17:35:18 +0000
+Message-ID: <510032.patch.45246296a74f@nixpkgs.nixlore.dev>
+In-Reply-To: <510032@nixpkgs.nixlore.dev>
+References: <510032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510032/commits/45246296a74f430c2b40aa8f8c9bb3c83853b53a
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 0.5.6 which is currently used by Nix, has two bugs:
- - it breaks lists if there no empty line before a list
- - it cashes files lists showing stale versions
-
-I tested 0.9.0 and it has both issues fixes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510032
-base-commit: 04cd9c511a926d1ecc9061e5121de66731c82aec
+ pkgs/by-name/go/go-grip/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-grip/package.nix b/pkgs/by-name/go/go-grip/package.nix
+index 05beeb708ec0..b71aafa0fc7e 100644
+--- a/pkgs/by-name/go/go-grip/package.nix
++++ b/pkgs/by-name/go/go-grip/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "go-grip";
+-  version = "0.5.6";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chrishrb";
+     repo = "go-grip";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-c3tl5nALPqIAMSqjbbQDi6mN6M1mKJvzxxDHcj/QyuY=";
++    hash = "sha256-HwD/pdWEEU+Hoo4HUJeK8y40jp1byNhw/TSpa5SNRak=";
+   };
+ 
+-  vendorHash = "sha256-aU6vo/uqJzctD7Q8HPFzHXVVJwMmlzQXhAA6LSkRAow=";
++  vendorHash = "sha256-QsLiCsFY6nI85jsEZtAgmObEKpBSZWhzZk+TlukM8JU=";
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
