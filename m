@@ -1,36 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2026.03.0_=E2=86=92_2026.03.1?=
-Date: Tue, 14 Apr 2026 12:52:02 +0000
-Message-ID: <509956.patch.d61198b47161@nixpkgs.nixlore.dev>
-In-Reply-To: <509956@nixpkgs.nixlore.dev>
-References: <509956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: Skip -fzero-init-padding-bits on GCC 14
+Date: Tue, 14 Apr 2026 12:52:13 +0000
+Message-ID: <509686.r4106020144@nixpkgs.nixlore.dev>
+In-Reply-To: <509686@nixpkgs.nixlore.dev>
+References: <509686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509956/commits/d61198b47161abb59bebe726ea1b7f4b8e5659b3
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509686#pullrequestreview-4106020144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index c3955850dee8..acf734393ace 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jasmin-compiler";
--  version = "2026.03.0";
-+  version = "2026.03.1";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
--    hash = "sha256-3sYqPNDNQs/pbsZLPNOWHg6KCfuSzrZBdc/7VP3lDkA=";
-+    hash = "sha256-eOn5KWNAPx7Z+VMm8mclUyxDlW8Q/MR9EayUxmojb1I=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
