@@ -1,342 +1,101 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gajim: migrate to by-name, preserve override
-Date: Tue, 14 Apr 2026 20:10:17 +0000
-Message-ID: <510080.patch.d65d5e138bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <510080@nixpkgs.nixlore.dev>
-References: <510080@nixpkgs.nixlore.dev>
+Subject: gjs: pkgsCross.aarch64-multiplatform.gjs fails on x86_64-linux
+Date: Tue, 14 Apr 2026 20:13:38 +0000
+Message-ID: <510081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510080/commits/d65d5e138bbff5b471e59156e9ff38cb077711ad
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510081
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/gajim/default.nix      | 144 -----------------
- pkgs/by-name/ga/gajim/package.nix             | 148 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   5 -
- 3 files changed, 148 insertions(+), 149 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/gajim/default.nix
- create mode 100644 pkgs/by-name/ga/gajim/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-deleted file mode 100644
-index e9b623befca0..000000000000
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ /dev/null
-@@ -1,144 +0,0 @@
--{
--  lib,
--  fetchFromGitLab,
--  gettext,
--  wrapGAppsHook3,
--
--  # Native dependencies
--  python3,
--  gtk4,
--  gobject-introspection,
--  adwaita-icon-theme,
--  gtksourceview5,
--  glib-networking,
--  libadwaita,
--
--  # Optional dependencies
--  enableJingle ? true,
--  farstream,
--  gstreamer,
--  gst-plugins-base,
--  gst-libav,
--  gst-plugins-good,
--  libnice,
--  enableSecrets ? true,
--  libsecret,
--  enableRST ? true,
--  docutils,
--  enableSpelling ? true,
--  libspelling,
--  enableUPnP ? true,
--  gupnp-igd,
--  enableAppIndicator ? true,
--  libappindicator-gtk3,
--  enableSoundNotifications ? true,
--  gsound,
--  extraPythonPackages ? ps: [ ],
--}:
--
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "gajim";
--  version = "2.5.0";
--
--  src = fetchFromGitLab {
--    domain = "dev.gajim.org";
--    owner = "gajim";
--    repo = "gajim";
--    tag = finalAttrs.version;
--    hash = "sha256-3/HQNizXLjeQpCdEK14LMflyNUKF1BI8eli3BGxiH40=";
--  };
--
--  pyproject = true;
--
--  buildInputs = [
--    gtk4
--    adwaita-icon-theme
--    gtksourceview5
--    glib-networking
--    gstreamer
--    gst-plugins-base
--  ]
--  ++ lib.optionals enableJingle [
--    farstream
--    gst-libav
--    gst-plugins-good
--    libnice
--  ]
--  ++ lib.optional enableSecrets libsecret
--  ++ lib.optional enableSpelling libspelling
--  ++ lib.optional enableUPnP gupnp-igd
--  ++ lib.optional enableAppIndicator libappindicator-gtk3
--  ++ lib.optional enableSoundNotifications gsound;
--
--  nativeBuildInputs = [
--    gettext
--    wrapGAppsHook3
--    gobject-introspection
--    libadwaita
--  ];
--
--  dontWrapGApps = true;
--
--  preBuild = ''
--    python make.py build --dist unix
--  '';
--
--  postInstall = ''
--    python make.py install --dist unix --prefix=$out
--  '';
--
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--  '';
--
--  propagatedBuildInputs =
--    with python3.pkgs;
--    [
--      nbxmpp
--      dbus-python
--      pillow
--      css-parser
--      precis-i18n
--      keyring
--      setuptools
--      packaging
--      gssapi
--      omemo-dr
--      qrcode
--      sqlalchemy
--      emoji
--      httpx
--      h2
--      truststore
--      pysequoia
--    ]
--    ++ httpx.optional-dependencies.socks
--    ++ lib.optional enableRST docutils
--    ++ extraPythonPackages python3.pkgs;
--
--  nativeCheckInputs = [
--    python3.pkgs.pytestCheckHook
--  ];
--
--  # necessary for wrapGAppsHook3
--  strictDeps = false;
--
--  meta = {
--    homepage = "http://gajim.org/";
--    description = "XMPP chat client";
--    longDescription = "Gajim aims to be an easy to use and fully-featured XMPP client. Just chat with your friends or family, easily share pictures and thoughts or discuss the news with your groups.";
--    changelog = "https://dev.gajim.org/gajim/gajim/-/blob/${finalAttrs.version}/ChangeLog";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      raskin
--      hlad
--      vbgl
--      haansn08
--    ];
--    donationPage = "https://liberapay.com/Gajim";
--    downloadPage = "http://gajim.org/download/";
--    platforms = lib.platforms.linux;
--    mainProgram = "gajim";
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gajim" finalAttrs.version;
--  };
--})
-diff --git a/pkgs/by-name/ga/gajim/package.nix b/pkgs/by-name/ga/gajim/package.nix
-new file mode 100644
-index 000000000000..b8e701c5eaf9
---- /dev/null
-+++ b/pkgs/by-name/ga/gajim/package.nix
-@@ -0,0 +1,148 @@
-+{
-+  lib,
-+  fetchFromGitLab,
-+  gettext,
-+  wrapGAppsHook3,
-+
-+  # Native dependencies
-+  python3,
-+  gtk4,
-+  gobject-introspection,
-+  adwaita-icon-theme,
-+  gtksourceview5,
-+  glib-networking,
-+  libadwaita,
-+
-+  # Optional dependencies
-+  enableJingle ? true,
-+  farstream,
-+  gst_all_1,
-+  libnice,
-+  enableSecrets ? true,
-+  libsecret,
-+  enableRST ? true,
-+  docutils,
-+  enableSpelling ? true,
-+  libspelling,
-+  enableUPnP ? true,
-+  gupnp-igd,
-+  enableAppIndicator ? true,
-+  libappindicator-gtk3,
-+  enableSoundNotifications ? true,
-+  gsound,
-+  extraPythonPackages ? ps: [ ],
-+}:
-+let
-+  inherit (gst_all_1)
-+    gstreamer
-+    gst-plugins-base
-+    gst-libav
-+    gst-plugins-good
-+    ;
-+in
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "gajim";
-+  version = "2.5.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "dev.gajim.org";
-+    owner = "gajim";
-+    repo = "gajim";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3/HQNizXLjeQpCdEK14LMflyNUKF1BI8eli3BGxiH40=";
-+  };
-+
-+  pyproject = true;
-+
-+  buildInputs = [
-+    gtk4
-+    adwaita-icon-theme
-+    gtksourceview5
-+    glib-networking
-+    gstreamer
-+    gst-plugins-base
+- Stable (25.11)
+
+### Describe the bug
+
+```
+nix build .#pkgsCross.aarch64-multiplatform.gjs 
+```
+fails with:
+
+```
+       > Run-time dependency gtk+-3.0 found: NO (tried pkgconfig and cmake)
+       > Run-time dependency gtk4 found: NO (tried pkgconfig and cmake)
+       >
+       > meson.build:254:4: ERROR: Problem encountered: You have neither GTK 3 nor 4 available.
+       > GTK is not required, but without at least one of these versions you'll be
+       > skipping a lot of tests. Configure with -Dskip_gtk_tests=true if that's
+       > intentional.
+```
+
+### Steps to reproduce
+
+On x86_64-linux: `nix build .#pkgsCross.aarch64-multiplatform.gjs`
+
+### Expected behaviour
+
+Package cross compiles cleanly.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Workaround, skip the tests on cross-compilation: 
+```patch
+   mesonFlags = [
+     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isMusl) [
+     "-Dprofiler=disabled"
 +  ]
-+  ++ lib.optionals enableJingle [
-+    farstream
-+    gst-libav
-+    (gst-plugins-good.override { gtkSupport = true; })
-+    libnice
-+  ]
-+  ++ lib.optional enableSecrets libsecret
-+  ++ lib.optional enableSpelling libspelling
-+  ++ lib.optional enableUPnP gupnp-igd
-+  ++ lib.optional enableAppIndicator libappindicator-gtk3
-+  ++ lib.optional enableSoundNotifications gsound;
-+
-+  nativeBuildInputs = [
-+    gettext
-+    wrapGAppsHook3
-+    gobject-introspection
-+    libadwaita
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preBuild = ''
-+    python make.py build --dist unix
-+  '';
-+
-+  postInstall = ''
-+    python make.py install --dist unix --prefix=$out
-+  '';
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  propagatedBuildInputs =
-+    with python3.pkgs;
-+    [
-+      nbxmpp
-+      dbus-python
-+      pillow
-+      css-parser
-+      precis-i18n
-+      keyring
-+      setuptools
-+      packaging
-+      gssapi
-+      omemo-dr
-+      qrcode
-+      sqlalchemy
-+      emoji
-+      httpx
-+      h2
-+      truststore
-+      pysequoia
-+    ]
-+    ++ httpx.optional-dependencies.socks
-+    ++ lib.optional enableRST docutils
-+    ++ extraPythonPackages python3.pkgs;
-+
-+  nativeCheckInputs = [
-+    python3.pkgs.pytestCheckHook
-+  ];
-+
-+  # necessary for wrapGAppsHook3
-+  strictDeps = false;
-+
-+  meta = {
-+    homepage = "http://gajim.org/";
-+    description = "XMPP chat client";
-+    longDescription = "Gajim aims to be an easy to use and fully-featured XMPP client. Just chat with your friends or family, easily share pictures and thoughts or discuss the news with your groups.";
-+    changelog = "https://dev.gajim.org/gajim/gajim/-/blob/${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      raskin
-+      hlad
-+      vbgl
-+      haansn08
-+    ];
-+    donationPage = "https://liberapay.com/Gajim";
-+    downloadPage = "http://gajim.org/download/";
-+    platforms = lib.platforms.linux;
-+    mainProgram = "gajim";
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gajim" finalAttrs.version;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aabb698ddef4..9d4f45ca89dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10591,11 +10591,6 @@ with pkgs;
- 
-   faust = faust2;
- 
--  gajim = callPackage ../applications/networking/instant-messengers/gajim {
--    inherit (gst_all_1) gstreamer gst-plugins-base gst-libav;
--    gst-plugins-good = gst_all_1.gst-plugins-good.override { gtkSupport = true; };
--  };
--
-   helmfile-wrapped = helmfile.override {
-     inherit (kubernetes-helm-wrapped.passthru) pluginsDir;
-   };
++  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "-Dskip_gtk_tests=true"
+   ];
+```
+
+May be somewhat related to https://github.com/NixOS/nixpkgs/issues/480547, but error looks slightly different.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.80, NixOS, 25.11 (Xantusia), 25.11.20260410.54170c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.4`
+ - nixpkgs: `/nix/store/m5dr0w2wb9lca77ar3idab31szd6mix7-source`
+
+### Notify maintainers
+
+@NixOS/gnome 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510081
