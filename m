@@ -1,27 +1,27 @@
 From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Tue, 14 Apr 2026 15:38:59 +0000
-Message-ID: <506150.rc3080674882@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.rc3079031512@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.rc3079031512@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 15:41:09 +0000
+Message-ID: <506150.rc3080688197@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.rc3078862302@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.rc3078862302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3080674882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3080688197
 X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm/package.nix b/pkgs/by-name/mp/mpm/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/mp/mpm-env/package.nix b/pkgs/by-name/mp/mpm-env/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  # NOTE: if I add `versionCheckHook` unconditionally, it will block the build on NixOS.
-> +  # And so it will block the `mpm-env` build.
-> +  # So, I additionally added a package test that runs separately from the build.
-> +  doInstallCheck = stdenvNoCC.hostPlatform.isDarwin || doVersionCheckHook;
+> +  doInstallCheck = true;
 > +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  meta = mpmNoHook.meta // {
+> +    # Support only Linux platforms for the wrapped binary.
+> +    # List not hardcoded in case other Linux/Darwin platforms become supported.
+> +    platforms = lib.intersectLists mpmNoHook.meta.platforms lib.platforms.linux;
+> +  };
 
-and I set the flag to true unconditionally
+Yes. When I tried to build it on Mac, one of the sub-dependencies failed as unsupported, showing the list of platforms consisting exclusively of Linux
