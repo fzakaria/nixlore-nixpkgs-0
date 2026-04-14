@@ -1,17 +1,15 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darkplaces: unstable-2022-05-10 -> 20140513-unstable-2026-01-22; nexuiz: use darkplaces from nixpkgs
-Date: Tue, 14 Apr 2026 07:42:09 +0000
-Message-ID: <506587.rc3077859325@nixpkgs.nixlore.dev>
-In-Reply-To: <506587.rc3072332601@nixpkgs.nixlore.dev>
-References: <506587@nixpkgs.nixlore.dev> <506587.rc3072332601@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_fflogs_8.17.101_=E2=86=92_9.0.24?=
+Date: Tue, 14 Apr 2026 11:05:45 +0000
+Message-ID: <506617.c4243381790@nixpkgs.nixlore.dev>
+In-Reply-To: <506617@nixpkgs.nixlore.dev>
+References: <506617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506587#discussion_r3077859325
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506617#issuecomment-4243381790
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/darkplaces/package.nix b/pkgs/by-name/da/darkplaces/package.nix
-
-I'm personally fine with it, it has been spread into two distinct commits as is anyway. Wouldn't have approved it if I didn't think it was fine, but I don't have merge privs either way :)
+@keysmashes Stable 25.11 is still serving 8.17.101 for some reason, per both a [search query](https://search.nixos.org/packages?channel=25.11&include_modular_service_options=1&include_nixos_options=1&query=fflogs) and the version that lands on my machine. Not sure what's wrong as all seems green, but the need for backport remains.
