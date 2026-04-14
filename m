@@ -1,15 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oracle-instantclient: 21.10.0.0.0 -> 23.26.3.0.0, add update script
-Date: Tue, 14 Apr 2026 11:47:35 +0000
-Message-ID: <509869.c4243620531@nixpkgs.nixlore.dev>
-In-Reply-To: <509869@nixpkgs.nixlore.dev>
-References: <509869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: 0.1.42 -> 0.1.46
+Date: Tue, 14 Apr 2026 11:51:02 +0000
+Message-ID: <509808.merged.1776167462@nixpkgs.nixlore.dev>
+In-Reply-To: <509808@nixpkgs.nixlore.dev>
+References: <509808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509869#issuecomment-4243620531
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually have a PR to bump these already open, but new versions have come out since that, so we can use this one. I'll get around to reviewing this shortly.
+Merged into master as eea9daf5f3dfb627f4c0e5b133d7f35b8d52ad6a.
