@@ -1,19 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-numismat: init at 1.10.5
-Date: Tue, 14 Apr 2026 11:59:03 +0000
-Message-ID: <509322.r4105678176@nixpkgs.nixlore.dev>
-In-Reply-To: <509322@nixpkgs.nixlore.dev>
-References: <509322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] optiland: init at 0.6.0
+Date: Tue, 14 Apr 2026 12:08:08 +0000
+Message-ID: <509199.closed.1776168488@nixpkgs.nixlore.dev>
+In-Reply-To: <509199@nixpkgs.nixlore.dev>
+References: <509199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509322#pullrequestreview-4105678176
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good
-
-Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>
+Closed without merging.
