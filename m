@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.7.4 -> 2.7.5
-Date: Tue, 14 Apr 2026 20:15:13 +0000
-Message-ID: <509636.c4246836661@nixpkgs.nixlore.dev>
-In-Reply-To: <509636@nixpkgs.nixlore.dev>
-References: <509636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.neorg: 9.6 -> 9.6
+Date: Tue, 14 Apr 2026 20:16:41 +0000
+Message-ID: <510031.merged.1776197801@nixpkgs.nixlore.dev>
+In-Reply-To: <510031@nixpkgs.nixlore.dev>
+References: <510031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509636#issuecomment-4246836661
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510031
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #510082
+Merged into master as 1ad49ed4320e0a1421063195476a819f0e09737a.
