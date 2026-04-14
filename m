@@ -1,29 +1,36 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?LibreNMS_versions_before_26.3.0_are_affected_by_an_authenticate?= =?utf-8?q?d_Cross-site_=E2=80=A6?=
-Date: Tue, 14 Apr 2026 11:23:22 +0000
-Message-ID: <509901@nixpkgs.nixlore.dev>
+Subject: NoMachine Uncontrolled Search Path Element Local Privilege Escalation Vulnerability
+Date: Tue, 14 Apr 2026 11:23:24 +0000
+Message-ID: <509902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509902
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-2728](https://nvd.nist.gov/vuln/detail/CVE-2026-2728)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1080)
-- affected package maintainers: cc @yuyuyureka, @n0emis, @johannwagner, @NetaliDev
+- [CVE-2026-5055](https://nvd.nist.gov/vuln/detail/CVE-2026-5055)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1081)
+- affected package maintainers: cc @talyz
 
 ## Description
 
-LibreNMS versions before 26.3.0 are affected by an authenticated Cross-site Scripting vulnerability on the showconfig page. Successful exploitation requires administrative privileges. Exploitation could result in XSS attacks being performed against other users with access to the page.
+NoMachine Uncontrolled Search Path Element Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of NoMachine.  An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.
+
+The specific flaw exists within the NoMachine Device Server. The product loads a library from an unsecured location. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of SYSTEM. Was ZDI-CAN-28494.
 
 ## References
 
-- https://projectblack.io/blog/librenms-authenticated-rce-and-xss/#xss-on-showconfig-page-2630 (`exploit`)
+- [ZDI-26-249](https://www.zerodayinitiative.com/advisories/ZDI-26-249/) (`x_research-advisory`)
 
 Affected packages
-- `librenms` (25.10.0@nixos-25.11, 26.2.0@nixos-unstable)
+- `nomachine-client` (9.2.18@nixos-25.11, 9.2.18@nixos-unstable)
+
+## Additional comment
+```
+https://kb.nomachine.com/SU03X00271
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509901
+GitHub: https://github.com/NixOS/nixpkgs/issues/509902
