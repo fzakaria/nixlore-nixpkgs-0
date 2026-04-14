@@ -1,23 +1,53 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: fully vendored rocksdb
-Date: Tue, 14 Apr 2026 13:24:52 +0000
-Message-ID: <509666.rc3079759701@nixpkgs.nixlore.dev>
-In-Reply-To: <509666.patch.1cf4c7c37644@nixpkgs.nixlore.dev>
-References: <509666@nixpkgs.nixlore.dev> <509666.patch.1cf4c7c37644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Tue, 14 Apr 2026 13:25:35 +0000
+Message-ID: <509970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509666#discussion_r3079759701
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
-> @@ -2,7 +2,7 @@
->  
->  # the README.md in the same directory contains further information on why this requires a scope
->  lib.makeScope pkgs.newScope (self: {
-> -  ceph-rocksdb = self.callPackage ./rocksdb.nix { };
-> +  ceph-rocksdb = self.callPackage ./rocksdb { };
+since https://github.com/NixOS/nixpkgs-vet/pull/203, CI will fail for new top level packages that do not enable `__structuredAttrs`. AFAIK there is little to no up to date documentation on this.
 
-Please also add a comment that explains why we vendor it and what decides when we could un-vendor it.
+Not exactly my area of expertise, so if somebody has a better explanation on what `__structuredAttrs` does, feel free to drop a comment!
+
+closes https://github.com/NixOS/nixpkgs/issues/509957, https://github.com/NixOS/nix/issues/14847
+based on https://github.com/NixOS/nixpkgs/pull/354949
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509970
+base-commit: b20e4aa15dad7a1f2646427f2bc24bed898ced13
