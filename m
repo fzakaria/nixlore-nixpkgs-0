@@ -1,17 +1,24 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: pin electron to 39; add prince213 as maintainer
-Date: Tue, 14 Apr 2026 19:52:10 +0000
-Message-ID: <510075.c4246709803@nixpkgs.nixlore.dev>
-In-Reply-To: <510075@nixpkgs.nixlore.dev>
-References: <510075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-18 -> 7.1.2-19
+Date: Tue, 14 Apr 2026 19:53:44 +0000
+Message-ID: <510076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510075#issuecomment-4246709803
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Prince213 i've opened this pr due to inactivity on #505535.
-do you still want to be added as a maintainer?
-if so, please file a new pr should this one get merged before you find the time to reply.
+Bot-based backport to `staging-25.11`, triggered by a label in #509960.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510076
+base-commit: 1d306e1d9ed6ffa1f4cc31b5f07befe417ec78d6
