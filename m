@@ -1,19 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.6.0 -> 8.6.1
-Date: Tue, 14 Apr 2026 10:14:30 +0000
-Message-ID: <509840.r4105117113@nixpkgs.nixlore.dev>
-In-Reply-To: <509840@nixpkgs.nixlore.dev>
-References: <509840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-reader: 1.2.0 -> 1.2.1
+Date: Tue, 14 Apr 2026 10:15:47 +0000
+Message-ID: <509793.c4243108157@nixpkgs.nixlore.dev>
+In-Reply-To: <509793@nixpkgs.nixlore.dev>
+References: <509793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509840#pullrequestreview-4105117113
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509793#issuecomment-4243108157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@zendo wants to merge this PR.
 
-diff: https://github.com/signalapp/Signal-Desktop/compare/v8.6.0...v8.6.1
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages.
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
