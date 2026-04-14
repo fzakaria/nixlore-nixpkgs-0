@@ -1,77 +1,49 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lomiri-qt6.gmenuharness: init at 0.1.5
-Date: Tue, 14 Apr 2026 08:23:36 +0000
-Message-ID: <509856.patch.708cb74f752d@nixpkgs.nixlore.dev>
-In-Reply-To: <509856@nixpkgs.nixlore.dev>
-References: <509856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] floorp: 12.12.0 -> 12.12.1
+Date: Tue, 14 Apr 2026 08:26:40 +0000
+Message-ID: <509857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509856/commits/708cb74f752def0ebebcb761be07bc759d224d9a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509857
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/default.nix                       |  2 +-
- .../lomiri/development/gmenuharness/default.nix        | 10 ++++++++--
- 2 files changed, 9 insertions(+), 3 deletions(-)
+Release notes: https://blog.floorp.app/en/release/12.12.1/
+Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v12.12.0...v12.12.1
 
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index f86933d9a238..7fb27d2d29c1 100644
---- a/pkgs/desktops/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -26,6 +26,7 @@ let
-       cmake-extras = callPackage ./development/cmake-extras { };
-       deviceinfo = callPackage ./development/deviceinfo { };
-       geonames = callPackage ./development/geonames { };
-+      gmenuharness = callPackage ./development/gmenuharness { };
-       gsettings-qt = callPackage ./development/gsettings-qt { };
-       lomiri-api = callPackage ./development/lomiri-api { };
-       lomiri-app-launch = callPackage ./development/lomiri-app-launch { };
-@@ -80,7 +81,6 @@ let
-       lomiri-session = callPackage ./data/lomiri-session { };
- 
-       #### Development tools / libraries
--      gmenuharness = callPackage ./development/gmenuharness { };
-       libusermetrics = callPackage ./development/libusermetrics { };
-       qtmir = callPackage ./development/qtmir { };
-       trust-store = callPackage ./development/trust-store { };
-diff --git a/pkgs/desktops/lomiri/development/gmenuharness/default.nix b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
-index 4098a12e7828..21c02f1962b3 100644
---- a/pkgs/desktops/lomiri/development/gmenuharness/default.nix
-+++ b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
-@@ -16,6 +16,9 @@
-   qtbase,
- }:
- 
-+let
-+  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gmenuharness";
-   version = "0.1.5";
-@@ -43,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake-extras
-     glib
-     lomiri-api
--    qtbase
-   ];
- 
-   nativeCheckInputs = [
-@@ -54,10 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
-   checkInputs = [
-     gtest
-     libqtdbustest
-+    qtbase
-   ];
- 
-   cmakeFlags = [
--    "-Denable_tests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
-+    (lib.strings.cmakeBool "enable_tests" finalAttrs.finalPackage.doCheck)
-+  ]
-+  ++ lib.optionals finalAttrs.finalPackage.doCheck [
-+    (lib.strings.cmakeBool "ENABLE_QT6" withQt6)
-   ];
- 
-   dontWrapQtApps = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509857
+base-commit: 7a0aafa5f9665ddc676a3c1f17c53603eae7ea03
