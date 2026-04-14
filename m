@@ -1,50 +1,62 @@
-From: "erikeah" <erikeah@users.noreply.github.com>
+From: "Erik Alonso" <erikeah@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kak-tree-sitter-unwrapped: 3.1.3 -> 3.2.0
-Date: Tue, 14 Apr 2026 13:57:04 +0000
-Message-ID: <509981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kak-tree-sitter-unwrapped: 3.1.3 -> 3.2.0
+Date: Tue, 14 Apr 2026 13:57:05 +0000
+Message-ID: <509981.patch.a28a00c85ec9@nixpkgs.nixlore.dev>
+In-Reply-To: <509981@nixpkgs.nixlore.dev>
+References: <509981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509981/commits/a28a00c85ec98c0f7fbf57a0fc4512b8041b7ef7
 X-GitHub-Login: erikeah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Updated kak-tree-sitter to last release version
-- Updated nix-update regex-version
-- Added myself as maintainer
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509981
-base-commit: 6f582ef7802566b4416c54cc67be746eb4bcfcb1
+ .../ka/kak-tree-sitter-unwrapped/package.nix   | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix b/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
+index 7af8ae4e9ec4..06810d2a2a96 100644
+--- a/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
++++ b/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
+@@ -9,19 +9,24 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kak-tree-sitter-unwrapped";
+-  version = "3.1.3";
++  version = "3.2.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~hadronized";
+     repo = "kak-tree-sitter";
+     rev = "kak-tree-sitter-v${finalAttrs.version}";
+-    hash = "sha256-PGQlL7HuZRE2WGGAQr7VBfKt5NvuaIUiYNX9qhpJWK4=";
++    hash = "sha256-8J6bqQkeDfJOyd9WusT+H35J6AMVcCIEr0BCrwGKVXI=";
+   };
+ 
+-  cargoHash = "sha256-ink1qZD/ujLi/PlJRej5rByBka5a6pPVMP+Y1YlTE1c=";
++  cargoHash = "sha256-rEF2BaadWuM0OtesiXV3IZ8bRpcpdRekUnvBAWM7Dwc=";
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^kak-tree-sitter-v(.*)$"
++      ];
++    };
+     tests.version = testers.testVersion { package = kak-tree-sitter-unwrapped; };
+   };
+ 
+@@ -30,6 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Server that interfaces tree-sitter with kakoune";
+     mainProgram = "kak-tree-sitter";
+     license = with lib.licenses; [ bsd3 ];
+-    maintainers = with lib.maintainers; [ lelgenio ];
++    maintainers = with lib.maintainers; [
++      erikeah
++      lelgenio
++    ];
+   };
+ })
