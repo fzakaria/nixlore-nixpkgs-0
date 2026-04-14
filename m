@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chameleon-cli: 2.1.0-unstable-2026-04-06 -> 2.1.0-unstable-2026-04-19
-Date: Tue, 14 Apr 2026 10:26:16 +0000
-Message-ID: <509886.patch.a18e9fc25b19@nixpkgs.nixlore.dev>
-In-Reply-To: <509886@nixpkgs.nixlore.dev>
-References: <509886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/workflows: build nixos manual on PRs targeting staging-nixos
+Date: Tue, 14 Apr 2026 10:27:35 +0000
+Message-ID: <509875.rc3078785688@nixpkgs.nixlore.dev>
+In-Reply-To: <509875.rc3078758214@nixpkgs.nixlore.dev>
+References: <509875@nixpkgs.nixlore.dev> <509875.rc3078758214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509886/commits/a18e9fc25b1993d0c52f2cb3fe089ca91e09a78a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509875#discussion_r3078785688
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chameleon-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -83,9 +83,7 @@ jobs:
+>          run: echo "${{ matrix.systems }}" | xargs -n1 nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A shell --argstr system
+>  
+>        - name: Build NixOS manual
+> -        if: |
+> -          contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+> -          contains(fromJSON(inputs.baseBranch).type, 'primary')
+> +        if: contains(matrix.builds, 'manual-nixos') && !cancelled()
 
-diff --git a/pkgs/by-name/ch/chameleon-cli/package.nix b/pkgs/by-name/ch/chameleon-cli/package.nix
-index ac1ff7f2612f..bf64bc06717b 100644
---- a/pkgs/by-name/ch/chameleon-cli/package.nix
-+++ b/pkgs/by-name/ch/chameleon-cli/package.nix
-@@ -23,14 +23,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "chameleon-cli";
--  version = "2.1.0-unstable-2026-04-06";
-+  version = "2.1.0-unstable-2026-04-19";
- 
-   src = fetchFromGitHub {
-     owner = "RfidResearchGroup";
-     repo = "ChameleonUltra";
--    rev = "93c1e150ab17b81cec40639fea7e88b1920e2c95";
-+    rev = "75eb389fe97a18b5ba6c8754cdfa0ec716a2dcf1";
-     rootDir = "software";
--    hash = "sha256-5yxXmKRBNmmJgiA2E3gUmGRgPZpO/CRFlMw5YFCFUUs=";
-+    hash = "sha256-RnP+j6ZZxE167Xr6C0Hs/d6zV8jjQUyI91Ya8JVMrcs=";
-   };
- 
-   postPatch = ''
+It certainly seems an overkill to build the manual when targeting `staging` or `staging-25.11`.
