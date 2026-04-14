@@ -1,15 +1,17 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: exclude aes_generic module for kernel >=7.0
-Date: Mon, 13 Apr 2026 21:50:04 +0000
-Message-ID: <501802.closed.1776117004@nixpkgs.nixlore.dev>
-In-Reply-To: <501802@nixpkgs.nixlore.dev>
-References: <501802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: init at 0.9.5
+Date: Tue, 14 Apr 2026 12:39:36 +0000
+Message-ID: <501874.r4105942094@nixpkgs.nixlore.dev>
+In-Reply-To: <501874@nixpkgs.nixlore.dev>
+References: <501874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501802
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501874#pullrequestreview-4105942094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
