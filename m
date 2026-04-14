@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpprobe: 0.11.4 -> 0.11.8
-Date: Tue, 14 Apr 2026 06:22:54 +0000
-Message-ID: <509830.patch.d9c0977bdebb@nixpkgs.nixlore.dev>
-In-Reply-To: <509830@nixpkgs.nixlore.dev>
-References: <509830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valdi: 1.0.8 -> 1.0.11
+Date: Tue, 14 Apr 2026 06:23:13 +0000
+Message-ID: <509809.c4241683831@nixpkgs.nixlore.dev>
+In-Reply-To: <509809@nixpkgs.nixlore.dev>
+References: <509809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509830/commits/d9c0977bdebb36790a975a0ce0a26e9dfbc67e8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509809#issuecomment-4241683831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wp/wpprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@JonasFranke wants to merge this PR.
 
-diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
-index 5973aea6cdee..4e57a5145ad5 100644
---- a/pkgs/by-name/wp/wpprobe/package.nix
-+++ b/pkgs/by-name/wp/wpprobe/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wpprobe";
--  version = "0.11.4";
-+  version = "0.11.8";
- 
-   src = fetchFromGitHub {
-     owner = "Chocapikk";
-     repo = "wpprobe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uJ/88Uw9w9I4fnIgmRcOG4l5pFd/MhCczO4vyo/ERTc=";
-+    hash = "sha256-OJDiTAsSqYOAzYIwYCosrGbPdrbGdldPt2I3FwSdLXE=";
-   };
- 
-   vendorHash = "sha256-pAKFrdja+rH0kiJH6hToZwLjE8lLBHFAUCjnCLbgxVo=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: JonasFranke is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JonasFranke is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
