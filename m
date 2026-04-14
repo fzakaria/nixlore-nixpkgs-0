@@ -1,109 +1,119 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
-Date: Tue, 14 Apr 2026 19:29:57 +0000
-Message-ID: <510065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/systems: add SH4 (SuperH) cross-compilation target
+Date: Tue, 14 Apr 2026 19:29:58 +0000
+Message-ID: <510065.patch.0fcb031c250f@nixpkgs.nixlore.dev>
+In-Reply-To: <510065@nixpkgs.nixlore.dev>
+References: <510065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065/commits/0fcb031c250ffecf6abcc69b78ac7d1cc805de39
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Add cross-compilation support for the SH4 (SuperH) architecture, following the same pattern as m68k (#131310) and s390 (#131317).
-
-SH4 is a 32-bit little-endian RISC architecture by Renesas/Hitachi with mature GCC, glibc, and Linux kernel support. It is used in embedded/industrial systems and has an active community around [J-Core](https://j-core.org/) (open-source SuperH implementation).
-
-### Changes
-
-Commit 1 (`lib/systems, release-cross: add SH4 cross-compilation target`): Add `sh4` CPU type, `isSh4` predicate, `"sh4-linux"` system double, cross-compilation example, `linuxArch` mapping to `"sh"`, and entries in tests and release-cross.
-
-Commit 2 (`gcc, libgcc: fix cross-compilation for SH4`):
-- Pass `--with-multilib-list=` (empty) for SH4 targets when multilib is disabled. SH's GCC backend creates multilib subdirectories (e.g. `!m4`) even with `--disable-multilib`, causing `libgcc_s.so` to be installed in the wrong location. Scoped to SH4 only to avoid rebuilds on other platforms. Ref: [GCC install docs](https://gcc.gnu.org/install/configure.html) (`--with-multilib-list`), [GCC bug #121998](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=121998).
-- Generate `sysroot-suffix.h` for SH4 in the standalone libgcc builder. SH targets include `sysroot-suffix.h` from `tm.h`, generated from `MULTILIB_OSDIRNAMES` by `t-sysroot-suffix`. The builder already handled this for m68k; this extends it to SH4.
-
-### Test results
-
-Cross-compiled with `nix build '.#pkgsCross.sh4.hello'` and verified with `qemu-sh4`. Tested 36 packages total:
-
-| Package | Build | Run (QEMU) |
-|---|---|---|
-| hello | :white_check_mark: | :white_check_mark: |
-| coreutils | :white_check_mark: | :white_check_mark: |
-| busybox | :white_check_mark: | :white_check_mark: |
-| bash | :white_check_mark: | :white_check_mark: |
-| zlib | :white_check_mark: | — |
-| file | :white_check_mark: | :white_check_mark: |
-| lua | :white_check_mark: | :white_check_mark: |
-| perl | :white_check_mark: | :white_check_mark: |
-| gawk | :white_check_mark: | :white_check_mark: |
-| tcl | :white_check_mark: | :white_check_mark: |
-| nasm | :white_check_mark: | :white_check_mark: |
-| gnumake | :white_check_mark: | :white_check_mark: |
-| binutils | :white_check_mark: | :white_check_mark: |
-| grep | :white_check_mark: | :white_check_mark: |
-| findutils | :white_check_mark: | :white_check_mark: |
-| diffutils | :white_check_mark: | :white_check_mark: |
-| patch | :white_check_mark: | :white_check_mark: |
-| xz | :white_check_mark: | :white_check_mark: |
-| bzip2 | :white_check_mark: | :white_check_mark: |
-| tar | :white_check_mark: | :white_check_mark: |
-| nano | :white_check_mark: | :white_check_mark: |
-| less | :white_check_mark: | :white_check_mark: |
-| which | :white_check_mark: | :white_check_mark: |
-| gnused | :white_check_mark: | :white_check_mark: |
-| sqlite | :white_check_mark: | :white_check_mark: |
-| jq | :white_check_mark: | :white_check_mark: |
-| screen | :white_check_mark: | :white_check_mark: |
-| gzip | :white_check_mark: | :x: (QEMU syscall issue) |
-| openssl | :x: (missing `-latomic`) | — |
-| curl | :x: (openssl dep) | — |
-| git | :x: (openssl dep) | — |
-| openssh | :x: (openssl dep) | — |
-| tmux | :x: (openssl dep chain) | — |
-| tinycc | :x: (missing `dynamic-linker`) | — |
-| python3 | :x: (GCC ICE / openssl) | — |
-| strace | :x: (libunwind platforms) | — |
-
-27/36 packages built, 26 ran successfully under QEMU. Known remaining issues (pre-existing, not introduced by this PR):
-1. openssl needs `-latomic` for 64-bit atomics on 32-bit SH4 (same issue on other 32-bit targets)
-2. tinycc needs `dynamic-linker` configured in bintools-wrapper for SH4
-3. python3Minimal hits a GCC ICE in the SH4 `soft_gusa` atomic backend
-4. strace needs libunwind to add SH4 to `meta.platforms`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add sh4 CPU type (32-bit, little-endian, family "sh"), isSh4 predicate,
+"sh4-linux" system double, cross-compilation example (sh4-unknown-linux-gnu),
+linuxArch mapping to "sh", and test entry.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510065
-base-commit: 5e369d7e514fee0414a1dac9a14c17b9798b2ebe
+ lib/systems/default.nix  | 2 ++
+ lib/systems/doubles.nix  | 2 ++
+ lib/systems/examples.nix | 4 ++++
+ lib/systems/inspect.nix  | 5 +++++
+ lib/systems/parse.nix    | 6 ++++++
+ lib/tests/systems.nix    | 1 +
+ 6 files changed, 20 insertions(+)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index eb06f12f25a0..f60ece0c8f5c 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -300,6 +300,8 @@ let
+             "powerpc"
+           else if final.isRiscV then
+             "riscv"
++          else if final.isSh4 then
++            "sh"
+           else if final.isS390 then
+             "s390"
+           else if final.isLoongArch64 then
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 10d72f0f6c10..e9fa908dfc88 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -40,6 +40,7 @@ let
+     "i686-linux"
+     "loongarch64-linux"
+     "m68k-linux"
++    "sh4-linux"
+     "microblaze-linux"
+     "microblazeel-linux"
+     "mips-linux"
+@@ -145,6 +146,7 @@ in
+   or1k = filterDoubles predicates.isOr1k;
+   m68k = filterDoubles predicates.isM68k;
+   arc = filterDoubles predicates.isArc;
++  sh4 = filterDoubles predicates.isSh4;
+   s390 = filterDoubles predicates.isS390;
+   s390x = filterDoubles predicates.isS390x;
+   loongarch64 = filterDoubles predicates.isLoongArch64;
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 274d6a1af729..14693ca44e97 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -243,6 +243,10 @@ rec {
+     config = "arc-unknown-linux-gnu";
+   };
+ 
++  sh4 = {
++    config = "sh4-unknown-linux-gnu";
++  };
++
+   s390 = {
+     config = "s390-unknown-linux-gnu";
+   };
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 499f0ce774d5..36a4036f210a 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -234,6 +234,11 @@ rec {
+         family = "arc";
+       };
+     };
++    isSh4 = {
++      cpu = {
++        family = "sh";
++      };
++    };
+     isS390 = {
+       cpu = {
+         family = "s390";
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 974bcbdc2465..626b5bcb41ac 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -284,6 +284,12 @@ rec {
+         family = "m68k";
+       };
+ 
++      sh4 = {
++        bits = 32;
++        significantByte = littleEndian;
++        family = "sh";
++      };
++
+       powerpc = {
+         bits = 32;
+         significantByte = bigEndian;
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index 9348e37a9d7b..e912d18cc73c 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -171,6 +171,7 @@ lib.runTests (
+       "i686-linux"
+       "loongarch64-linux"
+       "m68k-linux"
++      "sh4-linux"
+       "microblaze-linux"
+       "microblazeel-linux"
+       "mips-linux"
