@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.25.0 -> 1.25.7
-Date: Tue, 14 Apr 2026 08:59:41 +0000
-Message-ID: <509777.c4242614828@nixpkgs.nixlore.dev>
-In-Reply-To: <509777@nixpkgs.nixlore.dev>
-References: <509777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1775463997-ga80857 -> 0.0.1776125492-g5cb0c2
+Date: Tue, 14 Apr 2026 08:59:44 +0000
+Message-ID: <509802.c4242615248@nixpkgs.nixlore.dev>
+In-Reply-To: <509802@nixpkgs.nixlore.dev>
+References: <509802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509777#issuecomment-4242614828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509802#issuecomment-4242615248
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
+@keegancsmith wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,10 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages.
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
