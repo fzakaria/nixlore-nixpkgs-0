@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set cap_sys_nice capability
-Date: Tue, 14 Apr 2026 13:57:53 +0000
-Message-ID: <507419.c4244455713@nixpkgs.nixlore.dev>
-In-Reply-To: <507419@nixpkgs.nixlore.dev>
-References: <507419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/collectd: allow accessing the final package with applied plugins and minimalPackage
+Date: Tue, 14 Apr 2026 14:39:21 +0000
+Message-ID: <507121.r4106813051@nixpkgs.nixlore.dev>
+In-Reply-To: <507121@nixpkgs.nixlore.dev>
+References: <507121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507419#issuecomment-4244455713
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507121#pullrequestreview-4106813051
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vaxerski See https://github.com/NixOS/nixpkgs/pull/507419#issuecomment-4203033613
+Approved.
 
-As ErrorNoInternet explained, we would like an upstream fix.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
