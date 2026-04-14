@@ -1,29 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: use typed CLI arguments
-Date: Tue, 14 Apr 2026 10:37:23 +0000
-Message-ID: <508503.rc3078833944@nixpkgs.nixlore.dev>
-In-Reply-To: <508503.rc3072018916@nixpkgs.nixlore.dev>
-References: <508503@nixpkgs.nixlore.dev> <508503.rc3072018916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attyx: 0.3.6 -> 0.3.15
+Date: Tue, 14 Apr 2026 10:47:46 +0000
+Message-ID: <508537.c4243284287@nixpkgs.nixlore.dev>
+In-Reply-To: <508537@nixpkgs.nixlore.dev>
+References: <508537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508503#discussion_r3078833944
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508537#issuecomment-4243284287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-> @@ -196,6 +196,46 @@ def from_parsed_args_groups(cls, args_groups: dict[str, Namespace]) -> Self:
-> [...]
-> +    file: str | None
-> +    attr: str | None
-> +    flake: str | bool | None
-> +    install_bootloader: bool
-> +    profile_name: str
-> +    specialisation: str | None
-> +    rollback: bool
-> +    store_path: str | None
+@malikwirin wants to merge this PR.
 
-> We could, though, have a field __validators__ which would be a list of functions to further validate the arguments. Personally, I think it's easier to wrap my head around that. What do you think?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: malikwirin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: malikwirin is a maintainer of all touched packages.
 
-I think that works for this PR. I eventually want to move to something more declarative, but you're right that this probably needs more thinking and design. So having a `__validators__` field (and some way to register new validators) works for now, we can expand later once we have a better design for annotating the fields.
+> [!TIP]
+> Maintainers eligible to merge are:
+> - sophronesis
+
+:x: Pull Request could not be merged (#305350)
