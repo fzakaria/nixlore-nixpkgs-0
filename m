@@ -1,50 +1,63 @@
-From: "youhaveme9" <youhaveme9@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] saa: init at 1.5.0; ipmicfg: deprecate in favor of saa
-Date: Tue, 14 Apr 2026 20:51:28 +0000
-Message-ID: <510096@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] swiftlint: add linux support
+Date: Tue, 14 Apr 2026 20:51:29 +0000
+Message-ID: <510095.patch.3711f6c20e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <510095@nixpkgs.nixlore.dev>
+References: <510095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510096
-X-GitHub-Login: youhaveme9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510095/commits/3711f6c20e2dd738df3a48baa72ebdbbf7752c01
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-- ipmicfg, sum, and smcipmitool were superseded upstream by SAA
-
-RESOLVES #508718
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510096
-base-commit: e280fbc426c2d5524b02d0e52ec4e4d1b4c8ac8d
+ pkgs/by-name/sw/swiftlint/package.nix  | 14 +++++++++-----
+ pkgs/by-name/sw/swiftlint/sources.json |  8 ++++++++
+ 2 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
+index 0e94621adb4f..f8660afc70e6 100644
+--- a/pkgs/by-name/sw/swiftlint/package.nix
++++ b/pkgs/by-name/sw/swiftlint/package.nix
+@@ -33,11 +33,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = ".";
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 swiftlint $out/bin/swiftlint
+-    runHook postInstall
+-  '';
++  installPhase =
++    let
++      binary = if stdenvNoCC.hostPlatform.isLinux then "swiftlint-static" else "swiftlint";
++    in
++    ''
++      runHook preInstall
++      install -Dm755 ${binary} $out/bin/swiftlint
++      runHook postInstall
++    '';
+ 
+   postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+     installShellCompletion --cmd swiftlint \
+diff --git a/pkgs/by-name/sw/swiftlint/sources.json b/pkgs/by-name/sw/swiftlint/sources.json
+index 2c6cf36a86d4..ef824e9e9828 100644
+--- a/pkgs/by-name/sw/swiftlint/sources.json
++++ b/pkgs/by-name/sw/swiftlint/sources.json
+@@ -1,6 +1,14 @@
+ {
+   "version": "0.63.2",
+   "platforms": {
++    "x86_64-linux": {
++      "filename": "swiftlint_linux_amd64.zip",
++      "hash": "sha256-3RAXz9IKFFfyZFkLy1h1pu4GzXW5qdT3fNQ6VSSZFDs="
++    },
++    "aarch64-linux": {
++      "filename": "swiftlint_linux_arm64.zip",
++      "hash": "sha256-EE3t/3YhV/XP93UvHMKiibYPPqZ35y1lHG86Mof92Ug="
++    },
+     "x86_64-darwin": {
+       "filename": "portable_swiftlint.zip",
+       "hash": "sha256-xZpAXIX5W5LO1nelAIBOCBWWpMrkpqSFr3YGVVfW7Sk="
