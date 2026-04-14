@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
-Date: Tue, 14 Apr 2026 11:38:08 +0000
-Message-ID: <508042.c4243568980@nixpkgs.nixlore.dev>
-In-Reply-To: <508042@nixpkgs.nixlore.dev>
-References: <508042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.reactivex: support python 3.14
+Date: Tue, 14 Apr 2026 14:09:22 +0000
+Message-ID: <508007.c4244539235@nixpkgs.nixlore.dev>
+In-Reply-To: <508007@nixpkgs.nixlore.dev>
+References: <508007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#issuecomment-4243568980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508007#issuecomment-4244539235
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6733
+@thunze I updated to your latest commit and refreshed my API token and now things are working perfectly. I think it was the API token issue (as noted above hass recently migrated from YAML to GUI configuration and I think something went wrong there).
