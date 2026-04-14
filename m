@@ -1,17 +1,27 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_pihole-ftl-setup:_lists_fail_to_add_=E2=80=94_type_sent_in_?= =?utf-8?q?JSON_body_instead_of_query_parameter?=
-Date: Mon, 13 Apr 2026 23:15:50 +0000
-Message-ID: <500852.c4240210051@nixpkgs.nixlore.dev>
-In-Reply-To: <500852@nixpkgs.nixlore.dev>
-References: <500852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xprin: init at 0.2.0
+Date: Tue, 14 Apr 2026 08:09:47 +0000
+Message-ID: <500985.c4242254187@nixpkgs.nixlore.dev>
+In-Reply-To: <500985@nixpkgs.nixlore.dev>
+References: <500985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500852#issuecomment-4240210051
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500985#issuecomment-4242254187
+X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, you'll need to use that patch, or apply your own until that gets merged.
+## `nixpkgs-review` result
 
-Good idea with your patch. There is some discussion on the linked PR about a more robust solution. May be worth commenting there as well so that the conversation is all in one place.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500985`
+Commit: `7f78d2de6773b752490701935f16ad7f8576b8c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xprin
