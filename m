@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sniffnet: 1.4.2 -> 1.5.0
+Subject: [PATCH 1/1] nss_latest: 3.122 -> 3.122.1
 Date: Tue, 14 Apr 2026 13:06:04 +0000
-Message-ID: <509961.patch.c888187c1024@nixpkgs.nixlore.dev>
-In-Reply-To: <509961@nixpkgs.nixlore.dev>
-References: <509961@nixpkgs.nixlore.dev>
+Message-ID: <509962.patch.b6776bbdd6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <509962@nixpkgs.nixlore.dev>
+References: <509962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509961/commits/c888187c1024de015e92169cd1f9304729807dd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509962/commits/b6776bbdd6e23196a316d22a1732111ef6687e74
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_122_1.rst
 ---
- pkgs/by-name/sn/sniffnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/sniffnet/package.nix b/pkgs/by-name/sn/sniffnet/package.nix
-index d6082f9bd407..cc679143edf3 100644
---- a/pkgs/by-name/sn/sniffnet/package.nix
-+++ b/pkgs/by-name/sn/sniffnet/package.nix
-@@ -29,16 +29,16 @@
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 38c9da81b18c..0edde5a0bf7f 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,8 +5,8 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sniffnet";
--  version = "1.4.2";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "gyulyvgc";
-     repo = "sniffnet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LqEEh+YqFJkseLdFRfCTIK7Q3Xs0M1u+vVcxpNJntCA=";
-+    hash = "sha256-ifXccpoyz+NnZDjbRXlVZXfd2TLvOhGVB504hDyIjnE=";
-   };
- 
--  cargoHash = "sha256-iSQZxZTuSCNIB/725TO9UcvzKyA49DARoYcZh87y1Xs=";
-+  cargoHash = "sha256-Tw32dOzFkO/cOlLdTfHeybhmbidgsnfYMIeHhfrrtVc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+ import ./generic.nix {
+-  version = "3.122";
+-  hash = "sha256-RJUaC1LZvmfUK/4D6/fD2ge9I4bm1+UGxgKG1mX1Fjc=";
++  version = "3.122.1";
++  hash = "sha256-ujWCx1fm5JbAUX90+3pekNxh12X9vJHRzHDKgP3UwL8=";
+   filename = "latest.nix";
+   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
