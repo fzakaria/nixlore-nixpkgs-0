@@ -1,40 +1,46 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "onehumankindness" <onehumankindness@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixosTests.firewall-firewalld: wait until state is running
-Date: Tue, 14 Apr 2026 04:16:49 +0000
-Message-ID: <509812.patch.04b8fdb00ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <509812@nixpkgs.nixlore.dev>
-References: <509812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] convertx: init at 0.16.1
+Date: Tue, 14 Apr 2026 04:20:44 +0000
+Message-ID: <509813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509812/commits/04b8fdb00ae629dd25e7326bf6095f7915f8a3a1
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509813
+X-GitHub-Login: onehumankindness
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/firewall.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Summary
 
-diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-index 31db36ef8dc1..5c2e94fccac4 100644
---- a/nixos/tests/firewall.nix
-+++ b/nixos/tests/firewall.nix
-@@ -89,12 +89,17 @@
-         else
-           "nixos-firewall-tool open tcp 80";
-       reset = if backend == "firewalld" then "firewall-cmd --reload" else "nixos-firewall-tool reset";
-+      # https://github.com/firewalld/firewalld/issues/1571
-+      waitForFirewalld = lib.optionalString (backend == "firewalld") ''
-+        walled.wait_until_succeeds("firewall-cmd --state")
-+      '';
-     in
-     ''
-       start_all()
- 
-       walled.wait_for_unit("${unit}")
-       walled.wait_for_unit("httpd")
-+      ${waitForFirewalld}
-       attacker.wait_for_unit("network.target")
- 
-       # Local connections should still work.
+- Add ConvertX, a self-hosted online file converter supporting 1000+ formats
+- Uses Bun runtime with TypeScript
+- Wraps converters: FFmpeg, LibreOffice, Pandoc, Calibre, Inkscape, Ghostscript, Poppler, ImageMagick, etc.
+
+## Features
+
+- Web UI for file conversion
+- Supports document formats (DOCX, ODT, PDF, EPUB, etc.)
+- Supports image formats (PNG, JPEG, WebP, HEIF, etc.)
+- Supports audio/video via FFmpeg
+- Optional OCR via Tesseract
+- Configurable via environment variables
+
+## Testing
+
+Built and tested locally on NixOS 25.11:
+- `nix build .#convertx` - builds successfully
+- Service starts and responds to healthcheck
+- DOCX → Markdown conversion verified via pandoc
+- EPUB → Markdown conversion verified via pandoc
+
+## Notes
+
+- Uses fixed-output derivation for node_modules (Bun lockfile)
+- Patches hardcoded `./data` paths to use `DATA_DIR` environment variable
+- Large optional dependencies (texliveFull, dcraw) commented out with notes
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509813
+base-commit: a2aebce876a699a0d9efe308d000039189961c8f
