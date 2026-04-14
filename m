@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagref: 1.11.0 -> 1.12.1
-Date: Tue, 14 Apr 2026 18:42:35 +0000
-Message-ID: <509823.r4108331459@nixpkgs.nixlore.dev>
-In-Reply-To: <509823@nixpkgs.nixlore.dev>
-References: <509823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poutine: 1.1.2 -> 1.1.3
+Date: Tue, 14 Apr 2026 18:43:57 +0000
+Message-ID: <509896.merged.1776192237@nixpkgs.nixlore.dev>
+In-Reply-To: <509896@nixpkgs.nixlore.dev>
+References: <509896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509823#pullrequestreview-4108331459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509896
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6d34c5b42c1ec2a4f3ceb582ddff91a53b542092.
