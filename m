@@ -1,18 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
-Date: Tue, 14 Apr 2026 12:52:55 +0000
-Message-ID: <482818.c4244017519@nixpkgs.nixlore.dev>
-In-Reply-To: <482818@nixpkgs.nixlore.dev>
-References: <482818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
+Date: Tue, 14 Apr 2026 13:08:16 +0000
+Message-ID: <482922.c4244115639@nixpkgs.nixlore.dev>
+In-Reply-To: <482922@nixpkgs.nixlore.dev>
+References: <482922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#issuecomment-4244017519
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#issuecomment-4244115639
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> testers.hasCmakeConfigModules check if we can import hdf5-config.cmake, we should pass that check for downstream to use the cmake configure file
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I am struggling with the broken CMake module. `testers.hasCmakeConfigModules` is not very helpful, since it just states that I cannot find the module file when the file itself is clearly present.
-I currently have limited time to work on it. If anyone has an idea how to fix it, please let me know.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6734
