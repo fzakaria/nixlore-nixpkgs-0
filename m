@@ -1,27 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Tue, 14 Apr 2026 16:28:28 +0000
-Message-ID: <509346.rc3080968554@nixpkgs.nixlore.dev>
-In-Reply-To: <509346.rc3074901059@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev> <509346.rc3074901059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] tectonic{-unwrapped,}: 0.15.0 -> 0.16.9
+Date: Tue, 14 Apr 2026 16:30:51 +0000
+Message-ID: <509216.c4245546017@nixpkgs.nixlore.dev>
+In-Reply-To: <509216@nixpkgs.nixlore.dev>
+References: <509216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#discussion_r3080968554
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509216#issuecomment-4245546017
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/linkding.nix b/nixos/modules/services/web-apps/linkding.nix
-> @@ -0,0 +1,404 @@
-> [...]
-> +      example = {
-> +        LD_DISABLE_BACKGROUND_TASKS = "True";
-> +        LD_DISABLE_URL_VALIDATION = "True";
-> +        LD_ENABLE_OIDC = "True";
-> +      };
-> +      description = ''
-> +        Additional environment variables passed to linkding.
-> +        Refer to the [linkding documentation](https://github.com/sissbruecker/linkding/blob/master/docs/Options.md)
+Thank you for the updates! Looking good! Running nixpkgs-review...
 
-That's a good option, we can go with that. I seem to remember having run into the exact same thing; there's probably a solution in a few places in nixpkgs, but I don't remember what it was. Maybe something as silly as copying the commit ID and making the update script support changing that.
+> Would you like to give them a day or two to maybe publish a release? Or we can merge this as is.
+
+I am fine with either way! Though I have a feeling that upstream may take some time to cut a new release so it's good for us to go ahead & merge, once we are ready.
