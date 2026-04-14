@@ -1,34 +1,67 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud{31,32}.packages.apps.recognize: fix taskset command not found
-Date: Tue, 14 Apr 2026 10:57:26 +0000
-Message-ID: <509891.patch.64d4587f629a@nixpkgs.nixlore.dev>
-In-Reply-To: <509891@nixpkgs.nixlore.dev>
-References: <509891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: simplify postgresqlWithPackages function
+Date: Tue, 14 Apr 2026 10:57:43 +0000
+Message-ID: <509892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509891/commits/64d4587f629a37b54799c93c37b5f681f1633b30
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509892
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This PR simplifies `postgresqlWithPackages`.
 
-diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 93a5db0a52cd..824e88222ec7 100644
---- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -81,6 +81,11 @@ stdenv.mkDerivation rec {
-     sed  -i '/public function run/areturn ; //skip' recognize/lib/Migration/InstallDeps.php
- 
-     ln -s ${lib.getExe ffmpeg-headless} recognize/node_modules/ffmpeg-static/ffmpeg
-+
-+    substituteInPlace recognize/lib/Classifiers/Classifier.php \
-+      --replace-fail \
-+        'taskset' \
-+        '${lib.getExe' util-linux "taskset"}'
-   '';
- 
-   nativeBuildInputs = lib.optionals useLibTensorflow [
+Previously:
+```nix
+  postgresqlWithPackages =
+    {
+      postgresql,
+      buildEnv,
+      lib,
+      makeBinaryWrapper,
+    }:
+    f:
+```
+New:
+```nix
+      postgresqlWithPackages =
+        postgresql:
+        f:
+```
+This is achieved just by moving the declaration of `postgresqlWithPackages` into `generic` where all the other former inputs of the function are already declared.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509892
+base-commit: db63dd656a0d0d490d30f41ccc2829b23b8a995e
