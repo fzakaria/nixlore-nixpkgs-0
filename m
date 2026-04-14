@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Tue, 14 Apr 2026 20:33:22 +0000
-Message-ID: <506150.rc3082267407@nixpkgs.nixlore.dev>
-In-Reply-To: <506150@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.submoduleWith: prevent duplication from reimport
+Date: Tue, 14 Apr 2026 20:46:38 +0000
+Message-ID: <506165.c4247036735@nixpkgs.nixlore.dev>
+In-Reply-To: <506165@nixpkgs.nixlore.dev>
+References: <506165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3082267407
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506165#issuecomment-4247036735
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm-env/package.nix b/pkgs/by-name/mp/mpm-env/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +let
-> +  # skip version check hook by default for the unwrapped build to succeed
-> +  mpmNoHook = mpm.overrideAttrs {
-> +    doInstallCheck = false;
-> +  };
-> +in
-> +buildFHSEnv {
-> +  name = "${mpmNoHook.name}-env";
+Closed.
 
-Why use `name` over `pname`?
+For other people wanting this, you should suggest they use `_prefix` module argument in combination with `mkForce` to override this value in a controllable way, silencing the warning.
