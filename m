@@ -1,70 +1,55 @@
-From: =?utf-8?q?Kristoffer_Plagborg_Bak_S=C3=B8rensen?= <kristoffer.plagborgbak.soerensen@beumer.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rfc_reader: init at 0.11.2
-Date: Tue, 14 Apr 2026 13:31:40 +0000
-Message-ID: <509973.patch.51d3249aa762@nixpkgs.nixlore.dev>
-In-Reply-To: <509973@nixpkgs.nixlore.dev>
-References: <509973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] qt6.qtwebengine: drop obsolete patch
+Date: Tue, 14 Apr 2026 13:35:20 +0000
+Message-ID: <509974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509973/commits/51d3249aa76288e6f991d09fdafa75cec7b131e7
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509974
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rf/rfc_reader/package.nix | 45 ++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/rf/rfc_reader/package.nix
+Apparently the patch doesn't apply:
+```
+> applying patch /nix/store/sxnvancmr9cdlh4f534x68apd7zwa2j4-b0ff8c3b258a8816c05bdebf472dbba719d3c491.patch?full_index=1
+> patching file src/3rdparty/chromium/base/metrics/histogram_macros_internal.h
+> Reversed (or previously applied) patch detected!  Assume -R? [n]
+> Apply anyway? [n]
+> Skipping patch.
+> 1 out of 1 hunk ignored -- saving rejects to file src/3rdparty/chromium/base/metrics/histogram_macros_internal.h.rej
+```
+## Things done
 
-diff --git a/pkgs/by-name/rf/rfc_reader/package.nix b/pkgs/by-name/rf/rfc_reader/package.nix
-new file mode 100644
-index 000000000000..89d9c5aea574
---- /dev/null
-+++ b/pkgs/by-name/rf/rfc_reader/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rfc_reader";
-+  version = "0.11.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ozan2003";
-+    repo = "rfc_reader";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Hm8BVIMxRlyiVptvuS8vk2eO3hHboj5CRefWcMEhzvs=";
-+  };
-+
-+  cargoHash = "sha256-ro0BVMbShxo/EsPBOCBOgYDsOkDnxpyTZlk2eAJ2IWA=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "TUI RFC viewer";
-+    homepage = "https://github.com/ozan2003/rfc_reader";
-+    changelog = "https://github.com/ozan2003/rfc_reader/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "rfc_reader";
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/509974
+base-commit: f1faf73dddf00549bf787e9b353e4e9c41b5b502
