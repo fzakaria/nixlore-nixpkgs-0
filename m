@@ -1,19 +1,33 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Tue, 14 Apr 2026 12:20:22 +0000
-Message-ID: <506150.rc3079363164@nixpkgs.nixlore.dev>
-In-Reply-To: <506150.rc3079060508@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev> <506150.rc3079060508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
+Date: Tue, 14 Apr 2026 13:25:00 +0000
+Message-ID: <506489.c4244224276@nixpkgs.nixlore.dev>
+In-Reply-To: <506489@nixpkgs.nixlore.dev>
+References: <506489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3079363164
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4244224276
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpm-env/package.nix b/pkgs/by-name/mp/mpm-env/package.nix
+## `nixpkgs-review` result
 
-Even with the motivation to make the unwrapped version primary? And I won't be the first to use this naming pattern 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-By default, I prefer for people to get the unwrapped version when they add `pkgs.mpm` to their configs
+Command: `nixpkgs-review pr 506489`
+Commit: `2cc11b2981e5db00699c25995cf21ba315bbaa66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- haskell.package-list
+- haskellPackages.beam-duckdb
+- haskellPackages.beam-duckdb.doc
+- haskellPackages.duckdb-ffi
+- haskellPackages.duckdb-ffi.doc
+- haskellPackages.duckdb-simple
+- haskellPackages.duckdb-simple.doc
