@@ -1,18 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud33.packages.apps.recognize: init at 11.0.1
-Date: Tue, 14 Apr 2026 11:02:02 +0000
-Message-ID: <508335.r4105367763@nixpkgs.nixlore.dev>
-In-Reply-To: <508335@nixpkgs.nixlore.dev>
-References: <508335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: add patch to make alvr work with steam bubblewrap
+Date: Tue, 14 Apr 2026 11:35:09 +0000
+Message-ID: <508409.rc3079121774@nixpkgs.nixlore.dev>
+In-Reply-To: <508409.patch.68200e0a0c83@nixpkgs.nixlore.dev>
+References: <508409@nixpkgs.nixlore.dev> <508409.patch.68200e0a0c83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508335#pullrequestreview-4105367763
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508409#discussion_r3079121774
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for adding the nextcloud33 recognize app. Please use two commits, one to add the new version and one to add yourself as maintainer. For example:
-```
-nextcloud33.packages.apps.recognize: add griffi-gh to maintainers
+> diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
+> @@ -59,6 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        ffmpeg = lib.getDev ffmpeg_7;
+>        x264 = lib.getDev x264;
+>      })
+> +    (fetchpatch {
+> +      url = "https://github.com/eyJhb/ALVR/commit/7eea6d6bc936c6b2996134e2e528a8fba9c1a3c7.patch";
+
+Please use the commit actually merged into alvr.
+
+```suggestion
+      url = "https://github.com/alvr-org/ALVR/commit/12a238b9ac9d63438163ff82cbd689733558a1e4.patch";
 ```
