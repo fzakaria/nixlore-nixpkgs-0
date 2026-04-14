@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ossapi: 5.3.2 -> 5.3.4
-Date: Tue, 14 Apr 2026 16:52:29 +0000
-Message-ID: <509363.merged.1776185549@nixpkgs.nixlore.dev>
-In-Reply-To: <509363@nixpkgs.nixlore.dev>
-References: <509363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 5.2.4 -> 5.2.5
+Date: Tue, 14 Apr 2026 16:52:46 +0000
+Message-ID: <509224.merged.1776185566@nixpkgs.nixlore.dev>
+In-Reply-To: <509224@nixpkgs.nixlore.dev>
+References: <509224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509224
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d19f20440a5d858630807c1651a813071a8d66d.
+Merged into master as eddad5e8ecee7af6341672fcf76e37b2ce488720.
