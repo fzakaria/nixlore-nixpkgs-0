@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: migrate to pytest-cov-stub
-Date: Tue, 14 Apr 2026 18:46:12 +0000
-Message-ID: <510057.c4246326027@nixpkgs.nixlore.dev>
-In-Reply-To: <510057@nixpkgs.nixlore.dev>
-References: <510057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-salesforce: unbreak
+Date: Tue, 14 Apr 2026 18:46:35 +0000
+Message-ID: <510056.c4246328193@nixpkgs.nixlore.dev>
+In-Reply-To: <510056@nixpkgs.nixlore.dev>
+References: <510056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057#issuecomment-4246326027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510056#issuecomment-4246328193
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 510057`
-Commit: `f0f6a526c232b62c28feb727344d9c91c18a8030`
+Command: `nixpkgs-review pr 510056`
+Commit: `d7927086eb15eb80c8d7e75c582179e425708697`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 26 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.bugsnag
-- python313Packages.bugsnag.dist
-- python313Packages.dj-static
-- python313Packages.dj-static.dist
-- python313Packages.openevsewifi
-- python313Packages.openevsewifi.dist
-- python313Packages.pyairtable
-- python313Packages.pyairtable.dist
-- python313Packages.returns
-- python313Packages.returns.dist
-- python313Packages.static3
-- python313Packages.static3.dist
-- python314Packages.bugsnag
-- python314Packages.bugsnag.dist
-- python314Packages.dj-static
-- python314Packages.dj-static.dist
-- python314Packages.openevsewifi
-- python314Packages.openevsewifi.dist
-- python314Packages.pyairtable
-- python314Packages.pyairtable.dist
-- python314Packages.returns
-- python314Packages.returns.dist
-- python314Packages.static3
-- python314Packages.static3.dist
-- yutto
-- yutto.dist
+- python313Packages.simple-salesforce
+- python313Packages.simple-salesforce.dist
+- python314Packages.simple-salesforce
+- python314Packages.simple-salesforce.dist
