@@ -1,15 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "mootfrost" <mootfrost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.composable_kernel: adjust split, fix MIOPEN_REQ_LIBS_ONLY exclusions
-Date: Tue, 14 Apr 2026 16:29:21 +0000
-Message-ID: <500594.closed.1776184161@nixpkgs.nixlore.dev>
-In-Reply-To: <500594@nixpkgs.nixlore.dev>
-References: <500594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramus: init at 2.0.2
+Date: Tue, 14 Apr 2026 17:11:52 +0000
+Message-ID: <500972.rc3081194900@nixpkgs.nixlore.dev>
+In-Reply-To: <500972.rc3070188019@nixpkgs.nixlore.dev>
+References: <500972@nixpkgs.nixlore.dev> <500972.rc3070188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500594
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972#discussion_r3081194900
+X-GitHub-Login: mootfrost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ra/ramus/package.nix b/pkgs/by-name/ra/ramus/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +    nativeBuildInputs = [
+> +      gradle
+> +      makeWrapper
+> +    ];
+> +
+> +    mitmCache = gradle.fetchDeps {
+> +      pkg = self;
+
+I see, we can. Changed
