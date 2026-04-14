@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.4.2 -> 3.4.4
-Date: Tue, 14 Apr 2026 18:04:51 +0000
-Message-ID: <507280.merged.1776189891@nixpkgs.nixlore.dev>
-In-Reply-To: <507280@nixpkgs.nixlore.dev>
-References: <507280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octobot-bin: init at 2.1.1
+Date: Tue, 14 Apr 2026 20:47:34 +0000
+Message-ID: <507545.rc3082386961@nixpkgs.nixlore.dev>
+In-Reply-To: <507545.patch.6388dcb459ba@nixpkgs.nixlore.dev>
+References: <507545@nixpkgs.nixlore.dev> <507545.patch.6388dcb459ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507280
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507545#discussion_r3082386961
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4b78a5644ade10cd40159a59f867aa5c09d37239.
+> diff --git a/pkgs/by-name/oc/octobot-bin/package.nix b/pkgs/by-name/oc/octobot-bin/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    runHook preInstall
+> +    install -D $src $out/bin/${finalAttrs.meta.mainProgram}
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    changelog = "https://github.com/Drakkar-Software/OctoBot/blob/${finalAttrs.version}/CHANGELOG.md";
+> +    description = "Octobot is a powerful open-source cryptocurrency trading robot.";
+
+```suggestion
+    description = "Powerful cryptocurrency trading robot";
+```
