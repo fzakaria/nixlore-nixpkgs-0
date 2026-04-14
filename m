@@ -1,50 +1,82 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxdeploy: init at 0-unstable-2026-04-12; linuxdeploy-plugin-qt: init at 0-unstable-2026-03-07
-Date: Tue, 14 Apr 2026 15:57:43 +0000
-Message-ID: <510008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxdeploy: init at 0-unstable-2026-04-12
+Date: Tue, 14 Apr 2026 15:57:44 +0000
+Message-ID: <510008.patch.7b4a3c8556b6@nixpkgs.nixlore.dev>
+In-Reply-To: <510008@nixpkgs.nixlore.dev>
+References: <510008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510008/commits/7b4a3c8556b6a1bb20a6e1199b6c6ac3c583d3c9
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds utils for making appimages
-https://github.com/linuxdeploy/linuxdeploy
-https://github.com/linuxdeploy/linuxdeploy-plugin-qt
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510008
-base-commit: ee52b70e0e9ee94b801bb3e7073d7d281a11b0e5
+ pkgs/by-name/li/linuxdeploy/package.nix | 57 +++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/li/linuxdeploy/package.nix
+
+diff --git a/pkgs/by-name/li/linuxdeploy/package.nix b/pkgs/by-name/li/linuxdeploy/package.nix
+new file mode 100644
+index 000000000000..aa92e1ebf139
+--- /dev/null
++++ b/pkgs/by-name/li/linuxdeploy/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  cmake,
++  pkg-config,
++  cimg,
++  libjpeg,
++  libpng,
++}:
++let
++  excludelist = fetchurl {
++    url = "https://raw.githubusercontent.com/probonopd/AppImages/15a64c20dc23a0154622ba25829364323903b6b5/excludelist";
++    sha256 = "sha256-UNsPiU80sWnEely8DBfbq2Hp7evKW8gmmh5qwb9L2tk=";
++  };
++in
++stdenv.mkDerivation {
++  pname = "linuxdeploy";
++  version = "0-unstable-2026-04-12";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "linuxdeploy";
++    repo = "linuxdeploy";
++    rev = "8dccfe12c273bb598937fcea6da46c0d29d84452";
++    hash = "sha256-gP9yZwrgpRZ4BBYvSnC306iWaV+1cOVxdpxlEBE7aHE=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    substituteInPlace src/core/generate-excludelist.sh \
++      --replace-fail "wget --quiet \"\$url\" -O - " "cat ${excludelist}"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    cimg
++    libjpeg
++    libpng
++  ];
++
++  meta = {
++    description = "Tool to bundle Linux applications into AppImage format";
++    homepage = "https://github.com/linuxdeploy/linuxdeploy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ BatteredBunny ];
++    mainProgram = "linuxdeploy";
++    platforms = lib.platforms.linux;
++  };
++}
