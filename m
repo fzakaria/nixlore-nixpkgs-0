@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: 3.1.12 -> 3.6.6
-Date: Tue, 14 Apr 2026 16:57:04 +0000
-Message-ID: <509623.merged.1776185824@nixpkgs.nixlore.dev>
-In-Reply-To: <509623@nixpkgs.nixlore.dev>
-References: <509623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] ed-odyssey-materials-helper: 3.1.12 -> 3.6.6
+Date: Tue, 14 Apr 2026 16:58:03 +0000
+Message-ID: <510023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509623
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a127052205c80714baa70a4af4ed0e71c52acca.
+Bot-based backport to `release-25.11`, triggered by a label in #509623.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510023
+base-commit: 47041aa7312ad0088a24ae58c3764bba00dd57b1
