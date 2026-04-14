@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
-Date: Tue, 14 Apr 2026 21:56:01 +0000
-Message-ID: <509836.rc3082729085@nixpkgs.nixlore.dev>
-In-Reply-To: <509836.patch.96e0d84b53f9@nixpkgs.nixlore.dev>
-References: <509836@nixpkgs.nixlore.dev> <509836.patch.96e0d84b53f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plasma6-mobile: add module
+Date: Tue, 14 Apr 2026 21:57:32 +0000
+Message-ID: <510025.c4247450563@nixpkgs.nixlore.dev>
+In-Reply-To: <510025@nixpkgs.nixlore.dev>
+References: <510025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#discussion_r3082729085
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510025#issuecomment-4247450563
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -79,34 +75,47 @@ stdenv.mkDerivation rec {
-> [...]
-> +    fortran
-> +  ];
->  
->    buildInputs =
-> -    optional fortranSupport fortran ++ optional szipSupport szip ++ optional javaSupport jdk;
-> -
-> -  propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
-> +    lib.optionals fortranSupport [
+See also: https://github.com/NixOS/nixpkgs/pull/459790
 
-Not a blocker, just a stylistic question: why replace `lib.optional` with `lib.optionals`? It just becomes unnecessarily verbose.
+There's some stuff I like in there, and some stuff I like in here. I'll try to organize my thoughts a bit, but not tonight.
