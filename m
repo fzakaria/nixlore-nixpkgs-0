@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.1_=E2=86=92_2.52.2?=
-Date: Tue, 14 Apr 2026 16:12:07 +0000
-Message-ID: <510013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.52.1_=E2=86=92_2.52.2?=
+Date: Tue, 14 Apr 2026 16:12:08 +0000
+Message-ID: <510013.patch.f8e8e6bb1786@nixpkgs.nixlore.dev>
+In-Reply-To: <510013@nixpkgs.nixlore.dev>
+References: <510013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510013/commits/f8e8e6bb178640c6329f0a6cf5ffa7abd4b4cc8d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 https://webkitgtk.org/2026/04/13/webkitgtk2.52.2-released.html
 https://github.com/WebKit/WebKit/compare/webkitgtk-2.52.1...webkitgtk-2.52.2
-
-I started a build on build-box.nix-community.org.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510013
-base-commit: ee52b70e0e9ee94b801bb3e7073d7d281a11b0e5
+ pkgs/development/libraries/webkitgtk/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 705de5603f70..50cbdebc87d0 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -85,7 +85,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.52.1";
++  version = "2.52.2";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+ 
+   outputs = [
+@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-I459UyBbFABK3X7rQpPJTW+/cJez7+987lUZ5cEhqQQ=";
++    hash = "sha256-Bd4rRIdLotraV1X4mM+1N4PDFz+RtGNo+i3MxYSXKrs=";
+   };
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+@@ -118,12 +118,11 @@ clangStdenv.mkDerivation (finalAttrs: {
+       name = "fix_ftbfs_riscv64.patch";
+     })
+ 
+-    # Fix webkitgtk_4_1 build
+-    # WebKitDOMDOMWindow.cpp:1085:10: error: variable has incomplete type 'void'
+-    # https://bugs.webkit.org/show_bug.cgi?id=310915
++    # Fix FTBFS on platforms that don't use Skia
++    # https://bugs.webkit.org/show_bug.cgi?id=312160
+     (fetchpatch {
+-      url = "https://github.com/WebKit/WebKit/commit/40c315ca7b3ad6ae5c98d72a6927b3a75b43cb46.patch";
+-      hash = "sha256-xGPi5p2XhDxpd4NtZMrd1JbHvV2fey6V3eH0fgy6ifY=";
++      url = "https://github.com/WebKit/WebKit/commit/36df921c686c07f2b20e3eed20afad5471b96897.patch";
++      hash = "sha256-iYOs1V/p02XHtytw+r1+TyW08pk6PgUH76U1fXG8w34=";
+     })
+   ];
+ 
