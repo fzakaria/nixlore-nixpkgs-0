@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dovecot: init at 2.4.2
-Date: Tue, 14 Apr 2026 09:17:47 +0000
-Message-ID: <500892.c4242734285@nixpkgs.nixlore.dev>
-In-Reply-To: <500892@nixpkgs.nixlore.dev>
-References: <500892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.composable_kernel: adjust split, fix MIOPEN_REQ_LIBS_ONLY exclusions
+Date: Tue, 14 Apr 2026 16:29:21 +0000
+Message-ID: <500594.closed.1776184161@nixpkgs.nixlore.dev>
+In-Reply-To: <500594@nixpkgs.nixlore.dev>
+References: <500594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500892#issuecomment-4242734285
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500594
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/129
+Closed without merging.
