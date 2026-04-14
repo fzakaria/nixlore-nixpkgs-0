@@ -1,27 +1,15 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "nomadium" <nomadium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.submoduleWith: prevent duplication from reimport
-Date: Tue, 14 Apr 2026 20:48:06 +0000
-Message-ID: <506165.rc3082391738@nixpkgs.nixlore.dev>
-In-Reply-To: <506165.rc3032036636@nixpkgs.nixlore.dev>
-References: <506165@nixpkgs.nixlore.dev> <506165.rc3032036636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpucycles: 20250925 -> 20260105
+Date: Tue, 14 Apr 2026 21:14:16 +0000
+Message-ID: <506147.c4247192438@nixpkgs.nixlore.dev>
+In-Reply-To: <506147@nixpkgs.nixlore.dev>
+References: <506147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506165#discussion_r3082391738
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506147#issuecomment-4247192438
+X-GitHub-Login: nomadium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1299,7 +1301,14 @@ rec {
-> [...]
->            let
->              configuration = base.extendModules {
-> -              modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-> +              modules = [
-> +                rec {
-> +                  _file = ./types.nix;
-> +                  key = "${_file}:set-name";
-> +                  _module.args.name = last loc;
-
-I agree we should not implement my PR for these reasons. I used _prefix and mkOverride 99 to solve my problem. Thank you for your insights.
+@imadnyc @jleightcap @kiike Hi folks! Is there anything I can do on my end to make this change easier to review and merge?
