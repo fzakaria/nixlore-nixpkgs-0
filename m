@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsid: 1.9.0 -> 1.10.0
-Date: Tue, 14 Apr 2026 20:16:34 +0000
-Message-ID: <510059.c4246844963@nixpkgs.nixlore.dev>
-In-Reply-To: <510059@nixpkgs.nixlore.dev>
-References: <510059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndcurves: 2.1.1 -> 2.3.0
+Date: Tue, 14 Apr 2026 20:16:35 +0000
+Message-ID: <510069.c4246845054@nixpkgs.nixlore.dev>
+In-Reply-To: <510069@nixpkgs.nixlore.dev>
+References: <510069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510059#issuecomment-4246844963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510069#issuecomment-4246845054
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
