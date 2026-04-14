@@ -1,17 +1,19 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve(-studio): install/fix auxillary applications and udev rules
-Date: Tue, 14 Apr 2026 06:16:45 +0000
-Message-ID: <508039.c4241659258@nixpkgs.nixlore.dev>
-In-Reply-To: <508039@nixpkgs.nixlore.dev>
-References: <508039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.4.1 -> 2.5.1
+Date: Tue, 14 Apr 2026 07:06:46 +0000
+Message-ID: <507946.r4103953531@nixpkgs.nixlore.dev>
+In-Reply-To: <507946@nixpkgs.nixlore.dev>
+References: <507946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508039#issuecomment-4241659258
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507946#pullrequestreview-4103953531
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the wrapper and desktop entry for it should be excluded in the standard variant.
+Approved.
 
-Aight @toXel, gated it behind the studio optional, should be good to go :)
+Changes look fine and app runs under Wayland for me.
+
+Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>
