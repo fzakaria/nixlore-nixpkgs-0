@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.ICU: avoid conflicts with the system libicucore
-Date: Tue, 14 Apr 2026 14:03:42 +0000
-Message-ID: <506470.c4244497699@nixpkgs.nixlore.dev>
-In-Reply-To: <506470@nixpkgs.nixlore.dev>
-References: <506470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2026.2.0 -> 2026.3.0
+Date: Tue, 14 Apr 2026 14:42:31 +0000
+Message-ID: <506128.merged.1776177751@nixpkgs.nixlore.dev>
+In-Reply-To: <506128@nixpkgs.nixlore.dev>
+References: <506128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506470#issuecomment-4244497699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #509982
+Merged into master as dffee6df67c5ea06799c1e6c7257ffd0e0f0020d.
