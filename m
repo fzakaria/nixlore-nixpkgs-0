@@ -1,15 +1,29 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-tuwunel: 1.5.1 -> 1.6.0
-Date: Tue, 14 Apr 2026 22:02:29 +0000
-Message-ID: <510007.c4247471990@nixpkgs.nixlore.dev>
-In-Reply-To: <510007@nixpkgs.nixlore.dev>
-References: <510007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.1542 -> 0.24.1591
+Date: Tue, 14 Apr 2026 22:07:35 +0000
+Message-ID: <510015.c4247493732@nixpkgs.nixlore.dev>
+In-Reply-To: <510015@nixpkgs.nixlore.dev>
+References: <510015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510007#issuecomment-4247471990
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510015#issuecomment-4247493732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why ofborg isn't running the passthru tests, but it doesn't matter because the build runs smoketests and I manually tested that it runs.
+@nyanloutre wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
