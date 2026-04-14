@@ -1,17 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "helgeu" <helgeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
-Date: Tue, 14 Apr 2026 03:41:49 +0000
-Message-ID: <502388.c4241166372@nixpkgs.nixlore.dev>
-In-Reply-To: <502388@nixpkgs.nixlore.dev>
-References: <502388@nixpkgs.nixlore.dev>
+Subject: Re: aarch64-darwin: dotnet-sdk 8.0.419 aborts in ICU during `dotnet --info` (breaks wrapped installCheck)
+Date: Tue, 14 Apr 2026 06:03:07 +0000
+Message-ID: <502224.c4241610070@nixpkgs.nixlore.dev>
+In-Reply-To: <502224@nixpkgs.nixlore.dev>
+References: <502224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#issuecomment-4241166372
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502224#issuecomment-4241610070
+X-GitHub-Login: helgeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-﻿Thanks @herrwiese! All addressed.
+Confirmed the fix from #506470 resolves this on macOS 26.4.1 (25E253), aarch64-darwin.
 
-﻿@hatch01 this should work with nftables now without needing to mute anything.
+Applied the PR's changes to `darwin.ICU` (C++ symbol namespacing via `U_ICU_VERSION_SUFFIX _nix` + enabling symbol renaming) on top of current nixpkgs master. Built `dotnetCorePackages.sdk_10_0` from source — `dotnet --info` completes successfully, no more SIGABRT.
+
+Before the fix, the crash also affects all .NET-based tools (e.g. `git-credential-manager` from the `git-credential-manager` package, which runs on dotnet runtime 8.0.25).
