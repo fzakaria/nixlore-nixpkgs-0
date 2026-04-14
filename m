@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: 0.7.1 -> 0.8.0
-Date: Tue, 14 Apr 2026 18:28:22 +0000
-Message-ID: <509779.merged.1776191302@nixpkgs.nixlore.dev>
-In-Reply-To: <509779@nixpkgs.nixlore.dev>
-References: <509779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oidc-agent: 5.3.4 -> 5.3.5
+Date: Tue, 14 Apr 2026 18:28:46 +0000
+Message-ID: <509653.r4108259315@nixpkgs.nixlore.dev>
+In-Reply-To: <509653@nixpkgs.nixlore.dev>
+References: <509653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509653#pullrequestreview-4108259315
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 900489176e127939c0b1405a69a6839b5b30f5e0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
