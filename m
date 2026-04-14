@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: Add missing datasets dependency for local "transformers" text-to-speech (TTS)
-Date: Tue, 14 Apr 2026 01:34:33 +0000
-Message-ID: <509699.c4240721337@nixpkgs.nixlore.dev>
-In-Reply-To: <509699@nixpkgs.nixlore.dev>
-References: <509699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: reduce duplicated postgresqlWithPackages
+Date: Tue, 14 Apr 2026 01:35:26 +0000
+Message-ID: <509714.r4102861175@nixpkgs.nixlore.dev>
+In-Reply-To: <509714@nixpkgs.nixlore.dev>
+References: <509714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509699#issuecomment-4240721337
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509714#pullrequestreview-4102861175
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost. There must be 3 commits in this PR. 
+Approved.
 
-The commit for updating open-webui is missing,.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
