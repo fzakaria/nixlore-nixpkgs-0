@@ -1,29 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sing-box: support naive outbound
-Date: Sun, 12 Apr 2026 16:14:52 +0000
-Message-ID: <495515.rc3069715695@nixpkgs.nixlore.dev>
-In-Reply-To: <495515.patch.726b971e8919@nixpkgs.nixlore.dev>
-References: <495515@nixpkgs.nixlore.dev> <495515.patch.726b971e8919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rsshub: init module
+Date: Tue, 14 Apr 2026 12:27:29 +0000
+Message-ID: <495256.rc3079410050@nixpkgs.nixlore.dev>
+In-Reply-To: <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
+References: <495256@nixpkgs.nixlore.dev> <495256.patch.74b66f785b29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#discussion_r3069715695
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495256#discussion_r3079410050
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
-> @@ -0,0 +1,101 @@
+> diff --git a/nixos/modules/services/web-apps/rsshub.nix b/nixos/modules/services/web-apps/rsshub.nix
+> @@ -0,0 +1,138 @@
 > [...]
-> +  pname = "cronet-go";
-> +  version = "147.0.7727.49-1-unstable-2026-04-10";
+> +      '';
+> +      description = ''
+> +        Environment variables stored in files for secrets.
+> +        See <https://docs.rsshub.app/deploy/config> for available options.
+> +      '';
+> +    };
 > +
-> +  # nixpkgs-update: no auto update
-> +  src = fetchFromGitHub {
-> +    owner = "SagerNet";
-> +    repo = "cronet-go";
-> +    rev = "335e5bef5d88fc4474c9a70b865561f45a67de83";
+> +    redis = {
 
-Should we use a commit on the dev branch when they are releases?
-
-https://github.com/SagerNet/cronet-go/releases/tag/143.0.7499.109-2
+Would be cooled to use sockets but port is alright.
