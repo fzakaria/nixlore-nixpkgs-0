@@ -1,37 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: 1.7.1 -> 1.7.2
-Date: Tue, 14 Apr 2026 20:39:10 +0000
-Message-ID: <509600.c4246990659@nixpkgs.nixlore.dev>
-In-Reply-To: <509600@nixpkgs.nixlore.dev>
-References: <509600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicati: 2.2.0.3 -> 2.3.0.0
+Date: Tue, 14 Apr 2026 20:43:08 +0000
+Message-ID: <510011.c4247016424@nixpkgs.nixlore.dev>
+In-Reply-To: <510011@nixpkgs.nixlore.dev>
+References: <510011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509600#issuecomment-4246990659
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510011#issuecomment-4247016424
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uninsane wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: uninsane is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: uninsane is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - wegank
-> - Prince213
-> - phanirithvij
-> - ethancedwards8
-> - eljamm
+Command: `nixpkgs-review pr 510011`
+Commit: [`4dd2966bb9f7644b23dc26a980fc3a1bbc532dd0`](https://github.com/NixOS/nixpkgs/commit/4dd2966bb9f7644b23dc26a980fc3a1bbc532dd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4dd2966bb9f7644b23dc26a980fc3a1bbc532dd0..pull/510011/head))
+Merge: [`693f6f58a6d7260db021520c5354a09d2a55eee3`](https://github.com/NixOS/nixpkgs/commit/693f6f58a6d7260db021520c5354a09d2a55eee3)
 
-:x: Pull Request could not be merged (#305350)
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/24409707475
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- duplicati
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- duplicati
