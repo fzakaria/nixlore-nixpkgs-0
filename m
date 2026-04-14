@@ -1,21 +1,23 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Subject: Re: [PATCH 0/1] python3Packages.fli: init at 0.8.4
 Date: Tue, 14 Apr 2026 10:19:36 +0000
-Message-ID: <509452.c4243130077@nixpkgs.nixlore.dev>
-In-Reply-To: <509452@nixpkgs.nixlore.dev>
-References: <509452@nixpkgs.nixlore.dev>
+Message-ID: <509495.rc3078745564@nixpkgs.nixlore.dev>
+In-Reply-To: <509495.rc3077715901@nixpkgs.nixlore.dev>
+References: <509495@nixpkgs.nixlore.dev> <509495.rc3077715901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#issuecomment-4243130077
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509495#discussion_r3078745564
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2314,6 +2326,8 @@ with pkgs;
+>      binutils = binutils-unwrapped;
+>    };
+>  
+> +  fli = with python3Packages; toPythonApplication fli;
+> +
 
-
-> > Why is `pkg-config` added? I suggest to document that in the commit message (but for me, can also be merged without this).
-> 
-> I’m unsure why exactly builds only started failing due to pkg-config missing in this version. It should be because of [this line (503)](https://cgit.git.savannah.gnu.org/cgit/parted.git/tree/configure.ac#n503), but that didn’t change in the update. It definitely fails without it, though.
-
-Umm, in that case, I would just document that in the commit message (but again, this is certainly a non-blocking suggestion only).
+done! much nicer
