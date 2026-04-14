@@ -1,50 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.openevsewifi: migrate to pytest-cov-stub
-Date: Tue, 14 Apr 2026 18:40:18 +0000
-Message-ID: <510057.patch.4304633ac08c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyairtable: migrate to pytest-cov-stub
+Date: Tue, 14 Apr 2026 18:40:19 +0000
+Message-ID: <510057.patch.5fdbc71781e1@nixpkgs.nixlore.dev>
 In-Reply-To: <510057@nixpkgs.nixlore.dev>
 References: <510057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057/commits/4304633ac08cfc8dcfa50e231c9976aed7c698a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057/commits/5fdbc71781e1e2a13b175ca638c7bdb847b33240
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openevsewifi/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyairtable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openevsewifi/default.nix b/pkgs/development/python-modules/openevsewifi/default.nix
-index 53934a98d819..48ca148b5563 100644
---- a/pkgs/development/python-modules/openevsewifi/default.nix
-+++ b/pkgs/development/python-modules/openevsewifi/default.nix
-@@ -6,6 +6,7 @@
-   fetchpatch,
-   poetry-core,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pyairtable/default.nix b/pkgs/development/python-modules/pyairtable/default.nix
+index 75a314bb50ed..07c312d832e1 100644
+--- a/pkgs/development/python-modules/pyairtable/default.nix
++++ b/pkgs/development/python-modules/pyairtable/default.nix
+@@ -11,7 +11,7 @@
+   click,
+ 
+   pytest,
+-  pytest-cov,
 +  pytest-cov-stub,
-   requests,
+   mock,
    requests-mock,
- }:
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   tox,
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+ 
    nativeCheckInputs = [
-     requests-mock
-     pytestCheckHook
+     pytest
+-    pytest-cov
 +    pytest-cov-stub
-   ];
- 
-   patches = [
-@@ -43,11 +45,6 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'pytest-cov = "^2.8.1"' ""
--  '';
--
-   pythonImportsCheck = [ "openevsewifi" ];
- 
-   meta = {
+     mock
+     requests-mock
+     tox
