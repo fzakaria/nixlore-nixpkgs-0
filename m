@@ -1,20 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Tue, 14 Apr 2026 20:23:10 +0000
-Message-ID: <509970.c4246883155@nixpkgs.nixlore.dev>
-In-Reply-To: <509970@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-grip: 0.5.6 -> 0.9.0
+Date: Tue, 14 Apr 2026 20:23:30 +0000
+Message-ID: <510032.c4246885312@nixpkgs.nixlore.dev>
+In-Reply-To: <510032@nixpkgs.nixlore.dev>
+References: <510032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#issuecomment-4246883155
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510032#issuecomment-4246885312
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  have you seen [...]
-
-I just commented something similar over on the related issue: 
-
-> `__structuredAttrs` is a nix feature, not a nixpkgs feature. Its primary documentation should be in the _nix_ manual.
-> -- [[full comment]](https://github.com/NixOS/nixpkgs/issues/509957#issuecomment-4246858727)
+@heisfer Great observation! The update script was actually preventing an update by the bot, because it did not set vendor hash field. I removed it, following how other packages do which bot updates regularly.
