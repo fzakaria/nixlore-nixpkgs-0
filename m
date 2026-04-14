@@ -1,119 +1,56 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xdg-desktop-portal-phosh: pkgsCross.aarch64-multiplatform.xdg-desktop-portal-phosh fails on x86_64-linux
-Date: Tue, 14 Apr 2026 21:05:00 +0000
-Message-ID: <510098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tulip: migrate to by-name
+Date: Tue, 14 Apr 2026 21:06:30 +0000
+Message-ID: <510099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510098
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510099
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This pull request refactors the packaging of the `tulip` application by moving its package definition to the `by-name` directory, updating its dependencies to use the `libsForQt5` set, and cleaning up its usage in the top-level package list. These changes help standardize how Qt5 applications are packaged and make the dependency management more robust.
 
-- Stable (25.11)
+**Refactoring and dependency updates:**
 
-### Describe the bug
+* Moved the `tulip` package definition from `pkgs/applications/science/misc/tulip/default.nix` to `pkgs/by-name/tu/tulip/package.nix`, aligning it with the by-name packaging convention.
+* Updated dependencies in `package.nix` to use `libsForQt5` for `qtbase` and `wrapQtAppsHook`, improving compatibility and consistency for Qt5 applications.
 
-Cross compilation fails with: `nix build .#pkgsCross.aarch64-multiplatform.xdg-desktop-portal-phosh`
+* Switched from `python3` to `python312` explicitly to fix build issues, and set `python3 = python312` in a local binding.
+* Removed the manual addition of `tulip` to `all-packages.nix`, as it is now managed through the new location and conventions.
 
-### Steps to reproduce
+## Things done
 
-`nix build .#pkgsCross.aarch64-multiplatform.xdg-desktop-portal-phosh`
-```
-       > subprojects/pfs/data/meson.build:41:17: ERROR: Program 'glib-compile-schemas' not found or not executable
-```
-With the workaround of adding glib to nativeBuildInputs for glib-compile-schemas it still fails as:
-```
-   Compiling xdg-desktop-portal-phosh v0.1.0 (/build/source)
-error: linking with `/nix/store/kilyfvfmh9x9rlaj47ph1916lbc1pnsr-gcc-wrapper-14.3.0/bin/cc` failed: exit status: 1
-  |
-  = note:  "/nix/store/kilyfvfmh9x9rlaj47ph1916lbc1pnsr-gcc-wrapper-14.3.0/bin/cc" "-m64" "/build/rustci3bkRW/symbols.o" "<126 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "/build/source/bui>
-  = note: some arguments are omitted. use `--verbose` to show all linker arguments
-  = note: /nix/store/i839kg98izahkn1iq17sn3wliliic7pm-binutils-2.44/bin/ld: skipping incompatible /nix/store/ynb4jjn454c1ylm1i09kr329ckpkhch2-libadwaita-aarch64-unknown-linux-gnu-1.8.2/lib/libadwaita-1>
-          /nix/store/i839kg98izahkn1iq17sn3wliliic7pm-binutils-2.44/bin/ld: cannot find -ladwaita-1: No such file or directory
-          /nix/store/i839kg98izahkn1iq17sn3wliliic7pm-binutils-2.44/bin/ld: skipping incompatible /nix/store/ynb4jjn454c1ylm1i09kr329ckpkhch2-libadwaita-aarch64-unknown-linux-gnu-1.8.2/lib/libadwaita-1>
-          /nix/store/i839kg98izahkn1iq17sn3wliliic7pm-binutils-2.44/bin/ld: skipping incompatible /nix/store/lsl92sd7pxrpwimwpc4gmiqpvrx8dq8r-gtk4-aarch64-unknown-linux-gnu-4.20.3/lib/libgtk-4.so when >
-          /nix/store/i839kg98izahkn1iq17sn3wliliic7pm-binutils-2.44/bin/ld: cannot find -lgtk-4: No such file or directory
-...
-```
-with one more change (done analog to other rust packages such as `pwvucontrol`) it passes:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-diff
-```patch
---- a/pkgs/by-name/xd/xdg-desktop-portal-phosh/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-phosh/package.nix
-@@ -1,5 +1,6 @@
- {
-   stdenv,
-+  glib,
-   lib,
-   fetchFromGitLab,
-   gnome-desktop,
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     rustc
-     desktop-file-utils
-+    glib
-     cargo
-     rustPlatform.cargoSetupHook
-     gettext
-@@ -60,11 +62,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+
-   prePatch = ''
-     cp -r ${pfs} subprojects/pfs
-     chmod +w -R subprojects/pfs # Allow patches for subprojects to work
-   '';
- 
-+  postPatch = ''
-+    substituteInPlace src/meson.build --replace-fail \
-+      "meson.project_build_root() / 'src' / cargo_target / pmp_exe_name" \
-+      "meson.project_build_root() / 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / cargo_target / pmp_exe_name"
-+
-+    substituteInPlace subprojects/pfs/src/meson.build --replace-fail \
-+      "meson.project_build_root() / 'src' / rust_target / 'libpfs.a'" \
-+      "meson.project_build_root() / 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / 'libpfs.a'"
-+  '';
-+
-```
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Clean cross compilation
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.80, NixOS, 25.11 (Xantusia), 25.11.20260410.54170c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.4`
- - nixpkgs: `/nix/store/m5dr0w2wb9lca77ar3idab31szd6mix7-source`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Notify maintainers
-
-@ArmelClo
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510098
+GitHub: https://github.com/NixOS/nixpkgs/pull/510099
+base-commit: 104a8429243c48e4ff1a426372192b59c1933fcf
