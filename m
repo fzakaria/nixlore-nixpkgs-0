@@ -1,46 +1,39 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] actool: 1.5.1 -> 1.6.0
-Date: Tue, 14 Apr 2026 13:36:44 +0000
-Message-ID: <509975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actool: 1.5.1 -> 1.6.0
+Date: Tue, 14 Apr 2026 13:36:45 +0000
+Message-ID: <509975.patch.1048ff2cf1a6@nixpkgs.nixlore.dev>
+In-Reply-To: <509975@nixpkgs.nixlore.dev>
+References: <509975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509975/commits/1048ff2cf1a634041ef9bbdc3be69f948e4cb97a
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509975
-base-commit: fe98dfea0ee0b4f66d24a260d4f160916d90494e
+ pkgs/by-name/ac/actool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ac/actool/package.nix b/pkgs/by-name/ac/actool/package.nix
+index 2fea82eb7285..f611e06428b6 100644
+--- a/pkgs/by-name/ac/actool/package.nix
++++ b/pkgs/by-name/ac/actool/package.nix
+@@ -6,14 +6,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "actool";
+-  version = "1.5.1";
++  version = "1.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "viraptor";
+     repo = "actool";
+     tag = finalAttrs.version;
+-    hash = "sha256-HWi+MM0jMfg+nPiNFa3dG3sRuSEnS84+h3s6YRcxcAs=";
++    hash = "sha256-OJJwEZEz+nNq3W1SDXt76Vx9qvEFUUL4dyem/oc2RA4=";
+   };
+ 
+   build-system = with python3Packages; [
