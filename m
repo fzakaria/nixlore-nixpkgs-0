@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.122 -> 3.122.1
-Date: Tue, 14 Apr 2026 22:46:09 +0000
-Message-ID: <509962.c4247680592@nixpkgs.nixlore.dev>
-In-Reply-To: <509962@nixpkgs.nixlore.dev>
-References: <509962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] apacheHttpdPackages.php: 8.4.19 -> 8.4.20
+Date: Tue, 14 Apr 2026 22:53:20 +0000
+Message-ID: <510041.merged.1776207200@nixpkgs.nixlore.dev>
+In-Reply-To: <510041@nixpkgs.nixlore.dev>
+References: <510041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509962#issuecomment-4247680592
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510041
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #510119
+Merged into release-25.11 as 210137542c3afc3d0b56b45f6067b6e9e8553616.
