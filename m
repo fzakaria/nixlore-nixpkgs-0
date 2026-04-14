@@ -1,52 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torchcodec: 0.11.0 -> 0.11.1
-Date: Tue, 14 Apr 2026 18:55:45 +0000
-Message-ID: <510060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torchcodec: 0.11.0 -> 0.11.1
+Date: Tue, 14 Apr 2026 18:55:46 +0000
+Message-ID: <510060.patch.9a2b538eb977@nixpkgs.nixlore.dev>
+In-Reply-To: <510060@nixpkgs.nixlore.dev>
+References: <510060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510060/commits/9a2b538eb977956e55666567691371439af5a25d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/meta-pytorch/torchcodec/compare/v0.11.0...v0.11.1
+
 Changelog: https://github.com/meta-pytorch/torchcodec/releases/tag/v0.11.1
-
-cc @caniko
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510060
-base-commit: 53b60a5b8fb92f8086b149c64de87d9694b9f7d5
+ pkgs/development/python-modules/torchcodec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
+index c790ef01ef53..a6213d827649 100644
+--- a/pkgs/development/python-modules/torchcodec/default.nix
++++ b/pkgs/development/python-modules/torchcodec/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "torchcodec";
+-  version = "0.11.0";
++  version = "0.11.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "meta-pytorch";
+     repo = "torchcodec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VKpwKV+B2e5z1V1XAdvk6K4/4C3ISPsSiwZ05w5XTBU=";
++    hash = "sha256-aYQp9vEVQJgF1n/KsfnDvLQf5nD0/gsG+RAgVlhk7t8=";
+   };
+ 
+   postPatch = ''
