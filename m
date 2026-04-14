@@ -1,54 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.bugsnag: migrate to pytest-cov-stub
-Date: Tue, 14 Apr 2026 18:40:17 +0000
-Message-ID: <510057.patch.6e49b829d5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.openevsewifi: migrate to pytest-cov-stub
+Date: Tue, 14 Apr 2026 18:40:18 +0000
+Message-ID: <510057.patch.4304633ac08c@nixpkgs.nixlore.dev>
 In-Reply-To: <510057@nixpkgs.nixlore.dev>
 References: <510057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057/commits/6e49b829d5e25a4dda28184bb953b6c44acbf5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510057/commits/4304633ac08cfc8dcfa50e231c9976aed7c698a9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bugsnag/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/openevsewifi/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
-index 8863c76bc48b..afd81e072b27 100644
---- a/pkgs/development/python-modules/bugsnag/default.nix
-+++ b/pkgs/development/python-modules/bugsnag/default.nix
-@@ -7,6 +7,7 @@
-   setuptools,
-   webob,
+diff --git a/pkgs/development/python-modules/openevsewifi/default.nix b/pkgs/development/python-modules/openevsewifi/default.nix
+index 53934a98d819..48ca148b5563 100644
+--- a/pkgs/development/python-modules/openevsewifi/default.nix
++++ b/pkgs/development/python-modules/openevsewifi/default.nix
+@@ -6,6 +6,7 @@
+   fetchpatch,
+   poetry-core,
    pytestCheckHook,
 +  pytest-cov-stub,
+   requests,
+   requests-mock,
  }:
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     requests-mock
+     pytestCheckHook
++    pytest-cov-stub
+   ];
  
- buildPythonPackage rec {
-@@ -21,11 +22,6 @@ buildPythonPackage rec {
-     hash = "sha256-WXBdlgUoWdptv1weJf82qyH8TTqNCC1rYFEa972TqDY=";
-   };
+   patches = [
+@@ -43,11 +45,6 @@ buildPythonPackage rec {
+     })
+   ];
  
 -  postPatch = ''
--    substituteInPlace tox.ini --replace-fail \
--      "--cov=bugsnag --cov-report html --cov-append --cov-report term" ""
+-    substituteInPlace pyproject.toml \
+-      --replace 'pytest-cov = "^2.8.1"' ""
 -  '';
 -
-   build-system = [ setuptools ];
+   pythonImportsCheck = [ "openevsewifi" ];
  
-   dependencies = [ webob ];
-@@ -39,7 +35,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "bugsnag" ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+  ];
- 
-   disabledTestPaths = [
-     # Extra dependencies
+   meta = {
