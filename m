@@ -1,51 +1,40 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] nixVersions.stable: nix_2_31 -> nix_2_34
-Date: Tue, 14 Apr 2026 07:59:42 +0000
-Message-ID: <509851.patch.924e5a22c732@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] nix: fix nix-store-tests-run for static builds
+Date: Tue, 14 Apr 2026 07:59:43 +0000
+Message-ID: <509851.patch.0ca69b06507c@nixpkgs.nixlore.dev>
 In-Reply-To: <509851@nixpkgs.nixlore.dev>
 References: <509851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509851/commits/924e5a22c732c1caebb498c2efcb3c0eecd9feee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509851/commits/0ca69b06507c8a66ba02774b218aa2e8ccd2b59e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test runner's buildInputs (writableTmpDirAsHomeHook, openssl)
+need to be nativeBuildInputs. In the static (cross-musl) build,
+strictDeps is enabled and only nativeBuildInputs are added to PATH.
+With buildInputs, openssl was not in PATH, causing
+HttpsBinaryCacheStoreTest.queryPathInfo to crash.
 ---
- nixos/modules/installer/tools/nix-fallback-paths.nix | 12 ++++++------
- pkgs/tools/package-management/nix/default.nix        |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../nix/modular/src/libstore-tests/package.nix                | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 98bd3cec0de2..7a74c45432ca 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,8 +1,8 @@
- {
--  x86_64-linux = "/nix/store/vals1fs2rl6yn5f8gbqj9mvly4r27shs-nix-2.31.4";
--  i686-linux = "/nix/store/fyrlz8cdzvf5csdh5885wifpxc8ywdii-nix-2.31.4";
--  aarch64-linux = "/nix/store/19p3nc892m7idfg2ngd1614660xqbhnm-nix-2.31.4";
--  riscv64-linux = "/nix/store/x1isvq0xnyrg0l29qk2xlp929cgjsmqy-nix-riscv64-unknown-linux-gnu-2.31.4";
--  x86_64-darwin = "/nix/store/4gqxzd5zkxcq271wi5saml4zd92rdkws-nix-2.31.4";
--  aarch64-darwin = "/nix/store/r3gz609kdqchxcmil7dhbravbq8kwm93-nix-2.31.4";
-+  x86_64-linux = "/nix/store/q7f0d4m54yj98fcjmbkscw83j82fypnd-nix-2.34.6";
-+  i686-linux = "/nix/store/mlv349bmjjx34p50idp54rg0wsm44hws-nix-2.34.6";
-+  aarch64-linux = "/nix/store/wlcv2ymswfgwv1cj1q29p26rh26xj3nd-nix-2.34.6";
-+  riscv64-linux = "/nix/store/000b0vjlhw359rl82p8pld00g6363c78-nix-riscv64-unknown-linux-gnu-2.34.6";
-+  x86_64-darwin = "/nix/store/mqvv503c5l9kgjvc7vyxj3rdx5a71c11-nix-2.34.6";
-+  aarch64-darwin = "/nix/store/hcgga2smfm8lqirshrbfpk5j1my1wh4j-nix-2.34.6";
- }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 78cbbd8541bf..de0556356e53 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -230,7 +230,7 @@ lib.makeExtensible (
-       latest = self.nix_2_34;
- 
-       # Read ./README.md before bumping a major release
--      stable = addFallbackPathsCheck self.nix_2_31;
-+      stable = addFallbackPathsCheck self.nix_2_34;
-     }
-     // lib.optionalAttrs config.allowAliases (
-       lib.listToAttrs (
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+index e31044270a76..b7eebc6f53ca 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+@@ -62,10 +62,10 @@ mkMesonExecutable (finalAttrs: {
+         runCommand "${finalAttrs.pname}-run"
+           {
+             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
+-            buildInputs = [
++            nativeBuildInputs = [
+               writableTmpDirAsHomeHook
+             ]
+-            ++ lib.optional (lib.versionAtLeast version "2.34pre") openssl;
++            ++ lib.optional (lib.versionAtLeast version "2.34pre") (lib.getBin openssl);
+           }
+           ''
+             export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
