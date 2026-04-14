@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-openevse-http: 0.2.6 -> 0.3.0b0
+Subject: Re: [PATCH 0/1] python3Packages.bleak-esphome: 3.7.1 -> 3.7.3
 Date: Tue, 14 Apr 2026 14:15:56 +0000
-Message-ID: <509671.merged.1776176156@nixpkgs.nixlore.dev>
-In-Reply-To: <509671@nixpkgs.nixlore.dev>
-References: <509671@nixpkgs.nixlore.dev>
+Message-ID: <509737.merged.1776176156@nixpkgs.nixlore.dev>
+In-Reply-To: <509737@nixpkgs.nixlore.dev>
+References: <509737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509737
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae1d7d458640a117391096bc37e066725a74e3e8.
+Merged into master as d8db5698a25ef01073ce982760f00faddc498d1f.
