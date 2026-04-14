@@ -1,244 +1,97 @@
-From: "Eric Wheeler" <eric@amplifyingvoices.cloud>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] convertx: apply nixfmt formatting
-Date: Tue, 14 Apr 2026 04:20:46 +0000
-Message-ID: <509813.patch.730a9bb40b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <509813@nixpkgs.nixlore.dev>
-References: <509813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firewalld: 2.4.0 -> 2.4.2 & clean up
+Date: Tue, 14 Apr 2026 04:21:37 +0000
+Message-ID: <509812.c4241282142@nixpkgs.nixlore.dev>
+In-Reply-To: <509812@nixpkgs.nixlore.dev>
+References: <509812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509813/commits/730a9bb40b5dc384ae0263597be6442b18f767d1
-X-GitHub-Login: onehumankindness
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509812#issuecomment-4241282142
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convertx/package.nix | 191 ++++++++++++++-------------
- 1 file changed, 100 insertions(+), 91 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/convertx/package.nix b/pkgs/by-name/co/convertx/package.nix
-index da042264beab..b7d5b6e85543 100644
---- a/pkgs/by-name/co/convertx/package.nix
-+++ b/pkgs/by-name/co/convertx/package.nix
-@@ -1,44 +1,47 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, bun
--, nodejs
--, makeBinaryWrapper
--, cacert
--# Runtime dependencies (converters)
--, ffmpeg-full
--, imagemagick
--, graphicsmagick
--, libreoffice
--, pandoc
--, calibre
--, inkscape
--, ghostscript
--, poppler-utils
--, vips
--, libheif
--, potrace
--, resvg
--, assimp
--, vtracer
--, dasel
--, libjxl
--, mupdf
--# , dcraw  # Marked insecure - enable with permittedInsecurePackages if needed
--# , texliveFull  # Large (~4GB) - enable for LaTeX support
--# Python dependencies for markitdown
--, python3
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  bun,
-+  nodejs,
-+  makeBinaryWrapper,
-+  cacert,
-+  # Runtime dependencies (converters)
-+  ffmpeg-full,
-+  imagemagick,
-+  graphicsmagick,
-+  libreoffice,
-+  pandoc,
-+  calibre,
-+  inkscape,
-+  ghostscript,
-+  poppler-utils,
-+  vips,
-+  libheif,
-+  potrace,
-+  resvg,
-+  assimp,
-+  vtracer,
-+  dasel,
-+  libjxl,
-+  mupdf,
-+  # , dcraw  # Marked insecure - enable with permittedInsecurePackages if needed
-+  # , texliveFull  # Large (~4GB) - enable for LaTeX support
-+  # Python dependencies for markitdown
-+  python3,
- }:
- 
- let
-   version = "0.16.1";
- 
-   # Python environment with markitdown
--  pythonEnv = python3.withPackages (ps: with ps; [
--    # markitdown dependencies
--    numpy
--    tinycss2
--  ]);
-+  pythonEnv = python3.withPackages (
-+    ps: with ps; [
-+      # markitdown dependencies
-+      numpy
-+      tinycss2
-+    ]
-+  );
- 
-   # Source from GitHub
-   src = fetchFromGitHub {
-@@ -54,7 +57,10 @@ let
-     pname = "convertx-node_modules";
-     inherit version src;
- 
--    nativeBuildInputs = [ bun cacert ];
-+    nativeBuildInputs = [
-+      bun
-+      cacert
-+    ];
-     buildInputs = [ nodejs ];
- 
-     dontConfigure = true;
-@@ -84,7 +90,8 @@ let
-     outputHash = "sha256-JzKbMk6mvnd+zOhFqSmCzGE4v5vOuUbKQLDE7Nk5/es=";
-   };
- 
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "convertx";
-   inherit version src;
- 
-@@ -158,60 +165,62 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/lib/convertx
--    mkdir -p $out/bin
--
--    # Copy built application
--    cp -R dist $out/lib/convertx/
--    cp -R public $out/lib/convertx/
--    cp -R node_modules $out/lib/convertx/
--    cp package.json $out/lib/convertx/
--
--    # Create wrapper script with all converters in PATH
--    # Uses shell script to capture original cwd for DATA_DIR before chdir
--    cat > $out/bin/convertx << 'WRAPPER'
--#!/bin/sh
--# ConvertX wrapper - sets up environment and runs the server
--# DATA_DIR defaults to current directory's ./data if not set
--export DATA_DIR="''${DATA_DIR:-$(pwd)/data}"
--export NODE_ENV="''${NODE_ENV:-production}"
--export QTWEBENGINE_CHROMIUM_FLAGS="''${QTWEBENGINE_CHROMIUM_FLAGS:---no-sandbox}"
--WRAPPER
--
--    # Add PATH with all converters
--    echo "export PATH=\"${lib.makeBinPath [
--        ffmpeg-full
--        imagemagick
--        graphicsmagick
--        libreoffice
--        pandoc
--        calibre
--        inkscape
--        ghostscript
--        poppler-utils
--        vips
--        libheif
--        potrace
--        resvg
--        assimp
--        vtracer
--        dasel
--        libjxl
--        mupdf
--        pythonEnv
--      ]}:\$PATH\"" >> $out/bin/convertx
--
--    # Change to lib directory and run bun
--    cat >> $out/bin/convertx << WRAPPER
--cd $out/lib/convertx
--exec ${bun}/bin/bun run dist/src/index.js "\$@"
--WRAPPER
--
--    chmod +x $out/bin/convertx
--
--    runHook postInstall
-+        runHook preInstall
-+
-+        mkdir -p $out/lib/convertx
-+        mkdir -p $out/bin
-+
-+        # Copy built application
-+        cp -R dist $out/lib/convertx/
-+        cp -R public $out/lib/convertx/
-+        cp -R node_modules $out/lib/convertx/
-+        cp package.json $out/lib/convertx/
-+
-+        # Create wrapper script with all converters in PATH
-+        # Uses shell script to capture original cwd for DATA_DIR before chdir
-+        cat > $out/bin/convertx << 'WRAPPER'
-+    #!/bin/sh
-+    # ConvertX wrapper - sets up environment and runs the server
-+    # DATA_DIR defaults to current directory's ./data if not set
-+    export DATA_DIR="''${DATA_DIR:-$(pwd)/data}"
-+    export NODE_ENV="''${NODE_ENV:-production}"
-+    export QTWEBENGINE_CHROMIUM_FLAGS="''${QTWEBENGINE_CHROMIUM_FLAGS:---no-sandbox}"
-+    WRAPPER
-+
-+        # Add PATH with all converters
-+        echo "export PATH=\"${
-+          lib.makeBinPath [
-+            ffmpeg-full
-+            imagemagick
-+            graphicsmagick
-+            libreoffice
-+            pandoc
-+            calibre
-+            inkscape
-+            ghostscript
-+            poppler-utils
-+            vips
-+            libheif
-+            potrace
-+            resvg
-+            assimp
-+            vtracer
-+            dasel
-+            libjxl
-+            mupdf
-+            pythonEnv
-+          ]
-+        }:\$PATH\"" >> $out/bin/convertx
-+
-+        # Change to lib directory and run bun
-+        cat >> $out/bin/convertx << WRAPPER
-+    cd $out/lib/convertx
-+    exec ${bun}/bin/bun run dist/src/index.js "\$@"
-+    WRAPPER
-+
-+        chmod +x $out/bin/convertx
-+
-+        runHook postInstall
-   '';
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509812 -p firewalld -p firewalld-gui -p firewalld.tests`
+Commit: [`2ea0c2954fce71fc1693388a36d964c33341ca7a`](https://github.com/NixOS/nixpkgs/commit/2ea0c2954fce71fc1693388a36d964c33341ca7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ea0c2954fce71fc1693388a36d964c33341ca7a..pull/509812/head))
+Merge: [`2c0b69afa8e210fba266f45d0742271605a8b505`](https://github.com/NixOS/nixpkgs/commit/2c0b69afa8e210fba266f45d0742271605a8b505)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/24380671344
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- firewalld.tests.firewall-firewalld
+- firewalld.tests.firewalld
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
+
+---
+
+Error logs: `x86_64-linux`
+
+firewalld.tests.firewall-firewalld
+<pre>attacker # &lt;/head&gt;
+attacker # &lt;body&gt;
+attacker # &lt;p&gt;It works!&lt;/p&gt;
+attacker # &lt;/body&gt;
+attacker # &lt;/html&gt;
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 11, in &lt;module&gt;
+!!!     attacker.fail(&quot;curl --fail --connect-timeout 2 http://walled/ &gt;&amp;2&quot;)
+!!!
+!!! RequestedAssertionFailed: command `curl --fail --connect-timeout 2 http://walled/ &gt;&amp;2` unexpectedly succeeded
+cleanup
+kill QemuMachine (pid 12)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill QemuMachine (pid 13)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill vlan (pid 7)
+(finished: cleanup, in 0.03 seconds)
+vde_switch: Caught signal 15, cleaning up and exiting</pre>
+
+firewalld.tests.firewalld
+<pre>open # &lt;body&gt;
+open # &lt;p&gt;It works!&lt;/p&gt;
+open # &lt;/body&gt;
+open # &lt;/html&gt;
+!!! Test &quot;incoming connections are blocked&quot; failed with error: &quot;command `curl --fail --connect-timeout 2 http://walled/ &gt;&amp;2` unexpectedly succeeded&quot;
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 12, in &lt;module&gt;
+!!!     open.fail(&quot;curl --fail --connect-timeout 2 http://walled/ &gt;&amp;2&quot;)
+!!!
+!!! RequestedAssertionFailed: command `curl --fail --connect-timeout 2 http://walled/ &gt;&amp;2` unexpectedly succeeded
+cleanup
+kill QemuMachine (pid 12)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill QemuMachine (pid 13)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/bin/python3.13)
+vde_switch: EOF data port: Interrupted system call
+kill vlan (pid 7)
+(finished: cleanup, in 0.02 seconds)
+vde_switch: Caught signal 15, cleaning up and exiting</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- firewalld.tests.firewall-firewalld
+- firewalld.tests.firewalld
+
+  :white_check_mark: 2 packages built:
+
+- firewalld
+- firewalld-gui
