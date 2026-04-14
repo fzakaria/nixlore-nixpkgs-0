@@ -1,35 +1,51 @@
 From: "Nicole Venner" <nvenner@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] emissary: swap out program wrapper for pre-install patchElf
-Date: Tue, 14 Apr 2026 17:18:55 +0000
-Message-ID: <510027.patch.d38f02dd8909@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] maintainers: add cappuccinocosmico
+Date: Tue, 14 Apr 2026 17:18:56 +0000
+Message-ID: <510027.patch.4aca675eb62f@nixpkgs.nixlore.dev>
 In-Reply-To: <510027@nixpkgs.nixlore.dev>
 References: <510027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027/commits/d38f02dd890957a4e5546002263d30151c04496b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027/commits/4aca675eb62f23215aa4ec9b69a823c0002a5d22
 X-GitHub-Login: cappuccinocosmico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/em/emissary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix      | 6 ++++++
+ pkgs/by-name/em/emissary/package.nix | 5 ++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 410e5fe28876..026624134c3d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4428,6 +4428,12 @@
+     github = "caperren";
+     githubId = 4566591;
+   };
++  cappuccinocosmico = {
++    name = "Nicole Venner";
++    email = "nvenner@protonmail.ch";
++    github = "cappuccinocosmico";
++    githubId = 12666459;
++  };
+   CaptainJawZ = {
+     email = "CaptainJawZ@outlook.com";
+     name = "Danilo Reyes";
 diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-index ce0de42e1125..0b94d36bd8a7 100644
+index 0b94d36bd8a7..73bb41271229 100644
 --- a/pkgs/by-name/em/emissary/package.nix
 +++ b/pkgs/by-name/em/emissary/package.nix
-@@ -42,9 +42,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  postInstall = lib.optionalString stdenv.targetPlatform.isLinux ''
--    wrapProgram $out/bin/emissary-cli \
--      --prefix LD_LIBRARY_PATH : ${
-+  postFixup = lib.optionalString stdenv.targetPlatform.isLinux ''
-+    patchelf $out/bin/${finalAttrs.meta.mainProgram} \
-+      --add-rpath ${
-         lib.makeLibraryPath [
-           wayland
-           libxkbcommon
+@@ -59,6 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://eepnet.github.io/emissary/";
+     license = lib.licenses.mit; # https://github.com/eepnet/emissary/blob/master/LICENSE (found an apache2 as well but thats for https://github.com/altonen/emissary/commit/c4a1c849ebfceba892adce53f512f1f099721de2)
+     mainProgram = "emissary-cli";
+-    maintainers = [ lib.maintainers.N4CH723HR3R ];
++    maintainers = [
++      lib.maintainers.N4CH723HR3R
++      lib.maintainers.cappuccinocosmico
++    ];
+   };
+ })
