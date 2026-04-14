@@ -1,27 +1,29 @@
-From: "zarins-zip" <zarins-zip@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: hide desktop entry if webInterface is disabled
-Date: Tue, 14 Apr 2026 15:53:10 +0000
-Message-ID: <509993.rc3080762916@nixpkgs.nixlore.dev>
-In-Reply-To: <509993.rc3080567060@nixpkgs.nixlore.dev>
-References: <509993@nixpkgs.nixlore.dev> <509993.rc3080567060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.66.0 -> 0.67.0
+Date: Tue, 14 Apr 2026 15:53:58 +0000
+Message-ID: <509639.c4245307316@nixpkgs.nixlore.dev>
+In-Reply-To: <509639@nixpkgs.nixlore.dev>
+References: <509639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509993#discussion_r3080762916
-X-GitHub-Login: zarins-zip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509639#issuecomment-4245307316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-> @@ -40,6 +40,20 @@ let
-> [...]
-> +        preferLocalBuild = true;
-> +      }
-> +      ''
-> +        mkdir -p $out/share/applications
-> +        cd $out/share/applications
-> +
-> +        cp ${cups.out}/share/applications/cups.desktop .
-> +        chmod +w cups.desktop
+@esteve wants to merge this PR.
 
-Done :+1:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: esteve is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: esteve is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
