@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_openafs:_1.8.14_?= =?utf-8?q?=E2=86=92_1.8.15?=
-Date: Mon, 13 Apr 2026 20:34:23 +0000
-Message-ID: <502835.merged.1776112463@nixpkgs.nixlore.dev>
-In-Reply-To: <502835@nixpkgs.nixlore.dev>
-References: <502835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapid-photo-downloader: 0.9.36 -> 0.9.37
+Date: Tue, 14 Apr 2026 04:46:37 +0000
+Message-ID: <502798.rc3077179654@nixpkgs.nixlore.dev>
+In-Reply-To: <502798.patch.3e262999eebc@nixpkgs.nixlore.dev>
+References: <502798@nixpkgs.nixlore.dev> <502798.patch.3e262999eebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502835
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502798#discussion_r3077179654
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d81112f87d1a1535a1447bf5db983b53350705ae.
+> diff --git a/pkgs/by-name/ra/rapid-photo-downloader/package.nix b/pkgs/by-name/ra/rapid-photo-downloader/package.nix
+> @@ -100,11 +84,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +  # about unwritable cache directories.
+> +  versionCheckKeepEnvironment = [
+> +    "QT_QPA_PLATFORM"
+> +    "XDG_CACHE_HOME"
+> +  ];
+> +  preVersionCheck = ''
+> +    export QT_QPA_PLATFORM=offscreen
+> +    export XDG_CACHE_HOME=$(mktemp -d)
+
+About this one, do you think using `writableTmpDirAsHomeHook` should be better? I tested locally and it seems to work.
