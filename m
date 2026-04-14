@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdio-tools: 1.3.1 -> 1.3.2
-Date: Tue, 14 Apr 2026 15:18:40 +0000
-Message-ID: <509846.c4245058831@nixpkgs.nixlore.dev>
-In-Reply-To: <509846@nixpkgs.nixlore.dev>
-References: <509846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: hide desktop entry if webInterface is disabled
+Date: Tue, 14 Apr 2026 15:19:40 +0000
+Message-ID: <509993.rc3080550102@nixpkgs.nixlore.dev>
+In-Reply-To: <509993.patch.bd3c472891b4@nixpkgs.nixlore.dev>
+References: <509993@nixpkgs.nixlore.dev> <509993.patch.bd3c472891b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509846#issuecomment-4245058831
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509993#discussion_r3080550102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmbaur wants to merge this PR.
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -387,14 +387,12 @@ in
+> [...]
+>      environment.systemPackages =
+>      optional (!cfg.webInterface) hiddenDesktopEntry
+> -    ++ [
+> -      cups.out
+> -      xdg-utils
+> -    ]
+> +    # We need xdg-open (part of xdg-utils) for the desktop-file to proper open the users default-browser when opening "Manage Printing"
+> +    # https://github.com/NixOS/nixpkgs/pull/237994#issuecomment-1597510969
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jmbaur is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+That link basically says do what we are doing here, it does not add any value if I have questions regarding that
