@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nitime: unbreak
-Date: Tue, 14 Apr 2026 18:44:16 +0000
-Message-ID: <510046.c4246315470@nixpkgs.nixlore.dev>
-In-Reply-To: <510046@nixpkgs.nixlore.dev>
-References: <510046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 2.5.2 -> 2.6.1
+Date: Tue, 14 Apr 2026 18:44:39 +0000
+Message-ID: <510051.c4246317466@nixpkgs.nixlore.dev>
+In-Reply-To: <510051@nixpkgs.nixlore.dev>
+References: <510051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510046#issuecomment-4246315470
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510051#issuecomment-4246317466
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 510046`
-Commit: `fc78ff4d81bf513f6ae893f5744b0473d308a0b5`
+Command: `nixpkgs-review pr 510051`
+Commit: `08e06b2df775a6423c6e4a18e14519b7dff12842`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.nitime
-- python313Packages.nitime.dist
-- python314Packages.nitime
-- python314Packages.nitime.dist
+- silverbullet
