@@ -1,19 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
-Date: Tue, 14 Apr 2026 14:39:10 +0000
-Message-ID: <509836.c4244764701@nixpkgs.nixlore.dev>
-In-Reply-To: <509836@nixpkgs.nixlore.dev>
-References: <509836@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2026 14:39:39 +0000
+Message-ID: <509836.rc3080274801@nixpkgs.nixlore.dev>
+In-Reply-To: <509836.patch.96e0d84b53f9@nixpkgs.nixlore.dev>
+References: <509836@nixpkgs.nixlore.dev> <509836.patch.96e0d84b53f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#issuecomment-4244764701
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#discussion_r3080274801
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > doronbehar changed the title hdf5: explain why szip support is disabled by default hdf5: enable szip with libaec
-> 
-> It has become a full refactor rather than just adding the szip support ;)
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -10,15 +10,13 @@
+> [...]
+> -  szipSupport ? false,
+> -  szip,
+> +  szipSupport ? true,
+> +  libaec,
+>    mpiSupport ? false,
+>    mpi,
+> -  enableShared ? !stdenv.hostPlatform.isStatic,
+> -  enableStatic ? stdenv.hostPlatform.isStatic,
 
-Correct :).
+As I said, I am not sure why this construction exists. However, there are some fringe scenarios where this might be needed (scientific software is unfortunately full of fringe scenarios). 
+In general, I have tried not to change too much on HDF5 since countless packages depend on it unless I am very sure it does not break anything.
+I suggest we keep it here, since the idea is anyway to replace it with v2.1 at some point in the not too far future.
