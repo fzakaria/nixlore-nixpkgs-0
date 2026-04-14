@@ -1,46 +1,60 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: ImageMagick: Heap-use-after-free via XMP profile could result in a crash when printing values
-Date: Tue, 14 Apr 2026 11:24:32 +0000
-Message-ID: <509921@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] claude-code: 2.1.104 -> 2.1.107
+Date: Tue, 14 Apr 2026 11:24:33 +0000
+Message-ID: <509920.patch.c49d2483125f@nixpkgs.nixlore.dev>
+In-Reply-To: <509920@nixpkgs.nixlore.dev>
+References: <509920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509921
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509920/commits/c49d2483125f58453f0aa80ead070310fd99aac8
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40311](https://nvd.nist.gov/vuln/detail/CVE-2026-40311)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1099)
-- affected package maintainers: cc @dotlambda, @rhendric, @faukah
-
-## Description
-
-ImageMagick is free and open-source software used for editing and manipulating digital images. Versions below 7.1.2-19 and 6.9.13-44 contain a heap use-after-free vulnerability that can cause a crash when reading and printing values from an invalid XMP profile. This issue has been fixed in versions 6.9.13-44 and 7.1.2-19.
-
-## References
-
-- [https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-r83h-crwp-3vm7](https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-r83h-crwp-3vm7) (`x_refsource_CONFIRM`)
-- [https://github.com/ImageMagick/ImageMagick/commit/5facfecf1abb3fed46a08f614dcc43d1e548e20d](https://github.com/ImageMagick/ImageMagick/commit/5facfecf1abb3fed46a08f614dcc43d1e548e20d) (`x_refsource_MISC`)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-
-Affected packages
-- `imagemagick` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
-- `imagemagick6` (6.9.13-38@nixos-25.11)
-- `imagemagickBig` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
-- `imagemagick6Big` (6.9.13-38@nixos-25.11)
-- `imagemagick_light` (7.1.2-18@nixos-25.11, 7.1.2-17@nixos-unstable)
-- `imagemagick6_light` (6.9.13-38@nixos-25.11)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/509921
+ pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index fe02f59494f8..73bd27acb3d5 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@anthropic-ai/claude-code",
+-  "version": "2.1.104",
++  "version": "2.1.107",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@anthropic-ai/claude-code",
+-      "version": "2.1.104",
++      "version": "2.1.107",
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 4d9ea2762219..3d2f96407aa0 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+-  version = "2.1.104";
++  version = "2.1.107";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+-    hash = "sha256-Cjf7xYaIPR0xrwEG91/HIt0/2sU+t2mXbadzP2VFucU=";
++    hash = "sha256-FpJ7grsXbBJxzbqSZTN6uICd1sGxizMEpHbs1n9yW3s=";
+   };
+ 
+-  npmDepsHash = "sha256-o9eaCZpAuoa9pCpEOmIKK3MlvBXSCuSENrbqXV21X1Q=";
++  npmDepsHash = "sha256-OVmbHfANAqNe6QLzQaSH1oZP50InstIW6RmN2crvQJw=";
+ 
+   strictDeps = true;
+ 
