@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: reduce duplicated postgresqlWithPackages
-Date: Tue, 14 Apr 2026 01:40:59 +0000
-Message-ID: <509714.merged.1776130859@nixpkgs.nixlore.dev>
-In-Reply-To: <509714@nixpkgs.nixlore.dev>
-References: <509714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-03-30 -> 0-unstable-2026-04-08
+Date: Tue, 14 Apr 2026 01:42:26 +0000
+Message-ID: <509668.r4102881518@nixpkgs.nixlore.dev>
+In-Reply-To: <509668@nixpkgs.nixlore.dev>
+References: <509668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509714
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509668#pullrequestreview-4102881518
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ed2dff2b5c2970997ed3a12aae50181a352f719.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
