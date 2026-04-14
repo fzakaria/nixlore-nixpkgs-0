@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] xwayland: 24.1.9 -> 24.1.10
-Date: Tue, 14 Apr 2026 21:46:49 +0000
-Message-ID: <510106.c4247403112@nixpkgs.nixlore.dev>
-In-Reply-To: <510106@nixpkgs.nixlore.dev>
-References: <510106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: Disable DAX on 32-bit hosts
+Date: Tue, 14 Apr 2026 21:50:26 +0000
+Message-ID: <510107.c4247419851@nixpkgs.nixlore.dev>
+In-Reply-To: <510107@nixpkgs.nixlore.dev>
+References: <510107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510106#issuecomment-4247403112
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510107#issuecomment-4247419851
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 The github-actions review will have to be dismissed before auto-merge activates :p
+I really don't think we should be committing to anything but best effort for i686.
