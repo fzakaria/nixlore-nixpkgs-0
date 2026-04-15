@@ -1,45 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] cosmic-files: drop upstream patch to bump version to 1.0.10
-Date: Wed, 15 Apr 2026 14:41:16 +0000
-Message-ID: <510317.patch.f2f23a2dcdd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] cosmic-files: 1.0.8 -> 1.0.10
+Date: Wed, 15 Apr 2026 14:41:17 +0000
+Message-ID: <510317.patch.644b02f101a0@nixpkgs.nixlore.dev>
 In-Reply-To: <510317@nixpkgs.nixlore.dev>
 References: <510317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/f2f23a2dcdd5e2a6ea079365bd39eee1f10c5438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/644b02f101a026d02f6c4221fcf3548a95e0b8b4
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 5d8af40db99e..c631ef9c1e5e 100644
+index c631ef9c1e5e..166ae96b3d89 100644
 --- a/pkgs/by-name/co/cosmic-files/package.nix
 +++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   rustPlatform,
-   just,
-   libcosmicAppHook,
-@@ -25,14 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -12,17 +12,17 @@
  
-   cargoHash = "sha256-HMHS6HrOUVnrWbyGi9wadl9++onBNNCRw4r4nohvQzI=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-files";
+-  version = "1.0.8";
++  version = "1.0.10";
  
--  patches = [
--    (fetchpatch {
--      # patch for fixing build error introduced in `epoch-1.0.7`
--      url = "https://github.com/pop-os/cosmic-files/commit/49e3d95e7a5e02c279f2be1f1f4dfdba2fb532dc.patch";
--      hash = "sha256-Ohf3K+ehFvIurPOReFDML+wfBvdxCi7Ef3eCoSLnXFM=";
--    })
--  ];
--
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-files";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-KXXNYNGun1stXXzY4OWzOVLrLXAs5g7NNaSYajavDvU=";
++    hash = "sha256-cPnsnn9VLyTFA9htsovboDygt7NEAr9XdrJsP45bE08=";
+   };
+ 
+-  cargoHash = "sha256-HMHS6HrOUVnrWbyGi9wadl9++onBNNCRw4r4nohvQzI=";
++  cargoHash = "sha256-DB5u0MSdrxYIGcndbyUUeNPuXXN0OScd519XBxB1lLg=";
+ 
    nativeBuildInputs = [
      just
-     libcosmicAppHook
