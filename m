@@ -1,20 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "username-generic" <username-generic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop: minor improvements
-Date: Wed, 15 Apr 2026 21:17:53 +0000
-Message-ID: <506698.c4255548092@nixpkgs.nixlore.dev>
-In-Reply-To: <506698@nixpkgs.nixlore.dev>
-References: <506698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Wed, 15 Apr 2026 21:42:42 +0000
+Message-ID: <506992.c4255770314@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506698#issuecomment-4255548092
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4255770314
+X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin If you're going to deprecate `commandLineArgs`, you should
+> I am not sure what check you mean exactly, at least I am not aware about such a thing in our CI.
 
-1. do it globally (lots of packages have such an option), and
-2. provide a replacement solution that doesn't require a lot more code.
+There is a little red cross right next to the "maintainers: add username-generic" commit thingamajig on _this_ page, which leads me [here](https://github.com/NixOS/nixpkgs/actions/runs/24053194938/job/70154082257?pr=506992).
 
-Since this PR does neither I am reverting [`60304c7`](https://github.com/NixOS/nixpkgs/pull/506698/commits/60304c712e2f68a3331cd7af142035262effa218) for now to avoid creating friction unnecessarily. (https://github.com/NixOS/nixpkgs/pull/510420)
+Anyhow, upstream has already got their dependencies bumped, so now I'm just waiting for a response to [a secondary issue](https://github.com/R2NorthstarTools/FlightCore/issues/1164#issuecomment-4209446313), which had not came up in my `v3.2.0` builds. The developer seems to have been inactive on Github for a week now, but I don't want to rush anyone, so please be patient with this PR.
