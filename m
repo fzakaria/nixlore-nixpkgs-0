@@ -1,29 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {,fcitx5-}openbangla-keyboard: migrate to by-name, preserve overrides
-Date: Wed, 15 Apr 2026 03:09:09 +0000
-Message-ID: <508973.rc3083723623@nixpkgs.nixlore.dev>
-In-Reply-To: <508973.patch.6c2d1cec330b@nixpkgs.nixlore.dev>
-References: <508973@nixpkgs.nixlore.dev> <508973.patch.6c2d1cec330b@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
+Date: Wed, 15 Apr 2026 03:31:10 +0000
+Message-ID: <508998.c4248907640@nixpkgs.nixlore.dev>
+In-Reply-To: <508998@nixpkgs.nixlore.dev>
+References: <508998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508973#discussion_r3083723623
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4248907640
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-openbangla-keyboard/package.nix b/pkgs/by-name/fc/fcitx5-openbangla-keyboard/package.nix
-> @@ -0,0 +1,10 @@
-> [...]
-> +  openbangla-keyboard,
-> +  withFcitx5Support ? true,
-> +}:
-> +
-> +openbangla-keyboard.override {
-> +  inherit
-> +    withFcitx5Support
-> +    ;
+> A temporary solution that works for jellyfin-desktop for me is to launch it using the following environment variable:
+> 
+> ```
+> QTWEBENGINE_FORCE_USE_GBM=0 jellyfin-desktop
+> ```
 
-withIbusSupport = false;
-
-This would preserve the existing behaviour.
+Works for me too. Also tested with Anki and seems to do the trick
