@@ -1,15 +1,15 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "KucharczykL" <KucharczykL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tusd: init module
-Date: Wed, 15 Apr 2026 14:22:35 +0000
-Message-ID: <505412.c4252866519@nixpkgs.nixlore.dev>
-In-Reply-To: <505412@nixpkgs.nixlore.dev>
-References: <505412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: fix app icon for linux, adopt
+Date: Wed, 15 Apr 2026 16:05:13 +0000
+Message-ID: <505535.c4253595842@nixpkgs.nixlore.dev>
+In-Reply-To: <505535@nixpkgs.nixlore.dev>
+References: <505535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412#issuecomment-4252866519
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505535#issuecomment-4253595842
+X-GitHub-Login: KucharczykL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huge thank you to @Kranzes for all the suggestions that he provided offline. I adopted all of them except `ReadWritePaths`. Let me know if any hard blockers are remaining.
+Is there a general guideline regarding version pinning when packaging Electron apps?
