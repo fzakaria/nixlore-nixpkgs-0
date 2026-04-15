@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wsjtx: 2.7.0 -> 3.0.0
-Date: Wed, 15 Apr 2026 08:21:57 +0000
-Message-ID: <507145.merged.1776241317@nixpkgs.nixlore.dev>
-In-Reply-To: <507145@nixpkgs.nixlore.dev>
-References: <507145@nixpkgs.nixlore.dev>
+Subject: Re: Upstream SELinux support plan for Nix installer and runtime
+Date: Wed, 15 Apr 2026 15:08:01 +0000
+Message-ID: <507501.c4253206966@nixpkgs.nixlore.dev>
+In-Reply-To: <507501@nixpkgs.nixlore.dev>
+References: <507501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507145
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507501#issuecomment-4253206966
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b847fec358b4de3f51d93999434f53da91a92c6a.
+I would never do that.
