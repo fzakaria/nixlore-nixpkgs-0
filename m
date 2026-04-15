@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glances-api: 0.9.1 -> 0.10.0
-Date: Wed, 15 Apr 2026 01:13:57 +0000
-Message-ID: <510136.c4248449575@nixpkgs.nixlore.dev>
-In-Reply-To: <510136@nixpkgs.nixlore.dev>
-References: <510136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltachat2: 0.9.0 -> 0.10.0
+Date: Wed, 15 Apr 2026 01:14:35 +0000
+Message-ID: <510102.c4248451811@nixpkgs.nixlore.dev>
+In-Reply-To: <510102@nixpkgs.nixlore.dev>
+References: <510102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510136#issuecomment-4248449575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510102#issuecomment-4248451811
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 510136`
-Commit: `f3464719badbf14d53f8572b90d7cd4b11f84afe`
+Command: `nixpkgs-review pr 510102`
+Commit: `2134dd24de15ea29450a850a5e34c4645b98a918`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.glances-api
-- python313Packages.glances-api.dist
-- python314Packages.glances-api
-- python314Packages.glances-api.dist
-- tests.home-assistant-components.glances
+- arcanechat-tui
+- arcanechat-tui.dist
+- python313Packages.deltachat2
+- python313Packages.deltachat2.dist
+- python314Packages.deltachat2
+- python314Packages.deltachat2.dist
