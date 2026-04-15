@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.4.1 -> 2026.4.9
-Date: Wed, 15 Apr 2026 01:39:40 +0000
-Message-ID: <510144.merged.1776217180@nixpkgs.nixlore.dev>
-In-Reply-To: <510144@nixpkgs.nixlore.dev>
-References: <510144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 2026-02-05 -> 2026-04-01
+Date: Wed, 15 Apr 2026 01:41:35 +0000
+Message-ID: <510135.r4110258257@nixpkgs.nixlore.dev>
+In-Reply-To: <510135@nixpkgs.nixlore.dev>
+References: <510135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510144
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510135#pullrequestreview-4110258257
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 168c6371165191cbd5cd4165422b6ed7472c96a9.
+Please change commit message and PR title to `qq: 2026-02-05 -> 2026-04-01`.
