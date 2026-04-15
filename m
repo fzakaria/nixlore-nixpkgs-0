@@ -1,31 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Wed, 15 Apr 2026 18:30:48 +0000
-Message-ID: <510296.rc3088590474@nixpkgs.nixlore.dev>
-In-Reply-To: <510296.rc3088556220@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev> <510296.rc3088556220@nixpkgs.nixlore.dev>
+Subject: nixos/services/monitoring/prometheus/exporters/node: use socket activation
+Date: Wed, 15 Apr 2026 18:36:30 +0000
+Message-ID: <510379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#discussion_r3088590474
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510379
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-> @@ -1,58 +1,40 @@
-> [...]
-> +    longDescription = "Drop-in replacement for golint. Revive provides a framework for development of custom rules, and lets you define a strict preset for enhancing your development & code review processes";
->      homepage = "https://revive.run";
-> +    downloadPage = "https://github.com/mgechev/revive";
->      license = lib.licenses.mit;
-> -    maintainers = [ ];
-> +    maintainers = with lib.maintainers; [ andrewfield ];
-> +    mainProgram = "revive";
-> +    platforms = lib.platforms.linux;
+Since https://github.com/prometheus/node_exporter/pull/2393, node-exporter can be socket-activated, by running it with the `--web.systemd-socket` option.
 
-The attribute `meta.platforms` is set to the default go platforms by `buildGoModule`. Since the package [built fine](https://hydra.nixos.org/job/nixpkgs/unstable/revive.aarch64-darwin) before on `darwin` it 
-probbaly shouldn't be removed.
+We should always run it like that, and move our `listenAddress` and `port` options to a `.socket` file instead.
 
+As a followup, we can then allow specifying other listening options, as using `.socket` makes listening on unix domain sockets trivially possible too.
 
-https://github.com/NixOS/nixpkgs/blob/3da2922a907d285ff3d82bc7654f0ae483ad1b0f/pkgs/build-support/go/module.nix#L406-L410
+The machinery we use to expose all exporter modules might need some tweaking, it seems right now we only set `serviceOpts` there, and I don't know if there's a way to also describe a .socket alongside.
+
+cc @benley @fpletz @globin @Frostman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510379
