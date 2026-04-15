@@ -1,41 +1,28 @@
-From: "descention" <descention@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/llama-cpp: add multi-instance support
-Date: Tue, 14 Apr 2026 13:06:18 +0000
-Message-ID: <488117.c4244103018@nixpkgs.nixlore.dev>
-In-Reply-To: <488117@nixpkgs.nixlore.dev>
-References: <488117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shot-scraper: 1.9 -> 1.9.1
+Date: Wed, 15 Apr 2026 00:28:56 +0000
+Message-ID: <488089.c4248260380@nixpkgs.nixlore.dev>
+In-Reply-To: <488089@nixpkgs.nixlore.dev>
+References: <488089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117#issuecomment-4244103018
-X-GitHub-Login: descention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488089#issuecomment-4248260380
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AMD MI50 `gfx906` alongside a Radeon PRO W7500 `gfx1102`
+## `nixpkgs-review` result
 
-This is handed by a list of targets for `rocmGpuTargets` as `[ "gfx906" "gfx1102" ]`. This should reduce the space/time taken by separate rocm builds.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> rocmGpuTargets or cudaSupport
+Command: `nixpkgs-review pr 488089`
+Commit: `6b2ce71060df376d599347d49605d53b5768bed0`
 
-Is it not possible to build a single derivation with both? `{ cudaSupport = true; rocmSupport = true; }`.
+---
+### `x86_64-linux`
 
-I think for your example of
-```
-#     rocm = { enable = true; port = 8090; package = pkgs.llama-cpp-rocm; rocmGpuTargets = [ "gfx906" ]; ... };
-#     cuda = { enable = true; port = 8091; package = pkgs.llama-cpp.override { cudaSupport = true; };   ... };
-```
-You could use the same build via
-```
-let
-  multi-arch = pkgs.llama-cpp.override {
-     cudaSupport = true;
-     rocmSupport = true;
-     rocmGpuTargets = [ "gfx906" "gfx1102" ];
-  };
-in
-#     rocm-906 = { enable = true; port = 8090; package = multi-arch; ... };
-#     rocm-1102 = { enable = true; port = 8091; package = multi-arch; ... };
-#     cuda = { enable = true; port = 8092; package = multi-arch; ... };
-```
-but at that point, you could use the modelsPreset and device property to share one port for all the gpus.
+  :white_check_mark: 2 packages built:
+
+- shot-scraper
+- shot-scraper.dist
