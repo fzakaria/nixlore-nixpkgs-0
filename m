@@ -1,51 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nicolas-guichard" <nicolas-guichard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-04-15
-Date: Wed, 15 Apr 2026 22:01:29 +0000
-Message-ID: <510357.rc3089632238@nixpkgs.nixlore.dev>
-In-Reply-To: <510357.patch.e6c4cf710334@nixpkgs.nixlore.dev>
-References: <510357@nixpkgs.nixlore.dev> <510357.patch.e6c4cf710334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livegrep: init at 0-unstable-2026-01-06
+Date: Wed, 15 Apr 2026 22:04:33 +0000
+Message-ID: <510423.c4255920964@nixpkgs.nixlore.dev>
+In-Reply-To: <510423@nixpkgs.nixlore.dev>
+References: <510423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510357#discussion_r3089632238
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510423#issuecomment-4255920964
+X-GitHub-Login: nicolas-guichard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -1701,12 +1701,12 @@ final: prev: {
-> [...]
-> +    version = "0-unstable-2026-04-09";
->      src = fetchFromGitHub {
->        owner = "erooke";
->        repo = "blink-cmp-latex";
-> -      rev = "3a958361e275bb5996e8393e7b2595b2f40c15ca";
-> -      hash = "sha256-uL3yKHIE2VgQUYZIKl4PFOrccluywSI3ofhZaiUN5rg=";
-> +      rev = "4f2910b98dabed17a1667ab806354faa8763098e";
-> +      hash = "sha256-MlYg90l1UXNguQpCyfRVSi0hof+/jKAdoX/UnN/ZGwg=";
-
-getting a neovim require check failure on this plugin.
-
+If I set `__structuredAttrs = true;` as suggested by nixpkgs-vet, then the Bazel build fails with:
 ```
-E5108: Lua: ...latex-0-unstable-2026-04-09/lua/blink-cmp-latex/init.lua:1: module 'blink.cmp.lib.async' not found:
-┃        > 	no field package.preload['blink.cmp.lib.async']
-┃        > 	no file './blink/cmp/lib/async.lua'
-┃        > 	no file '/nix/store/qizgipggv1s7j0v7y7qrxk2llx0chn2j-luajit-2.1.1741730670/share/luajit-2.1/blink/cmp/lib/async.lua'
-┃        > 	no file '/usr/local/share/lua/5.1/blink/cmp/lib/async.lua'
-┃        > 	no file '/usr/local/share/lua/5.1/blink/cmp/lib/async/init.lua'
-┃        > 	no file '/nix/store/qizgipggv1s7j0v7y7qrxk2llx0chn2j-luajit-2.1.1741730670/share/lua/5.1/blink/cmp/lib/async.lua'
-┃        > 	no file '/nix/store/qizgipggv1s7j0v7y7qrxk2llx0chn2j-luajit-2.1.1741730670/share/lua/5.1/blink/cmp/lib/async/init.lua'
-┃        > 	no file './blink/cmp/lib/async.so'
-┃        > 	no file '/usr/local/lib/lua/5.1/blink/cmp/lib/async.so'
-┃        > 	no file '/nix/store/qizgipggv1s7j0v7y7qrxk2llx0chn2j-luajit-2.1.1741730670/lib/lua/5.1/blink/cmp/lib/async.so'
-┃        > 	no file '/usr/local/lib/lua/5.1/loadall.so'
-┃        > 	no file './blink.so'
-┃        > 	no file '/usr/local/lib/lua/5.1/blink.so'
-┃        > 	no file '/nix/store/qizgipggv1s7j0v7y7qrxk2llx0chn2j-luajit-2.1.1741730670/lib/lua/5.1/blink.so'
-┃        > 	no file '/usr/local/lib/lua/5.1/loadall.so'
-┃        > stack traceback:
-┃        > 	[C]: in function
-┃        For full logs, run:
-┃          nix log /nix/store/gfng2xpx7xwhvscj7n8i1bi351dfpn3z-vimplugin-blink-cmp-latex-0-unstable-2026-04-09.drv
-
+structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/wrpqmchf2ccyc78gin6znncyw2nkzw67-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/jllqpwpxnvynjkj8mbnam7wcrr6bxs20-livegrep-Use-patched-rules_js-and-nodejs-from-nixpkgs.patch
+patching file MODULE.bazel
+patching file nixpkgs-toolchains/BUILD.bazel
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Extracting Bazel installation...
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+Computing main repo mapping: 
+ERROR: Error computing the main repository mapping: Invalid registry URL: -c: Registry URL has no scheme -- supported schemes are: http://, https:// and file://: -c
 ```
+
+Note that `-c` comes from `bazelFlags` which is passed to the `bazel build` command line.
