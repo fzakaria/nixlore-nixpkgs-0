@@ -1,19 +1,42 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: pin electron to 39; add prince213 as maintainer
+Subject: [PATCH 1/1] jikken: 0.8.2 -> 0.8.4
 Date: Wed, 15 Apr 2026 05:53:38 +0000
-Message-ID: <510075.c4249598337@nixpkgs.nixlore.dev>
-In-Reply-To: <510075@nixpkgs.nixlore.dev>
-References: <510075@nixpkgs.nixlore.dev>
+Message-ID: <510183.patch.0ef47c143f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <510183@nixpkgs.nixlore.dev>
+References: <510183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510075#issuecomment-4249598337
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510183/commits/0ef47c143f3f2c3c4d56e3bc9c0a262931d1531f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for my feedback as a maintainer, see https://github.com/NixOS/nixpkgs/pull/505535#pullrequestreview-4043922343.
+---
+ pkgs/by-name/ji/jikken/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-i don't have a strong preference towards which option is better, i'd default to conforming to the obsidian version upstream expects as done here because it is simpler.
-
-i can't put much more time into this issue for now due to personal reasons, so i'll leave it up to you/others to decide which pr to merge and which to close.
+diff --git a/pkgs/by-name/ji/jikken/package.nix b/pkgs/by-name/ji/jikken/package.nix
+index 3ccbb8755464..c7f6aa25357d 100644
+--- a/pkgs/by-name/ji/jikken/package.nix
++++ b/pkgs/by-name/ji/jikken/package.nix
+@@ -10,16 +10,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jikken";
+-  version = "0.8.2";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jikkenio";
+     repo = "jikken";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-8A9b9Ms/unv+qQRd5jiTV/6SJa6ZYLsE0fK97ohacPI=";
++    hash = "sha256-j9Rmo9szQtTZU2O6YRhkjMr5pV8tflUdr5hgXqYQxjc=";
+   };
+ 
+-  cargoHash = "sha256-nwFTKol5phXFuDzAcnPoFq8UrrqMDE6NuitpXE5qJwU=";
++  cargoHash = "sha256-V7Qy+0l3UvW5bM2OV3haGVg3KWDaEiEMvg4wvpwwuk4=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
