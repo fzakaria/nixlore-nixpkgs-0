@@ -1,19 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Wed, 15 Apr 2026 15:57:47 +0000
-Message-ID: <509970.r4115012533@nixpkgs.nixlore.dev>
-In-Reply-To: <509970@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b4: 0.15.1 -> 0.15.2
+Date: Wed, 15 Apr 2026 16:00:15 +0000
+Message-ID: <509897.merged.1776268815@nixpkgs.nixlore.dev>
+In-Reply-To: <509897@nixpkgs.nixlore.dev>
+References: <509897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#pullrequestreview-4115012533
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509897
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I see no issues with this however @MattSturgeon might have some changes, so I would like to hear from them before merging if there is anything that is blocking this from merging.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into master as 6b3fb3b76b5c78cc108553d18bc949c7fad671c8.
