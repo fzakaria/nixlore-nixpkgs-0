@@ -1,60 +1,85 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] llama-cpp-turboquant-amesianx: init at 1.6.0
-Date: Wed, 15 Apr 2026 12:35:38 +0000
-Message-ID: <510288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] llama-cpp-turboquant-amesianx: init at 1.6.0
+Date: Wed, 15 Apr 2026 12:35:39 +0000
+Message-ID: <510288.patch.22e658c83da2@nixpkgs.nixlore.dev>
+In-Reply-To: <510288@nixpkgs.nixlore.dev>
+References: <510288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510288/commits/22e658c83da2983d81631262ec075b3e590c5041
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- llama-cpp-turboquant-amesianx: init at 1.6.0
-- maintainers: add superherointj
-
-On CI:
-  - `__structuredAttrs = true` is causing the npm lock file validation to fail.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-CC Llama-cpp maintainers: @booxter @dit7ya @philiptaron @xddxdd @yuannan
-
-# Pending
-
-- Waiting PR to reach master:
-  - https://github.com/NixOS/nixpkgs/pull/487974
-  - https://nixpk.gs/pr-tracker.html?pr=487974
-
+https://github.com/AmesianX/TurboQuant/releases/tag/v1.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510288
-base-commit: 9502c8fcae3f0e1a1e9e5aa36da605eed7800ecf
+ .../llama-cpp-turboquant-amesianx/package.nix | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/ll/llama-cpp-turboquant-amesianx/package.nix
+
+diff --git a/pkgs/by-name/ll/llama-cpp-turboquant-amesianx/package.nix b/pkgs/by-name/ll/llama-cpp-turboquant-amesianx/package.nix
+new file mode 100644
+index 000000000000..a838351e50b8
+--- /dev/null
++++ b/pkgs/by-name/ll/llama-cpp-turboquant-amesianx/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  fetchFromGitHub,
++  llama-cpp,
++  nix-update-script,
++}:
++
++llama-cpp.overrideAttrs (oa: {
++  pname = "llama-cpp-turboquant";
++
++  src = fetchFromGitHub {
++    owner = "AmesianX";
++    repo = "TurboQuant";
++    rev = "v1.6.0";
++    hash = "sha256-K/07z6xePGV2AJD38AHy2XDIeS1hEeng4hrR/nP5UQQ=";
++    leaveDotGit = true;
++    postFetch = ''
++      git -C "$out" rev-parse --short HEAD > $out/COMMIT
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  npmDepsHash = "sha256-RAFtsbBGBjteCt5yXhrmHL39rIDJMCFBETgzId2eRRk=";
++
++  strictDeps = true;
++
++  __structuredAttrs = false;
++
++  cmakeFlags = oa.cmakeFlags ++ [
++    # Disables automatic use of ccache or sccache — compiler caching tools that speed up rebuilds by caching compilation results
++    (lib.cmakeBool "GGML_CCACHE" false)
++
++    # Disables Microsoft's DirectML backend for GGML — a hardware-accelerated compute API on Windows
++    (lib.cmakeBool "GGML_DML" false)
++
++    # F16C provides a fast hardware instruction for converting between: float (32b) ↔ half (16b) FP
++    (lib.cmakeBool "GGML_F16C" true)
++
++    # FMA (Fused Multiply-Add) CPU instruction set combines a multiplication and addition into a single CPU instruction: a = a*b + c
++    (lib.cmakeBool "GGML_FMA" true)
++  ];
++
++  passthru.updateScript = nix-update-script {
++    attrPath = "llama-cpp-turboquant-amesianx";
++    extraArgs = [
++      "--version-regex"
++      "v(.*)"
++    ];
++  };
++
++  meta = {
++    description = "LLaMA-CPP with TurboQuant KV cache compression";
++    homepage = "https://github.com/AmesianX/TurboQuant";
++    license = lib.licenses.mit;
++    mainProgram = "llama";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
