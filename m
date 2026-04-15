@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.68.1 -> 0.68.3
-Date: Wed, 15 Apr 2026 07:25:22 +0000
-Message-ID: <509845.merged.1776237922@nixpkgs.nixlore.dev>
-In-Reply-To: <509845@nixpkgs.nixlore.dev>
-References: <509845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: 0.20.0 -> 0.21.0
+Date: Wed, 15 Apr 2026 07:30:59 +0000
+Message-ID: <510055.r4111620119@nixpkgs.nixlore.dev>
+In-Reply-To: <510055@nixpkgs.nixlore.dev>
+References: <510055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509845
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510055#pullrequestreview-4111620119
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd9c31fb9390336e3c10cd776aec0be2c59f43ce.
+Approved.
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
