@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] php85: 8.5.4 -> 8.5.5
-Date: Wed, 15 Apr 2026 15:45:47 +0000
-Message-ID: <510331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php85: 8.5.4 -> 8.5.5
+Date: Wed, 15 Apr 2026 15:45:48 +0000
+Message-ID: <510331.patch.2ea821d49191@nixpkgs.nixlore.dev>
+In-Reply-To: <510331@nixpkgs.nixlore.dev>
+References: <510331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510331/commits/2ea821d4919183542c173facc91b4b0f31e86b3e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510283.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.5.5
+(cherry picked from commit de70fcaba288a65d360fbbf7b2c089d7d7353434)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510331
-base-commit: ad5b383f736704e4a20029fcb856fc9f63cf1c9d
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 6bb134ee1c9c..2f33ad4c168d 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -81,7 +81,7 @@ in
+     hash = "sha256-ziXSYQpflSKsj1P7t7goC1wCGZHpvZE3BoycYp2f+1Y=";
+   };
+   php85 = mkPhp {
+-    version = "8.5.4";
+-    hash = "sha256-KskpopprfvS4rOyYGkF7kb339Uj1l99mXMVqueqV/HU=";
++    version = "8.5.5";
++    hash = "sha256-7iYr7/YcQxll0flxkoVLNiCK3qw4mDw0mLs1AK6HKDw=";
+   };
+ }
