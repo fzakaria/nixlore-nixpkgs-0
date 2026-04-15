@@ -1,46 +1,56 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azahar: 2125.0.1 -> 2125.1
-Date: Wed, 15 Apr 2026 15:25:20 +0000
-Message-ID: <510324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azahar: 2125.0.1 -> 2125.1
+Date: Wed, 15 Apr 2026 15:25:21 +0000
+Message-ID: <510324.patch.9fd13f18a0e7@nixpkgs.nixlore.dev>
+In-Reply-To: <510324@nixpkgs.nixlore.dev>
+References: <510324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510324/commits/9fd13f18a0e7ff4b61bc882d1f996e105c3b937e
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510324
-base-commit: b2ddf51ccaf42746bf169176dc50f697e2ebbed8
+ pkgs/by-name/az/azahar/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+index cfb78f9d8cbe..7fb9055926b8 100644
+--- a/pkgs/by-name/az/azahar/package.nix
++++ b/pkgs/by-name/az/azahar/package.nix
+@@ -61,7 +61,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "azahar";
+-  version = "2125.0.1";
++  version = "2125.1";
+ 
+   src = fetchFromGitHub {
+     owner = "azahar-emu";
+@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+       echo "${finalAttrs.version}" > "$out/GIT-TAG"
+       git -C "$out" rev-parse HEAD > "$out/GIT-COMMIT"
+     '';
+-    hash = "sha256-KzM2FWJPxZtkpwvK4DSdfNuxE8yy1OVaioVegQbBSWk=";
++    hash = "sha256-F5v52axQ4+vH6ZqEEuuMtV5PVahWmnS3PixZHqywhtM=";
+   };
+ 
+   strictDeps = true;
+@@ -138,14 +138,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (darwinMinVersionHook "13.4")
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "cmake-Add-option-to-use-system-oaknut.patch";
+-      url = "https://github.com/azahar-emu/azahar/commit/6201256e15ee4d4fc053933545abf50fc46be178.patch";
+-      hash = "sha256-03eIubAJ65W9clI9iaLcLNAAMbkX4E507nYNV8DVwZc=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # We already know the submodules are present
+     substituteInPlace CMakeLists.txt \
