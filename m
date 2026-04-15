@@ -1,23 +1,22 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
-Date: Wed, 15 Apr 2026 15:52:23 +0000
-Message-ID: <510065.rc3087723118@nixpkgs.nixlore.dev>
-In-Reply-To: <510065@nixpkgs.nixlore.dev>
-References: <510065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: add C-SKY (csky) cross-compilation support
+Date: Wed, 15 Apr 2026 15:53:33 +0000
+Message-ID: <510104.rc3087729843@nixpkgs.nixlore.dev>
+In-Reply-To: <510104.patch.678b35583df6@nixpkgs.nixlore.dev>
+References: <510104@nixpkgs.nixlore.dev> <510104.patch.678b35583df6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065#discussion_r3087723118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510104#discussion_r3087729843
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-> @@ -103,7 +103,17 @@ lib.pipe drv
->                  # strip runs over libgcc_s.so and remove debug references to headers:
->                  #   https://github.com/NixOS/nixpkgs/issues/316114
->                  + lib.optionalString enableLibGccOutput (
-> +                  # SH installs libgcc into a multilib subdirectory (e.g. lib/!m4/)
-> +                  # even with --disable-multilib; move files to the expected location.
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -1000,6 +1009,7 @@ rec {
+>                gnuabi64 = abis.muslabi64;
+>                gnuabielfv2 = abis.musl;
+>                gnuabielfv1 = abis.musl;
+> +              gnuabiv2 = abis.musl;
 
-Is this a bug that should be reported upstream?
+This is different from gnuabielfv2?
