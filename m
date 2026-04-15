@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Wed, 15 Apr 2026 16:40:14 +0000
-Message-ID: <509970.rc3087988729@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 16:43:00 +0000
+Message-ID: <509970.rc3088002652@nixpkgs.nixlore.dev>
 In-Reply-To: <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
 References: <509970@nixpkgs.nixlore.dev> <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3087988729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3088002652
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
 > @@ -511,6 +511,31 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
 > [...]
-> +`__structuredAttrs` is a complete replacement for the way attributes are handled currently, and is the preferred default.
 > +
-> +All new top level packages must enable `__structuredAttrs`.
+> +{file}`.attrs.json` contains the (other) derivation attributes serialised into JSON format.
 > +
-> +When set to true, other advanced attributes such as {option}`allowedReferences`, {option}`allowedRequisites`, {option}`disallowedReferences` and {option}`disallowedRequisites`, {option}`maxSize`, and {option}`maxClosureSize` will have no effect.
-> +:::
+> +{file}`.attrs.sh` contains all parameters that are at most one level deep, with Nix lists being converted to Bash arrays and Nix attribute sets to Bash associative arrays.
 > +
-> +See the nix language documentation for examples and more information:
+> +This means that attributes intended as environment variables needed for the build process *must* be added to the {option}`env` attribute.
+> +
+> +::: {.warning}
 
-Very nit-picky,[^1] but only one of these links is "nix language", the other two are more general "nix" docs.
+Nit: `warning` feels slightly off to me. We are informing, not warning; at least in my interpretation.
 
-"nix language" does a good enough job of distinguishing from nixpkgs, so it's fine as is.
+Looking at https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#admonitions we can choose from:
+- `caution`
+- `important`
+- `note`
+- `tip`
+- `warning`
+- `example`
 
-Alternatives could be "upstream nix documentation", "nix documentation"?
-
-
-```suggestion
-See the upstream nix documentation for more detail:
-```
-
-[^1]: Feel free to disregard
+Here, I wonder if `important` is best?
