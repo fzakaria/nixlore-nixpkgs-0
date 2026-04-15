@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-native: 0.13.5 -> 0.13.6
+Subject: [PATCH 1/1] python3Packages.pypdf: 6.9.2 -> 6.10.0
 Date: Wed, 15 Apr 2026 20:35:27 +0000
-Message-ID: <510406.patch.ade0b9da7379@nixpkgs.nixlore.dev>
-In-Reply-To: <510406@nixpkgs.nixlore.dev>
-References: <510406@nixpkgs.nixlore.dev>
+Message-ID: <510407.patch.e1f12b2a7c28@nixpkgs.nixlore.dev>
+In-Reply-To: <510407@nixpkgs.nixlore.dev>
+References: <510407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510406/commits/ade0b9da7379d8149721c0c7609d74ce3ed316c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510407/commits/e1f12b2a7c28b99c64c2c616fb2761d12e367dd6
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit c53e99ffe9b6cb4dc4629b730bd98b253d4c0cdb)
 ---
- pkgs/by-name/se/sentry-native/package.nix | 4 ++--
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sentry-native/package.nix b/pkgs/by-name/se/sentry-native/package.nix
-index 377248dbbdaa..369c685d668f 100644
---- a/pkgs/by-name/se/sentry-native/package.nix
-+++ b/pkgs/by-name/se/sentry-native/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index a3130be60710..98ed96df1293 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -27,7 +27,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sentry-native";
--  version = "0.13.5";
-+  version = "0.13.6";
+ buildPythonPackage rec {
+   pname = "pypdf";
+-  version = "6.9.2";
++  version = "6.10.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     tag = finalAttrs.version;
--    hash = "sha256-EXuSc1xpRwECrOHWLs2hT4VoRmF6x+lDCeu4J0ma5uQ=";
-+    hash = "sha256-4ZHA/sUHAhYwduLPbFQ3Ju8Pjdz14oiIcSvpFMrbkgE=";
+   disabled = pythonOlder "3.8";
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     tag = version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-1oiwQf9N6et/o81CyCAFX9UWG2sXC3a50++cGfvXdE4=";
++    hash = "sha256-eAbA6vIRJ/wX5r/X218UG2yEqtGTuDAKFpLB702HvM0=";
    };
  
-   nativeBuildInputs = [
+   outputs = [
