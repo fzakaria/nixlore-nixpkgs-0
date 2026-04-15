@@ -1,15 +1,15 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrc: 2.3h -> 2.7
-Date: Wed, 15 Apr 2026 19:17:53 +0000
-Message-ID: <503027.closed.1776280673@nixpkgs.nixlore.dev>
-In-Reply-To: <503027@nixpkgs.nixlore.dev>
-References: <503027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 16.32.0 -> 18.7.0
+Date: Wed, 15 Apr 2026 21:35:57 +0000
+Message-ID: <502838.c4255692542@nixpkgs.nixlore.dev>
+In-Reply-To: <502838@nixpkgs.nixlore.dev>
+References: <502838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503027
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502838#issuecomment-4255692542
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Neat!
