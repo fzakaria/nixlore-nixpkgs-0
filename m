@@ -1,37 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peergos: 1.22.0 -> 1.23.0
-Date: Wed, 15 Apr 2026 06:47:37 +0000
-Message-ID: <510200.patch.9649cf66e486@nixpkgs.nixlore.dev>
-In-Reply-To: <510200@nixpkgs.nixlore.dev>
-References: <510200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Zarf_has_a_Path_Traversal_via_Malicious_Package_Metadata.Name_?= =?utf-8?q?=E2=80=94_Arbitrary_File_Write?=
+Date: Wed, 15 Apr 2026 06:50:14 +0000
+Message-ID: <510201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510200/commits/9649cf66e486b5113d5b5a7519bd97f84f4b4fcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510201
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peergos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-40090](https://nvd.nist.gov/vuln/detail/CVE-2026-40090)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1116)
+- affected package maintainers: cc @ragingpastry
 
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index 850192c2131b..5b9f1902e394 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -41,12 +41,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "peergos";
--  version = "1.22.0";
-+  version = "1.23.0";
-   src = fetchFromGitHub {
-     owner = "Peergos";
-     repo = "web-ui";
-     rev = "v${version}";
--    hash = "sha256-0/kLWX3IbVH5FnffIER/VK2PJpJXOyBECc1upvEcWHI=";
-+    hash = "sha256-vW54DYSXUug3iuCtOss8r4dn6mQA3PRpQQT2wOpTFOE=";
-     fetchSubmodules = true;
-   };
- 
+## Description
+
+Zarf is an Airgap Native Packager Manager for Kubernetes. Versions 0.23.0 through 0.74.1 contain an arbitrary file write vulnerability in the zarf package inspect sbom and zarf package inspect documentation subcommands. These subcommands output file paths are constructed by joining a user-controlled output directory with the package's Metadata.Name field read directly from the untrusted package's zarf.yaml manifest. Although Metadata.Name is validated against a regex on package creation, an attacker can unarchive a package to modify the Metadata.Name field to contain path traversal sequences such as ../../etc/cron.d/malicious or absolute paths like /home/user/.ssh/authorized_keys, along with the corresponding files inside SBOMS.tar. This allows writing attacker-controlled content to arbitrary filesystem locations within the permissions of the user running the inspect command. This issue has been fixed in version 0.74.2.
+
+## References
+
+- [https://github.com/zarf-dev/zarf/security/advisories/GHSA-pj97-4p9w-gx3q](https://github.com/zarf-dev/zarf/security/advisories/GHSA-pj97-4p9w-gx3q) (`x_refsource_CONFIRM`)
+- [https://github.com/zarf-dev/zarf/pull/4793](https://github.com/zarf-dev/zarf/pull/4793) (`x_refsource_MISC`)
+
+**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
+
+Affected packages
+- `zarf` (0.64.0@nixos-25.11, 0.73.1@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510201
