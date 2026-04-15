@@ -1,19 +1,24 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bleur: init at 0.0.6
-Date: Wed, 15 Apr 2026 15:30:55 +0000
-Message-ID: <510217.r4114837701@nixpkgs.nixlore.dev>
-In-Reply-To: <510217@nixpkgs.nixlore.dev>
-References: <510217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] buildbox: 1.3.54 -> 1.4.3
+Date: Wed, 15 Apr 2026 15:31:41 +0000
+Message-ID: <510327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510217#pullrequestreview-4114837701
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #500770.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510327
+base-commit: 962d32b28fb238474d97a6ca69c9fe5af56fb7bd
