@@ -1,30 +1,48 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xorg-server: 21.1.21 -> 21.1.22
-Date: Wed, 15 Apr 2026 11:47:33 +0000
-Message-ID: <510184.rc3086188341@nixpkgs.nixlore.dev>
-In-Reply-To: <510184.patch.c652ef26f955@nixpkgs.nixlore.dev>
-References: <510184@nixpkgs.nixlore.dev> <510184.patch.c652ef26f955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.mellow-nvim: init at 0-unstable-2026-03-30
+Date: Wed, 15 Apr 2026 11:50:11 +0000
+Message-ID: <510272.c4251727692@nixpkgs.nixlore.dev>
+In-Reply-To: <510272@nixpkgs.nixlore.dev>
+References: <510272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510184#discussion_r3086188341
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510272#issuecomment-4251727692
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-> @@ -57,7 +57,7 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "xorg-server";
-> -  version = "21.1.21";
-> +  version = "21.1.22";
+## `nixpkgs-review` result
 
-```suggestion
-  # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
-  # necessary, these can be moved out of lockstep in order to merge updates
-  # quickly.
-  version = "21.1.22";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It might be useful to folks in the future to leave a comment that looks something like this? Unsure, I'll leave it up to you. I don't know how often and serious xorg-server updates tend to be—they seem fairly uncommon.
+Command: `nixpkgs-review pr 510272 --package vimPlugins.mellow-nvim`
+Commit: `35fd5539532c44dcc4be6fda1f5e489c1cd81bc9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.mellow-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.mellow-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.mellow-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.mellow-nvim
