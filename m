@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] darwin.ICU: avoid conflicts with the system libicucore
-Date: Wed, 15 Apr 2026 02:30:39 +0000
-Message-ID: <509982.merged.1776220239@nixpkgs.nixlore.dev>
-In-Reply-To: <509982@nixpkgs.nixlore.dev>
-References: <509982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devShell interface
+Date: Wed, 15 Apr 2026 02:35:43 +0000
+Message-ID: <509697.c4248725757@nixpkgs.nixlore.dev>
+In-Reply-To: <509697@nixpkgs.nixlore.dev>
+References: <509697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509982
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#issuecomment-4248725757
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 62c4330540a683df24e55f0b0412568bb48bc41f.
+POC of porting `get-env.sh` to nixpkgs works, next step is to port the `makeRcScript` logic so that the `devShell` target is nix-runnable
