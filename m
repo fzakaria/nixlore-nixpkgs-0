@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
-Date: Wed, 15 Apr 2026 14:13:24 +0000
-Message-ID: <509068.rc3087113705@nixpkgs.nixlore.dev>
-In-Reply-To: <509068.patch.25433dd55cb5@nixpkgs.nixlore.dev>
-References: <509068@nixpkgs.nixlore.dev> <509068.patch.25433dd55cb5@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 14:20:55 +0000
+Message-ID: <509068.rc3087162897@nixpkgs.nixlore.dev>
+In-Reply-To: <509068.rc3087113705@nixpkgs.nixlore.dev>
+References: <509068@nixpkgs.nixlore.dev> <509068.rc3087113705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#discussion_r3087113705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#discussion_r3087162897
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-```suggestion
-  postPatch = ''
-```
-otherwise linux users might forget to update that in the future
+In that case shouldn't the guard also be removed from line 79?
