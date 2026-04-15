@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] littlesnitch: init at 1.0.0.1
-Date: Wed, 15 Apr 2026 18:36:08 +0000
-Message-ID: <508136.c4254531540@nixpkgs.nixlore.dev>
-In-Reply-To: <508136@nixpkgs.nixlore.dev>
-References: <508136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interstellar: 0.11.1 -> 0.11.2
+Date: Wed, 15 Apr 2026 19:19:58 +0000
+Message-ID: <508181.rc3088835197@nixpkgs.nixlore.dev>
+In-Reply-To: <508181.rc3086374126@nixpkgs.nixlore.dev>
+References: <508181@nixpkgs.nixlore.dev> <508181.rc3086374126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508136#issuecomment-4254531540
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508181#discussion_r3088835197
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's usually done for nonfree software with the exact same issues we have here. You can even automate updates like so: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+archive.org%2Fsave&type=code
+> diff --git a/pkgs/by-name/in/interstellar/package.nix b/pkgs/by-name/in/interstellar/package.nix
+> @@ -13,25 +14,40 @@
+> [...]
+> -flutter338.buildFlutterApplication {
+> -  inherit pname version src;
+>  
+>    pubspecLock = lib.importJSON ./pubspec.lock.json;
+>  
+>    gitHashes = lib.importJSON ./git-hashes.json;
+>  
+> +  patches = [ ./emoji_builder.patch ];
+
+There is no problem with the upstream code.
