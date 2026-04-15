@@ -1,45 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttop: 1.5.7 -> 1.6.1
-Date: Wed, 15 Apr 2026 17:11:28 +0000
-Message-ID: <510174.c4254011990@nixpkgs.nixlore.dev>
-In-Reply-To: <510174@nixpkgs.nixlore.dev>
-References: <510174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-04-15
+Date: Wed, 15 Apr 2026 17:12:16 +0000
+Message-ID: <510357.rc3088153509@nixpkgs.nixlore.dev>
+In-Reply-To: <510357.rc3088134534@nixpkgs.nixlore.dev>
+References: <510357@nixpkgs.nixlore.dev> <510357.rc3088134534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510174#issuecomment-4254011990
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510357#discussion_r3088153509
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -227,7 +227,8 @@ def url(self, path: str) -> str:
+>      @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
+>      def has_submodules(self) -> bool:
+>          try:
+> -            req = make_request(self.url(f"blob/{self.branch}/.gitmodules"), self.token)
+> +            api_url = f"https://api.github.com/repos/{self.owner}/{self.repo}/contents/.gitmodules?ref={self.branch}"
+> +            req = make_request(api_url, self.token)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 510174`
-Commit: [`ad1ed1f50ff2ef8d7489752da7f201bcad1853d0`](https://github.com/NixOS/nixpkgs/commit/ad1ed1f50ff2ef8d7489752da7f201bcad1853d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad1ed1f50ff2ef8d7489752da7f201bcad1853d0..pull/510174/head))
-Merge: [`501bc3b5dcf74a5fea322f5ac0095f4e3ba2a3f7`](https://github.com/NixOS/nixpkgs/commit/501bc3b5dcf74a5fea322f5ac0095f4e3ba2a3f7)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24467710384
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ttop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ttop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Change removed
