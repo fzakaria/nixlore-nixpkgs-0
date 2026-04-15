@@ -1,39 +1,29 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andcli: add passthru.updateScript
-Date: Wed, 15 Apr 2026 18:29:08 +0000
-Message-ID: <510378.patch.2907e0a3f832@nixpkgs.nixlore.dev>
-In-Reply-To: <510378@nixpkgs.nixlore.dev>
-References: <510378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo: remove runtime references to cargo-bootstrap
+Date: Wed, 15 Apr 2026 18:29:35 +0000
+Message-ID: <510169.rc3088584224@nixpkgs.nixlore.dev>
+In-Reply-To: <510169.rc3087647556@nixpkgs.nixlore.dev>
+References: <510169@nixpkgs.nixlore.dev> <510169.rc3087647556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510378/commits/2907e0a3f832af9167b70521b4b5f79731fb9475
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510169#discussion_r3088584224
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/andcli/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -120,10 +120,17 @@ in
+> [...]
+>          cargo =
+>            if (!fastCross) then
+> -            self.callPackage ./cargo.nix {
+> +            (self.callPackage ./cargo.nix {
+>                # Use boot package set to break cycle
+>                rustPlatform = bootRustPlatform;
+> -            }
+> +            }).overrideAttrs
 
-diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-index 2753d00b83f4..7dc634bb1dc4 100644
---- a/pkgs/by-name/an/andcli/package.nix
-+++ b/pkgs/by-name/an/andcli/package.nix
-@@ -4,6 +4,7 @@
-   buildGoModule,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -35,6 +36,8 @@ buildGoModule (finalAttrs: {
-   versionCheckKeepEnvironment = [ "HOME" ];
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://github.com/tjblackheart/andcli";
-     description = "2FA TUI for your shell";
+I'm unsure how to name them from within the package itself, since they're part of `rustPlatform` and it doesn't have accessors for them. I considered trying to go through `rust.packages.prebuilt` but I'm not sure if that would be a problem in the cross-compile case.
+
+I suppose I could add a `bootstrapRustPackages ? null` parameter and provide that in the `callPackage` args?
