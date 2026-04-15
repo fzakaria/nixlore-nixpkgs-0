@@ -1,13 +1,13 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: 26Q1 -> 26Q2
-Date: Wed, 15 Apr 2026 12:20:19 +0000
-Message-ID: <509411.c4251926732@nixpkgs.nixlore.dev>
-In-Reply-To: <509411@nixpkgs.nixlore.dev>
-References: <509411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: 0.30.1 -> 0.33.0
+Date: Wed, 15 Apr 2026 12:55:33 +0000
+Message-ID: <509219.c4252205408@nixpkgs.nixlore.dev>
+In-Reply-To: <509219@nixpkgs.nixlore.dev>
+References: <509219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509411#issuecomment-4251926732
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509219#issuecomment-4252205408
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,37 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 509411`
-Commit: [`5ce6fa383ad05a5f1b58f87638d9aa5129b03a75`](https://github.com/NixOS/nixpkgs/commit/5ce6fa383ad05a5f1b58f87638d9aa5129b03a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ce6fa383ad05a5f1b58f87638d9aa5129b03a75..pull/509411/head))
-Merge: [`29dcc847dd210b3f7ec1857298a3aa168e7a405a`](https://github.com/NixOS/nixpkgs/commit/29dcc847dd210b3f7ec1857298a3aa168e7a405a)
+Command: `nixpkgs-review pr 509219 -p task-keeper.tests.makefile`
+Commit: [`4f2c5e74f149b7243062ebe877d93be16ffe4b90`](https://github.com/NixOS/nixpkgs/commit/4f2c5e74f149b7243062ebe877d93be16ffe4b90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f2c5e74f149b7243062ebe877d93be16ffe4b90..pull/509219/head))
+Merge: [`2375af6ccc2eea94c212ad9041ddc884bc25503b`](https://github.com/NixOS/nixpkgs/commit/2375af6ccc2eea94c212ad9041ddc884bc25503b)
 
-Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/24453917424
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/24454935552
 
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- librelane
-- librelane.dist
-- openroad
+- task-keeper.tests.makefile
 
 ---
 ### `aarch64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- librelane
-- librelane.dist
-- openroad
+- task-keeper.tests.makefile
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- task-keeper.tests.makefile
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- openroad
+- task-keeper.tests.makefile
