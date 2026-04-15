@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: pin electron to 39; add prince213 as maintainer
-Date: Wed, 15 Apr 2026 01:39:36 +0000
-Message-ID: <510075.c4248533724@nixpkgs.nixlore.dev>
-In-Reply-To: <510075@nixpkgs.nixlore.dev>
-References: <510075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.4.1 -> 2026.4.9
+Date: Wed, 15 Apr 2026 01:39:40 +0000
+Message-ID: <510144.merged.1776217180@nixpkgs.nixlore.dev>
+In-Reply-To: <510144@nixpkgs.nixlore.dev>
+References: <510144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510075#issuecomment-4248533724
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510144
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm waiting for maintainer feedback on #505535 before merging, and yes I'd like to become a maintainer.
+Merged into master as 168c6371165191cbd5cd4165422b6ed7472c96a9.
