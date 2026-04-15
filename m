@@ -1,48 +1,29 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?An_issue_was_discovered_in_HAProxy_before_3.3.6._The_HTTP/3_?= =?utf-8?q?=E2=80=A6?=
-Date: Wed, 15 Apr 2026 06:52:03 +0000
-Message-ID: <510202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-language-server: 0.22.0 -> 0.24.0
+Date: Wed, 15 Apr 2026 06:52:07 +0000
+Message-ID: <510186.c4249903454@nixpkgs.nixlore.dev>
+In-Reply-To: <510186@nixpkgs.nixlore.dev>
+References: <510186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510202
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510186#issuecomment-4249903454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33555](https://nvd.nist.gov/vuln/detail/CVE-2026-33555)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1117)
-- affected package maintainers: cc @vifino
+@myypo wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: myypo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: myypo is a maintainer of all touched packages.
 
-An issue was discovered in HAProxy before 3.3.6. The HTTP/3 parser does not check that the received body length matches a previously announced content-length when the stream is closed via a frame with an empty payload. This can cause desynchronization issues with the backend server and could be used for request smuggling. The earliest affected version is 2.6.
-
-## References
-
-- https://github.com/haproxy/haproxy/commit/05a295441c621089ffa4318daf0dbca2dd756a84
-- https://www.mail-archive.com/haproxy@formilux.org/msg46752.html
-
-**4.0 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-
-Affected packages
-- `haproxy` (3.2.9@nixos-25.11, 3.3.6@nixos-unstable)
-
-## Additional comment
-```
-Fix for 3.2.x in 3.2.15
-
-https://git.haproxy.org/?p=haproxy-3.2.git;a=commit;h=7ab4ae974c434e62896b3c68b7b485b9dceb7a25
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510202
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
