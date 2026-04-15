@@ -1,48 +1,15 @@
-From: "sspans-sbp" <84081351+sspans-sbp@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update package.nix
-Date: Wed, 15 Apr 2026 10:51:38 +0000
-Message-ID: <510260.patch.9b5cc431d4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <510260@nixpkgs.nixlore.dev>
-References: <510260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.symbolic: 12.17.3 -> 12.18.0
+Date: Wed, 15 Apr 2026 10:52:38 +0000
+Message-ID: <510163.merged.1776250358@nixpkgs.nixlore.dev>
+In-Reply-To: <510163@nixpkgs.nixlore.dev>
+References: <510163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510260/commits/9b5cc431d4e28431b27daf7ff3d9ba138c6b68bb
-X-GitHub-Login: sspans-sbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510163
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/semantic-release/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/se/semantic-release/package.nix b/pkgs/by-name/se/semantic-release/package.nix
-index 056d3af467c5..7678985ecc58 100644
---- a/pkgs/by-name/se/semantic-release/package.nix
-+++ b/pkgs/by-name/se/semantic-release/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   lib,
-   python3,
--  setuptools,
-   stdenv,
- }:
- 
-@@ -23,12 +22,13 @@ buildNpmPackage rec {
- 
-   dontNpmBuild = true;
- 
--  nativeBuildInputs = [
--    python3
--    setuptools
--  ]
-+  nativeBuildInputs = [ python3 ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin cctools;
- 
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-   # Fixes `semantic-release --version` output
-   postPatch = ''
-     substituteInPlace package.json --replace \
+Merged into master as a823321be7137cdfaba8efb8ea2c68ec77fa7073.
