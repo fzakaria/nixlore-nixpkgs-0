@@ -1,48 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] cosmic-bg: 1.0.8 -> 1.0.10
-Date: Wed, 15 Apr 2026 14:41:13 +0000
-Message-ID: <510317.patch.f97289b411ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/30] cosmic-comp: 1.0.8 -> 1.0.10
+Date: Wed, 15 Apr 2026 14:41:14 +0000
+Message-ID: <510317.patch.a3ac98f4092c@nixpkgs.nixlore.dev>
 In-Reply-To: <510317@nixpkgs.nixlore.dev>
 References: <510317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/f97289b411eca871e0bb60120c809484669449e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/a3ac98f4092cd04f7dc72b6466f85d64398572c6
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-bg/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-comp/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-index 116d9e20b7f4..81f68f77e579 100644
---- a/pkgs/by-name/co/cosmic-bg/package.nix
-+++ b/pkgs/by-name/co/cosmic-bg/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
+index 43a4d66b4d4a..f4aa7b67143a 100644
+--- a/pkgs/by-name/co/cosmic-comp/package.nix
++++ b/pkgs/by-name/co/cosmic-comp/package.nix
+@@ -20,17 +20,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-bg";
+   pname = "cosmic-comp";
 -  version = "1.0.8";
 +  version = "1.0.10";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-bg";
+     repo = "cosmic-comp";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-epwCl68NWKgGMUrwIA7ALlOLMTLxyShqfV0ARXsZxrs=";
-+    hash = "sha256-f8XVAxxP+RdsVaVKqicZBkZiGXPCMfpP6Z4sBDeoYyo=";
+-    hash = "sha256-TGTKUF7rYZ/Koem4rPBFYHatzhhqpWe/1WmAqlY3odg=";
++    hash = "sha256-eFUvLBk+EkemDWJk7A0bd3R0fip31u2zqjmKKVim8Y0=";
    };
  
-   postPatch = ''
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
-   '';
+-  cargoHash = "sha256-MI8cJzjZd2UeWBESu8xEDYQv0Oa4PRhc4pOCN0zDNO4=";
++  cargoHash = "sha256-80xojIrLd8Foxu9Qbf/cCImP4T4I7otA1iJbr7/lEb8=";
  
--  cargoHash = "sha256-BEQQy79s9B0GLr0w2+8N5s24Ko8ikWjRxf8DmLve8kc=";
-+  cargoHash = "sha256-ahz/isgQpt48lWQM4V7Y4NwUlyX8+tW9LHNxZJe3SD4=";
+   separateDebugInfo = true;
  
-   nativeBuildInputs = [
-     just
