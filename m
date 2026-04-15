@@ -1,31 +1,27 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.3.3 -> 0.6.0
-Date: Wed, 15 Apr 2026 20:33:30 +0000
-Message-ID: <509996.r4116630225@nixpkgs.nixlore.dev>
-In-Reply-To: <509996@nixpkgs.nixlore.dev>
-References: <509996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Wed, 15 Apr 2026 20:35:13 +0000
+Message-ID: <509970.rc3089205890@nixpkgs.nixlore.dev>
+In-Reply-To: <509970.rc3089072394@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev> <509970.rc3089072394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509996#pullrequestreview-4116630225
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3089205890
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -511,6 +511,32 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
+> [...]
+>  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
+>  
+> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
+> +
+> +`__structuredAttrs` defines how derivation attributes are passed to the builder.
+> +
+> +If enabled, a shell script and a JSON representation of the derivation attributes are created.
+> +
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509996`
-Commit: `4edaa4c1b777c2c4a0bf5c592d826bf494ddeaef`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pangolin-cli
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+Sure, but doesn't this break the one-sentence-per-line convention?
