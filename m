@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budgie-desktop-with-plugins: use structuredAttrs instead of passAsFile
-Date: Wed, 15 Apr 2026 14:34:21 +0000
-Message-ID: <498265.merged.1776263661@nixpkgs.nixlore.dev>
-In-Reply-To: <498265@nixpkgs.nixlore.dev>
-References: <498265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass: use writeText instead of passAsFile
+Date: Wed, 15 Apr 2026 14:41:23 +0000
+Message-ID: <498514.merged.1776264083@nixpkgs.nixlore.dev>
+In-Reply-To: <498514@nixpkgs.nixlore.dev>
+References: <498514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498514
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250efca758b2bfa6d2796f8a6125197267e492f8.
+Merged into master as fb455eda6cc9c211ada0b8d2bd53c9aded3374f5.
