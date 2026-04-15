@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.13.0 -> 9.13.1
-Date: Wed, 15 Apr 2026 20:29:48 +0000
-Message-ID: <510016.r4116611525@nixpkgs.nixlore.dev>
-In-Reply-To: <510016@nixpkgs.nixlore.dev>
-References: <510016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] floorp: 12.12.0 -> 12.12.1
+Date: Wed, 15 Apr 2026 20:30:50 +0000
+Message-ID: <510017.r4116617038@nixpkgs.nixlore.dev>
+In-Reply-To: <510017@nixpkgs.nixlore.dev>
+References: <510017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510016#pullrequestreview-4116611525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510017#pullrequestreview-4116617038
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
