@@ -1,27 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: Hide vde switch log messages
-Date: Wed, 15 Apr 2026 16:15:37 +0000
-Message-ID: <509488.c4253659971@nixpkgs.nixlore.dev>
-In-Reply-To: <509488@nixpkgs.nixlore.dev>
-References: <509488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: 26Q1 -> 26Q2
+Date: Wed, 15 Apr 2026 16:23:00 +0000
+Message-ID: <509411.rc3087892890@nixpkgs.nixlore.dev>
+In-Reply-To: <509411.rc3087769949@nixpkgs.nixlore.dev>
+References: <509411@nixpkgs.nixlore.dev> <509411.rc3087769949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509488#issuecomment-4253659971
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509411#discussion_r3087892890
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are still getting the following messages:
+> diff --git a/pkgs/by-name/op/openroad/package.nix b/pkgs/by-name/op/openroad/package.nix
+> @@ -104,6 +96,34 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
+>  
+> +  patches = [
+> +    # Fix UB in OpenSTA dcalc tests: fake Pin* pointers dereference via
+> +    # PinIdLess comparator, crashing with GCC 15's hardened vector bounds check.
+> +    # https://github.com/The-OpenROAD-Project/OpenSTA/pull/346
+> +    (fetchpatch {
+> +      url = "https://github.com/The-OpenROAD-Project/OpenSTA/pull/346.patch";
 
-## vlan setup
-
-https://github.com/user-attachments/assets/b6233a0e-201d-487f-a2fb-be0fdfaf5a07
-
-Here, it only makes sense to see the green message.
-
-## vlan teardown
-
-https://github.com/user-attachments/assets/75ec5120-9d9d-4854-9bfb-f75e808d98e8
-
-here, it does not make sense to get the "kill vlan" message at all.
+Done.
