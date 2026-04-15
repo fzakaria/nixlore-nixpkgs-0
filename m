@@ -1,44 +1,77 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-04-15
-Date: Wed, 15 Apr 2026 22:28:18 +0000
-Message-ID: <510357.rc3089762267@nixpkgs.nixlore.dev>
-In-Reply-To: <510357.patch.e6c4cf710334@nixpkgs.nixlore.dev>
-References: <510357@nixpkgs.nixlore.dev> <510357.patch.e6c4cf710334@nixpkgs.nixlore.dev>
+Subject: qutebrowser: will not launch
+Date: Wed, 15 Apr 2026 22:29:05 +0000
+Message-ID: <510433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510357#discussion_r3089762267
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510433
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -13116,12 +13103,12 @@ final: prev: {
-> [...]
-> +    version = "0-unstable-2026-04-04";
->      src = fetchFromGitHub {
->        owner = "salkin-mada";
->        repo = "openscad.nvim";
-> -      rev = "a3533dee22bf1db5e3e0f04ba669a228364b53bf";
-> -      hash = "sha256-ysvLVXx8P3NP8E7QRCFVT4aMTnhHo3KpW/AgRP0SYBs=";
-> +      rev = "31c946cdc6895339ae523b9136a5017b0f7339aa";
-> +      hash = "sha256-xmc9/g+tCWX8H1hm2BlKQsJKOUBCMQOFb7X0aKFMVoE=";
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Describe the bug
+
+the browser will not launch (visibly, anyway.) after attempting to launch i also tried rebooting to see if thatd fix it, and was notified that "unknown" was preventing shutdown
+
+### Steps to reproduce
+
+- install qutebrowser
+- launch it
+
+### Expected behaviour
+
+it should launch like normal
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
 
 ```
-vimplugin-openscad.nvim-0-unstable> can't find file to patch at input line 5
-vimplugin-openscad.nvim-0-unstable> Perhaps you used the wrong -p or --strip option?
-vimplugin-openscad.nvim-0-unstable> The text leading up to this was:
-vimplugin-openscad.nvim-0-unstable> --------------------------
-vimplugin-openscad.nvim-0-unstable> |diff --git a/autoload/health/openscad_nvim.vim b/autoload/health/openscad_nvim.vim
-vimplugin-openscad.nvim-0-unstable> |index d6d4b4c..9853877 100644
-vimplugin-openscad.nvim-0-unstable> |--- a/autoload/health/openscad_nvim.vim
-vimplugin-openscad.nvim-0-unstable> |+++ b/autoload/health/openscad_nvim.vim
-vimplugin-openscad.nvim-0-unstable> --------------------------
-vimplugin-openscad.nvim-0-unstable> File to patch:
-vimplugin-openscad.nvim-0-unstable> Skip this patch? [y]
-vimplugin-openscad.nvim-0-unstable> Skipping patch.
-vimplugin-openscad.nvim-0-unstable> 1 out of 1 hunk ignored
-vimplugin-openscad.nvim-0-unstable> patching file lua/openscad.lua
-vimplugin-openscad.nvim-0-unstable> Hunk #1 FAILED at 126.
-vimplugin-openscad.nvim-0-unstable> 1 out of 1 hunk FAILED -- saving rejects to file lua/openscad.lua.rej
-```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.22, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
+
+### Notify maintainers
+
+@rnhmjoj @dotlambda 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510433
