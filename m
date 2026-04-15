@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asccli: 1.1.1 -> 1.2.2
-Date: Wed, 15 Apr 2026 12:36:44 +0000
-Message-ID: <510289.patch.d28bf36ecdad@nixpkgs.nixlore.dev>
-In-Reply-To: <510289@nixpkgs.nixlore.dev>
-References: <510289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.25.5 -> 0.25.8
+Date: Wed, 15 Apr 2026 12:39:11 +0000
+Message-ID: <510262.c4252042178@nixpkgs.nixlore.dev>
+In-Reply-To: <510262@nixpkgs.nixlore.dev>
+References: <510262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510289/commits/d28bf36ecdad4ab56baf6109cd4c58efcd1ad86f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510262#issuecomment-4252042178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asccli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
-index c4d979f243f4..005152770738 100644
---- a/pkgs/by-name/as/asccli/package.nix
-+++ b/pkgs/by-name/as/asccli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "asccli";
--  version = "1.1.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "rudrankriyam";
-     repo = "App-Store-Connect-CLI";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-fO4U5no+o5h8dNO5aQQWJtOcRGBDF+JZ2C0g0YLlJuc=";
-+    hash = "sha256-pwfsjVaZaYLLOaIRameDIDZPlwHS6IJrgnTtZqZFwio=";
-   };
- 
-   vendorHash = "sha256-712Q7KiFQyTDjX4Srhukv3eQ84MRjnQxrpgBfqK2xa4=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
