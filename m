@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: 1.31.0 -> 1.32.0
-Date: Wed, 15 Apr 2026 21:12:15 +0000
-Message-ID: <510408.merged.1776287535@nixpkgs.nixlore.dev>
-In-Reply-To: <510408@nixpkgs.nixlore.dev>
-References: <510408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: add withGrammars selector and make helix-unwrapped an alias
+Date: Wed, 15 Apr 2026 21:12:27 +0000
+Message-ID: <510335.c4255515096@nixpkgs.nixlore.dev>
+In-Reply-To: <510335@nixpkgs.nixlore.dev>
+References: <510335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510408
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510335#issuecomment-4255515096
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04554700bfb87a72a38f215cc6d2170a08df4e8e.
+This is structured pretty strangely. Generally for `package` and `package-unwrapped` duals, the `-unwrapped` package would do most of the work with building and setting up wrappers. Then the common `package` would just be some "default" wrapped package. 
+
+Your version has an `unwrapped` binding within the wrapped package and a few other oddities. And the use of `overrideAttrs` isn't needed as you have full control of the attrs, why not just set them how they need to be?
