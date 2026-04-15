@@ -1,50 +1,60 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrc: 2.3h -> 2.7
-Date: Wed, 15 Apr 2026 16:05:28 +0000
-Message-ID: <510337.patch.dcddbf324f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <510337@nixpkgs.nixlore.dev>
-References: <510337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch3d: cleanup, fix build with cudaSupport
+Date: Wed, 15 Apr 2026 16:06:32 +0000
+Message-ID: <510334.c4253604473@nixpkgs.nixlore.dev>
+In-Reply-To: <510334@nixpkgs.nixlore.dev>
+References: <510334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510337/commits/dcddbf324f2d37d08038bf0e96faeddeca08f5ba
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510334#issuecomment-4253604473
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zr/zrc/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zr/zrc/package.nix b/pkgs/by-name/zr/zrc/package.nix
-index 938a7f8d7ebb..6c1aa9f6d4fa 100644
---- a/pkgs/by-name/zr/zrc/package.nix
-+++ b/pkgs/by-name/zr/zrc/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zrc";
--  version = "2.3h";
-+  version = "2.7";
- 
-   src = fetchFromGitHub {
-     owner = "Edd12321";
-     repo = "zrc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3DGXVQ1HWRsfe4AHjN0Rm4JEIlzr4fhvNvPIKIZbI5Q=";
-+    hash = "sha256-zhSrLzC4dCfx6Y7xc/yZHj+8EQd0senY7TWJ6S3Atf8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -22,7 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
-     flex
-   ];
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "SYSCONFDIR=$(out)/etc"
-+  ];
- 
-   meta = {
-     description = "UNIX shell and scripting language with syntax similar to Tcl";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510334`
+Commit: `8cee6dfd2254761ca002eb4a4781ef66ce488b01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytorch3d
+- python313Packages.pytorch3d.dist
+- python314Packages.pytorch3d
+- python314Packages.pytorch3d.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytorch3d
+- python313Packages.pytorch3d.dist
+- python314Packages.pytorch3d
+- python314Packages.pytorch3d.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytorch3d
+- python313Packages.pytorch3d.dist
+- python314Packages.pytorch3d
+- python314Packages.pytorch3d.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytorch3d
+- python313Packages.pytorch3d.dist
+- python314Packages.pytorch3d
+- python314Packages.pytorch3d.dist
