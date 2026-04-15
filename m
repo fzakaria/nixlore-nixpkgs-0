@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "suree33" <suree33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igf: init at 1.1.2
-Date: Wed, 15 Apr 2026 12:29:42 +0000
-Message-ID: <504271.rc3086420482@nixpkgs.nixlore.dev>
-In-Reply-To: <504271.patch.e42e70cc1fd1@nixpkgs.nixlore.dev>
-References: <504271@nixpkgs.nixlore.dev> <504271.patch.e42e70cc1fd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-pr-todo: init at 0.4.0
+Date: Wed, 15 Apr 2026 12:59:58 +0000
+Message-ID: <504436.rc3086626782@nixpkgs.nixlore.dev>
+In-Reply-To: <504436.rc3082282584@nixpkgs.nixlore.dev>
+References: <504436@nixpkgs.nixlore.dev> <504436.rc3082282584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504271#discussion_r3086420482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504436#discussion_r3086626782
+X-GitHub-Login: suree33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frida-node-prebuilds/package.nix b/pkgs/by-name/fr/frida-node-prebuilds/package.nix
-> @@ -0,0 +1,82 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +}:
+> diff --git a/pkgs/by-name/gh/gh-pr-todo/package.nix b/pkgs/by-name/gh/gh-pr-todo/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  vendorHash = "sha256-a+WKEWXC917SAOuOM6bGZuGHkvbwehNbo1tjhsjoAhE=";
 > +
-> +let
-> +  prebuildsBySystem = {
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "GitHub CLI extension to extract TODO comments from pull request diffs";
+> +    homepage = "https://github.com/Suree33/gh-pr-todo";
+> +    changelog = "https://github.com/Suree33/gh-pr-todo/releases/tag/v${finalAttrs.version}";
 
-Should we write an update script for this?
+Fixed it. Thank you.
