@@ -1,56 +1,176 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/userborn: import legacy /var/lib/nixos state on first run
-Date: Wed, 15 Apr 2026 16:17:54 +0000
-Message-ID: <510342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/userborn-migration: init (failing)
+Date: Wed, 15 Apr 2026 16:17:55 +0000
+Message-ID: <510342.patch.b00cd82f6132@nixpkgs.nixlore.dev>
+In-Reply-To: <510342@nixpkgs.nixlore.dev>
+References: <510342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342/commits/b00cd82f6132d16d0c70c67ac3e6bdd35f8d893c
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When switching from `update-users-groups.pl` to [`services.userborn`](https://search.nixos.org/options?show=services.userborn.enable), ids that were allocated and later freed only live in `/var/lib/nixos/{uid,gid}-map`. userborn allocates from `/etc/passwd` alone, so without this a new user could get a previously-used uid and inherit file ownership.
+Boots with the perl impl, removes a user, switches to userborn with a
+new user, and asserts no uid collision and that the removed user is
+revived with its original uid.
 
-`userborn-import-legacy.service` makes `/etc/passwd` a superset of the legacy maps by adding locked stub entries for every recorded name without a live entry, and creates `previous-userborn.json` from `declarative-{users,groups}` so userborn's first run under `mutableUsers` knows which entries were declarative.
-
-The unit has a `ConditionPathExists` on `uid-map` and a sentinel under `/var/lib/userborn`, so it runs at most once and is a no-op on fresh installs. It can be removed once the perl path has been gone for two releases.
-
-`nixosTests.userborn-migration` has been extended to test the new code.
-
-See: #475305
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fails until the migration service lands in the next commits.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510342
-base-commit: 0b4694db4a0737f8802ea4a40e2d9e7fcb13be7b
+ nixos/tests/all-tests.nix          |   1 +
+ nixos/tests/userborn-migration.nix | 133 +++++++++++++++++++++++++++++
+ 2 files changed, 134 insertions(+)
+ create mode 100644 nixos/tests/userborn-migration.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6572801ddbc1..dbb2b8a052bc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1840,6 +1840,7 @@ in
+   userborn = runTest ./userborn.nix;
+   userborn-immutable-etc = runTest ./userborn-immutable-etc.nix;
+   userborn-immutable-users = runTest ./userborn-immutable-users.nix;
++  userborn-migration = runTest ./userborn-migration.nix;
+   userborn-mutable-etc = runTest ./userborn-mutable-etc.nix;
+   userborn-mutable-users = runTest ./userborn-mutable-users.nix;
+   userborn-static = runTest ./userborn-static.nix;
+diff --git a/nixos/tests/userborn-migration.nix b/nixos/tests/userborn-migration.nix
+new file mode 100644
+index 000000000000..f146de7aa61b
+--- /dev/null
++++ b/nixos/tests/userborn-migration.nix
+@@ -0,0 +1,133 @@
++{ lib, ... }:
++
++# Verifies that switching from update-users-groups.pl to userborn honours
++# /var/lib/nixos/{uid,gid}-map and declarative-{users,groups}, so removed
++# users keep their ids reserved and are not reassigned.
++
++{
++  name = "userborn-migration";
++
++  meta.maintainers = with lib.maintainers; [ rvdp ];
++
++  nodes.machine = {
++    services.userborn.enable = false;
++    systemd.sysusers.enable = false;
++    users.mutableUsers = true;
++
++    users.users = {
++      survivor = {
++        isNormalUser = true;
++      };
++      ghost = {
++        isNormalUser = true;
++      };
++      intruder = {
++        isNormalUser = true;
++        # Only created under userborn. Must not get ghost's old uid.
++        enable = lib.mkDefault false;
++      };
++    };
++
++    specialisation = {
++      # Still perl-managed. ghost is removed but kept in uid-map.
++      base-ghost-removed.configuration = {
++        users.users.ghost.enable = lib.mkForce false;
++      };
++
++      # Switch to userborn with ghost gone and a new unpinned user.
++      userborn.configuration = {
++        services.userborn.enable = lib.mkForce true;
++        users.users.ghost.enable = lib.mkForce false;
++        users.users.intruder.enable = true;
++      };
++
++      # ghost re-added under userborn. Must keep its original uid.
++      userborn-revived.configuration = {
++        services.userborn.enable = lib.mkForce true;
++        users.users.intruder.enable = true;
++      };
++    };
++  };
++
++  testScript =
++    # python
++    ''
++      import json
++
++      machine.wait_for_unit("multi-user.target")
++
++      def uid(name: str) -> int:
++          return int(machine.succeed(f"id --user {name}").strip())
++
++      def switch(specialisation: str) -> None:
++          machine.succeed(
++              f"/run/booted-system/specialisation/{specialisation}/bin/switch-to-configuration switch 2>&1 | tee /dev/stderr"
++          )
++
++      with subtest("perl: capture allocated state"):
++          survivor_uid = uid("survivor")
++          ghost_uid = uid("ghost")
++
++          uid_map = json.loads(machine.succeed("cat /var/lib/nixos/uid-map"))
++          t.assertEqual(uid_map["ghost"], ghost_uid)
++          t.assertEqual(uid_map["survivor"], survivor_uid)
++
++      with subtest("perl: remove ghost"):
++          switch("base-ghost-removed")
++          machine.fail("getent passwd ghost")
++
++          uid_map = json.loads(machine.succeed("cat /var/lib/nixos/uid-map"))
++          t.assertEqual(
++              uid_map["ghost"], ghost_uid, "perl script must retain removed users in uid-map"
++          )
++
++      with subtest("userborn: legacy state is imported"):
++          # The import only runs while userborn's state directory is absent.
++          machine.fail("test -e /var/lib/userborn")
++          switch("userborn")
++          machine.succeed("test -d /var/lib/userborn")
++
++          # ghost must be a locked stub with its original uid.
++          ghost_passwd = machine.succeed("getent passwd ghost").strip()
++          t.assertEqual(
++              int(ghost_passwd.split(":")[2]),
++              ghost_uid,
++              f"ghost stub has wrong uid: {ghost_passwd}",
++          )
++          ghost_shadow = machine.succeed("getent shadow ghost").strip()
++          t.assertTrue(
++              ghost_shadow.split(":")[1].startswith("!"),
++              f"ghost stub is not locked: {ghost_shadow}",
++          )
++
++          # previous-userborn.json is replaced by ExecStartPost after use,
++          # so check the journal instead.
++          machine.succeed(
++              "journalctl -u userborn-import-legacy.service --grep 'synthesised.*previous-userborn.json'"
++          )
++
++      with subtest("userborn: no uid collision for new user"):
++          intruder_uid = uid("intruder")
++          t.assertNotEqual(
++              intruder_uid,
++              ghost_uid,
++              "intruder was allocated ghost's old uid; migration failed to reserve it",
++          )
++          t.assertEqual(uid("survivor"), survivor_uid, "survivor uid changed across migration")
++
++      with subtest("userborn: revival keeps original uid"):
++          switch("userborn-revived")
++          t.assertEqual(
++              uid("ghost"),
++              ghost_uid,
++              "ghost was not revived with its original uid",
++          )
++
++      with subtest("idempotency"):
++          machine.succeed("systemctl restart userborn-import-legacy.service")
++          result = machine.succeed(
++              "systemctl show -p ConditionResult userborn-import-legacy.service"
++          ).strip()
++          t.assertEqual(result, "ConditionResult=no")
++    '';
++}
