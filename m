@@ -1,28 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-cpp-turboquant-amesianx: init at 1.6.0
-Date: Wed, 15 Apr 2026 13:12:11 +0000
-Message-ID: <510288.c4252356393@nixpkgs.nixlore.dev>
-In-Reply-To: <510288@nixpkgs.nixlore.dev>
-References: <510288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] neve: init at 3.0.0
+Date: Wed, 15 Apr 2026 13:12:19 +0000
+Message-ID: <510298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510288#issuecomment-4252356393
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510298
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Summary
+- update  from 1.0.0 to 3.0.0
+- refresh  and 
+- add  to  because vendored OpenSSL now requires it during build
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510288`
-Commit: `3e0b4de47bfebb795dbefe04d7f30d4d1d396aad`
+## Testing
+- nix --extra-experimental-features 'nix-command flakes' build ../nixpkgs#neve --no-link
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- llama-cpp-turboquant-amesianx
-- llama-cpp-turboquant-amesianx.dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/510298
+base-commit: 9502c8fcae3f0e1a1e9e5aa36da605eed7800ecf
