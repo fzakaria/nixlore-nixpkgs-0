@@ -1,15 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: 4.5.0 -> 4.6.0
-Date: Wed, 15 Apr 2026 12:20:26 +0000
-Message-ID: <504328.c4251927488@nixpkgs.nixlore.dev>
-In-Reply-To: <504328@nixpkgs.nixlore.dev>
-References: <504328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igf: init at 1.1.2
+Date: Wed, 15 Apr 2026 12:23:25 +0000
+Message-ID: <504271.rc3086385363@nixpkgs.nixlore.dev>
+In-Reply-To: <504271.patch.40eb3c1e665f@nixpkgs.nixlore.dev>
+References: <504271@nixpkgs.nixlore.dev> <504271.patch.40eb3c1e665f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504328#issuecomment-4251927488
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504271#discussion_r3086385363
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we're going to be backporting to 25.11.
+> diff --git a/pkgs/by-name/ig/igf/package.nix b/pkgs/by-name/ig/igf/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +  pkgs,
+> +  cctools,
+> +  buildNpmPackage,
+> +  curl,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +  fetchzip,
+> +  fridaNodePrebuilds ? pkgs."frida-node-prebuilds",
+
+```suggestion
+  frida-node-prebuilds,
+```
