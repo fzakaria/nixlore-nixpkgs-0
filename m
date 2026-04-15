@@ -1,19 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-icon-theme: 2025-02-09 -> 2025-07-19
-Date: Wed, 15 Apr 2026 22:00:31 +0000
-Message-ID: <508292.r4117119835@nixpkgs.nixlore.dev>
-In-Reply-To: <508292@nixpkgs.nixlore.dev>
-References: <508292@nixpkgs.nixlore.dev>
+Subject: Re: postgresql17Packages.timescaledb_toolkit: could not access file "$libdir/timescaledb_toolkit": No such file or directory
+Date: Wed, 15 Apr 2026 22:45:23 +0000
+Message-ID: <508286.c4256166691@nixpkgs.nixlore.dev>
+In-Reply-To: <508286@nixpkgs.nixlore.dev>
+References: <508286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508292#pullrequestreview-4117119835
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508286#issuecomment-4256166691
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah, I luckily reproduced this by installing an older version of the extension and then upgrading. It looks like this is a process that is documented as necessary when updating `timescaledb`.
 
-LGTM
+This is a duplicate of https://github.com/NixOS/nixpkgs/issues/214367
+Related upstream issue: https://github.com/timescale/timescaledb-docker-ha/issues/601
+Relevant docs: https://www.tigerdata.com/docs/deploy/self-hosted/upgrades/minor-upgrade
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+tl;dr: `ALTER EXTENSION timescaledb UPDATE;` and restart should fix this
+
+I'm going to follow up in the other ticket to see if it makes sense to run this automatically in `postgresql-update.service`.
