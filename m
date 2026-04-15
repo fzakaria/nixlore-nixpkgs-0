@@ -1,13 +1,13 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "cavebatsofware" <cavebatsofware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
-Date: Wed, 15 Apr 2026 18:42:18 +0000
-Message-ID: <482821.rc3088646921@nixpkgs.nixlore.dev>
-In-Reply-To: <482821.patch.0bb09f90f192@nixpkgs.nixlore.dev>
-References: <482821@nixpkgs.nixlore.dev> <482821.patch.0bb09f90f192@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 18:54:33 +0000
+Message-ID: <482821.rc3088708890@nixpkgs.nixlore.dev>
+In-Reply-To: <482821.rc3088646921@nixpkgs.nixlore.dev>
+References: <482821@nixpkgs.nixlore.dev> <482821.rc3088646921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3088646921
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3088708890
+X-GitHub-Login: cavebatsofware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.updateScript = vscode-extension-update-script {
 > +    extraArgs = [ "--with-signature" ];
 
-The need for --with-signature feels awkward to use. Couldn't the update script detect signature mode depending on e.g. whether signatureHash is specified?
+That should be possible. This got carried over from my manual testing of the script changes and I hadn't really thought much of it but I don't see any reason not to remove the extra step. You can also use "--force" here when testing extension updates or if a signature hash (and package hash) changes due to an update that does not increment the package version, which can happen on the MS VSCode Extension Marketplace.
