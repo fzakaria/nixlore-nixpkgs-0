@@ -1,32 +1,35 @@
-From: "Ilosariph" <Ilosariph@users.noreply.github.com>
+From: "Ilosariph" <71074737+Ilosariph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yaziPlugins.sshfs: init at 2.0.0-unstable-2026-04-15
-Date: Wed, 15 Apr 2026 21:27:10 +0000
-Message-ID: <510422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ilosariph
+Date: Wed, 15 Apr 2026 21:27:11 +0000
+Message-ID: <510422.patch.060a83a27b29@nixpkgs.nixlore.dev>
+In-Reply-To: <510422@nixpkgs.nixlore.dev>
+References: <510422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510422/commits/060a83a27b298c5edd696931e476961c28bde3af
 X-GitHub-Login: Ilosariph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the sshfs plugin for yazi. I also added myself to the maintainers.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510422
-base-commit: 447737a3949f2994f67c61032aa55e1c2e26e0b8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e955832cb55b..bad6f8670cd7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11157,6 +11157,12 @@
+     githubId = 3948275;
+     name = "Harikrishnan R";
+   };
++  ilosariph = {
++    email = "simon@simon-wick.ch";
++    github = "Ilosariph";
++    githubId = 71074737;
++    name = "Simon Wick";
++  };
+   ilya-epifanov = {
+     email = "mail@ilya.network";
+     github = "ilya-epifanov";
