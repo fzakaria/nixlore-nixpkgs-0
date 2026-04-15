@@ -1,24 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] buildbox: 1.3.54 -> 1.4.3
-Date: Wed, 15 Apr 2026 15:31:41 +0000
-Message-ID: <510327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbox: 1.3.54 -> 1.4.0
+Date: Wed, 15 Apr 2026 15:31:42 +0000
+Message-ID: <510327.patch.6761439ceb1a@nixpkgs.nixlore.dev>
+In-Reply-To: <510327@nixpkgs.nixlore.dev>
+References: <510327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510327/commits/6761439ceb1ac997fe668e4c5368edea2063efee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #500770.
+This contains a dependency change from `glog` -> `abseil-cpp`, which
+@r-ryantm would fail to do automatically.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Therefore, this commit uprevs and fixes the package manually.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eb3b323912638a922e1cf4c5285ef8c5f9e1d249)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510327
-base-commit: 962d32b28fb238474d97a6ca69c9fe5af56fb7bd
+ pkgs/by-name/bu/buildbox/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+index 1b3513cb66cf..cd9ef119ae58 100644
+--- a/pkgs/by-name/bu/buildbox/package.nix
++++ b/pkgs/by-name/bu/buildbox/package.nix
+@@ -11,7 +11,7 @@
+   gbenchmark,
+   gtest,
+   protobuf,
+-  glog,
++  abseil-cpp,
+   nlohmann_json,
+   zlib,
+   openssl,
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buildbox";
+-  version = "1.3.54";
++  version = "1.4.0";
+ 
+   src = fetchFromGitLab {
+     owner = "BuildGrid";
+     repo = "buildbox/buildbox";
+     tag = finalAttrs.version;
+-    hash = "sha256-5IJHXgDeedh0FMxupokB0BRo0ZrchEo/Lba6ifeeFBg=";
++    hash = "sha256-yZux8uXjv9kQPGGL+y0p+1pURauFHhLpCAfjvOVMGmg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    abseil-cpp
+     bubblewrap
+     curl
+     fuse3
+     gbenchmark
+-    glog
+     grpc
+     gtest
+     libuuid
