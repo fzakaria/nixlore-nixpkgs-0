@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.25.1 -> 2.25.2
-Date: Wed, 15 Apr 2026 15:12:28 +0000
-Message-ID: <510322.patch.63b6b41948b9@nixpkgs.nixlore.dev>
-In-Reply-To: <510322@nixpkgs.nixlore.dev>
-References: <510322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.26.1; python3Packages.leanclient: init at 0.9.4
+Date: Wed, 15 Apr 2026 15:14:27 +0000
+Message-ID: <510225.rc3087498394@nixpkgs.nixlore.dev>
+In-Reply-To: <510225.rc3086445508@nixpkgs.nixlore.dev>
+References: <510225@nixpkgs.nixlore.dev> <510225.rc3086445508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510322/commits/63b6b41948b9e04082f064a064fedd037c171b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510225#discussion_r3087498394
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  pname = "leanclient";
+> +  version = "0.9.4";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-AaFOGSWcrbofbAKnBAihGJtNk9bwZo88cFFFLpmNBLU=";
+> +  };
 
-diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
-index 2407f181ae61..b54ea14506f3 100644
---- a/pkgs/by-name/co/codeql/package.nix
-+++ b/pkgs/by-name/co/codeql/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.25.1";
-+  version = "2.25.2";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-obChRLyt6gZDVkuNgeJFRIpNGdHeaKC/6a0oVku9EZI=";
-+    hash = "sha256-ENPcgyZpvxMK/FXAMQmNLRFH9o6K82EOEpzzJR+YO5s=";
-   };
- 
-   nativeBuildInputs = [
+You could group them into this PR so they will get merged together.
