@@ -1,54 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: 0.4.1 -> 0.4.2
-Date: Wed, 15 Apr 2026 18:41:16 +0000
-Message-ID: <510380.patch.abe016dce553@nixpkgs.nixlore.dev>
-In-Reply-To: <510380@nixpkgs.nixlore.dev>
-References: <510380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-netgear-plus: 0.4.7 -> 0.5.1
+Date: Wed, 15 Apr 2026 18:43:38 +0000
+Message-ID: <510381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510380/commits/abe016dce5537e61099cb80e30974aad38d34b33
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510381
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/terror/just-lsp/compare/0.4.1...0.4.2
----
- pkgs/by-name/ju/just-lsp/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index 1b694cfe89c1..1bc322419cd9 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -2,21 +2,27 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  versionCheckHook,
-   nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-h6thjPu9XiZJbNgw9Vd41WhMtlaHaNw+ATHGhWWsJLs=";
-+    hash = "sha256-bNOQHFULe+gA9UC9JBoTaStQ1geqXqOxydIPF39w2xY=";
-   };
- 
--  cargoHash = "sha256-g9Py7tIGnZaC8ue9aijnmhWzHEMAMuVaGJCwvpfgLiI=";
-+  cargoHash = "sha256-3JsVJ84DWNf1UTYHbreAvj6XoAGaEk6OXML4saiZBlA=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
- 
-   passthru = {
-     updateScript = nix-update-script { };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - ~[NixOS tests] in [nixos/tests].~
+  - [x] [Package tests] at `passthru.tests`.
+  - ~Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - ~Module addition: when adding a new NixOS module.~
+  - ~Module update: when the change is significant.~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510381
+base-commit: 08135a06653a3a9c706d9766c2de2b58329a77ea
