@@ -1,63 +1,88 @@
 From: "munnik" <munnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: postgresql17Packages.timescaledb_toolkit: could not access file "$libdir/timescaledb_toolkit": No such file or directory
-Date: Wed, 15 Apr 2026 07:31:39 +0000
-Message-ID: <508286.c4250103097@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 07:37:18 +0000
+Message-ID: <508286.c4250132988@nixpkgs.nixlore.dev>
 In-Reply-To: <508286@nixpkgs.nixlore.dev>
 References: <508286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508286#issuecomment-4250103097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508286#issuecomment-4250132988
 X-GitHub-Login: munnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your reply, unfortunatly same result with your query:
-```
-╰─❯ pgcli -h postgresql-17-gosk -U gosk gosk
-Password for gosk:
-Using local time zone UTC (server uses GMT)
-Use `set time zone <TZ>` to override, or set `use_local_timezone = False` in the config
-Server: PostgreSQL 17.9
-Version: 4.3.0
-Home: http://pgcli.com
-gosk@postgresql-17-gosk:gosk> SELECT distinct_count(rollup(logs))
- FROM (
-     (SELECT hyperloglog(32, v::text) logs FROM generate_series(1, 100) v)
-     UNION ALL
-     (SELECT hyperloglog(32, v::text) FROM generate_series(50, 150) v)
- ) hll;
-function hyperloglog(integer, text) does not exist
-LINE 3:     (SELECT hyperloglog(32, v::text) logs FROM generate_seri...
-                    ^
-HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
-Time: 0.018s
-gosk@postgresql-17-gosk:gosk> set search_path = public;
-SET
-Time: 0.002s
-gosk@postgresql-17-gosk:gosk> SELECT distinct_count(rollup(logs))
- FROM (
-     (SELECT hyperloglog(32, v::text) logs FROM generate_series(1, 100) v)
-     UNION ALL
-     (SELECT hyperloglog(32, v::text) FROM generate_series(50, 150) v)
- ) hll;
-could not access file "$libdir/timescaledb_toolkit": No such file or directory
-Time: 0.010s
-gosk@postgresql-17-gosk:gosk> \dx
-+---------------------+---------+------------+---------------------------------------------------------------------------------------+
-| Name                | Version | Schema     | Description                                                                           |
-|---------------------+---------+------------+---------------------------------------------------------------------------------------|
-| btree_gist          | 1.7     | events     | support for indexing common datatypes in GiST                                         |
-| pg_cron             | 1.6     | pg_catalog | Job scheduler for PostgreSQL                                                          |
-| pg_stat_statements  | 1.11    | public     | track planning and execution statistics of all SQL statements executed                |
-| plpgsql             | 1.0     | pg_catalog | PL/pgSQL procedural language                                                          |
-| plpython3u          | 1.0     | pg_catalog | PL/Python3U untrusted procedural language                                             |
-| postgis             | 3.6.1   | postgis    | PostGIS geometry and geography spatial types and functions                            |
-| timescaledb         | 2.23.1  | public     | Enables scalable inserts and complex queries for time-series data (Community Edition) |
-| timescaledb_toolkit | 1.21.0  | public     | Library of analytical hyperfunctions, time-series pipelining, and other SQL utilities |
-| uuid-ossp           | 1.1     | public     | generate universally unique identifiers (UUIDs)                                       |
-+---------------------+---------+------------+---------------------------------------------------------------------------------------+
-SELECT 9
-Time: 0.037s
-gosk@postgresql-17-gosk:gosk>
+The config I'm using is below, the postgresql instance is created in a nixos container (I guess that shouldn't really matter). The `package` is `postgresql-17`.
+Which files should I expect in the `/lib` directory?
+
+```nix
+services.postgresql = {
+  enable = true;
+  inherit (server) package;
+  inherit dataDir;
+  identMap = lib.mkForce ''
+    superuser_map      root      postgres
+    superuser_map      postgres  postgres
+  '';
+  authentication = ''
+    local all all peer map=superuser_map
+    hostnossl all all localhost scram-sha-256
+    hostnossl all all samenet scram-sha-256
+    hostnossl all all 10.24.0.0/16 scram-sha-256
+  '';
+  extensions =
+    ps: with ps; [
+      pg_cron
+      postgis
+      timescaledb
+      timescaledb_toolkit
+      plpython3
+    ];
+  enableTCPIP = true;
+  settings = {
+    shared_preload_libraries = "timescaledb,pg_stat_statements";
+
+    # Connectivity
+    superuser_reserved_connections = 3;
+
+    # https://vadosware.io/post/everything-ive-seen-on-optimizing-postgres-on-zfs-on-linux/#zfs-related-tunables-on-the-postgres-side
+    full_page_writes = "off";
+
+    # provided by timescaledb-tune and pgconfig.org (DW)
+    #
+    # memory configuration
+    shared_buffers = if tuneForServer then "75GB" else "4GB";
+    effective_cache_size = if tuneForServer then "225GB" else "12GB";
+    work_mem = if tuneForServer then "307MB" else "6MB";
+    maintenance_work_mem = "15GB";
+    # checkpoint related configuration
+    min_wal_size = if tuneForServer then "4GB" else "512MB";
+    max_wal_size = if tuneForServer then "16GB" else "1GB";
+    checkpoint_completion_target = 0.9;
+    wal_buffers = if tuneForServer then "64MB" else "16MB";
+    # network related configuration
+    max_connections = if tuneForServer then 500 else 100;
+    # storage configuration
+    random_page_cost = 1.8;
+    effective_io_concurrency = 200;
+    maintenance_io_concurrency = 200;
+    io_method = lib.mkIf (lib.toInt (lib.versions.major server.package.version) >= 18) "worker";
+    io_workers = lib.mkIf (lib.toInt (lib.versions.major server.package.version) >= 18) (
+      if tuneForServer then 26 else 3
+    );
+    io_max_combine_limit = lib.mkIf (lib.toInt (lib.versions.major server.package.version) >= 18) 128;
+    io_max_concurrency = lib.mkIf (lib.toInt (lib.versions.major server.package.version) >= 18) 256;
+    file_copy_method = lib.mkIf (lib.toInt (lib.versions.major server.package.version) >= 18) "copy";
+    # worker processes configuration
+    max_worker_processes = if tuneForServer then 64 else 25;
+    max_parallel_workers_per_gather = if tuneForServer then 32 else 3;
+    max_parallel_workers = if tuneForServer then 64 else 6;
+    # other configuration
+    default_statistics_target = 100;
+    max_locks_per_transaction = if tuneForServer then 1024 else 256;
+    autovacuum_max_workers = 10;
+    autovacuum_naptime = 10;
+    "timescaledb.max_background_workers" = 16;
+  };
+};
 ```
