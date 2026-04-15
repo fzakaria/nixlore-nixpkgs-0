@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.17.5-2 -> 1.17.6-1
-Date: Wed, 15 Apr 2026 07:06:28 +0000
-Message-ID: <509332.c4249973454@nixpkgs.nixlore.dev>
-In-Reply-To: <509332@nixpkgs.nixlore.dev>
-References: <509332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
+Date: Wed, 15 Apr 2026 07:16:41 +0000
+Message-ID: <509106.c4250025236@nixpkgs.nixlore.dev>
+In-Reply-To: <509106@nixpkgs.nixlore.dev>
+References: <509106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509332#issuecomment-4249973454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106#issuecomment-4250025236
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Thanks :D
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-509332-to-release-25.11 origin/release-25.11
-cd .worktree/backport-509332-to-release-25.11
-git switch --create backport-509332-to-release-25.11
-git cherry-pick -x 795b04adb7cf0d3d36e80d10745ff657c5b81d58
-```
+> And here i was thinking this would be a "easy" bump of version numbers.
+
+Usually it is, it's just the nono project has added loads and loads of tests recently + I've been ignoring the auto-updates weren't running!
