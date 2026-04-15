@@ -1,82 +1,53 @@
-From: "slashformotion" <slashformotion@protonmail.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radioboat: 0.3.0 -> 0.5.0
-Date: Wed, 15 Apr 2026 18:59:41 +0000
-Message-ID: <510387.patch.970732d7c11e@nixpkgs.nixlore.dev>
-In-Reply-To: <510387@nixpkgs.nixlore.dev>
-References: <510387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer: 2.9.5 -> 2.9.7
+Date: Wed, 15 Apr 2026 19:00:47 +0000
+Message-ID: <510388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510387/commits/970732d7c11ecded42d24e9fe2df592fdaa6a824
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510388
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radioboat/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+Updated Composer to the newest Version
 
-diff --git a/pkgs/by-name/ra/radioboat/package.nix b/pkgs/by-name/ra/radioboat/package.nix
-index c66b150129e5..037f7d9a9a7c 100644
---- a/pkgs/by-name/ra/radioboat/package.nix
-+++ b/pkgs/by-name/ra/radioboat/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  buildGoModule,
-+  rustPlatform,
-   mpv,
-   makeWrapper,
-   installShellFiles,
-@@ -11,24 +11,18 @@
-   radioboat,
- }:
- 
--buildGoModule (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radioboat";
--  version = "0.3.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "slashformotion";
-     repo = "radioboat";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4k+WK2Cxu1yBWgvEW9LMD2RGfiY7XDAe0qqph82zvlI=";
-+    hash = "sha256-mPktliuWyrXuNzMCdMFZk5Q7lIkRk+y4nX3IBnCc5Mc=";
-   };
- 
--  vendorHash = "sha256-H2vo5gngXUcrem25tqz/1MhOgpNZcN+IcaQHZrGyjW8=";
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/slashformotion/radioboat/internal/buildinfo.Version=${finalAttrs.version}"
--  ];
-+  cargoHash = "sha256-fRF1FvwtvVJSTCK8DcZib6wMLpo73YtV7j+kjt4nVTo=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -50,7 +44,7 @@ buildGoModule (finalAttrs: {
-     updateScript = nix-update-script { };
-     tests.version = testers.testVersion {
-       package = radioboat;
--      command = "radioboat version";
-+      command = "radioboat --version";
-     };
-   };
- 
-@@ -59,7 +53,10 @@ buildGoModule (finalAttrs: {
-     mainProgram = "radioboat";
-     homepage = "https://github.com/slashformotion/radioboat";
-     license = lib.licenses.asl20;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ zendo ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [
-+      zendo
-+      slashformotion
-+    ];
-   };
- })
+Changelogs:
+- https://github.com/composer/composer/releases/tag/2.9.6
+- https://github.com/composer/composer/releases/tag/2.9.7
+
+Should close https://github.com/NixOS/nixpkgs/issues/510172
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510388
+base-commit: e787d9e711e78599f0ad3ec517fcef8192efd47e
