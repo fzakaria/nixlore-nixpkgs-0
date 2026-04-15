@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livekit-cli: 2.16.0 -> 2.16.2
-Date: Wed, 15 Apr 2026 02:44:10 +0000
-Message-ID: <510158.patch.d3add3b77c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <510158@nixpkgs.nixlore.dev>
-References: <510158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.16.1 -> 0.16.2
+Date: Wed, 15 Apr 2026 02:47:41 +0000
+Message-ID: <510141.c4248758953@nixpkgs.nixlore.dev>
+In-Reply-To: <510141@nixpkgs.nixlore.dev>
+References: <510141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510158/commits/d3add3b77c2c236c8e11962f2455312f328f0c8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510141#issuecomment-4248758953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/livekit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@caverav wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/livekit-cli/package.nix b/pkgs/by-name/li/livekit-cli/package.nix
-index e6fc5b19e695..0af6f643d0d4 100644
---- a/pkgs/by-name/li/livekit-cli/package.nix
-+++ b/pkgs/by-name/li/livekit-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "livekit-cli";
--  version = "2.16.0";
-+  version = "2.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "livekit-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qGxRNsVnrDl8N0hAh8WjumDvaL7Zs90HaRmXORvUWZs=";
-+    hash = "sha256-3nyYX/BX6FxiAOcyAx/BEmzKvT+SQYXVERplEXvnscg=";
-   };
- 
--  vendorHash = "sha256-6posDd3z2seRvGuWLsmPD5wOz4RVF4ulvmfTqWN29hE=";
-+  vendorHash = "sha256-0MOZp6ZZ+UbGGykJ5TZL0KM1rP/ZlLS297/uU9HNaO8=";
- 
-   subPackages = [ "cmd/lk" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: caverav is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: caverav is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
