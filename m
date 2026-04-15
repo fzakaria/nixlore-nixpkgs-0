@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.magicgui: 0.10.1 -> 0.10.2
-Date: Tue, 14 Apr 2026 19:27:43 +0000
-Message-ID: <490852.merged.1776194863@nixpkgs.nixlore.dev>
-In-Reply-To: <490852@nixpkgs.nixlore.dev>
-References: <490852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: disable flaky test affected by racy cpu backend
+Date: Wed, 15 Apr 2026 01:02:55 +0000
+Message-ID: <490575.c4248404707@nixpkgs.nixlore.dev>
+In-Reply-To: <490575@nixpkgs.nixlore.dev>
+References: <490575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490852
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490575#issuecomment-4248404707
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ebf067ef446ee116a99602fe5d3c58956c6bdc.
+Will revive if we see it hitting Hydra again.
