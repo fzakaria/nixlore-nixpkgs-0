@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fwupd: 2.0.19 -> 2.1.1
-Date: Wed, 15 Apr 2026 05:22:10 +0000
-Message-ID: <494991.merged.1776230530@nixpkgs.nixlore.dev>
-In-Reply-To: <494991@nixpkgs.nixlore.dev>
-References: <494991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tableaunoir: init at 0.1-unstable-2026-03-11
+Date: Wed, 15 Apr 2026 07:40:22 +0000
+Message-ID: <494879.c4250150223@nixpkgs.nixlore.dev>
+In-Reply-To: <494879@nixpkgs.nixlore.dev>
+References: <494879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494991
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494879#issuecomment-4250150223
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8721fd6a1e91524785a55fd99f305a2933e1931d.
+Made the change, and fixed a little bug in the nixos module while testing it
