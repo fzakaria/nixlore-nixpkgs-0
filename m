@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
-Date: Wed, 15 Apr 2026 21:43:23 +0000
-Message-ID: <510425.c4255777459@nixpkgs.nixlore.dev>
-In-Reply-To: <510425@nixpkgs.nixlore.dev>
-References: <510425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 147.0.7727.55 -> 147.0.7727.101
+Date: Wed, 15 Apr 2026 21:44:08 +0000
+Message-ID: <510419.merged.1776289448@nixpkgs.nixlore.dev>
+In-Reply-To: <510419@nixpkgs.nixlore.dev>
+References: <510419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#issuecomment-4255777459
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510419
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expected [this failure](https://github.com/NixOS/nixpkgs/actions/runs/24479720888/job/71541095255?pr=510425#step:6:103) but I have no idea what to do about it, since `symlinkJoin` seems to break when I uncomment `__structuredAttrs = true;`...
+Merged into release-25.11 as bbb68b8418f7c2cc8953af335126d72d5cd80fa0.
