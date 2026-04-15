@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ppx_mikmatch: init at 1.3
-Date: Wed, 15 Apr 2026 09:08:51 +0000
-Message-ID: <474702.rc3085306556@nixpkgs.nixlore.dev>
-In-Reply-To: <474702.patch.2234319e750b@nixpkgs.nixlore.dev>
-References: <474702@nixpkgs.nixlore.dev> <474702.patch.2234319e750b@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 09:42:19 +0000
+Message-ID: <474702.rc3085502932@nixpkgs.nixlore.dev>
+In-Reply-To: <474702.rc3085306556@nixpkgs.nixlore.dev>
+References: <474702@nixpkgs.nixlore.dev> <474702.rc3085306556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474702#discussion_r3085306556
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474702#discussion_r3085502932
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  minimalOCamlVersion = "4.10";
 
-```suggestion
-  minimalOCamlVersion = "5.3";
-```
+This is strange. According to the opam file, it should work since 4.10. I assume this is an indirect dependency through the ppxlib >= 0.36 dependency. Perhaps we should better express the latter one? (and remove the then-redundant minimalOCamlVersion).
 
-Build fails otherwise.
+What do you think?
