@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffnet: 1.4.2 -> 1.5.0
-Date: Wed, 15 Apr 2026 10:44:55 +0000
-Message-ID: <509961.merged.1776249895@nixpkgs.nixlore.dev>
-In-Reply-To: <509961@nixpkgs.nixlore.dev>
-References: <509961@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.jasmin:_2025.06.1_=E2=86=92_2026.03?= =?utf-8?q?.1?=
+Date: Wed, 15 Apr 2026 11:08:42 +0000
+Message-ID: <509942.merged.1776251322@nixpkgs.nixlore.dev>
+In-Reply-To: <509942@nixpkgs.nixlore.dev>
+References: <509942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509942
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78a4a94f769b0fe8eeaf13b01ef7eac3744beb63.
+Merged into master as 729e5df34b13dd3d227713cfc031b710ac94fc7e.
