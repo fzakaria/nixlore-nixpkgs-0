@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ascii-magic: 2.7.4 -> 2.7.5
-Date: Wed, 15 Apr 2026 16:15:56 +0000
-Message-ID: <510341.patch.e0ef77ad10c9@nixpkgs.nixlore.dev>
-In-Reply-To: <510341@nixpkgs.nixlore.dev>
-References: <510341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/userborn: import legacy /var/lib/nixos state on first run
+Date: Wed, 15 Apr 2026 16:17:54 +0000
+Message-ID: <510342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510341/commits/e0ef77ad10c96a1bd3229f1aed76c2f372879268
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ascii-magic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When switching from `update-users-groups.pl` to [`services.userborn`](https://search.nixos.org/options?show=services.userborn.enable), ids that were allocated and later freed only live in `/var/lib/nixos/{uid,gid}-map`. userborn allocates from `/etc/passwd` alone, so without this a new user could get a previously-used uid and inherit file ownership.
 
-diff --git a/pkgs/development/python-modules/ascii-magic/default.nix b/pkgs/development/python-modules/ascii-magic/default.nix
-index 7975d183b84c..5ee519d18404 100644
---- a/pkgs/development/python-modules/ascii-magic/default.nix
-+++ b/pkgs/development/python-modules/ascii-magic/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ascii-magic";
--  version = "2.7.4";
-+  version = "2.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LeandroBarone";
-     repo = "python-ascii_magic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-werCg7LW7MKMoYp/QxZU74MSc6WmscwWfvGRG4Dn60c=";
-+    hash = "sha256-7Ek0+Gzpl49zdBX0hjW5bweIBDgzsyYu8/zuE08Egno=";
-   };
- 
-   build-system = [ setuptools ];
+`userborn-import-legacy.service` makes `/etc/passwd` a superset of the legacy maps by adding locked stub entries for every recorded name without a live entry, and creates `previous-userborn.json` from `declarative-{users,groups}` so userborn's first run under `mutableUsers` knows which entries were declarative.
+
+The unit has a `ConditionPathExists` on `uid-map` and a sentinel under `/var/lib/userborn`, so it runs at most once and is a no-op on fresh installs. It can be removed once the perl path has been gone for two releases.
+
+`nixosTests.userborn-migration` has been extended to test the new code.
+
+See: #475305
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510342
+base-commit: 0b4694db4a0737f8802ea4a40e2d9e7fcb13be7b
