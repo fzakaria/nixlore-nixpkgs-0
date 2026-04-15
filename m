@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluesky-pds: 0.4.208 -> 0.4.219
-Date: Wed, 15 Apr 2026 16:08:54 +0000
-Message-ID: <510338.patch.f83a2b8c27af@nixpkgs.nixlore.dev>
-In-Reply-To: <510338@nixpkgs.nixlore.dev>
-References: <510338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.1 -> 0.15.2
+Date: Wed, 15 Apr 2026 16:09:18 +0000
+Message-ID: <510312.r4115082669@nixpkgs.nixlore.dev>
+In-Reply-To: <510312@nixpkgs.nixlore.dev>
+References: <510312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510338/commits/f83a2b8c27afefa3bf7c3b315285596b3bde0dde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510312#pullrequestreview-4115082669
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluesky-pds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-index b146dc58b705..f56dfe0db76b 100644
---- a/pkgs/by-name/bl/bluesky-pds/package.nix
-+++ b/pkgs/by-name/bl/bluesky-pds/package.nix
-@@ -27,13 +27,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pds";
--  version = "0.4.208";
-+  version = "0.4.219";
- 
-   src = fetchFromGitHub {
-     owner = "bluesky-social";
-     repo = "pds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/porufe1XVtjEFMOv40+1G1n5WgaAJIvOv/KWkKgxuQ=";
-+    hash = "sha256-zXNg1rtXN9qdTBvRlSiPlRu6k1Pv3T8nhROsEarev5U=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/service";
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-TZ+lUdICkLZfHPvU1qEUeB3wasBKJpGo2lMk4eeyjas=";
-+    hash = "sha256-rZpimxX4oDXIaUdAkkNPEff6qYJ9C8KptsPWJKwPiFo=";
-   };
- 
-   buildPhase = ''
+Quick tests show no issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510312 --additional-package rustls-ffi.tests`
+Commit: `d2892e588fc76ac2559531e1a97d6cdb64fb8598`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- rustls-ffi
+- rustls-ffi.tests.curl
+- rustls-ffi.tests.curl.bin
+- rustls-ffi.tests.curl.debug
+- rustls-ffi.tests.curl.dev
+- rustls-ffi.tests.curl.devdoc
+- rustls-ffi.tests.curl.man
+- rustls-ffi.tests.pkg-config
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
