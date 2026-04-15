@@ -1,15 +1,15 @@
-From: "nomadium" <nomadium@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpucycles: 20250925 -> 20260105
-Date: Tue, 14 Apr 2026 21:14:16 +0000
-Message-ID: <506147.c4247192438@nixpkgs.nixlore.dev>
-In-Reply-To: <506147@nixpkgs.nixlore.dev>
-References: <506147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noti: update project home
+Date: Wed, 15 Apr 2026 01:01:31 +0000
+Message-ID: <506415.merged.1776214891@nixpkgs.nixlore.dev>
+In-Reply-To: <506415@nixpkgs.nixlore.dev>
+References: <506415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506147#issuecomment-4247192438
-X-GitHub-Login: nomadium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506415
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imadnyc @jleightcap @kiike Hi folks! Is there anything I can do on my end to make this change easier to review and merge?
+Merged into master as 5d1bcbe797d6e88b07eb009390134c45118e7e8e.
