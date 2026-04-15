@@ -1,17 +1,23 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] rollo-printer: init at 1.8.4
-Date: Wed, 15 Apr 2026 15:34:30 +0000
-Message-ID: <510328.r4114860621@nixpkgs.nixlore.dev>
-In-Reply-To: <510328@nixpkgs.nixlore.dev>
-References: <510328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imap-tools: 1.11.1 -> 1.12.0
+Date: Wed, 15 Apr 2026 15:34:45 +0000
+Message-ID: <510171.rc3087619649@nixpkgs.nixlore.dev>
+In-Reply-To: <510171.patch.2a8e509e8144@nixpkgs.nixlore.dev>
+References: <510171@nixpkgs.nixlore.dev> <510171.patch.2a8e509e8144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510328#pullrequestreview-4114860621
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510171#discussion_r3087619649
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
+> @@ -8,14 +8,14 @@
+>  
+>  buildPythonPackage rec {
 
-Reviewed-by: shymega <shymega@users.noreply.github.com>
+```suggestion
+buildPythonPackage (finalAttrs:
+```
+nit: update to finalAttrs. Feel free to ignore :)
