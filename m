@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.django-filter: 25.1 -> 25.2
-Date: Wed, 15 Apr 2026 21:32:29 +0000
-Message-ID: <476880.c4255658352@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 22:30:28 +0000
+Message-ID: <476880.c4256077974@nixpkgs.nixlore.dev>
 In-Reply-To: <476880@nixpkgs.nixlore.dev>
 References: <476880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476880#issuecomment-4255658352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476880#issuecomment-4256077974
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 476880`
-Commit: `2048b1e639e99f2cf441829bd3ab7d41ae497686`
+Commit: `0015cfcdf25ddab2917501425de5abf861bf1dbf`
 
 ---
 ### `x86_64-linux`
@@ -28,8 +28,8 @@ Commit: `2048b1e639e99f2cf441829bd3ab7d41ae497686`
 
   :x: 14 packages failed to build:
 
-- pretix
-- pretix.dist
+- inventree
+- inventree.dist
 - python313Packages.pylint-django
 - python313Packages.pylint-django.dist
 - python314Packages.pylint-django
@@ -50,8 +50,6 @@ Commit: `2048b1e639e99f2cf441829bd3ab7d41ae497686`
 - froide-govplan
 - froide-govplan.dist
 - froide.dist
-- inventree
-- inventree.dist
 - lasuite-docs
 - lasuite-docs.dist
 - lasuite-meet
@@ -63,6 +61,8 @@ Commit: `2048b1e639e99f2cf441829bd3ab7d41ae497686`
 - pretalx
 - pretalx.dist
 - pretalx.static
+- pretix
+- pretix.dist
 - python313Packages.django-countries
 - python313Packages.django-countries.dist
 - python313Packages.django-filingcabinet
@@ -150,27 +150,27 @@ Commit: `2048b1e639e99f2cf441829bd3ab7d41ae497686`
 
 Error logs: `x86_64-linux`
 
-pretix
-<pre>adding &#x27;pretix/testutils/settings.py&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/METADATA&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/WHEEL&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/entry_points.txt&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/top_level.txt&#x27;
-adding &#x27;pretix-2026.3.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built pretix-2026.3.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/pretix-2026.3.1...OK
-Repacking wheel as ./pretix-2026.3.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-buildPhase completed in 51 seconds
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pretix-2026.3.1-py3-none-any.whl
-  - django-filter==25.1 not satisfied by version 25.2</pre>
+inventree
+<pre>    self.fail(self._formatMessage(msg, standardMsg))
+    ^^^^^^^^^^^
+  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/unittest/case.py&quot;, line 732, in fail
+    raise self.failureException(msg)
+    ^^^^^^^^^^^^^^^
+AssertionError: 16.02629017829895 not less than or equal to 15
+
+----------------------------------------------------------------------
+Ran 749 tests in 116.687s
+
+FAILED (failures=1)
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...
+Destroying test database for alias &#x27;default&#x27;...</pre>
 
 python313Packages.pylint-django
 <pre>unpacking source archive /nix/store/jh4vqpx5g91phzw731dddhs9mwlkjy4k-source
