@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Release 25.11] dolibarr: mark as insecure
-Date: Wed, 15 Apr 2026 23:21:35 +0000
-Message-ID: <510438.rc3089957464@nixpkgs.nixlore.dev>
-In-Reply-To: <510438.patch.33408fa0b397@nixpkgs.nixlore.dev>
-References: <510438@nixpkgs.nixlore.dev> <510438.patch.33408fa0b397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.4.3 -> 3.4.4
+Date: Wed, 15 Apr 2026 23:24:47 +0000
+Message-ID: <510405.merged.1776295487@nixpkgs.nixlore.dev>
+In-Reply-To: <510405@nixpkgs.nixlore.dev>
+References: <510405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510438#discussion_r3089957464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510405
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-> @@ -46,5 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://dolibarr.org/";
->      license = lib.licenses.gpl3Plus;
->      maintainers = with lib.maintainers; [ GaetanLepage ];
-> +  }
-> +  // lib.versionOlder {
-
-What's this?
+Merged into master as 21ef5523e682a1ffd4c26883402f778ae1d42c93.
