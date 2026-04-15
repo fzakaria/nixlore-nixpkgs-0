@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] bluesky-pds: 0.4.208 -> 0.4.219
-Date: Wed, 15 Apr 2026 17:49:10 +0000
-Message-ID: <510360.c4254249838@nixpkgs.nixlore.dev>
-In-Reply-To: <510360@nixpkgs.nixlore.dev>
-References: <510360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages: 7.2.1 -> 7.2.2
+Date: Wed, 15 Apr 2026 17:51:16 +0000
+Message-ID: <510349.r4115702879@nixpkgs.nixlore.dev>
+In-Reply-To: <510349@nixpkgs.nixlore.dev>
+References: <510349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510360#issuecomment-4254249838
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510349#pullrequestreview-4115702879
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@t4ccer wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: t4ccer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: t4ccer is a maintainer of all touched packages.
+Change looks good to me, thanks!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
