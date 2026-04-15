@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 147.0.7727.55 -> 147.0.7727.101
-Date: Wed, 15 Apr 2026 21:32:59 +0000
-Message-ID: <510419.r4116974521@nixpkgs.nixlore.dev>
-In-Reply-To: <510419@nixpkgs.nixlore.dev>
-References: <510419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "signal-desktop: deprecate commandLineArgs override"
+Date: Wed, 15 Apr 2026 21:35:31 +0000
+Message-ID: <510420.c4255688004@nixpkgs.nixlore.dev>
+In-Reply-To: <510420@nixpkgs.nixlore.dev>
+References: <510420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510419#pullrequestreview-4116974521
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510420#issuecomment-4255688004
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+I agree that it makes little sense, so feel free to do a proper deprecation with a clear migration path, or implement `commandLineArgs` differently. Do not just break my config and force me to figure out a replacement.
