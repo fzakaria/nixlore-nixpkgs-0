@@ -1,24 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishMinimal: rename to fish.minimal
-Date: Wed, 15 Apr 2026 20:26:16 +0000
-Message-ID: <510353.rc3089162343@nixpkgs.nixlore.dev>
-In-Reply-To: <510353.rc3088983701@nixpkgs.nixlore.dev>
-References: <510353@nixpkgs.nixlore.dev> <510353.rc3088983701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-github-datasource: 1.9.2 -> 2.8.0
+Date: Wed, 15 Apr 2026 20:26:17 +0000
+Message-ID: <510130.r4116591622@nixpkgs.nixlore.dev>
+In-Reply-To: <510130@nixpkgs.nixlore.dev>
+References: <510130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510353#discussion_r3089162343
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510130#pullrequestreview-4116591622
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
-> @@ -386,6 +387,9 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    passthru = {
-> +    minimal = fish.override {
-> +      usePython = false;
-> +    };
+Approved.
 
-Good idea :)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
