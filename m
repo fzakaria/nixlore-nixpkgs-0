@@ -1,15 +1,17 @@
-From: "KucharczykL" <KucharczykL@users.noreply.github.com>
+From: "Acconut" <Acconut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: fix app icon for linux, adopt
-Date: Wed, 15 Apr 2026 16:05:13 +0000
-Message-ID: <505535.c4253595842@nixpkgs.nixlore.dev>
-In-Reply-To: <505535@nixpkgs.nixlore.dev>
-References: <505535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tusd: init module
+Date: Wed, 15 Apr 2026 18:24:12 +0000
+Message-ID: <505412.r4115927630@nixpkgs.nixlore.dev>
+In-Reply-To: <505412@nixpkgs.nixlore.dev>
+References: <505412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505535#issuecomment-4253595842
-X-GitHub-Login: KucharczykL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412#pullrequestreview-4115927630
+X-GitHub-Login: Acconut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a general guideline regarding version pinning when packaging Electron apps?
+Approved.
+
+Reviewed-by: Acconut <Acconut@users.noreply.github.com>
