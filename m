@@ -1,112 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.solders: init at 0.27.1
-Date: Wed, 15 Apr 2026 07:51:29 +0000
-Message-ID: <510213.patch.a080aa5e3f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.iocsearcher: 2.5.7 -> 2.7.2
+Date: Wed, 15 Apr 2026 07:51:30 +0000
+Message-ID: <510213.patch.29febf3a0529@nixpkgs.nixlore.dev>
 In-Reply-To: <510213@nixpkgs.nixlore.dev>
 References: <510213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510213/commits/a080aa5e3f5522a312f21bb54b6ab231f1a32575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510213/commits/29febf3a052921dba7ccb4f14472fd7818b8c37e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python toolkit for Solana
-
-https://github.com/kevinheavey/solders
+Changelog: https://github.com/malicialab/iocsearcher/releases/tag/v2.7.2
 ---
- .../python-modules/solders/default.nix        | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/solders/default.nix
+ pkgs/development/python-modules/iocsearcher/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solders/default.nix b/pkgs/development/python-modules/solders/default.nix
-new file mode 100644
-index 000000000000..ec0e8d023f4c
---- /dev/null
-+++ b/pkgs/development/python-modules/solders/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cargo,
-+  pkgs,
-+  fetchFromGitHub,
-+  jsonalias,
-+  openssl,
-+  pkg-config,
-+  rustc,
-+  rustPlatform,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "solders";
-+  version = "0.27.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kevinheavey";
-+    repo = "solders";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-a3G3mMJvnO24w6WEJnEkYUNinXWHR26KupIlq5eik8A=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-+8iaA1Cs+7qiDfQpwPAWSZ1HuF85WaDZB3MN57QOodI=";
-+  };
-+
-+  pythonRelaxDeps = [ "jsonalias" ];
-+
-+  build-system = [
-+    cargo
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    pkgs.zstd
-+  ];
-+
-+  dependencies = [
-+    jsonalias
-+    typing-extensions
-+  ];
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = true;
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+    PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" [
-+      openssl
-+      pkgs.zstd
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "solders" ];
-+
-+  meta = {
-+    description = "Python toolkit for Solana";
-+    homepage = "https://github.com/kevinheavey/solders";
-+    changelog = "https://github.com/kevinheavey/solders/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b706727aafe6..f8bd6bc284fd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18066,6 +18066,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/iocsearcher/default.nix b/pkgs/development/python-modules/iocsearcher/default.nix
+index 42cc79000e17..059ca673e773 100644
+--- a/pkgs/development/python-modules/iocsearcher/default.nix
++++ b/pkgs/development/python-modules/iocsearcher/default.nix
+@@ -17,18 +17,19 @@
+   python-magic,
+   readabilipy,
+   setuptools,
++  solders,
+ }:
  
-   solc-select = callPackage ../development/python-modules/solc-select { };
+ buildPythonPackage rec {
+   pname = "iocsearcher";
+-  version = "2.5.7";
++  version = "2.7.2";
+   pyproject = true;
  
-+  solders = callPackage ../development/python-modules/solders { };
-+
-   solidpython2 = callPackage ../development/python-modules/solidpython2 { };
+   src = fetchFromGitHub {
+     owner = "malicialab";
+     repo = "iocsearcher";
+     tag = "v${version}";
+-    hash = "sha256-qykPMtdGjys6d1cdP6cM/lmtU5WR/jk9tc9g+8uc31E=";
++    hash = "sha256-XoBb3V/2ZMrGV+i0abt7+/xEFqv6f0y99scaw8aav04=";
+   };
  
-   solo-python = callPackage ../development/python-modules/solo-python { };
+   build-system = [ setuptools ];
+@@ -48,6 +49,7 @@ buildPythonPackage rec {
+     phonenumbers
+     python-magic
+     readabilipy
++    solders
+   ]
+   ++ eth-hash.optional-dependencies.pycryptodome;
+ 
