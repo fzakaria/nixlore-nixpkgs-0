@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
-Date: Wed, 15 Apr 2026 16:22:33 +0000
-Message-ID: <509836.rc3087890655@nixpkgs.nixlore.dev>
-In-Reply-To: <509836.rc3082729085@nixpkgs.nixlore.dev>
-References: <509836@nixpkgs.nixlore.dev> <509836.rc3082729085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins: 0.69.0 -> 0.70.0
+Date: Wed, 15 Apr 2026 16:23:04 +0000
+Message-ID: <509562.merged.1776270184@nixpkgs.nixlore.dev>
+In-Reply-To: <509562@nixpkgs.nixlore.dev>
+References: <509562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#discussion_r3087890655
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -79,34 +75,47 @@ stdenv.mkDerivation rec {
-> [...]
-> +    fortran
-> +  ];
->  
->    buildInputs =
-> -    optional fortranSupport fortran ++ optional szipSupport szip ++ optional javaSupport jdk;
-> -
-> -  propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
-> +    lib.optionals fortranSupport [
-
-That post is from 2020. There has not been a community consensus since then. I rather agree with lheckeman on this. There should be consensus before we start changing everything.
+Merged into master as 3ded3dec5dc385357b8698093d9ab401ef621418.
