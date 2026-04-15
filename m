@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch3d: cleanup, fix build with cudaSupport
-Date: Wed, 15 Apr 2026 17:20:13 +0000
-Message-ID: <510334.r4115487117@nixpkgs.nixlore.dev>
-In-Reply-To: <510334@nixpkgs.nixlore.dev>
-References: <510334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttop: 1.5.7 -> 1.6.1
+Date: Wed, 15 Apr 2026 17:21:50 +0000
+Message-ID: <510174.merged.1776273710@nixpkgs.nixlore.dev>
+In-Reply-To: <510174@nixpkgs.nixlore.dev>
+References: <510174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510334#pullrequestreview-4115487117
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510174
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Merged into master as 1725d1aa0ca45d6b42c2f4212998ab8920fd86a1.
