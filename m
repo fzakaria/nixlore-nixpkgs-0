@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] rollo-printer: init at 1.8.4
-Date: Wed, 15 Apr 2026 15:32:47 +0000
-Message-ID: <510328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rollo-printer: init at 1.8.4
+Date: Wed, 15 Apr 2026 15:32:48 +0000
+Message-ID: <510328.patch.900522d30e46@nixpkgs.nixlore.dev>
+In-Reply-To: <510328@nixpkgs.nixlore.dev>
+References: <510328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510328/commits/900522d30e46b2f315df154cddd76604a351b670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #464258.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c2271c2b82c717443d30d1080d55f88757b72869)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510328
-base-commit: 962d32b28fb238474d97a6ca69c9fe5af56fb7bd
+ pkgs/by-name/ro/rollo-printer/package.nix | 36 +++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rollo-printer/package.nix
+
+diff --git a/pkgs/by-name/ro/rollo-printer/package.nix b/pkgs/by-name/ro/rollo-printer/package.nix
+new file mode 100644
+index 000000000000..a6fde4edb3f1
+--- /dev/null
++++ b/pkgs/by-name/ro/rollo-printer/package.nix
+@@ -0,0 +1,36 @@
++{
++  cups,
++  fetchurl,
++  lib,
++  stdenv,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rollo-printer";
++  version = "1.8.4";
++
++  src = fetchurl {
++    url = "https://rollo-main.b-cdn.net/driver-dl/linux/rollo-cups-driver-${finalAttrs.version}.tar.gz";
++    hash = "sha256-v61/5HY25cvhVbHF+dXOOGrDfZZzvvicJEy7MKTAG10=";
++  };
++
++  nativeBuildInputs = [ cups ];
++
++  buildInputs = [ cups ];
++
++  makeFlags = [
++    "CUPS_DATADIR=${placeholder "out"}/share/cups"
++    "CUPS_SERVERBIN=${placeholder "out"}/lib/cups"
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "CUPS driver for Rollo label printers";
++    homepage = "https://www.rollo.com/driver-linux/";
++    license = with lib.licenses; gpl3Plus;
++    maintainers = with lib.maintainers; [ shymega ];
++    platforms = cups.meta.platforms;
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++})
