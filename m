@@ -1,76 +1,112 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.jsonalias: init at 0.1.2
-Date: Wed, 15 Apr 2026 07:51:28 +0000
-Message-ID: <510213.patch.1f5ab16a0ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.solders: init at 0.27.1
+Date: Wed, 15 Apr 2026 07:51:29 +0000
+Message-ID: <510213.patch.a080aa5e3f55@nixpkgs.nixlore.dev>
 In-Reply-To: <510213@nixpkgs.nixlore.dev>
 References: <510213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510213/commits/1f5ab16a0ee78563d909cd8473cfc41e8490293e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510213/commits/a080aa5e3f5522a312f21bb54b6ab231f1a32575
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library that defines a Json type alias for Python
+Python toolkit for Solana
 
-https://github.com/kevinheavey/jsonalias
+https://github.com/kevinheavey/solders
 ---
- .../python-modules/jsonalias/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonalias/default.nix
+ .../python-modules/solders/default.nix        | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/solders/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonalias/default.nix b/pkgs/development/python-modules/jsonalias/default.nix
+diff --git a/pkgs/development/python-modules/solders/default.nix b/pkgs/development/python-modules/solders/default.nix
 new file mode 100644
-index 000000000000..20f58b3e20f3
+index 000000000000..ec0e8d023f4c
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonalias/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/solders/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  cargo,
++  pkgs,
 +  fetchFromGitHub,
-+  poetry-core,
++  jsonalias,
++  openssl,
++  pkg-config,
++  rustc,
++  rustPlatform,
++  typing-extensions,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "jsonalias";
-+  version = "0.1.2";
++  pname = "solders";
++  version = "0.27.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "kevinheavey";
-+    repo = "jsonalias";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1Pb0VpwnAZiv3z+Ur6FS0LV4D9xKvrfAdUtulvr6ACg=";
++    repo = "solders";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-a3G3mMJvnO24w6WEJnEkYUNinXWHR26KupIlq5eik8A=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-+8iaA1Cs+7qiDfQpwPAWSZ1HuF85WaDZB3MN57QOodI=";
++  };
 +
-+  pythonImportsCheck = [ "jsonalias" ];
++  pythonRelaxDeps = [ "jsonalias" ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  build-system = [
++    cargo
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
++  ];
++
++  buildInputs = [
++    openssl
++    pkgs.zstd
++  ];
++
++  dependencies = [
++    jsonalias
++    typing-extensions
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++    PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" [
++      openssl
++      pkgs.zstd
++    ];
++  };
++
++  pythonImportsCheck = [ "solders" ];
 +
 +  meta = {
-+    description = "Library that defines a Json type alias for Python";
-+    homepage = "https://github.com/kevinheavey/jsonalias";
-+    changelog = "https://github.com/kevinheavey/jsonalias/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Python toolkit for Solana";
++    homepage = "https://github.com/kevinheavey/solders";
++    changelog = "https://github.com/kevinheavey/solders/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19766c3d076b..b706727aafe6 100644
+index b706727aafe6..f8bd6bc284fd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7979,6 +7979,8 @@ self: super: with self; {
+@@ -18066,6 +18066,8 @@ self: super: with self; {
  
-   jsonable = callPackage ../development/python-modules/jsonable { };
+   solc-select = callPackage ../development/python-modules/solc-select { };
  
-+  jsonalias = callPackage ../development/python-modules/jsonalias { };
++  solders = callPackage ../development/python-modules/solders { };
 +
-   jsonargparse = callPackage ../development/python-modules/jsonargparse { };
+   solidpython2 = callPackage ../development/python-modules/solidpython2 { };
  
-   jsonconversion = callPackage ../development/python-modules/jsonconversion { };
+   solo-python = callPackage ../development/python-modules/solo-python { };
