@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.mellow-nvim: init at 0-unstable-2026-03-30
-Date: Wed, 15 Apr 2026 11:51:59 +0000
-Message-ID: <510272.r4113264258@nixpkgs.nixlore.dev>
-In-Reply-To: <510272@nixpkgs.nixlore.dev>
-References: <510272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ocamlPackages.ppx_mikmatch: init at 1.3
+Date: Wed, 15 Apr 2026 11:52:06 +0000
+Message-ID: <510276.merged.1776253926@nixpkgs.nixlore.dev>
+In-Reply-To: <510276@nixpkgs.nixlore.dev>
+References: <510276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510272#pullrequestreview-4113264258
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510276
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.11 as 683f89c8ca8bc58be9d14482ef5c65d5644cfeeb.
