@@ -1,25 +1,148 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.django-filter: 25.1 -> 25.2
-Date: Wed, 15 Apr 2026 23:10:31 +0000
-Message-ID: <476880.rc3089919912@nixpkgs.nixlore.dev>
-In-Reply-To: <476880.patch.a2755f65ee72@nixpkgs.nixlore.dev>
-References: <476880@nixpkgs.nixlore.dev> <476880.patch.a2755f65ee72@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 23:58:41 +0000
+Message-ID: <476880.c4256464040@nixpkgs.nixlore.dev>
+In-Reply-To: <476880@nixpkgs.nixlore.dev>
+References: <476880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476880#discussion_r3089919912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476880#issuecomment-4256464040
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-> @@ -43,6 +44,11 @@ buildPythonPackage rec {
->    ]
->    ++ lib.concatAttrValues optional-dependencies;
->  
-> +  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-> +    # wand.exceptions.MissingDelegateError: no decode delegate for this image format `/build/magick-lrArm0xpiV1QwzlZGggxB3ozn5LoEvc0' @ error/constitute.c/ReadImage/752
-> +    "test_gif"
-> +  ];
+## `nixpkgs-review` result
 
-Hold on, now also flaky on Python 3.13. 👀
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476880 --skip-package chromedriver-unwrapped --skip-package chromedriver-unwrapped-147.0.7727.101`
+Commit: `a2755f65ee720880cc1d57c50d8bee36ea085a45`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+
+  :white_check_mark: 118 packages built:
+
+- authentik
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- inventree
+- inventree.dist
+- lasuite-docs
+- lasuite-docs.dist
+- lasuite-meet
+- lasuite-meet.dist
+- netbox (netbox_4_5)
+- paperless-ngx
+- paperless-ngx.dist
+- peering-manager
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python313Packages.django-countries
+- python313Packages.django-countries.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-filter
+- python313Packages.django-filter.dist
+- python313Packages.django-graphiql-debug-toolbar
+- python313Packages.django-graphiql-debug-toolbar.dist
+- python313Packages.django-tables2
+- python313Packages.django-tables2.dist
+- python313Packages.drf-spectacular
+- python313Packages.drf-spectacular.dist
+- python313Packages.drf-standardized-errors
+- python313Packages.drf-standardized-errors.dist
+- python313Packages.graphene-django
+- python313Packages.graphene-django.dist
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-floorplan-plugin
+- python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
+- python313Packages.pylint-django
+- python313Packages.pylint-django.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+- python313Packages.willow
+- python313Packages.willow.dist
+- python314Packages.django-countries
+- python314Packages.django-countries.dist
+- python314Packages.django-filingcabinet
+- python314Packages.django-filingcabinet.dist
+- python314Packages.django-filter
+- python314Packages.django-filter.dist
+- python314Packages.django-graphiql-debug-toolbar
+- python314Packages.django-graphiql-debug-toolbar.dist
+- python314Packages.django-tables2
+- python314Packages.django-tables2.dist
+- python314Packages.drf-spectacular
+- python314Packages.drf-spectacular.dist
+- python314Packages.drf-standardized-errors
+- python314Packages.drf-standardized-errors.dist
+- python314Packages.graphene-django
+- python314Packages.graphene-django.dist
+- python314Packages.netbox-bgp
+- python314Packages.netbox-bgp.dist
+- python314Packages.netbox-documents
+- python314Packages.netbox-documents.dist
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-interface-synchronization.dist
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-plugin-prometheus-sd.dist
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-qrcode.dist
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-reorder-rack.dist
+- python314Packages.netbox-routing
+- python314Packages.netbox-routing.dist
+- python314Packages.pylint-django
+- python314Packages.pylint-django.dist
+- python314Packages.wagtail
+- python314Packages.wagtail-factories
+- python314Packages.wagtail-factories.dist
+- python314Packages.wagtail-localize
+- python314Packages.wagtail-localize.dist
+- python314Packages.wagtail-modeladmin
+- python314Packages.wagtail-modeladmin.dist
+- python314Packages.wagtail.dist
+- python314Packages.willow
+- python314Packages.willow.dist
+- tandoor-recipes
+- weblate
+- weblate.dist
+- weblate.static
