@@ -1,21 +1,29 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ente: migrate test from minio to garage, minor fixes
-Date: Wed, 15 Apr 2026 21:33:53 +0000
-Message-ID: <509708.c4255671871@nixpkgs.nixlore.dev>
-In-Reply-To: <509708@nixpkgs.nixlore.dev>
-References: <509708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
+Date: Wed, 15 Apr 2026 21:34:53 +0000
+Message-ID: <509836.rc3089507448@nixpkgs.nixlore.dev>
+In-Reply-To: <509836.rc3082729085@nixpkgs.nixlore.dev>
+References: <509836@nixpkgs.nixlore.dev> <509836.rc3082729085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708#issuecomment-4255671871
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#discussion_r3089507448
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would just keep it at something along the lines of "you need an S3 compatible object storage. You can self host that with software like Garage (here is a link with instructions on how to set that up).
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -79,34 +75,47 @@ stdenv.mkDerivation rec {
+> [...]
+> +    fortran
+> +  ];
+>  
+>    buildInputs =
+> -    optional fortranSupport fortran ++ optional szipSupport szip ++ optional javaSupport jdk;
+> -
+> -  propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
+> +    lib.optionals fortranSupport [
 
-And then put the garage specifics into https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/garage.md or the like.
+> That post is from 2020. There has not been a community consensus since then. I rather agree with lheckeman on this. There should be consensus before we start changing everything.
 
-And then continue with now you've got a hostname, bucket name, access key and secret key. Put them into these places.
-
-That way it's also easy to follow when you don't want to use garage because you make the split exactly where both of those services meet in a standardized way.
+OK I see. This is not worth me insisting so I dropped that commit.
