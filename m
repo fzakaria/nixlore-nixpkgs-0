@@ -1,27 +1,59 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
-Date: Wed, 15 Apr 2026 14:20:55 +0000
-Message-ID: <509068.rc3087162897@nixpkgs.nixlore.dev>
-In-Reply-To: <509068.rc3087113705@nixpkgs.nixlore.dev>
-References: <509068@nixpkgs.nixlore.dev> <509068.rc3087113705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: 0.30.1 -> 0.33.0
+Date: Wed, 15 Apr 2026 14:24:45 +0000
+Message-ID: <509219.c4252881526@nixpkgs.nixlore.dev>
+In-Reply-To: <509219@nixpkgs.nixlore.dev>
+References: <509219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#discussion_r3087162897
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509219#issuecomment-4252881526
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -24,18 +25,23 @@
-> [...]
->    };
->  
->    sourceRoot = "${finalAttrs.src.name}/codex-rs";
->  
-> -  cargoHash = "sha256-7rexlmc79eUkwcqTa8rN3GFDy1dWs+0h/SUllZqAcpM=";
-> +  cargoHash = "sha256-VY97UmTju9p+0rjdHXPaIq7JWTebZCrFzzrxyIjxaOg=";
-> +
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+## `nixpkgs-review` result
 
-In that case shouldn't the guard also be removed from line 79?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509219 -p task-keeper -p task-keeper.tests`
+Commit: [`d308aa9ef774ada74b5e25244259f4c1d85152b8`](https://github.com/NixOS/nixpkgs/commit/d308aa9ef774ada74b5e25244259f4c1d85152b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d308aa9ef774ada74b5e25244259f4c1d85152b8..pull/509219/head))
+Merge: [`69542ff3f33c4253eda96708ef84f2aeba4081d8`](https://github.com/NixOS/nixpkgs/commit/69542ff3f33c4253eda96708ef84f2aeba4081d8)
+
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/24458845022
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- task-keeper
+- task-keeper.tests.justfile
+- task-keeper.tests.makefile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- task-keeper
+- task-keeper.tests.justfile
+- task-keeper.tests.makefile
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- task-keeper
+- task-keeper.tests.justfile
+- task-keeper.tests.makefile
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- task-keeper
+- task-keeper.tests.justfile
+- task-keeper.tests.makefile
