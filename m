@@ -1,13 +1,13 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] task-keeper: 0.30.1 -> 0.33.0
-Date: Wed, 15 Apr 2026 21:38:59 +0000
-Message-ID: <509219.rc3089525010@nixpkgs.nixlore.dev>
-In-Reply-To: <509219.patch.38e02414f1dd@nixpkgs.nixlore.dev>
-References: <509219@nixpkgs.nixlore.dev> <509219.patch.38e02414f1dd@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 21:42:50 +0000
+Message-ID: <509219.rc3089540625@nixpkgs.nixlore.dev>
+In-Reply-To: <509219.rc3089525010@nixpkgs.nixlore.dev>
+References: <509219@nixpkgs.nixlore.dev> <509219.rc3089525010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509219#discussion_r3089525010
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509219#discussion_r3089540625
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-pSMF0ORwHUV9H6RAMRaEt/A61MVIj5cQcsY+wDDyAwk=";
 > +  };
 
-Submitted upstream https://github.com/linux-china/task-keeper/pull/20
-but I as I wouldn't want to wait for it.
-
-I think it would be good to add a comment linking to that PR though (not sure I can do that on your branch 🤔 )
+Since i was in the process of merging this, i'll go ahead and push such a comment :+1:
