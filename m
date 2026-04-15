@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-language-server: 0.22.0 -> 0.24.0
-Date: Wed, 15 Apr 2026 06:56:57 +0000
-Message-ID: <510186.merged.1776236217@nixpkgs.nixlore.dev>
-In-Reply-To: <510186@nixpkgs.nixlore.dev>
-References: <510186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scim2-models: 0.6.11 -> 0.6.12
+Date: Wed, 15 Apr 2026 06:58:53 +0000
+Message-ID: <510115.merged.1776236333@nixpkgs.nixlore.dev>
+In-Reply-To: <510115@nixpkgs.nixlore.dev>
+References: <510115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510186
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510115
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d57c04ec4796718e08bd426c39c0120bfd8d2865.
+Merged into master as 94f63d72ebc9f508bb99c7ae16739ebea731988b.
