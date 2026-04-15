@@ -1,24 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Release 25.11] dolibarr: mark as insecure
-Date: Wed, 15 Apr 2026 23:31:29 +0000
-Message-ID: <510438.rc3089984426@nixpkgs.nixlore.dev>
-In-Reply-To: <510438.patch.33408fa0b397@nixpkgs.nixlore.dev>
-References: <510438@nixpkgs.nixlore.dev> <510438.patch.33408fa0b397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 3.5.7 -> 3.5.8
+Date: Wed, 15 Apr 2026 23:31:34 +0000
+Message-ID: <510414.c4256380439@nixpkgs.nixlore.dev>
+In-Reply-To: <510414@nixpkgs.nixlore.dev>
+References: <510414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510438#discussion_r3089984426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510414#issuecomment-4256380439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-> @@ -46,5 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://dolibarr.org/";
->      license = lib.licenses.gpl3Plus;
->      maintainers = with lib.maintainers; [ GaetanLepage ];
-> +
-> +    # https://github.com/NixOS/nixpkgs/issues/505605
-> +    insecure = true;
+@dtomvan wants to merge this PR.
 
-Also insecure is automatically marked when knownVulnerabilities is not empty.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
