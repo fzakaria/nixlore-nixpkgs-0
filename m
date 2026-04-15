@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/installFonts: init hook docs in manual
-Date: Tue, 14 Apr 2026 21:07:44 +0000
-Message-ID: <495663.c4247159319@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 03:42:14 +0000
+Message-ID: <495663.r4110614271@nixpkgs.nixlore.dev>
 In-Reply-To: <495663@nixpkgs.nixlore.dev>
 References: <495663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495663#issuecomment-4247159319
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495663#pullrequestreview-4110614271
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol done, also the redirect were not ordered properly with `ju` after `li`!
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
