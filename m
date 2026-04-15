@@ -1,27 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Wed, 15 Apr 2026 21:24:31 +0000
-Message-ID: <509970.rc3089455784@nixpkgs.nixlore.dev>
-In-Reply-To: <509970.rc3089072394@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev> <509970.rc3089072394@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 21:26:39 +0000
+Message-ID: <509970.merged.1776288399@nixpkgs.nixlore.dev>
+In-Reply-To: <509970@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3089455784
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -511,6 +511,32 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
-> [...]
->  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
->  
-> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
-> +
-> +`__structuredAttrs` defines how derivation attributes are passed to the builder.
-> +
-> +If enabled, a shell script and a JSON representation of the derivation attributes are created.
-> +
-
-Ah, thanks. I was already getting quite annoyed with making a new paragraph for each sentence lol
+Merged into master as d50cfa5c6b181542d001baa5bb4c73178371cf61.
