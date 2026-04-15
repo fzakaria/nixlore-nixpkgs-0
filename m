@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Wed, 15 Apr 2026 14:47:09 +0000
-Message-ID: <509970.r4114538074@nixpkgs.nixlore.dev>
-In-Reply-To: <509970@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.1_=E2=86=92_2.52.2?=
+Date: Wed, 15 Apr 2026 15:02:12 +0000
+Message-ID: <510013.merged.1776265332@nixpkgs.nixlore.dev>
+In-Reply-To: <510013@nixpkgs.nixlore.dev>
+References: <510013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#pullrequestreview-4114538074
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510013
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm pretty happy with this.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as bd7d1b03e7694e91cb2159c16afa97799628f7ce.
