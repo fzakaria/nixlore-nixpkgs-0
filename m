@@ -1,52 +1,24 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: 26Q1 -> 26Q2
-Date: Wed, 15 Apr 2026 19:12:15 +0000
-Message-ID: <509411.c4254754598@nixpkgs.nixlore.dev>
-In-Reply-To: <509411@nixpkgs.nixlore.dev>
-References: <509411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.6.0 -> 6.7.0
+Date: Wed, 15 Apr 2026 19:23:31 +0000
+Message-ID: <509094.r4116249193@nixpkgs.nixlore.dev>
+In-Reply-To: <509094@nixpkgs.nixlore.dev>
+References: <509094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509411#issuecomment-4254754598
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509094#pullrequestreview-4116249193
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- `aider-chat-full` is an [existing failure](https://hydra.nixos.org/job/nixpkgs/unstable/aider-chat-full.aarch64-darwin) on `aarch64-darwin`
+- Given that we're not seeing any build regressions on `x86_64-linux` or `aarch64-darwin`, the GHA build results for this PR seem to be unreliable, and the upstream changelog looks pretty harmless, I'd say the risk of this breaking anything is pretty low.
 
-Command: `nixpkgs-review pr 509411`
-Commit: [`63a954cf5b1aae6a5124c66051e1bf40c3e00204`](https://github.com/NixOS/nixpkgs/commit/63a954cf5b1aae6a5124c66051e1bf40c3e00204) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63a954cf5b1aae6a5124c66051e1bf40c3e00204..pull/509411/head))
-Merge: [`1600b488c901249a8577d3031126aad09f88c867`](https://github.com/NixOS/nixpkgs/commit/1600b488c901249a8577d3031126aad09f88c867)
+Therefore I think this PR is good to go!
 
-Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/24467536907
+@sarahec Thanks for running nixpkgs-review on `aarch64-darwin`!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- openroad
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openroad
+Reviewed-by: thunze <thunze@users.noreply.github.com>
