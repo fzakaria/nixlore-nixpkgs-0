@@ -1,27 +1,15 @@
-From: "toelke" <toelke@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okapi-ed: init at 0.4.1
-Date: Tue, 14 Apr 2026 20:19:48 +0000
-Message-ID: <505206.rc3082162454@nixpkgs.nixlore.dev>
-In-Reply-To: <505206.rc3080466950@nixpkgs.nixlore.dev>
-References: <505206@nixpkgs.nixlore.dev> <505206.rc3080466950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathics-scanner: init at 2.0.0
+Date: Wed, 15 Apr 2026 01:20:09 +0000
+Message-ID: <505154.closed.1776216009@nixpkgs.nixlore.dev>
+In-Reply-To: <505154@nixpkgs.nixlore.dev>
+References: <505154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505206#discussion_r3082162454
-X-GitHub-Login: toelke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505154
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ok/okapi-ed/package.nix b/pkgs/by-name/ok/okapi-ed/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  makeBinaryWrapper,
-> +  ripgrep,
-> +  rustPlatform,
-> +}:
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  __structuredAttrs = true;
-
-Would that be "more correct"?
+Closed without merging.
