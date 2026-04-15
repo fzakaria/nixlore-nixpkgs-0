@@ -1,29 +1,29 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] hdf5-cpp: migrate to by-name
-Date: Wed, 15 Apr 2026 13:27:12 +0000
-Message-ID: <510302.patch.9131c0470581@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] hdf5-mpi: migrate to by-name
+Date: Wed, 15 Apr 2026 13:27:13 +0000
+Message-ID: <510302.patch.bc456b882577@nixpkgs.nixlore.dev>
 In-Reply-To: <510302@nixpkgs.nixlore.dev>
 References: <510302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510302/commits/9131c04705815485157fa6d9d6d03cbb7afd7c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510302/commits/bc456b882577e3e7e60e306b4f231f0439ed157d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5-cpp/package.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix      |  2 --
- 2 files changed, 11 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/hd/hdf5-cpp/package.nix
+ pkgs/by-name/hd/hdf5-mpi/package.nix | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix      |  5 -----
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/hd/hdf5-mpi/package.nix
 
-diff --git a/pkgs/by-name/hd/hdf5-cpp/package.nix b/pkgs/by-name/hd/hdf5-cpp/package.nix
+diff --git a/pkgs/by-name/hd/hdf5-mpi/package.nix b/pkgs/by-name/hd/hdf5-mpi/package.nix
 new file mode 100644
-index 000000000000..06f8ba11392c
+index 000000000000..099ae31106f4
 --- /dev/null
-+++ b/pkgs/by-name/hd/hdf5-cpp/package.nix
-@@ -0,0 +1,11 @@
++++ b/pkgs/by-name/hd/hdf5-mpi/package.nix
+@@ -0,0 +1,12 @@
 +{
 +  hdf5,
 +  ...
@@ -31,19 +31,23 @@ index 000000000000..06f8ba11392c
 +
 +hdf5.override (
 +  {
-+    cppSupport = true;
++    mpiSupport = true;
++    cppSupport = false;
 +  }
 +  // removeAttrs args [ "hdf5" ]
 +)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52003372b679..2f50422d3c82 100644
+index 2f50422d3c82..fdc5d3aa1f82 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2524,8 +2524,6 @@ with pkgs;
-     cppSupport = false;
-   };
+@@ -2519,11 +2519,6 @@ with pkgs;
  
--  hdf5-cpp = hdf5.override { cppSupport = true; };
+   hareThirdParty = recurseIntoAttrs (callPackage ./hare-third-party.nix { });
+ 
+-  hdf5-mpi = hdf5.override {
+-    mpiSupport = true;
+-    cppSupport = false;
+-  };
 -
    hdf5-fortran = hdf5.override { fortranSupport = true; };
  
