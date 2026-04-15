@@ -1,78 +1,107 @@
 From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pycryptotools: init at 0.3.1
-Date: Wed, 15 Apr 2026 13:17:59 +0000
-Message-ID: <510300.patch.ebf31a316d8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] satochip-utils: init at 0.4.0-beta
+Date: Wed, 15 Apr 2026 13:18:00 +0000
+Message-ID: <510300.patch.bc78d433c1e0@nixpkgs.nixlore.dev>
 In-Reply-To: <510300@nixpkgs.nixlore.dev>
 References: <510300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510300/commits/ebf31a316d8ca70981840227f294df873c4ad3c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510300/commits/bc78d433c1e090921bd2211132147a437889665d
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycryptotools/default.nix  | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycryptotools/default.nix
+ pkgs/by-name/sa/satochip-utils/package.nix | 82 ++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/sa/satochip-utils/package.nix
 
-diff --git a/pkgs/development/python-modules/pycryptotools/default.nix b/pkgs/development/python-modules/pycryptotools/default.nix
+diff --git a/pkgs/by-name/sa/satochip-utils/package.nix b/pkgs/by-name/sa/satochip-utils/package.nix
 new file mode 100644
-index 000000000000..9d95dc60895b
+index 000000000000..f5d270be184f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycryptotools/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/sa/satochip-utils/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  base58,
-+  cashaddress,
-+  pbkdf2,
-+  requests,
++  fetchFromGitHub,
++  copyDesktopItems,
++  makeDesktopItem,
++  makeBinaryWrapper,
++  python3,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pycryptotools";
-+  version = "0.3.1";
-+  pyproject = true;
++python3.pkgs.buildPythonApplication rec {
++  pname = "satochip-utils";
++  version = "0.4.0-beta";
++  format = "other";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-oXvBit2Z8o6QXC12ob1jX9A0wsev6Kfbtwz/fBmnRls=";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Toporin";
++    repo = "Satochip-Utils";
++    tag = "v${version}";
++    hash = "sha256-QOnW06sfSPN7tgsAfJYySpY4/+53x1hmxFJK/9s9Jhc=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    base58
-+    cashaddress
-+    pbkdf2
-+    requests
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeBinaryWrapper
 +  ];
 +
-+  pythonImportsCheck = [ "pycryptotools" ];
++  propagatedBuildInputs = with python3.pkgs; [
++    cbor2
++    customtkinter
++    mnemonic
++    pillow
++    pycryptotools
++    pyperclip
++    pyqrcode
++    pysatochip
++    pyscard
++    tkinter
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -d $out/lib/satochip-utils
++    cp -r . $out/lib/satochip-utils/
++
++    makeBinaryWrapper ${python3.interpreter} $out/bin/satochip-utils \
++      --set PYTHONPATH "$PYTHONPATH:$out/lib/satochip-utils" \
++      --add-flags "$out/lib/satochip-utils/satochip_utils.py"
++
++    install -Dm644 satochip_utils.png $out/share/icons/hicolor/128x128/apps/satochip-utils.png
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      desktopName = "Satochip Utils";
++      comment = "Configure your Satochip, Satodime or Seedkeeper hardware wallet card";
++      categories = [
++        "Finance"
++        "Security"
++        "Utility"
++      ];
++    })
++  ];
++
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python crypto coin tools";
-+    homepage = "https://github.com/Toporin/pycryptotools";
-+    license = lib.licenses.mit;
++    description = "GUI tool to configure Satochip, Satodime and Seedkeeper hardware wallet cards";
++    homepage = "https://satochip.io/satochip-utils/";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ stargate01 ];
++    mainProgram = "satochip-utils";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6cc71fc903cb..83d99f570abe 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13530,6 +13530,8 @@ self: super: with self; {
- 
-   pycryptodomex = callPackage ../development/python-modules/pycryptodomex { };
- 
-+  pycryptotools = callPackage ../development/python-modules/pycryptotools { };
-+
-   pycsdr = callPackage ../development/python-modules/pycsdr { };
- 
-   pycsspeechtts = callPackage ../development/python-modules/pycsspeechtts { };
