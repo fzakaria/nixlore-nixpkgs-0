@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpg-tui: migrate to by-name, refactor
-Date: Mon, 13 Apr 2026 20:38:17 +0000
-Message-ID: <502645.merged.1776112697@nixpkgs.nixlore.dev>
-In-Reply-To: <502645@nixpkgs.nixlore.dev>
-References: <502645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.audio: 2.0.10 -> 2.0.11
+Date: Wed, 15 Apr 2026 12:36:54 +0000
+Message-ID: <502669.merged.1776256614@nixpkgs.nixlore.dev>
+In-Reply-To: <502669@nixpkgs.nixlore.dev>
+References: <502669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502645
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4bae609694abf2d3699dd13cc96efe407f3613.
+Merged into master as 8763dc3425a57bc43802a54fead77c094846afc0.
