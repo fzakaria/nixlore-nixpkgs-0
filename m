@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 24.0.4 -> 24.1.3
-Date: Wed, 15 Apr 2026 07:54:45 +0000
-Message-ID: <510058.merged.1776239685@nixpkgs.nixlore.dev>
-In-Reply-To: <510058@nixpkgs.nixlore.dev>
-References: <510058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swiftlint: convert to finalAttrs, add linux support, tests and update script
+Date: Wed, 15 Apr 2026 07:54:49 +0000
+Message-ID: <510095.r4111756246@nixpkgs.nixlore.dev>
+In-Reply-To: <510095@nixpkgs.nixlore.dev>
+References: <510095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510058
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510095#pullrequestreview-4111756246
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc839e841ce2da5145a58365b58cb55b9fe75bc0.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
