@@ -1,36 +1,48 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.79.0 -> 1.82.0
-Date: Wed, 15 Apr 2026 23:51:09 +0000
-Message-ID: <510441.c4256441522@nixpkgs.nixlore.dev>
-In-Reply-To: <510441@nixpkgs.nixlore.dev>
-References: <510441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.resvg-py: 0.3.0 -> 0.3.1
+Date: Wed, 15 Apr 2026 23:54:42 +0000
+Message-ID: <510442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510441#issuecomment-4256441522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510442
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/baseplate-admin/resvg-py/releases/tag/0.3.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 510441`
-Commit: `bfd95095bd961e2623f76b8ecd0981263719a51e`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- lasuite-docs
-- lasuite-docs.dist
-- python313Packages.pydantic-ai-slim
-- python313Packages.pydantic-ai-slim.dist
-- python313Packages.pydantic-graph
-- python313Packages.pydantic-graph.dist
-- python314Packages.pydantic-ai-slim
-- python314Packages.pydantic-ai-slim.dist
-- python314Packages.pydantic-graph
-- python314Packages.pydantic-graph.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/510442
+base-commit: 7b110a97169d5c153c4d744fa47510c52c3cda61
