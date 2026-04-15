@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-generate-config: substitute bcachefs
-Date: Wed, 15 Apr 2026 14:21:07 +0000
-Message-ID: <510314.reopened.1776262867@nixpkgs.nixlore.dev>
-In-Reply-To: <510314@nixpkgs.nixlore.dev>
-References: <510314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgm2x: Pin to old C standard
+Date: Wed, 15 Apr 2026 14:25:48 +0000
+Message-ID: <510311.merged.1776263148@nixpkgs.nixlore.dev>
+In-Reply-To: <510311@nixpkgs.nixlore.dev>
+References: <510311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510311
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 197b8e61c7bba97b09b7dc67bb2cf28b235358db.
