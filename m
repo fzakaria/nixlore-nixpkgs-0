@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gajim: add socks support to httpx
-Date: Wed, 15 Apr 2026 09:03:27 +0000
-Message-ID: <510232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gajim: add socks support to httpx
+Date: Wed, 15 Apr 2026 09:03:28 +0000
+Message-ID: <510232.patch.f9df5921c42e@nixpkgs.nixlore.dev>
+In-Reply-To: <510232@nixpkgs.nixlore.dev>
+References: <510232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510232/commits/f9df5921c42e4c84b5bf71f9b197f69fd9048848
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510129.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b7c071784e6814ae689d650a039820d7fc73a64a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510232
-base-commit: 817d1a3f570e604a3cad52c27eabc92af705db60
+ .../applications/networking/instant-messengers/gajim/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index fc0c3fbcce09..e1762331b7ec 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -113,6 +113,7 @@ python3.pkgs.buildPythonApplication rec {
+       sqlalchemy
+       emoji
+       httpx
++      httpx.optional-dependencies.socks
+       h2
+       truststore
+     ]
