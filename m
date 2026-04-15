@@ -1,33 +1,29 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xorg-server: comment on xvfb and mass rebuilds
-Date: Wed, 15 Apr 2026 05:56:58 +0000
-Message-ID: <510184.patch.c652ef26f955@nixpkgs.nixlore.dev>
-In-Reply-To: <510184@nixpkgs.nixlore.dev>
-References: <510184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: 0.18.0 -> 0.19.0
+Date: Wed, 15 Apr 2026 05:58:40 +0000
+Message-ID: <510101.c4249626137@nixpkgs.nixlore.dev>
+In-Reply-To: <510101@nixpkgs.nixlore.dev>
+References: <510101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510184/commits/c652ef26f95558ca47ddcd56f1662897b8087d00
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510101#issuecomment-4249626137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: whispers <whispersofthedawn@duck.com>
----
- pkgs/by-name/xo/xorg-server/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-index e1c04838b820..5c63319bb74e 100644
---- a/pkgs/by-name/xo/xorg-server/package.nix
-+++ b/pkgs/by-name/xo/xorg-server/package.nix
-@@ -57,6 +57,9 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xorg-server";
-+  # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
-+  # necessary, these can be moved out of lockstep in order to merge updates
-+  # quickly.
-   version = "21.1.22";
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
