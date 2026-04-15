@@ -1,48 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluesky-pds: 0.4.208 -> 0.4.219
-Date: Wed, 15 Apr 2026 17:12:58 +0000
-Message-ID: <510360.patch.0a0695ac6529@nixpkgs.nixlore.dev>
-In-Reply-To: <510360@nixpkgs.nixlore.dev>
-References: <510360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesky-pds: 0.4.208 -> 0.4.219
+Date: Wed, 15 Apr 2026 17:12:59 +0000
+Message-ID: <510338.c4254026344@nixpkgs.nixlore.dev>
+In-Reply-To: <510338@nixpkgs.nixlore.dev>
+References: <510338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510360/commits/0a0695ac6529bf8dbd8bb22911c35da9c631bdd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510338#issuecomment-4254026344
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f83a2b8c27afefa3bf7c3b315285596b3bde0dde)
----
- pkgs/by-name/bl/bluesky-pds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-index 08bc502120b7..f5554eb70cbe 100644
---- a/pkgs/by-name/bl/bluesky-pds/package.nix
-+++ b/pkgs/by-name/bl/bluesky-pds/package.nix
-@@ -24,13 +24,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pds";
--  version = "0.4.208";
-+  version = "0.4.219";
- 
-   src = fetchFromGitHub {
-     owner = "bluesky-social";
-     repo = "pds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/porufe1XVtjEFMOv40+1G1n5WgaAJIvOv/KWkKgxuQ=";
-+    hash = "sha256-zXNg1rtXN9qdTBvRlSiPlRu6k1Pv3T8nhROsEarev5U=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/service";
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-TZ+lUdICkLZfHPvU1qEUeB3wasBKJpGo2lMk4eeyjas=";
-+    hash = "sha256-rZpimxX4oDXIaUdAkkNPEff6qYJ9C8KptsPWJKwPiFo=";
-   };
- 
-   buildPhase = ''
+Successfully created backport PR for `release-25.11`:
+- #510360
