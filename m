@@ -1,77 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qutebrowser: will not launch
-Date: Wed, 15 Apr 2026 22:29:05 +0000
-Message-ID: <510433@nixpkgs.nixlore.dev>
+Subject: symlinkJoin: breaks with `__structuredAttrs = true;`
+Date: Wed, 15 Apr 2026 22:30:30 +0000
+Message-ID: <510434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510433
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510434
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Discovered in #510425.
 
-- Unstable (26.05)
+`nixpkgs-vet` now requires that `_structuredAttrs = true;` is set in all new packages in `pkgs/by-name`. However builds will break if used in a `symlinkJoin`.
 
-### Describe the bug
+#### MVRE
 
-the browser will not launch (visibly, anyway.) after attempting to launch i also tried rebooting to see if thatd fix it, and was notified that "unknown" was preventing shutdown
+`pkgs/by-name/he/hello-structuredattrs/package.nix`, on top of 6a2e95c7ad3754da5a59246b10924e96a2d13932
+```nix
+{ hello, symlinkJoin }:
+symlinkJoin {
+  pname = "hello-structuredAttrs";
+  inherit (hello) version meta;
 
-### Steps to reproduce
+  __structuredAttrs = true;
 
-- install qutebrowser
-- launch it
+  paths = [ hello ];
 
-### Expected behaviour
+  postBuild = ''
+    set -x
+    test -f $out/bin/hello
+  '';
+}
+```
+```ShellSession
+$ nix-build -A hello-structuredattrs
+this derivation will be built:
+  /nix/store/z173jfvixahykdqbw5xz5xk2h2aafx9n-hello-structuredAttrs-2.12.3.drv
+building '/nix/store/z173jfvixahykdqbw5xz5xk2h2aafx9n-hello-structuredAttrs-2.12.3.drv'...
+structuredAttrs is enabled
++++ test -f /nix/store/503qvbvax83d6x5ismh6bhlvcssn7px7-hello-structuredAttrs-2.12.3/bin/hello
++ exitHandler
++ exitCode=1
++ set +e
+[snip, build fails]
+```
+The same code snippet above works as intended without `__structuredAttrs = true;`.
 
-it should launch like normal
+<hr />
 
-### Screenshots
+This probably has to do with [`__structuredAttrs` being a replacement for `passAsFile`](https://nix.dev/manual/nix/2.34/language/advanced-attributes#adv-attr-structuredAttrs). `symlinkJoin` uses `passAsFile` for `paths` so that is likely why the [for loop](https://github.com/NixOS/nixpkgs/blob/c2dc41a80a5310e5672e457852e7bb7eeb31bde5/pkgs/build-support/trivial-builders/default.nix#L560) turns out empty.
 
-_No response_
-
-### Relevant log output
-
-```console
-
+The following patch fixed the MVRE, but posting as an issue anyways since someone better at nixpkgs can do it properly :)
+```patch
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 94b7d04e0d..89e798e32f 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -557,7 +557,9 @@
+         paths = mapPaths (path: "${path}${stripPrefix}") paths;
+         buildCommand = ''
+           mkdir -p $out
+-          for i in $(cat $pathsPath); do
++          for i in ${
++            if finalAttrs.__structuredAttrs or false then ''"''${paths[@]}"'' else "$(cat $pathsPath)"
++          }; do
+             ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
+               optionalString (!failOnMissing) "; fi"
+             }
 ```
 
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.22, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.6`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
-
-### Notify maintainers
-
-@rnhmjoj @dotlambda 
-
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510433
+GitHub: https://github.com/NixOS/nixpkgs/issues/510434
