@@ -1,19 +1,15 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-mcp: init at 5.1.0
-Date: Wed, 15 Apr 2026 19:52:51 +0000
-Message-ID: <503500.r4116415150@nixpkgs.nixlore.dev>
-In-Reply-To: <503500@nixpkgs.nixlore.dev>
-References: <503500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayle: init at 0.2.1
+Date: Wed, 15 Apr 2026 21:45:42 +0000
+Message-ID: <503416.c4255798969@nixpkgs.nixlore.dev>
+In-Reply-To: <503416@nixpkgs.nixlore.dev>
+References: <503416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503500#pullrequestreview-4116415150
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503416#issuecomment-4255798969
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I have 0 clue about darwin builds. But the code looks ok.
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+Added that comment back, thank you! You can merge this now
