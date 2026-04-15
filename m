@@ -1,35 +1,24 @@
-From: "Garrett Gonzalez-Rivas" <grg@njit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add garrettgr
-Date: Wed, 15 Apr 2026 09:46:58 +0000
-Message-ID: <510242.patch.29cb8d6895dc@nixpkgs.nixlore.dev>
-In-Reply-To: <510242@nixpkgs.nixlore.dev>
-References: <510242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mdns-scanner: 0.26.3 -> 0.27.0
+Date: Wed, 15 Apr 2026 09:48:03 +0000
+Message-ID: <510243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510242/commits/29cb8d6895dcae17fb73153adcae6eefef815456
-X-GitHub-Login: GarrettGR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #510030.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 410e5fe28876..e7db5ca333d4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9512,6 +9512,12 @@
-     github = "luna-spirito";
-     githubId = 29687558;
-   };
-+  garrettgr = {
-+    name = "Garrett Gonzalez-Rivas";
-+    email = "ggonzalez-rivas@acm.org";
-+    github = "garrettgr";
-+    githubId = "46307948";
-+  };
-   garrison = {
-     email = "jim@garrison.cc";
-     github = "garrison";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510243
+base-commit: cc1eb93a2c3877974f64bab8164701f4a277eee3
