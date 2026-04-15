@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.1 -> 0.15.2
-Date: Wed, 15 Apr 2026 16:14:42 +0000
-Message-ID: <510312.merged.1776269682@nixpkgs.nixlore.dev>
-In-Reply-To: <510312@nixpkgs.nixlore.dev>
-References: <510312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rustls-ffi: 0.15.1 -> 0.15.2
+Date: Wed, 15 Apr 2026 16:15:14 +0000
+Message-ID: <510340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510312
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5691c9c190de4dbe821f9e4e5eea747c4dda6faa.
+Bot-based backport to `release-25.11`, triggered by a label in #510312.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510340
+base-commit: ad5b383f736704e4a20029fcb856fc9f63cf1c9d
