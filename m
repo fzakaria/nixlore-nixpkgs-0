@@ -1,15 +1,52 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mivalov" <mivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.48.0 -> 5.49.0
-Date: Wed, 15 Apr 2026 20:44:27 +0000
-Message-ID: <510333.merged.1776285867@nixpkgs.nixlore.dev>
-In-Reply-To: <510333@nixpkgs.nixlore.dev>
-References: <510333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 147.0.7727.55 -> 147.0.7727.101
+Date: Wed, 15 Apr 2026 20:45:44 +0000
+Message-ID: <510412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510333
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510412
+X-GitHub-Login: mivalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b017674286daefd304c2b254a5d7936073eea18c.
+Updated `google-chrome`  to the latest stable versions:
+- Linux: 147.0.7727.55 -> 147.0.7727.101
+- Darwing: 47.0.7727.56 -> 147.0.7727.102
+
+The [release notes](https://chromereleases.googleblog.com/2026/04/stable-channel-update-for-desktop_15.html) mention 31 security fixes.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510412
+base-commit: b017674286daefd304c2b254a5d7936073eea18c
