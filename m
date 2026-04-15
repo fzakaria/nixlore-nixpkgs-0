@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-warp: 1.4.0 -> 1.4.1
-Date: Wed, 15 Apr 2026 06:23:27 +0000
-Message-ID: <510187.patch.1392c5c1aca0@nixpkgs.nixlore.dev>
-In-Reply-To: <510187@nixpkgs.nixlore.dev>
-References: <510187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swiftlint: convert to finalAttrs, add linux support, tests and update script
+Date: Wed, 15 Apr 2026 06:26:12 +0000
+Message-ID: <510095.rc3084404206@nixpkgs.nixlore.dev>
+In-Reply-To: <510095.patch.f614a996ccc4@nixpkgs.nixlore.dev>
+References: <510095@nixpkgs.nixlore.dev> <510095.patch.f614a996ccc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510187/commits/1392c5c1aca07b6bf86dcf7f6a467a4490c45ed4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510095#discussion_r3084404206
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-warp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
+> @@ -43,7 +53,25 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +      lint =
+> +        runCommand "swiftlint-test-lint"
+> +          {
+> +            nativeBuildInputs = [ finalAttrs.finalPackage ];
+> +          }
+> +          ''
+> +            printf "class test{}\n\nvar a = 1" > test.swift
+> +            swiftlint lint test.swift > output.txt 2>&1 || true
 
-diff --git a/pkgs/by-name/mi/minio-warp/package.nix b/pkgs/by-name/mi/minio-warp/package.nix
-index 11d719790e44..d8de36df7a37 100644
---- a/pkgs/by-name/mi/minio-warp/package.nix
-+++ b/pkgs/by-name/mi/minio-warp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "minio-warp";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "warp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-y76A9m0vLCAEP7/HPRwCPZ5vt2xXw2f+dGmOOi86c1c=";
-+    hash = "sha256-4TOlxyF45m6agRnaCW8DsGvhAD0NP0gWRLCdk1sWuYw=";
-   };
- 
--  vendorHash = "sha256-4gwFXMUCqr3Fui0iMnCNHLJ7ikyAdhX/rgZIarUNIHw=";
-+  vendorHash = "sha256-PS06nM2cglw+xT1DoXkonLy1FIXViiDGNXWdFJI+qKc=";
- 
-   # See .goreleaser.yml
-   ldflags = [
+```suggestion
+            swiftlint lint --disable-sourcekit test.swift > output.txt 2>&1 || true
+```
+
+This worked for me to make the tests run in sandboxed Darwin
