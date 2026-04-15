@@ -1,53 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 19.0.0 -> 19.1.0
-Date: Wed, 15 Apr 2026 07:38:40 +0000
-Message-ID: <510211.patch.929b9db66ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <510211@nixpkgs.nixlore.dev>
-References: <510211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _2ship2harkinian: darwin support, add maintainer
+Date: Wed, 15 Apr 2026 07:40:04 +0000
+Message-ID: <510205.c4250148316@nixpkgs.nixlore.dev>
+In-Reply-To: <510205@nixpkgs.nixlore.dev>
+References: <510205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510211/commits/929b9db66ae531b5793a4f0bb450fd3aa9f909d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510205#issuecomment-4250148316
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 4a79efdfe70f..3eb96885a7e8 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -15,7 +15,7 @@
-   withUi ? true,
-   buildFeatures ?
-     # enable all features except self_update by default
--    # https://github.com/dathere/qsv/blob/19.0.0/Cargo.toml#L370
-+    # https://github.com/dathere/qsv/blob/19.1.0/Cargo.toml#L370
-     [
-       "apply"
-       "feature_capable"
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "19.0.0";
-+  version = "19.1.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-/v1dP+9YIhIbqpOYCOseMZLNCpqz/FzVs6gynjlH53k=";
-+    hash = "sha256-R3Bv0Jkq5esLQSXbhk9m3Xr9K6EmqMtc3iDF7yRspJ0=";
-   };
- 
--  cargoHash = "sha256-oswPJRzbvVnhrDLQQceKwgJ3Klza1G6dT4eQvpAy+8Y=";
-+  cargoHash = "sha256-Wk5OVUKVWHvhWc1ItJcOafY75Pd8ucA3XAGUR//mtqg=";
- 
-   buildInputs = [
-     file
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510205`
+Commit: [`4f97062bd36a06a5c251c45ebda96c38abdd7248`](https://github.com/NixOS/nixpkgs/commit/4f97062bd36a06a5c251c45ebda96c38abdd7248) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f97062bd36a06a5c251c45ebda96c38abdd7248..pull/510205/head))
+Merge: [`ecd0fe422a6b9669e96cf58bd7ecd39863cdff49`](https://github.com/NixOS/nixpkgs/commit/ecd0fe422a6b9669e96cf58bd7ecd39863cdff49)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24441194970
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
