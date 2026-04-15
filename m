@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perplexity-mcp: 0-unstable-2026-03-23 -> 0-unstable-2026-04-14
-Date: Wed, 15 Apr 2026 21:39:05 +0000
-Message-ID: <510426.patch.c3f75226099c@nixpkgs.nixlore.dev>
-In-Reply-To: <510426@nixpkgs.nixlore.dev>
-References: <510426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livegrep: init at 0-unstable-2026-01-06
+Date: Wed, 15 Apr 2026 21:39:53 +0000
+Message-ID: <510423.rc3089528590@nixpkgs.nixlore.dev>
+In-Reply-To: <510423.patch.128e9f5c9e17@nixpkgs.nixlore.dev>
+References: <510423@nixpkgs.nixlore.dev> <510423.patch.128e9f5c9e17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510426/commits/c3f75226099c5f8c1d0bb4543c95bcf18cb1ca8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510423#discussion_r3089528590
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perplexity-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/livegrep/package.nix b/pkgs/by-name/li/livegrep/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +  passthru = {
+> +    inherit rules_js;
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Livegrep is a tool, partially inspired by Google Code Search, for interactive regex search of ~gigabyte-scale source repositories.";
+> +    homepage = "http://livegrep.com/";
 
-diff --git a/pkgs/by-name/pe/perplexity-mcp/package.nix b/pkgs/by-name/pe/perplexity-mcp/package.nix
-index 14fb9ea3a67c..4784dfe39c19 100644
---- a/pkgs/by-name/pe/perplexity-mcp/package.nix
-+++ b/pkgs/by-name/pe/perplexity-mcp/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "perplexity-mcp";
--  version = "0-unstable-2026-03-23";
-+  version = "0-unstable-2026-04-14";
- 
-   src = fetchFromGitHub {
-     owner = "perplexityai";
-     repo = "modelcontextprotocol";
--    rev = "79ce21c5798f6993af7cac81da8067a6dc81e20d";
--    hash = "sha256-URatUVDEOmcwkIsSZ+DepeBuKS2HDu8V5niYxwtUBLE=";
-+    rev = "dd5e0785520833ebc95d5e97c8fa68971dcae07b";
-+    hash = "sha256-hMIPsUsI1e8bOdPQ9t6m4/vGv07NCuC8wnYLUKolNOo=";
-   };
- 
-   npmDepsHash = "sha256-UWxUjneYQeM9GlbIr/zW2TrZuPJ2QOTKwbXKNuVazFg=";
+```suggestion
+    homepage = "http://livegrep.com/";
+    downloadPage = "https://github.com/livegrep/livegrep";
+```
