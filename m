@@ -1,17 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: 26Q1 -> 26Q2
-Date: Wed, 15 Apr 2026 10:28:35 +0000
-Message-ID: <509411.c4251248652@nixpkgs.nixlore.dev>
-In-Reply-To: <509411@nixpkgs.nixlore.dev>
-References: <509411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.5.0 -> 0.35.0
+Date: Wed, 15 Apr 2026 10:28:38 +0000
+Message-ID: <509106.merged.1776248918@nixpkgs.nixlore.dev>
+In-Reply-To: <509106@nixpkgs.nixlore.dev>
+References: <509106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509411#issuecomment-4251248652
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509106
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The darwin build needs to be fixed.
-
-Yeah, give me a few hours/days.
+Merged into master as bfb178bc1ab2d81ce56352811f8d5cc277c84f6c.
