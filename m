@@ -1,27 +1,285 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Wed, 15 Apr 2026 17:34:09 +0000
-Message-ID: <509346.rc3088267324@nixpkgs.nixlore.dev>
-In-Reply-To: <509346.rc3088199575@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev> <509346.rc3088199575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.6.0 -> 6.7.0
+Date: Wed, 15 Apr 2026 17:39:50 +0000
+Message-ID: <509094.c4254189886@nixpkgs.nixlore.dev>
+In-Reply-To: <509094@nixpkgs.nixlore.dev>
+References: <509094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#discussion_r3088267324
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509094#issuecomment-4254189886
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
-> @@ -0,0 +1,306 @@
-> [...]
-> +      cp -r static/* $out/${python.sitePackages}/bookmarks/static
-> +
-> +      cp ./manage.py $out/bin/.manage.py
-> +      chmod +x $out/bin/.manage.py
-> +
-> +      makeWrapper $out/bin/.manage.py $out/bin/linkding \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
-> +      makeWrapper ${lib.getBin python.pkgs.supervisor}/bin/supervisord $out/bin/supervisord \
+## `nixpkgs-review` result
 
-Ah thanks, this is leftover from an early packaging attempt
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509094`
+Commit: `ad8f3ea1292f76640bf9fc06e2db9372d8bf94d1`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- aider-chat-full
+- aider-chat-full.dist
+
+  :white_check_mark: 254 packages built:
+
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- apkleaks
+- apkleaks.dist
+- checkov
+- checkov.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- flatten-references-graph
+- flatten-references-graph.dist
+- heretic (python313Packages.heretic-llm)
+- heretic.dist (python313Packages.heretic-llm.dist)
+- jadx
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- multiqc
+- multiqc.dist
+- prowler
+- prowler.dist
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.arviz-plots
+- python313Packages.arviz-plots.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.itables
+- python313Packages.itables.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.tcia-utils
+- python313Packages.tcia-utils.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
+- python314Packages.arviz-plots
+- python314Packages.arviz-plots.dist
+- python314Packages.ax-platform
+- python314Packages.ax-platform.dist
+- python314Packages.bumps
+- python314Packages.bumps.dist
+- python314Packages.compressai
+- python314Packages.compressai.dist
+- python314Packages.dash
+- python314Packages.dash-bootstrap-components
+- python314Packages.dash-bootstrap-components.dist
+- python314Packages.dash-bootstrap-templates
+- python314Packages.dash-bootstrap-templates.dist
+- python314Packages.dash.dist
+- python314Packages.experiment-utilities
+- python314Packages.experiment-utilities.dist
+- python314Packages.explorerscript
+- python314Packages.explorerscript.dist
+- python314Packages.heretic-llm
+- python314Packages.heretic-llm.dist
+- python314Packages.hvplot
+- python314Packages.hvplot.dist
+- python314Packages.igraph
+- python314Packages.igraph.dist
+- python314Packages.intake
+- python314Packages.intake.dist
+- python314Packages.iplotx
+- python314Packages.iplotx.dist
+- python314Packages.itables
+- python314Packages.itables.dist
+- python314Packages.k-diffusion
+- python314Packages.k-diffusion.dist
+- python314Packages.kmapper
+- python314Packages.kmapper.dist
+- python314Packages.leidenalg
+- python314Packages.leidenalg.dist
+- python314Packages.neurokit2
+- python314Packages.neurokit2.dist
+- python314Packages.niaarm
+- python314Packages.niaarm.dist
+- python314Packages.optuna
+- python314Packages.optuna-dashboard
+- python314Packages.optuna-dashboard.dist
+- python314Packages.optuna.dist
+- python314Packages.plopp
+- python314Packages.plopp.dist
+- python314Packages.plotly
+- python314Packages.plotly.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.pyannote-pipeline
+- python314Packages.pyannote-pipeline.dist
+- python314Packages.pymoo
+- python314Packages.pymoo.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+- python314Packages.sasmodels
+- python314Packages.sasmodels.dist
+- python314Packages.scikit-tda
+- python314Packages.scikit-tda.dist
+- python314Packages.spacy-loggers
+- python314Packages.spacy-loggers.dist
+- python314Packages.synergy
+- python314Packages.synergy.dist
+- python314Packages.tcia-utils
+- python314Packages.tcia-utils.dist
+- python314Packages.wandb
+- python314Packages.wandb.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- quark-engine
+- quark-engine.dist
+- sptk
+- theharvester
+- theharvester.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
