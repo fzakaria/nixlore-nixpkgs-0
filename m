@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 147.0.7727.55 -> 147.0.7727.101
-Date: Wed, 15 Apr 2026 21:08:21 +0000
-Message-ID: <510412.c4255489166@nixpkgs.nixlore.dev>
-In-Reply-To: <510412@nixpkgs.nixlore.dev>
-References: <510412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcrwallet: 2.1.4 -> 2.1.5
+Date: Wed, 15 Apr 2026 21:10:05 +0000
+Message-ID: <510346.r4116838207@nixpkgs.nixlore.dev>
+In-Reply-To: <510346@nixpkgs.nixlore.dev>
+References: <510346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510412#issuecomment-4255489166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510346#pullrequestreview-4116838207
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #510419
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
