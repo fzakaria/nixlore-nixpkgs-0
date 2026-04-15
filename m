@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.4.6 -> 1.5.0
-Date: Wed, 15 Apr 2026 06:13:22 +0000
-Message-ID: <509435.c4249739334@nixpkgs.nixlore.dev>
-In-Reply-To: <509435@nixpkgs.nixlore.dev>
-References: <509435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.5-2 -> 1.17.6-1
+Date: Wed, 15 Apr 2026 07:06:28 +0000
+Message-ID: <509332.c4249973454@nixpkgs.nixlore.dev>
+In-Reply-To: <509332@nixpkgs.nixlore.dev>
+References: <509332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509435#issuecomment-4249739334
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509332#issuecomment-4249973454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6742
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-509332-to-release-25.11 origin/release-25.11
+cd .worktree/backport-509332-to-release-25.11
+git switch --create backport-509332-to-release-25.11
+git cherry-pick -x 795b04adb7cf0d3d36e80d10745ff657c5b81d58
+```
