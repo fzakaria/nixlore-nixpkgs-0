@@ -1,35 +1,85 @@
 From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add remix7531
-Date: Wed, 15 Apr 2026 08:41:09 +0000
-Message-ID: <510224.patch.34b72d54940a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.leanclient: init at 0.9.4
+Date: Wed, 15 Apr 2026 08:41:10 +0000
+Message-ID: <510224.patch.78fe91858f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <510224@nixpkgs.nixlore.dev>
 References: <510224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510224/commits/34b72d54940aa81d38ac4a0ec3d30d34580b2b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510224/commits/78fe91858f2c12e176bbd93ab738f3c5bbed85e3
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/leanclient/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/leanclient/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 410e5fe28876..07ec3ecdfb61 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22861,6 +22861,12 @@
-     githubId = 4196789;
-     name = "Nathan Ringo";
-   };
-+  remix7531 = {
-+    email = "remix7531@mailbox.org";
-+    github = "remix7531";
-+    githubId = 131352678;
-+    name = "remix7531";
+diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+new file mode 100644
+index 000000000000..83961b415f93
+--- /dev/null
++++ b/pkgs/development/python-modules/leanclient/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  orjson,
++  psutil,
++  tqdm,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "leanclient";
++  version = "0.9.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "oOo0oOo";
++    repo = finalAttrs.pname;
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BmIvjFhhlXnyDZWNUZAq41TA+Q5v9UW63rljoeYl44Q=";
 +  };
-   remko = {
-     github = "remko";
-     githubId = 12300;
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    orjson
++    psutil
++    tqdm
++  ];
++
++  # Tests require a real Lean toolchain
++  doCheck = false;
++
++  pythonImportsCheck = [ "leanclient" ];
++
++  meta = {
++    description = "Python client for the Lean theorem prover LSP";
++    homepage = "https://github.com/oOo0oOo/leanclient";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ remix7531 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46a8625b989f..09467bc2aa23 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8585,6 +8585,8 @@ self: super: with self; {
+ 
+   leanblueprint = callPackage ../development/python-modules/leanblueprint { };
+ 
++  leanclient = callPackage ../development/python-modules/leanclient { };
++
+   leaone-ble = callPackage ../development/python-modules/leaone-ble { };
+ 
+   leather = callPackage ../development/python-modules/leather { };
