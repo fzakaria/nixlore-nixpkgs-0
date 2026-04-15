@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] rollo-printer: init at 1.8.4
-Date: Wed, 15 Apr 2026 15:37:41 +0000
-Message-ID: <510328.c4253407779@nixpkgs.nixlore.dev>
-In-Reply-To: <510328@nixpkgs.nixlore.dev>
-References: <510328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo: remove runtime references to cargo-bootstrap
+Date: Wed, 15 Apr 2026 15:39:09 +0000
+Message-ID: <510169.rc3087647556@nixpkgs.nixlore.dev>
+In-Reply-To: <510169.r4114893820@nixpkgs.nixlore.dev>
+References: <510169@nixpkgs.nixlore.dev> <510169.r4114893820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510328#issuecomment-4253407779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510169#discussion_r3087647556
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega wants to merge this PR.
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -120,10 +120,17 @@ in
+> [...]
+>          cargo =
+>            if (!fastCross) then
+> -            self.callPackage ./cargo.nix {
+> +            (self.callPackage ./cargo.nix {
+>                # Use boot package set to break cycle
+>                rustPlatform = bootRustPlatform;
+> -            }
+> +            }).overrideAttrs
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: shymega is a maintainer of all touched packages.
+Quoting pkgs/README.md:
 
-:x: Pull Request could not be merged (#305350)
+> Please do not introduce new uses of overrideAttrs or overridePythonAttrs in Nixpkgs.
+
+Can't we always deny references to the build Cargo and rustc?
