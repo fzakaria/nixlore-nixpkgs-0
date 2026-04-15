@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libutempter: 1.2.1 -> 1.2.3
-Date: Wed, 15 Apr 2026 12:32:49 +0000
-Message-ID: <510221.rc3086438949@nixpkgs.nixlore.dev>
-In-Reply-To: <510221.patch.face395a6ffc@nixpkgs.nixlore.dev>
-References: <510221@nixpkgs.nixlore.dev> <510221.patch.face395a6ffc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.26.1; python3Packages.leanclient: init at 0.9.4
+Date: Wed, 15 Apr 2026 12:33:58 +0000
+Message-ID: <510225.rc3086445508@nixpkgs.nixlore.dev>
+In-Reply-To: <510225.patch.6372d3a69b66@nixpkgs.nixlore.dev>
+References: <510225@nixpkgs.nixlore.dev> <510225.patch.6372d3a69b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510221#discussion_r3086438949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510225#discussion_r3086445508
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libutempter/package.nix b/pkgs/by-name/li/libutempter/package.nix
-> @@ -1,35 +1,57 @@
+> diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      url = "https://github.com/altlinux/libutempter/commit/717116b93d496a19f7f8abf8702517de0053f66e.patch";
-> +      hash = "sha256-4YaxgbORNm+rlp0YzYKj5a7/zJl1dxo72i/Rei9qulg=";
-> +    })
-> +    (fetchpatch {
-> +      name = "Makefile-add-STATIC-and-DYNAMIC-build-variables.patch";
-> +      url = "https://github.com/altlinux/libutempter/commit/fe256f79a66e1098707dd1e5b79ed4920d7a13c4.patch";
-> +      hash = "sha256-FDrNvAYMkJo5YVYoRwt+ua9RwuZ+YCRRwecaxn/VjKw=";
-> +    })
+> +  pname = "leanclient";
+> +  version = "0.9.4";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-AaFOGSWcrbofbAKnBAihGJtNk9bwZo88cFFFLpmNBLU=";
+> +  };
 
-https://github.com/altlinux/libutempter/pull/9
-
-Please vendor the unmerged patch
+Can we build from source directly in nix with `fetchFromGithub`?
