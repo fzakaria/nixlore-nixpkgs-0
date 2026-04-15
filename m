@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prefab-ui: init at 0.19.1
-Date: Wed, 15 Apr 2026 17:57:28 +0000
-Message-ID: <510123.rc3088423788@nixpkgs.nixlore.dev>
-In-Reply-To: <510123.patch.8d8cdf8cfe09@nixpkgs.nixlore.dev>
-References: <510123@nixpkgs.nixlore.dev> <510123.patch.8d8cdf8cfe09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch3d: cleanup, fix build with cudaSupport
+Date: Wed, 15 Apr 2026 18:01:12 +0000
+Message-ID: <510334.c4254328119@nixpkgs.nixlore.dev>
+In-Reply-To: <510334@nixpkgs.nixlore.dev>
+References: <510334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510123#discussion_r3088423788
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510334#issuecomment-4254328119
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prefab-ui/default.nix b/pkgs/development/python-modules/prefab-ui/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +    cyclopts
-> +    pydantic
-> +    rich
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    deno
-> +  ];
-
-Is `deno` required at run time? If so, maybe we should patch its path in the code instead.
+thanks!
