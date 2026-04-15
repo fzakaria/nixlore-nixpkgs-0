@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-debug-toolbar: 6.2.0 -> 6.3.0
-Date: Wed, 15 Apr 2026 20:51:19 +0000
-Message-ID: <508490.merged.1776286279@nixpkgs.nixlore.dev>
-In-Reply-To: <508490@nixpkgs.nixlore.dev>
-References: <508490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colloid-icon-theme: 2025-02-09 -> 2025-07-19
+Date: Wed, 15 Apr 2026 22:00:31 +0000
+Message-ID: <508292.r4117119835@nixpkgs.nixlore.dev>
+In-Reply-To: <508292@nixpkgs.nixlore.dev>
+References: <508292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508490
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508292#pullrequestreview-4117119835
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b71d6806cdcb09b61e208a2592f1072f0a33e72e.
+Approved.
+
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
