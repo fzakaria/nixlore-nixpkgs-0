@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: 2.0.9 -> 2.0.10
-Date: Wed, 15 Apr 2026 15:25:30 +0000
-Message-ID: <510325.patch.fbf8fc9be060@nixpkgs.nixlore.dev>
-In-Reply-To: <510325@nixpkgs.nixlore.dev>
-References: <510325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iotas: 2026.5 -> 2026.6
+Date: Wed, 15 Apr 2026 15:26:19 +0000
+Message-ID: <510326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510325/commits/fbf8fc9be0600cab1f144a6ebbebc3d2ec81cca7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510326
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthingtray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/World/iotas/-/compare/2026.5...2026.6
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index 440194a0b53c..2d37c61d419e 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -27,14 +27,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.0.9";
-+  version = "2.0.10";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kWOr+PLO+qxjDZhsMrQwi2bRPlK5hKNaoRcHX1nOYFg=";
-+    hash = "sha256-dzsDTb7r1kbVTiapXskE5xvfdzGT2u3utbHGbt/1X7I=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510326
+base-commit: b2ddf51ccaf42746bf169176dc50f697e2ebbed8
