@@ -1,40 +1,29 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langsmith: disable timing-sensitive test on Darwin
-Date: Wed, 15 Apr 2026 17:48:55 +0000
-Message-ID: <510374.patch.286533b5ab6b@nixpkgs.nixlore.dev>
-In-Reply-To: <510374@nixpkgs.nixlore.dev>
-References: <510374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asccli: 1.1.1 -> 1.2.2
+Date: Wed, 15 Apr 2026 17:49:08 +0000
+Message-ID: <510289.c4254249585@nixpkgs.nixlore.dev>
+In-Reply-To: <510289@nixpkgs.nixlore.dev>
+References: <510289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510374/commits/286533b5ab6ba7a0c5947ea3fde0a16a462bbfa8
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510289#issuecomment-4254249585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langsmith/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@DimitarNestorov wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 97a2cd4a0092..88ca442fc4ce 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -87,6 +88,10 @@ buildPythonPackage (finalAttrs: {
-     "test_as_runnable_batch"
-     "test_as_runnable_async"
-     "test_as_runnable_async_batch"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # flaky (timing sensitive)
-+    "test_refresh_loop_continues_after_500_errors"
-   ];
- 
-   disabledTestPaths = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DimitarNestorov is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
