@@ -1,52 +1,121 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.112.1 -> 0.112.2
-Date: Wed, 15 Apr 2026 23:27:04 +0000
-Message-ID: <510439.patch.2f1dea39287f@nixpkgs.nixlore.dev>
-In-Reply-To: <510439@nixpkgs.nixlore.dev>
-References: <510439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.linear-operator: 0.6 -> 0.6.1
+Date: Wed, 15 Apr 2026 23:27:08 +0000
+Message-ID: <510416.c4256366464@nixpkgs.nixlore.dev>
+In-Reply-To: <510416@nixpkgs.nixlore.dev>
+References: <510416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510439/commits/2f1dea39287f84dd1ef8906e578a87505ca9856d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510416#issuecomment-4256366464
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nushell/nushell/compare/0.112.1...0.112.2
----
- pkgs/by-name/nu/nushell/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 2555ec7ad100..342f64aa4af0 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -24,16 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # NOTE: when updating this to a new non-patch version, please also try to
-   # update the plugins. Plugins only work if they are compiled for the same
-   # major/minor version.
--  version = "0.112.1";
-+  version = "0.112.2";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nushell";
-     tag = finalAttrs.version;
--    hash = "sha256-y0EfP95XEVvse0xaSWK5Yr748tTVYRG7Bx+Qf5JrlYY=";
-+    hash = "sha256-wc7mfbwkJO5gq9mwsiTVx74+btqU6Ox8tPhnXkfmXRU=";
-   };
- 
--  cargoHash = "sha256-Y/yaWj2akccehFVxrGHrsjzZd02L8qE9KoSSwzAeEwg=";
-+  cargoHash = "sha256-KBDgICbdYcqgMLtUXWQsMPe1fO7zT4NcavAyS2i0cDc=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -75,6 +75,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         "plugins::stress_internals::test_local_socket"
- 
-         # Error:   × I/O error: Operation not permitted (os error 1)
-+        "shell::environment::env::env_shlvl_in_exec_repl"
-+        "shell::environment::env::env_shlvl_in_repl"
-         "shell::environment::env::path_is_a_list_in_repl"
-       ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510416`
+Commit: `5c7cc26854bcf24b7478f0c02747473b0faf3d0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
+- python314Packages.ax-platform
+- python314Packages.ax-platform.dist
+- python314Packages.botorch
+- python314Packages.botorch.dist
+- python314Packages.gpytorch
+- python314Packages.gpytorch.dist
+- python314Packages.linear-operator
+- python314Packages.linear-operator.dist
+- python314Packages.optuna-dashboard
+- python314Packages.optuna-dashboard.dist
+
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python314Packages.ax-platform
+- python314Packages.ax-platform.dist
+- python314Packages.optuna-dashboard
+- python314Packages.optuna-dashboard.dist
+
+  :white_check_mark: 14 packages built:
+
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
+- python314Packages.botorch
+- python314Packages.botorch.dist
+- python314Packages.gpytorch
+- python314Packages.gpytorch.dist
+- python314Packages.linear-operator
+- python314Packages.linear-operator.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python314Packages.botorch
+- python314Packages.botorch.dist
+- python314Packages.gpytorch
+- python314Packages.gpytorch.dist
+- python314Packages.linear-operator
+- python314Packages.linear-operator.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 18 packages built:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
+- python314Packages.ax-platform
+- python314Packages.ax-platform.dist
+- python314Packages.botorch
+- python314Packages.botorch.dist
+- python314Packages.gpytorch
+- python314Packages.gpytorch.dist
+- python314Packages.linear-operator
+- python314Packages.linear-operator.dist
