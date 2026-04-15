@@ -1,43 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] cosmic-greeter: 1.0.8 -> 1.0.10
-Date: Wed, 15 Apr 2026 14:41:19 +0000
-Message-ID: <510317.patch.310f5c15b291@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] cosmic-icons: 1.0.8 -> 1.0.10
+Date: Wed, 15 Apr 2026 14:41:20 +0000
+Message-ID: <510317.patch.c6c4fc27a5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <510317@nixpkgs.nixlore.dev>
 References: <510317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/310f5c15b291f551da42b87e9290b74d5a586bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510317/commits/c6c4fc27a5fac104fe3d184f7482592c5c4ec46d
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-greeter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-icons/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index db2311e3fb3b..a7c47b818d02 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -19,17 +19,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-greeter";
+diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+index b7e6dde4e603..3b1bc8237b88 100644
+--- a/pkgs/by-name/co/cosmic-icons/package.nix
++++ b/pkgs/by-name/co/cosmic-icons/package.nix
+@@ -9,14 +9,14 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-icons";
 -  version = "1.0.8";
 +  version = "1.0.10";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-greeter";
+     repo = "cosmic-icons";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-U0JrxvMWzISSA0tP8moasN7iN7TfZreEwbvWZGHRn8E=";
-+    hash = "sha256-59t0jKXspmhwnTYPa96tNkYrOuCFZ80g/VJsyrZ0s10=";
+-    hash = "sha256-dLiBao8jvtxxSlENceVkPJNChwEK1Wtf3k5hY97WZoI=";
++    hash = "sha256-h6vnOL3T4o2VDoQ5vLGg3s6nMYcPKysI5RxbjnbnCFI=";
    };
  
--  cargoHash = "sha256-J5ycaeKZsEBPcI9JH8bHsOAcXXwcx/D21GlVhJZbGwM=";
-+  cargoHash = "sha256-MZmbwmc1DPCZ9g4OM9gy0IuXgy/zxreujEYY3Ji5Ad8=";
- 
-   env.VERGEN_GIT_SHA = finalAttrs.src.tag;
- 
+   nativeBuildInputs = [ just ];
