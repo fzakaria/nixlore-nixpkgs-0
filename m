@@ -1,17 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
-Date: Wed, 15 Apr 2026 13:15:04 +0000
-Message-ID: <509068.c4252375925@nixpkgs.nixlore.dev>
-In-Reply-To: <509068@nixpkgs.nixlore.dev>
-References: <509068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert flutterPackages: refactor (#500309)
+Date: Wed, 15 Apr 2026 13:16:26 +0000
+Message-ID: <509235.c4252385593@nixpkgs.nixlore.dev>
+In-Reply-To: <509235@nixpkgs.nixlore.dev>
+References: <509235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#issuecomment-4252375925
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509235#issuecomment-4252385593
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @delafthi @jeafleohj if I understand [`master`/ci/README.md#nixpkgs-merge-bot](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md?rgh-link-date=2026-04-15T12%3A13%3A45Z#nixpkgs-merge-bot) correctly, since both of you are package maintainers, either of you should be able to merge by commenting this, maybe? :O
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No, read https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#merge-bot-constraints. There must be either a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers) involved or the PR must be opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/) or a be a backport. Usually, the PR gets the `merged-bot eligible` label when that is the case.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6747
