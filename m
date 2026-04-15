@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Wed, 15 Apr 2026 20:49:40 +0000
-Message-ID: <504934.rc3089280818@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 21:21:36 +0000
+Message-ID: <504934.rc3089440363@nixpkgs.nixlore.dev>
 In-Reply-To: <504934.rc3031456946@nixpkgs.nixlore.dev>
 References: <504934@nixpkgs.nixlore.dev> <504934.rc3031456946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3089280818
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3089440363
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir $out/var/www/onlyoffice/documentserver/web-apps
 > +      ${lndir}/bin/lndir -silent ${x2t.components.web-apps} $out/var/www/onlyoffice/documentserver/web-apps
 
-> is this really a pattern we want to push even in 'simple' cases like this?
-
-Yes, it is IMHO. If someone creates an overlay that overrides `lndir` such that the main program is no longer called `lndir`, we still want it to work correctly as long as the `mainProgram` is set correctly.
+With `lib.getExe` we get a single source of truth for the relevant executable in a package. Yes, we want that.
