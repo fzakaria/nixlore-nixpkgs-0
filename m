@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.illixion.vscode-vibrancy-continued: 1.1.73 -> 1.1.75
-Date: Wed, 15 Apr 2026 06:34:16 +0000
-Message-ID: <510190.patch.0f173d541f58@nixpkgs.nixlore.dev>
-In-Reply-To: <510190@nixpkgs.nixlore.dev>
-References: <510190@nixpkgs.nixlore.dev>
+Subject: Jellyfin: Potential SSRF + Arbitrary file read via LiveTV M3U tuner
+Date: Wed, 15 Apr 2026 06:35:41 +0000
+Message-ID: <510191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510190/commits/0f173d541f586c75f92e8035aee3dc21eb19366a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510191
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-35032](https://nvd.nist.gov/vuln/detail/CVE-2026-35032)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1110)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4592eed3f5bd..8b3f11440f2e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2308,8 +2308,8 @@ let
-         mktplcRef = {
-           name = "vscode-vibrancy-continued";
-           publisher = "illixion";
--          version = "1.1.73";
--          hash = "sha256-hQKkqZi8fQoxVzgpg/JE4zPFR+ldi5eBYpgiqbx7OXo=";
-+          version = "1.1.75";
-+          hash = "sha256-49svwafMoAErwX3K/37IJ8fKx+9FgSpOqj6QPc7jpKs=";
-         };
-         meta = {
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=illixion.vscode-vibrancy-continued";
+## Description
+
+Jellyfin is an open source self hosted media server. Versions prior to 10.11.7 contain a vulnerability chain in the LiveTV M3U tuner endpoint (POST /LiveTv/TunerHosts), where the tuner URL is not validated, allowing local file read via non-HTTP paths and Server-Side Request Forgery (SSRF) via HTTP URLs. This is exploitable by any authenticated user because the EnableLiveTvManagement permission defaults to true for all new users. An attacker can chain these vulnerabilities by adding an M3U tuner pointing to an attacker-controlled server, serving a crafted M3U with a channel pointing to the Jellyfin database, exfiltrating the database to extract admin session tokens, and escalating to admin privileges. This issue has been fixed in version 10.11.7. If users are unable to upgrade immediately, they can disable Live TV Management privileges for all users.
+
+## References
+
+- [https://github.com/jellyfin/jellyfin/security/advisories/GHSA-8fw7-f233-ffr8](https://github.com/jellyfin/jellyfin/security/advisories/GHSA-8fw7-f233-ffr8) (`x_refsource_CONFIRM`)
+
+Affected packages
+- `jellyfin` (10.11.8@nixos-25.11, 10.11.8@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510191
