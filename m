@@ -1,17 +1,17 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-rs: 0.10.0 -> 0.12.1
-Date: Wed, 15 Apr 2026 06:43:35 +0000
-Message-ID: <500808.r4111356046@nixpkgs.nixlore.dev>
-In-Reply-To: <500808@nixpkgs.nixlore.dev>
-References: <500808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facter: Add a missing gem
+Date: Wed, 15 Apr 2026 09:38:42 +0000
+Message-ID: <500671.c4250947771@nixpkgs.nixlore.dev>
+In-Reply-To: <500671@nixpkgs.nixlore.dev>
+References: <500671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500808#pullrequestreview-4111356046
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500671#issuecomment-4250947771
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: RoGreat <RoGreat@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6745
