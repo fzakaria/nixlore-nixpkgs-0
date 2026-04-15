@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.editorconfig.editorconfig: 0.18.1 -> 0.18.2
-Date: Wed, 15 Apr 2026 19:55:37 +0000
-Message-ID: <510303.merged.1776282937@nixpkgs.nixlore.dev>
-In-Reply-To: <510303@nixpkgs.nixlore.dev>
-References: <510303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishMinimal: rename to fish.minimal
+Date: Wed, 15 Apr 2026 19:57:01 +0000
+Message-ID: <510353.rc3089019397@nixpkgs.nixlore.dev>
+In-Reply-To: <510353.rc3088983701@nixpkgs.nixlore.dev>
+References: <510353@nixpkgs.nixlore.dev> <510353.rc3088983701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510303
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510353#discussion_r3089019397
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaaadfa07c1b0a88598110317f16c0d3f81a63c7.
+> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+> @@ -386,6 +387,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    passthru = {
+> +    minimal = fish.override {
+> +      usePython = false;
+> +    };
+
+Hmm, probably needs a line in all-packages
