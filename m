@@ -1,23 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Release 25.11] dolibarr: mark as insecure
-Date: Wed, 15 Apr 2026 23:29:48 +0000
-Message-ID: <510438.rc3089980060@nixpkgs.nixlore.dev>
-In-Reply-To: <510438.rc3089970704@nixpkgs.nixlore.dev>
-References: <510438@nixpkgs.nixlore.dev> <510438.rc3089970704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.linear-operator: 0.6 -> 0.6.1
+Date: Wed, 15 Apr 2026 23:30:23 +0000
+Message-ID: <510416.r4117502563@nixpkgs.nixlore.dev>
+In-Reply-To: <510416@nixpkgs.nixlore.dev>
+References: <510416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510438#discussion_r3089980060
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510416#pullrequestreview-4117502563
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-> @@ -8,7 +8,7 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "dolibarr";
-> -  version = "22.0.4";
-> +  version = "22.0.5";
+Approved.
 
-Thought I removed that... This release doesn't exist.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
