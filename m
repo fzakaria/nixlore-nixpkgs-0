@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: don't write net.ipv4.conf.all.forwarding=0
-Date: Wed, 15 Apr 2026 10:01:04 +0000
-Message-ID: <509648.merged.1776247264@nixpkgs.nixlore.dev>
-In-Reply-To: <509648@nixpkgs.nixlore.dev>
-References: <509648@nixpkgs.nixlore.dev>
+Subject: Re: systemd: nspawn fails to resolve users without host `getent` on path
+Date: Wed, 15 Apr 2026 10:01:55 +0000
+Message-ID: <510036.c4251091352@nixpkgs.nixlore.dev>
+In-Reply-To: <510036@nixpkgs.nixlore.dev>
+References: <510036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509648
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510036#issuecomment-4251091352
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as ddbc31ef1db09a701e470655f3694a72f8e0ecfd.
+I didn't expect the systemd team to backport these changes. Interesting.
+
+The solution is to wrap nspawn with getent. Will look into this.
