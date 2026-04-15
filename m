@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] servo: 0.0.6 -> 0.1.0
-Date: Wed, 15 Apr 2026 14:17:40 +0000
-Message-ID: <509609.merged.1776262660@nixpkgs.nixlore.dev>
-In-Reply-To: <509609@nixpkgs.nixlore.dev>
-References: <509609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: apply CVE patches
+Date: Wed, 15 Apr 2026 14:27:53 +0000
+Message-ID: <510006.r4114399728@nixpkgs.nixlore.dev>
+In-Reply-To: <510006@nixpkgs.nixlore.dev>
+References: <510006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509609
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510006#pullrequestreview-4114399728
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d7ff65e833d459be8ec9b586104f57ee99117348.
+Approved.
+
+Considering the patches are small I think it's fine.
+Also with the modification made to the patch that then needs to be hosted somewhere. I don't see much point doing a fetchpatch to a gist or temp repo.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
