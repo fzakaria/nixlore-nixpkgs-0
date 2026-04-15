@@ -1,18 +1,18 @@
 From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Wed, 15 Apr 2026 11:02:23 +0000
-Message-ID: <506150.c4251437771@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 11:02:44 +0000
+Message-ID: <506150.c4251439773@nixpkgs.nixlore.dev>
 In-Reply-To: <506150@nixpkgs.nixlore.dev>
 References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#issuecomment-4251437771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#issuecomment-4251439773
 X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result (NixOS)
+## `nixpkgs-review` result (Ubuntu 24.04)
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
