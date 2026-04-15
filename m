@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resticprofile: 0.31.0 -> 0.33.1
-Date: Wed, 15 Apr 2026 16:41:34 +0000
-Message-ID: <508193.c4253830918@nixpkgs.nixlore.dev>
-In-Reply-To: <508193@nixpkgs.nixlore.dev>
-References: <508193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlesnitch: init at 1.0.0.1
+Date: Wed, 15 Apr 2026 18:36:08 +0000
+Message-ID: <508136.c4254531540@nixpkgs.nixlore.dev>
+In-Reply-To: <508136@nixpkgs.nixlore.dev>
+References: <508136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508193#issuecomment-4253830918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508136#issuecomment-4254531540
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6748
+Yes, it's usually done for nonfree software with the exact same issues we have here. You can even automate updates like so: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+archive.org%2Fsave&type=code
