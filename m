@@ -1,29 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou-plugins: 0.69.0 -> 0.70.0
-Date: Wed, 15 Apr 2026 16:17:59 +0000
-Message-ID: <509562.c4253674814@nixpkgs.nixlore.dev>
-In-Reply-To: <509562@nixpkgs.nixlore.dev>
-References: <509562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Wed, 15 Apr 2026 16:19:41 +0000
+Message-ID: <509970.rc3087875839@nixpkgs.nixlore.dev>
+In-Reply-To: <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev> <509970.patch.4683c143f348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509562#issuecomment-4253674814
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3087875839
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -511,6 +511,31 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
+>  
+>  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
+>  
+> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
+> +
+> +`__structuredAttrs` changes the way derivation attributes are passed to the builder.
+> +
+> +If set to true, two files are created, {file}`.attrs.sh` and {file}`.attrs.json`, as well as the environment variables {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE`, which point to the exact location of their respective file, both in a build, and in a {command}`nix-shell`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
+I tried breaking this up into three sentences:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+If enabled, two files are created, {file}`.attrs.sh` and {file}`.attrs.json`.
+Corresponding environment variables, {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE`, point to the exact location of their respective file.
+The exact locations are especially useful in a {command}`nix-shell`.
+```
+
+But I think this is too much detail; I'm not convinced we need to mention the actual filenames, since we should typically use their environment variables. If we don't mention the file names, then we don't need to imply that the env variables are needed in `nix-shell`.
+
+An alternative wording might be something like:
+
+```suggestion
+If enabled, a shell script and a JSON representation of the derivation attributes are created.
+The environment variables {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE` point to the exact location of these files.
+```
