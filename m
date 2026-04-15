@@ -1,83 +1,32 @@
-From: "Garrett Gonzalez-Rivas" <grg@njit.edu>
+From: "Garrett Gonzalez-Rivas" <emailforggr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] logitune: init at 0.2.3
-Date: Wed, 15 Apr 2026 10:18:50 +0000
-Message-ID: <510248.patch.ecc10055c98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] set `strictDeps` and `__structuredAttrs` to true
+Date: Wed, 15 Apr 2026 10:18:51 +0000
+Message-ID: <510248.patch.347ed28c8ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <510248@nixpkgs.nixlore.dev>
 References: <510248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510248/commits/ecc10055c98a240ab07b0fb2eeab2df5cbd936a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510248/commits/347ed28c8ed7649fd91748b5895f804041474bf5
 X-GitHub-Login: GarrettGR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logitune is a clone of Logitech's Options+ written in Qt6 and allows for
-easy configuration of logitech peripherals (especially mice) including
-per-application profiles. This offers additional features over tools
-like solaar or logiops.
-
-More information can be found in the upstream repo:
-https://github.com/mmaher88/logitune
 ---
- pkgs/by-name/lo/logitune/package.nix | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/lo/logitune/package.nix
+ pkgs/by-name/lo/logitune/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/lo/logitune/package.nix b/pkgs/by-name/lo/logitune/package.nix
-new file mode 100644
-index 000000000000..0a76f2f4edef
---- /dev/null
+index 0a76f2f4edef..645667da5616 100644
+--- a/pkgs/by-name/lo/logitune/package.nix
 +++ b/pkgs/by-name/lo/logitune/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  qt6,
-+  systemd,
-+}:
+@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_TESTING=OFF"
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "logitune";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "mmaher88";
-+    repo = "logitune";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zyALn1mOdQoUPj5j045pvCQjffQB6Rl/+QyKziCqixw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtsvg
-+    systemd
-+  ];
-+
-+  cmakeFlags = [
-+    "-GNinja"
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DBUILD_TESTING=OFF"
-+  ];
-+
-+  meta = {
-+    description = "Configure Logitech devices on Linux (Options+ clone)";
-+    homepage = "https://github.com/mmaher88/logitune";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.garrettgr ];
-+    platforms = with lib.platforms; linux;
-+    mainProgram = "logitune";
-+  };
-+})
+   meta = {
+     description = "Configure Logitech devices on Linux (Options+ clone)";
+     homepage = "https://github.com/mmaher88/logitune";
