@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
-Date: Tue, 14 Apr 2026 13:39:47 +0000
-Message-ID: <482818.rc3079856925@nixpkgs.nixlore.dev>
-In-Reply-To: <482818.rc3078565246@nixpkgs.nixlore.dev>
-References: <482818@nixpkgs.nixlore.dev> <482818.rc3078565246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debos: 1.1.5 -> 1.1.7
+Date: Wed, 15 Apr 2026 00:12:45 +0000
+Message-ID: <482709.c4248191276@nixpkgs.nixlore.dev>
+In-Reply-To: <482709@nixpkgs.nixlore.dev>
+References: <482709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#discussion_r3079856925
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482709#issuecomment-4248191276
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +  zlib,
-> +  cppSupport ? true,
-> +  fortranSupport ? false,
-> +  gfortran,
-> +  mpiSupport ? false,
-> +  mpi,
-> +  enableShared ? !stdenv.hostPlatform.isStatic,
-> +  enableStatic ? stdenv.hostPlatform.isStatic,
+## `nixpkgs-review` result
 
-> It is unclear to me why it is there, but you can find the same pattern with other libraries (e.g., boost).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It doesn't mean it is a good pattern and that is should be copied :).
+Command: `nixpkgs-review pr 482709`
+Commit: `03d37494d205b5da2a9502c83fbf8a7b13f45bf1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- debos
