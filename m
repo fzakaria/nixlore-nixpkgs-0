@@ -1,60 +1,99 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.linear-operator: 0.6 -> 0.6.1
-Date: Wed, 15 Apr 2026 20:58:37 +0000
-Message-ID: <510416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.linear-operator: 0.6 -> 0.6.1
+Date: Wed, 15 Apr 2026 20:58:38 +0000
+Message-ID: <510416.patch.bec19e60a799@nixpkgs.nixlore.dev>
+In-Reply-To: <510416@nixpkgs.nixlore.dev>
+References: <510416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510416/commits/bec19e60a7991b2719f7e40741d6e07bff665492
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- `python3Packages.linear-operator: 0.6 -> 0.6.1`
-  - Diff: https://github.com/cornellius-gp/linear_operator/compare/v0.6...v0.6.1
-- `python3Packages.gpytorch: 1.15.1 -> 1.15.2`
-  - Diff: https://github.com/cornellius-gp/gpytorch/compare/v1.15.1...v1.15.2
-  - Changelog: https://github.com/cornellius-gp/gpytorch/releases/tag/v1.15.2
-- `python3Packages.botorch: 0.17.0 -> 0.17.2`
-  - Diff: https://github.com/meta-pytorch/botorch/compare/v0.17.0...v0.17.2
-  - Changelog: https://github.com/meta-pytorch/botorch/blob/v0.17.2/CHANGELOG.md
-- `python3Packages.ax-platform: 1.2.3 -> 1.2.4`
-  - Diff: https://github.com/facebook/ax/compare/1.2.3...1.2.4
-  - Changelog: https://github.com/facebook/Ax/releases/tag/1.2.4
-
-cc @veprbl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/cornellius-gp/linear_operator/compare/v0.6...v0.6.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510416
-base-commit: d9ac9c8b339bccb51b4a7a62d3e2314e45f161cb
+ .../linear-operator/default.nix               | 37 ++++++++++---------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/linear-operator/default.nix b/pkgs/development/python-modules/linear-operator/default.nix
+index 7a00d4115e69..b831a21cb603 100644
+--- a/pkgs/development/python-modules/linear-operator/default.nix
++++ b/pkgs/development/python-modules/linear-operator/default.nix
+@@ -1,26 +1,31 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  jaxtyping,
+-  pytestCheckHook,
+-  scipy,
++
++  # build-system
+   setuptools,
+   setuptools-scm,
++
++  # dependencies
++  scipy,
+   torch,
+-  typeguard,
++
++  # tests
++  pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "linear-operator";
+-  version = "0.6";
++  version = "0.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cornellius-gp";
+     repo = "linear_operator";
+-    tag = "v${version}";
+-    hash = "sha256-qBC7wrpcZ8ViFqIOSd2F8heeBRQxrac/l33srHhNaIM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ghe4a3zMSvTv3J6ROd1RLELK+k24/rO8p+XUPVsl090=";
+   };
+ 
+   build-system = [
+@@ -29,15 +34,8 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    jaxtyping
+     scipy
+     torch
+-    typeguard
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "jaxtyping"
+-    "typeguard"
+   ];
+ 
+   pythonImportsCheck = [ "linear_operator" ];
+@@ -49,12 +47,17 @@ buildPythonPackage rec {
+     "test_matmul_matrix_broadcast"
+     "test_solve_matrix_broadcast"
+     "test_svd"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # RuntimeError: Failed to initialize cpuinfo!
++    "test_half"
+   ];
+ 
+   meta = {
+     description = "LinearOperator implementation to wrap the numerical nuts and bolts of GPyTorch";
+-    homepage = "https://github.com/cornellius-gp/linear_operator/";
++    homepage = "https://github.com/cornellius-gp/linear_operator";
++    changelog = "https://github.com/cornellius-gp/linear_operator/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };
+-}
++})
