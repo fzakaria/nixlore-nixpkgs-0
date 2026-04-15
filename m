@@ -1,19 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.13.0 -> 9.13.1
-Date: Wed, 15 Apr 2026 16:00:57 +0000
-Message-ID: <510016.r4115031860@nixpkgs.nixlore.dev>
-In-Reply-To: <510016@nixpkgs.nixlore.dev>
-References: <510016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
+Date: Wed, 15 Apr 2026 16:02:27 +0000
+Message-ID: <509615.c4253577584@nixpkgs.nixlore.dev>
+In-Reply-To: <509615@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510016#pullrequestreview-4115031860
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#issuecomment-4253577584
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> But we only need to build the driver symbols, not the entire test, right? I'd argue that building that is actually doable. Not sure if that's really exposed, but perhaps we could do so with some kind of map function to get the evaluated test-driver. Probably needs to be done in several batches to not run into OOM.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+the other PR was about the driver itself. this here tests each and every testScript.
