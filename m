@@ -1,17 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbvfiod: init at 0.1.0
-Date: Wed, 15 Apr 2026 08:21:59 +0000
-Message-ID: <509586.r4111919940@nixpkgs.nixlore.dev>
-In-Reply-To: <509586@nixpkgs.nixlore.dev>
-References: <509586@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: `__structuredAttrs`
+Date: Wed, 15 Apr 2026 08:31:47 +0000
+Message-ID: <509957.c4250453394@nixpkgs.nixlore.dev>
+In-Reply-To: <509957@nixpkgs.nixlore.dev>
+References: <509957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509586#pullrequestreview-4111919940
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509957#issuecomment-4250453394
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ... it would be nice to put into the error message of nixpkgs-vet a link to the nixpkgs documentation stating how now it's mandatory for new packages, ...
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+good point, i will open a PR that links the (new) docs in the error message :)
