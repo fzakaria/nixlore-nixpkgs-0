@@ -1,17 +1,15 @@
-From: "Acconut" <Acconut@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tusd: init module
-Date: Wed, 15 Apr 2026 18:24:12 +0000
-Message-ID: <505412.r4115927630@nixpkgs.nixlore.dev>
-In-Reply-To: <505412@nixpkgs.nixlore.dev>
-References: <505412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pijul_1.0.0-beta.9_=E2=86=92_1.0.0-beta.11?=
+Date: Wed, 15 Apr 2026 21:08:17 +0000
+Message-ID: <505539.closed.1776287297@nixpkgs.nixlore.dev>
+In-Reply-To: <505539@nixpkgs.nixlore.dev>
+References: <505539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505412#pullrequestreview-4115927630
-X-GitHub-Login: Acconut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505539
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Acconut <Acconut@users.noreply.github.com>
+Closed.
