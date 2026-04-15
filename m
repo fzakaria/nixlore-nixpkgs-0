@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qidi-studio: 2.05.01.52 -> 2.05.01.53
-Date: Wed, 15 Apr 2026 05:05:15 +0000
-Message-ID: <510170.patch.cb5db3e45a93@nixpkgs.nixlore.dev>
-In-Reply-To: <510170@nixpkgs.nixlore.dev>
-References: <510170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.8.14 -> 3.8.15
+Date: Wed, 15 Apr 2026 05:06:06 +0000
+Message-ID: <510166.c4249363050@nixpkgs.nixlore.dev>
+In-Reply-To: <510166@nixpkgs.nixlore.dev>
+References: <510166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510170/commits/cb5db3e45a93d7cbf33bad79b87f8222abd799f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510166#issuecomment-4249363050
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qi/qidi-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qi/qidi-studio/package.nix b/pkgs/by-name/qi/qidi-studio/package.nix
-index 4327638f25f9..e69d73ca2e75 100644
---- a/pkgs/by-name/qi/qidi-studio/package.nix
-+++ b/pkgs/by-name/qi/qidi-studio/package.nix
-@@ -7,11 +7,11 @@
- }:
- let
-   pname = "qidi-studio";
--  version = "2.05.01.52";
-+  version = "2.05.01.53";
- 
-   src = fetchurl {
-     url = "https://github.com/QIDITECH/QIDIStudio/releases/download/v${version}/QIDIStudio_v0${version}_Ubuntu24.AppImage";
--    hash = "sha256-bjQsLWuBcA9rWwX8UICgh0SKJ3zQe1oZWcqf7buoe6E=";
-+    hash = "sha256-d43u7tUEX8QB3vHQZzMylW4t4/TrFkQJB+Kapsew/CU=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510166`
+Commit: [`194b6ea5b1860100dd439e754937bd9a8ceafa41`](https://github.com/NixOS/nixpkgs/commit/194b6ea5b1860100dd439e754937bd9a8ceafa41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/194b6ea5b1860100dd439e754937bd9a8ceafa41..pull/510166/head))
+Merge: [`72d086ff5d0ed3fc7a3a8524f5a00695bbcdb768`](https://github.com/NixOS/nixpkgs/commit/72d086ff5d0ed3fc7a3a8524f5a00695bbcdb768)
+
+Logs: https://github.com/Uzlkav/nixpkgs-review-gha/actions/runs/24436918197
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hyprpanel
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hyprpanel
+- pywal16
+- pywal16.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
