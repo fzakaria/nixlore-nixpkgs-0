@@ -1,17 +1,48 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JackDanna" <JackDanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "signal-desktop: deprecate commandLineArgs override"
-Date: Wed, 15 Apr 2026 21:28:24 +0000
-Message-ID: <510420.r4116947575@nixpkgs.nixlore.dev>
-In-Reply-To: <510420@nixpkgs.nixlore.dev>
-References: <510420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fable: enable on Darwin
+Date: Wed, 15 Apr 2026 21:29:17 +0000
+Message-ID: <510424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510420#pullrequestreview-4116947575
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510424
+X-GitHub-Login: JackDanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Enable `fable` on Darwin.
 
-Feel free to revert the change on 25.11 since it's a breaking one (and shouldn't have been backported) but the _original_ change is fine. It makes little sense to rebuild the entire package to add a runtime flag, and I'm against this revert on `master`.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` (`nix run .#nixpkgs-review -- wip`). See [nixpkgs-review usage].
+- [x] Tested basic functionality of the main binary in `./result/bin/` with `./result/bin/fable --version`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510424
+base-commit: aec82ec0b5d4207fa4127c394fa67cd682d3cc34
