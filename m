@@ -1,35 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-cachalot: 2.8.0 -> 2.9.0
-Date: Wed, 15 Apr 2026 20:30:18 +0000
-Message-ID: <486287.c4255250167@nixpkgs.nixlore.dev>
-In-Reply-To: <486287@nixpkgs.nixlore.dev>
-References: <486287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: cleanup, skip failing test on darwin
+Date: Wed, 15 Apr 2026 20:31:39 +0000
+Message-ID: <486297.rc3089188802@nixpkgs.nixlore.dev>
+In-Reply-To: <486297.patch.2b7b8f66a80a@nixpkgs.nixlore.dev>
+References: <486297@nixpkgs.nixlore.dev> <486297.patch.2b7b8f66a80a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486287#issuecomment-4255250167
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486297#discussion_r3089188802
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
+> @@ -61,37 +58,47 @@ rustPlatform.buildRustPackage {
+> [...]
+> +        "plugins::config::some"
+> +        "plugins::stress_internals::test_exit_early_local_socket"
+> +        "plugins::stress_internals::test_failing_local_socket_fallback"
+> +        "plugins::stress_internals::test_local_socket"
+> +
+> +        # Error:   × I/O error: Operation not permitted (os error 1)
+> +        "shell::environment::env::path_is_a_list_in_repl"
+> +      ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486287`
-Commit: `b8aa8b570f763746a087e58a76900ded2d63e59a`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- paperless-ngx
-- paperless-ngx.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.django-cachalot
-- python313Packages.django-cachalot.dist
-- python314Packages.django-cachalot
-- python314Packages.django-cachalot.dist
+Now I'm seeing `shell::environment::env::env_shlvl_in_exec_repl` fail with version 0.112.1 as well, falling prey to the same "Operation not permitted" complaint.
