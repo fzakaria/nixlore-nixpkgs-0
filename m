@@ -1,35 +1,27 @@
-From: "Alice Liddell" <rinslolss@gmail.com>
+From: "blemouzy" <blemouzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update maintainer-list.nix
-Date: Wed, 15 Apr 2026 16:44:59 +0000
-Message-ID: <510352.patch.05b342f78244@nixpkgs.nixlore.dev>
-In-Reply-To: <510352@nixpkgs.nixlore.dev>
-References: <510352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netwatch: init at 0.11.1
+Date: Wed, 15 Apr 2026 16:45:57 +0000
+Message-ID: <510347.c4253856080@nixpkgs.nixlore.dev>
+In-Reply-To: <510347@nixpkgs.nixlore.dev>
+References: <510347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510352/commits/05b342f78244a46ba9faa5de6d417366d42145f6
-X-GitHub-Login: petalmaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510347#issuecomment-4253856080
+X-GitHub-Login: blemouzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 96d63e31501d..cb7971caf72a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22763,9 +22763,9 @@
-     name = "Redhawk";
-   };
-   redhood = {
--     name = "Alice Liddell"
--     github = "red-hood-woods"
--     githubId = "258934709"
-+     name = "Alice Liddell";
-+     github = "red-hood-woods";
-+     githubId = "258934709";
-   };
-   redianthus = {
-     github = "redianthus";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510347`
+Commit: `43e4a9f0df614e50371acb53d2247ef9c08eb0ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netwatch
