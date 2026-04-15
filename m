@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goshs: 2.0.0-beta.5 -> 2.0.1
-Date: Wed, 15 Apr 2026 11:44:14 +0000
-Message-ID: <510208.c4251693083@nixpkgs.nixlore.dev>
-In-Reply-To: <510208@nixpkgs.nixlore.dev>
-References: <510208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xorg-server: 21.1.21 -> 21.1.22
+Date: Wed, 15 Apr 2026 11:47:33 +0000
+Message-ID: <510184.rc3086188341@nixpkgs.nixlore.dev>
+In-Reply-To: <510184.patch.c652ef26f955@nixpkgs.nixlore.dev>
+References: <510184@nixpkgs.nixlore.dev> <510184.patch.c652ef26f955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510208#issuecomment-4251693083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510184#discussion_r3086188341
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+> @@ -57,7 +57,7 @@
+>  }:
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "xorg-server";
+> -  version = "21.1.21";
+> +  version = "21.1.22";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-510208-to-release-25.11 origin/release-25.11
-cd .worktree/backport-510208-to-release-25.11
-git switch --create backport-510208-to-release-25.11
-git cherry-pick -x 0f1781a65ad4867af91d34b3ae1416fa22f76524
+```suggestion
+  # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
+  # necessary, these can be moved out of lockstep in order to merge updates
+  # quickly.
+  version = "21.1.22";
 ```
+
+It might be useful to folks in the future to leave a comment that looks something like this? Unsure, I'll leave it up to you. I don't know how often and serious xorg-server updates tend to be—they seem fairly uncommon.
