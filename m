@@ -1,27 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
-Date: Wed, 15 Apr 2026 20:35:13 +0000
-Message-ID: <509970.rc3089205890@nixpkgs.nixlore.dev>
-In-Reply-To: <509970.rc3089072394@nixpkgs.nixlore.dev>
-References: <509970@nixpkgs.nixlore.dev> <509970.rc3089072394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] floorp: 12.12.0 -> 12.12.1
+Date: Wed, 15 Apr 2026 20:35:49 +0000
+Message-ID: <510017.merged.1776285349@nixpkgs.nixlore.dev>
+In-Reply-To: <510017@nixpkgs.nixlore.dev>
+References: <510017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3089205890
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510017
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -511,6 +511,32 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
-> [...]
->  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
->  
-> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
-> +
-> +`__structuredAttrs` defines how derivation attributes are passed to the builder.
-> +
-> +If enabled, a shell script and a JSON representation of the derivation attributes are created.
-> +
-
-Sure, but doesn't this break the one-sentence-per-line convention?
+Merged into release-25.11 as c4be066e4b245192130c108b8bec2e2a77882997.
