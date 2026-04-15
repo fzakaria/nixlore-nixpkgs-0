@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdns-scanner: 0.26.3 -> 0.27.0
-Date: Wed, 15 Apr 2026 06:03:34 +0000
-Message-ID: <510030.merged.1776233014@nixpkgs.nixlore.dev>
-In-Reply-To: <510030@nixpkgs.nixlore.dev>
-References: <510030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.9.6 -> 0.9.7
+Date: Wed, 15 Apr 2026 06:14:49 +0000
+Message-ID: <510054.c4249745858@nixpkgs.nixlore.dev>
+In-Reply-To: <510054@nixpkgs.nixlore.dev>
+References: <510054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510030
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510054#issuecomment-4249745858
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e20a001bde00e54b29c9380e232f506a013e7cd.
+@NixOS/nixpkgs-merge-bot merge
