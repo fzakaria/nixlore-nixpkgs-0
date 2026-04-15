@@ -1,15 +1,29 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.leanclient: init at 0.9.4
-Date: Wed, 15 Apr 2026 15:20:39 +0000
-Message-ID: <510224.closed.1776266439@nixpkgs.nixlore.dev>
-In-Reply-To: <510224@nixpkgs.nixlore.dev>
-References: <510224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.26.1; python3Packages.leanclient: init at 0.9.4
+Date: Wed, 15 Apr 2026 15:20:51 +0000
+Message-ID: <510225.rc3087537130@nixpkgs.nixlore.dev>
+In-Reply-To: <510225.patch.6372d3a69b66@nixpkgs.nixlore.dev>
+References: <510225@nixpkgs.nixlore.dev> <510225.patch.6372d3a69b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510224
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510225#discussion_r3087537130
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "leanclient";
+> +  version = "0.9.4";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oOo0oOo";
+> +    repo = finalAttrs.pname;
+
+```suggestion
+    repo = "leanclient";
+```
