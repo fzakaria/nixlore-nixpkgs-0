@@ -1,41 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Zarf_has_a_Path_Traversal_via_Malicious_Package_Metadata.Name_?= =?utf-8?q?=E2=80=94_Arbitrary_File_Write?=
-Date: Wed, 15 Apr 2026 06:50:14 +0000
-Message-ID: <510201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?An_issue_was_discovered_in_HAProxy_before_3.3.6._The_HTTP/3_?= =?utf-8?q?=E2=80=A6?=
+Date: Wed, 15 Apr 2026 06:52:03 +0000
+Message-ID: <510202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510202
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40090](https://nvd.nist.gov/vuln/detail/CVE-2026-40090)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1116)
-- affected package maintainers: cc @ragingpastry
+- [CVE-2026-33555](https://nvd.nist.gov/vuln/detail/CVE-2026-33555)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1117)
+- affected package maintainers: cc @vifino
 
 ## Description
 
-Zarf is an Airgap Native Packager Manager for Kubernetes. Versions 0.23.0 through 0.74.1 contain an arbitrary file write vulnerability in the zarf package inspect sbom and zarf package inspect documentation subcommands. These subcommands output file paths are constructed by joining a user-controlled output directory with the package's Metadata.Name field read directly from the untrusted package's zarf.yaml manifest. Although Metadata.Name is validated against a regex on package creation, an attacker can unarchive a package to modify the Metadata.Name field to contain path traversal sequences such as ../../etc/cron.d/malicious or absolute paths like /home/user/.ssh/authorized_keys, along with the corresponding files inside SBOMS.tar. This allows writing attacker-controlled content to arbitrary filesystem locations within the permissions of the user running the inspect command. This issue has been fixed in version 0.74.2.
+An issue was discovered in HAProxy before 3.3.6. The HTTP/3 parser does not check that the received body length matches a previously announced content-length when the stream is closed via a frame with an empty payload. This can cause desynchronization issues with the backend server and could be used for request smuggling. The earliest affected version is 2.6.
 
 ## References
 
-- [https://github.com/zarf-dev/zarf/security/advisories/GHSA-pj97-4p9w-gx3q](https://github.com/zarf-dev/zarf/security/advisories/GHSA-pj97-4p9w-gx3q) (`x_refsource_CONFIRM`)
-- [https://github.com/zarf-dev/zarf/pull/4793](https://github.com/zarf-dev/zarf/pull/4793) (`x_refsource_MISC`)
+- https://github.com/haproxy/haproxy/commit/05a295441c621089ffa4318daf0dbca2dd756a84
+- https://www.mail-archive.com/haproxy@formilux.org/msg46752.html
 
-**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L
+**4.0 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
 - Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `zarf` (0.64.0@nixos-25.11, 0.73.1@nixos-unstable)
+- `haproxy` (3.2.9@nixos-25.11, 3.3.6@nixos-unstable)
+
+## Additional comment
+```
+Fix for 3.2.x in 3.2.15
+
+https://git.haproxy.org/?p=haproxy-3.2.git;a=commit;h=7ab4ae974c434e62896b3c68b7b485b9dceb7a25
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/510201
+GitHub: https://github.com/NixOS/nixpkgs/issues/510202
