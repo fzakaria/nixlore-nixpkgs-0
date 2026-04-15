@@ -1,15 +1,15 @@
-From: "Rowan-Mather" <Rowan-Mather@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: Move extraRustcOpts so its contents take precedence
-Date: Tue, 14 Apr 2026 13:44:19 +0000
-Message-ID: <452224.c4244358319@nixpkgs.nixlore.dev>
-In-Reply-To: <452224@nixpkgs.nixlore.dev>
-References: <452224@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: jitsi-meet-electron 2025.2.0 -> 2025.10.0
+Date: Wed, 15 Apr 2026 18:46:42 +0000
+Message-ID: <452076.c4254591156@nixpkgs.nixlore.dev>
+In-Reply-To: <452076@nixpkgs.nixlore.dev>
+References: <452076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452224#issuecomment-4244358319
-X-GitHub-Login: Rowan-Mather
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452076#issuecomment-4254591156
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt Hi :) I noticed you've helped contribute to this file fairly recently. Perhaps you could assist me with getting this merged? Thanks!
+Should be fixed as soon as https://github.com/NixOS/nixpkgs/pull/484560 is merged
