@@ -1,53 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsvlite: 19.0.0 -> 19.1.0
-Date: Wed, 15 Apr 2026 07:28:23 +0000
-Message-ID: <510206.patch.93048e07df76@nixpkgs.nixlore.dev>
-In-Reply-To: <510206@nixpkgs.nixlore.dev>
-References: <510206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: 0.55.0 -> 0.56.0
+Date: Wed, 15 Apr 2026 07:28:52 +0000
+Message-ID: <510181.c4250089602@nixpkgs.nixlore.dev>
+In-Reply-To: <510181@nixpkgs.nixlore.dev>
+References: <510181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510206/commits/93048e07df76f459f4cef54e8b6c776acc85ec5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510181#issuecomment-4250089602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@xrelkd wants to merge this PR.
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 4a79efdfe70f..3eb96885a7e8 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -15,7 +15,7 @@
-   withUi ? true,
-   buildFeatures ?
-     # enable all features except self_update by default
--    # https://github.com/dathere/qsv/blob/19.0.0/Cargo.toml#L370
-+    # https://github.com/dathere/qsv/blob/19.1.0/Cargo.toml#L370
-     [
-       "apply"
-       "feature_capable"
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "19.0.0";
-+  version = "19.1.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-/v1dP+9YIhIbqpOYCOseMZLNCpqz/FzVs6gynjlH53k=";
-+    hash = "sha256-R3Bv0Jkq5esLQSXbhk9m3Xr9K6EmqMtc3iDF7yRspJ0=";
-   };
- 
--  cargoHash = "sha256-oswPJRzbvVnhrDLQQceKwgJ3Klza1G6dT4eQvpAy+8Y=";
-+  cargoHash = "sha256-Wk5OVUKVWHvhWc1ItJcOafY75Pd8ucA3XAGUR//mtqg=";
- 
-   buildInputs = [
-     file
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xrelkd is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
