@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octavePackages.dicom: Add autoreconf and update 0.7.1 -> 0.7.2
-Date: Wed, 15 Apr 2026 12:35:51 +0000
-Message-ID: <508660.merged.1776256551@nixpkgs.nixlore.dev>
-In-Reply-To: <508660@nixpkgs.nixlore.dev>
-References: <508660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 4.2.4 -> 4.4.1
+Date: Wed, 15 Apr 2026 12:45:00 +0000
+Message-ID: <509052.c4252093310@nixpkgs.nixlore.dev>
+In-Reply-To: <509052@nixpkgs.nixlore.dev>
+References: <509052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509052#issuecomment-4252093310
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f02bd10f9b41a3d308b7ac90723845c780427bae.
+> Would it be possible to [add `wrapGAppsHook3` to `nativeBuildInputs`](https://github.com/NixOS/nixpkgs/commit/61fad81e20dc93ae26fdcaf6d5ed9a2b89323fc1)?
+> 
+> In my Hyprland environment, eigenwallet has graphical issues that make it unusable without such a tweak.
+
+It should be possible, yes. I'll see if I can't open a PR later this week.
