@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.58.0 -> 2.60.0
-Date: Wed, 15 Apr 2026 21:12:06 +0000
-Message-ID: <510354.r4116850413@nixpkgs.nixlore.dev>
-In-Reply-To: <510354@nixpkgs.nixlore.dev>
-References: <510354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: 1.31.0 -> 1.32.0
+Date: Wed, 15 Apr 2026 21:12:15 +0000
+Message-ID: <510408.merged.1776287535@nixpkgs.nixlore.dev>
+In-Reply-To: <510408@nixpkgs.nixlore.dev>
+References: <510408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510354#pullrequestreview-4116850413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510408
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 04554700bfb87a72a38f215cc6d2170a08df4e8e.
