@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_just-lsp_0.4.1_=E2=86=92_0.4.2?=
-Date: Wed, 15 Apr 2026 20:29:07 +0000
-Message-ID: <510377.closed.1776284947@nixpkgs.nixlore.dev>
-In-Reply-To: <510377@nixpkgs.nixlore.dev>
-References: <510377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webanalyze: 0.4.1 -> 0.4.3
+Date: Wed, 15 Apr 2026 20:30:17 +0000
+Message-ID: <510177.merged.1776285017@nixpkgs.nixlore.dev>
+In-Reply-To: <510177@nixpkgs.nixlore.dev>
+References: <510177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510377
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510177
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a75b2f06e04bfbfa8ce64d69afcf196ac3f912cb.
