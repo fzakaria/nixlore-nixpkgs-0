@@ -1,50 +1,156 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] decent-sampler: add update script
-Date: Wed, 15 Apr 2026 20:16:57 +0000
-Message-ID: <510404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] decent-sampler: refactor code to simplify updating
+Date: Wed, 15 Apr 2026 20:16:58 +0000
+Message-ID: <510404.patch.5554346af597@nixpkgs.nixlore.dev>
+In-Reply-To: <510404@nixpkgs.nixlore.dev>
+References: <510404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510404/commits/5554346af59732d8c0ad7f3c701ebca0a1601914
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-**Problem:** existing `decent-sampler` code can't be updated with the `update-source-version` command.
-
-**Solution:** I refactored the code along the lines of [unityhub](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/un/unityhub/package.nix). I did this since unityhub is also a `buildFHSEnv` package, but one that allows the use of  `update-source-version` in it's [updater script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/un/unityhub/update.sh).
-This allowed me to then add a simple `update.sh` script using `update-source-version` command.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510404
-base-commit: 99c26946820a39875e69eaa1207d33eb8b862948
+ pkgs/by-name/de/decent-sampler/package.nix | 102 +++++++++++----------
+ 1 file changed, 53 insertions(+), 49 deletions(-)
+
+diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+index 123780cb2650..8eeb4e8e2a7f 100644
+--- a/pkgs/by-name/de/decent-sampler/package.nix
++++ b/pkgs/by-name/de/decent-sampler/package.nix
+@@ -5,6 +5,7 @@
+   fetchurl,
+   makeDesktopItem,
+   copyDesktopItems,
++  makeWrapper,
+   buildFHSEnv,
+   alsa-lib,
+   alsa-plugins,
+@@ -14,73 +15,76 @@
+   expat,
+ }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "decent-sampler";
+   version = "1.18.1";
+ 
++  src = fetchzip {
++    # Download page: https://store.decentsamples.com/downloads/decent-sampler/versions
++    url = "https://cdn.decentsamples.com/production/builds/ds/${version}/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
++    hash = "sha256-wL9L4I2iw9r3r69TOr37XXEs3iECMuNGX9Ez63P/f8w=";
++  };
++
+   icon = fetchurl {
+     url = "https://www.decentsamples.com/wp-content/uploads/2018/09/cropped-Favicon_512x512.png";
+     hash = "sha256-EXjaHrlXY0HU2EGTrActNbltIiqTLfdkFgP7FXoLzrM=";
+   };
+ 
+-  decent-sampler = stdenv.mkDerivation {
+-    inherit pname version;
+-
+-    src = fetchzip {
+-      # Download page: https://store.decentsamples.com/downloads/decent-sampler/versions
+-      url = "https://cdn.decentsamples.com/production/builds/ds/${version}/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
+-      hash = "sha256-wL9L4I2iw9r3r69TOr37XXEs3iECMuNGX9Ez63P/f8w=";
+-    };
+-
+-    nativeBuildInputs = [ copyDesktopItems ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
+ 
+-    desktopItems = [
+-      (makeDesktopItem {
+-        type = "Application";
+-        name = "decent-sampler";
+-        desktopName = "Decent Sampler";
+-        comment = "DecentSampler player";
+-        icon = "decent-sampler";
+-        exec = "decent-sampler";
+-        categories = [
+-          "Audio"
+-          "AudioVideo"
+-        ];
+-      })
+-    ];
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "decent-sampler";
++      desktopName = "Decent Sampler";
++      comment = "DecentSampler player";
++      icon = "decent-sampler";
++      exec = "decent-sampler";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ];
+ 
+-    installPhase = ''
+-      runHook preInstall
++  fhsEnv = buildFHSEnv {
++    pname = "${pname}-fhs-env";
++    inherit version;
+ 
+-      install -Dm755 DecentSampler $out/bin/decent-sampler
+-      install -Dm755 DecentSampler.so -t $out/lib/vst
+-      install -d "$out/lib/vst3" && cp -r "DecentSampler.vst3" $out/lib/vst3
+-      install -Dm444 ${icon} $out/share/icons/hicolor/512x512/apps/decent-sampler.png
++    runScript = "";
+ 
+-      runHook postInstall
+-    '';
++    targetPkgs = pkgs: [
++      alsa-lib
++      alsa-plugins
++      freetype
++      nghttp2
++      libx11
++      expat
++    ];
+   };
+ 
+-in
++  dontConfigure = true;
++  dontBuild = true;
+ 
+-buildFHSEnv {
+-  inherit (decent-sampler) pname version;
++  installPhase = ''
++    runHook preInstall
+ 
+-  targetPkgs = pkgs: [
+-    alsa-lib
+-    alsa-plugins
+-    decent-sampler
+-    freetype
+-    nghttp2
+-    libx11
+-    expat
+-  ];
++    mkdir -p $out/bin $out/lib/vst $out/lib/vst3 $out/share/icons/hicolor/512x512/apps
++
++    install -Dm755 DecentSampler $out/libexec/decent-sampler
++    install -Dm755 DecentSampler.so -t $out/lib/vst
++    cp -r DecentSampler.vst3 $out/lib/vst3
++    install -Dm444 ${icon} $out/share/icons/hicolor/512x512/apps/decent-sampler.png
+ 
+-  runScript = "decent-sampler";
++    # Wrapper to run inside FHS env
++    makeWrapper ${fhsEnv}/bin/${pname}-fhs-env $out/bin/decent-sampler \
++      --add-flags $out/libexec/decent-sampler \
++      --argv0 decent-sampler
+ 
+-  extraInstallCommands = ''
+-    cp -r ${decent-sampler}/lib $out/lib
+-    cp -r ${decent-sampler}/share $out/share
++    runHook postInstall
+   '';
+ 
+   meta = {
