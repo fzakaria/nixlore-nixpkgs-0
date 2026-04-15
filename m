@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold-unwrapped: 2.40.4 -> 2.41.0
-Date: Wed, 15 Apr 2026 11:50:29 +0000
-Message-ID: <510009.merged.1776253829@nixpkgs.nixlore.dev>
-In-Reply-To: <510009@nixpkgs.nixlore.dev>
-References: <510009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.6.265 -> 5.6.266
+Date: Wed, 15 Apr 2026 12:05:11 +0000
+Message-ID: <510052.merged.1776254711@nixpkgs.nixlore.dev>
+In-Reply-To: <510052@nixpkgs.nixlore.dev>
+References: <510052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510009
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510052
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ceb40c3c3211d2b68c118e8fb7076c44adc96a97.
+Merged into master as 2b745867d1c2887f9d774d677cb753808ab94ba0.
