@@ -1,15 +1,26 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.11 -> 1.3.13
-Date: Wed, 15 Apr 2026 13:06:35 +0000
-Message-ID: <508770.c4252318757@nixpkgs.nixlore.dev>
-In-Reply-To: <508770@nixpkgs.nixlore.dev>
-References: <508770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add option to prune all volumes when auto pruning
+Date: Wed, 15 Apr 2026 13:31:15 +0000
+Message-ID: <508604.rc3086830980@nixpkgs.nixlore.dev>
+In-Reply-To: <508604.patch.88782420cda6@nixpkgs.nixlore.dev>
+References: <508604@nixpkgs.nixlore.dev> <508604.patch.88782420cda6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508770#issuecomment-4252318757
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508604#discussion_r3086830980
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etinquis thanks, for opening this. I'll make this PR a draft - let's wait for the next release.
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -157,6 +157,14 @@ in
+>            Whether to periodically prune Docker resources. If enabled, a
+>            systemd timer will run `docker system prune -f`
+>            as specified by the `dates` option.
+> +
+> +          NOTE: by default this does not prune volumes. Anonymous volumes
+> +          can be pruned by passing "--volumes" to `autoPrune.flags`.
+
+You should be able to link to options via `[autoPrune.flags](#opt-virtualisation.docker.autoPrune.flags)`. Doesn't have an effect on the man-pages, but is nicer for the web-based view.
+
+Manual can be built locally via `nix-build nixos/release.nix -A manual.x86_64-linux`.
