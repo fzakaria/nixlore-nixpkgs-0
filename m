@@ -1,21 +1,29 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _2ship2harkinian: darwin support, add maintainer
-Date: Wed, 15 Apr 2026 08:12:59 +0000
-Message-ID: <510205.r4111861715@nixpkgs.nixlore.dev>
-In-Reply-To: <510205@nixpkgs.nixlore.dev>
-References: <510205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swiftlint: convert to finalAttrs, add linux support, tests and update script
+Date: Wed, 15 Apr 2026 08:13:19 +0000
+Message-ID: <510095.c4250339881@nixpkgs.nixlore.dev>
+In-Reply-To: <510095@nixpkgs.nixlore.dev>
+References: <510095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510205#pullrequestreview-4111861715
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510095#issuecomment-4250339881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DimitarNestorov wants to merge this PR.
 
-I can open it, although I don’t have a room to join🙂
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DimitarNestorov is a maintainer of all touched packages.
 
-https://github.com/user-attachments/assets/908db9f1-2d70-4058-bd1f-b22f7d93afd8
-
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
