@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.26.1; python3Packages.leanclient: init at 0.9.4
-Date: Wed, 15 Apr 2026 15:14:27 +0000
-Message-ID: <510225.rc3087498394@nixpkgs.nixlore.dev>
-In-Reply-To: <510225.rc3086445508@nixpkgs.nixlore.dev>
-References: <510225@nixpkgs.nixlore.dev> <510225.rc3086445508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neve: init at 3.0.0
+Date: Wed, 15 Apr 2026 15:14:55 +0000
+Message-ID: <510298.c4253252820@nixpkgs.nixlore.dev>
+In-Reply-To: <510298@nixpkgs.nixlore.dev>
+References: <510298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510225#discussion_r3087498394
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510298#issuecomment-4253252820
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  pname = "leanclient";
-> +  version = "0.9.4";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit (finalAttrs) pname version;
-> +    hash = "sha256-AaFOGSWcrbofbAKnBAihGJtNk9bwZo88cFFFLpmNBLU=";
-> +  };
-
-You could group them into this PR so they will get merged together.
+Hello hello, thank you for the PR. Unfortunately, we do not accept new packages that do not have a maintainer. If you would like to maintain this yourself, please add yourself!
