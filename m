@@ -1,25 +1,53 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.6.3 -> 1.7.0
-Date: Wed, 15 Apr 2026 20:02:03 +0000
-Message-ID: <510277.c4255081334@nixpkgs.nixlore.dev>
-In-Reply-To: <510277@nixpkgs.nixlore.dev>
-References: <510277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slint-viewer: 1.14.1 -> 1.16.0
+Date: Wed, 15 Apr 2026 20:03:26 +0000
+Message-ID: <510398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510277#issuecomment-4255081334
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510398
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i cherry picked the commit to master
-all tests passed
-```console
-$ nix build .#libbpf.tests.bpf .#libbpf.tests.knot-dns .#libbpf.tests.systemd .#libbpf.tests.tracee --no-link --print-out-paths
-/nix/store/fj09bgxgb7cai07gfq4qs7qkrsgx2ql7-vm-test-run-bpf
-/nix/store/5p6m11sav6r5gg6cn63lcjnrpm3n5py9-knot-dns-3.5.4-bin
-/nix/store/1cm1mpvc73hlb121xnnn5rffq2j4mqv4-systemd-259.3-man
-/nix/store/j43y3w57q1c1nfwnhw9zwa1yb7ylkjhn-systemd-259.3
-/nix/store/sdqfl26j21a1269bjsyvha3c93xzaxcx-tracee-0.23.2
-/nix/store/lqkkc78yhfq72w8dj0lfmj6jy51rb1pj-tracee-0.23.2-share
-```
+Made the PR cause r-ryantm fails (for obvious reasons): https://nixpkgs-update-logs.nix-community.org/slint-viewer/2026-04-14.log
+
+Changelogs:
+- [1.15.0](https://github.com/slint-ui/slint/blob/059a8e1c6f16cea3dffec06a76b55993b439e279/CHANGELOG.md#1150---2026-02-04)
+- [1.15.1](https://github.com/slint-ui/slint/blob/059a8e1c6f16cea3dffec06a76b55993b439e279/CHANGELOG.md#1151---2026-02-12)
+- [1.16.0](https://github.com/slint-ui/slint/blob/059a8e1c6f16cea3dffec06a76b55993b439e279/CHANGELOG.md#1160---2026-04-16)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510398
+base-commit: e573ba03a99008cb640f6398b058bd9fa5daa86c
