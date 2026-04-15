@@ -1,71 +1,46 @@
-From: "merrinx" <gako.footwork856@passinbox.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] raiderio-client: init at 4.10.7
-Date: Wed, 15 Apr 2026 16:21:38 +0000
-Message-ID: <510344.patch.2ee48c48ed41@nixpkgs.nixlore.dev>
-In-Reply-To: <510344@nixpkgs.nixlore.dev>
-References: <510344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2_image: 2.8.8 -> 2.8.10
+Date: Wed, 15 Apr 2026 16:23:32 +0000
+Message-ID: <510345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510344/commits/2ee48c48ed41610dfac1729e3853dcefa847c875
-X-GitHub-Login: Gako358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510345
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raiderio-client/package.nix | 46 +++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ra/raiderio-client/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ra/raiderio-client/package.nix b/pkgs/by-name/ra/raiderio-client/package.nix
-new file mode 100644
-index 000000000000..a04ccd2927d3
---- /dev/null
-+++ b/pkgs/by-name/ra/raiderio-client/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  appimageTools,
-+  fetchurl,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "4.12.0";
-+  pname = "raiderio-client";
-+
-+  src = fetchurl {
-+    url = "https://github.com/RaiderIO/raiderio-client-builds/releases/download/v${version}/RaiderIO_Installer_Linux_x86_64.AppImage";
-+    hash = "sha256-iHZ18buYGxP8qEs/Bp10QYS/0wwAUj5rbPprJH/3QLk=";
-+  };
-+
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/scalable/${pname}.svg \
-+      $out/share/icons/hicolor/scalable/apps/${pname}.svg
-+  '';
-+
-+  meta = {
-+    description = "RaiderIO Desktop Client for World of Warcraft Mythic+ and Raid tracking";
-+    longDescription = ''
-+      The RaiderIO Desktop Client keeps your Raider.IO addon up to date and
-+      provides Mythic+ and Raid profile data for World of Warcraft players.
-+    '';
-+    mainProgram = "raiderio-client";
-+    homepage = "https://raider.io/addon";
-+    downloadPage = "https://github.com/RaiderIO/raiderio-client-builds/releases";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ Gako358 ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510345
+base-commit: f35405eb1259af16d124cd67f2f372871cff7af6
