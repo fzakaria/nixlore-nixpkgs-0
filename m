@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gako358" <Gako358@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2026-04-07 -> 0-unstable-2026-04-12
-Date: Wed, 15 Apr 2026 16:20:50 +0000
-Message-ID: <510343.patch.999e5392a496@nixpkgs.nixlore.dev>
-In-Reply-To: <510343@nixpkgs.nixlore.dev>
-References: <510343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] raiderio-client: init at 4.10.7
+Date: Wed, 15 Apr 2026 16:21:36 +0000
+Message-ID: <510344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510343/commits/999e5392a496279b6ddf7adce06e2f6a35043b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510344
+X-GitHub-Login: Gako358
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+RaiderIO Desktop Client for World of Warcraft — keeps the Raider.IO addon up to date and provides Mythic+ and Raid profile data.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 14df3e5b0514..30654fbbb865 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-04-07";
-+  version = "0-unstable-2026-04-12";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "ad03e10c16a70b289f29bb10112857961125b4e6";
--    hash = "sha256-XSCI+94PXJXnU6/6lqA+1p05A3p2r8W0XPwbaDPSsaM=";
-+    rev = "321bdaf08b4b007a720f196ea072c1813b1b7efe";
-+    hash = "sha256-9Ry5+krdhz2RCmZZh2l6DdcKTgMpcgHwOBG4c7fc/og=";
-     fetchSubmodules = true;
-   };
- 
+Homepage: https://raider.io/addon
+Upstream releases: https://github.com/RaiderIO/raiderio-client-builds/releases
+
+Packaged from the upstream AppImage using `appimageTools.wrapType2`.
+
+Build and testet locally, working.
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510344
+base-commit: 0265069a40f500e713cbf64f29185b3cfa6c9ba9
