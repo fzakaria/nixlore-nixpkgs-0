@@ -1,27 +1,19 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytanque: init at 0.2.1
-Date: Wed, 15 Apr 2026 08:52:19 +0000
-Message-ID: <510223.rc3085210021@nixpkgs.nixlore.dev>
-In-Reply-To: <510223.rc3085196214@nixpkgs.nixlore.dev>
-References: <510223@nixpkgs.nixlore.dev> <510223.rc3085196214@nixpkgs.nixlore.dev>
+Subject: nixos/test-driver: allow seeing the display for nspawn container tests in interactive mode
+Date: Wed, 15 Apr 2026 08:54:48 +0000
+Message-ID: <510228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510223#discussion_r3085210021
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510228
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytanque/default.nix b/pkgs/development/python-modules/pytanque/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  # build-system
-> +  setuptools,
-> +
-> +  # dependencies
-> +  typing-extensions,
-> +}:
-> +
-> +buildPythonPackage rec {
+as per #478109, support for container-based testing has been added to NixOS.
+a feature useful for debugging that was part of QEMU's interactive test driver tho has been the ability to see the nodes' display - a feature not currently implemented for the container-based test driver.
 
-Will change it in a second.
+as such, a potential enhancement for the container-based test driver would seem to add such support.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510228
