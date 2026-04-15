@@ -1,27 +1,19 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bleur: init at 0.0.6
-Date: Wed, 15 Apr 2026 15:28:51 +0000
-Message-ID: <510217.c4253347892@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 15:28:53 +0000
+Message-ID: <510217.r4114824593@nixpkgs.nixlore.dev>
 In-Reply-To: <510217@nixpkgs.nixlore.dev>
 References: <510217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510217#issuecomment-4253347892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510217#pullrequestreview-4114824593
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 510217`
-Commit: `a863fbd537f492ef47e6d1caf159c8718b96f46f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bleur
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
