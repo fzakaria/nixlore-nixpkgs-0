@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal16: 3.8.14 -> 3.8.15
-Date: Wed, 15 Apr 2026 23:17:45 +0000
-Message-ID: <510166.c4256332583@nixpkgs.nixlore.dev>
-In-Reply-To: <510166@nixpkgs.nixlore.dev>
-References: <510166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 3.5.7 -> 3.5.8
+Date: Wed, 15 Apr 2026 23:18:36 +0000
+Message-ID: <510414.c4256336722@nixpkgs.nixlore.dev>
+In-Reply-To: <510414@nixpkgs.nixlore.dev>
+References: <510414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510166#issuecomment-4256332583
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510414#issuecomment-4256336722
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn’t even know there was another package with the same name in the python-modules. It looks like it was added by an auto-update script. https://github.com/NixOS/nixpkgs/commit/f7d0aa8579b54381a6e06678b12cc6c1e6172971
+Launches up to a repo status view. Only change is a dugite bump, which isn't even relevant to us.
+
+@NixOS/nixpkgs-merge-bot merge
