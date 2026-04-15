@@ -1,67 +1,21 @@
-From: "wolfram444" <kamiltox2006@gmail.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bleur: init at 0.0.6
-Date: Wed, 15 Apr 2026 08:12:34 +0000
-Message-ID: <510217.patch.302c6e2e18a7@nixpkgs.nixlore.dev>
-In-Reply-To: <510217@nixpkgs.nixlore.dev>
-References: <510217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _2ship2harkinian: darwin support, add maintainer
+Date: Wed, 15 Apr 2026 08:12:59 +0000
+Message-ID: <510205.r4111861715@nixpkgs.nixlore.dev>
+In-Reply-To: <510205@nixpkgs.nixlore.dev>
+References: <510205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510217/commits/302c6e2e18a7d107bb6f7ea0f2a1f264efdbaede
-X-GitHub-Login: wolfram444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510205#pullrequestreview-4111861715
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: jack rosenberg <56937175+jackrosenberg@users.noreply.github.com>
----
- pkgs/by-name/bl/bleur/package.nix | 41 +++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/bl/bleur/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
-new file mode 100644
-index 000000000000..a5d08cfbb974
---- /dev/null
-+++ b/pkgs/by-name/bl/bleur/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  pkgs,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "bleur";
-+  version = "0.0.6";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bleur-org";
-+    repo = "bleur";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wf8qkKfKl1zCkkwPvIMRI7YI/YrMnukwuGu+W6P82v8=";
-+  };
-+
-+  cargoHash = "sha256-3REb0uFZWF3RBvKXe5Icmp96P9GvrGRuYQyVjexolBU=";
-+
-+  nativeBuildInputs = [ pkgs.pkg-config ];
-+  buildInputs = [ pkgs.openssl ];
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "That buddy that will get everything ready for you";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    mainProgram = "bleur";
-+    homepage = "https://bleur.uz/";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [
-+      orzklv
-+      bahrom04
-+      wolfram444
-+    ];
-+  };
-+})
+I can open it, although I don’t have a room to join🙂
+
+https://github.com/user-attachments/assets/908db9f1-2d70-4058-bd1f-b22f7d93afd8
+
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
