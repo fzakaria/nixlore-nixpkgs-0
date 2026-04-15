@@ -1,39 +1,34 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-netgear-plus: 0.4.7 -> 0.5.1
-Date: Wed, 15 Apr 2026 18:43:39 +0000
-Message-ID: <510381.patch.3e48bc073923@nixpkgs.nixlore.dev>
-In-Reply-To: <510381@nixpkgs.nixlore.dev>
-References: <510381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.8 -> 4.5.9
+Date: Wed, 15 Apr 2026 18:45:14 +0000
+Message-ID: <510367.r4116048797@nixpkgs.nixlore.dev>
+In-Reply-To: <510367@nixpkgs.nixlore.dev>
+References: <510367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510381/commits/3e48bc073923e586ea0fddc74edb30d476dd22bf
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510367#pullrequestreview-4116048797
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-netgear-plus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/py-netgear-plus/default.nix b/pkgs/development/python-modules/py-netgear-plus/default.nix
-index 275787b249b3..dd59e7ebeb18 100644
---- a/pkgs/development/python-modules/py-netgear-plus/default.nix
-+++ b/pkgs/development/python-modules/py-netgear-plus/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "py-netgear-plus";
--  version = "0.4.7";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "foxey";
-     repo = "py-netgear-plus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HoHXqAqVPqaw7WkRCi5AJ2dKG8IZX7l7bTp22KZBzdU=";
-+    hash = "sha256-8cFaNDgOrsoDkOb6m5dJmd+vzUe11RyTOhd49JOygkA=";
-   };
- 
-   build-system = [ hatchling ];
+Thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510367`
+Commit: `b653283efcbce716f9b4abdd1dbbc1c482f16c98`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mastodon
+- nixpkgs-manual
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
