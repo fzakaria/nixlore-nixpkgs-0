@@ -1,38 +1,35 @@
 From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cargo: disallow references to bootstrap cargo, rustc
-Date: Wed, 15 Apr 2026 05:03:45 +0000
-Message-ID: <510169.patch.126bd3b578fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rustc-unwrapped: disallow references to build rustc/cargo
+Date: Wed, 15 Apr 2026 05:03:46 +0000
+Message-ID: <510169.patch.19d080de23ec@nixpkgs.nixlore.dev>
 In-Reply-To: <510169@nixpkgs.nixlore.dev>
 References: <510169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510169/commits/126bd3b578fdeedd9af7887e028dfdfbf4a223dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510169/commits/19d080de23ecc22a508509f0f6734c972a785e62
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cargo recently accidentally gained a runtime dependency on
-cargo-bootstrap, we don't want to let that happen again.
 ---
- pkgs/development/compilers/rust/cargo.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/rust/rustc.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 87903ed443d5..3fb4f948a223 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -109,6 +109,13 @@ rustPlatform.buildRustPackage.override
-       runHook postInstallCheck
-     '';
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 8b816b08f9b2..2419ab02c761 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -443,6 +443,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-+    # Make sure our build rustc/cargo never make it into our runtime closure
-+    disallowedReferences = [
-+      rustPlatform.rust.cargo
-+      rustPlatform.rust.rustc
-+      rustPlatform.rust.rustc.unwrapped
-+    ];
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
++  # Make sure our bootstrap packages don't end up in our runtime closure
++  disallowedReferences = [
++    cargo
++    rustc
++  ];
 +
-     meta = {
-       homepage = "https://crates.io";
-       description = "Downloads your Rust project's dependencies and builds your project";
+   passthru = {
+     llvm = llvmShared;
+     inherit llvmPackages;
