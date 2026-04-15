@@ -1,49 +1,53 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.5.8 -> 4.5.9
-Date: Wed, 15 Apr 2026 18:10:39 +0000
-Message-ID: <510367.c4254382558@nixpkgs.nixlore.dev>
-In-Reply-To: <510367@nixpkgs.nixlore.dev>
-References: <510367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deep-ep: remove eval-time warning
+Date: Wed, 15 Apr 2026 18:11:22 +0000
+Message-ID: <510375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510367#issuecomment-4254382558
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510375
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests on `aarch64-linux` are flaky in GitHub actions it seems. Just ignore them please.
+## Things done
 
-## `nixpkgs-review` result
+The issue with this warning is that it gets triggered when evaluating `nixpkgs` with the default set of `cudaCapabilities`.
+This makes evaluations of the [cuda-packages-unstable](https://hydra.nixos-cuda.org/jobset/nixos-cuda/cuda-packages-unstable) jobset of the NixOS-CUDA hydra fail.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Let's simply remove it.
 
-Command: `nixpkgs-review pr 510367 -a nixosTests.mastodon`
-Commit: [`b653283efcbce716f9b4abdd1dbbc1c482f16c98`](https://github.com/NixOS/nixpkgs/commit/b653283efcbce716f9b4abdd1dbbc1c482f16c98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b653283efcbce716f9b4abdd1dbbc1c482f16c98..pull/510367/head))
-Merge: [`9d3e6b2b02ebbe16659c1621c873c7fadccad4e5`](https://github.com/NixOS/nixpkgs/commit/9d3e6b2b02ebbe16659c1621c873c7fadccad4e5)
+cc @NixOS/cuda-maintainers
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24469463571
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.mastodon.remote-databases
-- nixosTests.mastodon.standard
-
-  :white_check_mark: 1 package built:
-
-- mastodon
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- nixosTests.mastodon.remote-databases
-- nixosTests.mastodon.standard
-
-  :white_check_mark: 1 package built:
-
-- mastodon
+GitHub: https://github.com/NixOS/nixpkgs/pull/510375
+base-commit: 608994ab06334b0b4580aa3267a19f91c16bb613
