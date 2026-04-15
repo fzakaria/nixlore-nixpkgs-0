@@ -1,52 +1,17 @@
-From: "Miroslav Valov" <91765698+mivalov@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 147.0.7727.55 -> 147.0.7727.101
-Date: Wed, 15 Apr 2026 20:45:45 +0000
-Message-ID: <510412.patch.467b096e9243@nixpkgs.nixlore.dev>
-In-Reply-To: <510412@nixpkgs.nixlore.dev>
-References: <510412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: 11.0.1 -> 11.0.2
+Date: Wed, 15 Apr 2026 20:45:59 +0000
+Message-ID: <510247.r4116701127@nixpkgs.nixlore.dev>
+In-Reply-To: <510247@nixpkgs.nixlore.dev>
+References: <510247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510412/commits/467b096e9243e9f4d7e93a7d01622b1f9c80e9ed
-X-GitHub-Login: mivalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510247#pullrequestreview-4116701127
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2026/04/stable-channel-update-for-desktop_15.html
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 4c8066faf4c9..ff52f91f7ea6 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -184,11 +184,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "147.0.7727.55";
-+    version = "147.0.7727.101";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-N3uXLBQ+kMttTKMaWijtE5hHXUdnDo97FeS6EaQsuyg=";
-+      hash = "sha256-VU41cXkCB/JU2a1bXHGMQVF8ZK95Z7FBI6+k5yjPb80=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -302,11 +302,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "147.0.7727.56";
-+    version = "147.0.7727.102";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/nrtg4j5s3af3rvfw2czxfvmywu_147.0.7727.56/GoogleChrome-147.0.7727.56.dmg";
--      hash = "sha256-IPeukB7JCeHOWr0Ma7YFfHWO58Py2/x/o2Ajz0Rc4oM=";
-+      url = "http://dl.google.com/release2/chrome/adh7lit4ohn55bd2cyoftxkjiixa_147.0.7727.102/GoogleChrome-147.0.7727.102.dmg";
-+      hash = "sha256-eslLqiI5DtExI1Hq31wYBNQGu4LktzeW/7Z+R/kPGzo=";
-     };
- 
-     dontPatch = true;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
