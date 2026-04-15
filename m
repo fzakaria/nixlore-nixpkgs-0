@@ -1,22 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: add C-SKY (csky) cross-compilation support
-Date: Wed, 15 Apr 2026 15:53:33 +0000
-Message-ID: <510104.rc3087729843@nixpkgs.nixlore.dev>
-In-Reply-To: <510104.patch.678b35583df6@nixpkgs.nixlore.dev>
-References: <510104@nixpkgs.nixlore.dev> <510104.patch.678b35583df6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch3d: cleanup, fix build with cudaSupport
+Date: Wed, 15 Apr 2026 15:53:50 +0000
+Message-ID: <510334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510104#discussion_r3087729843
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -1000,6 +1009,7 @@ rec {
->                gnuabi64 = abis.muslabi64;
->                gnuabielfv2 = abis.musl;
->                gnuabielfv1 = abis.musl;
-> +              gnuabiv2 = abis.musl;
+## Things done
 
-This is different from gnuabielfv2?
+Fixes https://hydra.nixos-cuda.org/build/321894/nixlog/3
+
+cc @NixOS/cuda-maintainers
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510334
+base-commit: 6c20a6f6d9be2b8cbae65fd06899b62c42f9dfa4
