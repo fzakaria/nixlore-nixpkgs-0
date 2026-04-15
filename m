@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk11: package version doesn't match binary version
-Date: Wed, 15 Apr 2026 05:43:13 +0000
-Message-ID: <502023.c4249552382@nixpkgs.nixlore.dev>
-In-Reply-To: <502023@nixpkgs.nixlore.dev>
-References: <502023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar: init at 0.2.9
+Date: Wed, 15 Apr 2026 07:48:43 +0000
+Message-ID: <501774.c4250196447@nixpkgs.nixlore.dev>
+In-Reply-To: <501774@nixpkgs.nixlore.dev>
+References: <501774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502023#issuecomment-4249552382
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501774#issuecomment-4250196447
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: https://github.com/NixOS/nixpkgs/pull/483864
+Anything blocking this PR?
