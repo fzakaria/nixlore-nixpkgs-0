@@ -1,15 +1,26 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Wed, 15 Apr 2026 17:41:53 +0000
-Message-ID: <509615.c4254205207@nixpkgs.nixlore.dev>
-In-Reply-To: <509615@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `__structuredAttrs`
+Date: Wed, 15 Apr 2026 17:51:21 +0000
+Message-ID: <509970.rc3088392317@nixpkgs.nixlore.dev>
+In-Reply-To: <509970.rc3087875839@nixpkgs.nixlore.dev>
+References: <509970@nixpkgs.nixlore.dev> <509970.rc3087875839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#issuecomment-4254205207
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509970#discussion_r3088392317
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 i grepped through all the tests that use the symbols in the prepend script and tested them. i am 99% confident this is good to merge by that metric.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -511,6 +511,31 @@ If set to `true`, `stdenv` will pass specific flags to `make` and other build to
+>  
+>  Unless set to `false`, some build systems with good support for parallel building including `cmake`, `meson`, and `qmake` will set it to `true`.
+>  
+> +#### `__structuredAttrs` {#var-stdenv-__structuredAttrs}
+> +
+> +`__structuredAttrs` changes the way derivation attributes are passed to the builder.
+> +
+> +If set to true, two files are created, {file}`.attrs.sh` and {file}`.attrs.json`, as well as the environment variables {env}`NIX_ATTRS_SH_FILE` and {env}`NIX_ATTRS_JSON_FILE`, which point to the exact location of their respective file, both in a build, and in a {command}`nix-shell`.
+
+Personally I think the alternative sounds better, where as the first suggested change seems confusing to a user.
