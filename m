@@ -1,15 +1,24 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.24.1 -> 0.25.0
-Date: Wed, 15 Apr 2026 09:03:26 +0000
-Message-ID: <510229.c4250677467@nixpkgs.nixlore.dev>
-In-Reply-To: <510229@nixpkgs.nixlore.dev>
-References: <510229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gajim: add socks support to httpx
+Date: Wed, 15 Apr 2026 09:03:27 +0000
+Message-ID: <510232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510229#issuecomment-4250677467
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510232
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #510129.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510232
+base-commit: 817d1a3f570e604a3cad52c27eabc92af705db60
