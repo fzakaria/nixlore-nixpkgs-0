@@ -1,45 +1,62 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less-unstable: init at 712
-Date: Wed, 15 Apr 2026 08:19:28 +0000
-Message-ID: <510218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less-unstable: init at 712
+Date: Wed, 15 Apr 2026 08:19:29 +0000
+Message-ID: <510218.patch.1da9d90af9a9@nixpkgs.nixlore.dev>
+In-Reply-To: <510218@nixpkgs.nixlore.dev>
+References: <510218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510218/commits/1da9d90af9a9a46fb2237d9f4d73b33cc045a48b
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510218
-base-commit: 2c8f089cd7e141e885d6cf7be64c7497fd469d48
+ pkgs/by-name/le/less-unstable/package.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/le/less-unstable/package.nix
+
+diff --git a/pkgs/by-name/le/less-unstable/package.nix b/pkgs/by-name/le/less-unstable/package.nix
+new file mode 100644
+index 000000000000..4692108628bd
+--- /dev/null
++++ b/pkgs/by-name/le/less-unstable/package.nix
+@@ -0,0 +1,37 @@
++{
++  fetchurl,
++  less,
++  lib,
++  nix-update-script,
++}:
++
++less.overrideAttrs (
++  finalAttrs: prevAttrs: {
++    pname = "${less.pname}-unstable";
++    version = "712";
++
++    src = fetchurl {
++      url = "https://www.greenwoodsoftware.com/less/less-${finalAttrs.version}-beta.tar.gz";
++      hash = "sha256-1RyH2xs8euZXax7UAFgbxzYdNnegCbnCQTM7JgUG8BE=";
++    };
++
++    __structuredAttrs = true;
++
++    passthru = prevAttrs.passthru or { } // {
++      updateScript = nix-update-script {
++        extraArgs = [
++          "--url"
++          "https://github.com/gwsw/less"
++          "--version-regex"
++          "^v([0-9]+)$"
++        ];
++      };
++    };
++
++    meta = prevAttrs.meta // {
++      description = "More advanced file pager than 'more' (beta release)";
++      changelog = "https://github.com/gwsw/less/blob/v${finalAttrs.version}/NEWS";
++      maintainers = with lib.maintainers; [ yiyu ];
++    };
++  }
++)
