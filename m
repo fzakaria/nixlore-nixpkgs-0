@@ -1,26 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytcast: 1.4.0 -> 1.4.1
-Date: Wed, 15 Apr 2026 12:59:52 +0000
-Message-ID: <496345.rc3086626028@nixpkgs.nixlore.dev>
-In-Reply-To: <496345.patch.3292d4048fc3@nixpkgs.nixlore.dev>
-References: <496345@nixpkgs.nixlore.dev> <496345.patch.3292d4048fc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/sssd: remove unnecessary capabilities
+Date: Wed, 15 Apr 2026 15:25:16 +0000
+Message-ID: <496438.merged.1776266716@nixpkgs.nixlore.dev>
+In-Reply-To: <496438@nixpkgs.nixlore.dev>
+References: <496438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496345#discussion_r3086626028
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytcast/package.nix b/pkgs/by-name/yt/ytcast/package.nix
-> @@ -1,18 +1,18 @@
->  {
->    lib,
-> -  buildGoModule,
-> +  buildGo126Module,
->    fetchFromGitHub,
->  }:
->  
-> -buildGoModule (finalAttrs: {
-
-This is the default version since https://github.com/NixOS/nixpkgs/pull/490142, so I think we can just stick with `buildGoModule`
+Merged into release-25.11 as 962d32b28fb238474d97a6ca69c9fe5af56fb7bd.
