@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert flutterPackages: refactor (#500309)
-Date: Wed, 15 Apr 2026 13:16:26 +0000
-Message-ID: <509235.c4252385593@nixpkgs.nixlore.dev>
-In-Reply-To: <509235@nixpkgs.nixlore.dev>
-References: <509235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: add option to force kvm use
+Date: Wed, 15 Apr 2026 13:31:30 +0000
+Message-ID: <509553.c4252489464@nixpkgs.nixlore.dev>
+In-Reply-To: <509553@nixpkgs.nixlore.dev>
+References: <509553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509235#issuecomment-4252385593
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509553#issuecomment-4252489464
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6747
+So... it seems like the merge queue failed for some darwin stalling reason that doesn't make it obvious what exactly failed at all. i will simply re-queue it.
