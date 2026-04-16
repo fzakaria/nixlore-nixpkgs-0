@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_tfe: 0.76.1 -> 0.76.2
-Date: Thu, 16 Apr 2026 20:31:51 +0000
-Message-ID: <510679.merged.1776371511@nixpkgs.nixlore.dev>
-In-Reply-To: <510679@nixpkgs.nixlore.dev>
-References: <510679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.15.2 -> 1.15.4
+Date: Thu, 16 Apr 2026 20:32:08 +0000
+Message-ID: <510696.merged.1776371528@nixpkgs.nixlore.dev>
+In-Reply-To: <510696@nixpkgs.nixlore.dev>
+References: <510696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510696
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a3e5d50cdd643a0dec7292d1b7a20f45713f99.
+Merged into master as 02dd488fac2db8284df40731611e6fe8340c7e09.
