@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] tenv: 4.10.1 -> 4.11.1
-Date: Thu, 16 Apr 2026 10:30:58 +0000
-Message-ID: <510553.patch.7b2713e7e857@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] xfr: fix meta homepage link
+Date: Thu, 16 Apr 2026 10:30:59 +0000
+Message-ID: <510553.patch.fad1dcfa5339@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/7b2713e7e857c4db2933f8d08209e26755f47be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/fad1dcfa53391493c9b480e9663fbc3e602f1181
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tenv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xf/xfr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-index 83e94f625c6d..c44d7a39193d 100644
---- a/pkgs/by-name/te/tenv/package.nix
-+++ b/pkgs/by-name/te/tenv/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tenv";
--  version = "4.10.1";
-+  version = "4.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "tofuutils";
-     repo = "tenv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z28ZPRLFV14/4BWwCp7AU70T226nE4z2dUC29jyZYMo=";
-+    hash = "sha256-3KSJG2gKnyu0Kxhbjemw4y8OvmXUNrqzlKcU9CCIqEo=";
-   };
- 
--  vendorHash = "sha256-hodj4wBHjIGOJJlEClRIb1RavkNniEqFDvyS3Z7Abf0=";
-+  vendorHash = "sha256-9A51pB94+PQP0SaT7LW78bwndGa5gOZOFkDEz2VzHl8=";
- 
-   excludedPackages = [ "tools" ];
- 
+diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
+index ba28136c9743..04b818fcc038 100644
+--- a/pkgs/by-name/xf/xfr/package.nix
++++ b/pkgs/by-name/xf/xfr/package.nix
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "Modern iperf3 alternative with a live TUI, multi-client server, and QUIC support.";
+     mainProgram = "xfr";
+-    homepage = "https://github.com/lance0/xfs";
++    homepage = "https://github.com/lance0/xfr";
+     changelog = "https://github.com/lance0/xfr/releases/tag/v${finalAttrs.version}";
+     maintainers = with lib.maintainers; [
+       _0x4A6F
