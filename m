@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] devbox: 0.17.1 -> 0.17.2
-Date: Thu, 16 Apr 2026 10:30:34 +0000
-Message-ID: <510553.patch.7a976d61d3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.orange-canvas-core: 0.2.7 -> 0.2.8
+Date: Thu, 16 Apr 2026 10:30:35 +0000
+Message-ID: <510553.patch.46d5ddaffe66@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/7a976d61d3a414bdeb7725f05378f448f94563fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/46d5ddaffe66fa8fd7bcae43928ee16f65985aba
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/devbox/package.nix | 4 ++--
+ .../development/python-modules/orange-canvas-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/devbox/package.nix b/pkgs/by-name/de/devbox/package.nix
-index 5f020a440a19..8be4b05a37eb 100644
---- a/pkgs/by-name/de/devbox/package.nix
-+++ b/pkgs/by-name/de/devbox/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "devbox";
--  version = "0.17.1";
-+  version = "0.17.2";
+diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
+index 38de13c23a59..ed660f4c85d3 100644
+--- a/pkgs/development/python-modules/orange-canvas-core/default.nix
++++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
+@@ -36,14 +36,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "orange-canvas-core";
+-  version = "0.2.7";
++  version = "0.2.8";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jetify-com";
-     repo = "devbox";
-     tag = finalAttrs.version;
--    hash = "sha256-WwNbbrBm3/iWNCdHh0f+ey06BlibCPkCRXgBoyaJffU=";
-+    hash = "sha256-4K7Y0GxMhnhlQP30NGAAqJSgEo6aTNCsUoOfaa+aYkE=";
+     owner = "biolab";
+     repo = "orange-canvas-core";
+     tag = version;
+-    hash = "sha256-mJSF2OWSIxBn1blQReLFlf8Uu/vP7F3vJrcrAz0uWFY=";
++    hash = "sha256-hrL8tVomTyQkk6Taz+RZ39gb7s1qpY0WsqIuvyml5Yw=";
    };
  
-   ldflags = [
+   build-system = [
