@@ -2,24 +2,30 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rvgl-launcher: init at 0.1.23.1030a4-rev1
 Date: Thu, 16 Apr 2026 10:56:16 +0000
-Message-ID: <501666.r4120304349@nixpkgs.nixlore.dev>
-In-Reply-To: <501666@nixpkgs.nixlore.dev>
-References: <501666@nixpkgs.nixlore.dev>
+Message-ID: <501666.rc3092658728@nixpkgs.nixlore.dev>
+In-Reply-To: <501666.patch.bfb0a06f75ea@nixpkgs.nixlore.dev>
+References: <501666@nixpkgs.nixlore.dev> <501666.patch.bfb0a06f75ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501666#pullrequestreview-4120304349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501666#discussion_r3092658728
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/rv/rvgl-launcher/package.nix b/pkgs/by-name/rv/rvgl-launcher/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +      platforms = lib.platforms.linux;
+> +    };
+> +  });
+> +
+> +in
+> +buildFHSEnv {
+> +  name = "rvgl-launcher";
+> +  version = unwrapped.version;
 
-Adds a new Nixpkgs package for **rvgl-launcher** (RVGL launcher + package manager), including an unwrapped Python build and an FHS-wrapped variant intended to support running the actual game in an FHS environment.
-
-**Changes:**
-- Introduces `rvgl-launcher-unwrapped` built via `python3Packages.buildPythonApplication` with wxPython and other Python deps.
-- Wraps the unwrapped package in `buildFHSEnv` with additional runtime libraries (SDL2, gtk3, etc.) and exposes `passthru.unwrapped`.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+`buildFHSEnv` wrappers in this codebase typically set `pname` (and inherit `version`) rather than setting `name` directly. Using `pname` keeps naming consistent (e.g., `pname`/`version` composition) and aligns with other `buildFHSEnv` packages like `pkgs/by-name/lu/lutris/package.nix`.
+```suggestion
+  pname = "rvgl-launcher";
+  inherit (unwrapped) version;
+```
