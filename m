@@ -1,44 +1,56 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-slack: 26.03 -> 26.04
-Date: Thu, 16 Apr 2026 18:24:53 +0000
-Message-ID: <510673.patch.c0fda16338e4@nixpkgs.nixlore.dev>
-In-Reply-To: <510673@nixpkgs.nixlore.dev>
-References: <510673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.94.1 -> 1.95.0
+Date: Thu, 16 Apr 2026 18:25:23 +0000
+Message-ID: <510674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510673/commits/c0fda16338e45b13227cece4699315f9c857af35
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510674
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-slack/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+blog: https://blog.rust-lang.org/2026/04/16/Rust-1.95.0
+changelog: https://github.com/rust-lang/rust/releases/tag/1.95.0
+diff: https://github.com/rust-lang/rust/compare/1.94.1...1.95.0
 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index a70b3a7910eb..3c8ffff367ec 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -14,17 +14,17 @@
- }:
- buildGoModule rec {
-   pname = "mautrix-slack";
--  version = "26.03";
--  tag = "v0.2603.0";
-+  version = "26.04";
-+  tag = "v0.2604.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "slack";
-     inherit tag;
--    hash = "sha256-YR8t8UNKkMS8cn5rJa2NaRRkJlzwb45O+dWOyDp8qi8=";
-+    hash = "sha256-1BWzKqYNI4QftROuGOjPBNb0qOBQ0gLYkv5zTPsNesU=";
-   };
- 
--  vendorHash = "sha256-qkEoG4J+dS9jkgmgF3Ztm5Q68YB2uSUMCPcKYuU5PWc=";
-+  vendorHash = "sha256-w9N7gpO0KTFwawFKsmxdXZGrLLEYkjfbenP7G6hkJk4=";
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
+Packages built:
+- [x] fd
+- [ ] firefox
+
+The missing doc patch is no longer needed :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510674
+base-commit: ee5d3e87028675ac691250c4a9c758370097f007
