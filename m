@@ -1,48 +1,38 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] wily: fix build with gcc15
-Date: Thu, 16 Apr 2026 10:30:56 +0000
-Message-ID: <510553.patch.71303176a7a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] signalbackup-tools: 20260413 -> 20260420
+Date: Thu, 16 Apr 2026 10:30:57 +0000
+Message-ID: <510553.patch.fa7fa4fbdcb5@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/71303176a7a6e2c7706760cf23339094eea6b223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/fa7fa4fbdcb5059bb06c43209972a646804ffb42
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/wily/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wily/package.nix b/pkgs/by-name/wi/wily/package.nix
-index fc4867590c7e..197f31c1baf4 100644
---- a/pkgs/by-name/wi/wily/package.nix
-+++ b/pkgs/by-name/wi/wily/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchDebianPatch,
-   libx11,
-   libxt,
- }:
-@@ -20,7 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-     libxt
-   ];
+diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
+index ec2818006a2b..4db6b8355f7e 100644
+--- a/pkgs/by-name/si/signalbackup-tools/package.nix
++++ b/pkgs/by-name/si/signalbackup-tools/package.nix
+@@ -14,13 +14,13 @@
  
--  patches = [ ./fix-gcc14-build.patch ];
-+  patches = [
-+    ./fix-gcc14-build.patch
-+    (fetchDebianPatch {
-+      pname = "wily";
-+      version = "0.13.42";
-+      debianRevision = "4";
-+      patch = "gcc-15.patch";
-+      hash = "sha256-PZZvn2G/1a4Hk0CMVdDK09vyIN9yQ3X4ToCENwYujFA=";
-+    })
-+  ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "signalbackup-tools";
+-  version = "20260413";
++  version = "20260420";
  
-   preInstall = ''
-     mkdir -p $out/bin
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     tag = finalAttrs.version;
+-    hash = "sha256-O6hi1L0oMXCJ0MiNZNObcwpszpGdv9gp0gKCjEXZtHw=";
++    hash = "sha256-k7nEV0lx8tecor4qcNEJndlLqSiQHv/8WRuX6IwVZWk=";
+   };
+ 
+   nativeBuildInputs = [
