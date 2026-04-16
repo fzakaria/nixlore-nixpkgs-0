@@ -1,52 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nixos test driver tidy up
-Date: Thu, 16 Apr 2026 10:57:27 +0000
-Message-ID: <510561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-test-driver: drop unneeded sentinel object
+Date: Thu, 16 Apr 2026 10:57:28 +0000
+Message-ID: <510561.patch.c62f8fff2ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <510561@nixpkgs.nixlore.dev>
+References: <510561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510561/commits/c62f8fff2eccf4c8101f176eb9cb1407ec8b0041
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- Removed the `SENTINEL` object in the driver.py file
-- dropped `_`-prefixed machine methods from being documented.
-
-cc @m1-s
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510561
-base-commit: 93a4f9885e1e7d0e93e3860bb49c0dec748fa6d5
+ nixos/lib/test-driver/src/test_driver/driver.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 50b6fdb2170d..0bbf80f76a12 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -27,8 +27,6 @@ from test_driver.machine import (
+ from test_driver.polling_condition import PollingCondition
+ from test_driver.vlan import VLan
+ 
+-SENTINEL = object()
+-
+ 
+ class AssertionTester(TestCase):
+     """
