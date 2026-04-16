@@ -1,48 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cacert: 3.121 -> 3.123
-Date: Thu, 16 Apr 2026 22:55:51 +0000
-Message-ID: <510733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: 3.121 -> 3.123
+Date: Thu, 16 Apr 2026 22:55:52 +0000
+Message-ID: <510733.patch.b7996f9430ef@nixpkgs.nixlore.dev>
+In-Reply-To: <510733@nixpkgs.nixlore.dev>
+References: <510733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510733/commits/b7996f9430ef97b868ff8baf5afe8a9a9ee5f12b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_123.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510733
-base-commit: c0a9cc64924280ddce2f047ce3f5c98a08217418
+ pkgs/by-name/ca/cacert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index ea2f21939844..8dd727f6ded3 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -20,7 +20,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  version = "3.121";
++  version = "3.123";
+   meta = {
+     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
+     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
+         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
+       ];
+-    hash = "sha256-O5jU4/9XoybZWHwzYzA5yMOpzwtV98pYHXWY/zKesfM=";
++    hash = "sha256-dxMO+RITdyhEVh+9OqMdQTslwqx/V2/qO8O7/375NIk=";
+   };
+ 
+   unpackPhase = ''
