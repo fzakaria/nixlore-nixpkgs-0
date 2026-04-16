@@ -1,15 +1,31 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
-Date: Thu, 16 Apr 2026 16:19:40 +0000
-Message-ID: <510565.c4261637404@nixpkgs.nixlore.dev>
-In-Reply-To: <510565@nixpkgs.nixlore.dev>
-References: <510565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylitterbot: 2025.3.0 -> 2025.3.2
+Date: Thu, 16 Apr 2026 16:20:05 +0000
+Message-ID: <510637.c4261639915@nixpkgs.nixlore.dev>
+In-Reply-To: <510637@nixpkgs.nixlore.dev>
+References: <510637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#issuecomment-4261637404
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510637#issuecomment-4261639915
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khaneliman thanks, rebased
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510637`
+Commit: `2bc080c491700943f9b68a9f17a16ba17281fad5`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
+- python314Packages.pylitterbot
+- python314Packages.pylitterbot.dist
+- tests.home-assistant-components.litterrobot
