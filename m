@@ -1,41 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] paperless-ngx: 2.20.10 -> 2.20.11
-Date: Thu, 16 Apr 2026 08:19:27 +0000
-Message-ID: <510525.patch.7f30ddc2477a@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] remnote: 1.24.0 -> 1.24.7
+Date: Thu, 16 Apr 2026 08:19:28 +0000
+Message-ID: <510525.patch.6cbfe9c27edd@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/7f30ddc2477a95b676b8e204f1188ef61b499020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/6cbfe9c27edd5243428f17d153b51387e3a6e375
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v2.20.10...v2.20.11
-
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.11
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
+ pkgs/by-name/re/remnote/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index b1d984507375..9b92b50eb7d7 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -29,13 +29,13 @@
-   lndir,
+diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
+index 2dad794d5ad4..dfc430b58376 100644
+--- a/pkgs/by-name/re/remnote/package.nix
++++ b/pkgs/by-name/re/remnote/package.nix
+@@ -6,10 +6,10 @@
  }:
  let
--  version = "2.20.10";
-+  version = "2.20.11";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-4kc1LyqcVKHQ/WnsZOL0zanbLIv27CGGgNZXVFBwCgQ=";
-+    hash = "sha256-Bn5k6h80nSNxWYsIpqVLXp+udzxDCY8f/jbgDvyATM0=";
+   pname = "remnote";
+-  version = "1.24.0";
++  version = "1.24.7";
+   src = fetchurl {
+     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
+-    hash = "sha256-OV8o2AOoDXdz02tXbtelcIOVOT3PIiBYJf38mRuvWdM=";
++    hash = "sha256-W4KM7QgkO+5Rr12IxlTlqp63LAakUJlMOX68JWBet6c=";
    };
- 
-   python = python3.override {
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
