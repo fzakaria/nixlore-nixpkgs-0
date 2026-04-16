@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 26.4.11 -> 26.4.14, fix UI tests
-Date: Thu, 16 Apr 2026 06:49:21 +0000
-Message-ID: <510493.c4257906862@nixpkgs.nixlore.dev>
-In-Reply-To: <510493@nixpkgs.nixlore.dev>
-References: <510493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.11.1 -> 0.12.0
+Date: Thu, 16 Apr 2026 06:49:34 +0000
+Message-ID: <510093.c4257907912@nixpkgs.nixlore.dev>
+In-Reply-To: <510093@nixpkgs.nixlore.dev>
+References: <510093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510493#issuecomment-4257906862
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510093#issuecomment-4257907912
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Repo owner is now osprey-oss.
+
+Fix in #510496
