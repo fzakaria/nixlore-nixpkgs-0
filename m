@@ -1,17 +1,23 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] dotnet: april 2026 releases
-Date: Thu, 16 Apr 2026 04:36:51 +0000
-Message-ID: <504538.r4118352596@nixpkgs.nixlore.dev>
-In-Reply-To: <504538@nixpkgs.nixlore.dev>
-References: <504538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpc: 1.3.1 -> 1.4.0
+Date: Thu, 16 Apr 2026 07:56:21 +0000
+Message-ID: <504502.c4258322968@nixpkgs.nixlore.dev>
+In-Reply-To: <504502@nixpkgs.nixlore.dev>
+References: <504502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504538#pullrequestreview-4118352596
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504502#issuecomment-4258322968
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I wonder why, but the GNOME calculator now tells me that
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+```
+*FAIL: 'Sqrt (-1)' -> '−i', expected 'i'
+*FAIL: '(−1)^(1/2)' -> '−i', expected 'i'
+*FAIL: '√−1' -> '−i', expected 'i'
+*FAIL: '(−1)^0.5' -> '−i', expected 'i'
+*FAIL: '√−4' -> '−2i', expected '2i'
+```
