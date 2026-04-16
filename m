@@ -1,36 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "OFFTKP" <OFFTKP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] defuddle: 0.6.4 -> 0.17.0; rename from defuddle-cli
-Date: Thu, 16 Apr 2026 20:43:34 +0000
-Message-ID: <499369.c4263284923@nixpkgs.nixlore.dev>
-In-Reply-To: <499369@nixpkgs.nixlore.dev>
-References: <499369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix86: init at 26.04
+Date: Thu, 16 Apr 2026 22:11:14 +0000
+Message-ID: <499514.c4263745943@nixpkgs.nixlore.dev>
+In-Reply-To: <499514@nixpkgs.nixlore.dev>
+References: <499514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499369#issuecomment-4263284923
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499514#issuecomment-4263745943
+X-GitHub-Login: OFFTKP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wtf, if I enable `__structuredAttrs` then I get
+@eljamm Okay, I think I fixed the problem. The updated rootfs repo should build the image correctly using the BuildAll script, just comment out the ones you don't need.
 
-```
-error: builder for '/nix/store/5ddl71has8zfapsaah8g6fmmsxglfcdk-defuddle-0.17.0.drv' failed with exit code 101;
-       last 12 log lines:
-       > structuredAttrs is enabled
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/r75hsq9ij0vb82hk3f0rz3g2p8jrr7yf-source
-       > source root is source
-       > Running phase: patchPhase
-       > Executing npmConfigHook
-       > Configuring npm
-       > Validating consistency between /build/source/package-lock.json and /nix/store/lszk4yv8r7mcgvx724khpd02f5ngsp1q-defuddle-0.17.0-npm-deps/package-lock.json
-       >
-       > thread 'main' (25) panicked at src/main.rs:326:58:
-       > called `Option::unwrap()` on a `None` value
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       For full logs, run:
-              nix log /nix/store/5ddl71has8zfapsaah8g6fmmsxglfcdk-defuddle-0.17.0.drv
-```
+The bug was because of a removed apt package, and I didn't have `set -e` on so it would not fail.
 
-edit: #487974
+Anyway, this brings a question in mind. If Nix wants to have reproducible packages, how do we tackle the fact that apt may remove or update packages when building the rootfs?
