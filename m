@@ -1,36 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemini-cli-bin: 0.37.0 -> 0.38.1
-Date: Thu, 16 Apr 2026 14:26:56 +0000
-Message-ID: <510608.patch.6d1c850d7007@nixpkgs.nixlore.dev>
-In-Reply-To: <510608@nixpkgs.nixlore.dev>
-References: <510608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
+Date: Thu, 16 Apr 2026 14:27:29 +0000
+Message-ID: <510565.rc3093947499@nixpkgs.nixlore.dev>
+In-Reply-To: <510565.rc3093317532@nixpkgs.nixlore.dev>
+References: <510565@nixpkgs.nixlore.dev> <510565.rc3093317532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608/commits/6d1c850d70075fe15c6b06e871ac4bf32d3c1958
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#discussion_r3093947499
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch b/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index ed6f97a515e9..2b62ae43ac5a 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.37.0";
-+  version = "0.38.1";
- 
-   src = fetchzip {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
--    hash = "sha256-JbR37CZGjZN0px+bGLQ67dbo/yyAb7BSx1v6IVuBCJc=";
-+    hash = "sha256-+XMClLm7HGWST1MESxIVHGmgyvPPqrXGUomoiDY/eUE=";
-     stripRoot = false;
-   };
- 
+Yeah.. thanks, fixed.
