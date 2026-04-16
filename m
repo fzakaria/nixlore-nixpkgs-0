@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vllm: 0.16.0 -> 0.18.1
-Date: Wed, 15 Apr 2026 23:09:00 +0000
-Message-ID: <504975.closed.1776294540@nixpkgs.nixlore.dev>
-In-Reply-To: <504975@nixpkgs.nixlore.dev>
-References: <504975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
+Date: Thu, 16 Apr 2026 07:42:01 +0000
+Message-ID: <504934.rc3091512540@nixpkgs.nixlore.dev>
+In-Reply-To: <504934.rc3031456946@nixpkgs.nixlore.dev>
+References: <504934@nixpkgs.nixlore.dev> <504934.rc3031456946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504975
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3091512540
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/eu/euro-office-documentserver/package.nix b/pkgs/by-name/eu/euro-office-documentserver/package.nix
+> @@ -0,0 +1,237 @@
+> [...]
+> +      cp -r common/documentserver-example/welcome $out/var/www/onlyoffice/documentserver-example
+> +
+> +      mkdir -p $out/var/www/onlyoffice/documentserver
+> +
+> +      # equivalent of usr/bin/documentserver-flush-cache.sh,
+> +      # busts cache also when fonts collection changes
+> +      mkdir $out/var/www/onlyoffice/documentserver/web-apps
+> +      ${lndir}/bin/lndir -silent ${x2t.components.web-apps} $out/var/www/onlyoffice/documentserver/web-apps
+
+Doesn't that conflict with the advice to move from `runCommand` to `mkDerivation` and put the dependencies in `nativeBuildInputs`? Since people do that we can't expect overlays that change the main program to work anyway, right?
+
+https://nixos.org/manual/nixpkgs/unstable/ also still uses the `{pkg}/bin/pkg` pattern in a bunch of places and doesn't document a clear preference.
