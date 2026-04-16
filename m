@@ -1,17 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] css-variables-language-server: init at 2.8.4
-Date: Thu, 16 Apr 2026 13:30:42 +0000
-Message-ID: <510553.c4260436802@nixpkgs.nixlore.dev>
-In-Reply-To: <510553@nixpkgs.nixlore.dev>
-References: <510553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
+Date: Thu, 16 Apr 2026 13:34:23 +0000
+Message-ID: <510296.r4121265467@nixpkgs.nixlore.dev>
+In-Reply-To: <510296@nixpkgs.nixlore.dev>
+References: <510296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553#issuecomment-4260436802
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#pullrequestreview-4121265467
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This build will fail unless you pull the changes from #487974
+Approved.
 
-When that PR reaches master we should rebase this and try again. https://nixpk.gs/pr-tracker.html?pr=487974
+There is probably a better way to handle the hash miss-match but at least the update LGTM for now.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
