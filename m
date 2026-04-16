@@ -1,52 +1,40 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] where-is-my-sddm-theme: fix Qt6 deps and Qt5 build error
-Date: Thu, 16 Apr 2026 19:45:59 +0000
-Message-ID: <510697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] where-is-my-sddm-theme: fix Qt6 deps and Qt5 build error
+Date: Thu, 16 Apr 2026 19:46:00 +0000
+Message-ID: <510697.patch.efdba67045f8@nixpkgs.nixlore.dev>
+In-Reply-To: <510697@nixpkgs.nixlore.dev>
+References: <510697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510697/commits/efdba67045f862e14e11ce925be3bc5710482a8a
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix where-is-my-sddm-theme to build and run correctly with both Qt5 and Qt6. Previously there were 3 more fixes, but all other sddm themes work if you add them to sddm.extraPackages
-
-Fixes https://github.com/NixOS/nixpkgs/issues/510489
-
-Tested with `sddm-greeter-qt6 --test-mode`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add dontWrapQtApps, use .out for qt5 variant to avoid pulling in
+qtbase-dev which triggers qtPreHook error. Add
+libsForQt5.qtgraphicaleffects to qt6 variant for GraphicalEffects
+support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510697
-base-commit: 2a5904ae446776c22ca4edff6bd0dbe3a2d527be
+ pkgs/by-name/wh/where-is-my-sddm-theme/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+index 87041f4d3977..2b70a7d70336 100644
+--- a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
++++ b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+@@ -43,10 +43,11 @@ lib.checkListOfEnum "where-is-my-sddm-theme: variant" validVariants variants
+       hash = "sha256-+R0PX84SL2qH8rZMfk3tqkhGWPR6DpY1LgX9bifNYCg=";
+     };
+ 
++    dontWrapQtApps = true;
++
+     propagatedBuildInputs =
+-      [ ]
+-      ++ lib.optionals (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects ]
+       # avoid .dev outputs propagation
++      lib.optionals (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects.out ]
+       ++ lib.optionals (lib.elem "qt6" variants) [
+         qt6.qt5compat.out
+         qt6.qtsvg.out
