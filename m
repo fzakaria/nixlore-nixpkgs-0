@@ -1,33 +1,50 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: fix webkit on linux
-Date: Thu, 16 Apr 2026 09:20:49 +0000
-Message-ID: <510475.rc3092109748@nixpkgs.nixlore.dev>
-In-Reply-To: <510475.rc3090721728@nixpkgs.nixlore.dev>
-References: <510475@nixpkgs.nixlore.dev> <510475.rc3090721728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audion: 0.2.1 -> 0.2.3
+Date: Thu, 16 Apr 2026 09:20:50 +0000
+Message-ID: <510539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510475#discussion_r3092109748
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
-> @@ -182,10 +183,10 @@ let
-> [...]
->        rm -rf $out/minibrowser-wpe/sys
->  
-> -      # TODO: still fails on ubuntu trying to find libEGL_mesa.so.0
->        wrapProgram $out/minibrowser-wpe/bin/MiniBrowser \
->          --prefix GIO_EXTRA_MODULES ":" "${glib-networking}/lib/gio/modules/" \
-> -        --prefix LD_LIBRARY_PATH ":" $out/minibrowser-wpe/lib
-> +        --prefix LD_LIBRARY_PATH ":" $out/minibrowser-wpe/lib \
-> +        --run "source ${mesa.llvmpipeHook}/nix-support/setup-hook"
+Diff: https://github.com/audiusGmbH/audion/compare/0.2.1...0.2.3
 
-> Still not sure if we should set it by default because it's unclear how it will affect machines with nvidia gpu driver.
+Changelog: https://github.com/audiusGmbH/audion/releases/tag/0.2.3
 
-I have not tested yet, but I do believe that could be problematic with proprietary nvidia drivers indeed as they are using there own `libEGL`.
+## Things done
 
-Might be sufficient to prepend mesas libs to LD_LIBRARY_PATH, but it's all a bit hacky IMO.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-So forcing software rendering might actually be the safer idea here? Either via the hook, or just via `LIBGL_ALWAYS_SOFTWARE=1`.  In any case that should be somewhat portable and with the primary use of this being CI tests, I think being able to run it in gpu-less environments is more important then hardware acceleration. At least for a start.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510539
+base-commit: 665bb4f5b6a21e064d1323670362b1f76c23e1ca
