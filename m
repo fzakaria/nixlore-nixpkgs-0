@@ -1,27 +1,29 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 26.4.11 -> 26.4.14, fix UI tests
-Date: Thu, 16 Apr 2026 06:29:23 +0000
-Message-ID: <510493.c4257814299@nixpkgs.nixlore.dev>
-In-Reply-To: <510493@nixpkgs.nixlore.dev>
-References: <510493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.6.1 -> 1.6.2
+Date: Thu, 16 Apr 2026 06:29:46 +0000
+Message-ID: <510467.c4257815801@nixpkgs.nixlore.dev>
+In-Reply-To: <510467@nixpkgs.nixlore.dev>
+References: <510467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510493#issuecomment-4257814299
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510467#issuecomment-4257815801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@theCapypara wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theCapypara is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 510493`
-Commit: `023b26322f5db62e7d44a22d9e48a64c2d85d5ab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qownnotes
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
