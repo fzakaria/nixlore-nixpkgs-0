@@ -1,24 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: symlinkJoin: breaks with `__structuredAttrs = true;`
-Date: Thu, 16 Apr 2026 07:27:28 +0000
-Message-ID: <510434.c4258161457@nixpkgs.nixlore.dev>
-In-Reply-To: <510434@nixpkgs.nixlore.dev>
-References: <510434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
+Date: Thu, 16 Apr 2026 07:27:50 +0000
+Message-ID: <510274.c4258163612@nixpkgs.nixlore.dev>
+In-Reply-To: <510274@nixpkgs.nixlore.dev>
+References: <510274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510434#issuecomment-4258161457
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#issuecomment-4258163612
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect `passAsFiles` is being used to avoid shell argument length limits; but it's odd that they then do `$(cat $pathsPath)` as this reads the file content into an arguments list...
+## `nixpkgs-review` result
 
-Your patch looks conceptually fine, but we can avoid the nix expression string interpolation by doing a build-time check instead. Something like
-```sh
-[ -n "$__structuredAttrs" ] || {
-  mapfile -d " " -t paths < "$pathsPath"
-}
-for i in "${paths[@]}"; do
-```
-Yes, that means a mass rebuild. But I think it's worth it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510274`
+Commit: [`7da0a14b6e2e8ab86d5bed99adcd17240879a613`](https://github.com/NixOS/nixpkgs/commit/7da0a14b6e2e8ab86d5bed99adcd17240879a613) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7da0a14b6e2e8ab86d5bed99adcd17240879a613..pull/510274/head))
+Merge: [`cc4436c6702ba4a176c2b95144fcba947c4da193`](https://github.com/NixOS/nixpkgs/commit/cc4436c6702ba4a176c2b95144fcba947c4da193)
+
+Logs: https://github.com/a4blue/nixpkgs-review-gha/actions/runs/24496975732
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stash
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stash
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stash
