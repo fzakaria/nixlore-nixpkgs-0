@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vaporif" <vaporif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rollo-printer: init at 1.8.4
-Date: Wed, 15 Apr 2026 15:32:49 +0000
-Message-ID: <464258.c4253374120@nixpkgs.nixlore.dev>
-In-Reply-To: <464258@nixpkgs.nixlore.dev>
-References: <464258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anchor: 0.31.1 -> 0.32.1
+Date: Thu, 16 Apr 2026 12:58:31 +0000
+Message-ID: <464324.closed.1776344311@nixpkgs.nixlore.dev>
+In-Reply-To: <464324@nixpkgs.nixlore.dev>
+References: <464324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464258#issuecomment-4253374120
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464324
+X-GitHub-Login: vaporif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #510328
+Closed without merging.
