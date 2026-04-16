@@ -1,19 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.10.7 -> 1.10.8
-Date: Thu, 16 Apr 2026 14:27:39 +0000
-Message-ID: <510575.r4121688495@nixpkgs.nixlore.dev>
-In-Reply-To: <510575@nixpkgs.nixlore.dev>
-References: <510575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.134.0 -> 0.136.0
+Date: Thu, 16 Apr 2026 14:28:03 +0000
+Message-ID: <510569.merged.1776349683@nixpkgs.nixlore.dev>
+In-Reply-To: <510569@nixpkgs.nixlore.dev>
+References: <510569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510575#pullrequestreview-4121688495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510569
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 5f228a14c01bacb4493238d12ad515966646e57c.
