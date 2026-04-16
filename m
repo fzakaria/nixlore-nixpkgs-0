@@ -1,36 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] katriawm: 25.04 -> 26.03
-Date: Thu, 16 Apr 2026 10:29:43 +0000
-Message-ID: <510553.patch.ed8f30f001c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] rapidyaml: 0.10.0 -> 0.11.1
+Date: Thu, 16 Apr 2026 10:29:44 +0000
+Message-ID: <510553.patch.c185471bbf96@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/ed8f30f001c1e2f368c990c91864ef399cf4baa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/c185471bbf962dda27388b5df20cfcd3996d9016
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/katriawm/package.nix | 4 ++--
+ pkgs/by-name/ra/rapidyaml/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
-index f11363f8db67..e469f924206e 100644
---- a/pkgs/by-name/ka/katriawm/package.nix
-+++ b/pkgs/by-name/ka/katriawm/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/ra/rapidyaml/package.nix b/pkgs/by-name/ra/rapidyaml/package.nix
+index 471685c83020..b3546a9f79a4 100644
+--- a/pkgs/by-name/ra/rapidyaml/package.nix
++++ b/pkgs/by-name/ra/rapidyaml/package.nix
+@@ -8,14 +8,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "katriawm";
--  version = "25.04";
-+  version = "26.03";
+   pname = "rapidyaml";
+-  version = "0.10.0";
++  version = "0.11.1";
  
-   src = fetchzip {
-     url = "https://www.uninformativ.de/git/katriawm/archives/katriawm-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-3cWgLz4BO1X8KkhoQp3hbq5XAx9NzDhsIL3fDSQaG5M=";
-+    hash = "sha256-vnnc5SkNzCLZTBxKcaHDo9F5f++7dtESD5hOB0zrxjo=";
+   src = fetchFromGitHub {
+     owner = "biojppm";
+     repo = "rapidyaml";
+     fetchSubmodules = true;
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r19PBS35mvAK2RoZGXaw6UU9EuEXVoUK6BV6cJnPyUs=";
++    hash = "sha256-NjpEpjBFB2Ydfo81VzOYoMPqMdJbIYcQWBRcxCbJlY4=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   nativeBuildInputs = [
