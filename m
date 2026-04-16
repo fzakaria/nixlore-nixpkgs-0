@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.154.0 -> 1.155.0
-Date: Thu, 16 Apr 2026 20:05:22 +0000
-Message-ID: <510613.merged.1776369922@nixpkgs.nixlore.dev>
-In-Reply-To: <510613@nixpkgs.nixlore.dev>
-References: <510613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigma-cli: 3.0.0 -> 3.0.1
+Date: Thu, 16 Apr 2026 20:05:39 +0000
+Message-ID: <510627.r4124064640@nixpkgs.nixlore.dev>
+In-Reply-To: <510627@nixpkgs.nixlore.dev>
+References: <510627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510627#pullrequestreview-4124064640
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20b5dc4b5916cae3da14d03b2751069753e192e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
