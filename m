@@ -1,13 +1,13 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tiny-cmdline-nvim: init at 0-unstable-2026-04-11
-Date: Thu, 16 Apr 2026 13:05:03 +0000
-Message-ID: <510584.c4260272329@nixpkgs.nixlore.dev>
-In-Reply-To: <510584@nixpkgs.nixlore.dev>
-References: <510584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot_qt: fix overrides
+Date: Thu, 16 Apr 2026 13:08:45 +0000
+Message-ID: <510583.c4260296046@nixpkgs.nixlore.dev>
+In-Reply-To: <510583@nixpkgs.nixlore.dev>
+References: <510583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510584#issuecomment-4260272329
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510583#issuecomment-4260296046
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 510584`
-Commit: [`666bf0fe6c3c5bd66200fb138790fa115e126e71`](https://github.com/NixOS/nixpkgs/commit/666bf0fe6c3c5bd66200fb138790fa115e126e71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/666bf0fe6c3c5bd66200fb138790fa115e126e71..pull/510584/head))
-Merge: [`6827f43277b0dbe3d0b956829eca2db2c0a8d781`](https://github.com/NixOS/nixpkgs/commit/6827f43277b0dbe3d0b956829eca2db2c0a8d781)
+Command: `nixpkgs-review pr 510583`
+Commit: [`10f17fe0462527449636477fcbab4a6bd4fd5403`](https://github.com/NixOS/nixpkgs/commit/10f17fe0462527449636477fcbab4a6bd4fd5403) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10f17fe0462527449636477fcbab4a6bd4fd5403..pull/510583/head))
+Merge: [`425ffa453da8383bd3ce040d06a9f005b8e120f8`](https://github.com/NixOS/nixpkgs/commit/425ffa453da8383bd3ce040d06a9f005b8e120f8)
 
-Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/24511523926
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24511792275
 
 
 ---
