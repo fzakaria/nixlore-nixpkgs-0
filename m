@@ -1,27 +1,36 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unpackerr: init module
-Date: Thu, 16 Apr 2026 18:15:55 +0000
-Message-ID: <509954.rc3095406749@nixpkgs.nixlore.dev>
-In-Reply-To: <509954.rc3092403282@nixpkgs.nixlore.dev>
-References: <509954@nixpkgs.nixlore.dev> <509954.rc3092403282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri-qt6.morph-browser: 1.99.3 -> 1.99.4
+Date: Thu, 16 Apr 2026 18:23:11 +0000
+Message-ID: <509728.r4123427403@nixpkgs.nixlore.dev>
+In-Reply-To: <509728@nixpkgs.nixlore.dev>
+References: <509728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509954#discussion_r3095406749
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509728#pullrequestreview-4123427403
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/unpackerr.nix b/nixos/tests/unpackerr.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    {
-> +      environment.systemPackages = with pkgs; [ zip ];
-> +
-> +      systemd.tmpfiles.rules = [
-> +        "d /srv/unpackerr 0775 unpackerr users -"
-> +      ];
+Approved.
 
-Many tests were written before `settings`, but now that it exists let's avoid `rules` :-)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509728`
+Commit: `1991fe2df07e4809d7471038589d422edac594b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lomiri-qt6.morph-browser
+- nixpkgs-manual
+
+---
+
+Upstream changes look fine to me, all `.passthru.tests` pass, browsing works. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
