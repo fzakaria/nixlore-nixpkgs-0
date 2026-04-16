@@ -1,158 +1,140 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixpkgs-plugin-update: prefer recent GitHub release tags
-Date: Thu, 16 Apr 2026 02:42:12 +0000
-Message-ID: <510468.patch.65c0f7732127@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixpkgs-plugin-update: fall back to GitHub tag feeds
+Date: Thu, 16 Apr 2026 02:42:13 +0000
+Message-ID: <510468.patch.9326dae295b2@nixpkgs.nixlore.dev>
 In-Reply-To: <510468@nixpkgs.nixlore.dev>
 References: <510468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468/commits/65c0f7732127acaed9cc24258af6db5957ca59ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468/commits/9326dae295b2a9c51786385116c524858899cd57
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use GitHub's recent-tag GraphQL query as an ordered source of candidate tags
-and pick the first acceptable release tag from that list.
+When GraphQL is unavailable, use GitHub's tag feed as a cheap ordered source
+of recent tags before falling back to git ls-remote.
 
-This keeps the generic git fallback unchanged while avoiding the older "largest
-version wins" behavior on repositories whose newest maintained release has a
-lower semantic version than an older historical tag.
+This preserves the recent-tag selection policy for unauthenticated and
+rate-limited runs without cloning repositories or adding another expensive API
+path.
 ---
- .../src/nixpkgs_plugin_update/__init__.py     | 94 ++++---------------
- 1 file changed, 16 insertions(+), 78 deletions(-)
+ .../src/nixpkgs_plugin_update/__init__.py     | 71 ++++++++++++++++---
+ 1 file changed, 62 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index 1960572334bb..5ad07803567d 100644
+index 5ad07803567d..6c5922e9a107 100644
 --- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
 +++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -125,6 +125,14 @@ def select_latest_tag(
-     return None
- 
- 
-+def first_release_tag(tags: list[str]) -> str | None:
-+    for tag in tags:
-+        if normalize_release_version(tag) is not None:
-+            return tag
-+
-+    return None
-+
-+
- class Repo:
-     def __init__(self, uri: str, branch: str) -> None:
-         self.uri = uri
-@@ -318,17 +326,6 @@ class RepoGitHub(Repo):
+@@ -326,16 +326,51 @@ class RepoGitHub(Repo):
          with urllib.request.urlopen(req, timeout=10) as response:
              return json.load(response)
  
--    def _extract_commit_date(self, target: dict) -> datetime | None:
--        commit_date_str = None
--        if "committedDate" in target:
--            commit_date_str = target["committedDate"]
--        elif "target" in target and "committedDate" in target["target"]:
--            commit_date_str = target["target"]["committedDate"]
--
--        if commit_date_str:
--            return datetime.fromisoformat(commit_date_str.replace("Z", "+00:00"))
--        return None
--
++    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
++    def _get_recent_tags_from_atom(self) -> list[str]:
++        tags_url = self.url("tags.atom")
++        tags_req = make_request(tags_url, self.token)
++        with urllib.request.urlopen(tags_req, timeout=10) as response:
++            xml = response.read()
++
++        root = ET.fromstring(xml)
++        tags = []
++        for entry in root.findall(ATOM_ENTRY):
++            link = entry.find(ATOM_LINK)
++            if link is None:
++                continue
++
++            href = link.get("href")
++            if not href:
++                continue
++
++            tag_name = Path(urlparse(href).path).name
++            if tag_name:
++                tags.append(tag_name)
++
++        return tags
++
++    def _get_latest_tag_from_fallbacks(self) -> str | None:
++        try:
++            recent_tags = self._get_recent_tags_from_atom()
++            if recent_tags:
++                latest_tag = first_release_tag(recent_tags)
++                return latest_tag if latest_tag is not None else recent_tags[0]
++        except (urllib.error.URLError, ET.ParseError) as e:
++            log.warning(
++                "Failed to fetch GitHub tag feed for %s/%s: %s",
++                self.owner,
++                self.repo,
++                e,
++            )
++
++        return super().get_latest_tag()
++
      @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
      def get_latest_tag(self) -> str | None:
          try:
-@@ -341,23 +338,11 @@ class RepoGitHub(Repo):
-                 return super().get_latest_tag()
+             if not self.token or self.token == "":
+-                log.info(
+-                    "No GitHub token available for %s/%s, using git ls-remote fallback",
+-                    self.owner,
+-                    self.repo,
+-                )
+-                return super().get_latest_tag()
++                return self._get_latest_tag_from_fallbacks()
  
              query = """
--            query GetLatestVersionInfo($owner: String!, $name: String!) {
-+            query GetRecentTags($owner: String!, $name: String!) {
-               repository(owner: $owner, name: $name) {
--                refs(refPrefix: "refs/tags/", first: 5, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
-+                refs(refPrefix: "refs/tags/", first: 20, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
-                   nodes {
-                     name
--                    target {
--                      ... on Commit {
--                        committedDate
--                      }
--                      ... on Tag {
--                        target {
--                          ... on Commit {
--                            committedDate
--                          }
--                        }
--                      }
--                    }
-                   }
-                 }
-               }
-@@ -377,64 +362,17 @@ class RepoGitHub(Repo):
+             query GetRecentTags($owner: String!, $name: String!) {
+@@ -354,17 +389,28 @@ class RepoGitHub(Repo):
+             )
+ 
+             if "errors" in data:
++                if any(
++                    error.get("code") == "graphql_rate_limit"
++                    or error.get("type") == "RATE_LIMIT"
++                    for error in data["errors"]
++                ):
++                    log.warning(
++                        "GitHub GraphQL rate limit hit for %s/%s, falling back to tag feeds",
++                        self.owner,
++                        self.repo,
++                    )
++                    return self._get_latest_tag_from_fallbacks()
+                 log.warning(
+                     "GraphQL errors for %s/%s: %s",
+                     self.owner,
+                     self.repo,
+                     data["errors"],
                  )
-                 return None
- 
--            if "data" not in data or not data["data"]:
--                log.warning(
--                    "No data in GraphQL response for %s/%s", self.owner, self.repo
--                )
 -                return None
--
--            repo = data["data"]["repository"]
-+            repo = data.get("data", {}).get("repository")
++                return self._get_latest_tag_from_fallbacks()
+ 
+             repo = data.get("data", {}).get("repository")
              if not repo:
--                log.debug(
--                    "Repository %s/%s not found or inaccessible", self.owner, self.repo
--                )
-                 return None
+-                return None
++                return self._get_latest_tag_from_fallbacks()
  
--            valid_versions = []
--            invalid_tags = []
--            for ref_node in repo["refs"]["nodes"]:
--                tag_name = ref_node["name"]
--                commit_date = self._extract_commit_date(ref_node["target"])
--                if not commit_date:
--                    continue
--
--                try:
--                    version = parse_version(tag_name)
--                    valid_versions.append((tag_name, version, commit_date))
--                except InvalidVersion:
--                    invalid_tags.append((tag_name, None, commit_date))
--
--            def get_version(tag_tuple):
--                _, version, _ = tag_tuple
--                return version
--
--            def get_date(tag_tuple):
--                _, _, date = tag_tuple
--                return date or datetime.min
--
--            def get_max_versions(versions, sort_key):
--                return max(versions, key=sort_key, default=(None, None, None))
--
--            max_valid_tag, _, max_valid_date = get_max_versions(
--                valid_versions, get_version
--            )
--            max_invalid_tag, _, max_invalid_date = get_max_versions(
--                invalid_tags, get_date
--            )
--            if max_valid_tag and max_invalid_tag:
--                return (
--                    max_invalid_tag
--                    if (max_invalid_date or datetime.min)
--                    > (max_valid_date or datetime.min)
--                    else max_valid_tag
--                )
--            elif max_valid_tag:
--                return max_valid_tag
--            elif max_invalid_tag:
--                return max_invalid_tag
--            else:
-+            recent_tags = [node["name"] for node in repo["refs"]["nodes"]]
-+            if not recent_tags:
-                 return None
+             recent_tags = [node["name"] for node in repo["refs"]["nodes"]]
+             if not recent_tags:
+@@ -373,6 +419,13 @@ class RepoGitHub(Repo):
+             latest_tag = first_release_tag(recent_tags)
+             return latest_tag if latest_tag is not None else recent_tags[0]
  
-+            latest_tag = first_release_tag(recent_tags)
-+            return latest_tag if latest_tag is not None else recent_tags[0]
-+
++        except urllib.error.HTTPError as e:
++            if e.code in (401, 403):
++                raise RuntimeError(
++                    "GitHub GraphQL auth failed for "
++                    f"{self.owner}/{self.repo} ({e.code}); refresh GITHUB_TOKEN"
++                ) from e
++            raise
          except Exception as e:
              log.warning(
                  "Error fetching version info for %s/%s: %s",
+@@ -381,7 +434,7 @@ class RepoGitHub(Repo):
+                 e,
+                 exc_info=True,
+             )
+-            return None
++            return self._get_latest_tag_from_fallbacks()
+ 
+     def _check_for_redirect(self, url: str, req: http.client.HTTPResponse):
+         response_url = req.geturl()
