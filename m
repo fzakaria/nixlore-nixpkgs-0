@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] snd: 26.0 -> 26.2
-Date: Thu, 16 Apr 2026 10:29:53 +0000
-Message-ID: <510553.patch.b469922127b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gcsfuse: 3.6.0 -> 3.8.0
+Date: Thu, 16 Apr 2026 10:29:54 +0000
+Message-ID: <510553.patch.3346e4baf974@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/b469922127b6ef09ed535e37363a702709ec8552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/3346e4baf9748432d01c1a249a34e44391f0d5cb
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gc/gcsfuse/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snd/package.nix b/pkgs/by-name/sn/snd/package.nix
-index 006c68c41e53..a6ee70daff6d 100644
---- a/pkgs/by-name/sn/snd/package.nix
-+++ b/pkgs/by-name/sn/snd/package.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/by-name/gc/gcsfuse/package.nix b/pkgs/by-name/gc/gcsfuse/package.nix
+index c84d81bfab7e..498590cdce87 100644
+--- a/pkgs/by-name/gc/gcsfuse/package.nix
++++ b/pkgs/by-name/gc/gcsfuse/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snd";
--  version = "26.0";
-+  version = "26.2";
+ buildGoModule (finalAttrs: {
+   pname = "gcsfuse";
+-  version = "3.6.0";
++  version = "3.8.0";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/snd/snd-${finalAttrs.version}.tar.gz";
--    hash = "sha256-8b1jyf/6Jo/0NVy+Zvwb4gJ48j5Z94JFtVMgYB03CYc=";
-+    hash = "sha256-niNk7SrAt069dzaMsbWxnxd5hNlN9xV2lgc1WgCRmcc=";
+   src = fetchFromGitHub {
+     owner = "googlecloudplatform";
+     repo = "gcsfuse";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-E2xjJ0zy32fI34d/RcPNNwdQR4+V+jB45UehgJt2LpM=";
++    hash = "sha256-JQgjLrAqpRdq20DhG26AxkMRdJkJCrrS4/7LrDvV6NI=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-Ftkrb94g9w5o64EX4dKIw0jkinaaH5G8MFfbvCWS80k=";
++  vendorHash = "sha256-KDjSNJVsEuLGTgnAz9Ue+ZolxGzuqN3b/B+0LsgI9xY=";
+ 
+   subPackages = [
+     "."
