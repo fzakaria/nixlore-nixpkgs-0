@@ -1,65 +1,59 @@
-From: "XDuskAshes" <XDuskAshes@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vencord_1.14.6_=E2=86=92_1.14.7?=
-Date: Thu, 16 Apr 2026 23:11:29 +0000
-Message-ID: <510737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m8c: 1.7.10 -> 2.2.3
+Date: Thu, 16 Apr 2026 23:13:00 +0000
+Message-ID: <510664.c4264041439@nixpkgs.nixlore.dev>
+In-Reply-To: <510664@nixpkgs.nixlore.dev>
+References: <510664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510737
-X-GitHub-Login: XDuskAshes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510664#issuecomment-4264041439
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> [non-blocking] Upstream has a desktop entry and some icons that should probably be copied to `$out/share` https://github.com/laamaa/m8c/tree/main/package/share.
 
-- Unstable (26.05)
+[Upstream](https://github.com/laamaa/m8c/blob/dbf61664f46c73c66552ace2ef71e8311d743125/flake.nix#L27) actually has a flake that uses `cmake` and `copyDesktopItems` in the `nativeBuildInputs`. Edited the derivation, thanks for the suggestion :)
 
-### Package name
+  Derivation output
+```sh
+$ nix run nixpkgs#tree result/
+result/
+├── bin
+│   ├── gamecontrollerdb.txt
+│   └── m8c
+└── share
+    ├── applications
+    │   └── m8c.desktop
+    ├── doc
+    │   └── m8c
+    │       ├── AUDIOGUIDE.md
+    │       ├── LICENSE
+    │       └── README.md
+    └── icons
+        └── hicolor
+            ├── 1024x1024
+            │   └── apps
+            │       └── m8c.png
+            ├── 128x128
+            │   └── apps
+            │       └── m8c.png
+            ├── 256x256
+            │   └── apps
+            │       └── m8c.png
+            ├── 32x32
+            │   └── apps
+            │       └── m8c.png
+            ├── 48x48
+            │   └── apps
+            │       └── m8c.png
+            ├── 512x512
+            │   └── apps
+            │       └── m8c.png
+            └── 64x64
+                └── apps
+                    └── m8c.png
 
-vencord
-
-### Upstream version
-
-1.14.7
-
-### Nixpkgs version
-
-1.14.6
-
-### Changelog
-
-N/A
-
-### Additional context
-
-Vencord updated, no further context 🤷 
-
-### Notify maintainers
-
-@FlameFlag 
-@FlafyDev 
-@Gliczy 
-@NotAShelf 
-@Scrumplex 
-@ryand56
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510737
+22 directories, 13 files
+```
