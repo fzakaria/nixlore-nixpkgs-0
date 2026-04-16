@@ -1,27 +1,30 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: don't prepare sandbox environemnt outside of sandbox.
-Date: Thu, 16 Apr 2026 16:10:50 +0000
-Message-ID: <510559.rc3094659527@nixpkgs.nixlore.dev>
-In-Reply-To: <510559.patch.73c38365527a@nixpkgs.nixlore.dev>
-References: <510559@nixpkgs.nixlore.dev> <510559.patch.73c38365527a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.webexpythonsdk: 2.0.5 -> 2.0.6
+Date: Thu, 16 Apr 2026 16:10:58 +0000
+Message-ID: <510628.c4261584004@nixpkgs.nixlore.dev>
+In-Reply-To: <510628@nixpkgs.nixlore.dev>
+References: <510628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510559#discussion_r3094659527
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510628#issuecomment-4261584004
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-> @@ -210,6 +218,9 @@ def __enter__(self) -> "Driver":
->          return self
->  
->      def _init_nspawn_environment(self) -> None:
-> +        if not in_nix_sandbox():
+## `nixpkgs-review` result
 
-`_init_nspawn_environment` is only called in one place. Instead of doing this early return inside the function, it would be clearer to do it before even calling `_init_nspawn_environment`:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-if in_nix_sandbox():
-  _init_nspawn_environment()
-```
+Command: `nixpkgs-review pr 510628`
+Commit: `885658af501a8f1fb2cd1d3a87b4e704d238f3b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.webexpythonsdk
+- python313Packages.webexpythonsdk.dist
+- python314Packages.webexpythonsdk
+- python314Packages.webexpythonsdk.dist
