@@ -1,39 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimalloc: 3.1.6 -> 3.3.0
-Date: Thu, 16 Apr 2026 03:42:25 +0000
-Message-ID: <510474.patch.dff412463b09@nixpkgs.nixlore.dev>
-In-Reply-To: <510474@nixpkgs.nixlore.dev>
-References: <510474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.sshfs: init at 2.0.0-unstable-2026-04-15
+Date: Thu, 16 Apr 2026 03:54:59 +0000
+Message-ID: <510422.rc3090693481@nixpkgs.nixlore.dev>
+In-Reply-To: <510422.patch.24fc869d84da@nixpkgs.nixlore.dev>
+References: <510422@nixpkgs.nixlore.dev> <510422.patch.24fc869d84da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510474/commits/dff412463b0971f07b0f89a5c746ea978d2764ad
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510422#discussion_r3090693481
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/mimalloc/compare/v3.1.6...v3.3.0
----
- pkgs/by-name/mi/mimalloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix b/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix
 
-diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
-index 34cea94853a2..4e744c42ecad 100644
---- a/pkgs/by-name/mi/mimalloc/package.nix
-+++ b/pkgs/by-name/mi/mimalloc/package.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mimalloc";
--  version = "3.1.6";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "mimalloc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7zG0Sqloanz/b+fkJ4wzO86uBmtf9fdYNAT9ixLouyY=";
-+    hash = "sha256-xy9gPihw3xvhnd6BrCYfMnnRp5dPSodynKRToYwxuzg=";
-   };
- 
-   doCheck = !stdenv.hostPlatform.isStatic;
+since the last version was 2.0.0, let's not truncate it
+```suggestion
+  version = "2.0.0-unstable-2026-04-15";
+```
