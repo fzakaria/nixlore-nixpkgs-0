@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
-Date: Thu, 16 Apr 2026 10:04:16 +0000
-Message-ID: <510425.c4259154702@nixpkgs.nixlore.dev>
-In-Reply-To: <510425@nixpkgs.nixlore.dev>
-References: <510425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.8 -> 4.5.9
+Date: Thu, 16 Apr 2026 10:09:07 +0000
+Message-ID: <510383.merged.1776334147@nixpkgs.nixlore.dev>
+In-Reply-To: <510383@nixpkgs.nixlore.dev>
+References: <510383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#issuecomment-4259154702
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510383
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am debating on whether or not to put the `LD_LIBRARY_PATH+=wayland` in the wrapped or unwrapped version, as the unwrapped version doesn't launch at all without it.
-
-This should be a case of the wrapped package, the idea of an unwrapped package is to remove all additional wrappers and be a minimal package.
+Merged into release-25.11 as 5f100257a2414b8e1a6067f86a05b4a0b6d89ec9.
