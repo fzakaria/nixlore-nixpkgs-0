@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] dnsproxy: 0.80.0 -> 0.81.0
-Date: Thu, 16 Apr 2026 08:19:43 +0000
-Message-ID: <510525.patch.361e5f235d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] terraform-providers.opentelekomcloud_opentelekomcloud: 1.36.60 -> 1.36.61
+Date: Thu, 16 Apr 2026 08:19:44 +0000
+Message-ID: <510525.patch.91d8599ba837@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/361e5f235d9b79f8887f5b95ea083f30ff5e562a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/91d8599ba837e449a85eb899a8c811045f04df82
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dn/dnsproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
-index 67503bf30554..175aa294a726 100644
---- a/pkgs/by-name/dn/dnsproxy/package.nix
-+++ b/pkgs/by-name/dn/dnsproxy/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsproxy";
--  version = "0.80.0";
-+  version = "0.81.0";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-acgNACztAOudrtzh1MeSzJza+lH9V8s5AmHkyETpy0E=";
-+    hash = "sha256-O3ZwH//NpYEg3BS5Yk4MpkIb6PrsIzINs/Kyt5uKspg=";
-   };
- 
-   vendorHash = "sha256-NS7MsK7QXg8tcAytYd9FGvaYZcReYkO5ESPpLbzL0IQ=";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 969eaa262056..1cd341652846 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1031,13 +1031,13 @@
+     "vendorHash": "sha256-ofzbDmivXgH1i1Gjhpyp0bk3FDs5SnxwoRuNAWyMqyI="
+   },
+   "opentelekomcloud_opentelekomcloud": {
+-    "hash": "sha256-EVHAWkNScPJCwHvmW1Lt/9qVwYjxDxtTTa3SC1dLSXw=",
++    "hash": "sha256-+kEqzgcEHlGq85U55AzJBHSIHif6ClVk7Y159YfbqpQ=",
+     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
+     "owner": "opentelekomcloud",
+     "repo": "terraform-provider-opentelekomcloud",
+-    "rev": "v1.36.60",
++    "rev": "v1.36.61",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-WPVk+wlAK6O2xXjyXekYu9svpEg0AFz9EnDGGTS9I3c="
++    "vendorHash": "sha256-mZT6DdYvsQiowLZf1U4xW2FNTzYPvxjcIZ6ZWuTUZMs="
+   },
+   "opsgenie_opsgenie": {
+     "hash": "sha256-Y67kcg/ovvZc22l1CBz0Mqu7DAIit5F0jQNfQrl2EGI=",
