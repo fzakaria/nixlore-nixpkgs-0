@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsender: 1.5.7 -> 1.6.0
-Date: Thu, 16 Apr 2026 16:18:11 +0000
-Message-ID: <510602.c4261626923@nixpkgs.nixlore.dev>
-In-Reply-To: <510602@nixpkgs.nixlore.dev>
-References: <510602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polyswarm-api: 3.17.1 -> 3.18.0
+Date: Thu, 16 Apr 2026 16:18:19 +0000
+Message-ID: <510649.c4261627791@nixpkgs.nixlore.dev>
+In-Reply-To: <510649@nixpkgs.nixlore.dev>
+References: <510649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510602#issuecomment-4261626923
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510649#issuecomment-4261627791
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fl-ris wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Fl-ris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Fl-ris is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 510649`
+Commit: `78d66f20c30741c2577ebcc41f54d67cbffebcb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.polyswarm-api
+- python313Packages.polyswarm-api.dist
+- python314Packages.polyswarm-api
+- python314Packages.polyswarm-api.dist
