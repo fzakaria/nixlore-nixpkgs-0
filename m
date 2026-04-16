@@ -1,27 +1,17 @@
-From: "enderbsd" <enderbsd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autokey-wayland: init at 0.97.4
-Date: Thu, 16 Apr 2026 21:19:04 +0000
-Message-ID: <502762.rc3096430536@nixpkgs.nixlore.dev>
-In-Reply-To: <502762.rc2984549382@nixpkgs.nixlore.dev>
-References: <502762@nixpkgs.nixlore.dev> <502762.rc2984549382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: add glib-networking
+Date: Thu, 16 Apr 2026 23:59:08 +0000
+Message-ID: <502940.r4125166128@nixpkgs.nixlore.dev>
+In-Reply-To: <502940@nixpkgs.nixlore.dev>
+References: <502940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502762#discussion_r3096430536
-X-GitHub-Login: enderbsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502940#pullrequestreview-4125166128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autokey-wayland/package.nix b/pkgs/by-name/au/autokey-wayland/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Desktop automation utility for Linux with Wayland support";
-> +    homepage = "https://github.com/dlk3/autokey-wayland";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = lib.platforms.linux;
-> +    mainProgram = "autokey-qt";
+Approved.
 
-changed to autokey-wayland so the version check works.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
