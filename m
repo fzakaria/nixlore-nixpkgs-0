@@ -1,51 +1,29 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] codex-acp: 0.9.2 -> 0.12.0
-Date: Thu, 16 Apr 2026 21:14:28 +0000
-Message-ID: <510691.c4263460053@nixpkgs.nixlore.dev>
-In-Reply-To: <510691@nixpkgs.nixlore.dev>
-References: <510691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.03.21.03 -> 26.04.16.02
+Date: Thu, 16 Apr 2026 21:24:43 +0000
+Message-ID: <510706.c4263508806@nixpkgs.nixlore.dev>
+In-Reply-To: <510706@nixpkgs.nixlore.dev>
+References: <510706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#issuecomment-4263460053
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510706#issuecomment-4263508806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 510691`
-Commit: [`f24bc43edf39c9e05d338a98159ebec8a3482943`](https://github.com/NixOS/nixpkgs/commit/f24bc43edf39c9e05d338a98159ebec8a3482943) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f24bc43edf39c9e05d338a98159ebec8a3482943..pull/510691/head))
-Merge: [`0ca918164bbebd25036a806d325166bb687e736a`](https://github.com/NixOS/nixpkgs/commit/0ca918164bbebd25036a806d325166bb687e736a)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24531607417
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
