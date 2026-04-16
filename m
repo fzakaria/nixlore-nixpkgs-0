@@ -1,15 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wootility: desktop entry icon not found
-Date: Thu, 16 Apr 2026 21:55:09 +0000
-Message-ID: <497398.closed.1776376509@nixpkgs.nixlore.dev>
-In-Reply-To: <497398@nixpkgs.nixlore.dev>
-References: <497398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hicolor-icon-theme: add patch to support 1024x1024 resolution
+Date: Thu, 16 Apr 2026 22:07:49 +0000
+Message-ID: <497432.c4263729492@nixpkgs.nixlore.dev>
+In-Reply-To: <497432@nixpkgs.nixlore.dev>
+References: <497432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497398
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497432#issuecomment-4263729492
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing! I may pursue this upstream in the future!
