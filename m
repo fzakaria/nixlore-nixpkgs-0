@@ -1,15 +1,15 @@
-From: "witchwildterror" <witchwildterror@users.noreply.github.com>
+From: "Himura2la" <Himura2la@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to locate executable 'modprobe'
-Date: Thu, 16 Apr 2026 13:38:59 +0000
-Message-ID: <504407.c4260493606@nixpkgs.nixlore.dev>
-In-Reply-To: <504407@nixpkgs.nixlore.dev>
-References: <504407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: update package hash
+Date: Thu, 16 Apr 2026 14:27:31 +0000
+Message-ID: <504102.c4260848150@nixpkgs.nixlore.dev>
+In-Reply-To: <504102@nixpkgs.nixlore.dev>
+References: <504102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504407#issuecomment-4260493606
-X-GitHub-Login: witchwildterror
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504102#issuecomment-4260848150
+X-GitHub-Login: Himura2la
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur thank you! but there is still an issue - a few days ago nixos-unstable switched to systemd in initramfs by default (https://github.com/NixOS/nixpkgs/pull/435781) and this error still happens during stage 1. doesn't it need to be fixed there too?
+ow, it's version 3.17.3 already.... I guess we'd better update the package instead of fixing hash
