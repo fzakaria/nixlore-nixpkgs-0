@@ -1,42 +1,50 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] obs-studio-plugins.obs-color-monitor: 0.9.3 -> 0.9.6
-Date: Thu, 16 Apr 2026 22:15:00 +0000
-Message-ID: <510723.patch.c9076b413ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] immich: 2.7.3 -> 2.7.4
+Date: Thu, 16 Apr 2026 22:15:01 +0000
+Message-ID: <510723.patch.7adb88af246b@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/c9076b413ef443e1e1cce923d646d7035a35de4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/7adb88af246b6765c38ff3adb0c84ca3ddbefe2c
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/norihiro/obs-color-monitor/releases/tag/0.9.6
+https://github.com/immich-app/immich/releases/tag/v2.7.4
 
-diff: https://github.com/norihiro/obs-color-monitor/compare/0.9.3...0.9.6
-(cherry picked from commit f5781b5085b5fbaade926cd1b866412c91b8e0bf)
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 2507b7a4e092d90aa6a5a0f4d6feae412ae0fc1b)
 ---
- .../video/obs-studio/plugins/obs-color-monitor.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/im/immich/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-index 8aac08543123..9391b422a092 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-@@ -9,13 +9,13 @@
- 
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index bf63b34a313e..62669190c153 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -115,20 +115,20 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-color-monitor";
--  version = "0.9.3";
-+  version = "0.9.6";
+   pname = "immich";
+-  version = "2.7.3";
++  version = "2.7.4";
  
    src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-color-monitor";
-     tag = finalAttrs.version;
--    hash = "sha256-TwsEIOgQjj1wza7i8nne63oBM3FB6GmMjCq8/PuiWHs=";
-+    hash = "sha256-2TjkPsudGwB2TNdfVnRqMiUQquAnCdBEmG9N9JLfewo=";
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z3Z2/X9LT0iZtFVHUuVbWPZIPJUMbJGn5NmHCDxNVj0=";
++    hash = "sha256-cN5MM8lk2UY2gCG4RMryJc4SwbJNYm8IbTcqEmdaNF4=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-k8ZG1SKRKymG4fau46SrGjkIPM3JK+xIUPMFaE2CXVg=";
++    hash = "sha256-FEesjbhxP7ydFfNshF3iFIk9N3Z53jrEZ9DRBjgEfs0=";
+   };
+ 
+   postPatch = ''
