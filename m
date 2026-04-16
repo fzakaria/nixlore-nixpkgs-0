@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "aiwao" <aiwao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-session: enable strictDeps
-Date: Thu, 16 Apr 2026 10:37:33 +0000
-Message-ID: <510550.c4259355075@nixpkgs.nixlore.dev>
-In-Reply-To: <510550@nixpkgs.nixlore.dev>
-References: <510550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] css-variables-language-server: init at 2.8.4
+Date: Thu, 16 Apr 2026 10:40:30 +0000
+Message-ID: <510553.c4259370844@nixpkgs.nixlore.dev>
+In-Reply-To: <510553@nixpkgs.nixlore.dev>
+References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510550#issuecomment-4259355075
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553#issuecomment-4259370844
+X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I messed up diffing the logs, need to recheck.
+This build will fail unless you pull the changes from #487974
