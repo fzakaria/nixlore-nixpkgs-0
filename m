@@ -1,119 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.outlines: 1.2.9 -> 1.2.12
-Date: Thu, 16 Apr 2026 08:18:30 +0000
-Message-ID: <510525.patch.d8dcfeb29d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] mtPaint: 3.50.12 -> 3.50.14
+Date: Thu, 16 Apr 2026 08:18:31 +0000
+Message-ID: <510525.patch.5a6090950aaa@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/d8dcfeb29d81c2eb23205a96c786291f1c39e9a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/5a6090950aaa0f32b53969777ed419a5010f3175
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/outlines-dev/outlines/compare/1.2.9...1.2.12
-
-Changelog: https://github.com/dottxt-ai/outlines/releases/tag/1.2.12
 ---
- .../python-modules/outlines/default.nix       | 41 +++++++++++++++----
- 1 file changed, 32 insertions(+), 9 deletions(-)
+ pkgs/by-name/mt/mtpaint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
-index c954547e11ec..3b30f9a8e0ab 100644
---- a/pkgs/development/python-modules/outlines/default.nix
-+++ b/pkgs/development/python-modules/outlines/default.nix
-@@ -31,6 +31,7 @@
-   google-genai,
-   iso3166,
-   jax,
-+  lmstudio,
-   llama-cpp-python,
-   mistralai,
-   ollama,
-@@ -41,26 +42,41 @@
-   tensorflow,
- }:
+diff --git a/pkgs/by-name/mt/mtpaint/package.nix b/pkgs/by-name/mt/mtpaint/package.nix
+index 8d42cd38b305..85c631d0aed7 100644
+--- a/pkgs/by-name/mt/mtpaint/package.nix
++++ b/pkgs/by-name/mt/mtpaint/package.nix
+@@ -17,13 +17,13 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "outlines";
--  version = "1.2.9";
-+  version = "1.2.12";
-   pyproject = true;
+ stdenv.mkDerivation {
+   pname = "mtPaint";
+-  version = "3.50.12";
++  version = "3.50.14";
  
    src = fetchFromGitHub {
-     owner = "outlines-dev";
-     repo = "outlines";
--    tag = version;
--    hash = "sha256-QuS8IokiOPJeh59+W4FLoE9dvBCChf2li70+Ex3aIwg=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-DPxtvaEbPv3go2WD9lqXB6AfTSmIA+MsqZwxXVcpyXk=";
+     owner = "wjaguar";
+     repo = "mtPaint";
+-    rev = "7cae5d663ed835a365d89a535536c39e18862a83";
+-    hash = "sha256-W/MQZ1WqoVMzyEd60rbvA8yieesDc/xfKqbYGZumi2U=";
++    rev = "8304376e8861a8a603371b0f188db30f9cafdc17";
++    hash = "sha256-dyBbzEjdgMPlPnjFlJoZOh5qjx/qY94F28jEr2ihLQE=";
    };
  
-+  # Fix mistralai>=2.0 compatibility
-+  postPatch = ''
-+    substituteInPlace tests/models/test_mistral_type_adapter.py \
-+      --replace-fail \
-+        "from mistralai import (" \
-+        "from mistralai.client.models import ("
-+
-+    substituteInPlace outlines/models/mistral.py \
-+      --replace-fail \
-+        "from mistralai import UserMessage" \
-+        "from mistralai.client.models import UserMessage"
-+
-+    substituteInPlace outlines/models/mistral.py tests/models/test_mistral.py \
-+      --replace-fail \
-+        "from mistralai import Mistral" \
-+        "from mistralai.client import Mistral"
-+  '';
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  pythonRelaxDeps = [
--    "outlines_core"
--  ];
-   dependencies = [
-     cloudpickle
-     datasets
-@@ -94,6 +110,7 @@ buildPythonPackage rec {
-     iso3166
-     jax
-     llama-cpp-python
-+    lmstudio
-     mistralai
-     ollama
-     openai
-@@ -109,11 +126,17 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
-+    # Incompatible with latest mistralai (AssertionError: assert False)
-+    "test_mistral_type_adapter_input_chat"
-+    "test_mistral_type_adapter_input_list"
-+    "test_mistral_type_adapter_input_text"
-+
-     # Try to dowload models from Hugging Face Hub
-     "test_application_callable_call"
-     "test_application_generator_reuse"
-     "test_application_template_call"
-     "test_application_template_error"
-+    "test_check_hf_chat_template"
-     "test_generator_black_box_async_processor"
-     "test_generator_black_box_sync_processor"
-     "test_generator_init_multiple_output_type"
-@@ -226,8 +249,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Structured text generation";
-     homepage = "https://github.com/outlines-dev/outlines";
--    changelog = "https://github.com/dottxt-ai/outlines/releases/tag/${version}";
-+    changelog = "https://github.com/dottxt-ai/outlines/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ lach ];
-   };
--}
-+})
+   strictDeps = true;
