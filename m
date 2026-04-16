@@ -1,15 +1,36 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] [Backport release-25.11] palemoon-bin: 34.1.0 -> 34.2.0 (#508593)
-Date: Thu, 16 Apr 2026 22:14:31 +0000
-Message-ID: <510723.patch.b41b44cbdd97@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] treewide: remove executable bit from .nix files
+Date: Thu, 16 Apr 2026 22:14:32 +0000
+Message-ID: <510723.patch.f29ef850eee3@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/b41b44cbdd97343260d9a639f75b3e5f26e43d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/f29ef850eee30b59feccc1e7bf86c44d63311df0
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b41b44cbdd97343260d9a639f75b3e5f26e43d3c is a merge and has no patch of its own.]
+These files have the executable bit set but no shebang line,
+which will be flagged by nixpkgs-vet NPV-145.
+
+(cherry picked from commit 96ab990e911baaf97808109f45d4cce435d765d6)
+---
+ nixos/modules/services/networking/speedify.nix | 0
+ pkgs/by-name/ro/roc/package.nix                | 0
+ pkgs/by-name/sp/speedify/package.nix           | 0
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ mode change 100755 => 100644 nixos/modules/services/networking/speedify.nix
+ mode change 100755 => 100644 pkgs/by-name/ro/roc/package.nix
+ mode change 100755 => 100644 pkgs/by-name/sp/speedify/package.nix
+
+diff --git a/nixos/modules/services/networking/speedify.nix b/nixos/modules/services/networking/speedify.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+old mode 100755
+new mode 100644
+diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
+old mode 100755
+new mode 100644
