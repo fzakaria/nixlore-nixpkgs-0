@@ -1,15 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.79.0 -> 1.82.0
-Date: Wed, 15 Apr 2026 23:56:24 +0000
-Message-ID: <510441.merged.1776297384@nixpkgs.nixlore.dev>
-In-Reply-To: <510441@nixpkgs.nixlore.dev>
-References: <510441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.54.1 -> 2.55.0
+Date: Thu, 16 Apr 2026 00:03:33 +0000
+Message-ID: <510413.c4256478621@nixpkgs.nixlore.dev>
+In-Reply-To: <510413@nixpkgs.nixlore.dev>
+References: <510413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510441
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510413#issuecomment-4256478621
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 427bf7f80c28875a30d42b1814598e20013f0fd0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510413 --package python3Packages.ray --package python314Packages.ray`
+Commit: `14e383b40ead0e94a7f2de1a68f29b8a465b5d8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ray
+- python314Packages.ray.dist (python314Packages.ray.dist.dist)
+- python3Packages.ray
+- python3Packages.ray.dist (python3Packages.ray.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ray
+- python314Packages.ray.dist (python314Packages.ray.dist.dist)
+- python3Packages.ray
+- python3Packages.ray.dist (python3Packages.ray.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python314Packages.ray
+- python314Packages.ray.dist
+- python3Packages.ray
+- python3Packages.ray.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ray
+- python314Packages.ray.dist (python314Packages.ray.dist.dist)
+- python3Packages.ray
+- python3Packages.ray.dist (python3Packages.ray.dist.dist)
