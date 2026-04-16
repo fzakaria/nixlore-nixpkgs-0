@@ -1,33 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] vscode-extensions.stylelint.vscode-stylelint: 2.0.2 -> 2.1.0
-Date: Thu, 16 Apr 2026 08:18:58 +0000
-Message-ID: <510525.patch.62760105fea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] vscode-extensions.eamodio.gitlens: 17.11.0 -> 17.11.1
+Date: Thu, 16 Apr 2026 08:18:59 +0000
+Message-ID: <510525.patch.45caa9b2fc76@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/62760105fea5a1709b233d1b34374314eccbfb6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/45caa9b2fc76b5b1dae3f113eb57f0d775479287
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ .../editors/vscode/extensions/eamodio.gitlens/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5109e3c4a995..a09855501c0f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4458,8 +4458,8 @@ let
-         mktplcRef = {
-           name = "vscode-stylelint";
-           publisher = "stylelint";
--          version = "2.0.2";
--          hash = "sha256-nJYy7HFycKXTQCHgaLP46CGl0hlgaexL1QZ8icGpeVo=";
-+          version = "2.1.0";
-+          hash = "sha256-cL86Gv2HAtvqNd+2vJPuKAgKVrp5pg6IECFm1Di8Eqk=";
-         };
-         meta = {
-           description = "Official Stylelint extension for Visual Studio Code";
+diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
+index ed007700d684..695d221ee3f1 100644
+--- a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
+@@ -15,13 +15,13 @@ let
+   vsix = stdenv.mkDerivation (finalAttrs: {
+     name = "gitlens-${finalAttrs.version}.vsix";
+     pname = "gitlens-vsix";
+-    version = "17.11.0";
++    version = "17.11.1";
+ 
+     src = fetchFromGitHub {
+       owner = "gitkraken";
+       repo = "vscode-gitlens";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-MMUfl8Vc6mAjs0ZPWV0lHQdqRkKKY0FEx7mbz/yrk9k=";
++      hash = "sha256-BN6qgPYhZ+FuYnwmV0S3y2vOR4ZLC+VGWuEEPqfOqi4=";
+     };
+ 
+     pnpmDeps = fetchPnpmDeps {
