@@ -1,39 +1,17 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuplot_qt: fix withCaca = true breakage using removeAttrs;
-Date: Thu, 16 Apr 2026 12:55:19 +0000
-Message-ID: <510583.patch.2b50fc9609b9@nixpkgs.nixlore.dev>
-In-Reply-To: <510583@nixpkgs.nixlore.dev>
-References: <510583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
+Date: Thu, 16 Apr 2026 12:55:37 +0000
+Message-ID: <510565.rc3093317532@nixpkgs.nixlore.dev>
+In-Reply-To: <510565.patch.1fd1e81cdd86@nixpkgs.nixlore.dev>
+References: <510565@nixpkgs.nixlore.dev> <510565.patch.1fd1e81cdd86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510583/commits/2b50fc9609b96d0157e252da00750a0f9f512aaf
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#discussion_r3093317532
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnuplot_qt/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch b/pkgs/applications/editors/vim/plugins/patches/preview-nvim/hardcode-mdt-binary-path.patch
 
-diff --git a/pkgs/by-name/gn/gnuplot_qt/package.nix b/pkgs/by-name/gn/gnuplot_qt/package.nix
-index dc503dd2a923..d5da017e7634 100644
---- a/pkgs/by-name/gn/gnuplot_qt/package.nix
-+++ b/pkgs/by-name/gn/gnuplot_qt/package.nix
-@@ -1,7 +1,12 @@
- {
-   gnuplot,
--}:
-+  ...
-+}@args:
- 
--gnuplot.override {
--  withQt = true;
--}
-+gnuplot.override (
-+  {
-+    withQt = true;
-+    withWxGTK = false; # Explicitly prevent dual-GUI bloat
-+  }
-+  // removeAttrs args [ "gnuplot" ]
-+)
+This patch can be dropped since it disables auto-install when `mdt` binary does not exist. But now `mdt` is in `runtimeDeps` and so it exists in $PATH
