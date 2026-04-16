@@ -1,252 +1,283 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nixpkgs-plugin-update: support tagged plugin metadata
-Date: Thu, 16 Apr 2026 02:42:10 +0000
-Message-ID: <510468.patch.d14de0aa5aff@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixpkgs-plugin-update: default to release tags when appropriate
+Date: Thu, 16 Apr 2026 02:42:11 +0000
+Message-ID: <510468.patch.ef2ef8eb64c9@nixpkgs.nixlore.dev>
 In-Reply-To: <510468@nixpkgs.nixlore.dev>
 References: <510468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468/commits/d14de0aa5aff87476b1aa585f8f53b633c83325e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468/commits/ef2ef8eb64c9ace5f97319abb73d37197a08c030
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Teach the updater to preserve tagged plugin metadata without changing the
-default target-selection policy yet.
+Switch the updater from always following HEAD to selecting release tags when a
+plugin spec is in auto mode and a usable release tag exists.
 
-This stores explicit versions and optional source tags on Plugin objects,
-parses tagged plugin state without assuming unstable versions, and renders tag
-fetchers back into Nix when a plugin was selected from a tag.
+Explicit branches remain commit-tracked. Auto-selected release tags still fall
+back to unstable commit versions when no usable release exists or when the
+current git-tracked plugin is newer than the latest tagged release.
 ---
- .../src/nixpkgs_plugin_update/__init__.py     | 99 +++++++++++++------
- 1 file changed, 70 insertions(+), 29 deletions(-)
+ .../src/nixpkgs_plugin_update/__init__.py     | 149 +++++++++++++++---
+ 1 file changed, 123 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index 154c0190455f..4e798498c132 100644
+index 4e798498c132..1960572334bb 100644
 --- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
 +++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -38,6 +38,8 @@ GIT_TAGS_PREFIX = "refs/tags/"
+@@ -35,6 +35,7 @@ ATOM_LINK = "{http://www.w3.org/2005/Atom}link"  # "
+ ATOM_UPDATED = "{http://www.w3.org/2005/Atom}updated"  # "
+ 
+ GIT_TAGS_PREFIX = "refs/tags/"
++AUTO_BRANCH = ""
  
  VERSION_DATE_PATTERN = re.compile(r"(\d{4}-\d{2}-\d{2})$")
  VERSION_TAG_PATTERN = re.compile(r"^(.+?)-unstable-")
-+NON_RELEASE_TAG_PREFIXES = ("pre-",)
-+RELEASE_VERSION_PATTERN = re.compile(r"^[^\d]*(\d[\w.@-]*)$")
+@@ -97,6 +98,33 @@ def make_request(url: str, token=None) -> urllib.request.Request:
+ Redirects = dict["PluginDesc", "Repo"]
  
- LOG_LEVELS = {
-     logging.getLevelName(level): level
-@@ -197,9 +199,12 @@ class Repo:
-         return loaded["sha256"]
  
-     def as_nix(self, plugin: "Plugin") -> str:
-+        ref_attr = (
-+            f'tag = "{plugin.tag}";' if plugin.tag is not None else f'rev = "{plugin.commit}";'
-+        )
-         return f"""fetchgit {{
-       url = "{self.uri}";
--      rev = "{plugin.commit}";
-+      {ref_attr}
-       hash = "{plugin.to_sri_hash()}";
-     }}"""
- 
-@@ -295,8 +300,6 @@ class RepoGitHub(Repo):
-                 )
-                 return super().get_latest_tag()
- 
--            # FIXME: This fetches all tags. We need to find a way to check if a tag exists in
--            # an ancestor of the default branch.
-             query = """
-             query GetLatestVersionInfo($owner: String!, $name: String!) {
-               repository(owner: $owner, name: $name) {
-@@ -432,10 +435,14 @@ class RepoGitHub(Repo):
-         else:
-             submodule_attr = ""
- 
-+        ref_attr = (
-+            f'tag = "{plugin.tag}";' if plugin.tag is not None else f'rev = "{plugin.commit}";'
-+        )
++def select_latest_tag(
++    tags: list[str],
++    normalize: Callable[[str], str | None] | None = None,
++) -> str | None:
++    best_version: tuple[str, Any] | None = None
++    best_text: tuple[str, str] | None = None
 +
-         return f"""fetchFromGitHub {{
-       owner = "{self.owner}";
-       repo = "{self.repo}";
--      rev = "{plugin.commit}";
-+      {ref_attr}
-       hash = "{plugin.to_sri_hash()}";{submodule_attr}
-     }}"""
- 
-@@ -484,8 +491,10 @@ class Plugin:
-     commit: str
-     has_submodules: bool
-     sha256: str
-+    version: str
-     date: datetime | None = None
-     last_tag: str | None = None
-+    tag: str | None = None
- 
-     @property
-     def normalized_name(self) -> str:
-@@ -508,28 +517,11 @@ class Plugin:
-         result = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)
-         return result.decode("utf-8").strip()
- 
--    @property
--    def version(self) -> str:
--        assert self.date is not None
--        date_str = self.date.strftime("%Y-%m-%d")
--
--        tag_part = "0"
--        if self.last_tag:
--            tag = (
--                self.last_tag[1:]
--                if self.last_tag.startswith(("v", "V"))
--                else self.last_tag
--            )
--            if tag and tag[0].isdigit():
--                tag_part = tag
--
--        return f"{tag_part}-unstable-{date_str}"
--
-     @staticmethod
-     def parse_version_string(version_str: str) -> tuple[datetime, str | None]:
-         date_match = VERSION_DATE_PATTERN.search(version_str)
-         if not date_match:
--            raise ValueError(f"Cannot parse date from version: {version_str}")
-+            raise ValueError(f"Cannot parse unstable version: {version_str}")
-         date = datetime.fromisoformat(date_match.group(1))
- 
-         tag_match = VERSION_TAG_PATTERN.search(version_str)
-@@ -545,6 +537,31 @@ class Plugin:
-         return copy
- 
- 
-+def normalize_release_version(tag: str) -> str | None:
-+    normalized_tag = tag.strip()
-+    lowered_tag = normalized_tag.lower()
-+    if any(lowered_tag.startswith(prefix) for prefix in NON_RELEASE_TAG_PREFIXES):
-+        return None
++    for tag in tags:
++        candidate = tag if normalize is None else normalize(tag)
++        if candidate is None:
++            continue
 +
-+    match = RELEASE_VERSION_PATTERN.match(normalized_tag)
-+    if match is not None:
-+        return match.group(1)
++        try:
++            version = parse_version(candidate)
++            if best_version is None or version > best_version[1]:
++                best_version = (tag, version)
++        except InvalidVersion:
++            if best_text is None or candidate > best_text[1]:
++                best_text = (tag, candidate)
 +
++    if best_version is not None:
++        return best_version[0]
++    if best_text is not None:
++        return best_text[0]
 +    return None
 +
 +
-+def make_unstable_version(date: datetime, last_tag: str | None) -> str:
-+    date_str = date.strftime("%Y-%m-%d")
+ class Repo:
+     def __init__(self, uri: str, branch: str) -> None:
+         self.uri = uri
+@@ -127,11 +155,17 @@ class Repo:
+     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
+     def latest_commit(self) -> tuple[str, datetime]:
+         log.debug("Latest commit")
+-        loaded = self._prefetch(None)
++        loaded = self._prefetch(None, fetch_submodules=False)
+         updated = datetime.strptime(loaded["date"], "%Y-%m-%dT%H:%M:%S%z")
+ 
+         return loaded["rev"], updated
+ 
++    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
++    def resolve_ref(self, ref: str) -> tuple[str, datetime]:
++        loaded = self._prefetch(ref, fetch_submodules=False)
++        updated = datetime.strptime(loaded["date"], "%Y-%m-%dT%H:%M:%S%z")
++        return loaded["rev"], updated
 +
-+    tag_part = "0"
-+    if last_tag:
-+        normalized_tag = normalize_release_version(last_tag)
-+        if normalized_tag is not None:
-+            tag_part = normalized_tag
+     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
+     def get_latest_tag(self) -> str | None:
+         try:
+@@ -157,21 +191,10 @@ class Repo:
+             if not tags:
+                 return None
+ 
+-            valid_versions = []
+-            invalid_tags = []
+-
+-            for tag in tags:
+-                try:
+-                    version = parse_version(tag)
+-                    valid_versions.append((tag, version))
+-                except InvalidVersion:
+-                    invalid_tags.append(tag)
+-
+-            if valid_versions:
+-                latest_tag = max(valid_versions, key=lambda x: x[1])[0]
+-            elif invalid_tags:
+-                latest_tag = max(invalid_tags)
+-            else:
++            latest_tag = select_latest_tag(tags, normalize_release_version)
++            if latest_tag is None:
++                latest_tag = select_latest_tag(tags)
++            if latest_tag is None:
+                 log.debug("No tags found for %s", self.uri)
+                 return None
+ 
+@@ -184,8 +207,11 @@ class Repo:
+             log.warning("Unexpected error fetching tags for %s: %s", self.uri, e)
+             return None
+ 
+-    def _prefetch(self, ref: str | None):
+-        cmd = ["nix-prefetch-git", "--quiet", "--fetch-submodules", self.uri]
++    def _prefetch(self, ref: str | None, fetch_submodules: bool = True):
++        cmd = ["nix-prefetch-git", "--quiet"]
++        if fetch_submodules:
++            cmd.append("--fetch-submodules")
++        cmd.append(self.uri)
+         if ref is not None:
+             cmd.append(ref)
+         log.debug(cmd)
+@@ -266,6 +292,20 @@ class RepoGitHub(Repo):
+             updated = datetime.strptime(updated_tag.text, "%Y-%m-%dT%H:%M:%SZ")
+             return Path(str(url.path)).name, updated
+ 
++    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
++    def resolve_ref(self, ref: str) -> tuple[str, datetime]:
++        if ref == self.branch:
++            return self.latest_commit()
++        self._check_ref_redirect(ref)
++        return super().resolve_ref(ref)
 +
-+    return f"{tag_part}-unstable-{date_str}"
++    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
++    def _check_ref_redirect(self, ref: str) -> None:
++        ref_url = self.url(f"tree/{urllib.parse.quote(ref, safe='')}")
++        ref_req = make_request(ref_url, self.token)
++        with urllib.request.urlopen(ref_req, timeout=10) as req:
++            self._check_for_redirect(ref_url, req)
++
+     def _execute_graphql(self, query: str, variables: dict) -> dict:
+         graphql_url = "https://api.github.com/graphql"
+ 
+@@ -412,7 +452,7 @@ class RepoGitHub(Repo):
+                 urlsplit(response_url).path.strip("/").split("/")[:2]
+             )
+ 
+-            new_repo = RepoGitHub(owner=new_owner, repo=new_name, branch=self.branch)
++            new_repo = RepoGitHub(owner=new_owner, repo=new_name, branch=self._branch)
+             self.redirect = new_repo
+ 
+     def prefetch(self, commit: str) -> str:
+@@ -472,7 +512,7 @@ class PluginDesc:
+ 
+     @staticmethod
+     def load_from_string(config: FetchConfig, line: str) -> "PluginDesc":
+-        branch = "HEAD"
++        branch = AUTO_BRANCH
+         alias = None
+         uri = line
+         if " as " in uri:
+@@ -562,6 +602,50 @@ def make_unstable_version(date: datetime, last_tag: str | None) -> str:
+     return f"{tag_part}-unstable-{date_str}"
+ 
+ 
++def get_commit_target(
++    repo: Repo,
++    branch: str,
++    latest_tag: str | None,
++) -> tuple[str, datetime, str, str | None]:
++    if branch == "HEAD":
++        commit, date = repo.latest_commit()
++    else:
++        commit, date = repo.resolve_ref(branch)
++
++    return commit, date, make_unstable_version(date, latest_tag), None
++
++
++def select_plugin_target(
++    plugin_desc: PluginDesc,
++    current_plugin: Plugin | None,
++    latest_tag: str | None,
++) -> tuple[str, datetime, str, str | None]:
++    branch = plugin_desc.branch
++
++    if branch != AUTO_BRANCH:
++        return get_commit_target(plugin_desc.repo, branch, latest_tag)
++
++    release_version = (
++        normalize_release_version(latest_tag) if latest_tag is not None else None
++    )
++    if release_version is None:
++        return get_commit_target(plugin_desc.repo, "HEAD", latest_tag)
++
++    release_commit, release_date = plugin_desc.repo.resolve_ref(
++        f"{GIT_TAGS_PREFIX}{latest_tag}"
++    )
++
++    if current_plugin is not None:
++        if (
++            current_plugin.date is not None
++            and current_plugin.tag is None
++            and current_plugin.date.date() > release_date.date()
++        ):
++            return get_commit_target(plugin_desc.repo, "HEAD", latest_tag)
++
++    return release_commit, release_date, release_version, latest_tag
 +
 +
  def load_plugins_from_csv(
      config: FetchConfig,
      input_file: Path,
-@@ -672,8 +689,12 @@ class Editor:
-         for name, attr in data.items():
-             checksum = attr["checksum"]
-             version_str = attr["version"]
-+            source_tag = checksum.get("tag")
+@@ -768,7 +852,14 @@ class Editor:
+         cache: Cache = Cache(
+             [plugin for _description, plugin in current_plugins], self.cache_file
+         )
+-        _prefetch = functools.partial(prefetch, cache=cache)
++        current_plugin_map = {
++            plugin.normalized_name: plugin for _description, plugin in current_plugins
++        }
++        _prefetch = functools.partial(
++            prefetch,
++            cache=cache,
++            current_plugins=current_plugin_map,
++        )
  
--            date, last_tag = Plugin.parse_version_string(version_str)
-+            if source_tag is not None:
-+                date, last_tag = None, None
-+            else:
-+                date, last_tag = Plugin.parse_version_string(version_str)
+         to_update_for_filter = [x.replace(".", "-") for x in to_update]
+         plugins_to_update = (
+@@ -812,7 +903,6 @@ class Editor:
  
-             pdesc = PluginDesc.load_from_string(config, f"{attr['homePage']} as {name}")
-             p = Plugin(
-@@ -681,8 +702,10 @@ class Editor:
-                 checksum["rev"],
-                 checksum["submodules"],
-                 checksum["sha256"],
-+                version_str,
-                 date,
-                 last_tag=last_tag,
-+                tag=source_tag,
-             )
- 
-             plugins.append((pdesc, p))
-@@ -790,7 +813,6 @@ class Editor:
              # Track version changes for commit message generation
              updated_plugins = []
-             current_plugin_map = {p.normalized_name: p for _, p in current_plugins}
--
+-            current_plugin_map = {p.normalized_name: p for _, p in current_plugins}
              for _, new_plugin in plugins:
                  old_plugin = current_plugin_map.get(new_plugin.normalized_name)
                  if old_plugin and old_plugin.version != new_plugin.version:
-@@ -989,8 +1011,7 @@ def prefetch_plugin(
+@@ -1010,9 +1100,9 @@ class CleanEnvironment(object):
+ def prefetch_plugin(
      p: PluginDesc,
      cache: "Cache | None" = None,
++    current_plugin: Plugin | None = None,
  ) -> tuple[Plugin, Repo | None]:
--    commit = None
--    log.info(f"Fetching last commit for plugin {p.name} from {p.repo.uri}@{p.branch}")
-+    log.info(f"Fetching source for plugin {p.name} from {p.repo.uri}@{p.branch}")
-     commit, date = p.repo.latest_commit()
+     log.info(f"Fetching source for plugin {p.name} from {p.repo.uri}@{p.branch}")
+-    commit, date = p.repo.latest_commit()
  
      latest_tag = p.repo.get_latest_tag()
-@@ -999,20 +1020,37 @@ def prefetch_plugin(
+     if latest_tag:
+@@ -1020,8 +1110,11 @@ def prefetch_plugin(
      else:
          log.debug("No tags found for %s, will use '0' prefix", p.name)
  
-+    version = make_unstable_version(date, latest_tag)
-+    source_tag = None
-+
-     cached_plugin = cache[commit] if cache else None
-     if cached_plugin is not None:
-         log.debug(f"Cache hit for {p.name}!")
-         cached_plugin.name = p.name
-+        cached_plugin.commit = commit
-+        cached_plugin.version = version
-         cached_plugin.date = date
-         cached_plugin.last_tag = latest_tag
-+        cached_plugin.tag = source_tag
-         return cached_plugin, p.repo.redirect
- 
-     has_submodules = p.repo.has_submodules()
-     log.debug(f"prefetch {p.name}")
--    sha256 = p.repo.prefetch(commit)
-+    sha256 = (
-+        p.repo.prefetch(f"{GIT_TAGS_PREFIX}{source_tag}") if source_tag else p.repo.prefetch(commit)
+-    version = make_unstable_version(date, latest_tag)
+-    source_tag = None
++    commit, date, version, source_tag = select_plugin_target(
++        p,
++        current_plugin,
++        latest_tag,
 +    )
  
-     return (
--        Plugin(p.name, commit, has_submodules, sha256, date=date, last_tag=latest_tag),
-+        Plugin(
-+            p.name,
-+            commit,
-+            has_submodules,
-+            sha256,
-+            version,
-+            date=date,
-+            last_tag=latest_tag,
-+            tag=source_tag,
-+        ),
-         p.repo.redirect,
-     )
- 
-@@ -1101,7 +1139,9 @@ class Cache:
-                     attr["commit"],
-                     attr["has_submodules"],
-                     attr["sha256"],
-+                    attr.get("version", ""),
-                     last_tag=attr.get("last_tag"),
-+                    tag=attr.get("tag"),
-                 )
-                 downloads[attr["commit"]] = p
-         return downloads
-@@ -1125,7 +1165,8 @@ class Cache:
- 
- 
+     cached_plugin = cache[commit] if cache else None
+     if cached_plugin is not None:
+@@ -1167,9 +1260,13 @@ class Cache:
  def prefetch(
--    pluginDesc: PluginDesc, cache: Cache
-+    pluginDesc: PluginDesc,
-+    cache: Cache,
+     pluginDesc: PluginDesc,
+     cache: Cache,
++    current_plugins: dict[str, Plugin] | None = None,
  ) -> tuple[PluginDesc, Exception | Plugin, Repo | None]:
      try:
-         plugin, redirect = prefetch_plugin(pluginDesc, cache)
+-        plugin, redirect = prefetch_plugin(pluginDesc, cache)
++        current_plugin = None
++        if current_plugins is not None:
++            current_plugin = current_plugins.get(pluginDesc.name.replace(".", "-"))
++        plugin, redirect = prefetch_plugin(pluginDesc, cache, current_plugin)
+         cache[plugin.commit] = plugin
+         return (pluginDesc, plugin, redirect)
+     except Exception as e:
