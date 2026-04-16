@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jocalsend: add passthru.updateScript
-Date: Thu, 16 Apr 2026 12:38:31 +0000
-Message-ID: <510366.merged.1776343111@nixpkgs.nixlore.dev>
-In-Reply-To: <510366@nixpkgs.nixlore.dev>
-References: <510366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wordpressPackages: add plugins; update
+Date: Thu, 16 Apr 2026 12:40:04 +0000
+Message-ID: <510492.r4120910014@nixpkgs.nixlore.dev>
+In-Reply-To: <510492@nixpkgs.nixlore.dev>
+References: <510492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510366
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510492#pullrequestreview-4120910014
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 023678f9fa4fd5d66f3e6fa55c2f24fb38f51097.
+Changes requested.
+
+All the sha256 have garbage in them.
