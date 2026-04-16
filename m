@@ -1,18 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
-Date: Thu, 16 Apr 2026 22:06:26 +0000
-Message-ID: <510468.rc3096640923@nixpkgs.nixlore.dev>
-In-Reply-To: <510468.rc3095950788@nixpkgs.nixlore.dev>
-References: <510468@nixpkgs.nixlore.dev> <510468.rc3095950788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 25.11] nextcloud33Packages.apps.memories: init at 8.0.1
+Date: Thu, 16 Apr 2026 22:07:33 +0000
+Message-ID: <510527.c4263728190@nixpkgs.nixlore.dev>
+In-Reply-To: <510527@nixpkgs.nixlore.dev>
+References: <510527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3096640923
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510527#issuecomment-4263728190
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-
-
-https://github.com/user-attachments/assets/73711eaf-0cea-4e86-8fc8-e3e92e408909
+Looks like it was a flaky failure. In the future: you can re-run CI yourself by closing and re-opening a PR.
