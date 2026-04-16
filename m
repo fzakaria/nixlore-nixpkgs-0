@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] linux_6_12: 6.12.80 -> 6.12.81
-Date: Thu, 16 Apr 2026 22:15:32 +0000
-Message-ID: <510723.patch.dfc6cc872c1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] linux_6_6: 6.6.132 -> 6.6.134
+Date: Thu, 16 Apr 2026 22:15:33 +0000
+Message-ID: <510723.patch.0a63d9dc149b@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/dfc6cc872c1e0a9087325578b1c3996f7f7cce2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/0a63d9dc149b3d9e5885ad2a987c6a1b9b15aaae
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9c2a2b5753618a9fcb98032cb5918e4a293a269)
+(cherry picked from commit 6ad3e8add4b5e27ff1f24b47d11a51702687125d)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 833b8a07b517..ddf254194439 100644
+index ddf254194439..0f0f14a8bbc0 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
+@@ -20,8 +20,8 @@
+         "lts": true
+     },
+     "6.6": {
+-        "version": "6.6.132",
+-        "hash": "sha256:1d1fdd5wpphlm68yb16csaaijv0lf38ynl3gpvvdspsg22xjpdn5",
++        "version": "6.6.134",
++        "hash": "sha256:1grp1wqgzjsk6xyl0nvd2hxlxjj0wgz04x544zkz8srp6rxnjy33",
          "lts": true
      },
      "6.12": {
--        "version": "6.12.80",
--        "hash": "sha256:0lrylj87bb8ky29pbplpncrfhmgqqbq3d49iqgdwv7p7jvc929f9",
-+        "version": "6.12.81",
-+        "hash": "sha256:0iw84bqdbh9dlaqd1bqgldg50riw2b5is7ipqnbp0sll8cv9rc62",
-         "lts": true
-     },
-     "6.18": {
