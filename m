@@ -1,65 +1,34 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mir: 2.25.2 -> 2.26.0
-Date: Thu, 16 Apr 2026 21:52:30 +0000
-Message-ID: <510717.patch.859ea72d655b@nixpkgs.nixlore.dev>
-In-Reply-To: <510717@nixpkgs.nixlore.dev>
-References: <510717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: remove functor.wrapped after deprecation phase
+Date: Thu, 16 Apr 2026 21:57:53 +0000
+Message-ID: <510713.c4263679174@nixpkgs.nixlore.dev>
+In-Reply-To: <510713@nixpkgs.nixlore.dev>
+References: <510713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510717/commits/859ea72d655b4dd710e77a0ed25d1c89669e91e0
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510713#issuecomment-4263679174
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mir/common.nix  |  7 ++++++-
- pkgs/servers/mir/default.nix | 15 +++------------
- 2 files changed, 9 insertions(+), 13 deletions(-)
+NixOS toplevel comparison:
 
-diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
-index abe64a6559d2..331f839fbf4e 100644
---- a/pkgs/servers/mir/common.nix
-+++ b/pkgs/servers/mir/common.nix
-@@ -312,9 +312,14 @@ stdenv.mkDerivation (
-       ]
-       ++ lib.optionals (lib.strings.versionOlder version "2.17.0") [ "mircookie" ]
-       ++ lib.optionals (lib.strings.versionAtLeast version "2.17.0") [
--        "mircommon-internal"
-         "mirserver-internal"
-       ]
-+      ++
-+        lib.optionals
-+          (lib.strings.versionAtLeast version "2.17.0" && lib.strings.versionOlder version "2.26.0")
-+          [
-+            "mircommon-internal"
-+          ]
-       ++ lib.optionals (lib.strings.versionOlder version "2.25.0") [
-         "mir-renderer-gl-dev"
-         "mirrenderer"
-diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
-index fd220dbc6e41..8ab58ac56eb2 100644
---- a/pkgs/servers/mir/default.nix
-+++ b/pkgs/servers/mir/default.nix
-@@ -5,18 +5,9 @@ let
- in
- {
-   mir = common {
--    version = "2.25.2";
--    hash = "sha256-+nahWuAcGWgxBM6/a2HWwDw5DkQpUt5i/CEGzTLwNQw=";
--    cargoHash = "sha256-fVD+RGU/2UGVihIktKg2+eDWmlWomDOAcrY6k2XwF1c=";
--    patches = [
--      # Fix leftover boost_system references when linking miracle-wm (library no longer exists)
--      # https://github.com/canonical/mir/pull/4721
--      (fetchpatch {
--        name = "mir-tests-mirtest.pc.in-Drop-remaining-references-to-boost_system.patch";
--        url = "https://github.com/canonical/mir/commit/14d396ecef4611e9182d78890a2d908439478799.patch";
--        hash = "sha256-IpX/7lkuYwoITzOz/gF5q7TAFUg4YH0IY2fWkorIEiM=";
--      })
--    ];
-+    version = "2.26.0";
-+    hash = "sha256-gADqNNkaYj8KQ67wWzUWT4LuTQh1S+w/qLhVDKdBH4Q=";
-+    cargoHash = "sha256-bG2p5Gz34yQJLI1Wuejq6o+jXLn6O2eZE1XGddvxkV4=";
-   };
- 
-   mir_2_15 = common {
+  * envs.bytes               56,376,936  →   56,201,600     -0.3%
+  * envs.elements             4,154,258  →    4,138,597     -0.4%
+  * envs.number               2,892,859  →    2,886,603     -0.2%
+  * gc.totalBytes           366,542,128  →  364,706,896     -0.5%
+  * nrAvoided                 3,088,340  →    3,081,129     -0.2%
+  * nrExprs                   1,455,438  →    1,455,299     -0.0%
+  * nrFunctionCalls           2,503,419  →    2,497,175     -0.2%
+  * nrLookups                 1,688,869  →    1,671,118     -1.1%
+  * nrOpUpdateValuesCopied    5,046,391  →    5,036,730     -0.2%
+  * nrOpUpdates                 357,767  →      345,123     -3.5%
+  * nrThunks                  3,922,379  →    3,891,508     -0.8%
+  * sets.bytes              162,000,496  →  160,957,680     -0.6%
+  * sets.elements             8,879,803  →    8,845,977     -0.4%
+  * sets.number                 830,152  →      809,252     -2.5%
+  * symbols.bytes             1,102,874  →    1,102,730     -0.0%
+  * symbols.number               96,167  →       96,159     -0.0%
+  * values.bytes            100,250,096  →   99,756,160     -0.5%
+  * values.number             6,265,631  →    6,234,760     -0.5%
