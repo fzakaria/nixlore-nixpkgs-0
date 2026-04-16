@@ -1,38 +1,49 @@
-From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Dele=C5=84kec?= <lotte@chir.rs>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: remove now upstreamed patch for aarch64-linux
-Date: Thu, 16 Apr 2026 18:22:48 +0000
-Message-ID: <510672.patch.a9825375d557@nixpkgs.nixlore.dev>
-In-Reply-To: <510672@nixpkgs.nixlore.dev>
-References: <510672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-slack: 26.03 -> 26.04
+Date: Thu, 16 Apr 2026 18:24:52 +0000
+Message-ID: <510673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510672/commits/a9825375d557ffaf4e1f2dcf6be746182fe4ab06
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510673
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed regression introduced by #510146
----
- pkgs/by-name/de/deno/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+https://mau.fi/blog/2026-04-mautrix-release/
+https://github.com/mautrix/slack/releases/v0.2604.0
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 763ba2d517b3..9bc16b1d77fd 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -47,14 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./patches/0002-tests-replace-hardcoded-paths.patch
-     ./patches/0003-tests-linux-no-chown.patch
-     ./patches/0004-tests-darwin-fixes.patch
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
--    # Fix c_char mismatch on aarch64-linux
--    # PR at https://github.com/denoland/deno/pull/33179
--    (fetchpatch {
--      url = "https://github.com/denoland/deno/commit/fd331552de39501d47c43dc4b0c637b969402ab1.patch";
--      hash = "sha256-AIqLbTnBO2VUFiTumEZFORqSyfzB6chdvJQq8HeAM30=";
--    })
-   ];
-   postPatch = ''
-     # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510673
+base-commit: 3483a175829457b790c4babe16e6a21f3f2f803c
