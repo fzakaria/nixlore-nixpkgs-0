@@ -1,27 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
-Date: Thu, 16 Apr 2026 11:18:12 +0000
-Message-ID: <510425.rc3092773665@nixpkgs.nixlore.dev>
-In-Reply-To: <510425.rc3092348431@nixpkgs.nixlore.dev>
-References: <510425@nixpkgs.nixlore.dev> <510425.rc3092348431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.nxengine: 0-unstable-2026-03-31 -> 0-unstable-2026-04-09
+Date: Thu, 16 Apr 2026 11:18:59 +0000
+Message-ID: <510544.merged.1776338339@nixpkgs.nixlore.dev>
+In-Reply-To: <510544@nixpkgs.nixlore.dev>
+References: <510544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#discussion_r3092773665
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510544
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pandora-launcher/package.nix b/pkgs/by-name/pa/pandora-launcher/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +) "controllerSupport only has an effect on Linux.";
-> +
-> +assert lib.assertMsg (
-> +  textToSpeechSupport -> stdenv.hostPlatform.isLinux
-> +) "textToSpeechSupport only has an effect on Linux.";
-> +
-> +let
-> +  pandora-launcher' = pandora-launcher-unwrapped.override { inherit msaClientID; };
-
-I just inherited that from prismlauncher's wrapper.
+Merged into master as 0bae16acff9e7a04d2cf3ba0f91b6a3e84600104.
