@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.3 -> 4.4.4
-Date: Thu, 16 Apr 2026 15:49:15 +0000
-Message-ID: <510619.merged.1776354555@nixpkgs.nixlore.dev>
-In-Reply-To: <510619@nixpkgs.nixlore.dev>
-References: <510619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: deprecate
+Date: Thu, 16 Apr 2026 15:51:36 +0000
+Message-ID: <510623.r4122324964@nixpkgs.nixlore.dev>
+In-Reply-To: <510623@nixpkgs.nixlore.dev>
+References: <510623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510619
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510623#pullrequestreview-4122324964
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7730a67fc162c8fa9c298b9a53d39a4353484b32.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
