@@ -1,15 +1,15 @@
 From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [Backport release-25.11] tor-browser: 15.0.8 -> 15.0.9 (#508168)
-Date: Thu, 16 Apr 2026 22:15:21 +0000
-Message-ID: <510723.patch.62f91ddc0cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [Backport release-25.11] mattermost-desktop: 6.1.0 -> 6.1.1 (#508214)
+Date: Thu, 16 Apr 2026 22:15:22 +0000
+Message-ID: <510723.patch.ff42ac8c58e5@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/62f91ddc0cf3c5695b8e4885f199719387dfdeec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/ff42ac8c58e539ea74ee12b55e4618bea0375c4c
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 62f91ddc0cf3c5695b8e4885f199719387dfdeec is a merge and has no patch of its own.]
+[nixlore: commit ff42ac8c58e539ea74ee12b55e4618bea0375c4c is a merge and has no patch of its own.]
