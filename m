@@ -1,27 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
-Date: Thu, 16 Apr 2026 13:35:57 +0000
-Message-ID: <510468.rc3093573143@nixpkgs.nixlore.dev>
-In-Reply-To: <510468.rc3091698313@nixpkgs.nixlore.dev>
-References: <510468@nixpkgs.nixlore.dev> <510468.rc3091698313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less-unstable: init at 712
+Date: Thu, 16 Apr 2026 13:36:39 +0000
+Message-ID: <510218.rc3093577583@nixpkgs.nixlore.dev>
+In-Reply-To: <510218.patch.1da9d90af9a9@nixpkgs.nixlore.dev>
+References: <510218@nixpkgs.nixlore.dev> <510218.patch.1da9d90af9a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3093573143
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510218#discussion_r3093577583
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -420,8 +471,21 @@ def prefetch(self, commit: str) -> str:
+> diff --git a/pkgs/by-name/le/less-unstable/package.nix b/pkgs/by-name/le/less-unstable/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
->      def prefetch_github(self, ref: str) -> str:
-> -        cmd = ["nix-prefetch-url", "--unpack", self.url(f"archive/{ref}.tar.gz")]
-> +        quoted_ref = urllib.parse.quote(ref, safe="")
-> +        safe_name = re.sub(r"[^A-Za-z0-9._+-]", "-", f"{self.repo}-{ref}.tar.gz")
-> +        cmd = [
-> +            "nix-prefetch-url",
-> +            "--unpack",
-> +            "--name",
+> +  version = "696";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gwsw";
+> +    repo = "less";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-//et0thRbNtzlIcZEKx0if33MKIZ+jEjdUHxpaJkTWo=";
+> +  };
 
-I would keep it for a different PR
+Official source is https://www.greenwoodsoftware.com/less/less-696-beta.tar.gz
