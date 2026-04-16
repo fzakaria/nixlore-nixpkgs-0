@@ -1,26 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.huggingface-hub: 1.9.0 -> 1.10.1
-Date: Thu, 16 Apr 2026 22:54:53 +0000
-Message-ID: <508419.rc3096844325@nixpkgs.nixlore.dev>
-In-Reply-To: <508419.patch.214251f348d5@nixpkgs.nixlore.dev>
-References: <508419@nixpkgs.nixlore.dev> <508419.patch.214251f348d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attyx: 0.3.6 -> 0.3.15
+Date: Thu, 16 Apr 2026 22:55:40 +0000
+Message-ID: <508537.c4263975660@nixpkgs.nixlore.dev>
+In-Reply-To: <508537@nixpkgs.nixlore.dev>
+References: <508537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508419#discussion_r3096844325
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508537#issuecomment-4263975660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-> @@ -54,14 +54,14 @@ in
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "unsloth";
-> -  version = "2026.4.1";
-> +  version = "2026.4.5";
->    pyproject = true;
->  
->    # Tags on the GitHub repo don't match
+@sophronesis wants to merge this PR.
 
-Thus the changelog link is broken?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sophronesis is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
