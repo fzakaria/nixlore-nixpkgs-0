@@ -1,32 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Thu, 16 Apr 2026 20:57:27 +0000
-Message-ID: <504934.rc3096324284@nixpkgs.nixlore.dev>
-In-Reply-To: <504934.rc3031456946@nixpkgs.nixlore.dev>
-References: <504934@nixpkgs.nixlore.dev> <504934.rc3031456946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headlamp, headlamp-server, headlamp-frontend: init at 0.41.0
+Date: Thu, 16 Apr 2026 23:35:25 +0000
+Message-ID: <504779.rc3096993061@nixpkgs.nixlore.dev>
+In-Reply-To: <504779.patch.3711f251d961@nixpkgs.nixlore.dev>
+References: <504779@nixpkgs.nixlore.dev> <504779.patch.3711f251d961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3096324284
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504779#discussion_r3096993061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eu/euro-office-documentserver/package.nix b/pkgs/by-name/eu/euro-office-documentserver/package.nix
-> @@ -0,0 +1,237 @@
+> diff --git a/pkgs/by-name/he/headlamp/package.nix b/pkgs/by-name/he/headlamp/package.nix
+> @@ -0,0 +1,224 @@
 > [...]
-> +      cp -r common/documentserver-example/welcome $out/var/www/onlyoffice/documentserver-example
-> +
-> +      mkdir -p $out/var/www/onlyoffice/documentserver
-> +
-> +      # equivalent of usr/bin/documentserver-flush-cache.sh,
-> +      # busts cache also when fonts collection changes
-> +      mkdir $out/var/www/onlyoffice/documentserver/web-apps
-> +      ${lndir}/bin/lndir -silent ${x2t.components.web-apps} $out/var/www/onlyoffice/documentserver/web-apps
+> +      # Production dependencies
+> +      mkdir -p prod_deps
+> +      cp package.json package-lock.json prod_deps/
+> +      cd prod_deps
+> +      npm ci --omit=dev --ignore-scripts
+> +      rm -rf node_modules/.bin
+> +      cd ..
+> +      cp -r prod_deps/node_modules $out/lib/headlamp/app/
 
-It seems that a `.exe` attribute would pay off in terms of UX, without performance cost:
-- https://github.com/NixOS/nixpkgs/pull/510543
-
-The increase in allocation is offset by better collectability. Eval times appear shorter.
-
-I think it'd be nice. Wdyt?
+Can't we build this in the current directory?
