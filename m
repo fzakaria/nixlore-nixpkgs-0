@@ -1,55 +1,21 @@
 From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] igf: init at 1.1.2
-Date: Thu, 16 Apr 2026 00:24:18 +0000
-Message-ID: <504271.c4256544687@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 00:24:36 +0000
+Message-ID: <504271.c4256545509@nixpkgs.nixlore.dev>
 In-Reply-To: <504271@nixpkgs.nixlore.dev>
 References: <504271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504271#issuecomment-4256544687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504271#issuecomment-4256545509
 X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SuperSandro2000 Thanks for the review, and sorry for all the issues in this PR! D:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Ran into a wall enabling `__structuredAttrs = true`. With structured attrs, `npmDeps` doesn't get exported to subprocesses, so `prefetchNpmDeps` panics looking for it via `env::var_os("npmDeps")`. My current fix is a `export npmDeps` at the top of `postPatch`, which runs just before `npmConfigHook` fires, but feels hacky.
 
-Command: `nixpkgs-review pr 504271`
-Commit: [`40eb3c1e665fa7505fd0dd798c6a88b861fa23d0`](https://github.com/NixOS/nixpkgs/commit/40eb3c1e665fa7505fd0dd798c6a88b861fa23d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40eb3c1e665fa7505fd0dd798c6a88b861fa23d0..pull/504271/head))
-Merge: [`865550f16b0c491398655014006e2c21240ea354`](https://github.com/NixOS/nixpkgs/commit/865550f16b0c491398655014006e2c21240ea354)
+I'm not so experienced in this, but with that in mind, I feel like the real fix belongs in `buildNpmPackage`, moving `npmDeps` from `inherit` into `env` would give it `declare -x` and fix this for all npm packages. But I'm not sure if that's a known limitation, if I'm missing something obvious (quite probable), or if the `postPatch` workaround is just the accepted way.
 
-Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/24484047459
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- frida-node-prebuilds
-- igf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- frida-node-prebuilds
-- igf
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- frida-node-prebuilds
-- igf
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- frida-node-prebuilds
-- igf
+Also hit a Darwin issue: the installCheck starts the igf server and polls its HTTP API, which requires loading the frida native `.node` binding. On macOS, Hardened Runtime blocks unsigned native binaries from loading in non-interactive build contexts, so the server never responds. I've restricted `doInstallCheck` to Linux for now, the package itself builds and installs fine on Darwin. Is there a known way to handle this for macOS? Skipping the check for Darwin also feels hacky.
