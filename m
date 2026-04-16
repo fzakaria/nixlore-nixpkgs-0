@@ -1,56 +1,43 @@
-From: "git@71rd.net" <git@71rd.net>
+From: "Evert Provoost" <evert@eprovst.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixos/nftables: replace script with file
-Date: Thu, 16 Apr 2026 08:19:23 +0000
-Message-ID: <510525.patch.5211f48af536@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] multiviewer-for-f1: 2.5.1 -> 2.7.1
+Date: Thu, 16 Apr 2026 08:19:24 +0000
+Message-ID: <510525.patch.f4d2e60c6e68@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/5211f48af5363a51bcf4dfa439a222ccaf137b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/f4d2e60c6e68deff9bd16403114001bd4bfa94ef
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nftables service successfully restarts or reloads if the file
-`/var/lib/nftables/deletions.nft` is on a partition that was mounted as noexec,
-and delete previous rules.
-Instead of writing a deletion script, the service creates a simple
-file where nftables rules are written to that is used as an argument
-for the `nft` command to delete rules upon stop,restart, or reload.
+https://multiviewer.app/changelog#version-2.7.1
 ---
- nixos/modules/services/networking/nftables.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/multiviewer-for-f1/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 7275d25ad5e1..40718c879ccf 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -298,7 +298,6 @@ in
-         let
-           enabledTables = lib.filterAttrs (_: table: table.enable) cfg.tables;
-           deletionsScript = pkgs.writeScript "nftables-deletions" ''
--            #! ${pkgs.nftables}/bin/nft -f
-             ${
-               if cfg.flushRuleset then
-                 "flush ruleset"
-@@ -313,9 +312,9 @@ in
-             ${cfg.extraDeletions}
-           '';
-           deletionsScriptVar = "/var/lib/nftables/deletions.nft";
-+          makeDeletions = "${pkgs.nftables}/bin/nft -f ${deletionsScriptVar}";
-           ensureDeletions = pkgs.writeShellScript "nftables-ensure-deletions" ''
-             touch ${deletionsScriptVar}
--            chmod +x ${deletionsScriptVar}
-           '';
-           saveDeletionsScript = pkgs.writeShellScript "nftables-save-deletions" ''
-             cp ${deletionsScript} ${deletionsScriptVar}
-@@ -380,7 +379,7 @@ in
-             saveDeletionsScript
-           ];
-           ExecStop = [
--            deletionsScriptVar
-+            makeDeletions
-             cleanupDeletionsScript
-           ];
-           StateDirectory = "nftables";
+diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+index 2b193ae0bc27..22ec0cc022a8 100644
+--- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
++++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+@@ -31,15 +31,15 @@
+   writeScript,
+ }:
+ let
+-  id = "354596705";
++  id = "373278730";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "multiviewer-for-f1";
+-  version = "2.5.1";
++  version = "2.7.1";
+ 
+   src = fetchurl {
+-    url = "https://releases.multiviewer.dev/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-9ts5CZD14CzJHiC3YoKWIEKiFpOrcUX1tRUhE4it5Mo=";
++    url = "https://releases.multiviewer.app/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-BKXw8a4fUT+B7KBc6p/Heo+sAtWAG5b/D2iohuNOotY=";
+   };
+ 
+   nativeBuildInputs = [
