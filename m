@@ -1,31 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "nixosTests.rasdaemon: mark as broken"
-Date: Thu, 16 Apr 2026 01:21:20 +0000
-Message-ID: <510461.patch.bb3fb72adea5@nixpkgs.nixlore.dev>
-In-Reply-To: <510461@nixpkgs.nixlore.dev>
-References: <510461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.16.0 -> 2.16.2
+Date: Thu, 16 Apr 2026 01:29:34 +0000
+Message-ID: <510158.c4256747207@nixpkgs.nixlore.dev>
+In-Reply-To: <510158@nixpkgs.nixlore.dev>
+References: <510158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510461/commits/bb3fb72adea545ef02488ac2cfa6870e497f99a7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510158#issuecomment-4256747207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 57d2a63b1106999ce6436db91cc20bac967c1cc0.
----
- nixos/tests/rasdaemon.nix | 1 -
- 1 file changed, 1 deletion(-)
+@carschandler wants to merge this PR.
 
-diff --git a/nixos/tests/rasdaemon.nix b/nixos/tests/rasdaemon.nix
-index a67c34578a6a..b6f6bcbe658b 100644
---- a/nixos/tests/rasdaemon.nix
-+++ b/nixos/tests/rasdaemon.nix
-@@ -3,7 +3,6 @@
-   name = "rasdaemon";
-   meta = {
-     inherit (pkgs.rasdaemon.meta) maintainers;
--    broken = true; # test timed out
-   };
- 
-   nodes.machine =
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: carschandler is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: carschandler is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
