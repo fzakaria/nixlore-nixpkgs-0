@@ -1,46 +1,40 @@
-From: "boldikoller" <boldikoller@users.noreply.github.com>
+From: "Boldi Koller" <boldi.koller@wtss.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbvisualizer: 25.2.6 -> 25.3.3
-Date: Thu, 16 Apr 2026 13:22:41 +0000
-Message-ID: <510588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbvisualizer: 25.2.6 -> 25.3.3
+Date: Thu, 16 Apr 2026 13:22:42 +0000
+Message-ID: <510588.patch.64bafe9a2330@nixpkgs.nixlore.dev>
+In-Reply-To: <510588@nixpkgs.nixlore.dev>
+References: <510588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510588/commits/64bafe9a2330e15b7284578b40fc8f0ce1d17ef3
 X-GitHub-Login: boldikoller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510588
-base-commit: a5480723096917b466386604dcdcc4c2ca600c91
+ pkgs/by-name/db/dbvisualizer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
+index ffcfa1424829..36cf72b5a7a8 100644
+--- a/pkgs/by-name/db/dbvisualizer/package.nix
++++ b/pkgs/by-name/db/dbvisualizer/package.nix
+@@ -13,7 +13,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  version = "25.2.6";
++  version = "25.3.3";
+ 
+   src =
+     let
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     fetchurl {
+       url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
+-      hash = "sha256-yiL0FFkSntwLy/oOkiDQKTvTOUrtbv/9kV+1nLZtMB0=";
++      hash = "sha256-rvS2NczwmT1+/JIfpLI518I0/2AaIJEQAOwmKUK2FQs=";
+     };
+ 
+   strictDeps = true;
