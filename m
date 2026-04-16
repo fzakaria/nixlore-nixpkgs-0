@@ -1,32 +1,49 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.celery: skip failing test
-Date: Thu, 16 Apr 2026 22:32:22 +0000
-Message-ID: <510728.patch.1264073efd44@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.altcha: 1.0.0 -> 2.0.0
+Date: Thu, 16 Apr 2026 22:32:23 +0000
+Message-ID: <510728.patch.97279180b819@nixpkgs.nixlore.dev>
 In-Reply-To: <510728@nixpkgs.nixlore.dev>
 References: <510728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728/commits/1264073efd44d22faa6c347fe0fdae897d68c28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728/commits/97279180b81902169c18a9e4ac31e227fd5ac61b
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/celery/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/altcha/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index bb9aae785f0e..c6f6f4e7ff0e 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -194,6 +194,9 @@ buildPythonPackage (finalAttrs: {
-     "test_regression_worker_startup_info"
-     "test_check_privileges"
+diff --git a/pkgs/development/python-modules/altcha/default.nix b/pkgs/development/python-modules/altcha/default.nix
+index e8f05bd7c524..bb8b45651ccb 100644
+--- a/pkgs/development/python-modules/altcha/default.nix
++++ b/pkgs/development/python-modules/altcha/default.nix
+@@ -6,16 +6,16 @@
+   pytestCheckHook,
+ }:
  
-+    # FileNotFoundError: [Errno 2] No such file or directory: 'test.db'
-+    "test_forget"
-+
-     # Flaky: Unclosed temporary file handle under heavy load (as in nixpkgs-review)
-     "test_check_privileges_without_c_force_root_and_no_group_entry"
-   ]
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "altcha";
+-  version = "1.0.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "altcha-org";
+     repo = "altcha-lib-py";
+-    tag = "v${version}";
+-    hash = "sha256-N30luHhGFkd+XvVKhVnR6degEf0Nm/K/GEaqoEEuZMU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k5vy6lalC3idiquXbDCwF+mObzja/QC3PRBGQJMZ6fA=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ erictapen ];
+   };
+-}
++})
