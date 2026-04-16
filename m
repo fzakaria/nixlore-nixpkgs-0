@@ -1,44 +1,39 @@
-From: "Tim Miller" <86238857+verifiedtm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] just: 1.46.0 -> 1.47.1
-Date: Thu, 16 Apr 2026 08:19:07 +0000
-Message-ID: <510525.patch.601435d0a2b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] piday25: 0-unstable-2025-03-13 -> 0-unstable-2026-03-18
+Date: Thu, 16 Apr 2026 08:19:08 +0000
+Message-ID: <510525.patch.9589514ed8d0@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/601435d0a2b4224af20341e599dee040ca48896b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/9589514ed8d0d8af70da108191cb01bc9851da8a
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/just/package.nix | 6 +++---
+ pkgs/by-name/pi/piday25/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 9be4d7dfc50a..f34216b76d66 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -17,7 +17,7 @@
-   withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
- }:
- let
--  version = "1.46.0";
-+  version = "1.47.1";
- in
+diff --git a/pkgs/by-name/pi/piday25/package.nix b/pkgs/by-name/pi/piday25/package.nix
+index 38142f4bd7bb..4c10f40f9a2e 100644
+--- a/pkgs/by-name/pi/piday25/package.nix
++++ b/pkgs/by-name/pi/piday25/package.nix
+@@ -7,13 +7,13 @@
+ 
  rustPlatform.buildRustPackage {
-   inherit version;
-@@ -34,10 +34,10 @@ rustPlatform.buildRustPackage {
-     owner = "casey";
-     repo = "just";
-     tag = version;
--    hash = "sha256-NE54LKS2bYBfQL+yLJPaG4iF7EiJfDqBfnsrlPo1+OE=";
-+    hash = "sha256-HGrUiPe4vVYNISovTb9PZt8s6xCUg+OWkrp8dPm9tWg=";
+   pname = "piday25";
+-  version = "0-unstable-2025-03-13";
++  version = "0-unstable-2026-03-18";
+ 
+   src = fetchFromGitHub {
+     owner = "elkasztano";
+     repo = "piday25";
+-    rev = "68b417a3016c58a2948cb3b39c9bde985d82bdb8";
+-    hash = "sha256-58ZBRmB990Tp+/nkuRZA+8cjCRFUBzdzu93Sk5uvKOE=";
++    rev = "3fdeb37e33572c0924fc8f23a62824df8f6a9496";
++    hash = "sha256-iNc6NUEekk793j3Ob02H9NB4SH1anYsWzixr8OiglOE=";
    };
  
--  cargoHash = "sha256-yyaJAWp6luizA/aQuUGhdxRX2Ofri4CeLIO3/ndSCzc=";
-+  cargoHash = "sha256-ZRcYVvodaQmQtBGnkTIOI3PXC6YQ1kqycm6Xh/MwIqA=";
- 
-   nativeBuildInputs =
-     lib.optionals (installShellCompletions || installManPages) [ installShellFiles ]
+   cargoHash = "sha256-3uztB5/VevFyEz3S+VlAUPgDrNDJcwaTnHuXXYAX+MY=";
