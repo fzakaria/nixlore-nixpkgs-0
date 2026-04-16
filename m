@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitmproxy: 12.2.1 -> 12.2.2
-Date: Thu, 16 Apr 2026 12:39:53 +0000
-Message-ID: <510580.patch.bb7936cd656c@nixpkgs.nixlore.dev>
-In-Reply-To: <510580@nixpkgs.nixlore.dev>
-References: <510580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-25.11] python3Packages.pyopenssl: backport 26.0 security fixes
+Date: Thu, 16 Apr 2026 12:40:21 +0000
+Message-ID: <510573.merged.1776343221@nixpkgs.nixlore.dev>
+In-Reply-To: <510573@nixpkgs.nixlore.dev>
+References: <510573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510580/commits/bb7936cd656c92a64e40cde52f26f84a1b71eb78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510573
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitmproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 04289631d194..1a7c81c87388 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -40,14 +40,14 @@
- 
- buildPythonPackage rec {
-   pname = "mitmproxy";
--  version = "12.2.1";
-+  version = "12.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
-     tag = "v${version}";
--    hash = "sha256-z3JJOql4JacXSeo6dRbKOaL+kLlSnpKQkeXzZdzLQJo=";
-+    hash = "sha256-WhWXybzBuI7hB54TuqxOmOoHUUIqf0uiC8+KDbvbqgA=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into staging-25.11 as 785f55f330439ec9cc10bd49995abb35228d838a.
