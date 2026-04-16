@@ -1,22 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus-exporters: add socketOpts and use for node-exporter & postfix-exporter
-Date: Thu, 16 Apr 2026 19:18:45 +0000
-Message-ID: <510391.rc3095769871@nixpkgs.nixlore.dev>
-In-Reply-To: <510391.patch.2737d7833673@nixpkgs.nixlore.dev>
-References: <510391@nixpkgs.nixlore.dev> <510391.patch.2737d7833673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
+Date: Thu, 16 Apr 2026 19:19:13 +0000
+Message-ID: <510385.rc3095772237@nixpkgs.nixlore.dev>
+In-Reply-To: <510385.patch.f1bcb6173122@nixpkgs.nixlore.dev>
+References: <510385@nixpkgs.nixlore.dev> <510385.patch.f1bcb6173122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510391#discussion_r3095769871
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#discussion_r3095772237
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-> @@ -36,10 +36,15 @@ let
->    #   - extraOpts   (types.attrs): extra configuration options to
->    #                                configure the exporter with, which
->    #                                are appended to the default options
-> +  #   - socketOpts  (types.attrs): optional config that is merged with
+> diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+> @@ -235,12 +167,14 @@ def generate_driver_symbols() -> None:
+> [...]
+> -        tests="",
+> +        config=DriverConfiguration(
+> +            vms=dict(),
+> +            containers=dict(),
+> +            vlans=[],
+> +            global_timeout=0,
+> +            enable_ssh_backdoor=False,
+> +            test_script=Path("testScriptWithTypes"),
 
-exporters.md needs updating.
+The name of this file is an implementation detail of driver.nix that we are leaking into the python implementation. A cleaner solution would be to explicitly pass this file as CLI argument.
