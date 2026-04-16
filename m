@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.atd:_4.0.0_=E2=86=92_4.1.0?=
-Date: Thu, 16 Apr 2026 08:20:25 +0000
-Message-ID: <510483.c4258460492@nixpkgs.nixlore.dev>
-In-Reply-To: <510483@nixpkgs.nixlore.dev>
-References: <510483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rasdaemon: add patch for ras-mc-ctl
+Date: Thu, 16 Apr 2026 08:21:54 +0000
+Message-ID: <510461.merged.1776327714@nixpkgs.nixlore.dev>
+In-Reply-To: <510461@nixpkgs.nixlore.dev>
+References: <510461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510483#issuecomment-4258460492
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510461
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/453
+Merged into master as 23317971cb988bd5aabb9d30c0dca16b28ddf1e9.
