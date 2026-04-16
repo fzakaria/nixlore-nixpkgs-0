@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Thu, 16 Apr 2026 17:13:21 +0000
-Message-ID: <504934.rc3095031531@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 20:57:27 +0000
+Message-ID: <504934.rc3096324284@nixpkgs.nixlore.dev>
 In-Reply-To: <504934.rc3031456946@nixpkgs.nixlore.dev>
 References: <504934@nixpkgs.nixlore.dev> <504934.rc3031456946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3095031531
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3096324284
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir $out/var/www/onlyoffice/documentserver/web-apps
 > +      ${lndir}/bin/lndir -silent ${x2t.components.web-apps} $out/var/www/onlyoffice/documentserver/web-apps
 
-> Doesn't that conflict with the advice to move from runCommand to mkDerivation and put the dependencies in nativeBuildInputs? Since people do that we can't expect overlays that change the main program to work anyway, right?
+It seems that a `.exe` attribute would pay off in terms of UX, without performance cost:
+- https://github.com/NixOS/nixpkgs/pull/510543
 
-That's a fair point I hadn't thought about. I'll have to think on that.
+The increase in allocation is offset by better collectability. Eval times appear shorter.
 
-> https://nixos.org/manual/nixpkgs/unstable/ also still uses the {pkg}/bin/pkg pattern in a bunch of places and doesn't document a clear preference.
-
-Instances of that pattern should 100% be replaced with `lib.getExe` or `lib.getExe'`.
+I think it'd be nice. Wdyt?
