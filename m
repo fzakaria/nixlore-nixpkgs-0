@@ -1,15 +1,27 @@
-From: "lajp" <lajp@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voikko-fi: 2.5 -> 2.6
-Date: Thu, 16 Apr 2026 17:52:57 +0000
-Message-ID: <509552.c4262272308@nixpkgs.nixlore.dev>
-In-Reply-To: <509552@nixpkgs.nixlore.dev>
-References: <509552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
+Date: Thu, 16 Apr 2026 18:11:52 +0000
+Message-ID: <509346.rc3095383930@nixpkgs.nixlore.dev>
+In-Reply-To: <509346.patch.5c55071c5b8e@nixpkgs.nixlore.dev>
+References: <509346@nixpkgs.nixlore.dev> <509346.patch.5c55071c5b8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509552#issuecomment-4262272308
-X-GitHub-Login: lajp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#discussion_r3095383930
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/web-apps/linkding.nix b/nixos/modules/services/web-apps/linkding.nix
+> @@ -0,0 +1,404 @@
+> [...]
+> +          Type = "oneshot";
+> +          RemainAfterExit = true;
+> +        };
+> +
+> +        script = ''
+> +          ${loadSecrets}
+> +
+> +          ${optionalString (usePostgres && cfg.database.createLocally) ''
+
+Also, if this service is not called until after `postgres.target`, as written above, this whole timeout routine isn't necessary and can be deleted.
