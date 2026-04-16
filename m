@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] linuxPackages.akvcam: 1.3.0 -> 1.4.0
-Date: Thu, 16 Apr 2026 10:30:26 +0000
-Message-ID: <510553.patch.2b8d5e211abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ungit: 1.5.28 -> 1.5.30
+Date: Thu, 16 Apr 2026 10:30:27 +0000
+Message-ID: <510553.patch.6e1cdefe66e5@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/2b8d5e211abbd60374029a5022d735b5a1b44047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/6e1cdefe66e52f06e51a625a9f2fcecc7b55acb3
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/akvcam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/un/ungit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/akvcam/default.nix b/pkgs/os-specific/linux/akvcam/default.nix
-index 04a9e8bf82d3..ebe9a880f0ca 100644
---- a/pkgs/os-specific/linux/akvcam/default.nix
-+++ b/pkgs/os-specific/linux/akvcam/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/un/ungit/package.nix b/pkgs/by-name/un/ungit/package.nix
+index c5eedfb02c73..cdfb62c6f878 100644
+--- a/pkgs/by-name/un/ungit/package.nix
++++ b/pkgs/by-name/un/ungit/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "akvcam";
--  version = "1.3.0";
-+  version = "1.4.0";
+ buildNpmPackage rec {
+   pname = "ungit";
+-  version = "1.5.28";
++  version = "1.5.30";
  
    src = fetchFromGitHub {
-     owner = "webcamoid";
-     repo = "akvcam";
-     rev = version;
--    sha256 = "sha256-3fs+Kfafry77SQvsAidM29g9CcfjWirteS/VdNSWVCE=";
-+    sha256 = "sha256-hjWmjMOxq1wX9/7RB+pUSPq/CxBzNOwV7VsYfbdrww4=";
+     owner = "FredrikNoren";
+     repo = "ungit";
+     rev = "v${version}";
+-    hash = "sha256-zLc+qzbbaQs6Y3NJFHupxyZ0QfuM/VW97dFESR+5dVQ=";
++    hash = "sha256-P1B+MuiqJ621My1teYMDUD7hID2BsHchb24DIsXB9gU=";
    };
-   sourceRoot = "${src.name}/src";
  
+-  npmDepsHash = "sha256-pYOBdCb6G24JBGWOhd4fyVEEUn19D9t/GxjjIi/2ya0=";
++  npmDepsHash = "sha256-cybFoGLZYmcVg1nQ4s8CqhVDpA4zR74B+qwM0fpuIsI=";
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = true;
