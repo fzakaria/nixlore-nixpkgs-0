@@ -1,47 +1,34 @@
-From: "phyrophone" <phyrophone@users.noreply.github.com>
+From: "phyrophone" <255566614+phyrophone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tux-manager: init at 1.0.8
-Date: Thu, 16 Apr 2026 14:42:41 +0000
-Message-ID: <510611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add phyrophone
+Date: Thu, 16 Apr 2026 14:42:42 +0000
+Message-ID: <510611.patch.698a7ff24831@nixpkgs.nixlore.dev>
+In-Reply-To: <510611@nixpkgs.nixlore.dev>
+References: <510611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510611/commits/698a7ff2483127f81e22cd39a3b8780fb75dadbc
 X-GitHub-Login: phyrophone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Tux Manager](https://github.com/benapetr/TuxManager), a system monitor for Linux inspired by windows task manager and built with qt6.
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510611
-base-commit: c6b3ee8ad2d02ed73c0f79367b6cf4fbaabf1502
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 14ad20ca1d17..6ec149d639bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22851,6 +22851,11 @@
+     githubId = 627831;
+     name = "Hoang Xuan Phu";
+   };
++  phyrophone = {
++    name = "phyrophone";
++    github = "phyrophone";
++    githubId = 255566614;
++  };
+   picnoir = {
+     email = "felix@alternativebit.fr";
+     matrix = "@picnoir:alternativebit.fr";
