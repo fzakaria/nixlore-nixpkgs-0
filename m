@@ -1,15 +1,17 @@
-From: "Himura2la" <Himura2la@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: update package hash
-Date: Thu, 16 Apr 2026 14:27:31 +0000
-Message-ID: <504102.c4260848150@nixpkgs.nixlore.dev>
-In-Reply-To: <504102@nixpkgs.nixlore.dev>
-References: <504102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Thu, 16 Apr 2026 15:42:52 +0000
+Message-ID: <504200.c4261392198@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504102#issuecomment-4260848150
-X-GitHub-Login: Himura2la
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-4261392198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ow, it's version 3.17.3 already.... I guess we'd better update the package instead of fixing hash
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6752
