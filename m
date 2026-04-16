@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2026-02-06 -> 4.0.0-unstable-2026-05-08
-Date: Wed, 08 Apr 2026 23:55:27 +0000
-Message-ID: <494107.c4210487982@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 17:17:30 +0000
+Message-ID: <494107.c4262042843@nixpkgs.nixlore.dev>
 In-Reply-To: <494107@nixpkgs.nixlore.dev>
 References: <494107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494107#issuecomment-4210487982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494107#issuecomment-4262042843
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,7 +31,7 @@ meta.homepage for material-symbols is: https://fonts.google.com/icons
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.0.0-unstable-2026-04-03 in filename of file in /nix/store/1qkid33sh4rn2j5fi5qcss3c2qzj3vsc-material-symbols-4.0.0-unstable-2026-04-03
+- found 4.0.0-unstable-2026-04-10 in filename of file in /nix/store/c32lylawsxkzvfrd9bcphcyagspbwvbf-material-symbols-4.0.0-unstable-2026-04-10
 
 ---
 
@@ -50,7 +50,7 @@ material-symbols
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/1qkid33sh4rn2j5fi5qcss3c2qzj3vsc-material-symbols-4.0.0-unstable-2026-04-03 \
+nix-store -r /nix/store/c32lylawsxkzvfrd9bcphcyagspbwvbf-material-symbols-4.0.0-unstable-2026-04-10 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -62,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A material-symbols https://github.com/r-ryantm/nixpkgs/archive/2113c6216b88a03ff22ee55ba62b1d1375edef3b.tar.gz
+nix-build -A material-symbols https://github.com/r-ryantm/nixpkgs/archive/c1ff5656b5be8d0c874fdae7a715461e26c11c54.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2113c6216b88a03ff22ee55ba62b1d1375edef3b#material-symbols
+nix build github:r-ryantm/nixpkgs/c1ff5656b5be8d0c874fdae7a715461e26c11c54#material-symbols
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/1qkid33sh4rn2j5fi5qcss3c2qzj3vsc-material-symbols-4.0.0-unstable-2026-04-03
-ls -la /nix/store/1qkid33sh4rn2j5fi5qcss3c2qzj3vsc-material-symbols-4.0.0-unstable-2026-04-03/bin
+ls -la /nix/store/c32lylawsxkzvfrd9bcphcyagspbwvbf-material-symbols-4.0.0-unstable-2026-04-10
+ls -la /nix/store/c32lylawsxkzvfrd9bcphcyagspbwvbf-material-symbols-4.0.0-unstable-2026-04-10/bin
 ```
 ---
 
@@ -89,7 +89,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `2113c6216b88a03ff22ee55ba62b1d1375edef3b`
+Commit: `c1ff5656b5be8d0c874fdae7a715461e26c11c54`
 
 ---
 ### `x86_64-linux`
