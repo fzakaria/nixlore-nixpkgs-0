@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.11] linuxPackages.bcachefs: allow kernel 7.0; bcachefs-tools: 1.36.1 -> 1.37.4
-Date: Thu, 16 Apr 2026 07:55:04 +0000
-Message-ID: <510522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linuxPackages.bcachefs: allow kernel 7.0
+Date: Thu, 16 Apr 2026 07:55:05 +0000
+Message-ID: <510522.patch.7e0917c9c311@nixpkgs.nixlore.dev>
+In-Reply-To: <510522@nixpkgs.nixlore.dev>
+References: <510522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522/commits/7e0917c9c3113dd869cc413042fe4795f6db4cff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #509603.
+It is supported starting from 1.37.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fd1f7efde060b9805af9b90ec40d6e0087f6f46f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510522
-base-commit: 957bcfd744ef518fbe53a03fc4f246576b64e548
+ pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+index 6889353cec9c..ad9e4a9c5483 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+@@ -44,6 +44,6 @@ stdenv.mkDerivation {
+       platforms
+       ;
+ 
+-    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.20");
++    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.1");
+   };
+ }
