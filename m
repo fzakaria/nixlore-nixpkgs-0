@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.45.2 -> 0.45.3
-Date: Thu, 16 Apr 2026 20:25:00 +0000
-Message-ID: <510531.merged.1776371100@nixpkgs.nixlore.dev>
-In-Reply-To: <510531@nixpkgs.nixlore.dev>
-References: <510531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Thu, 16 Apr 2026 20:26:22 +0000
+Message-ID: <510468.rc3096170399@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.rc3095950788@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.rc3095950788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510531
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3096170399
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f0e59fc07e15f9ed092fae866673aea8acc1f6.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+
+Try a graph (X is amount of plugins Y is amount of days between commit and release), maybe it will help
