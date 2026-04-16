@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.google-cloud-language: 2.19.0 -> 2.20.0
-Date: Thu, 16 Apr 2026 10:29:30 +0000
-Message-ID: <510553.patch.d73690e8db0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] arxiv-latex-cleaner: 1.0.8 -> 1.0.11
+Date: Thu, 16 Apr 2026 10:29:31 +0000
+Message-ID: <510553.patch.682004c3900f@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/d73690e8db0f53533704572e2c0f4fd1bfee2eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/682004c3900f79f32f346054b05bcb7e5ef97df0
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
+ pkgs/by-name/ar/arxiv-latex-cleaner/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index 3639bb831ee0..6a34f80611a6 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.19.0";
-+  version = "2.20.0";
+diff --git a/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix b/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
+index e0118a35190f..58455588ff16 100644
+--- a/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
++++ b/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
+@@ -6,14 +6,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "arxiv-latex-cleaner";
+-  version = "1.0.8";
++  version = "1.0.11";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "google_cloud_language";
-     inherit version;
--    hash = "sha256-O4j26r0cJBOhxskYy+QKIqXRRAGTAwlxfbtwmzU8bGQ=";
-+    hash = "sha256-MoROVi9/Fen4E2GGkTyBhRPh9Aw71oXd1Ew7WyhV3JM=";
+   src = fetchFromGitHub {
+     owner = "google-research";
+     repo = "arxiv-latex-cleaner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CQb1u1j+/px+vNqA3iXZ2oe6/0ZWeMjWrUQL9elRDEI=";
++    hash = "sha256-Q3vNGF9uOForLawJtp424Tv3MaVfUSqk4orv9gojm3M=";
    };
  
-   build-system = [ setuptools ];
+   build-system = with python3Packages; [
