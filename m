@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twentemilieu: 2.2.1 -> 3.0.0
-Date: Thu, 16 Apr 2026 20:32:43 +0000
-Message-ID: <510647.merged.1776371563@nixpkgs.nixlore.dev>
-In-Reply-To: <510647@nixpkgs.nixlore.dev>
-References: <510647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lichess-bot: 2026.4.3.1 -> 2026.4.15.1
+Date: Thu, 16 Apr 2026 20:33:25 +0000
+Message-ID: <510666.merged.1776371605@nixpkgs.nixlore.dev>
+In-Reply-To: <510666@nixpkgs.nixlore.dev>
+References: <510666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510666
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42dc69acc0905959c4539b2d58e567a736a7d694.
+Merged into master as 9af72d116572fbe87a6691e33ad4c9336ac8d434.
