@@ -1,19 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 149.0-1 -> 149.0.2-2
-Date: Thu, 16 Apr 2026 22:10:38 +0000
-Message-ID: <510720.r4124730505@nixpkgs.nixlore.dev>
-In-Reply-To: <510720@nixpkgs.nixlore.dev>
-References: <510720@nixpkgs.nixlore.dev>
+Subject: Odd Homepage for `miracle-wm`
+Date: Thu, 16 Apr 2026 22:11:56 +0000
+Message-ID: <510721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510720#pullrequestreview-4124730505
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510721
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@OPNA2608: https://github.com/NixOS/nixpkgs/blob/4bd9165a9165d7b5e33ae57f3eecbcb28fb231c9/pkgs/by-name/mi/miracle-wm/package.nix#L139
 
-Built on {x86_64,aarch64}-linux, tested briefly on x64.
+Why is the homepage set to a fork?
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510721
