@@ -1,33 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linuxPackages.bcachefs: allow kernel 7.0
-Date: Thu, 16 Apr 2026 07:55:05 +0000
-Message-ID: <510522.patch.7e0917c9c311@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bcachefs-tools: don't assume `modprobe` is in the PATH
+Date: Thu, 16 Apr 2026 07:55:06 +0000
+Message-ID: <510522.patch.ffb69b495321@nixpkgs.nixlore.dev>
 In-Reply-To: <510522@nixpkgs.nixlore.dev>
 References: <510522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522/commits/7e0917c9c3113dd869cc413042fe4795f6db4cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522/commits/ffb69b4953218ddcef3b9ddcf7d33b62218a1853
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is supported starting from 1.37.
+This was kind of non-obvious to figure out. See
+https://github.com/koverstreet/bcachefs-tools/issues/521 upstream for
+more information.
 
-(cherry picked from commit fd1f7efde060b9805af9b90ec40d6e0087f6f46f)
+I don't know if there are downsides to making this package depend on
+`kmod`.
+
+(cherry picked from commit 0f6baead66be396579d84de743825a3f07e512d0)
 ---
- pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-index 6889353cec9c..ad9e4a9c5483 100644
---- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation {
-       platforms
-       ;
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 1ce6bd467a7a..d39098774fb0 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -6,6 +6,7 @@
+   libuuid,
+   libsodium,
+   keyutils,
++  kmod,
+   liburcu,
+   zlib,
+   libaio,
+@@ -45,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
++
++    substituteInPlace src/commands/mount.rs \
++      --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
+   '';
  
--    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.20");
-+    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.1");
-   };
- }
+   nativeBuildInputs = [
