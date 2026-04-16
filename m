@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: remove eval-time warning
-Date: Thu, 16 Apr 2026 13:52:46 +0000
-Message-ID: <510375.rc3093689178@nixpkgs.nixlore.dev>
-In-Reply-To: <510375.patch.16e18a419415@nixpkgs.nixlore.dev>
-References: <510375@nixpkgs.nixlore.dev> <510375.patch.16e18a419415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.28.2 -> 0.28.4
+Date: Thu, 16 Apr 2026 13:53:04 +0000
+Message-ID: <510401.r4121411864@nixpkgs.nixlore.dev>
+In-Reply-To: <510401@nixpkgs.nixlore.dev>
+References: <510401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510375#discussion_r3093689178
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510401#pullrequestreview-4121411864
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+Approved.
 
-...but what about the `meta.problems` approach
+Reviewed-by: johanot <johanot@users.noreply.github.com>
