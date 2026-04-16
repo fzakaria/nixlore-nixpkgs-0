@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Weblate: Improper access control for pending tasks in API
-Date: Thu, 16 Apr 2026 07:48:50 +0000
-Message-ID: <510512@nixpkgs.nixlore.dev>
+Subject: Weblate: Privilege escalation in the user API endpoint
+Date: Thu, 16 Apr 2026 07:48:52 +0000
+Message-ID: <510513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510513
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33212](https://nvd.nist.gov/vuln/detail/CVE-2026-33212)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1130)
+- [CVE-2026-34393](https://nvd.nist.gov/vuln/detail/CVE-2026-34393)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1131)
 - affected package maintainers: cc @erictapen
 
 ## Description
 
-Weblate is a web based localization tool. In versions prior to 5.17, the tasks API didn't verify user access for pending tasks. This could expose logs of in-progress operations to users who don't have access to given scope. The attacker needs to brute-force the random UUID of the task, so exploiting this is unlikely with the default API rate limits. This issue has been fixed in version 5.17.
+Weblate is a web based localization tool. In versions prior to 5.17, the user patching API endpoint didn't properly limit the scope of edits. This issue has been fixed in version 5.17.
 
 ## References
 
-- [https://github.com/WeblateOrg/weblate/security/advisories/GHSA-vj45-x3pj-f4w4](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-vj45-x3pj-f4w4) (`x_refsource_CONFIRM`)
-- [https://github.com/WeblateOrg/weblate/commit/4e06b12cd05d087db68384e09d5f70fe883f2b70](https://github.com/WeblateOrg/weblate/commit/4e06b12cd05d087db68384e09d5f70fe883f2b70) (`x_refsource_MISC`)
+- [https://github.com/WeblateOrg/weblate/security/advisories/GHSA-3382-gw9x-477v](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-3382-gw9x-477v) (`x_refsource_CONFIRM`)
+- [https://github.com/WeblateOrg/weblate/pull/18687](https://github.com/WeblateOrg/weblate/pull/18687) (`x_refsource_MISC`)
 
-**3.1 LOW** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N
+**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
 - `weblate` (5.15.1@nixos-25.11, 5.16.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/510512
+GitHub: https://github.com/NixOS/nixpkgs/issues/510513
