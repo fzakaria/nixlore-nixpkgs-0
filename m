@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.15.0 -> 0.15.1
-Date: Thu, 16 Apr 2026 18:43:32 +0000
-Message-ID: <510630.c4262576574@nixpkgs.nixlore.dev>
-In-Reply-To: <510630@nixpkgs.nixlore.dev>
-References: <510630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phonopaper-cli: init at 0.1.0
+Date: Thu, 16 Apr 2026 18:45:05 +0000
+Message-ID: <510595.c4262587755@nixpkgs.nixlore.dev>
+In-Reply-To: <510595@nixpkgs.nixlore.dev>
+References: <510595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510630#issuecomment-4262576574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510595#issuecomment-4262587755
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli wants to merge this PR.
+> I wanted to make it easier for people to use it in NixOS
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hakan-demirli is a maintainer of all touched packages.
+it's still doable if you nixify your repo by including `default.nix` or `flake.nix`, either of which calls `callPackage` on a local copy of this recipe, like:
+```nix
+# default.nix
+{
+  pkgs ? import <nixpkgs> {}
+}:
+pkgs.callPackage ./package.nix {}
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+# package.nix
+## the package.nix you submitted here, but with `src = ./.;`
+```
+(a flake would be a bit more convenient to quickly interact with from terminal, like `nix build github:evenfurther/phonopaper-rs`, but you can always do both)
