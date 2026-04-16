@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_tfe: 0.76.1 -> 0.76.2
-Date: Thu, 16 Apr 2026 20:22:16 +0000
-Message-ID: <510679.r4124181381@nixpkgs.nixlore.dev>
-In-Reply-To: <510679@nixpkgs.nixlore.dev>
-References: <510679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vecx: 0-unstable-2026-01-12 -> 0-unstable-2026-04-11
+Date: Thu, 16 Apr 2026 20:22:45 +0000
+Message-ID: <510601.merged.1776370965@nixpkgs.nixlore.dev>
+In-Reply-To: <510601@nixpkgs.nixlore.dev>
+References: <510601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510679#pullrequestreview-4124181381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510601
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 57728721f08970f2a875cc9e99720a3169d952c5.
