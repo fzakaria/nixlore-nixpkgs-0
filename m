@@ -1,39 +1,42 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] triton-llvm: skip failing MachO test on aarch64-linux
-Date: Thu, 16 Apr 2026 08:19:12 +0000
-Message-ID: <510525.patch.292838dfde19@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] vacuum-tube: 1.6.0 -> 1.6.1
+Date: Thu, 16 Apr 2026 08:19:13 +0000
+Message-ID: <510525.patch.f9a42204f2f5@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/292838dfde190da72f616a40a684242a3393b68f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/f9a42204f2f55422ac38864bfb89a3f5aad7135f
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-install-name-tool-change.test fails on aarch64-linux — the second
-llvm-install-name-tool invocation errors with "is not a Mach-O file"
-even on a fresh copy of the yaml2obj output. No upstream issue found
-and the root cause isn't clear, so remove the test to unblock the build.
 ---
- pkgs/by-name/tr/triton-llvm/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
-index b8072db53644..a8e8f0d96259 100644
---- a/pkgs/by-name/tr/triton-llvm/package.nix
-+++ b/pkgs/by-name/tr/triton-llvm/package.nix
-@@ -199,6 +199,12 @@ stdenv.mkDerivation (finalAttrs: {
-     # Not sure why this fails
-     + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-       rm llvm/test/tools/llvm-exegesis/AArch64/latency-by-opcode-name.s
-+    ''
-+    # The second llvm-install-name-tool invocation fails with
-+    # "is not a Mach-O file" on aarch64-linux, even on a fresh copy of
-+    # the original yaml2obj output. Root cause unknown.
-+    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+      rm llvm/test/tools/llvm-objcopy/MachO/install-name-tool-change.test
-     '';
+diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
+index cb078263c739..8e996458adf5 100644
+--- a/pkgs/by-name/va/vacuum-tube/package.nix
++++ b/pkgs/by-name/va/vacuum-tube/package.nix
+@@ -10,16 +10,16 @@
  
-   postInstall = ''
+ buildNpmPackage rec {
+   pname = "vacuum-tube";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "shy1132";
+     repo = "VacuumTube";
+     tag = "v${version}";
+-    hash = "sha256-BnFI517pXKsHQ8AJMRzAlXBTLMLhjyEasIhZdSHtyC0=";
++    hash = "sha256-DbcJJ9FL9LPCQrg6lGa5N9KC8stXLdaMI+2hKAiZFxQ=";
+   };
+ 
+-  npmDepsHash = "sha256-R7DISsTJv/DDi8uJTWF+6/P8K86BguxtZNsaL2qCxhY=";
++  npmDepsHash = "sha256-/TAGGiNuT7YC29U9n6M+zD51kecbAPXzzEJU5ey1hXs=";
+   makeCacheWritable = true;
+ 
+   env = {
