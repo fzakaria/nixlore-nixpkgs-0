@@ -1,37 +1,42 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] wayneko: fix build with GCC 14
-Date: Thu, 16 Apr 2026 08:20:02 +0000
-Message-ID: <510525.patch.a4bde8208db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] vivaldi: 7.8.3925.76 -> 7.9.3970.39
+Date: Thu, 16 Apr 2026 08:20:03 +0000
+Message-ID: <510525.patch.6c7b666df0d3@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/a4bde8208db735c58029416b3ccdcf1737ce68b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/6c7b666df0d3200e2c9d7a3949f9a124646d018c
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 14 treats -Wincompatible-pointer-types as an error.
-The upstream noop() stub has an unspecified parameter list,
-which mismatches the Wayland listener callback signatures.
-Upstream is inactive, so suppress the error for now.
-
-Resolves #501211
 ---
- pkgs/by-name/wa/wayneko/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wayneko/package.nix b/pkgs/by-name/wa/wayneko/package.nix
-index 07adf3e83a58..733438d2a442 100644
---- a/pkgs/by-name/wa/wayneko/package.nix
-+++ b/pkgs/by-name/wa/wayneko/package.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation {
-     hash = "sha256-2cbEcDK6WZPe4HvY1pxmZVyDAj617VP1l0Gn7uSlNaE=";
-   };
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index f3e2f8732125..dfc685d7d860 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -66,7 +66,7 @@
  
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   postPatch = ''
-     substituteInPlace Makefile \
-       --replace-fail -Werror ""
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.8.3925.76";
++  version = "7.9.3970.39";
+ 
+   suffix =
+     {
+@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-gXbJyWY6demWPkOS+LIY87K4gbO2uOVM5JvPpW4YnSc=";
+-        x86_64-linux = "sha256-BIlOykKzEbCoNryziVGppcoreTGt9xgkOmJbVd5zwAM=";
++        aarch64-linux = "sha256-x//9mZt9xCLKUgQIgHYMq73HpN37U5tW1loGDoLTX6U=";
++        x86_64-linux = "sha256-r6NlGT2L5gr3rIbiPvPdTMa6q8v3HaDwLHKjbxSZMWY=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
