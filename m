@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Thu, 16 Apr 2026 12:22:01 +0000
-Message-ID: <507424.r4120803624@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.equals: hardcode function attr names
+Date: Thu, 16 Apr 2026 12:55:52 +0000
+Message-ID: <507394.rc3093319161@nixpkgs.nixlore.dev>
+In-Reply-To: <507394.rc3045325510@nixpkgs.nixlore.dev>
+References: <507394@nixpkgs.nixlore.dev> <507394.rc3045325510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#pullrequestreview-4120803624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507394#discussion_r3093319161
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+> @@ -254,6 +254,27 @@ lib.runTests (
+> [...]
+> +        actual = lib.filter (n: builtins.isFunction sys.${n}) (builtins.attrNames sys);
+> +        expected = lib.sort lib.lessThan [
+> +          "canExecute"
+> +          "emulator"
+> +          "emulatorAvailable"
+> +          "isCompatible"
+> +          "staticEmulatorAvailable"
+> +        ];
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+True. Should I hoist `functionNames` and make it public so it can be accessed here?
