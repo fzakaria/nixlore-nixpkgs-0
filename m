@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_noctalia-shell_4.7.5_=E2=86=92_4.7.6?=
-Date: Thu, 16 Apr 2026 19:50:18 +0000
-Message-ID: <510222.closed.1776369018@nixpkgs.nixlore.dev>
-In-Reply-To: <510222@nixpkgs.nixlore.dev>
-References: <510222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Thu, 16 Apr 2026 19:50:36 +0000
+Message-ID: <510468.rc3095950788@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.patch.9615c1e0b6ca@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.patch.9615c1e0b6ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510222
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3095950788
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+
+> I want everything switched to releases that support it, but some plugins stopped cutting releases and have large gaps from last release to what is currently available to users with HEAD based approach. I don't want to rug pull fixes/functionality from months / years ago.
+
+Can you share a script on how you checked it? I am curious
