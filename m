@@ -1,15 +1,33 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 3.10.7 -> 3.11.0
-Date: Thu, 16 Apr 2026 13:47:11 +0000
-Message-ID: <509756.c4260550795@nixpkgs.nixlore.dev>
-In-Reply-To: <509756@nixpkgs.nixlore.dev>
-References: <509756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unpackerr: init module
+Date: Thu, 16 Apr 2026 13:56:35 +0000
+Message-ID: <509954.rc3093716084@nixpkgs.nixlore.dev>
+In-Reply-To: <509954.rc3092427587@nixpkgs.nixlore.dev>
+References: <509954@nixpkgs.nixlore.dev> <509954.rc3092427587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509756#issuecomment-4260550795
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509954#discussion_r3093716084
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +        Group = cfg.group;
+> +        StateDirectory = "unpackerr";
+> +        LogsDirectory = "unpackerr";
+> +        ExecStart = utils.escapeSystemdExecArgs [
+> +          (getExe cfg.package)
+> +          "-c"
+> +          configFile
+> +        ];
+
+> Upstream refers to the config file as unpackerr.conf, though .toml is more representative. Which should I pick?
+
+No strong feelings either way.
+
+> Also should I make the config file path configurable or let it be only generated?
+
+I see no reason to do that (making it configurable).
