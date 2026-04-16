@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.6 -> 1.10.7
-Date: Thu, 16 Apr 2026 10:01:24 +0000
-Message-ID: <494385.closed.1776333684@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 10:01:28 +0000
+Message-ID: <494385.reopened.1776333688@nixpkgs.nixlore.dev>
 In-Reply-To: <494385@nixpkgs.nixlore.dev>
 References: <494385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
