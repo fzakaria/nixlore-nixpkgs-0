@@ -1,48 +1,30 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 18.10.3 -> 18.11.1
-Date: Thu, 16 Apr 2026 14:24:05 +0000
-Message-ID: <510606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: fix update.py
+Date: Thu, 16 Apr 2026 14:24:06 +0000
+Message-ID: <510606.patch.90b5fe45d8cf@nixpkgs.nixlore.dev>
+In-Reply-To: <510606@nixpkgs.nixlore.dev>
+References: <510606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510606/commits/90b5fe45d8cf3cf59ae57ebee8c27bcf2a98af72
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab/-/blob/v18.11.0-ee/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510606
-base-commit: ae3803233d8c8dcc524862ab39ac41723c3dd21b
+ pkgs/by-name/gi/gitlab/update.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/gi/gitlab/update.py b/pkgs/by-name/gi/gitlab/update.py
+index dadd442ce871..042cd13f4c34 100755
+--- a/pkgs/by-name/gi/gitlab/update.py
++++ b/pkgs/by-name/gi/gitlab/update.py
+@@ -454,6 +454,7 @@ def commit_gitlab(old_version: str, new_version: str, new_rev: str) -> None:
+             "pkgs/by-name/gi/gitlab-elasticsearch-indexer",
+             "pkgs/by-name/gi/gitlab-kas",
+             "pkgs/by-name/gi/gitlab-pages",
++            "pkgs/by-name/gi/gitlab-shell",
+         ],
+         cwd=NIXPKGS_PATH,
+     )
