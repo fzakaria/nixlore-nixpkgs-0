@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.namecheap_namecheap: 2.2.0 -> 2.3.2
-Date: Thu, 16 Apr 2026 10:28:40 +0000
-Message-ID: <510552.patch.cc5475747b65@nixpkgs.nixlore.dev>
-In-Reply-To: <510552@nixpkgs.nixlore.dev>
-References: <510552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-session: enable strictDeps
+Date: Thu, 16 Apr 2026 10:29:04 +0000
+Message-ID: <510550.c4259305861@nixpkgs.nixlore.dev>
+In-Reply-To: <510550@nixpkgs.nixlore.dev>
+References: <510550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510552/commits/cc5475747b65184fa6eb0bd5c799d1b7d88b231b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510550#issuecomment-4259305861
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 850729736728..7c0cd9b3031c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -932,11 +932,11 @@
-     "vendorHash": "sha256-cvnxSUCiu6S5lkT9VAyn9K6lmridRb0WZyrrvMv+B48="
-   },
-   "namecheap_namecheap": {
--    "hash": "sha256-fHH9sHI1mqQ9q9nX9DHJ0qfEfmDB4/2uzyVvUuIAF18=",
-+    "hash": "sha256-eV2K3KHTEXEEt1WXwfYfNMK+gLUY0EoHFQg9kLdAI3s=",
-     "homepage": "https://registry.terraform.io/providers/namecheap/namecheap",
-     "owner": "namecheap",
-     "repo": "terraform-provider-namecheap",
--    "rev": "v2.2.0",
-+    "rev": "v2.3.2",
-     "spdx": "Apache-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510550`
+Commit: `113e9c19a2aa487b75b5af357769de9e4f1666a2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xfce4-session
