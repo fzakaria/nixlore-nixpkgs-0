@@ -1,45 +1,45 @@
 From: "Zebreus" <zebreus@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] bcachefs-tools: 1.36.1 -> 1.37.0
-Date: Thu, 16 Apr 2026 07:55:07 +0000
-Message-ID: <510522.patch.9891fd9496f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] bcachefs-tools: 1.37.0 -> 1.37.1
+Date: Thu, 16 Apr 2026 07:55:08 +0000
+Message-ID: <510522.patch.bc32e6e2ffe5@nixpkgs.nixlore.dev>
 In-Reply-To: <510522@nixpkgs.nixlore.dev>
 References: <510522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522/commits/9891fd9496f45e2f1f4a950e2777eeb18bc426e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522/commits/bc32e6e2ffe5cc561b03782e0d7f32969de4197f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 455eee68f2126528626a794e76ef507eadf2a19f)
+(cherry picked from commit e17dcb297e4ea984150b6205e8aec580476db3b9)
 ---
  pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index d39098774fb0..a04b6f71f9c2 100644
+index a04b6f71f9c2..cd0e5ccdf6c0 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
 @@ -29,18 +29,18 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "bcachefs-tools";
--  version = "1.36.1";
-+  version = "1.37.0";
+-  version = "1.37.0";
++  version = "1.37.1";
  
    src = fetchFromGitHub {
      owner = "koverstreet";
      repo = "bcachefs-tools";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-15Z1lHNeXTToDpdVc/YB5ojhoiB5qdgWs47O1aKoyFM=";
-+    hash = "sha256-whLigwGbMhxavTJGRyeV9GCw8OX0+9FvQk567QxywNQ=";
+-    hash = "sha256-whLigwGbMhxavTJGRyeV9GCw8OX0+9FvQk567QxywNQ=";
++    hash = "sha256-6w7Ig6wJKmWxkS730CZKFkEqefIQDJI+OJHPPJ3aPEk=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs) src;
--    hash = "sha256-YWsJUSgKNkK9W4Yuolix21bRRFSF01+sivoj7SJo7DY=";
-+    hash = "sha256-wm/Zfuc+tpER7PTRjKftmtCkoKZ51ZUJKGsHQ79cJbE=";
+-    hash = "sha256-wm/Zfuc+tpER7PTRjKftmtCkoKZ51ZUJKGsHQ79cJbE=";
++    hash = "sha256-mNexPIDeUwJYKsM8Hzeh5opfLk9Wf4bHRlwUZLnLAKo=";
    };
  
    postPatch = ''
