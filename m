@@ -1,15 +1,18 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schildi-revenge: 26.03.03 -> 26.04.04
-Date: Thu, 16 Apr 2026 06:10:29 +0000
-Message-ID: <507023.merged.1776319829@nixpkgs.nixlore.dev>
-In-Reply-To: <507023@nixpkgs.nixlore.dev>
-References: <507023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] nghttp2: 1.67.1 -> 1.68.1
+Date: Thu, 16 Apr 2026 08:45:19 +0000
+Message-ID: <507041.c4258613618@nixpkgs.nixlore.dev>
+In-Reply-To: <507041@nixpkgs.nixlore.dev>
+References: <507041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507023
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507041#issuecomment-4258613618
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f20cc522f81cc1f3914dd381f01a1d18f1a9de98.
+CC @c0bw3b - can this get fixed with 25.11 too?
+CC @bddvlpr since he/she provided the fix for 26.05
+
+https://nvd.nist.gov/vuln/detail/CVE-2026-27135
