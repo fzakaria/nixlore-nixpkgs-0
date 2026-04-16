@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nzbhydra2: 8.5.1 -> 8.5.2
-Date: Thu, 16 Apr 2026 08:19:38 +0000
-Message-ID: <510525.patch.a913685431f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] flake-edit: 0.3.3 -> 0.3.4
+Date: Thu, 16 Apr 2026 08:19:39 +0000
+Message-ID: <510525.patch.8879dda81fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/a913685431f0c4cf3771383fa1730e2bdef9900e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/8879dda81fdfc0ef7ed0a3ab2a661069989468e4
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nz/nzbhydra2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/flake-edit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index 9b9a0bcfb5d4..dd552d3dda6d 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -35,13 +35,13 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "nzbhydra2";
--  version = "8.5.1";
-+  version = "8.5.2";
+diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
+index 0f6e8624e966..e53c55038ca3 100644
+--- a/pkgs/by-name/fl/flake-edit/package.nix
++++ b/pkgs/by-name/fl/flake-edit/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "flake-edit";
+-  version = "0.3.3";
++  version = "0.3.4";
  
    src = fetchFromGitHub {
-     owner = "theotherp";
-     repo = "nzbhydra2";
-     tag = "v${version}";
--    hash = "sha256-idLki0UB8uqtRUvxzwvJuJJyG3+EUUJ5D4Ui41YbMPw=";
-+    hash = "sha256-d+0HUYCUWWhpnOjZY3aRQo2B/vuK5T9r0vQSYYefUD0=";
+     owner = "a-kenji";
+     repo = "flake-edit";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-CDz7iDOPearlxsqLuAuG+cmKneFavxJmdCbnWwEIvcU=";
++    hash = "sha256-nQ4CW4oY5a1ukX/FNqFyCXwat0baFYSj75iHT5Fcx3s=";
    };
  
-   mvnHash = "sha256-dodZT40zNqfaPd8VxfNYY10VrFNlL4xESDdTrgcFaaY=";
+-  cargoHash = "sha256-IvBrJBSAMLfqefyUnS3Ex+JvHJAWJtVtkBVp2kFvA4s=";
++  cargoHash = "sha256-teey4OjNyiDE2ZBZnBkU84gnWTykjlktMZzJ2ll2A+w=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
