@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cozempic: init at 1.7.1
-Date: Thu, 16 Apr 2026 09:32:08 +0000
-Message-ID: <510534.rc3092183913@nixpkgs.nixlore.dev>
-In-Reply-To: <510534.patch.0ff40c757d85@nixpkgs.nixlore.dev>
-References: <510534@nixpkgs.nixlore.dev> <510534.patch.0ff40c757d85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mochi: 1.21.4 -> 1.21.5
+Date: Thu, 16 Apr 2026 09:32:17 +0000
+Message-ID: <510444.merged.1776331937@nixpkgs.nixlore.dev>
+In-Reply-To: <510444@nixpkgs.nixlore.dev>
+References: <510444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510534#discussion_r3092183913
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cozempic/package.nix b/pkgs/by-name/co/cozempic/package.nix
-
-Please enable `__structuredAttrs = true;` so nixpkgs-vet can stop complaining.
+Merged into master as 5458e88dc73c2e926c4abeb288276289828cf8a7.
