@@ -1,47 +1,61 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix more icon by moving to valid path
-Date: Thu, 16 Apr 2026 07:50:18 +0000
-Message-ID: <510521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix more icon by moving to valid path
+Date: Thu, 16 Apr 2026 07:50:19 +0000
+Message-ID: <510521.patch.ee7da28cd1f5@nixpkgs.nixlore.dev>
+In-Reply-To: <510521@nixpkgs.nixlore.dev>
+References: <510521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510521/commits/ee7da28cd1f5c8b2b4ac25481dbb093a850da324
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #428824 and #510472
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510521
-base-commit: 7b46e8dd9c256838bf24cad57777b90c2b15a49e
+ pkgs/by-name/sh/shipwright/package.nix        | 2 +-
+ pkgs/by-name/so/solidtime-desktop/package.nix | 4 ++--
+ pkgs/by-name/te/termius/package.nix           | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
+index 36c9fcb39460..354e05f6beae 100644
+--- a/pkgs/by-name/sh/shipwright/package.nix
++++ b/pkgs/by-name/sh/shipwright/package.nix
+@@ -239,7 +239,7 @@ stdenv.mkDerivation (finalAttrs: {
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+       mkdir -p $out/bin
+       ln -s $out/lib/soh.elf $out/bin/soh
+-      install -Dm644 ../soh/macosx/sohIcon.png $out/share/icons/hicolor/1024x1024/apps/soh.png
++      install -Dm644 ../soh/macosx/sohIcon.png $out/share/icons/soh.png
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       # Recreate the macOS bundle (without using cpack)
+diff --git a/pkgs/by-name/so/solidtime-desktop/package.nix b/pkgs/by-name/so/solidtime-desktop/package.nix
+index 5871d7ad6373..60a9964b93c2 100644
+--- a/pkgs/by-name/so/solidtime-desktop/package.nix
++++ b/pkgs/by-name/so/solidtime-desktop/package.nix
+@@ -34,8 +34,8 @@ buildNpmPackage (finalAttrs: {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
+   postInstall = ''
+-    mkdir -p $out/share/icons/hicolor/1024x1024
+-    cp -a build/icon.png $out/share/icons/hicolor/1024x1024/solidtime-desktop.png
++    mkdir -p $out/share/icons
++    cp -a build/icon.png $out/share/icons/solidtime-desktop.png
+     cp -a . $out/share/solidtime-desktop
+ 
+     makeWrapper ${lib.getExe electron} $out/bin/solidtime-desktop \
+diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
+index 185ef5e7660c..55030e84351a 100644
+--- a/pkgs/by-name/te/termius/package.nix
++++ b/pkgs/by-name/te/termius/package.nix
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p $out/share/applications
+     cp "${desktopItem}/share/applications/"* "$out/share/applications"
+-    install -Dm644 meta/gui/icon.png $out/share/icons/hicolor/1024x1024/termius-app.png
++    install -Dm644 meta/gui/icon.png $out/share/icons/termius-app.png
+ 
+     runHook postInstall
+   '';
