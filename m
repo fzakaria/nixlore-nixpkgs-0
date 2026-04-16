@@ -1,51 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phyrophone" <phyrophone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pylitterbot: migrate to finalAttrs
-Date: Thu, 16 Apr 2026 15:38:50 +0000
-Message-ID: <510637.patch.2bc080c49170@nixpkgs.nixlore.dev>
-In-Reply-To: <510637@nixpkgs.nixlore.dev>
-References: <510637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tux-manager: init at 1.0.8
+Date: Thu, 16 Apr 2026 15:39:05 +0000
+Message-ID: <510611.c4261366788@nixpkgs.nixlore.dev>
+In-Reply-To: <510611@nixpkgs.nixlore.dev>
+References: <510611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510637/commits/2bc080c491700943f9b68a9f17a16ba17281fad5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510611#issuecomment-4261366788
+X-GitHub-Login: phyrophone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylitterbot/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index fbf32ecb3d03..a31cc9615899 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -16,7 +16,7 @@
-   uv-dynamic-versioning,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pylitterbot";
-   version = "2025.3.2";
-   pyproject = true;
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "natekspencer";
-     repo = "pylitterbot";
--    tag = version;
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-bFJ6v27yfzMPqZijWCOlgdVS19IKIMqZcq2FjAyMnqo=";
-   };
- 
-@@ -54,8 +54,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Modulefor controlling a Litter-Robot";
-     homepage = "https://github.com/natekspencer/pylitterbot";
--    changelog = "https://github.com/natekspencer/pylitterbot/releases/tag/${src.tag}";
-+    changelog = "https://github.com/natekspencer/pylitterbot/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510611`
+Commit: `637d18a0eac27a3b5758bd6141b168650fbb2049`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tux-manager
