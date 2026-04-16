@@ -1,83 +1,63 @@
-From: "yaya" <github@uwu.is>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gitlab-runner: 18.8.0 -> 18.9.0
-Date: Thu, 16 Apr 2026 08:19:25 +0000
-Message-ID: <510525.patch.b31dbb0118df@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] globulation2: fix build with boost 1.89
+Date: Thu, 16 Apr 2026 08:19:26 +0000
+Message-ID: <510525.patch.8660cacdb2da@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/b31dbb0118df0c592c58a4ac6f897b497a6336cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/8660cacdb2daef9ba3ae54da74a93d19477a05c8
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v18.9.0/CHANGELOG.md
 ---
- pkgs/by-name/gi/gitlab-runner/package.nix            | 9 ++++++---
- pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch | 8 ++++----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/gl/globulation2/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index 185e8eca8dc1..8866e5a57ed5 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -6,20 +6,21 @@
-   fetchFromGitLab,
-   nix-update-script,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.8.0";
-+  version = "18.9.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rS7+BUdec+Z4G/dd5D/NHe3gbELWicg0Nmgx4zJAIX4=";
-+    hash = "sha256-U13SouwEfCVy5M8fv6rkCX0F+ecVYdsocvAdt3yxPJA=";
-   };
- 
--  vendorHash = "sha256-Br9TW+sg7PDOE2d8lVQ9Xv9+UD7JHzitdTOcyodHr+s=";
-+  vendorHash = "sha256-Ak1Q8FnTD8LKcN9xRc1gpcnUiambGC3CJP84cwQqTtM=";
- 
-   # For patchShebangs
-   buildInputs = [ bash ];
-@@ -85,6 +86,8 @@ buildGoModule (finalAttrs: {
-       "-X ${ldflagsPackageVariablePrefix}.REVISION=v${finalAttrs.version}"
-     ];
- 
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+diff --git a/pkgs/by-name/gl/globulation2/package.nix b/pkgs/by-name/gl/globulation2/package.nix
+index 9f4035bd64f2..b1a210712b32 100644
+--- a/pkgs/by-name/gl/globulation2/package.nix
++++ b/pkgs/by-name/gl/globulation2/package.nix
+@@ -43,19 +43,15 @@ stdenv.mkDerivation rec {
+       sha256 = "0017xg5agj3dy0hx71ijdcrxb72bjqv7x6aq7c9zxzyyw0mkxj0k";
+     })
+     (fetchpatch {
+-      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/10_pthread_underlinkage.patch";
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/10_pthread_underlinkage.patch";
+       sha256 = "sha256-L9POADlkgQbUQEUmx4s3dxXG9tS0w2IefpRGuQNRMI0=";
+     })
+     (fetchpatch {
+-      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/link-boost-system.patch";
+-      sha256 = "sha256-ne6F2ZowB+TUmg3ePuUoPNxXI0ZJC6HEol3oQQHJTy4=";
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/scons.patch";
++      sha256 = "sha256-kHuFQCmkCkogqK6vfHKGYeZrMvsdQ7h8B3CcCtjLr50=";
+     })
+     (fetchpatch {
+-      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/scons.patch";
+-      sha256 = "sha256-Gah7SoVcd/Aljs0Nqo3YF0lZImUWtrGM4HbbQ4yrhHU=";
+-    })
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/boost-1.69.patch";
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/boost-1.69.patch";
+       sha256 = "sha256-D7agFR4uyIHxQz690Q8EHPF+rTEoiGUpgkm7r5cL5SI=";
+     })
+   ];
+@@ -77,6 +73,7 @@ stdenv.mkDerivation rec {
+     scons
+     bsdiff # bspatch
+   ];
 +
-   preCheck = ''
-     # Make the tests pass outside of GitLab CI
-     export CI=0
-diff --git a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
-index 6f27ef71c957..0365002efec9 100644
---- a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
-+++ b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
-@@ -1,5 +1,5 @@
- diff --git a/shells/bash_test.go b/shells/bash_test.go
--index 9ed9e65ff..02b6e6d5f 100644
-+index bbbe949f4..955992d3f 100644
- --- a/shells/bash_test.go
- +++ b/shells/bash_test.go
- @@ -4,11 +4,9 @@ package shells
-@@ -11,10 +11,10 @@ index 9ed9e65ff..02b6e6d5f 100644
-  
-  	"github.com/stretchr/testify/assert"
- -	"github.com/stretchr/testify/require"
-- 	"gitlab.com/gitlab-org/gitlab-runner/common"
-- )
-  
--@@ -90,65 +88,6 @@ func TestBash_CheckForErrors(t *testing.T) {
-+ 	"gitlab.com/gitlab-org/gitlab-runner/common"
-+ 	"gitlab.com/gitlab-org/gitlab-runner/common/spec"
-+@@ -78,65 +76,6 @@ func TestBash_CheckForErrors(t *testing.T) {
-  	}
-  }
-  
+   buildInputs = [
+     libGLU
+     libGL
+@@ -98,8 +95,6 @@ stdenv.mkDerivation rec {
+     "DATADIR=${placeholder "out"}/share/globulation2/glob2"
+   ];
+ 
+-  env.NIX_LDFLAGS = "-lboost_system";
+-
+   meta = {
+     description = "RTS without micromanagement";
+     mainProgram = "glob2";
