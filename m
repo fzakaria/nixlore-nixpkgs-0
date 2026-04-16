@@ -1,21 +1,31 @@
-From: "httpdev" <httpdev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve(-studio): install/fix auxillary applications and udev rules
-Date: Thu, 16 Apr 2026 22:26:54 +0000
-Message-ID: <508039.c4263824012@nixpkgs.nixlore.dev>
-In-Reply-To: <508039@nixpkgs.nixlore.dev>
-References: <508039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
+Date: Thu, 16 Apr 2026 22:58:18 +0000
+Message-ID: <508042.rc3096854818@nixpkgs.nixlore.dev>
+In-Reply-To: <508042.patch.56e1b6425ae2@nixpkgs.nixlore.dev>
+References: <508042@nixpkgs.nixlore.dev> <508042.patch.56e1b6425ae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508039#issuecomment-4263824012
-X-GitHub-Login: httpdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#discussion_r3096854818
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I honestly do not understand the suggestion. After the initial feedback I spent a lot of time structuring the PR into individual commits as requested. In fact it is much more fine-grained and documented than this PR, see [github.com/NixOS/nixpkgs/pull/370719/commits](https://github.com/NixOS/nixpkgs/pull/370719/commits).
+> diff --git a/pkgs/by-name/mo/modelio/package.nix b/pkgs/by-name/mo/modelio/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +
+> +    # Remove upstream's blanket TLS error suppression
+> +    substituteInPlace $out/opt/modelio/modelio.ini \
+> +      --replace-fail "-Dorg.eclipse.swt.internal.webkitgtk.ignoretlserrors=true" ""
+> +
+> +    #change dark theme to light theme as the text isn't readable in dark themes GTK_THEME "Adwaita:light" isn't enough
+> +    # https://github.com/ModelioOpenSource/Modelio/issues/59
+> +    cp $out/opt/modelio/plugins/org.eclipse.ui.themes_1.2.1200.v20201112-1139/css/e4_basestyle.css $out/opt/modelio/plugins/org.eclipse.ui.themes_1.2.1200.v20201112-1139/css/e4-dark_linux.css
 
-It did require some refactoring of the wrapper functions, which this PR will most likely also need if all applications are to work correctly, as they do need different library search paths for the dependencies. Did anyone actually test the RAW player with an actual RAW file?
-
-Also I don't understand the practice of claiming that PRs close issues such as my #366384 without getting any feedback from the person that created the issue. I would be very surprised if this PR works with a color panel, as they are much more finicky than the speed editor and as far as I can see the libraries don't get installed, as I explained in #366384.
-
-I know that everyone is a volunteer - including myself - but even as a volunteer you do have an obligation not to waste others' time. All the time spent on this PR could have been avoided. I have spent considerable time testing everything, including with the actual hardware, and fixing multiple merge conflicts and version upgrades that occurred while waiting for feedback. After this extensive patch my PR would require almost a complete rewrite with the risk of it being another waste of time, which is beyond what I am willing to do. So I guess the community will have to live without these features, unless someone else wants to have a go at it.
+```suggestion
+    # change dark theme to light theme as the text isn't readable in dark themes GTK_THEME "Adwaita:light" isn't enough
+    # https://github.com/ModelioOpenSource/Modelio/issues/59
+    cp $out/opt/modelio/plugins/org.eclipse.ui.themes_1.2.1200.v20201112-1139/css/{e4_basestyle,e4-dark_linux}.css
+```
