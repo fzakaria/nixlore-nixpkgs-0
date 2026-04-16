@@ -1,48 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.whodap: 0.1.14 -> 0.1.15
-Date: Thu, 16 Apr 2026 15:23:32 +0000
-Message-ID: <510626.patch.6a223b0e57f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.whodap: migrate to finalAttrs
+Date: Thu, 16 Apr 2026 15:23:33 +0000
+Message-ID: <510626.patch.9449c59ca3ec@nixpkgs.nixlore.dev>
 In-Reply-To: <510626@nixpkgs.nixlore.dev>
 References: <510626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510626/commits/6a223b0e57f81198748cbeaf93b8e0559f393d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510626/commits/9449c59ca3ecc52d4894027727ab9bf7384cd068
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pogzyb/whodap/releases/tag/v0.1.15
 ---
- pkgs/development/python-modules/whodap/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/whodap/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/whodap/default.nix b/pkgs/development/python-modules/whodap/default.nix
-index 51488677a3cb..2ea721540d71 100644
+index 2ea721540d71..e74b34a16cd6 100644
 --- a/pkgs/development/python-modules/whodap/default.nix
 +++ b/pkgs/development/python-modules/whodap/default.nix
-@@ -10,16 +10,22 @@
+@@ -8,7 +8,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "whodap";
--  version = "0.1.14";
-+  version = "0.1.15";
+   version = "0.1.15";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "pogzyb";
      repo = "whodap";
-     tag = "v${version}";
--    hash = "sha256-VSFtHjdG9pJAryGUgwI0NxxaW0JiXEHU7aVvXYxymtc=";
-+    hash = "sha256-PEKFO+mVGtagmH2rny8zorvi9/zadWh+fiJqBc/NA+E=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-PEKFO+mVGtagmH2rny8zorvi9/zadWh+fiJqBc/NA+E=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==82.0.1" "setuptools" \
-+      --replace-fail "wheel==0.46.3" "wheel"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ httpx ];
+@@ -45,8 +45,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python RDAP utility for querying and parsing information about domain names";
+     homepage = "https://github.com/pogzyb/whodap";
+-    changelog = "https://github.com/pogzyb/whodap/releases/tag/${src.tag}";
++    changelog = "https://github.com/pogzyb/whodap/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
