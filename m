@@ -1,36 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604141 -> 0.1.202604151
-Date: Thu, 16 Apr 2026 09:19:11 +0000
-Message-ID: <510445.c4258835030@nixpkgs.nixlore.dev>
-In-Reply-To: <510445@nixpkgs.nixlore.dev>
-References: <510445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: support `__structuredAttrs`
+Date: Thu, 16 Apr 2026 09:19:14 +0000
+Message-ID: <510526.r4119708873@nixpkgs.nixlore.dev>
+In-Reply-To: <510526@nixpkgs.nixlore.dev>
+References: <510526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510445#issuecomment-4258835030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526#pullrequestreview-4119708873
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I see no issues with merging this, It would be great to get it out on 26.05, before the release/no breaking changes happens.
 
-Command: `nixpkgs-review pr 510445`
-Commit: `76e1d92da96b7e6281c6e4a64524832530186867`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
