@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fl-ris" <Fl-ris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-statuses: 0.8.0 -> 0.8.1
-Date: Thu, 16 Apr 2026 14:26:40 +0000
-Message-ID: <510607.patch.9e94ef6a72f2@nixpkgs.nixlore.dev>
-In-Reply-To: <510607@nixpkgs.nixlore.dev>
-References: <510607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsender: 1.5.7 -> 1.6.0
+Date: Thu, 16 Apr 2026 14:26:46 +0000
+Message-ID: <510602.r4121681527@nixpkgs.nixlore.dev>
+In-Reply-To: <510602@nixpkgs.nixlore.dev>
+References: <510602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510607/commits/9e94ef6a72f283fcd65335c5484d09eded14c979
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510602#pullrequestreview-4121681527
+X-GitHub-Login: Fl-ris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-statuses/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/git-statuses/package.nix b/pkgs/by-name/gi/git-statuses/package.nix
-index 0949092ea41f..29f1c6ea59c1 100644
---- a/pkgs/by-name/gi/git-statuses/package.nix
-+++ b/pkgs/by-name/gi/git-statuses/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "git-statuses";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "bircni";
-     repo = "git-statuses";
-     tag = finalAttrs.version;
--    hash = "sha256-R0PQIgZ6dXzXmBacNMV9Xc4zwkViKBvEtW1BP/X5Res=";
-+    hash = "sha256-p200nv8H/tuO48ZBsTQvM0JBGN4Yu58kXLhYl8AJxfc=";
-   };
- 
--  cargoHash = "sha256-WU8fRtmoYHsvEw2DhDhLX50PzynDJJt3pTpnFvH3G4g=";
-+  cargoHash = "sha256-MJekW/AzVe1dCr5La4+FKBeyGFAjN0fCBUiGnMoAtdI=";
- 
-   # Needed to get openssl-sys to use pkg-config.
-   env.OPENSSL_NO_VENDOR = 1;
+Reviewed-by: Fl-ris <Fl-ris@users.noreply.github.com>
