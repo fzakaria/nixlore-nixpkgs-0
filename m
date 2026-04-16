@@ -1,43 +1,83 @@
-From: "Evert Provoost" <evert@eprovst.net>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] multiviewer-for-f1: 2.5.1 -> 2.7.1
-Date: Thu, 16 Apr 2026 08:19:24 +0000
-Message-ID: <510525.patch.f4d2e60c6e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gitlab-runner: 18.8.0 -> 18.9.0
+Date: Thu, 16 Apr 2026 08:19:25 +0000
+Message-ID: <510525.patch.b31dbb0118df@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/f4d2e60c6e68deff9bd16403114001bd4bfa94ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/b31dbb0118df0c592c58a4ac6f897b497a6336cf
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://multiviewer.app/changelog#version-2.7.1
+Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v18.9.0/CHANGELOG.md
 ---
- pkgs/by-name/mu/multiviewer-for-f1/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gi/gitlab-runner/package.nix            | 9 ++++++---
+ pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch | 8 ++++----
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-index 2b193ae0bc27..22ec0cc022a8 100644
---- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-+++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-@@ -31,15 +31,15 @@
-   writeScript,
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 185e8eca8dc1..8866e5a57ed5 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -6,20 +6,21 @@
+   fetchFromGitLab,
+   nix-update-script,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
  }:
- let
--  id = "354596705";
-+  id = "373278730";
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "multiviewer-for-f1";
--  version = "2.5.1";
-+  version = "2.7.1";
  
-   src = fetchurl {
--    url = "https://releases.multiviewer.dev/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-9ts5CZD14CzJHiC3YoKWIEKiFpOrcUX1tRUhE4it5Mo=";
-+    url = "https://releases.multiviewer.app/download/${id}/multiviewer_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-BKXw8a4fUT+B7KBc6p/Heo+sAtWAG5b/D2iohuNOotY=";
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-  version = "18.8.0";
++  version = "18.9.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rS7+BUdec+Z4G/dd5D/NHe3gbELWicg0Nmgx4zJAIX4=";
++    hash = "sha256-U13SouwEfCVy5M8fv6rkCX0F+ecVYdsocvAdt3yxPJA=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-Br9TW+sg7PDOE2d8lVQ9Xv9+UD7JHzitdTOcyodHr+s=";
++  vendorHash = "sha256-Ak1Q8FnTD8LKcN9xRc1gpcnUiambGC3CJP84cwQqTtM=";
+ 
+   # For patchShebangs
+   buildInputs = [ bash ];
+@@ -85,6 +86,8 @@ buildGoModule (finalAttrs: {
+       "-X ${ldflagsPackageVariablePrefix}.REVISION=v${finalAttrs.version}"
+     ];
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   preCheck = ''
+     # Make the tests pass outside of GitLab CI
+     export CI=0
+diff --git a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+index 6f27ef71c957..0365002efec9 100644
+--- a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
++++ b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+@@ -1,5 +1,5 @@
+ diff --git a/shells/bash_test.go b/shells/bash_test.go
+-index 9ed9e65ff..02b6e6d5f 100644
++index bbbe949f4..955992d3f 100644
+ --- a/shells/bash_test.go
+ +++ b/shells/bash_test.go
+ @@ -4,11 +4,9 @@ package shells
+@@ -11,10 +11,10 @@ index 9ed9e65ff..02b6e6d5f 100644
+  
+  	"github.com/stretchr/testify/assert"
+ -	"github.com/stretchr/testify/require"
+- 	"gitlab.com/gitlab-org/gitlab-runner/common"
+- )
+  
+-@@ -90,65 +88,6 @@ func TestBash_CheckForErrors(t *testing.T) {
++ 	"gitlab.com/gitlab-org/gitlab-runner/common"
++ 	"gitlab.com/gitlab-org/gitlab-runner/common/spec"
++@@ -78,65 +76,6 @@ func TestBash_CheckForErrors(t *testing.T) {
+  	}
+  }
+  
