@@ -1,39 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharp-ls: 0.23.0 -> 0.24.0
-Date: Thu, 16 Apr 2026 14:54:02 +0000
-Message-ID: <510614.patch.eda058436b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <510614@nixpkgs.nixlore.dev>
-References: <510614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.37.2 -> 0.38.1; gemini-cli-bin: 0.37.0 -> 0.38.1
+Date: Thu, 16 Apr 2026 14:55:00 +0000
+Message-ID: <510608.rc3094146902@nixpkgs.nixlore.dev>
+In-Reply-To: <510608.patch.902290497e3f@nixpkgs.nixlore.dev>
+References: <510608@nixpkgs.nixlore.dev> <510608.patch.902290497e3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510614/commits/eda058436b6bc3676e04605d113d9b2db95f1af4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608#discussion_r3094146902
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/razzmatazz/csharp-language-server/compare/0.23.0...0.24.0
+> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+> @@ -15,23 +16,24 @@
+> [...]
+> -  npmDepsHash = "sha256-Hxxi2eKDLXucZLhUswcQ3kVEKoRNbs81m6IFr+CYxzs=";
+> +  npmDepsHash = "sha256-T3fxNFvkLR7f49GQjzzTnl3VM+VUUgJfFF5d2GGe7L4=";
+>  
+>    dontPatchElf = stdenv.isDarwin;
+>  
+>    nativeBuildInputs = [
+>      jq
+> +    gitMinimal
 
-Changelog:
-https://github.com/razzmatazz/csharp-language-server/releases/tag/0.24.0
----
- pkgs/by-name/cs/csharp-ls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cs/csharp-ls/package.nix b/pkgs/by-name/cs/csharp-ls/package.nix
-index c704f642c749..681092b9628d 100644
---- a/pkgs/by-name/cs/csharp-ls/package.nix
-+++ b/pkgs/by-name/cs/csharp-ls/package.nix
-@@ -11,9 +11,9 @@ in
- 
- buildDotnetGlobalTool (finalAttrs: {
-   pname = "csharp-ls";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
--  nugetHash = "sha256-kaHjd23JFI30dbGvH0up6zFUe0rierF+uD7rpnWqO1M=";
-+  nugetHash = "sha256-hpLTqgxwXiycfTaSd3nliS1quNB3VHLpSDBo+V18a9A=";
- 
-   inherit dotnet-sdk;
-   dotnet-runtime = dotnet-sdk;
+Looks like gitMinimal might not be needed here, preConfigure already pre-generates git-commit.ts with finalAttrs.src.rev, so git is never actually called during the build. Is there a reason to adding it?
