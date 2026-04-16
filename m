@@ -1,43 +1,35 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "Brett Eisenberg" <brett@librum.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nmtrust: init at 0.1.0
-Date: Thu, 16 Apr 2026 16:08:00 +0000
-Message-ID: <510650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add brett
+Date: Thu, 16 Apr 2026 16:08:01 +0000
+Message-ID: <510650.patch.94fab6ab70c2@nixpkgs.nixlore.dev>
+In-Reply-To: <510650@nixpkgs.nixlore.dev>
+References: <510650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650/commits/94fab6ab70c277c6cf5666a4d3a5e8c521a8b361
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  ## Description
-
-  Declarative network trust management for NixOS. Automatically start and stop
-  systemd services based on whether active NetworkManager connections are trusted,
-  untrusted, or offline.
-
-  A NixOS-native reimplementation of [nmtrust](https://github.com/pigmonkey/nmtrust)
-  by Peter Hogg.
-
-  **Package:** `pkgs.nmtrust` — CLI tool that queries NM via D-Bus, evaluates
-  trust state, and activates systemd targets.
-
-  **Module:** `services.nmtrust` — NixOS module with declarative options for
-  trusted connections, excluded patterns, policies, and per-unit trust binding.
-
-  ## Things done
-
-  - [x] Built on NixOS
-  - [x] Tested with `nix flake check` (19 eval tests, 12 VM integration tests)
-  - [x] Tested with 39 end-to-end KVM tests against real NetworkManager
-  - [x] `meta.maintainers` set
-  - [x] Module registered in `module-list.nix`
-
-  ## Links
-
-  - Upstream: https://github.com/brett/nmtrust-nix
-  - Original nmtrust: https://github.com/pigmonkey/nmtrust
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510650
-base-commit: fbb0bdba8de2c4a87d8bf86e8c980c9c655faea3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c841ad38cbc9..81d62000d80b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3958,6 +3958,12 @@
+     name = "Joseph Madden";
+     keys = [ { fingerprint = "3CF8 E983 2219 AB4B 0E19  158E 6112 1921 C9F8 117C"; } ];
+   };
++  brett = {
++    email = "brett@librum.org";
++    github = "brett";
++    githubId = 523;
++    name = "Brett Eisenberg";
++  };
+   brettlyons = {
+     email = "blyons@fastmail.com";
+     github = "brettlyons";
