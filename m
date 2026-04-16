@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopenssl: 25.3.0 -> 26.0.0
-Date: Thu, 16 Apr 2026 12:51:10 +0000
-Message-ID: <510562.r4120978293@nixpkgs.nixlore.dev>
-In-Reply-To: <510562@nixpkgs.nixlore.dev>
-References: <510562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
+Date: Thu, 16 Apr 2026 12:52:48 +0000
+Message-ID: <510565.rc3093300582@nixpkgs.nixlore.dev>
+In-Reply-To: <510565.patch.1fd1e81cdd86@nixpkgs.nixlore.dev>
+References: <510565@nixpkgs.nixlore.dev> <510565.patch.1fd1e81cdd86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510562#pullrequestreview-4120978293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#discussion_r3093300582
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1388,10 +1388,8 @@ assertNoAdditions {
+> [...]
+>  
+>    gx-nvim = super.gx-nvim.overrideAttrs {
+> -    patches = lib.optionals stdenv.hostPlatform.isLinux [
+> -      (replaceVars ./patches/gx-nvim/fix-paths.patch {
+> -        inherit xdg-utils;
+> -      })
+> +    runtimeDeps = [
+> +      xdg-utils
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Aren't xdg utils always installed in GUI?
