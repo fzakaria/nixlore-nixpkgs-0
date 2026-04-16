@@ -1,47 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] metacubexd: 1.244.2 -> 1.245.0
-Date: Thu, 16 Apr 2026 10:30:41 +0000
-Message-ID: <510553.patch.e96e9e93ca70@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.sphinx-autoapi: 3.7.0 -> 3.8.0
+Date: Thu, 16 Apr 2026 10:30:42 +0000
+Message-ID: <510553.patch.187067369546@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/e96e9e93ca70b8ca58563c3d85cf1883ecdebca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/1870673695463e9daaffc66f939a6918df7fef5c
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/metacubexd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sphinx-autoapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/metacubexd/package.nix b/pkgs/by-name/me/metacubexd/package.nix
-index e83ac6189ffd..9faf0e332986 100644
---- a/pkgs/by-name/me/metacubexd/package.nix
-+++ b/pkgs/by-name/me/metacubexd/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metacubexd";
--  version = "1.244.2";
-+  version = "1.245.0";
+diff --git a/pkgs/development/python-modules/sphinx-autoapi/default.nix b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+index 5f52f0718c71..0a142e9c46d6 100644
+--- a/pkgs/development/python-modules/sphinx-autoapi/default.nix
++++ b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "sphinx-autoapi";
+-  version = "3.7.0";
++  version = "3.8.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "metacubexd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IDbAxFplMh1mDVobiHgIghjjgy4WyOLxRbJdMR6gcTQ=";
-+    hash = "sha256-Owapy+nldc0tQAolXNseSOIJHtVKaev+GSw8hHvJDcI=";
+     owner = "readthedocs";
+     repo = "sphinx-autoapi";
+     tag = "v${version}";
+-    hash = "sha256-yUWjL+42wju0C+vlZrH30nqTNFCt57TPOZTuefNhaj0=";
++    hash = "sha256-pEfyVwvAqIg/1F5kX7WLlhdD+5tq3422u8N6nBizRcA=";
    };
  
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-BXyKwwhktRAQ/Eol48iKzD5h4iHYB/p2jJHCuXbZ8Js=";
-+    hash = "sha256-Jw2k5vYDq7hwpMBCsMQm6VKxD2nI+W19+BzArkFEdCI=";
-   };
- 
-   buildPhase = ''
+   build-system = [ flit-core ];
