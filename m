@@ -1,17 +1,15 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Thu, 16 Apr 2026 11:21:53 +0000
-Message-ID: <510296.c4259619940@nixpkgs.nixlore.dev>
-In-Reply-To: <510296@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
+Date: Thu, 16 Apr 2026 11:22:02 +0000
+Message-ID: <510425.c4259621683@nixpkgs.nixlore.dev>
+In-Reply-To: <510425@nixpkgs.nixlore.dev>
+References: <510425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#issuecomment-4259619940
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#issuecomment-4259621683
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe you could do a `if stdenv.hostPlatform.isDarwin then "<hash for darwin>" else "normal hash"`
-
-Oh yeah, nice, thanks!
+I don't think nixpkgs needs to supply their own client id... but for "parity" with `prismlauncher` I left that `override` opportunity in.
