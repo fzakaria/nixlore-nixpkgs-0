@@ -1,50 +1,36 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] kitty: 0.46.0 -> 0.46.1
-Date: Thu, 16 Apr 2026 08:19:32 +0000
-Message-ID: <510525.patch.da9484e1dc53@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] kotlin: 2.3.10 -> 2.3.20
+Date: Thu, 16 Apr 2026 08:19:33 +0000
+Message-ID: <510525.patch.c1016f195c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/da9484e1dc53185944999c85bc0279f28e04da07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/c1016f195c1e1280a31c3094ad72fc663ab9e4de
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
-Diff: https://github.com/kovidgoyal/kitty/compare/v0.46.0...v0.46.1
 ---
- pkgs/by-name/ki/kitty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/kotlin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index 5a13478faa70..ffc34485e77c 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -51,21 +51,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.46.0";
-+  version = "0.46.1";
-   pyproject = false;
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+index 28b1819ea998..f3e8510c0d8b 100644
+--- a/pkgs/development/compilers/kotlin/default.nix
++++ b/pkgs/development/compilers/kotlin/default.nix
+@@ -9,11 +9,11 @@
  
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-YkJtiJQd7V/OhR45rE1qNgu1RmhAwFmgu3YVpCLrGa4=";
-+    hash = "sha256-cGMmzddP+YsyEl9IDt4rtChYZeh9n/7RfWJ87Evv6Tc=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kotlin";
+-  version = "2.3.10";
++  version = "2.3.20";
+ 
+   src = fetchurl {
+     url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
+-    sha256 = "sha256-yNVG+f9DO1KfsK1D/s6zmDEEDK4sqNF+ffRjZDaMmp4=";
++    sha256 = "sha256-IiulFs3EBSzgvp0uxq3zxcZPxTFW192R0fUxeAlDG5g=";
    };
  
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-DEaMBblHpfcrySuMqM6SGFPyEyVd8SiXYiftHQBnYdE=";
-+      vendorHash = "sha256-FaSWBeQJlvw9vXcHJ/OaFd48K8d7X86X8w7wpG84Ltw=";
-     }).goModules;
- 
-   buildInputs = [
+   propagatedBuildInputs = [ jre ];
