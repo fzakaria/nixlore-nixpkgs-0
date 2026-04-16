@@ -1,43 +1,15 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lix-diff: 1.4.1 -> 1.5.0
-Date: Thu, 16 Apr 2026 09:42:14 +0000
-Message-ID: <510541.patch.f37c0d1d23d2@nixpkgs.nixlore.dev>
-In-Reply-To: <510541@nixpkgs.nixlore.dev>
-References: <510541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.54.1 -> 2.55.0
+Date: Thu, 16 Apr 2026 09:46:52 +0000
+Message-ID: <510413.merged.1776332812@nixpkgs.nixlore.dev>
+In-Reply-To: <510413@nixpkgs.nixlore.dev>
+References: <510413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510541/commits/f37c0d1d23d2fc53d7e1127f0eb92eaaaf54bf6f
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510413
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.4.1...v1.5.0
----
- pkgs/by-name/li/lix-diff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
-index 215b952f39ac..19ad58b5f7a1 100644
---- a/pkgs/by-name/li/lix-diff/package.nix
-+++ b/pkgs/by-name/li/lix-diff/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lix-diff";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "tgirlcloud";
-     repo = "lix-diff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
-+    hash = "sha256-x2Ec3Pm80IvTzl3gw0mwWRbW1nLZ2V70KegahSDNwH0=";
-   };
- 
--  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
-+  cargoHash = "sha256-1HjmS5wvlX4gGf6AZQnN+37Y3Nf8HVSOHWG2kZCVg1Y=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Merged into master as c69b9c90aaaf7c532ed26036d61c9ddd5115f4e6.
