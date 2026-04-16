@@ -1,46 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] palemoon-bin: 34.1.0 -> 34.2.0
-Date: Thu, 16 Apr 2026 22:14:29 +0000
-Message-ID: <510723.patch.2a628c5fa614@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] qbz: 1.2.3 -> 1.2.4
+Date: Thu, 16 Apr 2026 22:14:30 +0000
+Message-ID: <510723.patch.a6fd90bea952@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/2a628c5fa6146f6a5ddb5349c1198c851471935b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/a6fd90bea9521756c8e47711ffe268c1f2c92769
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0531f9ecf50ebac6a1fee7377dbf28ffd9ca819)
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 1c14c31ce9d2b5746c560c23605f882600f54931)
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qb/qbz/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 0fd3b89e792c..14aad4fe5672 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
+index 5328d60ff79f..9cf729e63add 100644
+--- a/pkgs/by-name/qb/qbz/package.nix
++++ b/pkgs/by-name/qb/qbz/package.nix
+@@ -22,23 +22,23 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "34.1.0";
-+  version = "34.2.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "qbz";
+-  version = "1.2.3";
++  version = "1.2.4";
  
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+   src = fetchFromGitHub {
+     owner = "vicrodh";
+     repo = "qbz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-B9nnjsuC//9b4HmFjHHRvDaEkUWSfNZRyiek6aU0Gd4=";
++    hash = "sha256-3MPWLovWRmSrSfaR5ciZR2+4S7QzPYYVdVKP+mczhis=";
+   };
  
-@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-TMqk3XsNMAKfKvV1R/O2R+9bd2vnTM1qDhkVoohVCUU=";
-+          hash = "sha256-FZSPpU1L2vIJ4nn7IFBJZTxz/grjBosKgA0IivnqWxU=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-IDIJNQ3jAI0PW03mqXU9vc8xUBbNn+zCIQlJGEJp+Mk=";
-+          hash = "sha256-ESdPzyEinGv1LKO/6TF8s7IumxhOwUrgdnl4JnA8/PY=";
-         };
-       };
+-  cargoHash = "sha256-6Rv+wE2FMg58A7TDRly1wC96VmbgITX8/fh073tPuPA=";
++  cargoHash = "sha256-jc/OZi93S0Hu3ywuwNgekyezJ1qCvxWpE60mTu0Y8jU=";
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
  
+   npmDeps = fetchNpmDeps {
+     name = "qbz-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-ErO+ulCe+nx4OEHki0zKyq4HWtKfKt04VIWsDFJfCCk=";
++    hash = "sha256-JN3lQyEX1n5G1OcWuRNZl/KSfL7JEfsc4opeh4F/iAY=";
+   };
+ 
+   env.LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
