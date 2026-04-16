@@ -1,37 +1,66 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] mongodb-7_0: 7.0.30 -> 7.0.31
+Subject: [PATCH 1/1] symlinkJoin: support __structuredAttrs
 Date: Thu, 16 Apr 2026 08:19:03 +0000
-Message-ID: <510525.patch.f4d697f1cd48@nixpkgs.nixlore.dev>
-In-Reply-To: <510525@nixpkgs.nixlore.dev>
-References: <510525@nixpkgs.nixlore.dev>
+Message-ID: <510526.patch.bc67c840d62b@nixpkgs.nixlore.dev>
+In-Reply-To: <510526@nixpkgs.nixlore.dev>
+References: <510526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/f4d697f1cd482e183dcb99cf6722b0c85d684855
-X-GitHub-Login: aiwao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526/commits/bc67c840d62b6c09690c722da617781ef3aa6306
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/
-
-Fixes: CVE-2026-4147
-Fixes: CVE-2026-4148
+Use the $paths bash array from __structuredAttrs.
+Populate it from $pathsPath if passAsFile is used instead.
 ---
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../build-support/trivial-builders/default.nix |  5 ++++-
+ .../trivial-builders/test/symlink-join.nix     | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index ade835d7c432..169b829cc7b8 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.30";
--  hash = "sha256-z0stPphy9EliDkanlDCHJ+ck3p1gUTMQ83uOW7kvlmI=";
-+  version = "7.0.31";
-+  hash = "sha256-Vk/XsnYut0Hfad/X6LZw6gJX1NHc4/6XT8y1KehpLMk=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 4c7a35e15bb6..33ff9598ed3b 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -559,7 +559,10 @@ rec {
+         paths = mapPaths (path: "${path}${stripPrefix}") paths;
+         buildCommand = ''
+           mkdir -p $out
+-          for i in $(cat $pathsPath); do
++          if [ -n "''${pathsPath:-}" ] && [ -f "$pathsPath" ]; then
++            mapfile -d " " -t paths < "$pathsPath"
++          fi
++          for i in "''${paths[@]}"; do
+             ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
+               optionalString (!failOnMissing) "; fi"
+             }
+diff --git a/pkgs/build-support/trivial-builders/test/symlink-join.nix b/pkgs/build-support/trivial-builders/test/symlink-join.nix
+index d50581d3f38a..4750d9680d4a 100644
+--- a/pkgs/build-support/trivial-builders/test/symlink-join.nix
++++ b/pkgs/build-support/trivial-builders/test/symlink-join.nix
+@@ -55,6 +55,24 @@ in
+     '';
+   };
+ 
++  symlinkJoin-structured-attrs = testEqualContents {
++    assertion = "symlinkJoin-structured-attrs";
++    actual = symlinkJoin {
++      __structuredAttrs = true;
++      name = "symlinkJoin-structured-attrs";
++      paths = [
++        foo
++        bar
++        baz
++      ];
++    };
++    expected = runCommand "symlinkJoin-foo-bar-baz" { } ''
++      mkdir -p $out/{var/lib/arbitrary,etc/test.d}
++      ln -s {${foo},${bar}}/etc/test.d/* $out/etc/test.d
++      ln -s ${baz}/var/lib/arbitrary/baz $out/var/lib/arbitrary/
++    '';
++  };
++
+   symlinkJoin-strip-paths = testEqualContents {
+     assertion = "symlinkJoin-strip-paths";
+     actual = symlinkJoin {
