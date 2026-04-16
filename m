@@ -1,15 +1,24 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: fix meta.position
-Date: Thu, 16 Apr 2026 12:04:42 +0000
-Message-ID: <510557.c4259908665@nixpkgs.nixlore.dev>
-In-Reply-To: <510557@nixpkgs.nixlore.dev>
-References: <510557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] opam: 2.4.1 -> 2.5.0
+Date: Thu, 16 Apr 2026 12:13:21 +0000
+Message-ID: <510571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510557#issuecomment-4259908665
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see no issues with this. ~~however I would like to see if this does cause a huge amount of rebuilds and if so hydra should be hooked up to test any breakages with this change.~~ Resolved
+Bot-based backport to `release-25.11`, triggered by a label in #465605.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510571
+base-commit: 1f153c6e5c9dad8fc67bc0e8ba4cd87e8c44ba17
