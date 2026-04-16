@@ -1,34 +1,51 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squix: init at 0.4.0-beta
-Date: Thu, 16 Apr 2026 21:12:49 +0000
-Message-ID: <510711.r4124475728@nixpkgs.nixlore.dev>
-In-Reply-To: <510711@nixpkgs.nixlore.dev>
-References: <510711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codex-acp: 0.9.2 -> 0.12.0
+Date: Thu, 16 Apr 2026 21:14:28 +0000
+Message-ID: <510691.c4263460053@nixpkgs.nixlore.dev>
+In-Reply-To: <510691@nixpkgs.nixlore.dev>
+References: <510691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510711#pullrequestreview-4124475728
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#issuecomment-4263460053
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-Introduces a new Go-based SQL CLI tool (`squix`) into `pkgs/by-name`, and registers its upstream author as a nixpkgs maintainer.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-**Changes:**
-- Added `pkgs/by-name/sq/squix/package.nix` to build and package `squix` v0.4.0-beta via `buildGoModule`.
-- Added `eduardofuncao` to `maintainers/maintainer-list.nix` and set as the package maintainer.
+Command: `nixpkgs-review pr 510691`
+Commit: [`f24bc43edf39c9e05d338a98159ebec8a3482943`](https://github.com/NixOS/nixpkgs/commit/f24bc43edf39c9e05d338a98159ebec8a3482943) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f24bc43edf39c9e05d338a98159ebec8a3482943..pull/510691/head))
+Merge: [`0ca918164bbebd25036a806d325166bb687e736a`](https://github.com/NixOS/nixpkgs/commit/0ca918164bbebd25036a806d325166bb687e736a)
 
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/sq/squix/package.nix | New `buildGoModule` package definition for the `squix` CLI (source fetch, vendorHash, ldflags, meta). |
-| maintainers/maintainer-list.nix | Adds `eduardofuncao` maintainer entry used by the new package. |
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24531607417
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- codex-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex-acp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- codex-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- codex-acp
