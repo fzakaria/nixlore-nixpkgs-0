@@ -1,149 +1,89 @@
 From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] noctalia-qs: init at 0.0.9
-Date: Thu, 16 Apr 2026 08:18:34 +0000
-Message-ID: <510525.patch.1aca7da26475@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] noctalia-shell: 4.5.0 -> 4.6.7
+Date: Thu, 16 Apr 2026 08:18:35 +0000
+Message-ID: <510525.patch.aed81a34f58b@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/1aca7da26475973bb936297f205806bcd9c9660d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/aed81a34f58b429f62da6772d1d81ee6efac8533
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+shell
 ---
- .../0001-fix-unneccessary-reloads.patch       | 23 +++++
- pkgs/by-name/no/noctalia-qs/package.nix       | 93 +++++++++++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/no/noctalia-qs/0001-fix-unneccessary-reloads.patch
- create mode 100644 pkgs/by-name/no/noctalia-qs/package.nix
+ pkgs/by-name/no/noctalia-shell/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/no/noctalia-qs/0001-fix-unneccessary-reloads.patch b/pkgs/by-name/no/noctalia-qs/0001-fix-unneccessary-reloads.patch
-new file mode 100644
-index 000000000000..85d4a74b9ad5
---- /dev/null
-+++ b/pkgs/by-name/no/noctalia-qs/0001-fix-unneccessary-reloads.patch
-@@ -0,0 +1,23 @@
-+diff --git a/src/core/generation.cpp b/src/core/generation.cpp
-+index c68af71..4967562 100644
-+--- a/src/core/generation.cpp
-++++ b/src/core/generation.cpp
-+@@ -172,12 +172,18 @@ void EngineGeneration::setWatchingFiles(bool watching) {
-+ 		if (this->watcher == nullptr) {
-+ 			this->watcher = new QFileSystemWatcher();
-+ 
-++			// note: not using canonicalFilePath() here on purpose,
-++			//       since the path could be a link to the nix store
-++			//       and the link might change
-++
-+ 			for (auto& file: this->scanner.scannedFiles) {
-++				if (file.startsWith("/nix/store/")) continue;
-+ 				this->watcher->addPath(file);
-+ 				this->watcher->addPath(QFileInfo(file).dir().absolutePath());
-+ 			}
-+ 
-+ 			for (auto& file: this->extraWatchedFiles) {
-++				if (file.startsWith("/nix/store/")) continue;
-+ 				this->watcher->addPath(file);
-+ 				this->watcher->addPath(QFileInfo(file).dir().absolutePath());
-+ 			}
-diff --git a/pkgs/by-name/no/noctalia-qs/package.nix b/pkgs/by-name/no/noctalia-qs/package.nix
-new file mode 100644
-index 000000000000..265eae434676
---- /dev/null
-+++ b/pkgs/by-name/no/noctalia-qs/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+
-+  pkg-config,
-+  cmake,
-+  ninja,
-+  spirv-tools,
-+  qt6,
-+  breakpad,
-+  jemalloc,
-+  cli11,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  libxcb,
-+  libdrm,
-+  libgbm ? null,
-+  vulkan-headers,
-+  pipewire,
-+  pam,
-+  polkit,
-+  glib,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "noctalia-qs";
-+  version = "0.0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "noctalia-dev";
-+    repo = "noctalia-qs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oRqz+5AbNKfUWWwN5c83CsSOsUWVGITh0HZg+wX5Q/8=";
-+  };
-+
-+  patches = [
-+    ./0001-fix-unneccessary-reloads.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    spirv-tools
-+    pkg-config
-+    qt6.qtwayland
-+    qt6.wrapQtAppsHook
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtwayland
-+    qt6.qtsvg
-+    cli11
-+    wayland
-+    wayland-protocols
-+    libdrm
-+    libgbm
-+    vulkan-headers
-+    breakpad
-+    jemalloc
-+    libxcb
-+    pam
-+    pipewire
-+    polkit
-+    glib
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "DISTRIBUTOR" "Nixpkgs")
-+    (lib.cmakeBool "DISTRIBUTOR_DEBUGINFO_AVAILABLE" true)
-+    (lib.cmakeFeature "INSTALL_QML_PREFIX" qt6.qtbase.qtQmlPrefix)
-+    (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
-+  ];
-+
-+  cmakeBuildType = "RelWithDebInfo";
-+  separateDebugInfo = true;
-+  dontStrip = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/noctalia-dev/noctalia-qs";
-+    description = "Flexbile QtQuick based desktop shell toolkit";
-+    license = lib.licenses.lgpl3Only;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "quickshell";
-+    maintainers = with lib.maintainers; [ iynaix ];
-+  };
-+})
+diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
+index ad18205b0b15..686661c059cd 100644
+--- a/pkgs/by-name/no/noctalia-shell/package.nix
++++ b/pkgs/by-name/no/noctalia-shell/package.nix
+@@ -6,7 +6,7 @@
+ 
+   # build
+   qt6,
+-  quickshell,
++  noctalia-qs,
+ 
+   # runtime deps
+   bluez,
+@@ -16,6 +16,7 @@
+   ddcutil,
+   wlsunset,
+   wl-clipboard,
++  wlr-randr,
+   imagemagick,
+   wget,
+   gpu-screen-recorder,
+@@ -37,6 +38,7 @@
+   ddcutilSupport ? true,
+   wlsunsetSupport ? true,
+   wl-clipboardSupport ? true,
++  wlr-randrSupport ? true,
+   imagemagickSupport ? true,
+   calendarSupport ? false,
+   # gpu-screen-recorder support was moved to an optional plugin in v4.0.0
+@@ -54,6 +56,7 @@ let
+   ++ lib.optional ddcutilSupport ddcutil
+   ++ lib.optional wlsunsetSupport wlsunset
+   ++ lib.optional wl-clipboardSupport wl-clipboard
++  ++ lib.optional wlr-randrSupport wlr-randr
+   ++ lib.optional imagemagickSupport imagemagick
+   ++ lib.optional gpuScreenRecorderSupport gpu-screen-recorder;
+ 
+@@ -68,13 +71,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "noctalia-shell";
+-  version = "4.5.0";
++  version = "4.6.7";
+ 
+   src = fetchFromGitHub {
+     owner = "noctalia-dev";
+     repo = "noctalia-shell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y5P0RYO9NKxa4UZBoGmmxtz3mEwJrBOfvdLJRGjV2Os=";
++    hash = "sha256-6fuxf185uga/AaeFgN6VUygGE8bUEkzZSA1UQ1FFes4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -90,7 +93,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out/share/noctalia-shell $out/bin
+-    ln -s ${quickshell}/bin/qs $out/bin/noctalia-shell
++    ln -s ${noctalia-qs}/bin/qs $out/bin/noctalia-shell
+ 
+     cp -R \
+       Assets Commons CREDITS.md Helpers Modules Services Shaders Scripts Widgets shell.qml \
+@@ -119,6 +122,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     mainProgram = "noctalia-shell";
+     maintainers = with lib.maintainers; [ spacedentist ];
+-    platforms = quickshell.meta.platforms;
++    platforms = noctalia-qs.meta.platforms;
+   };
+ })
