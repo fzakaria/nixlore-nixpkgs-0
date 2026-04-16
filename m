@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 149.0-1 -> 149.0.2-2
-Date: Thu, 16 Apr 2026 22:18:58 +0000
-Message-ID: <510720.merged.1776377938@nixpkgs.nixlore.dev>
-In-Reply-To: <510720@nixpkgs.nixlore.dev>
-References: <510720@nixpkgs.nixlore.dev>
+Subject: Re: Odd Homepage for `miracle-wm`
+Date: Thu, 16 Apr 2026 22:23:33 +0000
+Message-ID: <510721.c4263808732@nixpkgs.nixlore.dev>
+In-Reply-To: <510721@nixpkgs.nixlore.dev>
+References: <510721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510720
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510721#issuecomment-4263808732
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c6dca5b5d3f7dfc1820cfad529ad5c3ba5cd30b5.
+Actually, I guess https://miracle-wm.org/ would be the correct thing to link now.
