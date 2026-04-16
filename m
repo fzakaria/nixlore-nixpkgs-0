@@ -1,17 +1,15 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.1.2 -> 3.2.0
-Date: Thu, 16 Apr 2026 14:14:39 +0000
-Message-ID: <510476.r4121579884@nixpkgs.nixlore.dev>
-In-Reply-To: <510476@nixpkgs.nixlore.dev>
-References: <510476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-salesforce: unbreak
+Date: Thu, 16 Apr 2026 14:14:54 +0000
+Message-ID: <510056.merged.1776348894@nixpkgs.nixlore.dev>
+In-Reply-To: <510056@nixpkgs.nixlore.dev>
+References: <510056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510476#pullrequestreview-4121579884
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510056
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jkachmar <jkachmar@users.noreply.github.com>
+Merged into master as b728d52f319c834e3cf40a3fe5cd1d97a3ad8beb.
