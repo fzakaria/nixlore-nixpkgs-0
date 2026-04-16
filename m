@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dzuberi" <dzuberi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.11.1 -> 0.12.0
-Date: Thu, 16 Apr 2026 21:16:24 +0000
-Message-ID: <510496.r4124489929@nixpkgs.nixlore.dev>
-In-Reply-To: <510496@nixpkgs.nixlore.dev>
-References: <510496@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cemu
+Date: Thu, 16 Apr 2026 21:19:30 +0000
+Message-ID: <510173.c4263484630@nixpkgs.nixlore.dev>
+In-Reply-To: <510173@nixpkgs.nixlore.dev>
+References: <510173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510496#pullrequestreview-4124489929
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510173#issuecomment-4263484630
+X-GitHub-Login: dzuberi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should still be `migrate-to-uv: 0.11.1 -> 0.12.0`, the owner change is secondary.
+Do you have any idea what file the change was in? I compared nixos-unstable to nixos-unstable-small but didn't see changes either in `cemu` or in `imgui`
