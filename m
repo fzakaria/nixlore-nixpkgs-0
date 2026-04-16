@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
-Date: Thu, 16 Apr 2026 20:23:30 +0000
-Message-ID: <510385.rc3096155005@nixpkgs.nixlore.dev>
-In-Reply-To: <510385.rc3095861344@nixpkgs.nixlore.dev>
-References: <510385@nixpkgs.nixlore.dev> <510385.rc3095861344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendir: 0.45.2 -> 0.45.3
+Date: Thu, 16 Apr 2026 20:25:00 +0000
+Message-ID: <510531.merged.1776371100@nixpkgs.nixlore.dev>
+In-Reply-To: <510531@nixpkgs.nixlore.dev>
+References: <510531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#discussion_r3096155005
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510531
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-> @@ -111,17 +102,8 @@ let
-> [...]
-> -          --set vmStartScripts "''${vmStartScripts[*]}" \
-> -          --set vmNames "''${vmNames[*]}" \
-> -          --set containerStartScripts "''${containerStartScripts[*]}" \
-> -          --set containerNames "''${containerNames[*]}" \
-> -          --set testScript "$out/test-script" \
-> -          --set globalTimeout "${toString config.globalTimeout}" \
-> -          --set vlans '${toString vlans}' \
-> -          --set logLevel "${config.logLevel}" \
-
-oh this should be part of the config. gonna fix it.
+Merged into master as 78f0e59fc07e15f9ed092fae866673aea8acc1f6.
