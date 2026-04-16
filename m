@@ -1,44 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
-Date: Thu, 16 Apr 2026 11:38:01 +0000
-Message-ID: <454832.c4259747948@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 15:11:45 +0000
+Message-ID: <454832.c4261177601@nixpkgs.nixlore.dev>
 In-Reply-To: <454832@nixpkgs.nixlore.dev>
 References: <454832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-4259747948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-4261177601
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are failing:
+## `nixpkgs-review` result
 
-```
-buildPhase completed in 7 minutes 21 seconds
-Running phase: checkPhase
-check flags: -j24 SHELL=/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash NODEKTEC=1 NOGITHUB=1 NOHIDES=1 NOPCSC=1 NOVATEK=1 SYSPREFIX=/ SYSROOT=/nix/store/sfd2ffwiz02c486mbb5v0cv2m5h0y1ha-tsduck-3.43-4549 VERBOSE=y test
-\
-TSPLUGINS_PATH=/build/source/bin/release-x86_64-localhost LD_LIBRARY_PATH=/build/source/bin/release-x86_64-localhost \
-TS_CURL_RETRY="RETRY=5,INTERVAL=100,HOST=tsduck.io" \
-/build/source/bin/release-x86_64-localhost/utest 
-*** MemoryPluginTest::All, incorrect value, utestMemoryPlugin.cpp, line 209
-expected: 3 ("REF_PACKETS_COUNT")
-actual:   0 ("output_packets.size()")
-*** MessageQueueTest::Queue, assertion failure, utestMessageQueue.cpp, line 145
-condition: thread.start()
-*** ThreadTest::DeleteWhenTerminated, assertion failure, utestThread.cpp, line 190
-condition: thread->start()
-*** ThreadTest::MutexTimeout, assertion failure, utestThread.cpp, line 258
-condition: thread.start()
-*** ThreadTest::Termination, assertion failure, utestThread.cpp, line 141
-condition: thread.start()
-*** TSProcessorTest::Processing, incorrect value, utestTSProcessor.cpp, line 230
-expected: 5 ("5")
-actual:   1 ("handler1.logs.size()")
-*** FAILURES (6 tests FAILED, 682 passed, 6 assertions FAILED, 32561 passed)
-make[2]: *** [Makefile:45: test-shared] Error 1
-make[1]: *** [Makefile:42: test] Error 2
-make: *** [Makefile:29: test] Error 2
-error: Cannot build '/nix/store/hh3i55xk8fqm2pl03nmv7n6jfswradj8-tsduck-3.43-4549.drv'.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 454832`
+Commit: `42074b672d00e6087fb675473c8c29cda18133cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tsduck
