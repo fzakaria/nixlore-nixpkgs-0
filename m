@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] kubevirt: 1.8.1 -> 1.8.2
-Date: Thu, 16 Apr 2026 10:30:39 +0000
-Message-ID: <510553.patch.4c2ca63b8400@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] intel-cmt-cat: 25.04 -> 26.03
+Date: Thu, 16 Apr 2026 10:30:40 +0000
+Message-ID: <510553.patch.751e89b73535@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/4c2ca63b8400897e90272646f7ba263044e2e79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/751e89b7353549342281961aed8e664ff7fd98f0
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubevirt/package.nix | 4 ++--
+ pkgs/by-name/in/intel-cmt-cat/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubevirt/package.nix b/pkgs/by-name/ku/kubevirt/package.nix
-index 1476f05d774f..ef233f4fb9b5 100644
---- a/pkgs/by-name/ku/kubevirt/package.nix
-+++ b/pkgs/by-name/ku/kubevirt/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/in/intel-cmt-cat/package.nix b/pkgs/by-name/in/intel-cmt-cat/package.nix
+index 22d1b89d5fd6..7c469dc1cb6c 100644
+--- a/pkgs/by-name/in/intel-cmt-cat/package.nix
++++ b/pkgs/by-name/in/intel-cmt-cat/package.nix
+@@ -5,14 +5,14 @@
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "kubevirt";
--  version = "1.8.1";
-+  version = "1.8.2";
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "25.04";
++  version = "26.03";
+   pname = "intel-cmt-cat";
  
    src = fetchFromGitHub {
-     owner = "kubevirt";
-     repo = "kubevirt";
+     owner = "intel";
+     repo = "intel-cmt-cat";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-EBF2Pkw4Yl8D5ghE/SA/NOwC2lUQwpk1JZkujWPce6E=";
-+    hash = "sha256-YSrMJz0L0Ybw5G6p42YAMMa1D1xc9G8sBLdxjxz3axg=";
+-    sha256 = "sha256-Sbxfa9F+TSv2A8nilrB0PD312v1qN++k8Pezd7wd0PA=";
++    sha256 = "sha256-uGSWpP5CWyUpdLX5F/Lpiqbcdb0Zldeh5XSjptUqLqY=";
    };
  
-   vendorHash = null;
+   enableParallelBuilding = true;
