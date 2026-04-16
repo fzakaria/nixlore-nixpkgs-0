@@ -1,31 +1,33 @@
-From: "Junaid Q" <j@junaidq.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] cozempic: enable __structuredAttrs
+Subject: [PATCH 1/1] luanti: add knownVulnerabilities affecting versions >= 5.0.0 < 5.15.2
 Date: Thu, 16 Apr 2026 08:57:02 +0000
-Message-ID: <510534.patch.0ead8b89d46f@nixpkgs.nixlore.dev>
-In-Reply-To: <510534@nixpkgs.nixlore.dev>
-References: <510534@nixpkgs.nixlore.dev>
+Message-ID: <510535.patch.c0e1ef86a3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <510535@nixpkgs.nixlore.dev>
+References: <510535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510534/commits/0ead8b89d46f765855c0ca5f3dcef34f5d91bb85
-X-GitHub-Login: junaidtitan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510535/commits/c0e1ef86a3c02429afdc41dc8e5a420a4f159a6b
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not-cherry-picked-because: Fixed in master with #510495 d44d5d525247db33d2a8cd744f5360913709db46
 ---
- pkgs/by-name/co/cozempic/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/lu/luanti/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/co/cozempic/package.nix b/pkgs/by-name/co/cozempic/package.nix
-index d8dad5b9183f..9240e29d39de 100644
---- a/pkgs/by-name/co/cozempic/package.nix
-+++ b/pkgs/by-name/co/cozempic/package.nix
-@@ -9,6 +9,8 @@ python3Packages.buildPythonApplication rec {
-   version = "1.7.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-mHjKHg3d5ptHjWbwzgtNWrtJ7MEF9JPlH/+gpzhDaog=";
+diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
+index 2d162b616316..9d55465d4142 100644
+--- a/pkgs/by-name/lu/luanti/package.nix
++++ b/pkgs/by-name/lu/luanti/package.nix
+@@ -155,5 +155,9 @@ stdenv.mkDerivation (finalAttrs: {
+       jk
+     ];
+     mainProgram = if buildClient then "luanti" else "luantiserver";
++    knownVulnerabilities = [
++      "GHSA-22c4-238c-m5j4: HTTP API and insecure environment access control bypass"
++      "GHSA-g596-mf82-w8c3: Mod security sandbox escape"
++    ];
+   };
+ })
