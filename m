@@ -1,66 +1,37 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symlinkJoin: support __structuredAttrs
-Date: Thu, 16 Apr 2026 08:19:03 +0000
-Message-ID: <510526.patch.bc67c840d62b@nixpkgs.nixlore.dev>
-In-Reply-To: <510526@nixpkgs.nixlore.dev>
-References: <510526@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] volanta: 1.15.3 -> 1.16.3
+Date: Thu, 16 Apr 2026 08:19:04 +0000
+Message-ID: <510525.patch.72277e08fda0@nixpkgs.nixlore.dev>
+In-Reply-To: <510525@nixpkgs.nixlore.dev>
+References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526/commits/bc67c840d62b6c09690c722da617781ef3aa6306
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/72277e08fda0580d0ac9ef9980475c2083635cc7
+X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the $paths bash array from __structuredAttrs.
-Populate it from $pathsPath if passAsFile is used instead.
 ---
- .../build-support/trivial-builders/default.nix |  5 ++++-
- .../trivial-builders/test/symlink-join.nix     | 18 ++++++++++++++++++
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ pkgs/by-name/vo/volanta/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 4c7a35e15bb6..33ff9598ed3b 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -559,7 +559,10 @@ rec {
-         paths = mapPaths (path: "${path}${stripPrefix}") paths;
-         buildCommand = ''
-           mkdir -p $out
--          for i in $(cat $pathsPath); do
-+          if [ -n "''${pathsPath:-}" ] && [ -f "$pathsPath" ]; then
-+            mapfile -d " " -t paths < "$pathsPath"
-+          fi
-+          for i in "''${paths[@]}"; do
-             ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
-               optionalString (!failOnMissing) "; fi"
-             }
-diff --git a/pkgs/build-support/trivial-builders/test/symlink-join.nix b/pkgs/build-support/trivial-builders/test/symlink-join.nix
-index d50581d3f38a..4750d9680d4a 100644
---- a/pkgs/build-support/trivial-builders/test/symlink-join.nix
-+++ b/pkgs/build-support/trivial-builders/test/symlink-join.nix
-@@ -55,6 +55,24 @@ in
-     '';
+diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+index 50e195594a5e..49710588a6b8 100644
+--- a/pkgs/by-name/vo/volanta/package.nix
++++ b/pkgs/by-name/vo/volanta/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ let
+   pname = "volanta";
+-  version = "1.15.3";
+-  build = "64ba2e0c";
++  version = "1.16.3";
++  build = "581a1e68";
+   src = fetchurl {
+     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
+-    hash = "sha256-rTonFExYHXLuRWf98IsNE7KqGrRMRC+Hke6CGKJWLAA=";
++    hash = "sha256-5187tE37dRyqjBa8P0Jwio2lBd8qd+tEZgl/98nGQy8=";
    };
- 
-+  symlinkJoin-structured-attrs = testEqualContents {
-+    assertion = "symlinkJoin-structured-attrs";
-+    actual = symlinkJoin {
-+      __structuredAttrs = true;
-+      name = "symlinkJoin-structured-attrs";
-+      paths = [
-+        foo
-+        bar
-+        baz
-+      ];
-+    };
-+    expected = runCommand "symlinkJoin-foo-bar-baz" { } ''
-+      mkdir -p $out/{var/lib/arbitrary,etc/test.d}
-+      ln -s {${foo},${bar}}/etc/test.d/* $out/etc/test.d
-+      ln -s ${baz}/var/lib/arbitrary/baz $out/var/lib/arbitrary/
-+    '';
-+  };
-+
-   symlinkJoin-strip-paths = testEqualContents {
-     assertion = "symlinkJoin-strip-paths";
-     actual = symlinkJoin {
+   appImageContents = appimageTools.extract { inherit pname version src; };
+ in
