@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.asdf: 5.1.0 -> 5.2.0
-Date: Thu, 16 Apr 2026 10:29:57 +0000
-Message-ID: <510553.patch.3321cda0feab@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] marp-cli: 4.2.3 -> 4.3.1
+Date: Thu, 16 Apr 2026 10:29:58 +0000
+Message-ID: <510553.patch.ae9f2b33e109@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/3321cda0feabc8f27a21978737106b2ac13c0e17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/ae9f2b33e109a2f81b7beb2139eb1582507f2271
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/marp-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index 8a921df9f281..55a885843f2a 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/by-name/ma/marp-cli/package.nix b/pkgs/by-name/ma/marp-cli/package.nix
+index ffc186e8356c..c9dc8bb1c3af 100644
+--- a/pkgs/by-name/ma/marp-cli/package.nix
++++ b/pkgs/by-name/ma/marp-cli/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "asdf";
--  version = "5.1.0";
-+  version = "5.2.0";
-   pyproject = true;
+ buildNpmPackage rec {
+   pname = "marp-cli";
+-  version = "4.2.3";
++  version = "4.3.1";
  
    src = fetchFromGitHub {
-     owner = "asdf-format";
-     repo = "asdf";
-     tag = version;
--    hash = "sha256-pET6isOd8u0mK+axgedUcQkz4y5PCSzPMy+LOqEgtEs=";
-+    hash = "sha256-StudmLkXINe/lIJneid763jBdo6jAHlnjj4PHsGFxwM=";
+     owner = "marp-team";
+     repo = "marp-cli";
+     rev = "v${version}";
+-    hash = "sha256-CvQq9qndD9S/9t8UBpewQsW83CfV3BXftfFgFZ5Lttk=";
++    hash = "sha256-Dj3DkHgoez4S2TtQQ9KlOWUFZkKDy5lUoNUhPkgUu64=";
    };
  
-   build-system = [
+-  npmDepsHash = "sha256-VbpseSPH8uncCWiHtXBvCBARflXCCVTltmLO4uB8qmc=";
++  npmDepsHash = "sha256-tPFc7b5OtjRJiD8yGLOYiAMQ7NroJvGlpIvRlrq2TxQ=";
+   npmPackFlags = [ "--ignore-scripts" ];
+   makeCacheWritable = true;
+ 
