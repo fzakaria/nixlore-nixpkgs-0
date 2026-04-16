@@ -1,31 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miracle-wm: Point meta.homepage to the actual homepage
-Date: Thu, 16 Apr 2026 22:26:31 +0000
-Message-ID: <510727.patch.6f4b55f45f99@nixpkgs.nixlore.dev>
-In-Reply-To: <510727@nixpkgs.nixlore.dev>
-References: <510727@nixpkgs.nixlore.dev>
+Subject: Re: Odd Homepage for `miracle-wm`
+Date: Thu, 16 Apr 2026 22:26:42 +0000
+Message-ID: <510721.c4263823206@nixpkgs.nixlore.dev>
+In-Reply-To: <510721@nixpkgs.nixlore.dev>
+References: <510721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510727/commits/6f4b55f45f9930b98d8cd541425f0bc9a2c00e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510721#issuecomment-4263823206
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miracle-wm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
-index 0524b964ef30..d934163a9798 100644
---- a/pkgs/by-name/mi/miracle-wm/package.nix
-+++ b/pkgs/by-name/mi/miracle-wm/package.nix
-@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       See the user guide for info on how to use miracle-wm: https://wiki.miracle-wm.org/v${finalAttrs.version}/
-     '';
--    homepage = "https://github.com/mattkae/miracle-wm";
-+    homepage = "https://miracle-wm.org";
-     changelog = "https://github.com/miracle-wm-org/miracle-wm/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "miracle-wm";
+https://github.com/NixOS/nixpkgs/pull/510727
