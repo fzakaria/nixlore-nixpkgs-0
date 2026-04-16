@@ -1,43 +1,114 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] firebase-tools: 15.9.1 -> 15.11.0
-Date: Thu, 16 Apr 2026 08:20:05 +0000
-Message-ID: <510525.patch.387ffb815037@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] maintainers: remove fabiangd
+Date: Thu, 16 Apr 2026 08:20:06 +0000
+Message-ID: <510525.patch.d6728ac01808@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/387ffb81503706f5959bec73f9eea30f076d6a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/d6728ac01808e647bd979dfcd4c2db4bc7ce0805
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix                      | 6 ------
+ pkgs/by-name/fp/fprettify/package.nix                | 2 +-
+ pkgs/by-name/hy/hyper/package.nix                    | 1 -
+ pkgs/by-name/py/pylint-exit/package.nix              | 2 +-
+ pkgs/development/python-modules/anybadge/default.nix | 2 +-
+ pkgs/development/python-modules/ipympl/default.nix   | 1 -
+ pkgs/development/python-modules/qutip/default.nix    | 2 +-
+ 7 files changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index da402b2fba65..1950331c82dd 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -11,17 +11,17 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "15.9.1";
-+  version = "15.11.0";
-   nodejs = nodejs_22;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${version}";
--    hash = "sha256-FSgDzxd0C8DmDfcRmo3i8G1xkOYvyeQEaWxMYVdUOr4=";
-+    hash = "sha256-QjY76mikVl0P0YY0YsvUFDsN8DAway175mm9orWrNLc=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ef3ae6d7e88f..e204dc4f2400 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8488,12 +8488,6 @@
+     githubId = 116184;
+     keys = [ { fingerprint = "2F6C 930F D3C4 7E38 6AFA  4EB4 E23C D2DD 36A4 397F"; } ];
    };
- 
--  npmDepsHash = "sha256-uMSNrXHg9FWaYDok/BxKkpy2cF+Go7YbgjFJZbnktoo=";
-+  npmDepsHash = "sha256-dM+IiU360JvO2UN1EKuMvDedEnPLfc/B4mwHNPNFxbE=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+-  fabiangd = {
+-    email = "fabian.g.droege@gmail.com";
+-    name = "Fabian G. Dröge";
+-    github = "FabianGD";
+-    githubId = 40316600;
+-  };
+   fabianhauser = {
+     email = "fabian.nixos@fh2.ch";
+     github = "fabianhauser";
+diff --git a/pkgs/by-name/fp/fprettify/package.nix b/pkgs/by-name/fp/fprettify/package.nix
+index 06d6443f6120..71bae9aa8d1f 100644
+--- a/pkgs/by-name/fp/fprettify/package.nix
++++ b/pkgs/by-name/fp/fprettify/package.nix
+@@ -33,6 +33,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     mainProgram = "fprettify";
+     homepage = "https://pypi.org/project/fprettify/";
+     license = with lib.licenses; [ gpl3Only ];
+-    maintainers = with lib.maintainers; [ fabiangd ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/hy/hyper/package.nix b/pkgs/by-name/hy/hyper/package.nix
+index bc8b874c38d9..0765ad1482a3 100644
+--- a/pkgs/by-name/hy/hyper/package.nix
++++ b/pkgs/by-name/hy/hyper/package.nix
+@@ -112,7 +112,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://hyper.is/";
+     maintainers = with lib.maintainers; [
+       puffnfresh
+-      fabiangd
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.mit;
+diff --git a/pkgs/by-name/py/pylint-exit/package.nix b/pkgs/by-name/py/pylint-exit/package.nix
+index 5a99780225ad..4809bc959940 100644
+--- a/pkgs/by-name/py/pylint-exit/package.nix
++++ b/pkgs/by-name/py/pylint-exit/package.nix
+@@ -37,6 +37,6 @@ buildPythonApplication rec {
+     description = "Utility to handle pylint exit codes in an OS-friendly way";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/jongracecox/pylint-exit";
+-    maintainers = [ lib.maintainers.fabiangd ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/anybadge/default.nix b/pkgs/development/python-modules/anybadge/default.nix
+index cff2997e78ec..8f71314fd8f7 100644
+--- a/pkgs/development/python-modules/anybadge/default.nix
++++ b/pkgs/development/python-modules/anybadge/default.nix
+@@ -57,6 +57,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jongracecox/anybadge";
+     changelog = "https://github.com/jongracecox/anybadge/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fabiangd ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+index 7f009c27b255..8f20837d27d9 100644
+--- a/pkgs/development/python-modules/ipympl/default.nix
++++ b/pkgs/development/python-modules/ipympl/default.nix
+@@ -82,7 +82,6 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/matplotlib/jupyter-matplotlib";
+     maintainers = with lib.maintainers; [
+       jluttine
+-      fabiangd
+     ];
+     license = lib.licenses.bsd3;
+   };
+diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+index 4014c1310060..b35b1857396b 100644
+--- a/pkgs/development/python-modules/qutip/default.nix
++++ b/pkgs/development/python-modules/qutip/default.nix
+@@ -96,7 +96,7 @@ buildPythonPackage rec {
+     homepage = "https://qutip.org/";
+     changelog = "https://github.com/qutip/qutip/releases/tag/${src.tag}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ fabiangd ];
++    maintainers = [ ];
+     badPlatforms = [
+       # Tests fail at ~80%
+       # ../tests/test_animation.py::test_result_state Fatal Python error: Aborted
