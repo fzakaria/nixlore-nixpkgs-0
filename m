@@ -1,16 +1,24 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix icon by moving to valid path
-Date: Thu, 16 Apr 2026 07:53:38 +0000
-Message-ID: <510472.c4258305357@nixpkgs.nixlore.dev>
-In-Reply-To: <510472@nixpkgs.nixlore.dev>
-References: <510472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.11] linuxPackages.bcachefs: allow kernel 7.0; bcachefs-tools: 1.36.1 -> 1.37.4
+Date: Thu, 16 Apr 2026 07:55:04 +0000
+Message-ID: <510522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510472#issuecomment-4258305357
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz There are two packages that were copied to hicolor/1024x1024 instead of hicolor/1024x1024/apps; I overlooked them during my search.
-I opened #510521 to fix the remaining packages.
+Bot-based backport to `release-25.11`, triggered by a label in #509603.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510522
+base-commit: 957bcfd744ef518fbe53a03fc4f246576b64e548
