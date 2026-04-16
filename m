@@ -1,45 +1,35 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] avfs: 1.2.0 -> 1.3.0
-Date: Thu, 16 Apr 2026 19:04:49 +0000
-Message-ID: <510688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tbutter
+Date: Thu, 16 Apr 2026 19:04:50 +0000
+Message-ID: <510688.patch.53d0f0af89c3@nixpkgs.nixlore.dev>
+In-Reply-To: <510688@nixpkgs.nixlore.dev>
+References: <510688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510688/commits/53d0f0af89c3cf43137cb033ee9ba7cd27833f7f
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes darwin build and updates version to 1.3.0
-
-Changes from 1.2.0 to 1.3.0 (2026-03-01)
-  - implemented fast random access when using the system zlib instead
-    of the internal zlib version. The system zlib will now be used
-    by default if available.
-  - fixed a possible deadlock with zlib in zlib archive access.
-  - added support for fuse version 3.
-  - updated autotools files.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510688
-base-commit: ca8c62a50e124cbc28bb118bdbd307be8186decd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ad86c2b1db6..16032d74aaea 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26584,6 +26584,12 @@
+     githubId = 156964;
+     name = "Thomas Boerger";
+   };
++  tbutter = {
++    email = "tbutter@gmail.com";
++    github = "tbutter";
++    githubId = 1336537;
++    name = "Thomas Butter";
++  };
+   tc-kaluza = {
+     github = "tc-kaluza";
+     githubId = 101565936;
