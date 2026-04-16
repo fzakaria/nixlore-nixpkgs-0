@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] headlamp, headlamp-server, headlamp-frontend: init at 0.41.0
-Date: Thu, 16 Apr 2026 23:35:49 +0000
-Message-ID: <504779.rc3096994220@nixpkgs.nixlore.dev>
-In-Reply-To: <504779.patch.3711f251d961@nixpkgs.nixlore.dev>
-References: <504779@nixpkgs.nixlore.dev> <504779.patch.3711f251d961@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 23:56:25 +0000
+Message-ID: <504779.rc3097074137@nixpkgs.nixlore.dev>
+In-Reply-To: <504779.rc3096994220@nixpkgs.nixlore.dev>
+References: <504779@nixpkgs.nixlore.dev> <504779.rc3096994220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504779#discussion_r3096994220
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504779#discussion_r3097074137
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    postPatch = ''
 > +      chmod u+w ..
 
-Can we avoid this? Can't we set the buildNpmPackage option to make things writeable?
+I'm not sure what you're talking about. From what I can tell, the only writability option is makeCacheWritable but it only affects the npm cache directory, not the source/parent directory..
