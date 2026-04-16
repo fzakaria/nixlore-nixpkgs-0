@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] prismlauncher-unwrapped: 11.0.1 -> 11.0.2
-Date: Thu, 16 Apr 2026 17:40:24 +0000
-Message-ID: <510646.merged.1776361224@nixpkgs.nixlore.dev>
-In-Reply-To: <510646@nixpkgs.nixlore.dev>
-References: <510646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] claude-code: 2.1.107 -> 2.1.111
+Date: Thu, 16 Apr 2026 17:44:31 +0000
+Message-ID: <510655.c4262222647@nixpkgs.nixlore.dev>
+In-Reply-To: <510655@nixpkgs.nixlore.dev>
+References: <510655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510646
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510655#issuecomment-4262222647
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 67664cad2361605c8fce9712d9ce6a8e026d2380.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510655`
+Commit: `07c555d0c68eb7edc16dec3728fdaffa37722813`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
