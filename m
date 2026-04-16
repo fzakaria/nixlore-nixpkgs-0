@@ -1,19 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim 2026 roadmap
-Date: Thu, 16 Apr 2026 15:10:33 +0000
-Message-ID: <498672.c4261169432@nixpkgs.nixlore.dev>
-In-Reply-To: <498672@nixpkgs.nixlore.dev>
-References: <498672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
+Date: Thu, 16 Apr 2026 15:59:00 +0000
+Message-ID: <498932.rc3094576518@nixpkgs.nixlore.dev>
+In-Reply-To: <498932.patch.a64df99abac4@nixpkgs.nixlore.dev>
+References: <498932@nixpkgs.nixlore.dev> <498932.patch.a64df99abac4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498672#issuecomment-4261169432
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932#discussion_r3094576518
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A recurrent issue in support and quite confusing to user is how neovim gets wrapped by default, ignoring user config all of a sudden eg.: 
-https://github.com/NixOS/nixpkgs/issues/177375 . 
-I also regret that nixpkgs uses X / X-unwrapped instead of X / X-wrapped.
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -214,22 +214,24 @@ rec {
+>            pkgs.brotli
+>            pkgs.python3
+>          ];
+> -        passAsFile = [ "options" ];
+>          options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
 
-I think we could try (over 2 releases probably, I havent a defined technical plan to handle the migration yet) to rename `neovim-unwrapped` into `neovim` and people wanting nixpkgs to preconfigure neovim would need to opt-in with `preconfigureNeovim { plugins = [];}` (or whatever name, `wrapNeovim` being already taken). This would remove the suprise factor.
+Now that we have structured attrs, we could pass the "options json" in as an actual attrset. We would need to recursively remove string context and/or derivations, though. The buildscript can then just read `.options` from `NIX_ATTRS_JSON_FILE`.
+
+The main advantage is that the derivation becomes much more inspectable, extensible, etc.
