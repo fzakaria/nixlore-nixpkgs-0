@@ -1,17 +1,17 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: remove eval-time warning
-Date: Thu, 16 Apr 2026 15:21:46 +0000
-Message-ID: <510375.rc3094324941@nixpkgs.nixlore.dev>
-In-Reply-To: <510375.rc3093689178@nixpkgs.nixlore.dev>
-References: <510375@nixpkgs.nixlore.dev> <510375.rc3093689178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrtag: 0.20.0 -> 0.31.0
+Date: Thu, 16 Apr 2026 15:40:02 +0000
+Message-ID: <510137.c4261373203@nixpkgs.nixlore.dev>
+In-Reply-To: <510137@nixpkgs.nixlore.dev>
+References: <510137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510375#discussion_r3094324941
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510137#issuecomment-4261373203
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+> its probably possible to skip the failing test on darwin with `checkFlags`, i don't know the syntax to skip go tests tho
 
-I think we should fix our CI now, and figure out a way to do this better later.
+Forgot about that, it used to fail on Linux as well, so when I was building it myself, I just set `doCheck = false`. Not a big fan of that, let me see what I can figure out about this.
