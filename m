@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm-tui: init at 0.5.2
-Date: Thu, 16 Apr 2026 09:47:03 +0000
-Message-ID: <505040.c4259023800@nixpkgs.nixlore.dev>
-In-Reply-To: <505040@nixpkgs.nixlore.dev>
-References: <505040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 13.0 -> 14.2
+Date: Thu, 16 Apr 2026 10:14:20 +0000
+Message-ID: <504948.r4120069004@nixpkgs.nixlore.dev>
+In-Reply-To: <504948@nixpkgs.nixlore.dev>
+References: <504948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505040#issuecomment-4259023800
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504948#pullrequestreview-4120069004
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can post the PR link in Nix's community space for people with merge access to discover, but right now I will try to request some reviews from committers to see if they are interested in merging this (Since I'm not a nixpkgs committer). :D
+Approved.
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
