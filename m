@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.28.4 -> 2.28.5
-Date: Thu, 16 Apr 2026 20:12:45 +0000
-Message-ID: <510556.r4124117684@nixpkgs.nixlore.dev>
-In-Reply-To: <510556@nixpkgs.nixlore.dev>
-References: <510556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigma-cli: 3.0.0 -> 3.0.1
+Date: Thu, 16 Apr 2026 20:12:57 +0000
+Message-ID: <510627.merged.1776370377@nixpkgs.nixlore.dev>
+In-Reply-To: <510627@nixpkgs.nixlore.dev>
+References: <510627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510556#pullrequestreview-4124117684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510627
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0a18b195f469f5b79dfff252a4e64305b154630b.
