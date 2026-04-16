@@ -1,43 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] codebook: 0.3.32 -> 0.3.34
-Date: Thu, 16 Apr 2026 08:19:17 +0000
-Message-ID: <510525.patch.530bc64f71c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] fflogs: 8.20.113 -> 9.0.24
+Date: Thu, 16 Apr 2026 08:19:18 +0000
+Message-ID: <510525.patch.75de80ce8fea@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/530bc64f71c26d294897a0a06535ac57e8a5435e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/75de80ce8fea053b15bea52ce2574787bc090017
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codebook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
-index 53ca36de1b89..2c4504e8d42f 100644
---- a/pkgs/by-name/co/codebook/package.nix
-+++ b/pkgs/by-name/co/codebook/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index bb60a8d1df79..8fd44c0dcd99 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codebook";
--  version = "0.3.32";
-+  version = "0.3.34";
- 
-   src = fetchFromGitHub {
-     owner = "blopker";
-     repo = "codebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UkE1ND1ditGIlplHG6EslK2uDvRWz7jmn2UmUhlYbdE=";
-+    hash = "sha256-BMPwYw7BHywyDJLgHzJt6HsrI23Y+Ng+vcUdFNJH68M=";
+ let
+   pname = "fflogs";
+-  version = "8.20.113";
++  version = "9.0.24";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-mwbATBhkbeZ2f4KAytOgp8XbCL4dY7S7OPHj//4kqGQ=";
++    hash = "sha256-9L9eNpK2MI3P+mhUDCAzfi3YDdWpHGjiUS5LjksUjqo=";
    };
- 
-   buildAndTestSubdir = "crates/codebook-lsp";
--  cargoHash = "sha256-27+9vjTHBxJ3WM2e3xmTO2CmJvsmqN4nhqD0Sf0YtEw=";
-+  cargoHash = "sha256-q6oEHXGxItR9GW2vqpj2i6AN0hH8ybMQ+vkX4aljt/I=";
- 
-   env = {
-     CARGO_PROFILE_RELEASE_LTO = "fat";
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in
