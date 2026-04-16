@@ -1,25 +1,29 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgmatic: 2.1.3 -> 2.5.1; upstream fixes for tests using hardcoded /tmp/ paths
-Date: Wed, 15 Apr 2026 14:38:04 +0000
-Message-ID: <502188.rc3087275686@nixpkgs.nixlore.dev>
-In-Reply-To: <502188.rc3066202778@nixpkgs.nixlore.dev>
-References: <502188@nixpkgs.nixlore.dev> <502188.rc3066202778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
+Date: Thu, 16 Apr 2026 02:04:12 +0000
+Message-ID: <502388.rc3090380118@nixpkgs.nixlore.dev>
+In-Reply-To: <502388.patch.5e7cbf669671@nixpkgs.nixlore.dev>
+References: <502388@nixpkgs.nixlore.dev> <502388.patch.5e7cbf669671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502188#discussion_r3087275686
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#discussion_r3090380118
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/borgmatic/package.nix b/pkgs/by-name/bo/borgmatic/package.nix
-> @@ -34,10 +34,21 @@ python3Packages.buildPythonApplication rec {
->      ]
->      ++ optional-dependencies.apprise;
->  
-> +  patches = [
-> +    # Tests write to hardcoded /tmp/ paths; use pytest's tmp_path fixture instead
-> +    # to avoid PermissionError when stale files are owned by a different build user.
-> +    ./fix-hardcoded-tmp-in-tests.patch
+> diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    dbus
+> +    (lib.getBin bashNonInteractive)
+> +  ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/bin
+> +    cp ../script/otbr-firewall $out/bin/
+> +    chmod +x $out/bin/otbr-firewall
 
-filed: https://projects.torsion.org/borgmatic-collective/borgmatic/pulls/1296
+```suggestion
+    install -Dtm 555 $out/bin ../script/otbr-firewall
+```
