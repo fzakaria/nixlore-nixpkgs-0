@@ -1,12 +1,12 @@
 From: "cavebatsofware" <cavebatsofware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
-Date: Wed, 15 Apr 2026 18:54:33 +0000
-Message-ID: <482821.rc3088708890@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 16:24:35 +0000
+Message-ID: <482821.rc3094740054@nixpkgs.nixlore.dev>
 In-Reply-To: <482821.rc3088646921@nixpkgs.nixlore.dev>
 References: <482821@nixpkgs.nixlore.dev> <482821.rc3088646921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3088708890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3094740054
 X-GitHub-Login: cavebatsofware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.updateScript = vscode-extension-update-script {
 > +    extraArgs = [ "--with-signature" ];
 
-That should be possible. This got carried over from my manual testing of the script changes and I hadn't really thought much of it but I don't see any reason not to remove the extra step. You can also use "--force" here when testing extension updates or if a signature hash (and package hash) changes due to an update that does not increment the package version, which can happen on the MS VSCode Extension Marketplace.
+@Zaczero I updated the script to auto-detect the presence of signatureHash so it is not necessary to pass the extraArgs there unless the package builder wants to auto-poulate the signatureHash field when it is not present. It is more of a debug/manual flag with auto-detect available.
