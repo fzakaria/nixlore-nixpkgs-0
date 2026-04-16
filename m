@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Niko Klanecek" <niko@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/amazon-image: default to raw format instead of vpc
-Date: Thu, 16 Apr 2026 15:42:57 +0000
-Message-ID: <510638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/amazon-image: default to raw format instead of vpc
+Date: Thu, 16 Apr 2026 15:42:58 +0000
+Message-ID: <510638.patch.65b3cff5546a@nixpkgs.nixlore.dev>
+In-Reply-To: <510638@nixpkgs.nixlore.dev>
+References: <510638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510638/commits/65b3cff5546a616aa1a70267e3792fa3feb6ebf4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510086.
+With the move to EBS Direct API uploads (PutSnapshotBlock), raw images
+can be uploaded directly without conversion, making the qemu-img vpc
+conversion step unnecessary.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This avoids a build-time format conversion and simplifies upload
+workflows that use the EBS Direct API (e.g. NixOS/amis#364).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 23d4ad8970ab34f07939ed9313aa0091914c7d8a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510638
-base-commit: 029712f6df6b4c0bddfe0ee7d8c1c20ba43b6b0d
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index e0bb2b6d50ef..0f19d972a5db 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -76,7 +76,7 @@ in
+         "qcow2"
+         "vpc"
+       ];
+-      default = "vpc";
++      default = "raw";
+       description = "The image format to output";
+     };
+   };
