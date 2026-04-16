@@ -1,37 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] volanta: 1.15.3 -> 1.16.3
-Date: Thu, 16 Apr 2026 08:19:04 +0000
-Message-ID: <510525.patch.72277e08fda0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.osc: 1.24.0 -> 1.25.0
+Date: Thu, 16 Apr 2026 08:19:05 +0000
+Message-ID: <510525.patch.9c6290be3b84@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/72277e08fda0580d0ac9ef9980475c2083635cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/9c6290be3b84dd1a3cbcdfc7db4b814393047ddc
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vo/volanta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/osc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-index 50e195594a5e..49710588a6b8 100644
---- a/pkgs/by-name/vo/volanta/package.nix
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "volanta";
--  version = "1.15.3";
--  build = "64ba2e0c";
-+  version = "1.16.3";
-+  build = "581a1e68";
-   src = fetchurl {
-     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
--    hash = "sha256-rTonFExYHXLuRWf98IsNE7KqGrRMRC+Hke6CGKJWLAA=";
-+    hash = "sha256-5187tE37dRyqjBa8P0Jwio2lBd8qd+tEZgl/98nGQy8=";
+diff --git a/pkgs/development/python-modules/osc/default.nix b/pkgs/development/python-modules/osc/default.nix
+index 66107e0999f3..b957a8e3bd80 100644
+--- a/pkgs/development/python-modules/osc/default.nix
++++ b/pkgs/development/python-modules/osc/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "osc";
+-  version = "1.24.0";
++  version = "1.25.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "openSUSE";
+     repo = "osc";
+     rev = version;
+-    hash = "sha256-EPt+HTvDhBEs1sf1yrG+aawRcP1yd/+kY4OTeVHHFt4=";
++    hash = "sha256-ES4HhWlJx7fRf9rXWBeAANyCy1eC1Rz6yFczXvQ66Vo=";
    };
-   appImageContents = appimageTools.extract { inherit pname version src; };
- in
+ 
+   buildInputs = [ bashInteractive ]; # needed for bash-completion helper
