@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngtcp2-gnutls: 1.22.0 -> 1.22.1
-Date: Thu, 16 Apr 2026 14:01:59 +0000
-Message-ID: <510597.patch.96877033562b@nixpkgs.nixlore.dev>
-In-Reply-To: <510597@nixpkgs.nixlore.dev>
-References: <510597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] various: convert most of radio to by-name
+Date: Thu, 16 Apr 2026 14:05:12 +0000
+Message-ID: <510598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510597/commits/96877033562bf0e7dad5a336ec70b6d76d7f6397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Got bored and decided to do some conversions. The only ones remaining are gnuradio, which is a whole thing, and rtl-sdr, which had some overriding shenanigans to do. I think most of these should be pretty much fine, rtl-sdr and soapysdr are the only ones I'm especially wondering about.
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index 9f825e205caf..a91e41e96bc5 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "1.22.0";
-+  version = "1.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    hash = "sha256-t747KntEWLNVnDgE/qj916fHsZzKa08oRDBqS9OQMQg=";
-+    hash = "sha256-QVxDBVOUVwqMuJZo+RbwIbVxWJSPQpbjbHvuCVPfYUs=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510598
+base-commit: 66d1524c51148434e224f6bcd97728c115dea1cc
