@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: use writeText instead of passAsFile
-Date: Wed, 15 Apr 2026 14:41:23 +0000
-Message-ID: <498514.merged.1776264083@nixpkgs.nixlore.dev>
-In-Reply-To: <498514@nixpkgs.nixlore.dev>
-References: <498514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holo-daemon: 0.8.0 -> 0.9.0; init modular service
+Date: Thu, 16 Apr 2026 18:09:54 +0000
+Message-ID: <498536.c4262369341@nixpkgs.nixlore.dev>
+In-Reply-To: <498536@nixpkgs.nixlore.dev>
+References: <498536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498514
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498536#issuecomment-4262369341
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb455eda6cc9c211ada0b8d2bd53c9aded3374f5.
+@roberth 
+If this looks good, can we have it merged?
