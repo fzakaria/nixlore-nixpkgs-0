@@ -1,49 +1,43 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] opam-publish: 2.7.0 -> 2.7.1
-Date: Thu, 16 Apr 2026 11:45:36 +0000
-Message-ID: <510567.patch.271b515fadc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.oui: 0-unstable-2025-10-08 -> 0-unstable-2025-11-20
+Date: Thu, 16 Apr 2026 11:45:37 +0000
+Message-ID: <510567.patch.37f90343ac70@nixpkgs.nixlore.dev>
 In-Reply-To: <510567@nixpkgs.nixlore.dev>
 References: <510567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510567/commits/271b515fadc680aecf47f07b7851ee6662215860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510567/commits/37f90343ac70c1c8d5c6aaf4f366b79c919e9769
 X-GitHub-Login: kit-ty-kate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e832d8befd2bf56ebfb9850250a3e156c5d0c8ff)
+(cherry picked from commit ee68d7c6eeae34c4bb8d757050d9c63d0ec921bd)
 ---
- pkgs/by-name/op/opam-publish/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/oui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/opam-publish/package.nix b/pkgs/by-name/op/opam-publish/package.nix
-index c078dbfba640..fc68b05728ff 100644
---- a/pkgs/by-name/op/opam-publish/package.nix
-+++ b/pkgs/by-name/op/opam-publish/package.nix
-@@ -17,15 +17,15 @@ let
-     ;
- in
+diff --git a/pkgs/development/ocaml-modules/oui/default.nix b/pkgs/development/ocaml-modules/oui/default.nix
+index 98c9d2e12c73..61515bc7968d 100644
+--- a/pkgs/development/ocaml-modules/oui/default.nix
++++ b/pkgs/development/ocaml-modules/oui/default.nix
+@@ -15,15 +15,15 @@
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "opam-publish";
--  version = "2.7.0";
-+  version = "2.7.1";
+ buildDunePackage (finalAttrs: {
+   pname = "oui";
+-  version = "0-unstable-2025-10-08";
++  version = "0-unstable-2025-12-02";
+ 
+-  minimalOCamlVersion = "4.10";
++  minimalOCamlVersion = "4.13";
  
    src = fetchFromGitHub {
-     owner = "ocaml-opam";
-     repo = "opam-publish";
--    rev = version;
--    hash = "sha256-Li7Js8mrxOrRNNuu8z4X+VXbuECfk7Gsgpy4d6R3RwU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-yaFkR+MxkN6/skXx9euKVjTGXk9DraxDj+/2XQuHK4I=";
+     owner = "OCamlPro";
+     repo = "ocaml-universal-installer";
+-    rev = "2fe2e33c3f8e1744fdd4dab04458043451bf9f62";
+-    hash = "sha256-ALQIQ3Ab1Gs2xST9OwsO5IxixzgKlUg7uHZvfHMbv7Q=";
++    rev = "202dae889c4850674f7b40ca8d541f98afa2ba0f";
++    hash = "sha256-pwvp6bJF18NzKh/JSet05VHoJNZ7FKr0Hsi/RJ/TK4U=";
    };
  
-   buildInputs = [
-@@ -48,4 +48,4 @@ buildDunePackage rec {
-     ];
-     maintainers = with lib.maintainers; [ niols ];
-   };
--}
-+})
+   nativeBuildInputs = [
