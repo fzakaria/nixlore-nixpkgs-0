@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.03.21.03 -> 26.04.16.02
-Date: Thu, 16 Apr 2026 21:00:20 +0000
-Message-ID: <510706.c4263382092@nixpkgs.nixlore.dev>
-In-Reply-To: <510706@nixpkgs.nixlore.dev>
-References: <510706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: fix Qt6 deps and Qt5 build error
+Date: Thu, 16 Apr 2026 21:00:45 +0000
+Message-ID: <510697.c4263384192@nixpkgs.nixlore.dev>
+In-Reply-To: <510697@nixpkgs.nixlore.dev>
+References: <510697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510706#issuecomment-4263382092
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510697#issuecomment-4263384192
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Note: themes still should be added to sddm.themePackages
+
+That option doesn't exist. Are you referring to `extraPackages`?
