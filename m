@@ -1,39 +1,29 @@
-From: "Niko Klanecek" <niko@mercury.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/amazon-image: default to raw format instead of vpc
-Date: Thu, 16 Apr 2026 15:42:58 +0000
-Message-ID: <510638.patch.65b3cff5546a@nixpkgs.nixlore.dev>
-In-Reply-To: <510638@nixpkgs.nixlore.dev>
-References: <510638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomuks-web: 26.03 -> 26.04
+Date: Thu, 16 Apr 2026 15:43:51 +0000
+Message-ID: <510618.c4261398477@nixpkgs.nixlore.dev>
+In-Reply-To: <510618@nixpkgs.nixlore.dev>
+References: <510618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510638/commits/65b3cff5546a616aa1a70267e3792fa3feb6ebf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510618#issuecomment-4261398477
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the move to EBS Direct API uploads (PutSnapshotBlock), raw images
-can be uploaded directly without conversion, making the qemu-img vpc
-conversion step unnecessary.
+@katjakwast wants to merge this PR.
 
-This avoids a build-time format conversion and simplifies upload
-workflows that use the EBS Direct API (e.g. NixOS/amis#364).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: katjakwast is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: katjakwast is a maintainer of all touched packages.
 
-(cherry picked from commit 23d4ad8970ab34f07939ed9313aa0091914c7d8a)
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index e0bb2b6d50ef..0f19d972a5db 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -76,7 +76,7 @@ in
-         "qcow2"
-         "vpc"
-       ];
--      default = "vpc";
-+      default = "raw";
-       description = "The image format to output";
-     };
-   };
+:x: Pull Request could not be merged (#305350)
