@@ -1,49 +1,35 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "Adam Simpson" <adam@adamsimpson.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcx: init at 0.2.7
-Date: Thu, 16 Apr 2026 18:15:39 +0000
-Message-ID: <510670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add asimpson
+Date: Thu, 16 Apr 2026 18:15:40 +0000
+Message-ID: <510670.patch.31555b59a090@nixpkgs.nixlore.dev>
+In-Reply-To: <510670@nixpkgs.nixlore.dev>
+References: <510670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510670/commits/31555b59a090861d8cd173e81e375a5053458ee9
 X-GitHub-Login: asimpson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A CLI for managing Grafana Cloud resources. Optimized for agentic usage.
-Repo: https://github.com/grafana/gcx
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510670
-base-commit: 28a37294facc07f65d5bd444de42bba97eb1da7c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c841ad38cbc9..9b16da484816 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2430,6 +2430,12 @@
+     name = "Mariia Holovata";
+     keys = [ { fingerprint = "409D 201E 9450 8732 A49E  D0FC 6BDA F874 0068 08DF"; } ];
+   };
++  asimpson = {
++    email = "adam@adamsimpson.net";
++    github = "asimpson";
++    githubId = 1048831;
++    name = "Adam Simpson";
++  };
+   asininemonkey = {
+     email = "nixpkgs@asininemonkey.com";
+     github = "asininemonkey";
