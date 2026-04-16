@@ -1,46 +1,46 @@
-From: "Oskar" <115482671+oskarwires@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] claude-code,claude-code-bin: add oskarwires as maintainer
-Date: Thu, 16 Apr 2026 17:07:41 +0000
-Message-ID: <510655.patch.07c555d0c68e@nixpkgs.nixlore.dev>
-In-Reply-To: <510655@nixpkgs.nixlore.dev>
-References: <510655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: simplify kernelIsCompatible function
+Date: Thu, 16 Apr 2026 17:12:38 +0000
+Message-ID: <510656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510655/commits/07c555d0c68eb7edc16dec3728fdaffa37722813
-X-GitHub-Login: oskarwires
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code-bin/package.nix | 3 ++-
- pkgs/by-name/cl/claude-code/package.nix     | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/cl/claude-code-bin/package.nix b/pkgs/by-name/cl/claude-code-bin/package.nix
-index 4d16fa39d8fd..bd80643754fb 100644
---- a/pkgs/by-name/cl/claude-code-bin/package.nix
-+++ b/pkgs/by-name/cl/claude-code-bin/package.nix
-@@ -95,8 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "x86_64-linux"
-     ];
-     maintainers = with lib.maintainers; [
--      xiaoxiangmoe
-       mirkolenz
-+      oskarwires
-+      xiaoxiangmoe
-     ];
-     mainProgram = "claude";
-   };
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index da3ce409d799..e691810491f3 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -81,6 +81,7 @@ buildNpmPackage (finalAttrs: {
-       malo
-       markus1189
-       omarjatoi
-+      oskarwires
-       xiaoxiangmoe
-     ];
-     mainProgram = "claude";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510656
+base-commit: 9b53530a5f6887b6903cffeb8a418f3079d6698d
