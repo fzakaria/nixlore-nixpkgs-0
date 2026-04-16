@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.12.0 -> 3.15.2
-Date: Thu, 16 Apr 2026 13:51:15 +0000
-Message-ID: <510545.closed.1776347475@nixpkgs.nixlore.dev>
-In-Reply-To: <510545@nixpkgs.nixlore.dev>
-References: <510545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-ep: remove eval-time warning
+Date: Thu, 16 Apr 2026 13:52:46 +0000
+Message-ID: <510375.rc3093689178@nixpkgs.nixlore.dev>
+In-Reply-To: <510375.patch.16e18a419415@nixpkgs.nixlore.dev>
+References: <510375@nixpkgs.nixlore.dev> <510375.patch.16e18a419415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510545
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510375#discussion_r3093689178
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+
+...but what about the `meta.problems` approach
