@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix more icon by moving to valid path
-Date: Thu, 16 Apr 2026 12:02:50 +0000
-Message-ID: <510521.merged.1776340970@nixpkgs.nixlore.dev>
-In-Reply-To: <510521@nixpkgs.nixlore.dev>
-References: <510521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.12.0 -> 3.15.2
+Date: Thu, 16 Apr 2026 12:12:13 +0000
+Message-ID: <510545.c4259951617@nixpkgs.nixlore.dev>
+In-Reply-To: <510545@nixpkgs.nixlore.dev>
+References: <510545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510521
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510545#issuecomment-4259951617
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b0c95f0e2a3242d9fe59b3f1efd1da20313408.
+A PR is already opened here: https://github.com/NixOS/nixpkgs/pull/509274
