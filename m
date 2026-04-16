@@ -1,55 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyroute2: migrate to finalAttrs
-Date: Thu, 16 Apr 2026 15:58:25 +0000
-Message-ID: <510642.patch.59a598571872@nixpkgs.nixlore.dev>
-In-Reply-To: <510642@nixpkgs.nixlore.dev>
-References: <510642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvicare: 2.58.1 -> 2.59.1
+Date: Thu, 16 Apr 2026 15:58:37 +0000
+Message-ID: <510643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510642/commits/59a5985718727d9dfca73ea6c63235ee780637f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510643
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyroute2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/openviess/PyViCare/compare/2.58.1...2.59.1
 
-diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index bf94708fc64b..9ef49807e44d 100644
---- a/pkgs/development/python-modules/pyroute2/default.nix
-+++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyroute2";
-   version = "0.9.6";
-   pyproject = true;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "svinota";
-     repo = "pyroute2";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-ZseZQFiR+btDsR+ozcd8DBp0vsNTb6tIzaArQfOk7CI=";
-   };
- 
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python Netlink library";
-     homepage = "https://github.com/svinota/pyroute2";
--    changelog = "https://github.com/svinota/pyroute2/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/svinota/pyroute2/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = with lib.licenses; [
-       asl20 # or
-       gpl2Plus
-@@ -54,4 +54,4 @@ buildPythonPackage rec {
-     ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+Changelog: https://github.com/openviess/PyViCare/releases/tag/2.59.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510643
+base-commit: 7730a67fc162c8fa9c298b9a53d39a4353484b32
