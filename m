@@ -1,27 +1,23 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Thu, 16 Apr 2026 11:26:46 +0000
-Message-ID: <510296.rc3092826046@nixpkgs.nixlore.dev>
-In-Reply-To: <510296.patch.f983beed685b@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev> <510296.patch.f983beed685b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: support `__structuredAttrs`
+Date: Thu, 16 Apr 2026 11:29:31 +0000
+Message-ID: <510526.c4259693888@nixpkgs.nixlore.dev>
+In-Reply-To: <510526@nixpkgs.nixlore.dev>
+References: <510526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#discussion_r3092826046
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526#issuecomment-4259693888
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-> @@ -1,58 +1,45 @@
-> [...]
-> +    longDescription = "Drop-in replacement for golint. Revive provides a framework for development of custom rules, and lets you define a strict preset for enhancing your development & code review processes";
->      homepage = "https://revive.run";
-> +    downloadPage = "https://github.com/mgechev/revive";
->      license = lib.licenses.mit;
-> -    maintainers = [ ];
-> +    maintainers = with lib.maintainers; [ andrewfield ];
-> +    mainProgram = "revive";
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> If we're going to have a rebuild anyway: do you think `__structuredAttrs = true;` could be set on the derivation, obviating the need for the build-time check? That is where we are going anyway.
 
-`buildGoModule` already sets a default `meta.platforms` (`go.meta.platforms` with `lib.platforms.all` fallback; see `pkgs/build-support/go/module.nix:406-410`). Overriding it with `lib.platforms.linux ++ lib.platforms.darwin` unnecessarily restricts availability (e.g., FreeBSD) unless there’s a known limitation. Consider dropping this `platforms` override and relying on the `buildGoModule` default.
+Currently, this is a fairly innocuous change. If we toggle `__structuredAttrs` on by default then there is a bigger risk of breaking reverse dependencies. E.g. `postBuild` scripts may be making assumptions about how list attributes are passed in.
+
+I personally don't want to test that the 14'849 affected packages still build ok with `__structuredAttrs` enabled.
+
+> obviating the need for the build-time check?
+
+I personally feel like such core utils like `symlinkJoin` — that are used throughout nixpkgs and out-of-tree — should continue to support both modes, even if we are moving towards _top-level_ packages preferring `__structuredAttrs`.
