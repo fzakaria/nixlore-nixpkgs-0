@@ -1,61 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.55 -> 147.0.7727.101
-Date: Thu, 16 Apr 2026 12:56:46 +0000
-Message-ID: <510430.r4121013568@nixpkgs.nixlore.dev>
-In-Reply-To: <510430@nixpkgs.nixlore.dev>
-References: <510430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
+Date: Thu, 16 Apr 2026 12:58:46 +0000
+Message-ID: <510339.rc3093336935@nixpkgs.nixlore.dev>
+In-Reply-To: <510339.patch.7228a0c5f8a9@nixpkgs.nixlore.dev>
+References: <510339@nixpkgs.nixlore.dev> <510339.patch.7228a0c5f8a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510430#pullrequestreview-4121013568
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#discussion_r3093336935
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+> @@ -186,9 +233,12 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -    homepage = "https://github.com/jlowin/fastmcp";
+> +    changelog = "https://github.com/PrefectHQ/fastmcp/releases/tag/${finalAttrs.src.tag}";
+> +    homepage = "https://github.com/PrefectHQ/fastmcp";
+>      license = lib.licenses.asl20;
+> -    maintainers = with lib.maintainers; [ GaetanLepage ];
+> +    maintainers = with lib.maintainers; [
+> +      GaetanLepage
+> +      squat
 
-~~~shellSession
-$ nix-build -A nixosTests.chromium
-/nix/store/xj9c7yx2hkiaqmfpcwnv2b3v1sw8x019-vm-test-run-chromium-stable
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510430`
-Commit: `4a2946eb7f8be3944d2b0df801891d2d6b74a640`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Adding myself since I gained quite some familiarity with the project through this contribution and also made lots of modifications/patches that may require future involvement/debugging support
