@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] marp-cli: 4.2.3 -> 4.3.1
-Date: Thu, 16 Apr 2026 10:29:58 +0000
-Message-ID: <510553.patch.ae9f2b33e109@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.pytest-cov: 7.0.0 -> 7.1.0
+Date: Thu, 16 Apr 2026 10:29:59 +0000
+Message-ID: <510553.patch.8487b814f20b@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/ae9f2b33e109a2f81b7beb2139eb1582507f2271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/8487b814f20b7af49736625255f4b71e54c946c5
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marp-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/marp-cli/package.nix b/pkgs/by-name/ma/marp-cli/package.nix
-index ffc186e8356c..c9dc8bb1c3af 100644
---- a/pkgs/by-name/ma/marp-cli/package.nix
-+++ b/pkgs/by-name/ma/marp-cli/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
+index 2d6a6ea0641d..93136177d54b 100644
+--- a/pkgs/development/python-modules/pytest-cov/default.nix
++++ b/pkgs/development/python-modules/pytest-cov/default.nix
+@@ -12,13 +12,13 @@
  
- buildNpmPackage rec {
-   pname = "marp-cli";
--  version = "4.2.3";
-+  version = "4.3.1";
+ buildPythonPackage rec {
+   pname = "pytest-cov";
+-  version = "7.0.0";
++  version = "7.1.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "marp-team";
-     repo = "marp-cli";
-     rev = "v${version}";
--    hash = "sha256-CvQq9qndD9S/9t8UBpewQsW83CfV3BXftfFgFZ5Lttk=";
-+    hash = "sha256-Dj3DkHgoez4S2TtQQ9KlOWUFZkKDy5lUoNUhPkgUu64=";
+   src = fetchPypi {
+     pname = "pytest_cov";
+     inherit version;
+-    hash = "sha256-M8l+2i4EmgxSmOkfUZMCoTNMJqxlwaSD1iBv1Fg2GvE=";
++    hash = "sha256-MGdPK19jUaoJcCqcjDZPagHCeq4ME2augBYWDR78VrI=";
    };
  
--  npmDepsHash = "sha256-VbpseSPH8uncCWiHtXBvCBARflXCCVTltmLO4uB8qmc=";
-+  npmDepsHash = "sha256-tPFc7b5OtjRJiD8yGLOYiAMQ7NroJvGlpIvRlrq2TxQ=";
-   npmPackFlags = [ "--ignore-scripts" ];
-   makeCacheWritable = true;
- 
+   build-system = [
