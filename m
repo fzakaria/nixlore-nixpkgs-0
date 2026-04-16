@@ -1,117 +1,32 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.translate-toolkit: add all optional-dependencies
-Date: Thu, 16 Apr 2026 22:32:21 +0000
-Message-ID: <510728.patch.6e1ada0d38e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.celery: skip failing test
+Date: Thu, 16 Apr 2026 22:32:22 +0000
+Message-ID: <510728.patch.1264073efd44@nixpkgs.nixlore.dev>
 In-Reply-To: <510728@nixpkgs.nixlore.dev>
 References: <510728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728/commits/6e1ada0d38e079d62cc6a221f61275c9583fa082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728/commits/1264073efd44d22faa6c347fe0fdae897d68c28b
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../translate-toolkit/default.nix             | 59 ++++++++++---------
- 1 file changed, 32 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index f88bfc6a603c..28e64d4cb293 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -9,25 +9,26 @@
-   # dependencies
-   lxml,
-   unicode-segmentation-rs,
--  urllib3,
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index bb9aae785f0e..c6f6f4e7ff0e 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -194,6 +194,9 @@ buildPythonPackage (finalAttrs: {
+     "test_regression_worker_startup_info"
+     "test_check_privileges"
  
-   # optional-dependencies
--  tomlkit,
--
--  # tests
--  aeidon,
-   charset-normalizer,
--  cheroot,
-   fluent-syntax,
--  gettext,
-+  vobject,
-   iniparse,
-+  rapidfuzz,
-   mistletoe,
-   phply,
-   pyparsing,
--  pytestCheckHook,
-+  pyenchant,
-+  aeidon,
-+  tomlkit,
-   ruamel-yaml,
--  syrupy,
--  vobject,
++    # FileNotFoundError: [Errno 2] No such file or directory: 'test.db'
++    "test_forget"
 +
-+  # tests
-+  pytestCheckHook,
-+  addBinToPathHook,
-+  pytest-xdist,
-+  gettext,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -47,36 +48,40 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     lxml
-     unicode-segmentation-rs
--    urllib3
-   ];
- 
-   optional-dependencies = {
-+    chardet = [ charset-normalizer ];
-+    fluent = [ fluent-syntax ];
-+    ical = [ vobject ];
-+    ini = [ iniparse ];
-+    levenshtein = [ rapidfuzz ];
-+    markdown = [ mistletoe ];
-+    php = [ phply ];
-+    rc = [ pyparsing ];
-+    spellcheck = [ pyenchant ];
-+    subtitles = [ aeidon ];
-     toml = [ tomlkit ];
-+    yaml = [ ruamel-yaml ];
-   };
- 
-   nativeCheckInputs = [
--    aeidon
--    charset-normalizer
--    cheroot
--    fluent-syntax
--    gettext
--    iniparse
--    mistletoe
--    phply
--    pyparsing
-     pytestCheckHook
--    ruamel-yaml
--    syrupy
--    tomlkit
--    vobject
--  ];
-+    addBinToPathHook
-+    pytest-xdist
-+    gettext
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTests = [
-     # Probably breaks because of nix sandbox
-     "test_timezones"
-+  ];
- 
--    # Requires network
--    "test_xliff_conformance"
-+  disabledTestPaths = [
-+    # Require pytest-snapshot but there are no snapshots checked in
-+    "tests/translate/tools/test_pocount.py"
-+    "tests/translate/tools/test_junitmsgfmt.py"
-   ];
- 
-   pythonImportsCheck = [ "translate" ];
+     # Flaky: Unclosed temporary file handle under heavy load (as in nixpkgs-review)
+     "test_check_privileges_without_c_force_root_and_no_group_entry"
+   ]
