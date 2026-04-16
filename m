@@ -1,50 +1,41 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "cr0n" <cr0n@cypherpunks.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] immich: 2.7.3 -> 2.7.4
-Date: Thu, 16 Apr 2026 22:15:01 +0000
-Message-ID: <510723.patch.7adb88af246b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] necesse-server: 1.1.1-21292486 -> 1.2.0-22728942
+Date: Thu, 16 Apr 2026 22:15:02 +0000
+Message-ID: <510723.patch.f92ab68a8678@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/7adb88af246b6765c38ff3adb0c84ca3ddbefe2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/f92ab68a867848413e52df2de4d4726efbe124a1
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/immich-app/immich/releases/tag/v2.7.4
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 2507b7a4e092d90aa6a5a0f4d6feae412ae0fc1b)
+(cherry picked from commit 44bc59f72f7d34f0c73971b42ecfd08e529affa8)
 ---
- pkgs/by-name/im/immich/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index bf63b34a313e..62669190c153 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -115,20 +115,20 @@ let
+diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
+index e0800c4b5fbe..73e8e1bf9b73 100644
+--- a/pkgs/by-name/ne/necesse-server/package.nix
++++ b/pkgs/by-name/ne/necesse-server/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "1.1.1-21292486";
++  version = "1.2.0-22728942";
+   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
+ 
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "2.7.3";
-+  version = "2.7.4";
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z3Z2/X9LT0iZtFVHUuVbWPZIPJUMbJGn5NmHCDxNVj0=";
-+    hash = "sha256-cN5MM8lk2UY2gCG4RMryJc4SwbJNYm8IbTcqEmdaNF4=";
+   src = fetchzip {
+     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
+-    hash = "sha256-KPm11k4wLRraB0u3BwOUofC6dQO2yRra+Rk6M0UKG7U=";
++    hash = "sha256-kSBql3oHG368DczSM7FkWeAZcfTrNP1x31LX7HRrgTE=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-k8ZG1SKRKymG4fau46SrGjkIPM3JK+xIUPMFaE2CXVg=";
-+    hash = "sha256-FEesjbhxP7ydFfNshF3iFIk9N3Z53jrEZ9DRBjgEfs0=";
-   };
- 
-   postPatch = ''
+   # removing packaged jre since we use our own
