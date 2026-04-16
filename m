@@ -1,29 +1,15 @@
 From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ibm-plex: 1.1.0 -> 0-unstable-2026-02-12, refactor, add maintainer magicquark
-Date: Thu, 16 Apr 2026 17:07:41 +0000
-Message-ID: <505549.rc3094991685@nixpkgs.nixlore.dev>
-In-Reply-To: <505549.patch.8f923979aa87@nixpkgs.nixlore.dev>
-References: <505549@nixpkgs.nixlore.dev> <505549.patch.8f923979aa87@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 17:07:48 +0000
+Message-ID: <505549.r4122907488@nixpkgs.nixlore.dev>
+In-Reply-To: <505549@nixpkgs.nixlore.dev>
+References: <505549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#discussion_r3094991685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#pullrequestreview-4122907488
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
-> @@ -1,51 +1,59 @@
-> [...]
->        ryanccn
->      ];
->    };
-> +in
-> +assert lib.assertMsg (unknownFamilies == [ ]) "Unknown font(s): ${toString unknownFamilies}";
-> +symlinkJoin {
-> +  pname = "ibm-plex";
-> +  version = "unstable-2026-02-12";
-
-```suggestion
-  version = "0-unstable-2026-02-12";
-```
+Changes requested.
