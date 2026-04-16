@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_cudatext:_1.202.1_=E2=86=92_1.234.4.0?=
-Date: Thu, 16 Apr 2026 10:58:24 +0000
-Message-ID: <508925.c4259476367@nixpkgs.nixlore.dev>
-In-Reply-To: <508925@nixpkgs.nixlore.dev>
-References: <508925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc: relax native requirement with 'canExecute'
+Date: Thu, 16 Apr 2026 10:59:37 +0000
+Message-ID: <508737.c4259483320@nixpkgs.nixlore.dev>
+In-Reply-To: <508737@nixpkgs.nixlore.dev>
+References: <508737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508925#issuecomment-4259476367
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508737#issuecomment-4259483320
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Do we expect `pkgsStatic.ghc` to work the same on Darwin? If so, should it block this PR?
+> 
+> EDIT: forgot to mention 'Darwin'
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6751
+Personally, I wouldn't expect much of static working on darwin in general, so I think it should not block this PR.
