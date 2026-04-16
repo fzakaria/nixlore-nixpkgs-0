@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 26.4.8 -> 26.4.13
-Date: Thu, 16 Apr 2026 18:03:43 +0000
-Message-ID: <510667.patch.78a30e0c4c62@nixpkgs.nixlore.dev>
-In-Reply-To: <510667@nixpkgs.nixlore.dev>
-References: <510667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/amazon-image: default to raw format instead of vpc
+Date: Thu, 16 Apr 2026 18:09:38 +0000
+Message-ID: <510638.closed.1776362978@nixpkgs.nixlore.dev>
+In-Reply-To: <510638@nixpkgs.nixlore.dev>
+References: <510638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510667/commits/78a30e0c4c6283866e6b97829dd714bca391152d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510638
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index fc1482437801..62f20bb4c598 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -12,16 +12,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lockbook";
--  version = "26.4.8";
-+  version = "26.4.13";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = finalAttrs.version;
--    hash = "sha256-dz4jloG7B/qgtYxDQki8aZiEa+fwvPrzuC9oNoObZR0=";
-+    hash = "sha256-KkYe07uEj/AO1rxsa4bwVsNO6iyjAFJwHeWAyMH8RPY=";
-   };
- 
--  cargoHash = "sha256-ZzKNcBWq4RnCiRY69BlCt9GFPDiSk+PxjcoTyTrLJtw=";
-+  cargoHash = "sha256-/FLR2IXsxBEV9Z6GSJ0MTjIZjApNUN9J2ellKiKtL74=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+Closed without merging.
