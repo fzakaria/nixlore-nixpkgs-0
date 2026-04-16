@@ -1,60 +1,46 @@
 From: "Oskar" <115482671+oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] claude-code: 2.1.107 -> 2.1.111
-Date: Thu, 16 Apr 2026 17:07:40 +0000
-Message-ID: <510655.patch.b2b9662ffe1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] claude-code,claude-code-bin: add oskarwires as maintainer
+Date: Thu, 16 Apr 2026 17:07:41 +0000
+Message-ID: <510655.patch.07c555d0c68e@nixpkgs.nixlore.dev>
 In-Reply-To: <510655@nixpkgs.nixlore.dev>
 References: <510655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510655/commits/b2b9662ffe1e9a5702e7bfbd983595dd56147dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510655/commits/07c555d0c68eb7edc16dec3728fdaffa37722813
 X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/cl/claude-code-bin/package.nix | 3 ++-
+ pkgs/by-name/cl/claude-code/package.nix     | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 73bd27acb3d5..abb85c32c4cb 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.1.107",
-+  "version": "2.1.111",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.1.107",
-+      "version": "2.1.111",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code-bin/package.nix b/pkgs/by-name/cl/claude-code-bin/package.nix
+index 4d16fa39d8fd..bd80643754fb 100644
+--- a/pkgs/by-name/cl/claude-code-bin/package.nix
++++ b/pkgs/by-name/cl/claude-code-bin/package.nix
+@@ -95,8 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "x86_64-linux"
+     ];
+     maintainers = with lib.maintainers; [
+-      xiaoxiangmoe
+       mirkolenz
++      oskarwires
++      xiaoxiangmoe
+     ];
+     mainProgram = "claude";
+   };
 diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 3d2f96407aa0..da3ce409d799 100644
+index da3ce409d799..e691810491f3 100644
 --- a/pkgs/by-name/cl/claude-code/package.nix
 +++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -15,14 +15,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.1.107";
-+  version = "2.1.111";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-FpJ7grsXbBJxzbqSZTN6uICd1sGxizMEpHbs1n9yW3s=";
-+    hash = "sha256-K3qhZXVJ2DIKv7YL9f/CHkuUYnK0lkIR1wjEa+xeSCk=";
-   };
- 
--  npmDepsHash = "sha256-OVmbHfANAqNe6QLzQaSH1oZP50InstIW6RmN2crvQJw=";
-+  npmDepsHash = "sha256-6f68qUMnDk6tn+qypVi8bPtNrxbtcf15tHrgtlhEaK4=";
- 
-   strictDeps = true;
- 
+@@ -81,6 +81,7 @@ buildNpmPackage (finalAttrs: {
+       malo
+       markus1189
+       omarjatoi
++      oskarwires
+       xiaoxiangmoe
+     ];
+     mainProgram = "claude";
