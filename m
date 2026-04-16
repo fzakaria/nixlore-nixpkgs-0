@@ -1,312 +1,141 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/types: remove functor.wrapped after deprecation phase of 2 full releases
-Date: Thu, 16 Apr 2026 21:40:04 +0000
-Message-ID: <510713.patch.0cb9aa055ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <510713@nixpkgs.nixlore.dev>
-References: <510713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.89.0 -> 2.90.0
+Date: Thu, 16 Apr 2026 21:40:44 +0000
+Message-ID: <510703.c4263586946@nixpkgs.nixlore.dev>
+In-Reply-To: <510703@nixpkgs.nixlore.dev>
+References: <510703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510713/commits/0cb9aa055ccb82161567115eea65bc250a2a6bb0
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510703#issuecomment-4263586946
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix                               | 38 +++----------
- lib/tests/modules.sh                          | 53 -------------------
- lib/tests/modules/default-type-merge-both.nix | 28 ----------
- lib/types.nix                                 | 52 ++----------------
- nixos/modules/services/misc/autorandr.nix     | 11 ++--
- 5 files changed, 19 insertions(+), 163 deletions(-)
- delete mode 100644 lib/tests/modules/default-type-merge-both.nix
+## `nixpkgs-review` result
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 2820aa921bf2..c5c935144ea6 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1018,38 +1018,16 @@ let
-           mergedType = t.typeMerge t'.functor;
-           typesMergeable = mergedType != null;
- 
--          # TODO: Remove this when all downstream reliances of internals: 'functor.wrapped' are sufficiently migrated.
--          # A function that adds the deprecated wrapped message to a type.
--          addDeprecatedWrapped =
--            t:
--            t
--            // {
--              functor = t.functor // {
--                wrapped = t.functor.wrappedDeprecationMessage {
--                  inherit loc;
--                };
--              };
--            };
--
-           typeSet =
--            if opt.options ? type then
--              if res ? type then
--                if typesMergeable then
--                  {
--                    type =
--                      if mergedType ? functor.wrappedDeprecationMessage then
--                        addDeprecatedWrapped mergedType
--                      else
--                        mergedType;
--                  }
--                else
--                  # Keep in sync with the same error below!
--                  throw
--                    "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
--              else if opt.options.type ? functor.wrappedDeprecationMessage then
--                { type = addDeprecatedWrapped opt.options.type; }
-+            if opt.options ? type && res ? type then
-+              if typesMergeable then
-+                {
-+                  type = mergedType;
-+                }
-               else
--                { }
-+                # Keep in sync with the same error below!
-+                throw
-+                  "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-             else
-               { };
- 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 4eb86ddd4962..94aeea299e04 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -515,56 +515,6 @@ checkConfigError 'infinite recursion encountered' config.nonLazyResult ./lazy-at
- checkConfigOutput '^"mergedName.<id>.nested"$' config.result ./name-merge-attrsWith-1.nix
- checkConfigError 'The option .mergedName. in .*\.nix. is already declared in .*\.nix' config.mergedName ./name-merge-attrsWith-2.nix
- 
--# Test type.functor.wrapped deprecation warning
--# should emit the warning on:
--# - merged types
--# - non-merged types
--# - nestedTypes elemType
--# attrsWith
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.attrsWith.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedAttrsWith.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.attrsWith.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedAttrsWith.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--# listOf
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.listOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedListOf.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--# unique / uniq
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.unique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedUnique.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--# nullOr
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.nullOr.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedNullOr.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.nullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedNullOr.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--# functionTo
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.functionTo.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedFunctionTo.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.functionTo.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedFunctionTo.type.nestedTypes.elemType.functor.wrapped ./deprecated-wrapped.nix
--
--# coercedTo
--# Note: test 'nestedTypes.finalType' and 'nestedTypes.coercedType'
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.coercedTo.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.coercedTo.type.nestedTypes.finalType.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.coercedTo.type.nestedTypes.coercedType.functor.wrapped ./deprecated-wrapped.nix
--# either
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.either.type.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedEither.type.functor.wrapped ./deprecated-wrapped.nix
--
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.either.type.nestedTypes.left.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.either.type.nestedTypes.right.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedEither.type.nestedTypes.left.functor.wrapped ./deprecated-wrapped.nix
--ABORT_ON_WARN=1 checkConfigError 'The deprecated `.*functor.wrapped` attribute .*is accessed, use `.*nestedTypes.elemType` instead.' options.mergedEither.type.nestedTypes.right.functor.wrapped ./deprecated-wrapped.nix
--
- # Even with multiple assignments, a type error should be thrown if any of them aren't valid
- checkConfigError 'A definition for option .* is not of type .*' \
-   config.value ./declare-int-unsigned-value.nix ./define-value-list.nix ./define-value-int-positive.nix
-@@ -733,9 +683,6 @@ checkConfigError 'The option .theOption.nested. in .other.nix. is already declar
- # Test that types.optionType leaves types untouched as long as they don't need to be merged
- checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survives-type-merge.nix
- 
--# Test that specifying both functor.wrapped and functor.payload isn't allowed
--checkConfigError 'Type foo defines both `functor.payload` and `functor.wrapped` at the same time, which is not supported.' config.result ./default-type-merge-both.nix
--
- # Test that not including functor.wrapped is allowed
- checkConfigOutput 'ok' config.result ./default-type-merge-payload.nix
- 
-diff --git a/lib/tests/modules/default-type-merge-both.nix b/lib/tests/modules/default-type-merge-both.nix
-deleted file mode 100644
-index 0b02b940f8b1..000000000000
---- a/lib/tests/modules/default-type-merge-both.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, options, ... }:
--let
--  foo = lib.mkOptionType {
--    name = "foo";
--    functor = lib.types.defaultFunctor "foo" // {
--      wrapped = lib.types.int;
--      payload = 10;
--    };
--  };
--in
--{
--  imports = [
--    {
--      options.foo = lib.mkOption {
--        type = foo;
--      };
--    }
--    {
--      options.foo = lib.mkOption {
--        type = foo;
--      };
--    }
--  ];
--
--  options.result = lib.mkOption {
--    default = builtins.seq options.foo null;
--  };
--}
-diff --git a/lib/types.nix b/lib/types.nix
-index 3cb3c64baf05..f9ae3c82a172 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -99,7 +99,6 @@ let
-     { elemType, ... }@payload:
-     {
-       inherit name payload;
--      wrappedDeprecationMessage = makeWrappedDeprecationMessage payload;
-       type = types.${name};
-       binOp =
-         a: b:
-@@ -108,14 +107,6 @@ let
-         in
-         if merged == null then null else { elemType = merged; };
-     };
--  makeWrappedDeprecationMessage =
--    payload:
--    { loc }:
--    lib.warn ''
--      The deprecated `${lib.optionalString (loc != null) "type."}functor.wrapped` attribute ${
--        lib.optionalString (loc != null) "of the option `${showOption loc}` "
--      }is accessed, use `${lib.optionalString (loc != null) "type."}nestedTypes.elemType` instead.
--    '' payload.elemType;
- 
-   checkDefsForError =
-     check: loc: defs:
-@@ -168,21 +159,11 @@ rec {
-   defaultTypeMerge =
-     f: f':
-     let
--      mergedWrapped = f.wrapped.typeMerge f'.wrapped.functor;
-       mergedPayload = f.binOp f.payload f'.payload;
- 
-       hasPayload =
-         assert (f'.payload != null) == (f.payload != null);
-         f.payload != null;
--      hasWrapped =
--        let
--          hasWrappedNonNull = set: set ? "wrapped" && set.wrapped != null;
--        in
--        assert (hasWrappedNonNull f') == (hasWrappedNonNull f);
--        hasWrappedNonNull f;
--
--      typeFromPayload = if mergedPayload == null then null else f.type mergedPayload;
--      typeFromWrapped = if mergedWrapped == null then null else f.type mergedWrapped;
-     in
-     # Abort early: cannot merge different types
-     if f.name != f'.name then
-@@ -190,22 +171,7 @@ rec {
-     else
- 
-     if hasPayload then
--      # Just return the payload if returning wrapped is deprecated
--      if f ? wrappedDeprecationMessage then
--        typeFromPayload
--      else if hasWrapped then
--        # Has both wrapped and payload
--        throw ''
--          Type ${f.name} defines both `functor.payload` and `functor.wrapped` at the same time, which is not supported.
--
--          Use either `functor.payload` or `functor.wrapped` but not both.
--
--          If your code worked before remove either `functor.wrapped` or `functor.payload` from the type definition.
--        ''
--      else
--        typeFromPayload
--    else if hasWrapped then
--      typeFromWrapped
-+      if mergedPayload == null then null else f.type mergedPayload
-     else
-       f.type;
- 
-@@ -213,7 +179,6 @@ rec {
-   defaultFunctor = name: {
-     inherit name;
-     type = lib.types.${name} or null;
--    wrapped = null;
-     payload = null;
-     binOp = a: b: null;
-   };
-@@ -309,17 +274,8 @@ rec {
-         deprecationMessage
-         nestedTypes
-         descriptionClass
-+        functor
-         ;
--      functor =
--        if functor ? wrappedDeprecationMessage then
--          functor
--          // {
--            wrapped = functor.wrappedDeprecationMessage {
--              loc = null;
--            };
--          }
--        else
--          functor;
-       description = if description == null then name else description;
-     };
- 
-@@ -1834,9 +1790,7 @@ rec {
-       getSubModules = finalType.getSubModules;
-       substSubModules = m: coercedTo coercedType coerceFunc (finalType.substSubModules m);
-       typeMerge = t: null;
--      functor = (defaultFunctor name) // {
--        wrappedDeprecationMessage = makeWrappedDeprecationMessage { elemType = finalType; };
--      };
-+      functor = defaultFunctor name;
-       nestedTypes.coercedType = coercedType;
-       nestedTypes.finalType = finalType;
-     };
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index 35a610305b04..fb23e2442b12 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -32,9 +32,14 @@ let
-         );
-       getSubModules = elemType.getSubModules;
-       substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--      functor = (lib.defaultFunctor name) // {
--        wrapped = elemType;
--      };
-+      functor = (
-+        lib.types.elemTypeFunctor "attrsWith" {
-+          inherit
-+            elemType
-+            name
-+            ;
-+        }
-+      );
-     };
- 
-   profileModule = lib.types.submodule {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510703`
+Commit: [`35174fd4edf93c9ddfa9467fadb7bfcd023f535f`](https://github.com/NixOS/nixpkgs/commit/35174fd4edf93c9ddfa9467fadb7bfcd023f535f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35174fd4edf93c9ddfa9467fadb7bfcd023f535f..pull/510703/head))
+Merge: [`507b2875b6a15d234a7f7207c9bc78e5cc49547c`](https://github.com/NixOS/nixpkgs/commit/507b2875b6a15d234a7f7207c9bc78e5cc49547c)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24535086253
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-510703-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/b393fqiqqgff1wp92qsbccffqjwmhc4z-gh-contribs-0.10.1 \
+  /nix/store/vhwlvwm5j2ans4amshhxl4708ldc85wa-gh-f-1.9.0 \
+  /nix/store/f407ja4c1w985y74pqd5vq9m224l6r2p-gh-notify-0-unstable-2024-08-01 \
+  /nix/store/k7i6m26acsww0j780p5qf0xinks8g70l-gh-signoff-0.2.1 \
+  /nix/store/bq93808fvzim5kjhfqwi0zflqq5zb8ix-gh-2.90.0 \
+  /nix/store/fvx3yfhxsl6jwjslya7x32b9gnym7w1g-gitfetch-1.3.3 \
+  /nix/store/cwbzcp1ccpkgdx0nkhgxm5yy26schhz3-gitfetch-1.3.3-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-510703-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/bvqkqaab5w78iv2y0xbc1i1wknrzx91h-gh-2.90.0 \
+  /nix/store/2dj4qq095fbvqxhgfn6cwamyhv66168v-gh-contribs-0.10.1 \
+  /nix/store/kv0whl5caa9bbgxngsf4mypx2krnl8hv-gh-f-1.9.0 \
+  /nix/store/q377lmp25l47y8axlgijxdag3d434pqj-gh-notify-0-unstable-2024-08-01 \
+  /nix/store/6zw8vi7gqj2bblaacg5dwqq323v91kw7-gh-signoff-0.2.1 \
+  /nix/store/k84iii551di9qicz1hkgp8h4y8fnk1fq-gitfetch-1.3.3 \
+  /nix/store/iw4mdm0866d7i9vaaskg8jjwj0qh8di7-gitfetch-1.3.3-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-510703-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/x4mvbihhkx5w8mvv63zsnyxh1x0dvx3g-gh-contribs-0.10.1 \
+  /nix/store/2z16j4z1kk0kln42505296avp7in0jhd-gh-f-1.9.0 \
+  /nix/store/ry9xva9i0hk386f2ra0b9k8s47w13w4w-gh-notify-0-unstable-2024-08-01 \
+  /nix/store/jpzc0xh2nzh0lf3ngmynmmy1snsd8bwm-gh-signoff-0.2.1 \
+  /nix/store/15fqch02x1qirfc020ld2xbqhlh5ilal-gh-2.90.0 \
+  /nix/store/mak2q0ma067aslvfsl33yzafj891hxp5-gitfetch-1.3.3 \
+  /nix/store/wld00qskz045dslz7hx48h7ml2l4plyn-gitfetch-1.3.3-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-510703-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/43jrlgq2a9dgcb5dilpn8zlfb916xn9g-gh-2.90.0 \
+  /nix/store/wjzn7d8g2x6bp6vh1gqsy3g13zr58pjb-gh-contribs-0.10.1 \
+  /nix/store/k7y0fc11cnis2fkbk5q8z9hblx0as3px-gh-f-1.9.0 \
+  /nix/store/wjsgrwcvl3savkb8qi0d93yjmndhmfy0-gh-notify-0-unstable-2024-08-01 \
+  /nix/store/h0qagvs18wfvrk59rpqripd9ndas5xi1-gh-signoff-0.2.1 \
+  /nix/store/p5d0y6w56n4ld9rm6iiqs3xziy5d9han-gitfetch-1.3.3 \
+  /nix/store/q0hfjlq56ricgbj892hpsayjkhfgfhyq-gitfetch-1.3.3-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+- gh-signoff
+- gitfetch
+- gitfetch.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+- gh-signoff
+- gitfetch
+- gitfetch.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+- gh-signoff
+- gitfetch
+- gitfetch.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+- gh-signoff
+- gitfetch
+- gitfetch.dist
