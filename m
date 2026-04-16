@@ -1,48 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] kyverno: 1.16.2 -> 1.17.1
-Date: Thu, 16 Apr 2026 22:14:51 +0000
-Message-ID: <510723.patch.9a01ca3602bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] forgejo: 14.0.3 -> 14.0.4
+Date: Thu, 16 Apr 2026 22:14:52 +0000
+Message-ID: <510723.patch.3d431bc7ccbe@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/9a01ca3602bd9fb673a2191a974f40312b2a6cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/3d431bc7ccbe18e58181120591695eac02c9b91c
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a7178746709bb3781aa0fcd612bd169310e4037)
+(cherry picked from commit e055be29bf0708c3f5ed2dacba6ace408484c518)
 ---
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index e86bac770672..b8a5aad8849e 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.16.2";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-wXoqE3AZ5PQ8nxkJhfGrNdyJBKW8BF0loqqCs6A2Etg=";
-+    hash = "sha256-/5ax23jkD+DlR9566ok09kXX0E0fZTH4x5/AyopKnr4=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-7zonEXXrd5+QaQQcgHwGwj665YB9gBxtE8Yi09SGsPU=";
-+  vendorHash = "sha256-GTleFbdf7LYmtPaCYYpQ5NUdsP1nstzXIFJe75HajBY=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index 5e8c42f2777a..7b60b9dd741f 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "14.0.3";
+-  hash = "sha256-WE0CUwF5GBUr6+kUeHyPa0XPy5uigol/74eQhQQjBQA=";
+-  npmDepsHash = "sha256-tJmX6VO7T6T4egy+Z2RZhe+/6ZfS6ZHFETfALmfAli4=";
+-  vendorHash = "sha256-TpRVaXNlfnmFu8EdvKN8/mioLeQkghCy0nMWvRB6sYQ=";
++  version = "14.0.4";
++  hash = "sha256-kw3oN/Kr+SYF1vVbStaWWV59Pw75mEeF4eUYljI1f+0=";
++  npmDepsHash = "sha256-TjohWmdEZII0ti/T37kQ04Lkoy79VbY02hE1hxrWYx8=";
++  vendorHash = "sha256-Dm+aZMPjrqfHSLzkd9HHTuM8wVLtGpT2Nf5frWtYW10=";
+   lts = false;
+   nixUpdateExtraArgs = [
+     "--override-filename"
