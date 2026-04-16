@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.11] nextcloud33Packages.apps.memories: init at 8.0.1
-Date: Thu, 16 Apr 2026 22:07:33 +0000
-Message-ID: <510527.c4263728190@nixpkgs.nixlore.dev>
-In-Reply-To: <510527@nixpkgs.nixlore.dev>
-References: <510527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-netgear-plus: 0.4.7 -> 0.5.1
+Date: Thu, 16 Apr 2026 22:09:45 +0000
+Message-ID: <510381.c4263738754@nixpkgs.nixlore.dev>
+In-Reply-To: <510381@nixpkgs.nixlore.dev>
+References: <510381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510527#issuecomment-4263728190
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510381#issuecomment-4263738754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it was a flaky failure. In the future: you can re-run CI yourself by closing and re-opening a PR.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-510381-to-release-25.11 origin/release-25.11
+cd .worktree/backport-510381-to-release-25.11
+git switch --create backport-510381-to-release-25.11
+git cherry-pick -x 3e48bc073923e586ea0fddc74edb30d476dd22bf
+```
