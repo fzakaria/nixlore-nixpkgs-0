@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] ungit: 1.5.28 -> 1.5.30
-Date: Thu, 16 Apr 2026 10:30:27 +0000
-Message-ID: <510553.patch.6e1cdefe66e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] upx: 5.1.0 -> 5.1.1
+Date: Thu, 16 Apr 2026 10:30:28 +0000
+Message-ID: <510553.patch.207a0bc571f6@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/6e1cdefe66e52f06e51a625a9f2fcecc7b55acb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/207a0bc571f6aeeb13fa1df32b792d9f2d910d27
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/ungit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/up/upx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/un/ungit/package.nix b/pkgs/by-name/un/ungit/package.nix
-index c5eedfb02c73..cdfb62c6f878 100644
---- a/pkgs/by-name/un/ungit/package.nix
-+++ b/pkgs/by-name/un/ungit/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/up/upx/package.nix b/pkgs/by-name/up/upx/package.nix
+index bea89b630dab..a77410b743e4 100644
+--- a/pkgs/by-name/up/upx/package.nix
++++ b/pkgs/by-name/up/upx/package.nix
+@@ -9,13 +9,13 @@
  
- buildNpmPackage rec {
-   pname = "ungit";
--  version = "1.5.28";
-+  version = "1.5.30";
- 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "upx";
+-  version = "5.1.0";
++  version = "5.1.1";
    src = fetchFromGitHub {
-     owner = "FredrikNoren";
-     repo = "ungit";
-     rev = "v${version}";
--    hash = "sha256-zLc+qzbbaQs6Y3NJFHupxyZ0QfuM/VW97dFESR+5dVQ=";
-+    hash = "sha256-P1B+MuiqJ621My1teYMDUD7hID2BsHchb24DIsXB9gU=";
+     owner = "upx";
+     repo = "upx";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-FQtDHsbZ/JrgRLwc2Wd2F5ZcBdqrU0YIT9hGQ0k0D+w=";
++    hash = "sha256-+ugYimeeBFAUGdBUtwasYSOZzBqQEC00N6R+GNSp9uI=";
    };
  
--  npmDepsHash = "sha256-pYOBdCb6G24JBGWOhd4fyVEEUn19D9t/GxjjIi/2ya0=";
-+  npmDepsHash = "sha256-cybFoGLZYmcVg1nQ4s8CqhVDpA4zR74B+qwM0fpuIsI=";
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+   nativeBuildInputs = [ cmake ];
