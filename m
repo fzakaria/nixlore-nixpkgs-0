@@ -1,35 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] sublime-merge: 2123 -> 2125
-Date: Thu, 16 Apr 2026 10:30:54 +0000
-Message-ID: <510553.patch.731336f0bb38@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.social-auth-app-django: 5.7.0 -> 5.8.0
+Date: Thu, 16 Apr 2026 10:30:55 +0000
+Message-ID: <510553.patch.a29db40b5ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/731336f0bb383fb92c4e79e09401d0c3a2f6c854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/a29db40b5ef861758d09f8a43ef2c47e38ea09f2
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sublime-merge/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/social-auth-app-django/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index becac391db7e..4dade14100f6 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -5,9 +5,9 @@ let
- in
- {
-   sublime-merge = common {
--    buildVersion = "2123";
--    aarch64sha256 = "9ceHfTutGJAZlIwRUXJvpli7LtZFuz6vuDgIi7i9+kM=";
--    x64sha256 = "HxKKwc4dOX1ADPl0axn5bDr21yG5FsrrzMyK95p6sy4=";
-+    buildVersion = "2125";
-+    aarch64sha256 = "Zs4VKbFKkw4KRViX/QGVtVo4hluJ3HVen39Vq3Xz3KI=";
-+    x64sha256 = "0Zlv4nZMb2FDUG5KLkHTXJjdRzTa3TuNL54yacFVR/c=";
-   } { };
+diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
+index 63ed36998d90..9a0a1c5b85a5 100644
+--- a/pkgs/development/python-modules/social-auth-app-django/default.nix
++++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
+@@ -11,14 +11,14 @@
  
-   sublime-merge-dev = common {
+ buildPythonPackage rec {
+   pname = "social-auth-app-django";
+-  version = "5.7.0";
++  version = "5.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-social-auth";
+     repo = "social-app-django";
+     tag = version;
+-    hash = "sha256-iR94psgqFeZEGcS/L/W66H8nCNNKKu+hxOUGC93N8Do=";
++    hash = "sha256-NAUCA+FMMgY4xMYspiRO5Kt/S2jbSKDRnBxwmATYxKo=";
+   };
+ 
+   build-system = [ setuptools ];
