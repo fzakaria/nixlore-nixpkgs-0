@@ -1,15 +1,15 @@
 From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] [Backport release-25.11] weechat: 4.8.1 -> 4.8.2 (#509241)
-Date: Thu, 16 Apr 2026 22:15:58 +0000
-Message-ID: <510723.patch.6ace0775c677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_[Backport_release-25.11]_electron-{source,bin,c?= =?utf-8?q?hromedriver}:_updates_=E2=80=A6?=
+Date: Thu, 16 Apr 2026 22:15:59 +0000
+Message-ID: <510723.patch.ed887aa7c16b@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/6ace0775c677422b8f354020304b5580a4310810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/ed887aa7c16ba3118a793b64744de73c23368b9d
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6ace0775c677422b8f354020304b5580a4310810 is a merge and has no patch of its own.]
+[nixlore: commit ed887aa7c16ba3118a793b64744de73c23368b9d is a merge and has no patch of its own.]
