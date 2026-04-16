@@ -1,19 +1,27 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-03-19 -> 0-unstable-2026-04-21
-Date: Thu, 16 Apr 2026 16:43:46 +0000
-Message-ID: <507346.r4122728130@nixpkgs.nixlore.dev>
-In-Reply-To: <507346@nixpkgs.nixlore.dev>
-References: <507346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.equals: hardcode function attr names
+Date: Thu, 16 Apr 2026 17:37:36 +0000
+Message-ID: <507394.rc3095189618@nixpkgs.nixlore.dev>
+In-Reply-To: <507394.rc3045325510@nixpkgs.nixlore.dev>
+References: <507394@nixpkgs.nixlore.dev> <507394.rc3045325510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507346#pullrequestreview-4122728130
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507394#discussion_r3095189618
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+> @@ -254,6 +254,27 @@ lib.runTests (
+> [...]
+> +        actual = lib.filter (n: builtins.isFunction sys.${n}) (builtins.attrNames sys);
+> +        expected = lib.sort lib.lessThan [
+> +          "canExecute"
+> +          "emulator"
+> +          "emulatorAvailable"
+> +          "isCompatible"
+> +          "staticEmulatorAvailable"
+> +        ];
 
-@NixOS/nixpkgs-merge-bot
-
-Reviewed-by: mBornand <mBornand@users.noreply.github.com>
+both sgtm!
