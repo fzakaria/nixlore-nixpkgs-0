@@ -1,51 +1,49 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.rtfunicode: fix build
-Date: Thu, 16 Apr 2026 21:58:59 +0000
-Message-ID: <510718.patch.c3a6ed4cb77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.rtfunicode: move to finalAttrs
+Date: Thu, 16 Apr 2026 21:59:00 +0000
+Message-ID: <510718.patch.e7072ab3dcd1@nixpkgs.nixlore.dev>
 In-Reply-To: <510718@nixpkgs.nixlore.dev>
 References: <510718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510718/commits/c3a6ed4cb77f1ff40294896d1292e895b3fddce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510718/commits/e7072ab3dcd19ce1e372dcd524d0e0b8446899ec
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rtfunicode/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/rtfunicode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rtfunicode/default.nix b/pkgs/development/python-modules/rtfunicode/default.nix
-index b7dc233e0249..ea1cb91c7941 100644
+index ea1cb91c7941..6f876d4ad45d 100644
 --- a/pkgs/development/python-modules/rtfunicode/default.nix
 +++ b/pkgs/development/python-modules/rtfunicode/default.nix
-@@ -3,12 +3,13 @@
-   lib,
-   fetchFromGitHub,
-   unittestCheckHook,
-+  uv-build,
+@@ -6,7 +6,7 @@
+   uv-build,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "rtfunicode";
    version = "2.3";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "mjpieters";
-@@ -17,6 +18,13 @@ buildPythonPackage rec {
+     repo = "rtfunicode";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-dmPpMplCQIJMHhNFzOIjKwEHVio2mjFEbDmq1Y9UJkA=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.26,<0.10.0" "uv_build"
-+  '';
-+
-+  build-system = [ uv-build ];
-+
-   nativeBuildInputs = [ unittestCheckHook ];
- 
-   pythonImportsCheck = [ "rtfunicode" ];
+@@ -34,6 +34,6 @@ buildPythonPackage rec {
+     maintainers = [ lib.maintainers.lucasew ];
+     license = lib.licenses.bsd2;
+     homepage = "https://github.com/mjpieters/rtfunicode";
+-    changelog = "https://github.com/mjpieters/rtfunicode/releases/tag/${src.tag}";
++    changelog = "https://github.com/mjpieters/rtfunicode/releases/tag/${finalAttrs.src.tag}";
+   };
+-}
++})
