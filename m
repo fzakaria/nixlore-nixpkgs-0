@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-technove: 2.0.0 -> 2.1.0
-Date: Thu, 16 Apr 2026 15:34:04 +0000
-Message-ID: <510634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-technove: 2.0.0 -> 2.1.0
+Date: Thu, 16 Apr 2026 15:34:05 +0000
+Message-ID: <510634.patch.12a162f6f964@nixpkgs.nixlore.dev>
+In-Reply-To: <510634@nixpkgs.nixlore.dev>
+References: <510634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510634/commits/12a162f6f9647f932c04f1e5f619e9dad7272dec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Moustachauve/pytechnove/compare/v2.0.0...v2.1.0
 
 Changelog: https://github.com/Moustachauve/pytechnove/releases/tag/v2.1.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510634
-base-commit: 3c23ab9a61560dd0c686f7c9276d28b2edf96002
+ pkgs/development/python-modules/python-technove/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
+index 3dab7d937419..bff3a333867e 100644
+--- a/pkgs/development/python-modules/python-technove/default.nix
++++ b/pkgs/development/python-modules/python-technove/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-technove";
+-  version = "2.0.0";
++  version = "2.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Moustachauve";
+     repo = "pytechnove";
+     tag = "v${version}";
+-    hash = "sha256-LgrydBgx68HP8yaywkMMeS71VqhilYGODppBZbdkssQ=";
++    hash = "sha256-m1h3l9xw7Xe5iPB2pa0fqaRteBWq738HuBIvIZuPZbE=";
+   };
+ 
+   build-system = [ poetry-core ];
