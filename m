@@ -1,10 +1,12 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.sierra-breeze-enhanced: fix build for QT 6.10
-Date: Thu, 16 Apr 2026 08:55:17 +0000
-Message-ID: <510532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.sierra-breeze-enhanced: fix build for QT 6.10
+Date: Thu, 16 Apr 2026 08:55:18 +0000
+Message-ID: <510532.patch.abcbd77fb89f@nixpkgs.nixlore.dev>
+In-Reply-To: <510532@nixpkgs.nixlore.dev>
+References: <510532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510532/commits/abcbd77fb89fa3e5ca637af709fa2da3b7f5785c
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Fix #510506
 https://github.com/kupiqu/SierraBreezeEnhanced/pull/155
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510532
-base-commit: b86751bc4085f48661017fa226dee99fab6c651b
+ .../kwin-decorations/sierra-breeze-enhanced/default.nix   | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+index 835c51aaa9d8..9b0a0e6d7a36 100644
+--- a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
++++ b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+@@ -6,6 +6,7 @@
+   wrapQtAppsHook,
+   kwin,
+   lib,
++  fetchpatch2,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "sierra-breeze-enhanced";
+@@ -18,6 +19,13 @@ stdenv.mkDerivation rec {
+     hash = "sha256-7mQnJCQr/zm9zEdg2JPr7jQn8uajyCXvyYRQZWxG+Q8=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/kupiqu/SierraBreezeEnhanced/pull/155.patch";
++      hash = "sha256-taj7AqiewiUU4wOTKPgfvua0rDuQ8ssH+/maxz/A3G8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
