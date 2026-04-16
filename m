@@ -1,29 +1,77 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cozempic: init at 1.7.1
-Date: Thu, 16 Apr 2026 09:31:09 +0000
-Message-ID: <510534.rc3092178322@nixpkgs.nixlore.dev>
-In-Reply-To: <510534.patch.0ff40c757d85@nixpkgs.nixlore.dev>
-References: <510534@nixpkgs.nixlore.dev> <510534.patch.0ff40c757d85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.112.1 -> 0.112.2
+Date: Thu, 16 Apr 2026 09:31:50 +0000
+Message-ID: <510439.c4258921010@nixpkgs.nixlore.dev>
+In-Reply-To: <510439@nixpkgs.nixlore.dev>
+References: <510439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510534#discussion_r3092178322
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510439#issuecomment-4258921010
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cozempic/package.nix b/pkgs/by-name/co/cozempic/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  # Zero runtime dependencies — Python stdlib only.
-> +  pythonImportsCheck = [ "cozempic" ];
-> +
-> +  meta = {
-> +    description = "Context cleaning CLI for Claude Code — prune bloat, protect agent teams from compaction";
-> +    homepage = "https://github.com/Ruya-AI/cozempic";
-> +    changelog = "https://github.com/Ruya-AI/cozempic/releases/tag/v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/Ruya-AI/cozempic/releases/tag/v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510439`
+Commit: `2f1dea39287f84dd1ef8906e578a87505ca9856d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- nushell
+- nushell-plugin-formats (nushellPlugins.formats)
+- nushell-plugin-gstat (nushellPlugins.gstat)
+- nushell-plugin-polars (nushellPlugins.polars)
+- nushell-plugin-query (nushellPlugins.query)
+- tests.writers.simple.nu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- nushell
+- nushell-plugin-formats (nushellPlugins.formats)
+- nushell-plugin-gstat (nushellPlugins.gstat)
+- nushell-plugin-polars (nushellPlugins.polars)
+- nushell-plugin-query (nushellPlugins.query)
+- tests.writers.simple.nu
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- nushell
+- nushell-plugin-formats (nushellPlugins.formats)
+- nushell-plugin-gstat (nushellPlugins.gstat)
+- nushell-plugin-polars (nushellPlugins.polars)
+- nushell-plugin-query (nushellPlugins.query)
+- tests.writers.simple.nu
