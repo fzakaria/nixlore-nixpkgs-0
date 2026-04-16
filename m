@@ -1,32 +1,38 @@
-From: "Cavebat Software" <556437+cavebatsofware@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscodium: quote curl command to isolate version string
-Date: Thu, 16 Apr 2026 19:29:24 +0000
-Message-ID: <510692.patch.f0219ddf6b82@nixpkgs.nixlore.dev>
-In-Reply-To: <510692@nixpkgs.nixlore.dev>
-References: <510692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unfs3: 0.10.0 -> 0.11.0
+Date: Thu, 16 Apr 2026 19:30:48 +0000
+Message-ID: <510693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510692/commits/f0219ddf6b82638e1b9fe31b107c5b4463d58d4a
-X-GitHub-Login: cavebatsofware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510693
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/applications/editors/vscode/update-vscodium.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Updating unfs3 to 0.11.0
+Removing obsolete patch
 
-diff --git a/pkgs/applications/editors/vscode/update-vscodium.sh b/pkgs/applications/editors/vscode/update-vscodium.sh
-index a1207e3f9815..6420ff0ee1f2 100755
---- a/pkgs/applications/editors/vscode/update-vscodium.sh
-+++ b/pkgs/applications/editors/vscode/update-vscodium.sh
-@@ -5,7 +5,7 @@ set -eou pipefail
- 
- latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/VSCodium/vscodium/releases/latest | jq -r ".tag_name")
- currentVersion=$(nix-instantiate --eval -E "with import ./. {}; vscodium.version or (lib.getVersion vscodium)" | tr -d '"')
--latestUpstream=$(curl -sL https://raw.githubusercontent.com/VSCodium/vscodium/refs/tags/$latestVersion/upstream/stable.json | jq -r ".tag")
-+latestUpstream=$(curl -sL "https://raw.githubusercontent.com/VSCodium/vscodium/refs/tags/$latestVersion/upstream/stable.json" | jq -r ".tag")
- 
- echo "latest  version: $latestVersion"
- echo "current version: $currentVersion"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510693
+base-commit: 4a9631835af357e5f0fabb155bb7016c9f1f0f42
