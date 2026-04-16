@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] hath-rust: 1.14.1 -> 1.14.2
-Date: Thu, 16 Apr 2026 08:18:45 +0000
-Message-ID: <510525.patch.8aeecb6f0072@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] kdePackages.ktextaddons: 2.0.0 -> 2.0.1
+Date: Thu, 16 Apr 2026 08:18:46 +0000
+Message-ID: <510525.patch.4cf414368150@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/8aeecb6f0072e32fb75af30c2d9526597d698abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/4cf414368150613ca693ff6f2262c679da8d5c83
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/kde/misc/ktextaddons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
-index 90a7980efa81..7a25250aa741 100644
---- a/pkgs/by-name/ha/hath-rust/package.nix
-+++ b/pkgs/by-name/ha/hath-rust/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/kde/misc/ktextaddons/default.nix b/pkgs/kde/misc/ktextaddons/default.nix
+index 9e95cb4f3ad5..f8f8eb1020cd 100644
+--- a/pkgs/kde/misc/ktextaddons/default.nix
++++ b/pkgs/kde/misc/ktextaddons/default.nix
+@@ -8,11 +8,11 @@
+ }:
+ mkKdeDerivation rec {
+   pname = "ktextaddons";
+-  version = "2.0.0";
++  version = "2.0.1";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hath-rust";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "james58899";
-     repo = "hath-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bo9MXMk/Dfa8cXjeWn14MF6rmVcWYes0WeVn1oC2y0k=";
-+    hash = "sha256-aGdQ0nBrLOSs1xgbgn/e1e9QPMDlmpNJvmMtwvAOeVQ=";
+   src = fetchurl {
+     url = "mirror://kde/stable/ktextaddons/ktextaddons-${version}.tar.xz";
+-    hash = "sha256-AQHazKYL75LSsEU0LIgOFBnz3WsemKH4UKFPR7P53nk=";
++    hash = "sha256-tSNWvgchXwrOC44qbfi82PNXLvXAr/iWMbBDsQrbDIo=";
    };
  
--  cargoHash = "sha256-4xty4nUs81nq2Ax7koFplHlscpG1Pdbd5zwd/lQwbmg=";
-+  cargoHash = "sha256-1DibBXpg1x04wE+URSqemxqpuR9wgVJqWIIosZwAZ2k=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+   extraBuildInputs = [
