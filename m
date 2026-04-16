@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] prismlauncher-unwrapped: 11.0.1 -> 11.0.2
-Date: Thu, 16 Apr 2026 16:02:47 +0000
-Message-ID: <510646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher-unwrapped: 11.0.1 -> 11.0.2
+Date: Thu, 16 Apr 2026 16:02:48 +0000
+Message-ID: <510646.patch.851b8fca2ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <510646@nixpkgs.nixlore.dev>
+References: <510646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510646/commits/851b8fca2ea551617161ca70bf91d51a4f0f17e4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510247.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 32aadc795b33ca31f846f82a645ba4e78e1e74a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510646
-base-commit: 029712f6df6b4c0bddfe0ee7d8c1c20ba43b6b0d
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+index 76d03dc04516..5fa0fb32bf3a 100644
+--- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
++++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prismlauncher-unwrapped";
+-  version = "11.0.1";
++  version = "11.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     tag = finalAttrs.version;
+-    hash = "sha256-5OMDvGEVbF317gzq8w0LasecrEga1gkmSQ6FwwL7AOc=";
++    hash = "sha256-GvAfrZxQSlBnCJ59nvK87jDTVo60D8n25K42SokE1q8=";
+   };
+ 
+   postUnpack = ''
