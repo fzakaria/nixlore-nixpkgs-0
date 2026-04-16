@@ -1,15 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luanti: 5.15.1 -> 5.15.2
-Date: Thu, 16 Apr 2026 08:36:47 +0000
-Message-ID: <510495.merged.1776328607@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 08:37:21 +0000
+Message-ID: <510495.c4258561237@nixpkgs.nixlore.dev>
 In-Reply-To: <510495@nixpkgs.nixlore.dev>
 References: <510495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510495
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510495#issuecomment-4258561237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44d5d525247db33d2a8cd744f5360913709db46.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-510495-to-release-25.11 origin/release-25.11
+cd .worktree/backport-510495-to-release-25.11
+git switch --create backport-510495-to-release-25.11
+git cherry-pick -x 972c91ee5c4e2815a1ec8054578e9e920a8cc203
+```
