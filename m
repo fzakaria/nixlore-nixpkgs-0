@@ -1,43 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] symbolicator: 26.2.1 -> 26.3.0
-Date: Thu, 16 Apr 2026 10:30:52 +0000
-Message-ID: <510553.patch.5b4cecb6ae0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] bngblaster: 0.9.33 -> 0.9.34
+Date: Thu, 16 Apr 2026 10:30:53 +0000
+Message-ID: <510553.patch.4d390b700aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/5b4cecb6ae0e21a790eb2ad0fd70a007c4f6f244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/4d390b700aa35077f1fef02facdfed43751d4a4f
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/symbolicator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bn/bngblaster/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sy/symbolicator/package.nix b/pkgs/by-name/sy/symbolicator/package.nix
-index 804d55370801..25f11c3d655b 100644
---- a/pkgs/by-name/sy/symbolicator/package.nix
-+++ b/pkgs/by-name/sy/symbolicator/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
+index e2d77c8cb443..959259c557ad 100644
+--- a/pkgs/by-name/bn/bngblaster/package.nix
++++ b/pkgs/by-name/bn/bngblaster/package.nix
+@@ -13,13 +13,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "symbolicator";
--  version = "26.2.1";
-+  version = "26.3.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bngblaster";
+-  version = "0.9.33";
++  version = "0.9.34";
  
    src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "symbolicator";
+     owner = "rtbrick";
+     repo = "bngblaster";
      rev = finalAttrs.version;
--    hash = "sha256-CuG/rfwuJeKibsYWo1lNDcJkuKXMrXSv8hk+hIjYy74=";
-+    hash = "sha256-up23SMS/TWmgPm+VsWCEX/G8A8MgG9Vzay76tsHzo2M=";
-     fetchSubmodules = true;
+-    hash = "sha256-8Ka+fLDQdSadxXGd/xMt7qurdnSFE6jdi8bGnTH+mPQ=";
++    hash = "sha256-XkJyNybA0/zjYaz5S1yr6IOVnBOqdXcqRu7bCGpv3CA=";
    };
  
--  cargoHash = "sha256-YddQ3E6YlcFkoQEglTNJ1lK6ivxJYtwhouFT32kV1hI=";
-+  cargoHash = "sha256-GUWAG9mPPHUevA1IfFRpL9f93vUWb+/gaH0v+Dw9Rko=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   nativeBuildInputs = [ cmake ];
