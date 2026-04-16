@@ -1,50 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gemini-cli: 0.37.2 -> 0.38.1; gemini-cli-bin: 0.37.0 -> 0.38.1
-Date: Thu, 16 Apr 2026 14:26:54 +0000
-Message-ID: <510608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gemini-cli: 0.37.2 -> 0.38.1
+Date: Thu, 16 Apr 2026 14:26:55 +0000
+Message-ID: <510608.patch.902290497e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <510608@nixpkgs.nixlore.dev>
+References: <510608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608/commits/902290497e3fe411c7d86873cdf0e2a84f3bd7a4
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/google-gemini/gemini-cli/releases/tag/v0.38.1
-Diff (gemini-cli): https://github.com/google-gemini/gemini-cli/compare/v0.37.2...v0.38.1
-Diff (gemini-cli-bin): https://github.com/google-gemini/gemini-cli/compare/v0.37.0...v0.38.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510608
-base-commit: bb198636b54dd3dfa3c6b0f793ed92e906c663fa
+ pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index 3d8911c8311a..68bd5414b94a 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -15,18 +15,18 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "gemini-cli";
+-  version = "0.37.2";
++  version = "0.38.1";
+ 
+   src = fetchFromGitHub {
+     owner = "google-gemini";
+     repo = "gemini-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jmVYARto5NoqX1DbT+jYQOTzMkeSi0Z7A5oKDN5fCnY=";
++    hash = "sha256-Iq/KxQ8rbLtXDbGzcZxspfFwar189H3mBWwOD4hO7HU=";
+   };
+ 
+   nodejs = nodejs_22;
+ 
+-  npmDepsHash = "sha256-Hxxi2eKDLXucZLhUswcQ3kVEKoRNbs81m6IFr+CYxzs=";
++  npmDepsHash = "sha256-T3fxNFvkLR7f49GQjzzTnl3VM+VUUgJfFF5d2GGe7L4=";
+ 
+   dontPatchElf = stdenv.isDarwin;
+ 
