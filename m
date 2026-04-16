@@ -1,51 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.whodap: migrate to finalAttrs
-Date: Thu, 16 Apr 2026 15:23:33 +0000
-Message-ID: <510626.patch.9449c59ca3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <510626@nixpkgs.nixlore.dev>
-References: <510626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sigma-cli: 3.0.0 -> 3.0.1
+Date: Thu, 16 Apr 2026 15:23:42 +0000
+Message-ID: <510627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510626/commits/9449c59ca3ecc52d4894027727ab9bf7384cd068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510627
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/whodap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/SigmaHQ/sigma-cli/compare/v3.0.0...v3.0.1
 
-diff --git a/pkgs/development/python-modules/whodap/default.nix b/pkgs/development/python-modules/whodap/default.nix
-index 2ea721540d71..e74b34a16cd6 100644
---- a/pkgs/development/python-modules/whodap/default.nix
-+++ b/pkgs/development/python-modules/whodap/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "whodap";
-   version = "0.1.15";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pogzyb";
-     repo = "whodap";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PEKFO+mVGtagmH2rny8zorvi9/zadWh+fiJqBc/NA+E=";
-   };
- 
-@@ -45,8 +45,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python RDAP utility for querying and parsing information about domain names";
-     homepage = "https://github.com/pogzyb/whodap";
--    changelog = "https://github.com/pogzyb/whodap/releases/tag/${src.tag}";
-+    changelog = "https://github.com/pogzyb/whodap/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v3.0.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510627
+base-commit: bb198636b54dd3dfa3c6b0f793ed92e906c663fa
