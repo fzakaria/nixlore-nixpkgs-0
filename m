@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] xfe: 2.1.2 -> 2.1.6
-Date: Thu, 16 Apr 2026 10:29:39 +0000
-Message-ID: <510553.patch.1e56ac05521d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] whistle: 2.10.0 -> 2.10.2
+Date: Thu, 16 Apr 2026 10:29:40 +0000
+Message-ID: <510553.patch.015f8e17df04@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/1e56ac05521d4b04b8aa008e2dec97fddf27f8b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/015f8e17df04ce777099326cf002b5ee9e6b1c45
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wh/whistle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xf/xfe/package.nix b/pkgs/by-name/xf/xfe/package.nix
-index 70bcb4aea66d..00c7faf5d69e 100644
---- a/pkgs/by-name/xf/xfe/package.nix
-+++ b/pkgs/by-name/xf/xfe/package.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/by-name/wh/whistle/package.nix b/pkgs/by-name/wh/whistle/package.nix
+index 6db44914276e..55cdb6698a9b 100644
+--- a/pkgs/by-name/wh/whistle/package.nix
++++ b/pkgs/by-name/wh/whistle/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xfe";
--  version = "2.1.2";
-+  version = "2.1.6";
+ buildNpmPackage rec {
+   pname = "whistle";
+-  version = "2.10.0";
++  version = "2.10.2";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/xfe/xfe-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-jgDgd/DOB92v19SAGqBnTHIYQE+EohgDvvFCwTNDJlE=";
-+    sha256 = "sha256-B7FxceC/S9mjhOQxZCzmFyYkUT2xRXxKkutw8DamCHA=";
+   src = fetchFromGitHub {
+     owner = "avwo";
+     repo = "whistle";
+     rev = "v${version}";
+-    hash = "sha256-hx6TGi8ZQ16FczqMWLa6qXbwsdJf8sVgJR8scmfgucQ=";
++    hash = "sha256-Rql8aSUVZiKbLOZFpIN8GCadloeNcab84mrRJzopV6k=";
    };
  
-   nativeBuildInputs = [
+-  npmDepsHash = "sha256-+v60LaJqwbN0g9oBTCcI0ZuhKiS700QRHfgKf6Fuo8Y=";
++  npmDepsHash = "sha256-uY6a4suEPSwWtZTs4gutd38gwm+9Tef6LX+GPoqUQrA=";
+ 
+   dontNpmBuild = true;
+ 
