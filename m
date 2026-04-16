@@ -1,75 +1,57 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireshark: cannot capture usbmon interfaces
-Date: Thu, 16 Apr 2026 02:24:42 +0000
-Message-ID: <510465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages: 7.2.1 -> 7.2.2
+Date: Thu, 16 Apr 2026 02:27:26 +0000
+Message-ID: <510349.c4257006971@nixpkgs.nixlore.dev>
+In-Reply-To: <510349@nixpkgs.nixlore.dev>
+References: <510349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510465
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510349#issuecomment-4257006971
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Unstable (26.05)
+=== SUMMARY ===
+  68/68 srcs < 3 GiB
+  83/83 packages < 3 GiB
+  10/12 tests passed
+  14/15 impure tests passed
 
-### Describe the bug
+Successes:
+  - pkgsRocm.python3Packages.torch == python3Packages.torchWithRocm
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.aotriton.tests.ld-preload-into-hello
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen.tests.can-load-models
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen-hip.tests.can-load-models
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rocm-tests.tests.ollama
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rocm-tests.tests.rocmPackagesDerivations
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rocm-tests.tests.torch
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rocmClangStdenv.tests.inputDerivationRequiredSystemFeatures
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rocmClangStdenv.tests.succeedOnFailure
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.stdenv.tests.inputDerivationRequiredSystemFeatures
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.stdenv.tests.succeedOnFailure
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.generic-arch
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.hiprtc-type-traits
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.isa-compat
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.opencl-cts
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.rocm-smi
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.migraphx.impureTests.migraphx-driver
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen.impureTests.bnorm
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen.impureTests.conv
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen.impureTests.dropout
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen.impureTests.pool
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen-hip.impureTests.bnorm
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen-hip.impureTests.conv
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen-hip.impureTests.dropout
+  - /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.miopen-hip.impureTests.pool
+  - llama-cpp inference test
+  - torch-triton-tests
 
-Interfaces created by the `usbmon` kernel module cannot be captured and say we don't have permissions.
+Warnings: 0
+Failures: 3
 
-### Steps to reproduce
-
-1. `sudo modprobe usbmon`
-1. open wireshark
-1. try to capture packets on any usb interface
-
-### Expected behaviour
-
-able to capture usb interfaces
-
-### Screenshots
-
-https://github.com/user-attachments/assets/b72dd4a3-34c4-441a-b637-9fd2405d2c07
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.12-xanmod1, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.6`
- - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
-
-### Notify maintainers
-
-@bjornfor
-@fpletz
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510465
+Failures:
+  - Test /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.hipblas.tests.hipblas-tested failed to build
+  - Test /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.rccl.tests.rccl failed to build
+  - Impure test /nix/store/y5r5lwcgck4v9ry5px1dyn8fp6bc9k5r-source#rocmPackages.clr.impureTests.spirv failed to run
