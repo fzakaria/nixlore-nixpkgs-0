@@ -1,39 +1,39 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] mtPaint: 3.50.12 -> 3.50.14
-Date: Thu, 16 Apr 2026 08:18:31 +0000
-Message-ID: <510525.patch.5a6090950aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] polyphone: fix lrelease path in Makefile
+Date: Thu, 16 Apr 2026 08:18:32 +0000
+Message-ID: <510525.patch.114b4b68681e@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/5a6090950aaa0f32b53969777ed419a5010f3175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/114b4b68681e6c87c9c6f2d0a05da1e5044972f5
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mtpaint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/polyphone/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mt/mtpaint/package.nix b/pkgs/by-name/mt/mtpaint/package.nix
-index 8d42cd38b305..85c631d0aed7 100644
---- a/pkgs/by-name/mt/mtpaint/package.nix
-+++ b/pkgs/by-name/mt/mtpaint/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/po/polyphone/package.nix b/pkgs/by-name/po/polyphone/package.nix
+index 070f7d869ffc..a352dbad23dc 100644
+--- a/pkgs/by-name/po/polyphone/package.nix
++++ b/pkgs/by-name/po/polyphone/package.nix
+@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     kdePackages.qmake
+     kdePackages.qttools
++    kdePackages.qtbase
+     kdePackages.wrapQtAppsHook
+   ];
  
- stdenv.mkDerivation {
-   pname = "mtPaint";
--  version = "3.50.12";
-+  version = "3.50.14";
+@@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postConfigure = ''
+     # Work around https://github.com/NixOS/nixpkgs/issues/214765
+     substituteInPlace Makefile \
+-      --replace-fail "$(dirname $QMAKE)/lrelease" "${lib.getBin kdePackages.qttools}/bin/lrelease"
++      --replace-fail "${lib.getBin kdePackages.qtbase}/bin/lrelease" "${lib.getBin kdePackages.qttools}/bin/lrelease"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "wjaguar";
-     repo = "mtPaint";
--    rev = "7cae5d663ed835a365d89a535536c39e18862a83";
--    hash = "sha256-W/MQZ1WqoVMzyEd60rbvA8yieesDc/xfKqbYGZumi2U=";
-+    rev = "8304376e8861a8a603371b0f188db30f9cafdc17";
-+    hash = "sha256-dyBbzEjdgMPlPnjFlJoZOh5qjx/qY94F28jEr2ihLQE=";
-   };
- 
-   strictDeps = true;
+   qmakeFlags = [
