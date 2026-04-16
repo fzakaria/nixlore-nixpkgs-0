@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.google-cloud-speech: 2.36.0 -> 2.38.0
-Date: Thu, 16 Apr 2026 10:29:37 +0000
-Message-ID: <510553.patch.e7fab7c01234@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.eve: 2.2.5 -> 2.3.1
+Date: Thu, 16 Apr 2026 10:29:38 +0000
+Message-ID: <510553.patch.0e56da87890b@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/e7fab7c012344a3e839f73e32acbaab2646831b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/0e56da87890b526b4abe42028966e8bb1e03b241
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-speech/default.nix            | 4 ++--
+ pkgs/development/python-modules/eve/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
-index c42e332258b7..80e8ec37aaa6 100644
---- a/pkgs/development/python-modules/google-cloud-speech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
+index 34b462d08206..7375eb8feb56 100644
+--- a/pkgs/development/python-modules/eve/default.nix
++++ b/pkgs/development/python-modules/eve/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-speech";
--  version = "2.36.0";
-+  version = "2.38.0";
+   pname = "eve";
+-  version = "2.2.5";
++  version = "2.3.1";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "google_cloud_speech";
-     inherit version;
--    hash = "sha256-OkRaAzzHdy99BzwDFCp+gASEFdtCmBNyxrge3Hah4no=";
-+    hash = "sha256-GFS1HLt5Vyc7a6YfSmz0neyNCexFCZFYeJflAmfqylE=";
+   src = fetchFromGitHub {
+     owner = "pyeve";
+     repo = "eve";
+     tag = "v${version}";
+-    hash = "sha256-l5dAHgau6LVROkNgFQcCJl2uiSh/2Jg/GtZgSHbUBug=";
++    hash = "sha256-y0QfxLDoTKNZuAKcPqrLjwkZ0mRseBVq7OyflwUd+Lk=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "events" ];
