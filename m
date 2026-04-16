@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.sshfs: init at 2.0.0-unstable-2026-04-15
-Date: Thu, 16 Apr 2026 16:57:00 +0000
-Message-ID: <510422.r4122828517@nixpkgs.nixlore.dev>
-In-Reply-To: <510422@nixpkgs.nixlore.dev>
-References: <510422@nixpkgs.nixlore.dev>
+Subject: Re: bookstack: activation script error
+Date: Thu, 16 Apr 2026 17:06:24 +0000
+Message-ID: <510285.c4261973482@nixpkgs.nixlore.dev>
+In-Reply-To: <510285@nixpkgs.nixlore.dev>
+References: <510285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510422#pullrequestreview-4122828517
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510285#issuecomment-4261973482
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/509880
