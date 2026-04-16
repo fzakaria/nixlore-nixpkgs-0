@@ -1,52 +1,46 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] electron_40: fix build
-Date: Thu, 16 Apr 2026 22:14:28 +0000
-Message-ID: <510723.patch.ad2f30efd936@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] palemoon-bin: 34.1.0 -> 34.2.0
+Date: Thu, 16 Apr 2026 22:14:29 +0000
+Message-ID: <510723.patch.2a628c5fa614@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/ad2f30efd93674b68d3c324dc550521e843c771c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/2a628c5fa6146f6a5ddb5349c1198c851471935b
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 889f33c909e14ffbe9e70c764ec23efbc4181239)
+(cherry picked from commit a0531f9ecf50ebac6a1fee7377dbf28ffd9ca819)
 ---
- .../tools/electron/40-angle-patchdir.patch            | 11 +++++++++++
- pkgs/development/tools/electron/common.nix            |  3 +++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/tools/electron/40-angle-patchdir.patch
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/40-angle-patchdir.patch b/pkgs/development/tools/electron/40-angle-patchdir.patch
-new file mode 100644
-index 000000000000..595d93b35891
---- /dev/null
-+++ b/pkgs/development/tools/electron/40-angle-patchdir.patch
-@@ -0,0 +1,11 @@
-+diff --git a/electron/patches/config.json b/electron/patches/config.json
-+index f5dbe8600f..9e1e5e0704 100644
-+--- a/electron/patches/config.json
-++++ b/electron/patches/config.json
-+@@ -15,5 +15,5 @@
-+   { "patch_dir": "src/electron/patches/reclient-configs", "repo": "src/third_party/engflow-reclient-configs" },
-+   { "patch_dir": "src/electron/patches/sqlite", "repo": "src/third_party/sqlite/src" },
-+   { "patch_dir": "src/electron/patches/skia", "repo": "src/third_party/skia" },
-+-  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle/src" }
-++  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle" }
-+ ]
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index cfd724894ca9..7f17d0c26680 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -131,6 +131,9 @@ in
-     ]
-     ++ lib.optionals (lib.versions.major info.version == "39") [
-       ./39-angle-patchdir.patch
-+    ]
-+    ++ lib.optionals (lib.versions.major info.version == "40") [
-+      ./40-angle-patchdir.patch
-     ];
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 0fd3b89e792c..14aad4fe5672 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -23,7 +23,7 @@
  
-   postPatch = ''
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "34.1.0";
++  version = "34.2.0";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -173,11 +173,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-TMqk3XsNMAKfKvV1R/O2R+9bd2vnTM1qDhkVoohVCUU=";
++          hash = "sha256-FZSPpU1L2vIJ4nn7IFBJZTxz/grjBosKgA0IivnqWxU=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-IDIJNQ3jAI0PW03mqXU9vc8xUBbNn+zCIQlJGEJp+Mk=";
++          hash = "sha256-ESdPzyEinGv1LKO/6TF8s7IumxhOwUrgdnl4JnA8/PY=";
+         };
+       };
+ 
