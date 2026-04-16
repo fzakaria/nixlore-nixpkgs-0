@@ -1,16 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-telegram: migrate to Go-based bridgev2 bridge
-Date: Thu, 16 Apr 2026 18:14:02 +0000
-Message-ID: <510662.c4262391360@nixpkgs.nixlore.dev>
-In-Reply-To: <510662@nixpkgs.nixlore.dev>
-References: <510662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.15.0 -> 0.15.1
+Date: Thu, 16 Apr 2026 18:14:04 +0000
+Message-ID: <510630.r4123363653@nixpkgs.nixlore.dev>
+In-Reply-To: <510630@nixpkgs.nixlore.dev>
+References: <510630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510662#issuecomment-4262391360
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510630#pullrequestreview-4123363653
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I think we should keep the python bridge around for a while, the new bridge removes the old style relaybot, making the migration not so frictionless
-2. we've always wanted a generic nixos module that works for all of the go bridges, this can be the chance pursuing that.
+Approved.
+
+LGTM
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
