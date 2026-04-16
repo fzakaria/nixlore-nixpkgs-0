@@ -1,33 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] linux_testing: 7.0-rc6 -> 7.0-rc7
-Date: Thu, 16 Apr 2026 22:15:29 +0000
-Message-ID: <510723.patch.c5079f99fd23@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] linux_6_19: 6.19.11 -> 6.19.12
+Date: Thu, 16 Apr 2026 22:15:30 +0000
+Message-ID: <510723.patch.7f2f54af298e@nixpkgs.nixlore.dev>
 In-Reply-To: <510723@nixpkgs.nixlore.dev>
 References: <510723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/c5079f99fd23a086a6496283df7041edddb4e5fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510723/commits/7f2f54af298e926cc910e3620965224c5e4f0208
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 721dd9c62459d1f60fd5bb6a80aa87ac2cef9238)
+(cherry picked from commit ca1e1fbc50c9a0be6facfd3c12882671ff2c7cd9)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index adf23aea9dbc..a5112d3484a5 100644
+index a5112d3484a5..eeb2ec75d5c4 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.0-rc6",
--        "hash": "sha256:085bc06mbav64rmsm6a34j2y75nrqpqp4qd8ld8mb9acf1i4iw45",
-+        "version": "7.0-rc7",
-+        "hash": "sha256:0d4199hy9z3md6ia1p2awy89y2fqpwvgadn0j850f4xckz2hqdgf",
-         "lts": false
+@@ -35,8 +35,8 @@
+         "lts": true
      },
-     "6.1": {
+     "6.19": {
+-        "version": "6.19.11",
+-        "hash": "sha256:16ymkc5r3hw05z7l7ih3qw406qlszz1l7b4g5yz0hv15ddxrs0r0",
++        "version": "6.19.12",
++        "hash": "sha256:1md8b270pdyk9d8cq0qyr8qmymcijmj3gc39nn394wpr0l94yp6f",
+         "lts": false
+     }
+ }
