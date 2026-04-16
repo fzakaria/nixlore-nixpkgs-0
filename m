@@ -1,144 +1,187 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] klog: migrate to by-name
-Date: Thu, 16 Apr 2026 14:05:13 +0000
-Message-ID: <510598.patch.25279a16c673@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] fldigi: migrate to by-name
+Date: Thu, 16 Apr 2026 14:05:14 +0000
+Message-ID: <510598.patch.cec5030c0ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <510598@nixpkgs.nixlore.dev>
 References: <510598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/25279a16c6738e3a51253fdc604ea536fea3c302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/cec5030c0ba696d97effca8c37680c015b39be1e
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/klog/default.nix | 51 ------------------------
- pkgs/by-name/kl/klog/package.nix         | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 46 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/radio/klog/default.nix
- create mode 100644 pkgs/by-name/kl/klog/package.nix
+ pkgs/applications/radio/fldigi/default.nix | 69 ----------------------
+ pkgs/by-name/fl/fldigi/package.nix         | 69 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 --
+ 3 files changed, 69 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/radio/fldigi/default.nix
+ create mode 100644 pkgs/by-name/fl/fldigi/package.nix
 
-diff --git a/pkgs/applications/radio/klog/default.nix b/pkgs/applications/radio/klog/default.nix
+diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
 deleted file mode 100644
-index 48e70b24d7b5..000000000000
---- a/pkgs/applications/radio/klog/default.nix
+index 99a47f15b7f2..000000000000
+--- a/pkgs/applications/radio/fldigi/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
 -  hamlib,
+-  fltk_1_3,
+-  libjpeg,
+-  libpng,
+-  portaudio,
+-  libsndfile,
+-  libsamplerate,
+-  libpulseaudio,
+-  libxinerama,
+-  gettext,
 -  pkg-config,
--  qtbase,
--  qttools,
--  qtserialport,
--  qtcharts,
--  qmake,
--  wrapQtAppsHook,
+-  alsa-lib,
+-  udev,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "klog";
--  version = "1.3.2";
+-  pname = "fldigi";
+-  version = "4.2.11";
 -
 -  src = fetchurl {
--    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1d5x7rq0mgfrqws3q1y4z8wh2qa3gvsmd0ssf2yqgkyq3fhdrb5c";
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-dis3D/6crnc6KgO1EtC3JC5+kEB8EdWrvS0xrmUBZk8=";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    wrapQtAppsHook
--    qmake
--    qttools
--  ];
+-  nativeBuildInputs = [ pkg-config ];
+-
 -  buildInputs = [
+-    libxinerama
+-    gettext
 -    hamlib
--    qtbase
--    qtserialport
--    qtcharts
+-    fltk_1_3
+-    libjpeg
+-    libpng
+-    portaudio
+-    libsndfile
+-    libsamplerate
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [
+-    libpulseaudio
+-    alsa-lib
+-    udev
 -  ];
 -
--  qmakeFlags = [ "KLog.pro" ];
+-  env.CXXFLAGS = lib.concatStringsSep " " (
+-    lib.optionals stdenv.cc.isClang [
+-      "-std=c++14"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-Wno-error=unguarded-availability"
+-    ]
+-  );
+-
+-  enableParallelBuilding = true;
 -
 -  meta = {
--    description = "Multiplatform free hamradio logger";
--    mainProgram = "klog";
--    longDescription = ''
--      KLog provides QSO management, useful QSL management DX-Cluster client, DXCC management,
--      ClubLog integration, WSJT-X, DX-Marathon support and much more.
--    '';
--    homepage = "https://www.klog.xyz/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ pulsation ];
+-    description = "Digital modem program";
+-    homepage = "https://sourceforge.net/projects/fldigi/";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      relrod
+-      ftrvxmtrx
+-    ];
+-    platforms = lib.platforms.unix;
 -  };
 -}
-diff --git a/pkgs/by-name/kl/klog/package.nix b/pkgs/by-name/kl/klog/package.nix
+diff --git a/pkgs/by-name/fl/fldigi/package.nix b/pkgs/by-name/fl/fldigi/package.nix
 new file mode 100644
-index 000000000000..f6d13a2b05ad
+index 000000000000..ce45fc6315ab
 --- /dev/null
-+++ b/pkgs/by-name/kl/klog/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/fl/fldigi/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  hamlib,
++  hamlib_4,
++  fltk_1_3,
++  libjpeg,
++  libpng,
++  portaudio,
++  libsndfile,
++  libsamplerate,
++  libpulseaudio,
++  libxinerama,
++  gettext,
 +  pkg-config,
-+  libsForQt5,
++  alsa-lib,
++  udev,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "klog";
-+  version = "1.3.2";
++  pname = "fldigi";
++  version = "4.2.11";
 +
 +  src = fetchurl {
-+    url = "mirror://savannah/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-+    sha256 = "1d5x7rq0mgfrqws3q1y4z8wh2qa3gvsmd0ssf2yqgkyq3fhdrb5c";
++    url = "mirror://sourceforge/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    hash = "sha256-dis3D/6crnc6KgO1EtC3JC5+kEB8EdWrvS0xrmUBZk8=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    libsForQt5.wrapQtAppsHook
-+    libsForQt5.qmake
-+    libsForQt5.qttools
-+  ];
++  nativeBuildInputs = [ pkg-config ];
++
 +  buildInputs = [
-+    hamlib
-+    libsForQt5.qtbase
-+    libsForQt5.qtserialport
-+    libsForQt5.qtcharts
++    libxinerama
++    gettext
++    hamlib_4
++    fltk_1_3
++    libjpeg
++    libpng
++    portaudio
++    libsndfile
++    libsamplerate
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux) [
++    libpulseaudio
++    alsa-lib
++    udev
 +  ];
 +
-+  qmakeFlags = [ "KLog.pro" ];
++  env.CXXFLAGS = lib.concatStringsSep " " (
++    lib.optionals stdenv.cc.isClang [
++      "-std=c++14"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-Wno-error=unguarded-availability"
++    ]
++  );
++
++  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "Multiplatform free hamradio logger";
-+    mainProgram = "klog";
-+    longDescription = ''
-+      KLog provides QSO management, useful QSL management DX-Cluster client, DXCC management,
-+      ClubLog integration, WSJT-X, DX-Marathon support and much more.
-+    '';
-+    homepage = "https://www.klog.xyz/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ pulsation ];
++    description = "Digital modem program";
++    homepage = "https://sourceforge.net/projects/fldigi/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      relrod
++      ftrvxmtrx
++    ];
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a09c77b2e54..019be4c8520e 100644
+index 019be4c8520e..190019dcc06a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1814,8 +1814,6 @@ with pkgs;
+@@ -9343,10 +9343,6 @@ with pkgs;
  
-   klipper-genconf = callPackage ../servers/klipper/klipper-genconf.nix { };
+   firewalld-gui = firewalld.override { withGui = true; };
  
--  klog = qt5.callPackage ../applications/radio/klog { };
+-  fldigi = callPackage ../applications/radio/fldigi {
+-    hamlib = hamlib_4;
+-  };
 -
-   lexicon = with python3Packages; toPythonApplication dns-lexicon;
- 
-   lgogdownloader-gui = callPackage ../by-name/lg/lgogdownloader/package.nix { enableGui = true; };
+   fossil = callPackage ../applications/version-management/fossil {
+     sqlite = sqlite.override { enableDeserialize = true; };
+   };
