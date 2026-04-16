@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] hyprls: 0.12.0 -> 0.13.0
-Date: Thu, 16 Apr 2026 10:29:55 +0000
-Message-ID: <510553.patch.1a1760d78709@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] cudaPackages.libcuobjclient: init at 1.0.0.26
+Date: Thu, 16 Apr 2026 10:29:56 +0000
+Message-ID: <510553.patch.3cd156f20ad2@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/1a1760d787095985c3cfb5b6e3ea46d2c460dd7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/3cd156f20ad2f512759282527238febb61050e4c
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cuda-modules/packages/libcuobjclient.nix  | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/packages/libcuobjclient.nix
 
-diff --git a/pkgs/by-name/hy/hyprls/package.nix b/pkgs/by-name/hy/hyprls/package.nix
-index b07154701402..d0c1b4d9c399 100644
---- a/pkgs/by-name/hy/hyprls/package.nix
-+++ b/pkgs/by-name/hy/hyprls/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "hyprls";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprland-community";
-     repo = "hyprls";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5JOJ93XPJ3hFThpLQmQ+EL0wkn+nrq15pwGhZrhc2h0=";
-+    hash = "sha256-020bEXaFKZ74dJF5keIXMyRf/MQj0eKNYZXHajHgKUI=";
-   };
- 
--  vendorHash = "sha256-xSDIGlvJjr2IF04X3uoiVvHN2qgcBSNSDHIkTUxW9eM=";
-+  vendorHash = "sha256-av3IZlfb09j6Dakc9lm8rPr85I/+pscjhEcZD04scUo=";
- 
-   checkFlags = [
-     # Not yet implemented
+diff --git a/pkgs/development/cuda-modules/packages/libcuobjclient.nix b/pkgs/development/cuda-modules/packages/libcuobjclient.nix
+new file mode 100644
+index 000000000000..e4e4655f8c36
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/libcuobjclient.nix
+@@ -0,0 +1,31 @@
++{
++  buildRedist,
++  libcufile,
++  numactl,
++}:
++buildRedist {
++  redistName = "cuda";
++  pname = "libcuobjclient";
++
++  outputs = [
++    "out"
++    "dev"
++    "include"
++    "lib"
++  ];
++
++  buildInputs = [
++    libcufile
++    numactl
++  ];
++
++  meta = {
++    description = "CUDA cuObject Client";
++    longDescription = ''
++      High-performance suite of libraries designed to enable direct data transfers between GPU
++      memory or system memory and object storage (S3-compatible) solution via RDMA.
++    '';
++    homepage = "https://docs.nvidia.com/gpudirect-storage/cuobject/";
++    changelog = "https://docs.nvidia.com/gpudirect-storage/cuobject/";
++  };
++}
