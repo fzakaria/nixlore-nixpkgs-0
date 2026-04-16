@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.74 -> 3.16.75
-Date: Thu, 16 Apr 2026 14:30:45 +0000
-Message-ID: <510609.patch.fe9d5015db11@nixpkgs.nixlore.dev>
-In-Reply-To: <510609@nixpkgs.nixlore.dev>
-References: <510609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
+Date: Thu, 16 Apr 2026 14:31:42 +0000
+Message-ID: <510565.rc3093975726@nixpkgs.nixlore.dev>
+In-Reply-To: <510565.rc3093300582@nixpkgs.nixlore.dev>
+References: <510565@nixpkgs.nixlore.dev> <510565.rc3093300582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510609/commits/fe9d5015db11f5cf4d0bd181bda638ac1c693fbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#discussion_r3093975726
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1388,10 +1388,8 @@ assertNoAdditions {
+> [...]
+>  
+>    gx-nvim = super.gx-nvim.overrideAttrs {
+> -    patches = lib.optionals stdenv.hostPlatform.isLinux [
+> -      (replaceVars ./patches/gx-nvim/fix-paths.patch {
+> -        inherit xdg-utils;
+> -      })
+> +    runtimeDeps = [
+> +      xdg-utils
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index ed549f7a505e..7e7fbd13a09f 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.74";
-+  version = "3.16.75";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-nF+xeCM07xSLYud/bsptWe+mxs5BBMaVwzcVmb+bnUE=";
-+    hash = "sha256-U1EDwPWYmG8F/EpNA0hOz//SC1o8spbTqRc/xl8hB5Y=";
-   };
- 
-   outputs = [
+Which GUI do you mean?.. Probably most of common desktop environments auto-install it, but I would not rely on that straight away.  
+The [readme](https://github.com/chrishrb/gx.nvim/blob/ba9c408fc0130fc4548760c3933a81b58fc50de8/README.md?plain=1#L25) explicitly lists this as a dependency so we probably should include it here too...
