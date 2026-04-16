@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
-Date: Thu, 16 Apr 2026 23:25:59 +0000
-Message-ID: <482922.rc3096954206@nixpkgs.nixlore.dev>
-In-Reply-To: <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
-References: <482922@nixpkgs.nixlore.dev> <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2026 23:26:56 +0000
+Message-ID: <482922.rc3096958609@nixpkgs.nixlore.dev>
+In-Reply-To: <482922.r4124936678@nixpkgs.nixlore.dev>
+References: <482922@nixpkgs.nixlore.dev> <482922.r4124936678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#discussion_r3096954206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#discussion_r3096958609
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/komodo-periphery.nix b/nixos/modules/services/admin/komodo-periphery.nix
-> @@ -8,105 +8,252 @@ let
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -95,6 +95,20 @@
 > [...]
-> +    cfg.passkeys != [ ]
-> +    || cfg.passkeyFiles != null
-> +    || cfg.auth.privateKey != ""
-> +    || cfg.auth.corePublicKeys != [ ]
-> +    || cfg.outbound.onboardingKey != ""
-> +    || cfg.outbound.onboardingKeyFile != null;
-> +
-> +  # Script to generate environment file with sensitive data
+>  
+> +- `services.komodo-periphery` has been updated to support version 2.0.0 with new authentication mechanisms, reorganized configuration options, and enhanced security. Key changes:
+> +  - Inbound mode options have been reorganized under `inbound.*` namespace:
+> +    - `port` → `inbound.port`
+> +    - `bindIp` → `inbound.bindIp`
+> +    - `allowedIps` → `inbound.allowedIps`
+> +    - `ssl.*` → `inbound.ssl.*`
+> +    - `serverEnabled` → `inbound.serverEnabled`
 
-I do not understand why this cannot be done in the systemd unit
+Use mkRenamedOptionModule and change the text to just mention that some options got renamed.
