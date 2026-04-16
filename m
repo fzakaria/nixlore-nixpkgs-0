@@ -1,31 +1,42 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] xfr: fix meta homepage link
-Date: Thu, 16 Apr 2026 10:30:59 +0000
-Message-ID: <510553.patch.fad1dcfa5339@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] aliyunpan: 0.3.8 -> 0.3.9
+Date: Thu, 16 Apr 2026 10:31:00 +0000
+Message-ID: <510553.patch.a5d4fa59e9ea@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/fad1dcfa53391493c9b480e9663fbc3e602f1181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/a5d4fa59e9ea26237a2ae23068dd17668cb1090a
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfr/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/al/aliyunpan/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index ba28136c9743..04b818fcc038 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Modern iperf3 alternative with a live TUI, multi-client server, and QUIC support.";
-     mainProgram = "xfr";
--    homepage = "https://github.com/lance0/xfs";
-+    homepage = "https://github.com/lance0/xfr";
-     changelog = "https://github.com/lance0/xfr/releases/tag/v${finalAttrs.version}";
-     maintainers = with lib.maintainers; [
-       _0x4A6F
+diff --git a/pkgs/by-name/al/aliyunpan/package.nix b/pkgs/by-name/al/aliyunpan/package.nix
+index bd86f235db20..19db0849ad03 100644
+--- a/pkgs/by-name/al/aliyunpan/package.nix
++++ b/pkgs/by-name/al/aliyunpan/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "aliyunpan";
+-  version = "0.3.8";
++  version = "0.3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "tickstep";
+     repo = "aliyunpan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6aukI4woQvNI8zcstF92VL7M70GKAiwj9viaTX3iJ2o=";
++    hash = "sha256-inkden/ZiIxJVZLhM6OVTV4qbesEPJbX2sn4LNZF+FE=";
+   };
+ 
+-  vendorHash = "sha256-or1C88KE0RkXL08ZjaXELqKlNP3PoY31ib4PWDdDmNA=";
++  vendorHash = "sha256-PKx40HqXm1nyqjNBSJdW5ucRAkMj9w3fbQYjAGALM1k=";
+ 
+   ldflags = [
+     "-s"
