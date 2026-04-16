@@ -1,37 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unpackerr: init module
-Date: Thu, 16 Apr 2026 13:58:04 +0000
-Message-ID: <509954.rc3093728934@nixpkgs.nixlore.dev>
-In-Reply-To: <509954.rc3092399515@nixpkgs.nixlore.dev>
-References: <509954@nixpkgs.nixlore.dev> <509954.rc3092399515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 8.2.1 -> 8.3.0
+Date: Thu, 16 Apr 2026 14:03:32 +0000
+Message-ID: <509950.r4121499604@nixpkgs.nixlore.dev>
+In-Reply-To: <509950@nixpkgs.nixlore.dev>
+References: <509950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509954#discussion_r3093728934
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509950#pullrequestreview-4121499604
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +      };
-> +
-> +      package = mkPackageOption pkgs "unpackerr" { };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.unpackerr = {
+Approved.
 
-I'm not sure if the following is possible:
+Looks good, builds, works.
 
-```nix
-systemd.packages = [ pkgs.unpackerr ];
-
-# Override some of upstream's service configuration
-systemd.services.unpackerr.serviceConfig = {
-  # For example
-  ExecStart = "something different from the package's service file";
-};
-```
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
