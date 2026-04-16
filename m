@@ -1,187 +1,167 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] fldigi: migrate to by-name
-Date: Thu, 16 Apr 2026 14:05:14 +0000
-Message-ID: <510598.patch.cec5030c0ba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] qsstv: migrate to by-name
+Date: Thu, 16 Apr 2026 14:05:15 +0000
+Message-ID: <510598.patch.46cc2270ce70@nixpkgs.nixlore.dev>
 In-Reply-To: <510598@nixpkgs.nixlore.dev>
 References: <510598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/cec5030c0ba696d97effca8c37680c015b39be1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/46cc2270ce702a5a70c699b1ed87e2951f6b68c9
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/fldigi/default.nix | 69 ----------------------
- pkgs/by-name/fl/fldigi/package.nix         | 69 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 69 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/applications/radio/fldigi/default.nix
- create mode 100644 pkgs/by-name/fl/fldigi/package.nix
+ pkgs/applications/radio/qsstv/default.nix | 61 -----------------------
+ pkgs/by-name/qs/qsstv/package.nix         | 59 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 59 insertions(+), 63 deletions(-)
+ delete mode 100644 pkgs/applications/radio/qsstv/default.nix
+ create mode 100644 pkgs/by-name/qs/qsstv/package.nix
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
+diff --git a/pkgs/applications/radio/qsstv/default.nix b/pkgs/applications/radio/qsstv/default.nix
 deleted file mode 100644
-index 99a47f15b7f2..000000000000
---- a/pkgs/applications/radio/fldigi/default.nix
+index 4cee9ac0820f..000000000000
+--- a/pkgs/applications/radio/qsstv/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  hamlib,
--  fltk_1_3,
--  libjpeg,
--  libpng,
--  portaudio,
--  libsndfile,
--  libsamplerate,
--  libpulseaudio,
--  libxinerama,
--  gettext,
+-  qtbase,
+-  qmake,
+-  openjpeg,
 -  pkg-config,
+-  wrapQtAppsHook,
+-  fftw,
+-  libpulseaudio,
 -  alsa-lib,
--  udev,
+-  hamlib,
+-  libv4l,
+-  fftwFloat,
+-  imagemagick,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "fldigi";
--  version = "4.2.11";
+-stdenv.mkDerivation (finalAttrs: {
+-  version = "9.5.8";
+-  pname = "qsstv";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-dis3D/6crnc6KgO1EtC3JC5+kEB8EdWrvS0xrmUBZk8=";
+-    url = "https://www.qsl.net/o/on4qz/qsstv/downloads/qsstv_${finalAttrs.version}.tar.gz";
+-    sha256 = "0s3sivc0xan6amibdiwfnknrl3248wzgy98w6gyxikl0qsjpygy0";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [
--    libxinerama
--    gettext
--    hamlib
--    fltk_1_3
--    libjpeg
--    libpng
--    portaudio
--    libsndfile
--    libsamplerate
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux) [
--    libpulseaudio
--    alsa-lib
--    udev
+-  nativeBuildInputs = [
+-    qmake
+-    pkg-config
+-    wrapQtAppsHook
+-    imagemagick
 -  ];
 -
--  env.CXXFLAGS = lib.concatStringsSep " " (
--    lib.optionals stdenv.cc.isClang [
--      "-std=c++14"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      "-Wno-error=unguarded-availability"
--    ]
--  );
+-  buildInputs = [
+-    qtbase
+-    openjpeg
+-    fftw
+-    libpulseaudio
+-    alsa-lib
+-    hamlib
+-    libv4l
+-    fftwFloat
+-  ];
 -
--  enableParallelBuilding = true;
+-  postInstall = ''
+-    # Install desktop icon
+-    mkdir -p $out/share/icons/hicolor/32x32/apps
+-    magick icons/qsstv.png -resize 32x32 $out/share/icons/hicolor/32x32/apps/qsstv.png
+-    install -D qsstv.desktop $out/share/applications/qsstv.desktop
+-  '';
 -
 -  meta = {
--    description = "Digital modem program";
--    homepage = "https://sourceforge.net/projects/fldigi/";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      relrod
--      ftrvxmtrx
--    ];
--    platforms = lib.platforms.unix;
+-    description = "Qt-based slow-scan TV and fax";
+-    mainProgram = "qsstv";
+-    homepage = "https://www.qsl.net/on4qz/";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ hax404 ];
 -  };
--}
-diff --git a/pkgs/by-name/fl/fldigi/package.nix b/pkgs/by-name/fl/fldigi/package.nix
+-})
+diff --git a/pkgs/by-name/qs/qsstv/package.nix b/pkgs/by-name/qs/qsstv/package.nix
 new file mode 100644
-index 000000000000..ce45fc6315ab
+index 000000000000..0b93a79a08c8
 --- /dev/null
-+++ b/pkgs/by-name/fl/fldigi/package.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/by-name/qs/qsstv/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  hamlib_4,
-+  fltk_1_3,
-+  libjpeg,
-+  libpng,
-+  portaudio,
-+  libsndfile,
-+  libsamplerate,
-+  libpulseaudio,
-+  libxinerama,
-+  gettext,
++  openjpeg,
 +  pkg-config,
++  libsForQt5,
++  fftw,
++  libpulseaudio,
 +  alsa-lib,
-+  udev,
++  hamlib,
++  libv4l,
++  fftwFloat,
++  imagemagick,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "fldigi";
-+  version = "4.2.11";
++  version = "9.5.8";
++  pname = "qsstv";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-dis3D/6crnc6KgO1EtC3JC5+kEB8EdWrvS0xrmUBZk8=";
++    url = "https://www.qsl.net/o/on4qz/qsstv/downloads/qsstv_${finalAttrs.version}.tar.gz";
++    sha256 = "0s3sivc0xan6amibdiwfnknrl3248wzgy98w6gyxikl0qsjpygy0";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    libxinerama
-+    gettext
-+    hamlib_4
-+    fltk_1_3
-+    libjpeg
-+    libpng
-+    portaudio
-+    libsndfile
-+    libsamplerate
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-+    libpulseaudio
-+    alsa-lib
-+    udev
++  nativeBuildInputs = [
++    libsForQt5.qmake
++    pkg-config
++    libsForQt5.wrapQtAppsHook
++    imagemagick
 +  ];
 +
-+  env.CXXFLAGS = lib.concatStringsSep " " (
-+    lib.optionals stdenv.cc.isClang [
-+      "-std=c++14"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "-Wno-error=unguarded-availability"
-+    ]
-+  );
++  buildInputs = [
++    libsForQt5.qtbase
++    openjpeg
++    fftw
++    libpulseaudio
++    alsa-lib
++    hamlib
++    libv4l
++    fftwFloat
++  ];
 +
-+  enableParallelBuilding = true;
++  postInstall = ''
++    # Install desktop icon
++    mkdir -p $out/share/icons/hicolor/32x32/apps
++    magick icons/qsstv.png -resize 32x32 $out/share/icons/hicolor/32x32/apps/qsstv.png
++    install -D qsstv.desktop $out/share/applications/qsstv.desktop
++  '';
 +
 +  meta = {
-+    description = "Digital modem program";
-+    homepage = "https://sourceforge.net/projects/fldigi/";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      relrod
-+      ftrvxmtrx
-+    ];
-+    platforms = lib.platforms.unix;
++    description = "Qt-based slow-scan TV and fax";
++    mainProgram = "qsstv";
++    homepage = "https://www.qsl.net/on4qz/";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ hax404 ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 019be4c8520e..190019dcc06a 100644
+index 190019dcc06a..53e190609774 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9343,10 +9343,6 @@ with pkgs;
+@@ -10223,8 +10223,6 @@ with pkgs;
+   qmplay2-qt5 = qmplay2.override { qtVersion = "5"; };
+   qmplay2-qt6 = qmplay2.override { qtVersion = "6"; };
  
-   firewalld-gui = firewalld.override { withGui = true; };
- 
--  fldigi = callPackage ../applications/radio/fldigi {
--    hamlib = hamlib_4;
--  };
+-  qsstv = qt5.callPackage ../applications/radio/qsstv { };
 -
-   fossil = callPackage ../applications/version-management/fossil {
-     sqlite = sqlite.override { enableDeserialize = true; };
-   };
+   qsudo = libsForQt5.callPackage ../applications/misc/qsudo { };
+ 
+   qtbitcointrader = libsForQt5.callPackage ../applications/misc/qtbitcointrader { };
