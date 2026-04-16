@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: mark cross compilation as broken
-Date: Thu, 16 Apr 2026 20:59:06 +0000
-Message-ID: <509486.c4263375706@nixpkgs.nixlore.dev>
-In-Reply-To: <509486@nixpkgs.nixlore.dev>
-References: <509486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: enable treesitter tests
+Date: Thu, 16 Apr 2026 20:59:10 +0000
+Message-ID: <509368.c4263376001@nixpkgs.nixlore.dev>
+In-Reply-To: <509368@nixpkgs.nixlore.dev>
+References: <509368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509486#issuecomment-4263375706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509368#issuecomment-4263376001
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> Those dependencies get to `buildInputs` instead of `checkInputs` (or similar), so you probably download CMake as well
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-509486-to-release-25.11 origin/release-25.11
-cd .worktree/backport-509486-to-release-25.11
-git switch --create backport-509486-to-release-25.11
-git cherry-pick -x e1a2ff024b5351641249c29d6de0645c3bb4d087
-```
+ah yeah that's a mistake. Should be fine to move those around. PRs welcome. worst case we disable tests again.
