@@ -1,17 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: remove eval-time warning
-Date: Thu, 16 Apr 2026 14:00:14 +0000
-Message-ID: <510375.rc3093745627@nixpkgs.nixlore.dev>
-In-Reply-To: <510375.rc3093689178@nixpkgs.nixlore.dev>
-References: <510375@nixpkgs.nixlore.dev> <510375.rc3093689178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-salesforce: unbreak
+Date: Thu, 16 Apr 2026 14:06:36 +0000
+Message-ID: <510056.c4260696324@nixpkgs.nixlore.dev>
+In-Reply-To: <510056@nixpkgs.nixlore.dev>
+References: <510056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510375#discussion_r3093745627
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510056#issuecomment-4260696324
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-ep/default.nix b/pkgs/development/python-modules/deep-ep/default.nix
+## `nixpkgs-review` result
 
-Also, we don't want the evaluation to fail. We simply want to emit a warning.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510056`
+Commit: `ee1c008ef49626f927ccfb4cc0262c732e12fb04`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.simple-salesforce
+- python313Packages.simple-salesforce.dist
+- python314Packages.simple-salesforce
+- python314Packages.simple-salesforce.dist
