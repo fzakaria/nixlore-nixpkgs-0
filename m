@@ -1,63 +1,41 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] globulation2: fix build with boost 1.89
-Date: Thu, 16 Apr 2026 08:19:26 +0000
-Message-ID: <510525.patch.8660cacdb2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] paperless-ngx: 2.20.10 -> 2.20.11
+Date: Thu, 16 Apr 2026 08:19:27 +0000
+Message-ID: <510525.patch.7f30ddc2477a@nixpkgs.nixlore.dev>
 In-Reply-To: <510525@nixpkgs.nixlore.dev>
 References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/8660cacdb2daef9ba3ae54da74a93d19477a05c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525/commits/7f30ddc2477a95b676b8e204f1188ef61b499020
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/globulation2/package.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v2.20.10...v2.20.11
 
-diff --git a/pkgs/by-name/gl/globulation2/package.nix b/pkgs/by-name/gl/globulation2/package.nix
-index 9f4035bd64f2..b1a210712b32 100644
---- a/pkgs/by-name/gl/globulation2/package.nix
-+++ b/pkgs/by-name/gl/globulation2/package.nix
-@@ -43,19 +43,15 @@ stdenv.mkDerivation rec {
-       sha256 = "0017xg5agj3dy0hx71ijdcrxb72bjqv7x6aq7c9zxzyyw0mkxj0k";
-     })
-     (fetchpatch {
--      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/10_pthread_underlinkage.patch";
-+      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/10_pthread_underlinkage.patch";
-       sha256 = "sha256-L9POADlkgQbUQEUmx4s3dxXG9tS0w2IefpRGuQNRMI0=";
-     })
-     (fetchpatch {
--      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/link-boost-system.patch";
--      sha256 = "sha256-ne6F2ZowB+TUmg3ePuUoPNxXI0ZJC6HEol3oQQHJTy4=";
-+      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/scons.patch";
-+      sha256 = "sha256-kHuFQCmkCkogqK6vfHKGYeZrMvsdQ7h8B3CcCtjLr50=";
-     })
-     (fetchpatch {
--      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/scons.patch";
--      sha256 = "sha256-Gah7SoVcd/Aljs0Nqo3YF0lZImUWtrGM4HbbQ4yrhHU=";
--    })
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/boost-1.69.patch";
-+      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-11/debian/patches/boost-1.69.patch";
-       sha256 = "sha256-D7agFR4uyIHxQz690Q8EHPF+rTEoiGUpgkm7r5cL5SI=";
-     })
-   ];
-@@ -77,6 +73,7 @@ stdenv.mkDerivation rec {
-     scons
-     bsdiff # bspatch
-   ];
-+
-   buildInputs = [
-     libGLU
-     libGL
-@@ -98,8 +95,6 @@ stdenv.mkDerivation rec {
-     "DATADIR=${placeholder "out"}/share/globulation2/glob2"
-   ];
+Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.11
+---
+ pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index b1d984507375..9b92b50eb7d7 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -29,13 +29,13 @@
+   lndir,
+ }:
+ let
+-  version = "2.20.10";
++  version = "2.20.11";
  
--  env.NIX_LDFLAGS = "-lboost_system";
--
-   meta = {
-     description = "RTS without micromanagement";
-     mainProgram = "glob2";
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     tag = "v${version}";
+-    hash = "sha256-4kc1LyqcVKHQ/WnsZOL0zanbLIv27CGGgNZXVFBwCgQ=";
++    hash = "sha256-Bn5k6h80nSNxWYsIpqVLXp+udzxDCY8f/jbgDvyATM0=";
+   };
+ 
+   python = python3.override {
