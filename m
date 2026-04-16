@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2-bootstrap: fix building with new clang/libcpp
-Date: Thu, 16 Apr 2026 19:45:00 +0000
-Message-ID: <510145.merged.1776368700@nixpkgs.nixlore.dev>
-In-Reply-To: <510145@nixpkgs.nixlore.dev>
-References: <510145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 4.7.5 -> 4.7.6
+Date: Thu, 16 Apr 2026 19:45:24 +0000
+Message-ID: <510305.r4123939785@nixpkgs.nixlore.dev>
+In-Reply-To: <510305@nixpkgs.nixlore.dev>
+References: <510305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510145
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510305#pullrequestreview-4123939785
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b601f64166d4fddc4d9f73562a17f19d9533cb2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
