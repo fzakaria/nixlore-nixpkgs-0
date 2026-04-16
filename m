@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {ikwiki,ikiwiki-full,imagemagick_light}: migrate to by-name
-Date: Thu, 16 Apr 2026 02:00:35 +0000
-Message-ID: <509652.c4256880857@nixpkgs.nixlore.dev>
-In-Reply-To: <509652@nixpkgs.nixlore.dev>
-References: <509652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seerr: 3.1.0 -> 3.1.1
+Date: Thu, 16 Apr 2026 03:55:49 +0000
+Message-ID: <509799.merged.1776311749@nixpkgs.nixlore.dev>
+In-Reply-To: <509799@nixpkgs.nixlore.dev>
+References: <509799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509652#issuecomment-4256880857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zero appreciation for your AI slop PR summary!
+Merged into master as 3abd476439788c048dc2449da84cdfa9c6f88f0c.
