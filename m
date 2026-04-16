@@ -1,30 +1,27 @@
-From: "m-ober" <m-ober@users.noreply.github.com>
+From: "aiwao" <aiwao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] strichliste: init at 2.0.0
-Date: Thu, 16 Apr 2026 08:37:22 +0000
-Message-ID: <510427.rc3091824846@nixpkgs.nixlore.dev>
-In-Reply-To: <510427.patch.e1ba5571e4b6@nixpkgs.nixlore.dev>
-References: <510427@nixpkgs.nixlore.dev> <510427.patch.e1ba5571e4b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] css-variables-language-server: init at 2.8.4
+Date: Thu, 16 Apr 2026 08:42:19 +0000
+Message-ID: <510525.c4258593678@nixpkgs.nixlore.dev>
+In-Reply-To: <510525@nixpkgs.nixlore.dev>
+References: <510525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510427#discussion_r3091824846
-X-GitHub-Login: m-ober
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510525#issuecomment-4258593678
+X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/strichliste.nix b/nixos/modules/services/web-apps/strichliste.nix
-> @@ -0,0 +1,516 @@
-> [...]
-> +            '';
-> +          };
-> +          DATABASE_URL = mkOption {
-> +            type = types.str;
-> +            default = "pdo-sqlite:///var/lib/strichliste/db.sqlite";
-> +            example = "postgresql://strichliste@localhost/strichliste?host=/run/postgresql";
-> +            description = ''
-> +              See https://www.doctrine-project.org/projects/doctrine-dbal/en/4.4/reference/configuration.html#driver> for possible drivers and options.
+## `nixpkgs-review` result
 
-I think an angle bracket is missing
-```suggestion
-              See <https://www.doctrine-project.org/projects/doctrine-dbal/en/4.4/reference/configuration.html#driver> for possible drivers and options.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510525`
+Commit: `51604c14358195615651a467cf1e23767575bba4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- css-variables-language-server
