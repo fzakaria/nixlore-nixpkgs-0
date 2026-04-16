@@ -1,41 +1,50 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] _64gram: 1.1.99 -> 1.2.0
-Date: Thu, 16 Apr 2026 23:00:41 +0000
-Message-ID: <510734.patch.03b63da6808b@nixpkgs.nixlore.dev>
-In-Reply-To: <510734@nixpkgs.nixlore.dev>
-References: <510734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytibber: 0.37.0 -> 0.37.1
+Date: Thu, 16 Apr 2026 23:03:01 +0000
+Message-ID: <510735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510734/commits/03b63da6808bf1b497dec1ac7bf6f9f01c412bee
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510735
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.1.99...v1.2.0
+Diff: https://github.com/Danielhiversen/pyTibber/compare/0.37.0...0.37.1
 
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.0
+Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.37.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 18968647d9e8..f3c071bd8f12 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -10,13 +10,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.1.99";
-+    version = "1.2.0";
- 
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-p1mdNoTjftbAeoWJ+AKVPFr87BoxOLIT5fDzWY3VXMQ=";
-+      hash = "sha256-Xhyk/rCb4EakU0Nc80U1QN3PyMqlLBtcYb+zGjllhDM=";
-       fetchSubmodules = true;
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/510735
+base-commit: 87a0027b6a39bd945371fdccbc68e29975e34252
