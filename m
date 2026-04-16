@@ -1,228 +1,275 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] limesuite: migrate to by-name
-Date: Thu, 16 Apr 2026 14:05:19 +0000
-Message-ID: <510598.patch.7409a900400e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] soapysdr: migrate to by-name
+Date: Thu, 16 Apr 2026 14:05:20 +0000
+Message-ID: <510598.patch.75fef8b911b1@nixpkgs.nixlore.dev>
 In-Reply-To: <510598@nixpkgs.nixlore.dev>
 References: <510598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/7409a900400e7178aae120fe4ccadcbf37119e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510598/commits/75fef8b911b1bc6f28fb0faa40bfaaf8838d0380
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/limesuite/default.nix | 78 -------------------
- pkgs/by-name/li/limesuite/package.nix         | 78 +++++++++++++++++++
- pkgs/by-name/li/limesuiteWithGui/package.nix  |  7 ++
- pkgs/top-level/all-packages.nix               | 12 ---
- 4 files changed, 85 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/applications/radio/limesuite/default.nix
- create mode 100644 pkgs/by-name/li/limesuite/package.nix
- create mode 100644 pkgs/by-name/li/limesuiteWithGui/package.nix
+ pkgs/applications/radio/soapysdr/default.nix  | 85 -------------------
+ .../so/soapysdr-with-plugins/package.nix      | 34 ++++++++
+ pkgs/by-name/so/soapysdr/package.nix          | 85 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 18 ----
+ 4 files changed, 119 insertions(+), 103 deletions(-)
+ delete mode 100644 pkgs/applications/radio/soapysdr/default.nix
+ create mode 100644 pkgs/by-name/so/soapysdr-with-plugins/package.nix
+ create mode 100644 pkgs/by-name/so/soapysdr/package.nix
 
-diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
+diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
 deleted file mode 100644
-index c36c9c9e371a..000000000000
---- a/pkgs/applications/radio/limesuite/default.nix
+index cabb13b6f0f2..000000000000
+--- a/pkgs/applications/radio/soapysdr/default.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
+@@ -1,85 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchFromGitHub,
--  fetchpatch,
 -  cmake,
--  sqlite,
--  wxwidgets_3_2,
--  libusb1,
--  soapysdr,
--  mesa_glu,
--  libx11,
--  gnuplot,
--  fltk,
--  withGui ? false,
+-  pkg-config,
+-  makeWrapper,
+-  libusb-compat-0_1,
+-  ncurses,
+-  usePython ? false,
+-  python ? null,
+-  swig,
+-  extraPackages ? [ ],
+-  buildPackages,
+-  testers,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "limesuite";
--  version = "23.11.0";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "soapysdr";
+-  # Don't forget to change passthru.abiVersion
+-  version = "0.8.1-unstable-2025-10-05-03";
 -
 -  src = fetchFromGitHub {
--    owner = "myriadrf";
--    repo = "LimeSuite";
--    rev = "v${version}";
--    sha256 = "sha256-f1cXrkVCIc1MqTvlCUBFqzHLhIVueybVxipNZRlF2gE=";
+-    owner = "pothosware";
+-    repo = "SoapySDR";
+-
+-    # update to include latest patch for newer cmake support
+-    rev = "1667b4e6301d7ad47b340dcdcd6e9969bf57d843";
+-    hash = "sha256-UCpYBUb2k1bHy1z2Mvmv+1ZX1BloSsPrTydFV3Ga3Os=";
 -  };
 -
--  patches = [
--    # CMake < 3.5 fix. Remove upon next version bump
--    (fetchpatch {
--      url = "https://github.com/myriadrf/LimeSuite/commit/4e5ad459d50c922267a008e5cecb3efdbff31f09.patch";
--      hash = "sha256-OASki3bISJvV7wjMz0pBT3kO5RvJ5BnymiF6ruHkCJ8=";
--    })
--    # Fixes for C23 (GCC 15). Remove upon next version bump
--    (fetchpatch {
--      url = "https://github.com/myriadrf/LimeSuite/commit/524cd2e548b11084e6f739b2dfe0f958c2e30354.patch";
--      hash = "sha256-wxwhFjXcIgBMTJoJ6efdtyttxMFZviCTXtEb2qFX9yU=";
--    })
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeWrapper
 -  ];
--
--  nativeBuildInputs = [ cmake ];
--
--  cmakeFlags = [
--    "-DOpenGL_GL_PREFERENCE=GLVND"
--  ]
--  ++ lib.optional (!withGui) "-DENABLE_GUI=OFF";
--
 -  buildInputs = [
--    libusb1
--    sqlite
--    gnuplot
--    libusb1
--    soapysdr
+-    libusb-compat-0_1
+-    ncurses
 -  ]
--  ++ lib.optionals withGui [
--    fltk
--    libx11
--    mesa_glu
--    wxwidgets_3_2
+-  ++ lib.optionals usePython [
+-    python
+-    swig
 -  ];
 -
--  doInstallCheck = true;
+-  propagatedBuildInputs = lib.optionals usePython [ python.pkgs.numpy ];
 -
--  postInstall = ''
--    install -Dm444 -t $out/lib/udev/rules.d ../udev-rules/64-limesuite.rules
--    install -Dm444 -t $out/share/limesuite bin/Release/lms7suite_mcu/*
--  '';
+-  cmakeFlags = lib.optionals usePython [ "-DUSE_PYTHON_CONFIG=ON" ];
+-
+-  postFixup = lib.optionalString (extraPackages != [ ]) (
+-    # Join all plugins via symlinking
+-    lib.pipe extraPackages [
+-      (map (pkg: ''
+-        ${buildPackages.lndir}/bin/lndir -silent ${pkg} $out
+-      ''))
+-      lib.concatStrings
+-    ]
+-    + ''
+-      # Needed for at least the remote plugin server
+-      for file in $out/bin/*; do
+-          wrapProgram "$file" --prefix SOAPY_SDR_PLUGIN_PATH : ${lib.escapeShellArg (lib.makeSearchPath finalAttrs.passthru.searchPath extraPackages)}
+-      done
+-    ''
+-  );
+-
+-  passthru = {
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-    # SOAPY_SDR_ABI_VERSION defined in include/SoapySDR/Version.h
+-    abiVersion = "0.8-3";
+-    searchPath = "lib/SoapySDR/modules${finalAttrs.passthru.abiVersion}";
+-  };
 -
 -  meta = {
--    description = "Driver and GUI for LMS7002M-based SDR platforms";
--    homepage = "https://github.com/myriadrf/LimeSuite";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ markuskowa ];
+-    homepage = "https://github.com/pothosware/SoapySDR";
+-    description = "Vendor and platform neutral SDR support library";
+-    license = lib.licenses.boost;
+-    maintainers = with lib.maintainers; [
+-      markuskowa
+-      numinit
+-    ];
+-    mainProgram = "SoapySDRUtil";
+-    pkgConfigModules = [ "SoapySDR" ];
 -    platforms = lib.platforms.unix;
--    badPlatforms = lib.optionals withGui lib.platforms.darwin; # withGui transitively depends on mesa, which is broken on darwin
 -  };
--}
-diff --git a/pkgs/by-name/li/limesuite/package.nix b/pkgs/by-name/li/limesuite/package.nix
+-})
+diff --git a/pkgs/by-name/so/soapysdr-with-plugins/package.nix b/pkgs/by-name/so/soapysdr-with-plugins/package.nix
 new file mode 100644
-index 000000000000..c36c9c9e371a
+index 000000000000..7a15466cf6b8
 --- /dev/null
-+++ b/pkgs/by-name/li/limesuite/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/so/soapysdr-with-plugins/package.nix
+@@ -0,0 +1,34 @@
 +{
++  stdenvNoCC,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  sqlite,
-+  wxwidgets_3_2,
-+  libusb1,
 +  soapysdr,
-+  mesa_glu,
-+  libx11,
-+  gnuplot,
-+  fltk,
-+  withGui ? false,
++  limesuite,
++  soapyairspy,
++  soapyaudio,
++  soapybladerf,
++  soapyhackrf,
++  soapyplutosdr,
++  soapyremote,
++  soapyrtlsdr,
++  soapyuhd,
++  python ? null,
++  usePython ? false,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "limesuite";
-+  version = "23.11.0";
++soapysdr.override {
++  extraPackages = [
++    limesuite
++    soapyairspy
++    soapyaudio
++    soapybladerf
++    soapyhackrf
++    soapyplutosdr
++    soapyremote
++    soapyrtlsdr
++  ]
++  ++ (lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    soapyuhd
++  ]);
++
++  inherit python usePython;
++}
+diff --git a/pkgs/by-name/so/soapysdr/package.nix b/pkgs/by-name/so/soapysdr/package.nix
+new file mode 100644
+index 000000000000..cabb13b6f0f2
+--- /dev/null
++++ b/pkgs/by-name/so/soapysdr/package.nix
+@@ -0,0 +1,85 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  makeWrapper,
++  libusb-compat-0_1,
++  ncurses,
++  usePython ? false,
++  python ? null,
++  swig,
++  extraPackages ? [ ],
++  buildPackages,
++  testers,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "soapysdr";
++  # Don't forget to change passthru.abiVersion
++  version = "0.8.1-unstable-2025-10-05-03";
 +
 +  src = fetchFromGitHub {
-+    owner = "myriadrf";
-+    repo = "LimeSuite";
-+    rev = "v${version}";
-+    sha256 = "sha256-f1cXrkVCIc1MqTvlCUBFqzHLhIVueybVxipNZRlF2gE=";
++    owner = "pothosware";
++    repo = "SoapySDR";
++
++    # update to include latest patch for newer cmake support
++    rev = "1667b4e6301d7ad47b340dcdcd6e9969bf57d843";
++    hash = "sha256-UCpYBUb2k1bHy1z2Mvmv+1ZX1BloSsPrTydFV3Ga3Os=";
 +  };
 +
-+  patches = [
-+    # CMake < 3.5 fix. Remove upon next version bump
-+    (fetchpatch {
-+      url = "https://github.com/myriadrf/LimeSuite/commit/4e5ad459d50c922267a008e5cecb3efdbff31f09.patch";
-+      hash = "sha256-OASki3bISJvV7wjMz0pBT3kO5RvJ5BnymiF6ruHkCJ8=";
-+    })
-+    # Fixes for C23 (GCC 15). Remove upon next version bump
-+    (fetchpatch {
-+      url = "https://github.com/myriadrf/LimeSuite/commit/524cd2e548b11084e6f739b2dfe0f958c2e30354.patch";
-+      hash = "sha256-wxwhFjXcIgBMTJoJ6efdtyttxMFZviCTXtEb2qFX9yU=";
-+    })
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeWrapper
 +  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    "-DOpenGL_GL_PREFERENCE=GLVND"
-+  ]
-+  ++ lib.optional (!withGui) "-DENABLE_GUI=OFF";
-+
 +  buildInputs = [
-+    libusb1
-+    sqlite
-+    gnuplot
-+    libusb1
-+    soapysdr
++    libusb-compat-0_1
++    ncurses
 +  ]
-+  ++ lib.optionals withGui [
-+    fltk
-+    libx11
-+    mesa_glu
-+    wxwidgets_3_2
++  ++ lib.optionals usePython [
++    python
++    swig
 +  ];
 +
-+  doInstallCheck = true;
++  propagatedBuildInputs = lib.optionals usePython [ python.pkgs.numpy ];
 +
-+  postInstall = ''
-+    install -Dm444 -t $out/lib/udev/rules.d ../udev-rules/64-limesuite.rules
-+    install -Dm444 -t $out/share/limesuite bin/Release/lms7suite_mcu/*
-+  '';
++  cmakeFlags = lib.optionals usePython [ "-DUSE_PYTHON_CONFIG=ON" ];
++
++  postFixup = lib.optionalString (extraPackages != [ ]) (
++    # Join all plugins via symlinking
++    lib.pipe extraPackages [
++      (map (pkg: ''
++        ${buildPackages.lndir}/bin/lndir -silent ${pkg} $out
++      ''))
++      lib.concatStrings
++    ]
++    + ''
++      # Needed for at least the remote plugin server
++      for file in $out/bin/*; do
++          wrapProgram "$file" --prefix SOAPY_SDR_PLUGIN_PATH : ${lib.escapeShellArg (lib.makeSearchPath finalAttrs.passthru.searchPath extraPackages)}
++      done
++    ''
++  );
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    # SOAPY_SDR_ABI_VERSION defined in include/SoapySDR/Version.h
++    abiVersion = "0.8-3";
++    searchPath = "lib/SoapySDR/modules${finalAttrs.passthru.abiVersion}";
++  };
 +
 +  meta = {
-+    description = "Driver and GUI for LMS7002M-based SDR platforms";
-+    homepage = "https://github.com/myriadrf/LimeSuite";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ markuskowa ];
++    homepage = "https://github.com/pothosware/SoapySDR";
++    description = "Vendor and platform neutral SDR support library";
++    license = lib.licenses.boost;
++    maintainers = with lib.maintainers; [
++      markuskowa
++      numinit
++    ];
++    mainProgram = "SoapySDRUtil";
++    pkgConfigModules = [ "SoapySDR" ];
 +    platforms = lib.platforms.unix;
-+    badPlatforms = lib.optionals withGui lib.platforms.darwin; # withGui transitively depends on mesa, which is broken on darwin
 +  };
-+}
-diff --git a/pkgs/by-name/li/limesuiteWithGui/package.nix b/pkgs/by-name/li/limesuiteWithGui/package.nix
-new file mode 100644
-index 000000000000..3c6de9daaaad
---- /dev/null
-+++ b/pkgs/by-name/li/limesuiteWithGui/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  limesuite,
-+}:
-+
-+limesuite.override {
-+  withGui = true;
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbd14bed93e4..61809863fdeb 100644
+index 61809863fdeb..0c47dbaef155 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2865,18 +2865,6 @@ with pkgs;
+@@ -7380,24 +7380,6 @@ with pkgs;
+     scheme = guile;
+   };
  
-   licensee = callPackage ../tools/package-management/licensee { };
- 
--  inherit
--    ({
--      limesuite = callPackage ../applications/radio/limesuite {
--      };
--      limesuiteWithGui = limesuite.override {
--        withGui = true;
--      };
--    })
--    limesuite
--    limesuiteWithGui
--    ;
+-  soapysdr = callPackage ../applications/radio/soapysdr { };
 -
-   linux-gpib = callPackage ../applications/science/electronics/linux-gpib/user.nix { };
+-  soapysdr-with-plugins = callPackage ../applications/radio/soapysdr {
+-    extraPackages = [
+-      limesuite
+-      soapyairspy
+-      soapyaudio
+-      soapybladerf
+-      soapyhackrf
+-      soapyplutosdr
+-      soapyremote
+-      soapyrtlsdr
+-    ]
+-    ++ (lib.optionals stdenv.hostPlatform.isLinux [
+-      soapyuhd
+-    ]);
+-  };
+-
+   spandsp = callPackage ../development/libraries/spandsp { };
+   spandsp3 = callPackage ../development/libraries/spandsp/3.nix { };
  
-   liquidctl = with python3Packages; toPythonApplication liquidctl;
