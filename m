@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misconfig-mapper: 1.15.2 -> 1.15.4
-Date: Thu, 16 Apr 2026 20:32:08 +0000
-Message-ID: <510696.merged.1776371528@nixpkgs.nixlore.dev>
-In-Reply-To: <510696@nixpkgs.nixlore.dev>
-References: <510696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twentemilieu: 2.2.1 -> 3.0.0
+Date: Thu, 16 Apr 2026 20:32:43 +0000
+Message-ID: <510647.merged.1776371563@nixpkgs.nixlore.dev>
+In-Reply-To: <510647@nixpkgs.nixlore.dev>
+References: <510647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510696
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02dd488fac2db8284df40731611e6fe8340c7e09.
+Merged into master as 42dc69acc0905959c4539b2d58e567a736a7d694.
