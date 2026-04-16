@@ -1,38 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] bngblaster: 0.9.33 -> 0.9.34
-Date: Thu, 16 Apr 2026 10:30:53 +0000
-Message-ID: <510553.patch.4d390b700aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] sublime-merge: 2123 -> 2125
+Date: Thu, 16 Apr 2026 10:30:54 +0000
+Message-ID: <510553.patch.731336f0bb38@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/4d390b700aa35077f1fef02facdfed43751d4a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/731336f0bb383fb92c4e79e09401d0c3a2f6c854
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bn/bngblaster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/sublime-merge/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
-index e2d77c8cb443..959259c557ad 100644
---- a/pkgs/by-name/bn/bngblaster/package.nix
-+++ b/pkgs/by-name/bn/bngblaster/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
+index becac391db7e..4dade14100f6 100644
+--- a/pkgs/applications/version-management/sublime-merge/default.nix
++++ b/pkgs/applications/version-management/sublime-merge/default.nix
+@@ -5,9 +5,9 @@ let
+ in
+ {
+   sublime-merge = common {
+-    buildVersion = "2123";
+-    aarch64sha256 = "9ceHfTutGJAZlIwRUXJvpli7LtZFuz6vuDgIi7i9+kM=";
+-    x64sha256 = "HxKKwc4dOX1ADPl0axn5bDr21yG5FsrrzMyK95p6sy4=";
++    buildVersion = "2125";
++    aarch64sha256 = "Zs4VKbFKkw4KRViX/QGVtVo4hluJ3HVen39Vq3Xz3KI=";
++    x64sha256 = "0Zlv4nZMb2FDUG5KLkHTXJjdRzTa3TuNL54yacFVR/c=";
+   } { };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bngblaster";
--  version = "0.9.33";
-+  version = "0.9.34";
- 
-   src = fetchFromGitHub {
-     owner = "rtbrick";
-     repo = "bngblaster";
-     rev = finalAttrs.version;
--    hash = "sha256-8Ka+fLDQdSadxXGd/xMt7qurdnSFE6jdi8bGnTH+mPQ=";
-+    hash = "sha256-XkJyNybA0/zjYaz5S1yr6IOVnBOqdXcqRu7bCGpv3CA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   sublime-merge-dev = common {
