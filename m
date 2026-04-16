@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] circleci-cli: 0.1.34950 -> 0.1.35213
-Date: Thu, 16 Apr 2026 10:30:51 +0000
-Message-ID: <510553.patch.d60d5510166d@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] symbolicator: 26.2.1 -> 26.3.0
+Date: Thu, 16 Apr 2026 10:30:52 +0000
+Message-ID: <510553.patch.5b4cecb6ae0e@nixpkgs.nixlore.dev>
 In-Reply-To: <510553@nixpkgs.nixlore.dev>
 References: <510553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/d60d5510166df8800fb338b3d4b9805d6821cb93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510553/commits/5b4cecb6ae0e21a790eb2ad0fd70a007c4f6f244
 X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/circleci-cli/package.nix | 6 +++---
+ pkgs/by-name/sy/symbolicator/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
-index fc3a77e54a9a..d33719ba76bd 100644
---- a/pkgs/by-name/ci/circleci-cli/package.nix
-+++ b/pkgs/by-name/ci/circleci-cli/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/sy/symbolicator/package.nix b/pkgs/by-name/sy/symbolicator/package.nix
+index 804d55370801..25f11c3d655b 100644
+--- a/pkgs/by-name/sy/symbolicator/package.nix
++++ b/pkgs/by-name/sy/symbolicator/package.nix
+@@ -10,17 +10,17 @@
  
- buildGoModule (finalAttrs: {
-   pname = "circleci-cli";
--  version = "0.1.34950";
-+  version = "0.1.35213";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "symbolicator";
+-  version = "26.2.1";
++  version = "26.3.0";
  
    src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = "circleci-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WUfmOTVuSh/y+Tg36eJWo0AAZwpudIqte3LUZlczkVQ=";
-+    sha256 = "sha256-RwfLPMAdvYTX8J7iXnzUxCTTINsqx1QHFK7wmAb43oA=";
+     owner = "getsentry";
+     repo = "symbolicator";
+     rev = finalAttrs.version;
+-    hash = "sha256-CuG/rfwuJeKibsYWo1lNDcJkuKXMrXSv8hk+hIjYy74=";
++    hash = "sha256-up23SMS/TWmgPm+VsWCEX/G8A8MgG9Vzay76tsHzo2M=";
+     fetchSubmodules = true;
    };
  
--  vendorHash = "sha256-GRWo9oq8M7zJoWCg6iNLbR+DPXvMXF3v+YRU2BBH5+8=";
-+  vendorHash = "sha256-vTYepN/srd5qb2o1O5KwcGBwvKmV1DLG3/4OdtKJpVk=";
+-  cargoHash = "sha256-YddQ3E6YlcFkoQEglTNJ1lK6ivxJYtwhouFT32kV1hI=";
++  cargoHash = "sha256-GUWAG9mPPHUevA1IfFRpL9f93vUWb+/gaH0v+Dw9Rko=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [
+     pkg-config
