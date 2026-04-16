@@ -1,27 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-04-15
-Date: Thu, 16 Apr 2026 11:17:51 +0000
-Message-ID: <510357.rc3092771764@nixpkgs.nixlore.dev>
-In-Reply-To: <510357.rc3089762267@nixpkgs.nixlore.dev>
-References: <510357@nixpkgs.nixlore.dev> <510357.rc3089762267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
+Date: Thu, 16 Apr 2026 11:18:12 +0000
+Message-ID: <510425.rc3092773665@nixpkgs.nixlore.dev>
+In-Reply-To: <510425.rc3092348431@nixpkgs.nixlore.dev>
+References: <510425@nixpkgs.nixlore.dev> <510425.rc3092348431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510357#discussion_r3092771764
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#discussion_r3092773665
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -13116,12 +13103,12 @@ final: prev: {
+> diff --git a/pkgs/by-name/pa/pandora-launcher/package.nix b/pkgs/by-name/pa/pandora-launcher/package.nix
+> @@ -0,0 +1,137 @@
 > [...]
-> +    version = "0-unstable-2026-04-04";
->      src = fetchFromGitHub {
->        owner = "salkin-mada";
->        repo = "openscad.nvim";
-> -      rev = "a3533dee22bf1db5e3e0f04ba669a228364b53bf";
-> -      hash = "sha256-ysvLVXx8P3NP8E7QRCFVT4aMTnhHo3KpW/AgRP0SYBs=";
-> +      rev = "31c946cdc6895339ae523b9136a5017b0f7339aa";
-> +      hash = "sha256-xmc9/g+tCWX8H1hm2BlKQsJKOUBCMQOFb7X0aKFMVoE=";
+> +) "controllerSupport only has an effect on Linux.";
+> +
+> +assert lib.assertMsg (
+> +  textToSpeechSupport -> stdenv.hostPlatform.isLinux
+> +) "textToSpeechSupport only has an effect on Linux.";
+> +
+> +let
+> +  pandora-launcher' = pandora-launcher-unwrapped.override { inherit msaClientID; };
 
-That's a good idea! `runtimeDeps` was added only recently, so it is not used that often
+I just inherited that from prismlauncher's wrapper.
