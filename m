@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kate" <kit-ty-kate@exn.st>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] opam: 2.5.0 -> 2.5.1
-Date: Thu, 16 Apr 2026 12:36:13 +0000
-Message-ID: <510576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opam: 2.5.0 -> 2.5.1
+Date: Thu, 16 Apr 2026 12:36:14 +0000
+Message-ID: <510576.patch.32e5a7ee3ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <510576@nixpkgs.nixlore.dev>
+References: <510576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510576/commits/32e5a7ee3ea55eca9c3da21340fe03313223cfac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510436.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9bba9915ce3c292c5565353b283062ba8e2d81b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510576
-base-commit: ed47d86aeb3fa21f9162dff3e6424ad763fac2b4
+ pkgs/development/tools/ocaml/opam/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+index 1ac4ffa3db94..1f568b7f4e5e 100644
+--- a/pkgs/development/tools/ocaml/opam/default.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
+@@ -15,11 +15,11 @@ assert lib.versionAtLeast ocaml.version "4.08.0";
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opam";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/opam/releases/download/${finalAttrs.version}/opam-full-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-JfuY+WLEInwSYeFCr8aKQWd45ugZYAvV7j7EoYrh4jg=";
++    hash = "sha256-SMW/r19cQEjMX0ACXec4X1utOoJpdWIWzW3S8hUAM+0=";
+   };
+ 
+   strictDeps = true;
