@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "eduardofuncao" <eduardofuncao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: 0.37.2 -> 0.38.1; gemini-cli-bin: 0.37.0 -> 0.38.1
-Date: Thu, 16 Apr 2026 15:07:40 +0000
-Message-ID: <510608.rc3094234574@nixpkgs.nixlore.dev>
-In-Reply-To: <510608.rc3094146902@nixpkgs.nixlore.dev>
-References: <510608@nixpkgs.nixlore.dev> <510608.rc3094146902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] <deprecated> pam-db: init at 0.4.0-beta
+Date: Thu, 16 Apr 2026 15:09:09 +0000
+Message-ID: <510617.c4261159259@nixpkgs.nixlore.dev>
+In-Reply-To: <510617@nixpkgs.nixlore.dev>
+References: <510617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608#discussion_r3094234574
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510617#issuecomment-4261159259
+X-GitHub-Login: eduardofuncao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -15,23 +16,24 @@
-> [...]
-> -  npmDepsHash = "sha256-Hxxi2eKDLXucZLhUswcQ3kVEKoRNbs81m6IFr+CYxzs=";
-> +  npmDepsHash = "sha256-T3fxNFvkLR7f49GQjzzTnl3VM+VUUgJfFF5d2GGe7L4=";
->  
->    dontPatchElf = stdenv.isDarwin;
->  
->    nativeBuildInputs = [
->      jq
-> +    gitMinimal
-
-I saw this in the build log `gemini-cli> /bin/sh: git: not found` but it seems to build fine, so I'll remove it.
+Closing, will resubmit manually.
