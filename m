@@ -1,27 +1,20 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Thu, 16 Apr 2026 20:48:08 +0000
-Message-ID: <509346.rc3096274459@nixpkgs.nixlore.dev>
-In-Reply-To: <509346.rc3088204840@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev> <509346.rc3088204840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parted: 3.6 -> 3.7
+Date: Thu, 16 Apr 2026 20:52:11 +0000
+Message-ID: <509452.rc3096293473@nixpkgs.nixlore.dev>
+In-Reply-To: <509452.patch.d0625f347ee0@nixpkgs.nixlore.dev>
+References: <509452@nixpkgs.nixlore.dev> <509452.patch.d0625f347ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#discussion_r3096274459
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509452#discussion_r3096293473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
-> @@ -0,0 +1,306 @@
-> [...]
-> +      cp ./manage.py $out/bin/.manage.py
-> +      chmod +x $out/bin/.manage.py
-> +
-> +      makeWrapper $out/bin/.manage.py $out/bin/linkding \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
-> +      makeWrapper ${lib.getBin python.pkgs.supervisor}/bin/supervisord $out/bin/supervisord \
-> +        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
-> +      makeWrapper ${lib.getExe uwsgiWithPython} $out/bin/uwsgi \
+> diff --git a/pkgs/by-name/pa/parted/package.nix b/pkgs/by-name/pa/parted/package.nix
+> @@ -52,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional (gettext != null) gettext
+>    ++ lib.optional (lvm2 != null) lvm2;
 
-Ahh got it that sounds good 👍
+fyi: overwriting packages with null is kinda an anti pattern which should be faced out.  I think here we can just entirely drop thos conditions.
