@@ -1,15 +1,33 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.atd:_4.0.0_=E2=86=92_4.1.0?=
-Date: Thu, 16 Apr 2026 08:34:13 +0000
-Message-ID: <510483.c4258541011@nixpkgs.nixlore.dev>
-In-Reply-To: <510483@nixpkgs.nixlore.dev>
-References: <510483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.23.1 -> 1.24.1
+Date: Thu, 16 Apr 2026 08:34:18 +0000
+Message-ID: <510457.r4119387260@nixpkgs.nixlore.dev>
+In-Reply-To: <510457@nixpkgs.nixlore.dev>
+References: <510457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510483#issuecomment-4258541011
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510457#pullrequestreview-4119387260
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are usually taking forver and I'm used to them not catching anything on Rocq libraries but indeed, maybe it's safer to wait for OCaml code.
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510457`
+Commit: `688e80b3971c84d09e29dc92a555fdc768857eac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
