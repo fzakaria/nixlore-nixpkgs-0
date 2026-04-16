@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system/activation: use structuredAttrs instead of passAsFile
-Date: Wed, 15 Apr 2026 14:44:12 +0000
-Message-ID: <498925.merged.1776264252@nixpkgs.nixlore.dev>
-In-Reply-To: <498925@nixpkgs.nixlore.dev>
-References: <498925@nixpkgs.nixlore.dev>
+Subject: Re: neovim 2026 roadmap
+Date: Thu, 16 Apr 2026 15:10:33 +0000
+Message-ID: <498672.c4261169432@nixpkgs.nixlore.dev>
+In-Reply-To: <498672@nixpkgs.nixlore.dev>
+References: <498672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498925
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498672#issuecomment-4261169432
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f35405eb1259af16d124cd67f2f372871cff7af6.
+A recurrent issue in support and quite confusing to user is how neovim gets wrapped by default, ignoring user config all of a sudden eg.: 
+https://github.com/NixOS/nixpkgs/issues/177375 . 
+I also regret that nixpkgs uses X / X-unwrapped instead of X / X-wrapped.
+
+I think we could try (over 2 releases probably, I havent a defined technical plan to handle the migration yet) to rename `neovim-unwrapped` into `neovim` and people wanting nixpkgs to preconfigure neovim would need to opt-in with `preconfigureNeovim { plugins = [];}` (or whatever name, `wrapNeovim` being already taken). This would remove the suprise factor.
