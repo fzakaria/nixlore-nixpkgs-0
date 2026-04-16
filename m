@@ -1,19 +1,59 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: remove redundant patches and replaceVars
-Date: Thu, 16 Apr 2026 15:20:20 +0000
-Message-ID: <510565.c4261234977@nixpkgs.nixlore.dev>
-In-Reply-To: <510565@nixpkgs.nixlore.dev>
-References: <510565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.37.2 -> 0.38.1; gemini-cli-bin: 0.37.0 -> 0.38.1
+Date: Thu, 16 Apr 2026 15:22:01 +0000
+Message-ID: <510608.c4261248670@nixpkgs.nixlore.dev>
+In-Reply-To: <510608@nixpkgs.nixlore.dev>
+References: <510608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510565#issuecomment-4261234977
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510608#issuecomment-4261248670
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was not done at the time because too much work (and risky to switch everything while introducing a new mechanism) but the endgoal was to avoid patching plugins (to respect upstream etc, see the PR).
+## `nixpkgs-review` result
 
-I dont expect a big fallout for this, and even then patching is wrong: you cant change PATH anymore to test the plugin with a different executable. So I consider this a good change.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-NB: To avoid relying on wrapping neovim, we could also propose 2 versions of the plugin, an unpatched one eg "gx-nvim" and "gx-nvim.worksOutOfTheBox" which for instance symlinks xdg-utils in /nix/store/xxxxxx-vimPlugins.gx-nvim/bin/ or adds a `plugin/nixpkgs.vim` that gets autoloaded and adds xdg-utils to vim.env.PATH. At least it would be a conscious decision.
+Command: `nixpkgs-review pr 510608`
+Commit: [`6d1c850d70075fe15c6b06e871ac4bf32d3c1958`](https://github.com/NixOS/nixpkgs/commit/6d1c850d70075fe15c6b06e871ac4bf32d3c1958) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d1c850d70075fe15c6b06e871ac4bf32d3c1958..pull/510608/head))
+Merge: [`cf53454d5eec1aa0dc7fcdc48cf9e0546b4de538`](https://github.com/NixOS/nixpkgs/commit/cf53454d5eec1aa0dc7fcdc48cf9e0546b4de538)
+
+Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/24518178850
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- gemini-cli
+- gemini-cli-bin
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
