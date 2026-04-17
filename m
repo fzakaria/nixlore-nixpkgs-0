@@ -1,48 +1,55 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] privoxy: 4.0.0 -> 4.1.0
-Date: Fri, 17 Apr 2026 15:46:02 +0000
-Message-ID: <510950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privoxy: 4.0.0 -> 4.1.0
+Date: Fri, 17 Apr 2026 15:46:03 +0000
+Message-ID: <510950.patch.5c9b20e22922@nixpkgs.nixlore.dev>
+In-Reply-To: <510950@nixpkgs.nixlore.dev>
+References: <510950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510950/commits/5c9b20e2292240da8093f7efdf839432facd854a
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://www.privoxy.org/sf-download-mirror/Sources/4.1.0%20%28stable%29/announce.txt
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510950
-base-commit: b74f118033eb49d2781a7b3350820411e540aee9
+ pkgs/tools/networking/privoxy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
+index 646eef378047..a0e3a713c9ac 100644
+--- a/pkgs/tools/networking/privoxy/default.nix
++++ b/pkgs/tools/networking/privoxy/default.nix
+@@ -6,7 +6,7 @@
+   fetchurl,
+   autoreconfHook,
+   zlib,
+-  pcre,
++  pcre2,
+   w3m,
+   man,
+   openssl,
+@@ -16,11 +16,11 @@
+ stdenv.mkDerivation rec {
+ 
+   pname = "privoxy";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
+-    sha256 = "sha256-wI4roASTBwF7+dimPdKg37lqoM3rNK4Ad3bmPrpiom8=";
++    sha256 = "sha256-I+RoblhIx0y2gMCcKBHwNXc57P5kH5xAcu5COZCSyXs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     zlib
+-    pcre
++    pcre2
+     openssl
+     brotli
+   ];
