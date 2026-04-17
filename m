@@ -1,49 +1,50 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lely-core: fix build with gcc15
-Date: Fri, 17 Apr 2026 07:24:27 +0000
-Message-ID: <510807.c4266166555@nixpkgs.nixlore.dev>
-In-Reply-To: <510807@nixpkgs.nixlore.dev>
-References: <510807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 4.1.2 -> 4.2.3
+Date: Fri, 17 Apr 2026 07:26:56 +0000
+Message-ID: <510809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510807#issuecomment-4266166555
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510809
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes: #489176
+Fixes: #471709
+Fixes: #464241
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 510807`
-Commit: [`14d96abb46f28c1ff91fd33b21438f358d9242d6`](https://github.com/NixOS/nixpkgs/commit/14d96abb46f28c1ff91fd33b21438f358d9242d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14d96abb46f28c1ff91fd33b21438f358d9242d6..pull/510807/head))
-Merge: [`24c03815187b99b9e2162a48fdff87188ee559b2`](https://github.com/NixOS/nixpkgs/commit/24c03815187b99b9e2162a48fdff87188ee559b2)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24552995785
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lely-core
-- lely-core.dev
-- lely-core.lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lely-core
-- lely-core.dev
-- lely-core.lib
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/510809
+base-commit: e5ecd621aef8ed6e5abf0b21531f86d1b741b9d9
