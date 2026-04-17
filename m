@@ -1,25 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemesh: fix build on darwin
-Date: Fri, 17 Apr 2026 19:51:45 +0000
-Message-ID: <509208.rc3102905492@nixpkgs.nixlore.dev>
-In-Reply-To: <509208.rc3096820566@nixpkgs.nixlore.dev>
-References: <509208@nixpkgs.nixlore.dev> <509208.rc3096820566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
+Date: Fri, 17 Apr 2026 20:02:53 +0000
+Message-ID: <509068.c4270901779@nixpkgs.nixlore.dev>
+In-Reply-To: <509068@nixpkgs.nixlore.dev>
+References: <509068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509208#discussion_r3102905492
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#issuecomment-4270901779
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schemesh/package.nix b/pkgs/by-name/sc/schemesh/package.nix
-> @@ -20,6 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-Tt3pxzti/Vv5JiP0kiplv6gOPiFU75tKoKyvpEPPztw=";
->    };
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    # https://github.com/cosmos72/schemesh/commit/696ba7c24737cd436bb4d8bfa9ec1ea517681403
-> +    substituteInPlace c/dir.c --replace-fail PATH_MAX 1024
-> +  '';
+:heavy_check_mark: Built successfully on **x86_64-linux** (to install it locally as well):
 
-well, fixed
+```
+Running phase: installCheckPhase
+Executing versionCheckPhase
+Successfully managed to find version 0.121.0 in the output of the command /nix/store/4qlda8mlls1d90bcd1sk4gi06qhczi0v-codex-0.121.0/bin/codex --version
+codex-cli 0.121.0
+Finished versionCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+/nix/store/4qlda8mlls1d90bcd1sk4gi06qhczi0v-codex-0.121.0
+```
