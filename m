@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_nixos/all-hardware.nix?= =?utf-8?q?:_conditionally_enable_module_aliases_removed_i=E2=80=A6?=
-Date: Fri, 17 Apr 2026 14:13:54 +0000
-Message-ID: <510886.merged.1776435234@nixpkgs.nixlore.dev>
-In-Reply-To: <510886@nixpkgs.nixlore.dev>
-References: <510886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 6.0.0 -> 26.4.0
+Date: Fri, 17 Apr 2026 14:14:04 +0000
+Message-ID: <510910.merged.1776435244@nixpkgs.nixlore.dev>
+In-Reply-To: <510910@nixpkgs.nixlore.dev>
+References: <510910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510886
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510910
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c7f47036d3df2add644c46d712d14262b7d86c0c.
+Merged into master as 4a7d1587292f93ecabc6830a8b9940481c5f333b.
