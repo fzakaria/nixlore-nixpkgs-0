@@ -1,47 +1,31 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.ome-zarr: update changelog URL
-Date: Fri, 17 Apr 2026 14:55:16 +0000
-Message-ID: <510933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.ome-zarr: update changelog URL
+Date: Fri, 17 Apr 2026 14:55:17 +0000
+Message-ID: <510933.patch.24c585db46ba@nixpkgs.nixlore.dev>
+In-Reply-To: <510933@nixpkgs.nixlore.dev>
+References: <510933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510933/commits/24c585db46ba79c553ddbef53119f776f0380972
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510933
-base-commit: 3e73265ba7d6f615477628fff4607c27e65020b1
+ pkgs/development/python-modules/ome-zarr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
+index a796d577c71d..060e4c29be6f 100644
+--- a/pkgs/development/python-modules/ome-zarr/default.nix
++++ b/pkgs/development/python-modules/ome-zarr/default.nix
+@@ -111,7 +111,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Implementation of next-generation file format (NGFF) specifications for storing bioimaging data in the cloud";
+     homepage = "https://pypi.org/project/ome-zarr";
+-    changelog = "https://github.com/ome/ome-zarr-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/ome/ome-zarr-py/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.bcdarwin ];
+     mainProgram = "ome_zarr";
