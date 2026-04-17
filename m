@@ -1,17 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.48.0 -> 2.49.0
-Date: Fri, 17 Apr 2026 16:16:17 +0000
-Message-ID: <510458.r4130379780@nixpkgs.nixlore.dev>
-In-Reply-To: <510458@nixpkgs.nixlore.dev>
-References: <510458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20251212 -> 20260408
+Date: Fri, 17 Apr 2026 16:24:27 +0000
+Message-ID: <510165.c4269655357@nixpkgs.nixlore.dev>
+In-Reply-To: <510165@nixpkgs.nixlore.dev>
+References: <510165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510458#pullrequestreview-4130379780
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510165#issuecomment-4269655357
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
