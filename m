@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgtcalc: update from the default branch
-Date: Fri, 17 Apr 2026 00:12:27 +0000
-Message-ID: <499646.merged.1776384747@nixpkgs.nixlore.dev>
-In-Reply-To: <499646@nixpkgs.nixlore.dev>
-References: <499646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] age-plugin-fido2prf: init at 0.3.0
+Date: Fri, 17 Apr 2026 00:47:34 +0000
+Message-ID: <499912.merged.1776386854@nixpkgs.nixlore.dev>
+In-Reply-To: <499912@nixpkgs.nixlore.dev>
+References: <499912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499912
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a18b856296bb74b2f4870d5467a8cf39ca15022.
+Merged into master as f045da1528fe0596ef84f6416a5f5ea3d5a68dc0.
