@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 4.4.1 -> 4.5.0
-Date: Fri, 17 Apr 2026 16:20:56 +0000
-Message-ID: <510937.c4269635582@nixpkgs.nixlore.dev>
-In-Reply-To: <510937@nixpkgs.nixlore.dev>
-References: <510937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs-plugin-update: use nix-prefetch-github
+Date: Fri, 17 Apr 2026 16:21:32 +0000
+Message-ID: <510947.rc3101743053@nixpkgs.nixlore.dev>
+In-Reply-To: <510947.patch.231170aa16b0@nixpkgs.nixlore.dev>
+References: <510947@nixpkgs.nixlore.dev> <510947.patch.231170aa16b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510937#issuecomment-4269635582
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510947#discussion_r3101743053
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/updater.nix b/pkgs/applications/editors/vim/plugins/utils/updater.nix
+
+Second commit reverts the first one?
