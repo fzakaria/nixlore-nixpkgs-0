@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-netapp: 14.0.1 -> 15.0.0
-Date: Fri, 17 Apr 2026 12:24:31 +0000
-Message-ID: <496366.merged.1776428671@nixpkgs.nixlore.dev>
-In-Reply-To: <496366@nixpkgs.nixlore.dev>
-References: <496366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: move icon to spec-compliant location
+Date: Fri, 17 Apr 2026 17:42:39 +0000
+Message-ID: <496428.r4130892919@nixpkgs.nixlore.dev>
+In-Reply-To: <496428@nixpkgs.nixlore.dev>
+References: <496428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496366
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496428#pullrequestreview-4130892919
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca31e69b006bce53a000c420c96ddc2709dcba73.
+Approved.
+
+I tested this on a GNOME VM, looks good
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
