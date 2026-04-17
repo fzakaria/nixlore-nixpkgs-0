@@ -1,15 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: use yj instead of remarshal for toml.generate
-Date: Fri, 17 Apr 2026 08:24:20 +0000
-Message-ID: <510585.merged.1776414260@nixpkgs.nixlore.dev>
-In-Reply-To: <510585@nixpkgs.nixlore.dev>
-References: <510585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity: 1.22.2 -> 1.23.2
+Date: Fri, 17 Apr 2026 08:30:07 +0000
+Message-ID: <510814.r4127233947@nixpkgs.nixlore.dev>
+In-Reply-To: <510814@nixpkgs.nixlore.dev>
+References: <510814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510585
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510814#pullrequestreview-4127233947
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48f7e96915a357e972f5a5b49d420526fb8369fb.
+Approved.
+
+diff lgtm
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
