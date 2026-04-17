@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.39.0 -> 1.39.2
-Date: Fri, 17 Apr 2026 01:36:02 +0000
-Message-ID: <510756.patch.8e88d68e95c3@nixpkgs.nixlore.dev>
-In-Reply-To: <510756@nixpkgs.nixlore.dev>
-References: <510756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/manual-file-edits: init
+Date: Fri, 17 Apr 2026 01:37:28 +0000
+Message-ID: <510757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510756/commits/8e88d68e95c387a0894268ea5a935fe080f6fe0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #509418.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index 9e1ba184ebf9..82d67d21805a 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.39.0";
--    hash = "sha256-DCLDw+rwhHrVN3m+D4VOCcVWNv9fG4sONiNylbWgPPE=";
-+    version = "1.39.2";
-+    hash = "sha256-iSjwEPSlPWmg3cYLSCp2YmHOR8EShGuPHzXMHGoa4iM=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510757
+base-commit: ebfe4fe404c11c13d0b62c198dc19243b2cdd5d7
