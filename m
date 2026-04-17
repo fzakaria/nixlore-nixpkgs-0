@@ -1,44 +1,34 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump actions/github-script from 8.0.0 to 9.0.0
-Date: Fri, 17 Apr 2026 11:23:33 +0000
-Message-ID: <510859.patch.c39cb78c7a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <510859@nixpkgs.nixlore.dev>
-References: <510859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: init at 0-unstable-2026-04-07
+Date: Fri, 17 Apr 2026 11:28:37 +0000
+Message-ID: <510853.c4267609938@nixpkgs.nixlore.dev>
+In-Reply-To: <510853@nixpkgs.nixlore.dev>
+References: <510853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510859/commits/c39cb78c7a5f44e2b10dfe10a995406aaebe25c2
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510853#issuecomment-4267609938
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/github-script](https://github.com/actions/github-script) from 8.0.0 to 9.0.0.
-- [Release notes](https://github.com/actions/github-script/releases)
-- [Commits](https://github.com/actions/github-script/compare/v8...3a2844b7e9c422d3c10d287c895573f7108da1b3)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510853`
+Commit: `96a191869161cf012ec3998f152451f04919c9cb`
 
 ---
-updated-dependencies:
-- dependency-name: actions/github-script
-  dependency-version: 9.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
+### `x86_64-linux`
 
-Signed-off-by: dependabot[bot] <support@github.com>
+  :white_check_mark: 1 package built:
+
+- thunderkittens
+
 ---
- .github/workflows/check.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-linux`
 
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index d246f8ad061e..bd640e5f530e 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -91,7 +91,7 @@ jobs:
-         run: gh api /rate_limit | jq
- 
-       - name: Discourage manual edits to certain files
--        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-         with:
-           script: |
-             require('./trusted/ci/github-script/manual-file-edits.js')({
+  :white_check_mark: 1 package built:
+
+- thunderkittens
