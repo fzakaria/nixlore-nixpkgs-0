@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vancluever_acme: 2.46.1 -> 2.47.0
-Date: Fri, 17 Apr 2026 05:25:30 +0000
-Message-ID: <510787.patch.4efeb9c30096@nixpkgs.nixlore.dev>
-In-Reply-To: <510787@nixpkgs.nixlore.dev>
-References: <510787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/{kanboard, roundcube, baikal, grocy, icingaweb2, selfoss, tt-rss}: don't hard-code nginx user in service
+Date: Fri, 17 Apr 2026 05:29:04 +0000
+Message-ID: <510765.c4265661079@nixpkgs.nixlore.dev>
+In-Reply-To: <510765@nixpkgs.nixlore.dev>
+References: <510765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510787/commits/4efeb9c3009640ebf45c3e3eb22586b983af9a0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510765#issuecomment-4265661079
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2c651447d56f..8da6df8ed9f6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1418,13 +1418,13 @@
-     "vendorHash": null
-   },
-   "vancluever_acme": {
--    "hash": "sha256-aUfIrYKuNsZEv/YKqpHwb5E/aLS9EPc01bkli+Wa6Ek=",
-+    "hash": "sha256-uYlaJfXerng7VfZt08fwvdBTy9UU6DgD5WGIca36LrA=",
-     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
-     "owner": "vancluever",
-     "repo": "terraform-provider-acme",
--    "rev": "v2.46.1",
-+    "rev": "v2.47.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-E7ym1msahCoJw3Dxn4ex/1yQqodi/RCaO4cLRNpFbcM="
-+    "vendorHash": "sha256-uXcqb1yTHzERpVtPnu0HCETJyo8BjI/Vw6dVeOyGXys="
-   },
-   "venafi_venafi": {
-     "hash": "sha256-wpAckNRqZjSDt7KpCRpLSYkn6Gm+QPzn5sIJ90wRXjI=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510765`
+Commit: [`6b6166c53168dcabf80c9ede0c0d0c32893068a1`](https://github.com/NixOS/nixpkgs/commit/6b6166c53168dcabf80c9ede0c0d0c32893068a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b6166c53168dcabf80c9ede0c0d0c32893068a1..pull/510765/head))
+Merge: [`47935608145362652016858fe5f0f2da617fd842`](https://github.com/NixOS/nixpkgs/commit/47935608145362652016858fe5f0f2da617fd842)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/24549258076
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
