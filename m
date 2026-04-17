@@ -1,128 +1,77 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump actions/create-github-app-token from 3.0.0 to 3.1.1
-Date: Fri, 17 Apr 2026 11:23:24 +0000
-Message-ID: <510858.patch.a641fbe9538b@nixpkgs.nixlore.dev>
-In-Reply-To: <510858@nixpkgs.nixlore.dev>
-References: <510858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github: Bump actions/github-script from 8.0.0 to 9.0.0
+Date: Fri, 17 Apr 2026 11:23:32 +0000
+Message-ID: <510859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510858/commits/a641fbe9538b3e083e384bf74736781ce4cc7fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510859
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 3.0.0 to 3.1.1.
-- [Release notes](https://github.com/actions/create-github-app-token/releases)
-- [Commits](https://github.com/actions/create-github-app-token/compare/f8d387b68d61c58ab83c6c016672934102569859...1b10c78c7865c340bc4f6099eb2f838309f1e8c3)
+Bumps [actions/github-script](https://github.com/actions/github-script) from 8.0.0 to 9.0.0.
+
+Release notes
+*Sourced from actions/github-script's releases <https://github.com/actions/github-script/releases>.*
+<blockquote>
+<h2>v9.0.0</h2>
+**New features:**
+
+- **`getOctokit` factory function** — Available directly in the script context. Create additional authenticated Octokit clients with different tokens for multi-token workflows, GitHub App tokens, and cross-org access. See Creating additional clients with `getOctokit` <https://github.com/actions/github-script#creating-additional-clients-with-getoctokit> for details and examples.
+- **Orchestration ID in user-agent** — The `ACTIONS_ORCHESTRATION_ID` environment variable is automatically appended to the user-agent string for request tracing.
+
+**Breaking changes:**
+
+- **`require('@actions/github')` no longer works in scripts.** The upgrade to `@actions/github` v9 (ESM-only) means `require('@actions/github')` will fail at runtime. If you previously used patterns like `const { getOctokit } = require('@actions/github')` to create secondary clients, use the new injected `getOctokit` function instead — it's available directly in the script context with no imports needed.
+- `getOctokit` is now an injected function parameter. Scripts that declare `const getOctokit = ...` or `let getOctokit = ...` will get a `SyntaxError` because JavaScript does not allow `const`/`let` redeclaration of function parameters. Use the injected `getOctokit` directly, or use `var getOctokit = ...` if you need to redeclare it.
+- If your script accesses other `@actions/github` internals beyond the standard `github`/`octokit` client, you may need to update those references for v9 compatibility.
+
+<h2>What's Changed</h2>
+
+- Add ACTIONS_ORCHESTRATION_ID to user-agent string by `@​Copilot` <https://github.com/Copilot> in actions/github-script#695 <https://redirect.github.com/actions/github-script/pull/695>
+- ci: use deployment: false for integration test environments by `@​salmanmkc` <https://github.com/salmanmkc> in actions/github-script#712 <https://redirect.github.com/actions/github-script/pull/712>
+- feat!: add getOctokit to script context, upgrade `@​actions/github` v9, `@​octokit/core` v7, and related packages by `@​salmanmkc` <https://github.com/salmanmkc> in actions/github-script#700 <https://redirect.github.com/actions/github-script/pull/700>
+
+<h2>New Contributors</h2>
+
+- `@​Copilot` <https://github.com/Copilot> made their first contribution in actions/github-script#695 <https://redirect.github.com/actions/github-script/pull/695>
+
+**Full Changelog**: https://github.com/actions/github-script/compare/v8.0.0...v9.0.0 <https://github.com/actions/github-script/compare/v8.0.0...v9.0.0>
+</blockquote>
+
+Commits
+
+- `3a2844b` <https://github.com/actions/github-script/commit/3a2844b7e9c422d3c10d287c895573f7108da1b3> Merge pull request #700 <https://redirect.github.com/actions/github-script/issues/700> from actions/salmanmkc/expose-getoctokit + prepare re...
+- `ca10bbd` <https://github.com/actions/github-script/commit/ca10bbdd1a7739de09e99a200c7a59f5d73a4079> fix: use `@​octokit/core/`types import for v7 compatibility
+- `86e48e2` <https://github.com/actions/github-script/commit/86e48e20ac85c970ed1f96e718fd068173948b7b> merge: incorporate main branch changes
+- `c108472` <https://github.com/actions/github-script/commit/c1084728b5b935ec4ddc1e4cee877b01797b3ff9> chore: rebuild dist for v9 upgrade and getOctokit factory
+- `afff112` <https://github.com/actions/github-script/commit/afff112e4f8b57c718168af75b89ce00bc8d091d> Merge pull request #712 <https://redirect.github.com/actions/github-script/issues/712> from actions/salmanmkc/deployment-false + fix user-ag...
+- `ff8117e` <https://github.com/actions/github-script/commit/ff8117e5b78c415f814f39ad6998f424fee7b817> ci: fix user-agent test to handle orchestration ID
+- `81c6b78` <https://github.com/actions/github-script/commit/81c6b7876079abe10ff715951c9fc7b3e1ab389d> ci: use deployment: false to suppress deployment noise from integration tests
+- `3953caf` <https://github.com/actions/github-script/commit/3953caf8858d318f37b6cc53a9f5708859b5a7b7> docs: update README examples from `@​v8` <https://github.com/v8> to `@​v9` <https://github.com/v9>, add getOctokit docs and v9 brea...
+- `c17d55b` <https://github.com/actions/github-script/commit/c17d55b90dcdb3d554d0027a6c180a7adc2daf78> ci: add getOctokit integration test job
+- `a047196` <https://github.com/actions/github-script/commit/a047196d9a02fe92098771cafbb98c2f1814e408> test: add getOctokit integration tests via callAsyncFunction
+- Additional commits viewable in compare view <https://github.com/actions/github-script/compare/v8...3a2844b7e9c422d3c10d287c895573f7108da1b3>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/github-script&package-manager=github_actions&previous-version=8.0.0&new-version=9.0.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: actions/create-github-app-token
-  dependency-version: 3.1.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/backport.yml       | 2 +-
- .github/workflows/bot.yml            | 2 +-
- .github/workflows/comment.yml        | 2 +-
- .github/workflows/edited.yml         | 2 +-
- .github/workflows/periodic-merge.yml | 2 +-
- .github/workflows/review.yml         | 2 +-
- .github/workflows/teams.yml          | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 6504fa8c4763..7d6f7ff5e92a 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -27,7 +27,7 @@ jobs:
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
-       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-index d8a4d215c1c7..687c7935c305 100644
---- a/.github/workflows/bot.yml
-+++ b/.github/workflows/bot.yml
-@@ -56,7 +56,7 @@ jobs:
-         run: npm install @actions/artifact@5.0.3 bottleneck@2.19.5
- 
-       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
-         id: app-token
-         with:
-diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
-index dcbbc755eb8e..661f42fb130c 100644
---- a/.github/workflows/comment.yml
-+++ b/.github/workflows/comment.yml
-@@ -30,7 +30,7 @@ jobs:
-             ci/github-script
- 
-       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
-         id: app-token
-         with:
-diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
-index 165cad607d97..49fda6911533 100644
---- a/.github/workflows/edited.yml
-+++ b/.github/workflows/edited.yml
-@@ -36,7 +36,7 @@ jobs:
-       # Use a GitHub App to create the PR so that CI gets triggered
-       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
-       # We only need Pull Requests: write here, but the app is also used for backports.
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 66681b2ece3a..243abce607f8 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -26,7 +26,7 @@ jobs:
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
-       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
-index edf4f39b4bf6..63e2b840e622 100644
---- a/.github/workflows/review.yml
-+++ b/.github/workflows/review.yml
-@@ -27,7 +27,7 @@ jobs:
-             ci/github-script
- 
-       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
-         id: app-token
-         with:
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index bef56a83bc1c..39d7705726f8 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -19,7 +19,7 @@ jobs:
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered and to
-       # request team member lists.
--      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+GitHub: https://github.com/NixOS/nixpkgs/pull/510859
+base-commit: 10b307a37e34addcdb288835b2ba4e70a84d77e4
