@@ -1,59 +1,52 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform-providers/1password_onepassword: 2.2.0 -> 3.3.1
-Date: Fri, 17 Apr 2026 22:02:57 +0000
-Message-ID: <511026.patch.41a3c8fbd4be@nixpkgs.nixlore.dev>
-In-Reply-To: <511026@nixpkgs.nixlore.dev>
-References: <511026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exo: 1.0.69 -> 1.0.70
+Date: Fri, 17 Apr 2026 22:04:28 +0000
+Message-ID: <511016.c4271575863@nixpkgs.nixlore.dev>
+In-Reply-To: <511016@nixpkgs.nixlore.dev>
+References: <511016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511026/commits/41a3c8fbd4be7c7855d6705c88ad93e4330ec1d3
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511016#issuecomment-4271575863
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/default.nix   | 9 +++++++++
- .../cluster/terraform-providers/providers.json           | 6 +++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 04b54b868e26..c1ef75053831 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -108,6 +108,15 @@ let
-       propagatedBuildInputs = [ cdrtools ];
-     });
-     aminueza_minio = automated-providers.aminueza_minio.override { spdx = "AGPL-3.0-only"; };
-+    # proxyVendor is necessary because enabling CGO causes `go mod vendor` to include
-+    # platform-specific files leading to vendorHash varying across platforms.
-+    "1password_onepassword" =
-+      (automated-providers."1password_onepassword".override { proxyVendor = true; }).overrideAttrs
-+        (finalAttrs: {
-+          env = finalAttrs.env // {
-+            CGO_ENABLED = "1";
-+          };
-+        });
-   };
- 
-   # Put all the providers we not longer support in this list.
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 580980abb969..d560a5d496e3 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1,12 +1,12 @@
- {
-   "1password_onepassword": {
--    "hash": "sha256-4wEKPTBt9F8N9jPk/PUu+ewrCJ8IztU9CblfJxA7h1k=",
-+    "hash": "sha256-BK6rKoEva8ChSARBXZNUAAphjG+Y+eeje8Gdi4DAJoc=",
-     "homepage": "https://registry.terraform.io/providers/1Password/onepassword",
-     "owner": "1Password",
-     "repo": "terraform-provider-onepassword",
--    "rev": "v2.2.0",
-+    "rev": "v3.3.1",
-     "spdx": "MIT",
--    "vendorHash": "sha256-n01cHzyG9FvxCb92sFccKY1h7Pa0zmi+CUxSYHM5Elc="
-+    "vendorHash": "sha256-RTfj2Omiqe92Ad0swEY/aGIMvcXb39bdQoObYKiekiw="
-   },
-   "a10networks_thunder": {
-     "hash": "sha256-RX3mP5btzyvuBjoMNiUL6ZeFLEo5SqmwwSK/eE0gWEw=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511016`
+Commit: `03d1ac7188327ca946e5054c912daba589bf5ad1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
+- python314Packages.mlx-vlm
+- python314Packages.mlx-vlm.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
+- python314Packages.mlx-vlm
+- python314Packages.mlx-vlm.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- exo
+- exo.dist
