@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] miracle-wm: Point meta.homepage to the actual homepage
-Date: Fri, 17 Apr 2026 07:00:39 +0000
-Message-ID: <510798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miracle-wm: Point meta.homepage to the actual homepage
+Date: Fri, 17 Apr 2026 07:00:40 +0000
+Message-ID: <510798.patch.f54a5402fd9b@nixpkgs.nixlore.dev>
+In-Reply-To: <510798@nixpkgs.nixlore.dev>
+References: <510798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510798/commits/f54a5402fd9b7ebe8a7222cd92813f49af58b00c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510727.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6f4b55f45f9930b98d8cd541425f0bc9a2c00e6a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510798
-base-commit: 27c5a6a75ef23625f687f0027e585db2d4d997fc
+ pkgs/by-name/mi/miracle-wm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+index 1d58cf127513..dd37ecdb5863 100644
+--- a/pkgs/by-name/mi/miracle-wm/package.nix
++++ b/pkgs/by-name/mi/miracle-wm/package.nix
+@@ -129,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+       See the user guide for info on how to use miracle-wm: https://wiki.miracle-wm.org/v${finalAttrs.version}/
+     '';
+-    homepage = "https://github.com/mattkae/miracle-wm";
++    homepage = "https://miracle-wm.org";
+     changelog = "https://github.com/miracle-wm-org/miracle-wm/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     mainProgram = "miracle-wm";
