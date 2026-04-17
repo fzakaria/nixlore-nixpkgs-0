@@ -1,15 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.18.1 -> 0.19.0
-Date: Fri, 17 Apr 2026 16:42:39 +0000
-Message-ID: <510836.c4269749395@nixpkgs.nixlore.dev>
-In-Reply-To: <510836@nixpkgs.nixlore.dev>
-References: <510836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.541.3 -> 2.555.1
+Date: Fri, 17 Apr 2026 16:42:42 +0000
+Message-ID: <510956.merged.1776444162@nixpkgs.nixlore.dev>
+In-Reply-To: <510956@nixpkgs.nixlore.dev>
+References: <510956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510836#issuecomment-4269749395
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as c0d82a2abf9979d8e91e0f50c7abdd65ae171a51.
