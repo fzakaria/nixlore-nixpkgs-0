@@ -1,50 +1,39 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "Stanislav Asunkin" <1353637+stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luajit_2_0: 2.0.1741557863 -> 2.0.1774896119; luajit_2_1: 2.1.1741730670 -> 2.1.1774638290
-Date: Fri, 17 Apr 2026 19:18:22 +0000
-Message-ID: <510988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luajit_2_0: 2.0.1741557863 -> 2.0.1774896119
+Date: Fri, 17 Apr 2026 19:18:23 +0000
+Message-ID: <510988.patch.e5128054e623@nixpkgs.nixlore.dev>
+In-Reply-To: <510988@nixpkgs.nixlore.dev>
+References: <510988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510988/commits/e5128054e62315bc565ee6f21d0848b518d5f904
 X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **luajit_2_0: 2.0.1741557863 -> 2.0.1774896119**
-- **luajit_2_1: 2.1.1741730670 -> 2.1.1774638290**
-
-luajit_2_1 is the version used in upstream Nvim 0.12.1.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[contributing.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/readme.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[pkgs/readme.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510988
-base-commit: 5eabbdb5f5cb2ef53cad6271fd3220f6b2a7487b
+ pkgs/development/interpreters/luajit/2.0.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
+index c0b55e875cae..b282891a0cb8 100644
+--- a/pkgs/development/interpreters/luajit/2.0.nix
++++ b/pkgs/development/interpreters/luajit/2.0.nix
+@@ -9,13 +9,13 @@
+ callPackage ./default.nix {
+   # The patch version is the timestamp of the git commit,
+   # obtain via `cat $(nix-build -A luajit_2_0.src)/.relver`
+-  version = "2.0.1741557863";
++  version = "2.0.1774896119";
+ 
+   src = fetchFromGitHub {
+     owner = "LuaJIT";
+     repo = "LuaJIT";
+-    rev = "85c3f2fb6f59276ebf07312859a69d6d5a897f62";
+-    hash = "sha256-5UIZ650M/0W08iX1ajaHvDbNgjbzZJ1akVwNbiDUeyY=";
++    rev = "e4c7d8b38040518d42599eef8ddb5e67aa967a9c";
++    hash = "sha256-nioJxKo6msQQTP4skMEFDh6xD2cekOEXbMRFus73XuI=";
+   };
+ 
+   extraMeta = {
