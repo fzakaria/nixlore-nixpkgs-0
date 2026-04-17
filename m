@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asak: 0.3.7 -> 0.4.0
-Date: Fri, 17 Apr 2026 19:18:12 +0000
-Message-ID: <510987.patch.daf739d66bca@nixpkgs.nixlore.dev>
-In-Reply-To: <510987@nixpkgs.nixlore.dev>
-References: <510987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luajit_2_0: 2.0.1741557863 -> 2.0.1774896119; luajit_2_1: 2.1.1741730670 -> 2.1.1774638290
+Date: Fri, 17 Apr 2026 19:18:22 +0000
+Message-ID: <510988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510987/commits/daf739d66bcaa7a6ea8b1951ccf5facb3997be33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510988
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **luajit_2_0: 2.0.1741557863 -> 2.0.1774896119**
+- **luajit_2_1: 2.1.1741730670 -> 2.1.1774638290**
 
-diff --git a/pkgs/by-name/as/asak/package.nix b/pkgs/by-name/as/asak/package.nix
-index 0bf966630225..f6953827e14a 100644
---- a/pkgs/by-name/as/asak/package.nix
-+++ b/pkgs/by-name/as/asak/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "asak";
--  version = "0.3.7";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "chaosprint";
-     repo = "asak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/c7E8q7Kx6BewzJoB+nvktX1yzybH+HGSOMgdOk8GVA=";
-+    hash = "sha256-MLc4OYsArdOWmoAqh2XTi3yQjI1uE7VwvTQ5D0Z1rfI=";
-   };
- 
--  cargoHash = "sha256-vj88bErQ3STrY4nN8XoC2QMISW1Qt5963QqIYhwCIKM=";
-+  cargoHash = "sha256-sWyMJLyRFYPjnnaKWidVRwgNFlJbhcTBkciwF53e758=";
- 
-   nativeBuildInputs = [
-     pkg-config
+luajit_2_1 is the version used in upstream Nvim 0.12.1.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[contributing.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/readme.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[pkgs/readme.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510988
+base-commit: 5eabbdb5f5cb2ef53cad6271fd3220f6b2a7487b
