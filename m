@@ -1,39 +1,35 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-c-cal: 0.9.2 -> 0.9.13
-Date: Fri, 17 Apr 2026 20:01:18 +0000
-Message-ID: <510998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tbutter
+Date: Fri, 17 Apr 2026 20:01:19 +0000
+Message-ID: <510998.patch.53d0f0af89c3@nixpkgs.nixlore.dev>
+In-Reply-To: <510998@nixpkgs.nixlore.dev>
+References: <510998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510998/commits/53d0f0af89c3cf43137cb033ee9ba7cd27833f7f
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update 0.9.2 -> 0.9.13
-
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510998
-base-commit: 5eabbdb5f5cb2ef53cad6271fd3220f6b2a7487b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ad86c2b1db6..16032d74aaea 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26584,6 +26584,12 @@
+     githubId = 156964;
+     name = "Thomas Boerger";
+   };
++  tbutter = {
++    email = "tbutter@gmail.com";
++    github = "tbutter";
++    githubId = 1336537;
++    name = "Thomas Butter";
++  };
+   tc-kaluza = {
+     github = "tc-kaluza";
+     githubId = 101565936;
