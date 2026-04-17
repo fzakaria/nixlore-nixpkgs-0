@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.16.2 -> 5.17
-Date: Fri, 17 Apr 2026 13:55:32 +0000
-Message-ID: <510728.rc3100819222@nixpkgs.nixlore.dev>
-In-Reply-To: <510728.patch.cd8f3c05dc59@nixpkgs.nixlore.dev>
-References: <510728@nixpkgs.nixlore.dev> <510728.patch.cd8f3c05dc59@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.7 -> 1.10.8
+Date: Fri, 17 Apr 2026 13:55:36 +0000
+Message-ID: <510914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728#discussion_r3100819222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510914
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-celery-beat/default.nix b/pkgs/development/python-modules/django-celery-beat/default.nix
-> @@ -20,18 +21,54 @@
-> [...]
-> -    tag = "v${version}";
-> -    hash = "sha256-pakOpch5r2ug0UDSqEU34qr4Tz1/mkuFiHW+IOUuGcc=";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-UGKMSXB+Hg865sAk5ePc/noO3eNTr7b3pp7tvNvn1T8=";
->    };
->  
-> +  # https://github.com/celery/django-celery-beat/pull/1009
-> +  patches = [
+Bot-based backport to `release-25.11`, triggered by a label in #510575.
 
-We could also fetch the entire merged PR but whatever.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510914
+base-commit: 2666d98a15086c17f425c854f1d5e17f4569b1e7
