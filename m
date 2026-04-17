@@ -1,23 +1,55 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: don't warn on allowAliases == false
-Date: Fri, 17 Apr 2026 14:42:02 +0000
-Message-ID: <510907.rc3101127037@nixpkgs.nixlore.dev>
-In-Reply-To: <510907.patch.223b891d8769@nixpkgs.nixlore.dev>
-References: <510907@nixpkgs.nixlore.dev> <510907.patch.223b891d8769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] json-sort: init at 0.1.1
+Date: Fri, 17 Apr 2026 14:43:09 +0000
+Message-ID: <510842.c4269007152@nixpkgs.nixlore.dev>
+In-Reply-To: <510842@nixpkgs.nixlore.dev>
+References: <510842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510907#discussion_r3101127037
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510842#issuecomment-4269007152
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+## `nixpkgs-review` result
 
-> Can we just move it to `vim/plugins/aliases` with our other deprecations? We have a lot of other aliases/warnings etc that don't fail release check from there.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Doesn't evaluate
+Command: `nixpkgs-review pr 510842`
+Commit: [`582e18b3e18a7054cd46ba5ac092993fe9b0ffaa`](https://github.com/NixOS/nixpkgs/commit/582e18b3e18a7054cd46ba5ac092993fe9b0ffaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/582e18b3e18a7054cd46ba5ac092993fe9b0ffaa..pull/510842/head))
+Merge: [`8722907097a0fa95ebe6ce77a4599be61764e93c`](https://github.com/NixOS/nixpkgs/commit/8722907097a0fa95ebe6ce77a4599be61764e93c)
 
-```
-       error: Alias nvim-treesitter-legacy is still in vim-plugins
-```
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24570653436
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- json-sort
+- vimPlugins.vim2nix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- json-sort
+- vimPlugins.vim2nix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- json-sort
+- vimPlugins.vim2nix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- json-sort
+- vimPlugins.vim2nix
