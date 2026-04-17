@@ -1,46 +1,15 @@
-From: "faukah" <fau@faukah.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nh-unwrapped: 4.3.0 -> 4.3.1
-Date: Fri, 17 Apr 2026 20:44:37 +0000
-Message-ID: <511007.patch.fb67d50dca44@nixpkgs.nixlore.dev>
-In-Reply-To: <511007@nixpkgs.nixlore.dev>
-References: <511007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik-certs-dumper: 2.11.0 -> 2.11.2
+Date: Fri, 17 Apr 2026 20:45:09 +0000
+Message-ID: <510767.merged.1776458709@nixpkgs.nixlore.dev>
+In-Reply-To: <510767@nixpkgs.nixlore.dev>
+References: <510767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511007/commits/fb67d50dca441bb00b5588be490dd72b937ae344
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510767
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nh-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/nh/nh-unwrapped/package.nix b/pkgs/by-name/nh/nh-unwrapped/package.nix
-index 92d0d2c4b80d..79db3398f6d6 100644
---- a/pkgs/by-name/nh/nh-unwrapped/package.nix
-+++ b/pkgs/by-name/nh/nh-unwrapped/package.nix
-@@ -11,12 +11,12 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nh-unwrapped";
--  version = "4.3.0";
-+  version = "4.3.1";
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A3bEBKJlWYqsw41g4RaTwSLUWq8Mw/zz4FpMj4Lua+c=";
-+    hash = "sha256-8W7devMLhnnQcb2C8TDA6FoXlPR2RRN/zpB6C4ZIa3E=";
-   };
- 
-   strictDeps = true;
-@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       rm $out/bin/xtask
-     '';
- 
--  cargoHash = "sha256-BLv69rL5L84wNTMiKHbSumFU4jVQqAiI1pS5oNLY9yE=";
-+  cargoHash = "sha256-TpfxtTVZJhbJtPTPaTrUTTZmB+ZMdcB67kqid87vlOY=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Merged into master as 0d43fdb47377e8975d328033f10d100afbf41af9.
