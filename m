@@ -1,15 +1,29 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.12.5 -> 1.13.0
-Date: Fri, 17 Apr 2026 17:05:40 +0000
-Message-ID: <510963.merged.1776445540@nixpkgs.nixlore.dev>
-In-Reply-To: <510963@nixpkgs.nixlore.dev>
-References: <510963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strictdoc: 0.18.1 -> 0.19.0
+Date: Fri, 17 Apr 2026 17:06:27 +0000
+Message-ID: <510836.c4269885453@nixpkgs.nixlore.dev>
+In-Reply-To: <510836@nixpkgs.nixlore.dev>
+References: <510836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510963
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510836#issuecomment-4269885453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6285d6d34b9a469a8838883d19c60145a532d99.
+@puzzlewolf wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: puzzlewolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: puzzlewolf is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
