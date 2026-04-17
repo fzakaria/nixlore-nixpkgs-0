@@ -1,15 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: disable model fetching when building
-Date: Fri, 17 Apr 2026 21:02:21 +0000
-Message-ID: <511005.r4132082411@nixpkgs.nixlore.dev>
-In-Reply-To: <511005@nixpkgs.nixlore.dev>
-References: <511005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf-oxide: init at 0.3.32
+Date: Fri, 17 Apr 2026 21:03:50 +0000
+Message-ID: <510942.rc3103242134@nixpkgs.nixlore.dev>
+In-Reply-To: <510942.patch.892294bfe1bb@nixpkgs.nixlore.dev>
+References: <510942@nixpkgs.nixlore.dev> <510942.patch.892294bfe1bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511005#pullrequestreview-4132082411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510942#discussion_r3103242134
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting is off, otherwise, LGTM.
+> diff --git a/pkgs/by-name/pd/pdf-oxide/package.nix b/pkgs/by-name/pd/pdf-oxide/package.nix
+> @@ -0,0 +1,49 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +  ...
+
+```suggestion
+```
