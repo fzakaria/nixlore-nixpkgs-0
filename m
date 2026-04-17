@@ -1,50 +1,81 @@
-From: "chordtoll" <chordtoll@users.noreply.github.com>
+From: "chordtoll" <git@chordtoll.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] inventree-part-import: init at 1.9.1
-Date: Fri, 17 Apr 2026 02:49:34 +0000
-Message-ID: <510770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.mouser: init at 0.1.6
+Date: Fri, 17 Apr 2026 02:49:35 +0000
+Message-ID: <510770.patch.2cc9e0965222@nixpkgs.nixlore.dev>
+In-Reply-To: <510770@nixpkgs.nixlore.dev>
+References: <510770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770/commits/2cc9e0965222cc1778233953373c7c82c695bb70
 X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting up a new package: inventree-part-import allows you to import a mouser/digikey/lcsc/etc. component by part number into an inventree instance.
-
-Also pulled in the dependencies that are missing from nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510770
-base-commit: 24998d874702145e9bdb23836ad965c391dad3d0
+ .../python-modules/mouser/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mouser/default.nix
+
+diff --git a/pkgs/development/python-modules/mouser/default.nix b/pkgs/development/python-modules/mouser/default.nix
+new file mode 100644
+index 000000000000..70a91a3a7dcc
+--- /dev/null
++++ b/pkgs/development/python-modules/mouser/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  click,
++  requests,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mouser";
++  version = "0.1.6";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-Fkxv9hRfUZ/GCWNySiPo+xB0EyK4k0oP6nLS4loRkyg=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    click
++    requests
++  ];
++
++  meta = {
++    changelog = "https://github.com/sparkmicro/mouser-api/releases/tag/${finalAttrs.version}";
++    description = "Python API for mouser.com";
++    homepage = "https://githib.com/sparkmicro/mouser-api/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      chordtoll
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39ede7b9e92e..02bfc228cca1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10230,6 +10230,8 @@ self: super: with self; {
+ 
+   mouseinfo = callPackage ../development/python-modules/mouseinfo { };
+ 
++  mouser = callPackage ../development/python-modules/mouser { };
++
+   moviepy = callPackage ../development/python-modules/moviepy { };
+ 
+   moyopy = callPackage ../development/python-modules/moyopy { };
