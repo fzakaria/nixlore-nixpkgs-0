@@ -1,101 +1,48 @@
-From: "maartenvanschagen" <maartenvanschagen@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/security: assertion 'security parameter in boot.kernelParams cannot be used when security.lsm is used' always fires
-Date: Fri, 17 Apr 2026 13:21:26 +0000
-Message-ID: <510901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
+Date: Fri, 17 Apr 2026 13:22:08 +0000
+Message-ID: <510902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510901
-X-GitHub-Login: maartenvanschagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This checks the eval of all package sets, even those neither CI nor Hydra will evaluate (completely).
 
-- Stable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-When I try to enable 'security=selinux', there is no way to not have the error 'security parameter in boot.kernelParams cannot be used when security.lsm is used' show.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-In NixOS  config set:
-boot.kernelParams = [ "security=selinux" ]
-security.lsm = [ ];
-
-### Expected behaviour
-
-The assertion passes and the configuration is accepted.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-$ sudo nixos-rebuild switch
-building the system configuration...
-error:
-       … while calling the 'head' builtin
-         at /nix/store/x2i7rfh8jibnzp8f779qssw4k0ngzbk5-nixos-25.11/nixos/lib/attrsets.nix:1696:13:
-         1695|           if length values == 1 || pred here (elemAt values 1) (head values) then
-         1696|             head values
-             |             ^
-         1697|           else
-
-       … while evaluating the attribute 'value'
-         at /nix/store/x2i7rfh8jibnzp8f779qssw4k0ngzbk5-nixos-25.11/nixos/lib/modules.nix:1118:7:
-         1117|     // {
-         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |       ^
-         1119|       inherit (res.defsFinal') highestPrio;
-
-       … while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/x2i7rfh8jibnzp8f779qssw4k0ngzbk5-nixos-25.11/nixos/nixos/modules/system/activation/top-level.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error:
-       Failed assertions:
-       - security parameter in boot.kernelParams cannot be used when security.lsm is used
-Command 'nix-build '<nixpkgs/nixos>' --attr config.system.build.toplevel --no-out-link' returned non-zero exit status 1.
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.61-hardened1, NixOS, 25.11 (Xantusia), 25.11.9320.1766437c5509`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.4`
- - channels(root): `"nixos-25.11"`
- - nixpkgs: `/nix/store/x2i7rfh8jibnzp8f779qssw4k0ngzbk5-nixos-25.11/nixos`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
--- Edit: Updated to latest version and ran 'sudo nixos-rebuild switch' again
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/510901
+GitHub: https://github.com/NixOS/nixpkgs/pull/510902
+base-commit: 4fee1a3b230a0664c165b7407afd9408f9724362
