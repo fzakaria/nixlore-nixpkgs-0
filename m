@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.yandex-cloud_yandex: 0.197.0 -> 0.199.0
-Date: Fri, 17 Apr 2026 23:09:48 +0000
-Message-ID: <511034.patch.acc0d329b054@nixpkgs.nixlore.dev>
-In-Reply-To: <511034@nixpkgs.nixlore.dev>
-References: <511034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.20.7 -> 0.21.0
+Date: Fri, 17 Apr 2026 23:12:57 +0000
+Message-ID: <510949.rc3103786431@nixpkgs.nixlore.dev>
+In-Reply-To: <510949.patch.4c4a4ee68ffd@nixpkgs.nixlore.dev>
+References: <510949@nixpkgs.nixlore.dev> <510949.patch.4c4a4ee68ffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511034/commits/acc0d329b05456f25c68be554d511e9b0ceb6fd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510949#discussion_r3103786431
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -187,9 +188,17 @@ goBuild (finalAttrs: {
+> [...]
+>  
+>    # replace inaccurate version number with actual release version
+> +  # and replace core utils tools from their FHS location to nix store
+>    postPatch = ''
+>      substituteInPlace version/version.go \
+>        --replace-fail 0.0.0 '${finalAttrs.version}'
+> +    substituteInPlace cmd/launch/openclaw_test.go \
+> +      --replace-fail '/bin/mkdir' '${coreutils}/bin/mkdir}' \
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8da6df8ed9f6..602670c6965c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1499,12 +1499,12 @@
-     "vendorHash": "sha256-Z4DfoG4ApXbPNXZs9YvBWQj1bH7moLNI6P+nKDHt/Jc="
-   },
-   "yandex-cloud_yandex": {
--    "hash": "sha256-gCzM7pfQaez/Zw6JAJcw4bVSpqVhxxiQyjqP/FeldJQ=",
-+    "hash": "sha256-xRpxl65jB4pqMM7pf7SWF7XRvqhgTV3kYWx7sxAQj/A=",
-     "homepage": "https://registry.terraform.io/providers/yandex-cloud/yandex",
-     "owner": "yandex-cloud",
-     "repo": "terraform-provider-yandex",
--    "rev": "v0.197.0",
-+    "rev": "v0.199.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-Prtwe3JPfWpx+yO37lT31VsqQ6E2aDLI7fAbYYq7gSE="
-+    "vendorHash": "sha256-76prUN1Qv5sP0tDj5bwnyt6KFl+aeY36wsWhLF4sWE8="
-   }
- }
+```suggestion
+      --replace-fail '/bin/mkdir' '${coreutils}/bin/mkdir' \
+``
