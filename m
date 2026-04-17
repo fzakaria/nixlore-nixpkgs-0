@@ -1,38 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20260412 -> 1.0.2.20260417
-Date: Fri, 17 Apr 2026 07:14:03 +0000
-Message-ID: <510805.patch.15557b8b49cd@nixpkgs.nixlore.dev>
-In-Reply-To: <510805@nixpkgs.nixlore.dev>
-References: <510805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karlyriceditor: fix build with Qt 6.10
+Date: Fri, 17 Apr 2026 07:15:11 +0000
+Message-ID: <510800.c4266120604@nixpkgs.nixlore.dev>
+In-Reply-To: <510800@nixpkgs.nixlore.dev>
+References: <510800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510805/commits/15557b8b49cd642e922d2c78e835e8643daeac65
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510800#issuecomment-4266120604
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260417-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 383cdc6b6ffd..adf1609f25d4 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20260412";
-+  version = "1.0.2.20260417";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-wRQDRrKd86CZZ4bVBQXZKeeb25EQ+rUHWT+P5hEItnE=";
-+    hash = "sha256-NiVaU/Oj/qNDbOicG3AUZVVOVFPL9/Vnbp6kyUJ6pyg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510800`
+Commit: [`603229d1929c76f890be6b4f3735a19c948cfaa7`](https://github.com/NixOS/nixpkgs/commit/603229d1929c76f890be6b4f3735a19c948cfaa7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/603229d1929c76f890be6b4f3735a19c948cfaa7..pull/510800/head))
+Merge: [`b851d9707550b101f2c68a26a1189207517b5e91`](https://github.com/NixOS/nixpkgs/commit/b851d9707550b101f2c68a26a1189207517b5e91)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24552617858
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karlyriceditor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karlyriceditor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
