@@ -1,43 +1,17 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: disable model fetching when building
-Date: Fri, 17 Apr 2026 20:36:06 +0000
-Message-ID: <511005.patch.238ba37c4314@nixpkgs.nixlore.dev>
-In-Reply-To: <511005@nixpkgs.nixlore.dev>
-References: <511005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.smtml: 0.24.0 -> 0.25.0
+Date: Fri, 17 Apr 2026 20:36:22 +0000
+Message-ID: <510982.r4131951414@nixpkgs.nixlore.dev>
+In-Reply-To: <510982@nixpkgs.nixlore.dev>
+References: <510982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511005/commits/238ba37c4314a56354c71217ceb9f9aafc94ef71
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510982#pullrequestreview-4131951414
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Declares `OPENCODE_DISABLE_MODELS_FETCH` to prevent fetching from models.dev during build and checks.
----
- pkgs/by-name/op/opencode/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 91501c1f3934..98615b7abdb8 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -104,6 +104,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   '';
- 
-   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-+  env.OPENCODE_DISABLE_MODELS_FETCH = true;
-   env.OPENCODE_VERSION = finalAttrs.version;
-   env.OPENCODE_CHANNEL = "stable";
- 
-@@ -150,7 +151,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
-   doInstallCheck = true;
--  versionCheckKeepEnvironment = [ "HOME" ];
-+  versionCheckKeepEnvironment = [
-+    "HOME"
-+    "OPENCODE_DISABLE_MODELS_FETCH"
-+  ];
-   versionCheckProgramArg = "--version";
- 
-   passthru = {
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
