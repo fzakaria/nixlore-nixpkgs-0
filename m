@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: 0.10.0 -> 0.10.1
-Date: Fri, 17 Apr 2026 20:07:22 +0000
-Message-ID: <510944.r4131793077@nixpkgs.nixlore.dev>
-In-Reply-To: <510944@nixpkgs.nixlore.dev>
-References: <510944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skkDictionaries.assoc: 0-unstable-2024-08-28 -> 0-unstable-2026-04-11
+Date: Fri, 17 Apr 2026 20:08:09 +0000
+Message-ID: <510951.r4131796872@nixpkgs.nixlore.dev>
+In-Reply-To: <510951@nixpkgs.nixlore.dev>
+References: <510951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510944#pullrequestreview-4131793077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510951#pullrequestreview-4131796872
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
