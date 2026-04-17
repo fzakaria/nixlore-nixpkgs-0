@@ -1,48 +1,43 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: disable model fetching when building
-Date: Fri, 17 Apr 2026 20:36:05 +0000
-Message-ID: <511005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: disable model fetching when building
+Date: Fri, 17 Apr 2026 20:36:06 +0000
+Message-ID: <511005.patch.238ba37c4314@nixpkgs.nixlore.dev>
+In-Reply-To: <511005@nixpkgs.nixlore.dev>
+References: <511005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511005/commits/238ba37c4314a56354c71217ceb9f9aafc94ef71
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Declares `OPENCODE_DISABLE_MODELS_FETCH` to prevent fetching from models.dev during build and checks.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511005
-base-commit: 494ff40859f1e43ec8b190b4ad02f109c90a7d26
+ pkgs/by-name/op/opencode/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 91501c1f3934..98615b7abdb8 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -104,6 +104,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   '';
+ 
+   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
++  env.OPENCODE_DISABLE_MODELS_FETCH = true;
+   env.OPENCODE_VERSION = finalAttrs.version;
+   env.OPENCODE_CHANNEL = "stable";
+ 
+@@ -150,7 +151,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+   doInstallCheck = true;
+-  versionCheckKeepEnvironment = [ "HOME" ];
++  versionCheckKeepEnvironment = [
++    "HOME"
++    "OPENCODE_DISABLE_MODELS_FETCH"
++  ];
+   versionCheckProgramArg = "--version";
+ 
+   passthru = {
