@@ -1,48 +1,38 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emscripten: 5.0.0 -> 5.0.6; binaryen: 126 -> 129
-Date: Fri, 17 Apr 2026 23:24:37 +0000
-Message-ID: <511035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] binaryen: 126 -> 129
+Date: Fri, 17 Apr 2026 23:24:38 +0000
+Message-ID: <511035.patch.b95222f26f6a@nixpkgs.nixlore.dev>
+In-Reply-To: <511035@nixpkgs.nixlore.dev>
+References: <511035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511035/commits/b95222f26f6a9456452d788d9ed2d74880b4dbb3
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor version bumps after #489359
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511035
-base-commit: 7cd014fe241fdaeaf6dbdfba0709f0de3f697935
+ pkgs/development/compilers/binaryen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index f5277b2d0e33..d521ff984c1c 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "binaryen";
+-  version = "126";
++  version = "129";
+ 
+   src = fetchFromGitHub {
+     owner = "WebAssembly";
+     repo = "binaryen";
+     rev = "version_${version}";
+-    hash = "sha256-6KnPVIEtguuMHopm2vf6s+KZ3Ymf2rjFE/aXy1Kbn5E=";
++    hash = "sha256-rmCNBrKHVozjzyWPAD4pZw0uViMMRRQsZALm4jbYIJk=";
+   };
+ 
+   nativeBuildInputs = [
