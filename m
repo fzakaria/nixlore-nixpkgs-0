@@ -1,12 +1,12 @@
 From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/unpackerr: init module
-Date: Fri, 17 Apr 2026 16:01:40 +0000
-Message-ID: <509954.rc3101633416@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 16:10:50 +0000
+Message-ID: <509954.rc3101683830@nixpkgs.nixlore.dev>
 In-Reply-To: <509954.rc3101571519@nixpkgs.nixlore.dev>
 References: <509954@nixpkgs.nixlore.dev> <509954.rc3101571519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509954#discussion_r3101633416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509954#discussion_r3101683830
 X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      wantedBy = [ "multi-user.target" ];
 > +      restartTriggers = [ "/var/lib/unpackerr/unpackerr.conf" ];
 
-I thought you wanted the config to be copied to /var/lib? Shouldn't it restart when the config that is really used (/var/lib/unpackerr/unpackerr.conf) changes? For example if it was modified by something else. `configFile` is the path in the Nix store.
+Sorry, I should have RTFM. `restartTriggers` checks for the path change not contents change.
