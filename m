@@ -1,26 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: don't warn on allowAliases == false
-Date: Fri, 17 Apr 2026 16:12:13 +0000
-Message-ID: <510907.rc3101693486@nixpkgs.nixlore.dev>
-In-Reply-To: <510907.rc3100808849@nixpkgs.nixlore.dev>
-References: <510907@nixpkgs.nixlore.dev> <510907.rc3100808849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.541.3 -> 2.555.1
+Date: Fri, 17 Apr 2026 16:13:40 +0000
+Message-ID: <510558.c4269589756@nixpkgs.nixlore.dev>
+In-Reply-To: <510558@nixpkgs.nixlore.dev>
+References: <510558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510907#discussion_r3101693486
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510558#issuecomment-4269589756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2805,7 +2806,10 @@ assertNoAdditions {
->          callPackage ./nvim-treesitter-legacy/overrides.nix { } self super
->        );
->      in
-> -    lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv;
-> +    if config.allowAliases then
-> +      lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv
-> +    else
-> +      drv;
+@felixsinger wants to merge this PR.
 
-Because this is horrible UX - the end users of _other plugins_ will get a warning that they do not understand at all.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
