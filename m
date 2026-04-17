@@ -1,15 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goal: init at 1.7.0
-Date: Fri, 17 Apr 2026 17:09:56 +0000
-Message-ID: <510789.c4269904087@nixpkgs.nixlore.dev>
-In-Reply-To: <510789@nixpkgs.nixlore.dev>
-References: <510789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: don't warn on allowAliases == false
+Date: Fri, 17 Apr 2026 17:09:58 +0000
+Message-ID: <510907.r4130680298@nixpkgs.nixlore.dev>
+In-Reply-To: <510907@nixpkgs.nixlore.dev>
+References: <510907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510789#issuecomment-4269904087
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510907#pullrequestreview-4130680298
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm closing and reopening this to rerun the CI, i think it's failing since github is being stupid
+Approved.
+
+We can refactor later. For now, we unblock.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
