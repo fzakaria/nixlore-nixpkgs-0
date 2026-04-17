@@ -1,45 +1,52 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karlyriceditor: fix build with Qt 6.10
-Date: Fri, 17 Apr 2026 07:15:11 +0000
-Message-ID: <510800.c4266120604@nixpkgs.nixlore.dev>
-In-Reply-To: <510800@nixpkgs.nixlore.dev>
-References: <510800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surrealdb-surrealkv: init at 2.6.1
+Date: Fri, 17 Apr 2026 07:15:32 +0000
+Message-ID: <510806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510800#issuecomment-4266120604
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510806
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds a separate SurrealKV-backed SurrealDB package as `pkgs.surrealdb-surrealkv`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`pkgs.surrealdb` and the existing NixOS module defaults stay unchanged so downstream users can opt into the new package name first. Keeping this PR to one new attr also avoids dragging multiple heavy SurrealDB variants through the same review job.
 
-Command: `nixpkgs-review pr 510800`
-Commit: [`603229d1929c76f890be6b4f3735a19c948cfaa7`](https://github.com/NixOS/nixpkgs/commit/603229d1929c76f890be6b4f3735a19c948cfaa7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/603229d1929c76f890be6b4f3735a19c948cfaa7..pull/510800/head))
-Merge: [`b851d9707550b101f2c68a26a1189207517b5e91`](https://github.com/NixOS/nixpkgs/commit/b851d9707550b101f2c68a26a1189207517b5e91)
+nixpkgs-review-gha: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25203912321
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24552617858
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karlyriceditor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karlyriceditor
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/510806
+base-commit: 92b7b2e0a85dfeefa2cf78e8fb66b0b83d96208a
