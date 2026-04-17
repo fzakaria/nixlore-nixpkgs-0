@@ -1,18 +1,20 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] relibc: init
-Date: Fri, 17 Apr 2026 01:37:27 +0000
-Message-ID: <475237.c4264681324@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 13:16:33 +0000
+Message-ID: <475237.r4129087645@nixpkgs.nixlore.dev>
 In-Reply-To: <475237@nixpkgs.nixlore.dev>
 References: <475237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#issuecomment-4264681324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#pullrequestreview-4129087645
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed redox os and I have pr up for submission which requires redox to update their pinned toolchain: https://gitlab.redox-os.org/redox-os/relibc/-/merge_requests/1204
-
-
-However the pr can't be merged yet, because they need to update their own custom rust. Which I am not doing now, because I need sleep I have had ~15+ hours without sleep.
+There is some current issues that need to be fixed by the Redox team before we can ship as a platform:
+- Remove the dependence on a custom fork of [rust](https://gitlab.redox-os.org/redox-os/rust). Which uses a custom fork of [cargo (used in rust)](https://gitlab.redox-os.org/redox-os/cargo/) and [rust llvm (used in rust)](https://gitlab.redox-os.org/redox-os/llvm-project).
+   - Redox team has stated they do want to move to upstream with rust, but are not sure about where they are with that. Matrix message:
+      - > auronandace: We do want to move to upstream. Not sure where we are with that.
+- Also llvm need to support redox.
+- Dependence on nightly features. (Not required, but would reduce the breakages of relibc between rust versions)
