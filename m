@@ -1,52 +1,37 @@
-From: "oskarwires" <oskarwires@users.noreply.github.com>
+From: "Oskar" <115482671+oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claude-code: fix permissions on seccomp helper
-Date: Fri, 17 Apr 2026 15:50:14 +0000
-Message-ID: <510952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claude-code: fix permissions on seccomp helper
+Date: Fri, 17 Apr 2026 15:50:15 +0000
+Message-ID: <510952.patch.032591273d30@nixpkgs.nixlore.dev>
+In-Reply-To: <510952@nixpkgs.nixlore.dev>
+References: <510952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510952/commits/032591273d30e8e2864e598447c63783ac2812cd
 X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The npm tarball ships `vendor/seccomp/*/apply-seccomp` without the execute bit (mode `0644`), so bash refuses to exec it and all sandbox bash commands fail with exit 126. The binary was introduced in 2.1.96 and has shipped with incorrect permissions in every version since. Known upstream bug (anthropics/claude-code#43367) but no upstream fix yet. I set the exec bit in `postPatch` as a workaround.
-
-`claude-code-bin` is not affected (single Bun binary, seccomp embedded).
+The binary was introduced in 2.1.96 and has shipped with incorrect permissions in every version since. This is a known upstream bug (anthropics/claude-code#43367) but no upstream fix yet. Set the exec bit in postPatch as a workaround!
 
 Fixes #510938
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510952
-base-commit: b74f118033eb49d2781a7b3350820411e540aee9
+ pkgs/by-name/cl/claude-code/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 89dc381fe00f..51841edf3b9f 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -32,6 +32,11 @@ buildNpmPackage (finalAttrs: {
+     # https://github.com/anthropics/claude-code/issues/15195
+     substituteInPlace cli.js \
+           --replace-fail '#!/bin/sh' '#!/usr/bin/env sh'
++
++    # The npm tarball ships apply-seccomp as mode 0644, causing
++    # sandbox failures when bash tries to exec it
++    # https://github.com/anthropics/claude-code/issues/43367
++    chmod +x vendor/seccomp/*/apply-seccomp
+   '';
+ 
+   dontNpmBuild = true;
