@@ -1,15 +1,15 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.3.1 -> 2.9.0
-Date: Fri, 17 Apr 2026 15:13:04 +0000
-Message-ID: <510932.c4269195028@nixpkgs.nixlore.dev>
-In-Reply-To: <510932@nixpkgs.nixlore.dev>
-References: <510932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.blink-pairs_0.4.1_=E2=86=92_0.5.?= =?utf-8?q?0?=
+Date: Fri, 17 Apr 2026 15:14:14 +0000
+Message-ID: <510620.c4269202060@nixpkgs.nixlore.dev>
+In-Reply-To: <510620@nixpkgs.nixlore.dev>
+References: <510620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510932#issuecomment-4269195028
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510620#issuecomment-4269202060
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I see, thanks for the info @azban. I will let the issue open for future reference, as I guess it will be *eventually* updated.
