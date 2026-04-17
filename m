@@ -1,69 +1,17 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdf-oxide: init at 0.3.32
-Date: Fri, 17 Apr 2026 15:26:51 +0000
-Message-ID: <510942.patch.892294bfe1bb@nixpkgs.nixlore.dev>
-In-Reply-To: <510942@nixpkgs.nixlore.dev>
-References: <510942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: don't warn on allowAliases == false
+Date: Fri, 17 Apr 2026 15:27:10 +0000
+Message-ID: <510907.rc3101429894@nixpkgs.nixlore.dev>
+In-Reply-To: <510907.rc3101127037@nixpkgs.nixlore.dev>
+References: <510907@nixpkgs.nixlore.dev> <510907.rc3101127037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510942/commits/892294bfe1bbcf0b3d131edb3e8ddad9923ec2fa
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510907#discussion_r3101429894
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdf-oxide/package.nix | 44 +++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/pd/pdf-oxide/package.nix
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
 
-diff --git a/pkgs/by-name/pd/pdf-oxide/package.nix b/pkgs/by-name/pd/pdf-oxide/package.nix
-new file mode 100644
-index 000000000000..93b95c26f6dc
---- /dev/null
-+++ b/pkgs/by-name/pd/pdf-oxide/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "pdf-oxide";
-+  version = "0.3.32";
-+
-+  src = fetchFromGitHub {
-+    owner = "yfedoseev";
-+    repo = "pdf_oxide";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-z6dc+GWOovF31yhZIJsg/0FWmSHizk+BpipdrJmoxwI=";
-+  };
-+
-+  cargoHash = "sha256-0GCBraW4m7/3xUbt8wLrEle/9vn1nOtyNqIwfn19vN8=";
-+  __structuredAttrs = true;
-+
-+  cargoBuildFlags = [
-+    "--package=pdf_oxide_cli"
-+    "--package=pdf_oxide_mcp"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fastest PDF library for text extraction, image extraction, and markdown conversion";
-+    homepage = "https://github.com/yfedoseev/pdf_oxide";
-+    changelog = "https://github.com/yfedoseev/pdf_oxide/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "pdf-oxide";
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+  };
-+})
+As [I said](https://github.com/NixOS/nixpkgs/pull/510907#discussion_r3101139669), this is not an alias, it is a package. I check for `allowAliases` because that is the only way to know if we run inside CI/hydra/other "non-interactive" environment
