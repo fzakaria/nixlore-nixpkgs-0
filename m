@@ -1,15 +1,15 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: will not launch
-Date: Fri, 17 Apr 2026 21:56:32 +0000
-Message-ID: <510433.closed.1776462992@nixpkgs.nixlore.dev>
-In-Reply-To: <510433@nixpkgs.nixlore.dev>
-References: <510433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hdf5{,_1_10,-{mpi,cpp,fortran{,-mpi},threadsafe}}: migrate to by-name, cleanup optional, optionals in hdf5
+Date: Fri, 17 Apr 2026 22:00:14 +0000
+Message-ID: <510302.c4271555883@nixpkgs.nixlore.dev>
+In-Reply-To: <510302@nixpkgs.nixlore.dev>
+References: <510302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510433
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510302#issuecomment-4271555883
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Overlaps with https://github.com/NixOS/nixpkgs/pull/509836
