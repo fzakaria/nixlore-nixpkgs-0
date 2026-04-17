@@ -1,47 +1,31 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caido-desktop: fix exec in desktop file
-Date: Fri, 17 Apr 2026 00:59:38 +0000
-Message-ID: <510748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caido-desktop: fix exec in desktop file
+Date: Fri, 17 Apr 2026 00:59:39 +0000
+Message-ID: <510748.patch.6d328b2c60a3@nixpkgs.nixlore.dev>
+In-Reply-To: <510748@nixpkgs.nixlore.dev>
+References: <510748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510748/commits/6d328b2c60a3c9c2778a50e6a856fbdc7dc68012
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #479482
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510748
-base-commit: 147525b56c9aa25aaeba3adf9d18596d795b7465
+ pkgs/by-name/ca/caido-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ca/caido-desktop/package.nix b/pkgs/by-name/ca/caido-desktop/package.nix
+index e554e26f0fe9..2702da1b469c 100644
+--- a/pkgs/by-name/ca/caido-desktop/package.nix
++++ b/pkgs/by-name/ca/caido-desktop/package.nix
+@@ -71,6 +71,8 @@ let
+     extraInstallCommands = ''
+       install -m 444 -D ${appimageContents}/caido.desktop \
+         -t $out/share/applications
++      substituteInPlace $out/share/applications/caido.desktop \
++        --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=caido-desktop %U"
+       install -m 444 -D ${appimageContents}/caido.png \
+         $out/share/icons/hicolor/512x512/apps/caido.png
+       wrapProgram $out/bin/${pname} \
