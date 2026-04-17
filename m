@@ -1,15 +1,50 @@
-From: "oskarwires" <oskarwires@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claude-code: sandbox lacks permissions
-Date: Fri, 17 Apr 2026 15:33:26 +0000
-Message-ID: <510938.c4269331960@nixpkgs.nixlore.dev>
-In-Reply-To: <510938@nixpkgs.nixlore.dev>
-References: <510938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixpkgs-plugin-update: use nix-prefetch-github
+Date: Fri, 17 Apr 2026 15:34:29 +0000
+Message-ID: <510947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510938#issuecomment-4269331960
-X-GitHub-Login: oskarwires
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510947
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduced. This is a known upstream bug ([anthropics/claude-code#43367](https://github.com/anthropics/claude-code/issues/43367)), the npm tarball ships apply-seccomp as mode 0644, so bash refuses to exec it :/. The binary was introduced in 2.1.96 and has shipped with incorrect permissions in every version since, I'll push a nixpkgs fix shortly as a workaround!
+Previously errored on special chars. Url encode refs and switch to prefetch-github
+
+Pulling out of https://github.com/NixOS/nixpkgs/pull/510468
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510947
+base-commit: b74f118033eb49d2781a7b3350820411e540aee9
