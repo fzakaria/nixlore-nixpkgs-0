@@ -1,48 +1,17 @@
-From: "superherointj" <sergiomarcelo@ya.ru>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 1.4.6 -> 1.4.10
-Date: Fri, 17 Apr 2026 00:07:57 +0000
-Message-ID: <510746.patch.78b5496f4271@nixpkgs.nixlore.dev>
-In-Reply-To: <510746@nixpkgs.nixlore.dev>
-References: <510746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.20.1 -> 3.20.2
+Date: Fri, 17 Apr 2026 00:13:13 +0000
+Message-ID: <510604.r4125226070@nixpkgs.nixlore.dev>
+In-Reply-To: <510604@nixpkgs.nixlore.dev>
+References: <510604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510746/commits/78b5496f42710d9561842b7dcb6d472b87251f54
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510604#pullrequestreview-4125226070
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/anomalyco/opencode/releases/tag/v1.4.10
----
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 91501c1f3934..7a70fb63e1cf 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.4.6";
-+  version = "1.4.10";
- 
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rVbWlVY4ujNVaE1o3SJmD0NrfWDtAfH+8MhOzmGgnhM=";
-+    hash = "sha256-L2oiB7YwAaB07ZSEjxOUobX3fZW4noluUbo/FFPDYl4=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -72,7 +72,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-0vIkCiVnyy3FwXWI3ZooskJGMhEI75BP9Xc/ZLWaTbk=";
-+    outputHash = "sha256-rF+l0Hho0QEvMS5jaImhMlhKjjf1R66X20R6lEZcZeg=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
