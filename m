@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Fri, 17 Apr 2026 21:11:40 +0000
-Message-ID: <482329.rc3103287672@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 21:13:13 +0000
+Message-ID: <482329.rc3103296667@nixpkgs.nixlore.dev>
 In-Reply-To: <482329.rc2778364873@nixpkgs.nixlore.dev>
 References: <482329@nixpkgs.nixlore.dev> <482329.rc2778364873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3103287672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3103296667
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${lib.getExe' pkgs.util-linux "nsenter"} -t "$(${lib.getExe' config.systemd.package "systemctl"} show -p MainPID lasuite-docs --value)" -a --wdns=${commonServiceConfig.WorkingDirectory} -e -S follow -G follow ${lib.getExe cfg.backendPackage} "$@"
 > +  '';
 
-Sorry, I forgot about this, I will do it today.
+Hey, your command you sent there gives back `Not an assignment: DynamicUser`, any ideas?
