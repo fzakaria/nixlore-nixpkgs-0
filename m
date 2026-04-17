@@ -1,54 +1,42 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: fix build on aarch64-linux (missing sse2neon dep)
-Date: Fri, 17 Apr 2026 12:44:29 +0000
-Message-ID: <510887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: fix build on aarch64-linux (missing sse2neon dep)
+Date: Fri, 17 Apr 2026 12:44:30 +0000
+Message-ID: <510887.patch.312229da6fe0@nixpkgs.nixlore.dev>
+In-Reply-To: <510887@nixpkgs.nixlore.dev>
+References: <510887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510887/commits/312229da6fe08219bf46cd62aae969f331180c63
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves https://github.com/NixOS/nixpkgs/issues/503387
-
-this compiles and seems to run fine on my machine
-
-@amitmaish, @0xda157, @trueNAHO, @Mxm40b, @kuruczgy please verify if this works for you
-
-none of these changes should break blender on darwin, I'd love for someone to build it there too though
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510887
-base-commit: 10a45bbc9991d402671d78720336d33c51016029
+ pkgs/by-name/bl/blender/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 91df7b38b283..05772b80103a 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -216,6 +216,8 @@ stdenv'.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (lib.cmakeFeature "LIBDIR" "/does-not-exist")
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+     (lib.cmakeFeature "SSE2NEON_INCLUDE_DIR" "${sse2neon}/include")
+   ];
+ 
+@@ -307,9 +309,9 @@ stdenv'.mkDerivation (finalAttrs: {
+         apple-sdk_15
+         brotli
+         llvmPackages.openmp
+-        sse2neon
+       ]
+   )
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [ sse2neon ]
+   ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
+   ++ lib.optionals openUsdSupport [ pyPkgsOpenusd ]
+   ++ lib.optionals waylandSupport [
