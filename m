@@ -1,30 +1,29 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tux-manager: init at 1.0.8
-Date: Fri, 17 Apr 2026 16:37:41 +0000
-Message-ID: <510611.rc3101824334@nixpkgs.nixlore.dev>
-In-Reply-To: <510611.patch.cc4f6fdfec10@nixpkgs.nixlore.dev>
-References: <510611@nixpkgs.nixlore.dev> <510611.patch.cc4f6fdfec10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.7.2 -> 7.7.3
+Date: Fri, 17 Apr 2026 16:37:49 +0000
+Message-ID: <510790.c4269725166@nixpkgs.nixlore.dev>
+In-Reply-To: <510790@nixpkgs.nixlore.dev>
+References: <510790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510611#discussion_r3101824334
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510790#issuecomment-4269725166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tux-manager/package.nix b/pkgs/by-name/tu/tux-manager/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "benapetr";
-> +    repo = "TuxManager";
-> +    tag = "v${version}";
+@RoGreat wants to merge this PR.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
-you will need to prefix with finalAttrs in a few spots though :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
