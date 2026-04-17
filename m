@@ -1,64 +1,61 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "Ai-Ya-Ya" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/73] haskellPackages.postgresql-types: unbreak, run unit tests
-Date: Fri, 17 Apr 2026 12:28:51 +0000
-Message-ID: <510883.patch.5cddaf9e1dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/73] haskellPackages.{beam-duckdb,duckdb-{ffi,simple}}: add Ai-Ya-Ya as maintainer
+Date: Fri, 17 Apr 2026 12:28:52 +0000
+Message-ID: <510883.patch.21ef12e92e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/5cddaf9e1dbc9cda8d858a58445ce876531860a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/21ef12e92e0d259a7b0e4c3453ac0e3a05b2946c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postgresql-types ships a second `integration-tests` suite that requires
-testcontainers-postgresql and Docker; select just `unit-tests` via
-testTargets so Hydra can still run the hspec suite.
-
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b0cd127e5fc2..d3a55ec09527 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4988,7 +4988,6 @@ broken-packages:
-   - postgresql-tx-monad-logger # failure in job https://hydra.nixos.org/build/233227034 at 2023-09-02
-   - postgresql-tx-simple # failure in job https://hydra.nixos.org/build/233242850 at 2023-09-02
-   - postgresql-typed-lifted # failure in job https://hydra.nixos.org/build/233215141 at 2023-09-02
--  - postgresql-types # failure in job https://hydra.nixos.org/build/326308328 at 2026-04-12
-   - postgrest-ws # failure in job https://hydra.nixos.org/build/233247807 at 2023-09-02
-   - postie # failure in job https://hydra.nixos.org/build/233259075 at 2023-09-02
-   - postmark-streams # failure in job https://hydra.nixos.org/build/233233210 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4a08e51644ff..06f3f9204c76 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1477,6 +1477,9 @@ builtins.intersectAttrs super {
-     (dontCheckIf (!pkgs.postgresql.doInstallCheck || !self.testcontainers.doCheck))
-   ];
- 
-+  # integration-tests suite needs docker/testcontainers; run only unit-tests.
-+  postgresql-types = overrideCabal { testTargets = [ "unit-tests" ]; } super.postgresql-types;
-+
-   users-postgresql-simple = lib.pipe super.users-postgresql-simple [
-     (addTestToolDepends [
-       pkgs.postgresql
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 9bcbcae3953c..578df8c43c5b 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -129,6 +129,9 @@ extra-packages:
+ # keep-sorted start skip_lines=1 case=no
+ package-maintainers:
+   Ai-Ya-Ya:
++    - beam-duckdb
++    - duckdb-ffi
++    - duckdb-simple
+     - reanimate
+     - reanimate-svg
+   alexfmpe:
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index aadc4db8eb79..90b040767a12 100644
+index aadc4db8eb79..60d9ca977346 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -551480,8 +551480,6 @@ self: {
-       doHaddock = false;
-       description = "Precise PostgreSQL types representation and driver-agnostic codecs";
+@@ -101909,6 +101909,7 @@ self: {
+       description = "DuckDB backend for Beam";
        license = lib.meta.getLicenseFromSpdxId "MIT";
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
+       hydraPlatforms = lib.platforms.none;
++      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
+     }
+   ) { };
+ 
+@@ -209553,6 +209554,7 @@ self: {
+       ];
+       description = "Haskell FFI bindings for DuckDB";
+       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
++      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
+     }
+   ) { inherit (pkgs) duckdb; };
+ 
+@@ -209640,6 +209642,7 @@ self: {
+       ];
+       description = "Haskell FFI bindings for DuckDB";
+       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
++      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
      }
    ) { };
  
