@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Fri, 17 Apr 2026 16:56:51 +0000
-Message-ID: <509346.r4130504415@nixpkgs.nixlore.dev>
-In-Reply-To: <509346@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] wolfssl: 5.9.0 -> 5.9.1
+Date: Fri, 17 Apr 2026 18:36:40 +0000
+Message-ID: <509526.c4270431077@nixpkgs.nixlore.dev>
+In-Reply-To: <509526@nixpkgs.nixlore.dev>
+References: <509526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#pullrequestreview-4130504415
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509526#issuecomment-4270431077
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
