@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidocr: 3.8.0 -> 3.8.1
+Subject: Re: [PATCH 0/1] git-conventional-commits: 2.7.2 -> 2.9.0
 Date: Fri, 17 Apr 2026 20:08:10 +0000
-Message-ID: <510969.merged.1776456490@nixpkgs.nixlore.dev>
-In-Reply-To: <510969@nixpkgs.nixlore.dev>
-References: <510969@nixpkgs.nixlore.dev>
+Message-ID: <510970.merged.1776456490@nixpkgs.nixlore.dev>
+In-Reply-To: <510970@nixpkgs.nixlore.dev>
+References: <510970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510970
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55805264c938fdfa9c298e3767fc2d24ec2e9669.
+Merged into master as e12c75d41de0e236a00e8ed676c1de53b95710a7.
