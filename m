@@ -1,15 +1,24 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vlagent: fix typo in command line
-Date: Fri, 17 Apr 2026 07:21:21 +0000
-Message-ID: <510600.merged.1776410481@nixpkgs.nixlore.dev>
-In-Reply-To: <510600@nixpkgs.nixlore.dev>
-References: <510600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/vlagent: fix typo in command line
+Date: Fri, 17 Apr 2026 07:21:58 +0000
+Message-ID: <510808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510600
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5ecd621aef8ed6e5abf0b21531f86d1b741b9d9.
+Bot-based backport to `release-25.11`, triggered by a label in #510600.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510808
+base-commit: 27c5a6a75ef23625f687f0027e585db2d4d997fc
