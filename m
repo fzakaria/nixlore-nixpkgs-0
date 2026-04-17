@@ -1,40 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: remove unused optional/optionalString from let bindings
-Date: Fri, 17 Apr 2026 13:08:07 +0000
-Message-ID: <510890.c4268234763@nixpkgs.nixlore.dev>
-In-Reply-To: <510890@nixpkgs.nixlore.dev>
-References: <510890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github: Bump actions/github-script from 8.0.0 to 9.0.0
+Date: Fri, 17 Apr 2026 13:08:35 +0000
+Message-ID: <510894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510890#issuecomment-4268234763
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #510859.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 510890`
-Commit: [`3c48983574d113d1e507b6e871ec3b1bf22732b1`](https://github.com/NixOS/nixpkgs/commit/3c48983574d113d1e507b6e871ec3b1bf22732b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c48983574d113d1e507b6e871ec3b1bf22732b1..pull/510890/head))
-Merge: [`4fad2f0e275c1881c0884d30cd697ecb1d2ad00f`](https://github.com/NixOS/nixpkgs/commit/4fad2f0e275c1881c0884d30cd697ecb1d2ad00f)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24566502208
-
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/510894
+base-commit: adb706007171516f737e0c5e49b515c00676709d
