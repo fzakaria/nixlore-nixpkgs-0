@@ -1,52 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/73] haskellPackages.d-bus: drop override
-Date: Fri, 17 Apr 2026 12:29:08 +0000
-Message-ID: <510883.patch.fa9c32897908@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/73] haskellPackages.crypt-sha512: relax too strict bound on base
+Date: Fri, 17 Apr 2026 12:29:09 +0000
+Message-ID: <510883.patch.a50145273535@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/fa9c3289790885b80c06326d95cd7c050d5d15f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/a50145273535115e02bf4448e1dafe0965d86911
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There hasn't been an upstream release since that override has been
-introduced nor more activity upstream.
 ---
- .../haskell-modules/configuration-common.nix  | 21 -------------------
- 1 file changed, 21 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 +-
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 3 files changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 738efef59385..89541ffd91ae 100644
+index 89541ffd91ae..9a5bcbf20517 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1374,27 +1374,6 @@ with haskellLib;
-     '';
-   }) super.stunclient;
+@@ -2701,7 +2701,7 @@ with haskellLib;
  
--  d-bus =
--    let
--      # The latest release on hackage is missing necessary patches for recent compilers
--      # https://github.com/Philonous/d-bus/issues/24
--      newer = overrideSrc {
--        version = "unstable-2021-01-08";
--        src = pkgs.fetchFromGitHub {
--          owner = "Philonous";
--          repo = "d-bus";
--          rev = "fb8a948a3b9d51db618454328dbe18fb1f313c70";
--          hash = "sha256-R7/+okb6t9DAkPVUV70QdYJW8vRcvBdz4zKJT13jb3A=";
--        };
--      } super.d-bus;
--      # Add now required extension on recent compilers.
--      # https://github.com/Philonous/d-bus/pull/23
--    in
--    appendPatch (fetchpatch {
--      url = "https://github.com/Philonous/d-bus/commit/e5f37900a3a301c41d98bdaa134754894c705681.patch";
--      sha256 = "6rQ7H9t483sJe1x95yLPAZ0BKTaRjgqQvvrQv7HkJRE=";
--    }) newer;
--
-   # * The standard libraries are compiled separately.
-   # * We need a few patches from master to fix compilation with
-   #   updated dependencies which can be
+   # Test failure after libxcrypt migration, reported upstream at
+   # https://github.com/phadej/crypt-sha512/issues/13
+-  crypt-sha512 = dontCheck super.crypt-sha512;
++  crypt-sha512 = dontCheck (doJailbreak super.crypt-sha512);
+ 
+   # Latest release depends on crypton-connection ==0.3.2 https://github.com/ndmitchell/hoogle/issues/435
+   hoogle = overrideSrc {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index ba313e332f29..630049101941 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1129,7 +1129,6 @@ broken-packages:
+   - crucible-llvm # failure in job https://hydra.nixos.org/build/315095700 at 2025-11-29
+   - cruncher-types # failure in job https://hydra.nixos.org/build/233229024 at 2023-09-02
+   - crunghc # failure in job https://hydra.nixos.org/build/233193295 at 2023-09-02
+-  - crypt-sha512 # failure in job https://hydra.nixos.org/build/307517616 at 2025-09-19
+   - Crypto # failure in job https://hydra.nixos.org/build/252738609 at 2024-03-16
+   - crypto-cipher-benchmarks # failure in job https://hydra.nixos.org/build/233195297 at 2023-09-02
+   - crypto-enigma # failure in job https://hydra.nixos.org/build/252722224 at 2024-03-16
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 9f835ec4cbe7..e2f8bf914db3 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -172404,8 +172404,6 @@ self: {
+       testSystemDepends = [ libxcrypt ];
+       description = "Pure Haskell implelementation for GNU SHA512 crypt algorithm";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { inherit (pkgs) libxcrypt; };
+ 
