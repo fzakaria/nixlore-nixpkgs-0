@@ -1,50 +1,60 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] timetagger.services.default: init
-Date: Fri, 17 Apr 2026 11:29:06 +0000
-Message-ID: <510860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.timetagger: adopt xdg compliant patch
+Date: Fri, 17 Apr 2026 11:29:07 +0000
+Message-ID: <510860.patch.d6f39cd2eb16@nixpkgs.nixlore.dev>
+In-Reply-To: <510860@nixpkgs.nixlore.dev>
+References: <510860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510860/commits/d6f39cd2eb1682a522e563ca0d2c4b780dffcc4d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/almarklein/timetagger as a modular service.
-
-I've been using this modular service for ~ 5 months now without issues.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510860
-base-commit: 91f8398a74fe696c3f1da2a35f603155054a0129
+ .../development/python-modules/timetagger/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index 5c6e5cc94480..8e1ba82c1710 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -4,11 +4,13 @@
+   bcrypt,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   iptools,
+   itemdb,
+   jinja2,
+   markdown,
+   nodejs,
++  platformdirs,
+   pscript,
+   pyjwt,
+   pytestCheckHook,
+@@ -31,6 +33,14 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-X82Ai6E844deRGs6KcJATEid3X6IlDq4+LCEU4lc4hM=";
+   };
+ 
++  patches = [
++    # PR https://github.com/almarklein/timetagger/pull/605
++    (fetchpatch {
++      url = "https://github.com/almarklein/timetagger/commit/8221a2a84e83c927c439379c256c53cc74efddb2.patch?full_index=1";
++      hash = "sha256-raeiGJCCE+0q6Pu4srYs8HRgDYwzkFGsf62sow7YMeM=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -40,6 +50,7 @@ buildPythonPackage (finalAttrs: {
+     itemdb
+     jinja2
+     markdown
++    platformdirs
+     pscript
+     pyjwt
+     uvicorn
