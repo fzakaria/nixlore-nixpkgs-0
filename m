@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okapi-ed: 0.4.1 -> 0.5.0
-Date: Fri, 17 Apr 2026 09:50:44 +0000
-Message-ID: <510817.r4127737908@nixpkgs.nixlore.dev>
-In-Reply-To: <510817@nixpkgs.nixlore.dev>
-References: <510817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: 0.21.0 -> 0.21.1
+Date: Fri, 17 Apr 2026 09:51:26 +0000
+Message-ID: <510772.r4127742616@nixpkgs.nixlore.dev>
+In-Reply-To: <510772@nixpkgs.nixlore.dev>
+References: <510772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510817#pullrequestreview-4127737908
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510772#pullrequestreview-4127742616
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
