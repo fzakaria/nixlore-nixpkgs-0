@@ -1,32 +1,60 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "Wekuz" <Wekuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pngoptimizer: fix build with gcc15
-Date: Fri, 17 Apr 2026 09:23:36 +0000
-Message-ID: <510833.patch.03f31c673735@nixpkgs.nixlore.dev>
-In-Reply-To: <510833@nixpkgs.nixlore.dev>
-References: <510833@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_seerr_3.1.1_=E2=86=92_3.2.0?=
+Date: Fri, 17 Apr 2026 09:25:08 +0000
+Message-ID: <510834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510833/commits/03f31c673735a3dea004d7b3a91fd2cced274898
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510834
+X-GitHub-Login: Wekuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pn/pngoptimizer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pn/pngoptimizer/package.nix b/pkgs/by-name/pn/pngoptimizer/package.nix
-index 8a0e510062a8..c1c4b6c70473 100644
---- a/pkgs/by-name/pn/pngoptimizer/package.nix
-+++ b/pkgs/by-name/pn/pngoptimizer/package.nix
-@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "DESTDIR=$(out)"
-   ];
- 
-+  # Fix build with GCC 15
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=old-style-definition";
-+
-   postInstall = ''
-     mv $out/usr/bin $out/bin
-     mv $out/usr/share $out/share
+- Unstable (26.05)
+
+### Package name
+
+seerr
+
+### Upstream version
+
+3.2.0
+
+### Nixpkgs version
+
+3.1.0
+
+### Changelog
+
+https://github.com/seerr-team/seerr/releases/tag/v3.2.0
+
+### Additional context
+
+Update from 3.1.0 to 3.1.1 has been [merged](https://github.com/NixOS/nixpkgs/pull/509799), but hasn't reached nixos-unstable yet. 
+
+### Notify maintainers
+
+@camillemndn @fallenbagel
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510834
