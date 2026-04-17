@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/73] haskellPackages.text-zipper: add hspec-discover (#509371)
-Date: Fri, 17 Apr 2026 12:28:28 +0000
-Message-ID: <510883.patch.b41eb88edd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/73] Merge 4eb3c802539f72fe7538cb049c65ae2cb27a45e6 into haskell-updates
+Date: Fri, 17 Apr 2026 12:28:29 +0000
+Message-ID: <510883.patch.69e42a44568a@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/b41eb88edd092945df9893c2142d542a0f90bf7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/69e42a44568a895651c4d74a5fb9a92018879fba
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b41eb88edd092945df9893c2142d542a0f90bf7e is a merge and has no patch of its own.]
+[nixlore: commit 69e42a44568a895651c4d74a5fb9a92018879fba is a merge and has no patch of its own.]
