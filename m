@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: maximise mmap ASLR entropy
-Date: Fri, 17 Apr 2026 15:32:10 +0000
-Message-ID: <510943.r4130100058@nixpkgs.nixlore.dev>
-In-Reply-To: <510943@nixpkgs.nixlore.dev>
-References: <510943@nixpkgs.nixlore.dev>
+Subject: Re: claude-code: sandbox lacks permissions
+Date: Fri, 17 Apr 2026 15:33:26 +0000
+Message-ID: <510938.c4269331960@nixpkgs.nixlore.dev>
+In-Reply-To: <510938@nixpkgs.nixlore.dev>
+References: <510938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510943#pullrequestreview-4130100058
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510938#issuecomment-4269331960
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Reproduced. This is a known upstream bug ([anthropics/claude-code#43367](https://github.com/anthropics/claude-code/issues/43367)), the npm tarball ships apply-seccomp as mode 0644, so bash refuses to exec it :/. The binary was introduced in 2.1.96 and has shipped with incorrect permissions in every version since, I'll push a nixpkgs fix shortly as a workaround!
