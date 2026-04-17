@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.7.22 -> 0.7.25
-Date: Fri, 17 Apr 2026 01:26:08 +0000
-Message-ID: <506544.closed.1776389168@nixpkgs.nixlore.dev>
-In-Reply-To: <506544@nixpkgs.nixlore.dev>
-References: <506544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoclaw: 0.2.1 -> 0.2.9
+Date: Fri, 17 Apr 2026 08:13:17 +0000
+Message-ID: <506542.c4266411504@nixpkgs.nixlore.dev>
+In-Reply-To: <506542@nixpkgs.nixlore.dev>
+References: <506542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506544
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506542#issuecomment-4266411504
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`olm` is completely dead package so the vulnerabilities will likely stay forever.
+IMO the only viable fix here is to get rid of the dependency somehow.
