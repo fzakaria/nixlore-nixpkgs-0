@@ -1,33 +1,49 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: init at 0.0.21
-Date: Fri, 17 Apr 2026 17:48:12 +0000
-Message-ID: <510466.rc3102223537@nixpkgs.nixlore.dev>
-In-Reply-To: <510466.patch.48c4d2d4efc3@nixpkgs.nixlore.dev>
-References: <510466@nixpkgs.nixlore.dev> <510466.patch.48c4d2d4efc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.231.2 -> 0.232.2
+Date: Fri, 17 Apr 2026 17:58:32 +0000
+Message-ID: <510555.c4270181616@nixpkgs.nixlore.dev>
+In-Reply-To: <510555@nixpkgs.nixlore.dev>
+References: <510555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510466#discussion_r3102223537
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510555#issuecomment-4270181616
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -0,0 +1,248 @@
-> [...]
-> +      write-darwin-bundle "$out" "T3 Code (Alpha)" t3code-desktop t3code
-> +    ''
-> +    + ''
-> +      mkdir --parents \
-> +        "$out"/share/icons/hicolor/1024x1024/apps \
-> +        "$out"/share/icons/hicolor/scalable/apps
-> +      install --mode=444 ${desktopIcon} \
-> +        "$out"/share/icons/hicolor/1024x1024/apps/t3code.png
+## `nixpkgs-review` result
 
-Funny thing, `1024x1024` is not in the spec (max is `512x512`), so most DEs don't implement it. But if you move it to `$out/share/icons`, it works fine
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-      mkdir --parents "$out"/share/icons/hicolor/scalable/apps
-      install --mode=444 ${desktopIcon} \
-        "$out"/share/icons/t3code.png
-```
+Command: `nixpkgs-review pr 510555`
+Commit: [`d5aa00c05dd99cb306c33f79be7d8ceeab0fb925`](https://github.com/NixOS/nixpkgs/commit/d5aa00c05dd99cb306c33f79be7d8ceeab0fb925) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5aa00c05dd99cb306c33f79be7d8ceeab0fb925..pull/510555/head))
+Merge: [`be2e54ea8fbabf21444c90dc8f9be3ad06ffeebf`](https://github.com/NixOS/nixpkgs/commit/be2e54ea8fbabf21444c90dc8f9be3ad06ffeebf)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24572972662
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
