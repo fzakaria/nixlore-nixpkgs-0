@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pinocchio: 3.9.0 -> 4.0.0
-Date: Fri, 17 Apr 2026 23:40:21 +0000
-Message-ID: <511037.patch.45fdb3a98732@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] crocoddyl: 3.2.0 -> 3.2.1
+Date: Fri, 17 Apr 2026 23:40:22 +0000
+Message-ID: <511037.patch.f1bc9250d180@nixpkgs.nixlore.dev>
 In-Reply-To: <511037@nixpkgs.nixlore.dev>
 References: <511037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511037/commits/45fdb3a98732a86f48575fdc349c7fe65b61e72b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511037/commits/f1bc9250d1806a2f39e627536a3af47cade48182
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/loco-3d/crocoddyl/compare/v3.2.0...v3.2.1
+
+Changelog: https://github.com/loco-3d/crocoddyl/blob/devel/CHANGELOG.md
 ---
- pkgs/by-name/pi/pinocchio/package.nix | 4 ++--
+ pkgs/by-name/cr/crocoddyl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-index 5144a6af2501..ab927d9dd044 100644
---- a/pkgs/by-name/pi/pinocchio/package.nix
-+++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/cr/crocoddyl/package.nix b/pkgs/by-name/cr/crocoddyl/package.nix
+index 8dbcf7d3f087..b94bca7cd5cc 100644
+--- a/pkgs/by-name/cr/crocoddyl/package.nix
++++ b/pkgs/by-name/cr/crocoddyl/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "pinocchio";
--  version = "3.9.0";
-+  version = "4.0.0";
+   pname = "crocoddyl";
+-  version = "3.2.0";
++  version = "3.2.1";
  
    src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = "pinocchio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-k2lT1I0wb3N/o95ol2oO6HSYHf4wKJ0SFEg8JNxZmpI=";
-+    hash = "sha256-9UnMGrs4mvBYfjmwOprhqStRW/liPrsKFabRFE2xmjo=";
+     owner = "loco-3d";
+     repo = "crocoddyl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EYvakM81Ot/AtXElJbcQNo7IydBtRgy+8a0cY06CzQ8=";
++    hash = "sha256-7L4S9DQ470pTXARBuerahO9LD1LQfYOZGrYAZalMPUs=";
    };
  
    outputs = [
