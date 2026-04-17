@@ -1,51 +1,39 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xorg-server: 21.1.21 -> 21.1.22
-Date: Fri, 17 Apr 2026 14:52:00 +0000
-Message-ID: <510931.patch.91e0c9ac1211@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xvfb: don't update for now
+Date: Fri, 17 Apr 2026 14:52:01 +0000
+Message-ID: <510931.patch.36f9c8d5f7d2@nixpkgs.nixlore.dev>
 In-Reply-To: <510931@nixpkgs.nixlore.dev>
 References: <510931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510931/commits/91e0c9ac1211c537b819c0dc1aad91728510c9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510931/commits/36f9c8d5f7d2eed2f1ea215dc9e499a2dd9d557a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.x.org/archives/xorg-announce/2026-April/003678.html
-Advisories: https://lists.x.org/archives/xorg-announce/2026-April/003677.html
-(cherry picked from commit db5b5e2bc42acb00ec341e42cfbca9d2865bb78b)
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+This avoids the rebuild.
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 2d214e1dfb59..8e99c0208886 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -3051,11 +3051,11 @@ self: with self; {
-     }:
-     stdenv.mkDerivation (finalAttrs: {
-       pname = "xorg-server";
--      version = "21.1.21";
-+      version = "21.1.22";
-       builder = ./builder.sh;
-       src = fetchurl {
--        url = "mirror://xorg/individual/xserver/xorg-server-21.1.21.tar.xz";
--        sha256 = "sha256-wMvlVFs/ZFuuYCS4MNHRFUqVY1BoOk5Ssv/1sPoatRk=";
-+        url = "mirror://xorg/individual/xserver/xorg-server-21.1.22.tar.xz";
-+        sha256 = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
-       };
-       hardeningDisable = [
-         "bindnow"
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index bd60195497e7..417f33fe28b3 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -69,4 +69,4 @@ mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-voodoo-1.2.6.tar.xz
- mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2
- mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
--mirror://xorg/individual/xserver/xorg-server-21.1.20.tar.xz
-+mirror://xorg/individual/xserver/xorg-server-21.1.22.tar.xz
+(cherry picked from commit 4e3541d101059e19f1a5353150c64bf5adcad524)
+---
+ pkgs/servers/x11/xorg/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b408c9156370..69c0a1ed832a 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -652,6 +652,13 @@ self: super:
+   # xvfb is used by a bunch of things to run tests
+   # so try to reduce its reverse closure
+   xvfb = super.xorgserver.overrideAttrs (old: {
++    #FIXME: go back to xorg-server version on nixpkgs staging-25.11
++    version = "21.1.21";
++    src = fetchurl {
++      url = "mirror://xorg/individual/xserver/xorg-server-21.1.21.tar.xz";
++      hash = "sha256-wMvlVFs/ZFuuYCS4MNHRFUqVY1BoOk5Ssv/1sPoatRk=";
++    };
++
+     configureFlags = [
+       "--enable-xvfb"
+       "--disable-xorg"
