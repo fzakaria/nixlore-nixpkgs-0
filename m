@@ -1,8 +1,8 @@
 From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave-search-cli: 1.2.0 -> 1.5.0
-Date: Fri, 17 Apr 2026 07:52:08 +0000
-Message-ID: <510766.closed.1776412328@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 07:52:16 +0000
+Message-ID: <510766.reopened.1776412336@nixpkgs.nixlore.dev>
 In-Reply-To: <510766@nixpkgs.nixlore.dev>
 References: <510766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
