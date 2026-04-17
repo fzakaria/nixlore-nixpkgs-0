@@ -1,15 +1,25 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.air-sdk: init at 2.21.1
-Date: Wed, 15 Apr 2026 01:53:30 +0000
-Message-ID: <432971.closed.1776218010@nixpkgs.nixlore.dev>
-In-Reply-To: <432971@nixpkgs.nixlore.dev>
-References: <432971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
+Date: Fri, 17 Apr 2026 20:47:04 +0000
+Message-ID: <432957.rc3103161766@nixpkgs.nixlore.dev>
+In-Reply-To: <432957.rc3004962302@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev> <432957.rc3004962302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432971
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r3103161766
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+> @@ -121,6 +121,10 @@ lib.makeOverridable (
+>            (lib.remove null)
+>          ];
+>        in
+> +      assert
+> +        args ? name
+> +        || (args ? pname && args ? version)
+> +        || throw "buildEnv: expects arguments 'pname' and 'version', or 'name'";
+
+For context, the assertion was originally added in 19f546749c67a741a9a5770ad93417a4d7116911
