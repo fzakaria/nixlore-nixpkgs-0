@@ -1,17 +1,15 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
-Date: Fri, 17 Apr 2026 07:26:38 +0000
-Message-ID: <510385.r4126892688@nixpkgs.nixlore.dev>
-In-Reply-To: <510385@nixpkgs.nixlore.dev>
-References: <510385@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: will not launch
+Date: Fri, 17 Apr 2026 07:41:43 +0000
+Message-ID: <510433.c4266253369@nixpkgs.nixlore.dev>
+In-Reply-To: <510433@nixpkgs.nixlore.dev>
+References: <510433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#pullrequestreview-4126892688
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510433#issuecomment-4266253369
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: m1-s <m1-s@users.noreply.github.com>
+It seems to be the same as this issue: https://github.com/qutebrowser/qutebrowser/issues/8920
