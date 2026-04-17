@@ -1,49 +1,29 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: 0.231.2 -> 0.232.2
-Date: Fri, 17 Apr 2026 17:58:32 +0000
-Message-ID: <510555.c4270181616@nixpkgs.nixlore.dev>
-In-Reply-To: <510555@nixpkgs.nixlore.dev>
-References: <510555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.0.4 -> 1.0.5
+Date: Fri, 17 Apr 2026 17:59:39 +0000
+Message-ID: <510198.c4270187452@nixpkgs.nixlore.dev>
+In-Reply-To: <510198@nixpkgs.nixlore.dev>
+References: <510198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510555#issuecomment-4270181616
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510198#issuecomment-4270187452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@L-Trump wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 510555`
-Commit: [`d5aa00c05dd99cb306c33f79be7d8ceeab0fb925`](https://github.com/NixOS/nixpkgs/commit/d5aa00c05dd99cb306c33f79be7d8ceeab0fb925) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5aa00c05dd99cb306c33f79be7d8ceeab0fb925..pull/510555/head))
-Merge: [`be2e54ea8fbabf21444c90dc8f9be3ad06ffeebf`](https://github.com/NixOS/nixpkgs/commit/be2e54ea8fbabf21444c90dc8f9be3ad06ffeebf)
-
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24572972662
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
