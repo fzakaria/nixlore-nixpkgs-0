@@ -1,18 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meowlnir: 26.01 -> 26.05
-Date: Thu, 16 Apr 2026 18:06:23 +0000
-Message-ID: <491155.c4262349600@nixpkgs.nixlore.dev>
-In-Reply-To: <491155@nixpkgs.nixlore.dev>
-References: <491155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyemu: comply with freedesktop icon specification
+Date: Fri, 17 Apr 2026 00:44:32 +0000
+Message-ID: <491528.c4264425982@nixpkgs.nixlore.dev>
+In-Reply-To: <491528@nixpkgs.nixlore.dev>
+References: <491528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491155#issuecomment-4262349600
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491528#issuecomment-4264425982
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to v26.04
-
-https://mau.fi/blog/2026-04-mautrix-release/
-https://github.com/maunium/meowlnir/releases/v0.2604.0
+We found a solution to this! large icons can go in $out/share/icons/ (no hicolor, no size). This is the solution we found for the 1024x1024 size icons as well
