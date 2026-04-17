@@ -1,45 +1,15 @@
-From: "a4blue" <a4blue@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seerr: 3.1.1 -> 3.2.0
-Date: Fri, 17 Apr 2026 13:24:18 +0000
-Message-ID: <510896.c4268338222@nixpkgs.nixlore.dev>
-In-Reply-To: <510896@nixpkgs.nixlore.dev>
-References: <510896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: remove 'moduliFile' option, in favour of settings.ModuliFile
+Date: Fri, 17 Apr 2026 13:27:39 +0000
+Message-ID: <510900.c4268359272@nixpkgs.nixlore.dev>
+In-Reply-To: <510900@nixpkgs.nixlore.dev>
+References: <510900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510896#issuecomment-4268338222
-X-GitHub-Login: a4blue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510900#issuecomment-4268359272
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 510896`
-Commit: [`39ec37eeb46813cec6849d9e5e42b51cdf34c468`](https://github.com/NixOS/nixpkgs/commit/39ec37eeb46813cec6849d9e5e42b51cdf34c468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39ec37eeb46813cec6849d9e5e42b51cdf34c468..pull/510896/head))
-Merge: [`6fd22abfe91c70033aa986593d1016af40443ef3`](https://github.com/NixOS/nixpkgs/commit/6fd22abfe91c70033aa986593d1016af40443ef3)
-
-Logs: https://github.com/a4blue/nixpkgs-review-gha/actions/runs/24566918688
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seerr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seerr
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+@ofborg test openssh
