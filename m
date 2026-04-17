@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ente: migrate test from minio to garage, minor fixes
-Date: Fri, 17 Apr 2026 21:28:06 +0000
-Message-ID: <509708.merged.1776461286@nixpkgs.nixlore.dev>
-In-Reply-To: <509708@nixpkgs.nixlore.dev>
-References: <509708@nixpkgs.nixlore.dev>
+Subject: Re: calibre: ebook-viewer and editor do not work
+Date: Fri, 17 Apr 2026 21:34:01 +0000
+Message-ID: <509646.closed.1776461641@nixpkgs.nixlore.dev>
+In-Reply-To: <509646@nixpkgs.nixlore.dev>
+References: <509646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509708
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509646
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bd2d2bb8670605554cf127338d295253433aa49.
+Closed as a duplicate.
