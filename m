@@ -1,39 +1,29 @@
-From: "Quoc-Anh Nguyen" <9426721+imcvampire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beads: enable auto update
-Date: Fri, 17 Apr 2026 11:02:47 +0000
-Message-ID: <510854.patch.1158cab619b2@nixpkgs.nixlore.dev>
-In-Reply-To: <510854@nixpkgs.nixlore.dev>
-References: <510854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 0-unstable-2026-03-29 -> 0-unstable-2026-04-16
+Date: Fri, 17 Apr 2026 11:03:05 +0000
+Message-ID: <510839.c4267456273@nixpkgs.nixlore.dev>
+In-Reply-To: <510839@nixpkgs.nixlore.dev>
+References: <510839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510854/commits/1158cab619b234574f03c35a07161d6a9be5c658
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510839#issuecomment-4267456273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beads/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Ra77a3l3-jar wants to merge this PR.
 
-diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
-index 5753dca9de10..388231d2c499 100644
---- a/pkgs/by-name/be/beads/package.nix
-+++ b/pkgs/by-name/be/beads/package.nix
-@@ -5,6 +5,7 @@
-   dolt,
-   fetchFromGitHub,
-   gitMinimal,
-+  nix-update-script,
-   icu,
-   installShellFiles,
-   makeBinaryWrapper,
-@@ -85,6 +86,8 @@ buildGoModule (finalAttrs: {
-   versionCheckProgramArg = "version";
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Lightweight memory system for AI coding agents with graph-based issue tracking";
-     homepage = "https://github.com/gastownhall/beads";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Ra77a3l3-jar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ra77a3l3-jar is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
