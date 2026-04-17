@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cljfmt: 0.16.3 -> 0.16.4
-Date: Fri, 17 Apr 2026 22:47:06 +0000
-Message-ID: <511031.patch.5814cbd1334a@nixpkgs.nixlore.dev>
-In-Reply-To: <511031@nixpkgs.nixlore.dev>
-References: <511031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liana: 13.1 -> 14.0
+Date: Fri, 17 Apr 2026 22:47:17 +0000
+Message-ID: <510994.merged.1776466037@nixpkgs.nixlore.dev>
+In-Reply-To: <510994@nixpkgs.nixlore.dev>
+References: <510994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511031/commits/5814cbd1334ab278a1e704628562a69632f59de4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cljfmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
-index 6782d8ca6952..801008c577df 100644
---- a/pkgs/by-name/cl/cljfmt/package.nix
-+++ b/pkgs/by-name/cl/cljfmt/package.nix
-@@ -8,11 +8,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "cljfmt";
--  version = "0.16.3";
-+  version = "0.16.4";
- 
-   src = fetchurl {
-     url = "https://github.com/weavejester/cljfmt/releases/download/${finalAttrs.version}/cljfmt-${finalAttrs.version}-standalone.jar";
--    hash = "sha256-V9fPLD2fbeaKLbGrVEk6hqCkHf/L49pxm6CmX/EnTno=";
-+    hash = "sha256-6GTK/QH0z7Qox5JFGWu4hacGiLvBVmJQHvw0K2sMMAw=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Merged into master as 0c8ebf42bcbdea02a9fff419bb76e920f150a5eb.
