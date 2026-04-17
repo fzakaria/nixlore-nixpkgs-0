@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-aws: 1.4.3 -> 1.4.4
-Date: Fri, 17 Apr 2026 22:32:38 +0000
-Message-ID: <511030.patch.7171a2892d63@nixpkgs.nixlore.dev>
-In-Reply-To: <511030@nixpkgs.nixlore.dev>
-References: <511030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lianad: 13.1 -> 14.0
+Date: Fri, 17 Apr 2026 22:34:13 +0000
+Message-ID: <510996.r4132540367@nixpkgs.nixlore.dev>
+In-Reply-To: <510996@nixpkgs.nixlore.dev>
+References: <510996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511030/commits/7171a2892d63b84658bc9df2931cfc4e9acae950
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510996#pullrequestreview-4132540367
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-aws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index d72d7927fcbf..0093d2ea8d3a 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-aws";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain-aws";
-     tag = "langchain-aws==${finalAttrs.version}";
--    hash = "sha256-Iya2xWuArROGgEPbYDCFqzuVP5UupemyU2wF/mNNLXo=";
-+    hash = "sha256-QXWODYzyQTVAAIHL4h2cgEqSBl4lBByoT1+DWMatYWE=";
-   };
- 
-   postPatch = ''
+Reviewed-by: dunxen <dunxen@users.noreply.github.com>
