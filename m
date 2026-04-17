@@ -1,15 +1,17 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre: ebook-viewer and editor do not work
-Date: Fri, 17 Apr 2026 21:34:01 +0000
-Message-ID: <509646.closed.1776461641@nixpkgs.nixlore.dev>
-In-Reply-To: <509646@nixpkgs.nixlore.dev>
-References: <509646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
+Date: Fri, 17 Apr 2026 21:34:21 +0000
+Message-ID: <510027.r4132271643@nixpkgs.nixlore.dev>
+In-Reply-To: <510027@nixpkgs.nixlore.dev>
+References: <510027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509646
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#pullrequestreview-4132271643
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Approved.
+
+Reviewed-by: N4CH723HR3R <N4CH723HR3R@users.noreply.github.com>
