@@ -1,37 +1,29 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: remove 'banner' option, in favour of settings.Banner
-Date: Fri, 17 Apr 2026 11:52:41 +0000
-Message-ID: <509507.c4267739067@nixpkgs.nixlore.dev>
-In-Reply-To: <509507@nixpkgs.nixlore.dev>
-References: <509507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] optiland: init at 0.6.0
+Date: Fri, 17 Apr 2026 12:24:00 +0000
+Message-ID: <509199.rc3100221909@nixpkgs.nixlore.dev>
+In-Reply-To: <509199.rc3092130218@nixpkgs.nixlore.dev>
+References: <509199@nixpkgs.nixlore.dev> <509199.rc3092130218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509507#issuecomment-4267739067
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199#discussion_r3100221909
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [tomfitzhenry](https://github.com/tomfitzhenry) [force-pushed](https://github.com/NixOS/nixpkgs/compare/81494a8b9e46b2549812cc829369caf5e489fc4a..667a124021ed1d8bbdb1cf66a61499f4fdd7afcd) the sshd-no-banner branch from [81494a8](https://github.com/NixOS/nixpkgs/commit/81494a8b9e46b2549812cc829369caf5e489fc4a) to [667a124](https://github.com/NixOS/nixpkgs/commit/667a124021ed1d8bbdb1cf66a61499f4fdd7afcd) 
-[now](https://github.com/NixOS/nixpkgs/pull/509507#event-24605728051)
+> diff --git a/pkgs/by-name/op/optiland/package.nix b/pkgs/by-name/op/optiland/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  # Modelded after `python.buildEnv`'s postBuild
+> +  postBuild = ''
+> +    # Remove all hidden python executables etc, to leave there only optiland's
+> +    # executables
+> +    rm -r $out/bin
+> +    mkdir $out/bin
+> +    cd ${python3Packages.optiland}/bin
+> +    for prg in *; do
 
-I updated the PR to make the example option simpler. (The previous one wasn't quite correct.)
+> Is this just future proofing? This will just wrap `optiland`, right?
 
-```
-$ jj interdiff --git --from 81494a8 --to 667a124
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 676ef5c96a..36825e1d50 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -725,7 +725,7 @@
-                 description = ''
-                   The file whose contents are sent to the remote user before authentication.
-                 '';
--                example = lib.literalExpression ''pkgs.writeText "banner" "Welcome!"'';
-+                example = "/etc/ssh/banner";
-               };
-             };
-           }
-```
-
-@teto, PTAL and re-approval if you're happy.
+Correct, it is based upon the `python3.pkgs.buildEnv` code, and I think it is worth retaining.
