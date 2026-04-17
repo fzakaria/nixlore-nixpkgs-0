@@ -1,80 +1,71 @@
 From: "chordtoll" <git@chordtoll.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.inventree: init at 0.19.0
-Date: Fri, 17 Apr 2026 02:49:39 +0000
-Message-ID: <510770.patch.0078fbb89d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] inventree-part-import: init at 1.9.1
+Date: Fri, 17 Apr 2026 02:49:40 +0000
+Message-ID: <510770.patch.4611a24be932@nixpkgs.nixlore.dev>
 In-Reply-To: <510770@nixpkgs.nixlore.dev>
 References: <510770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770/commits/0078fbb89d6d850f0292a621b80cc019e29ad65d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770/commits/4611a24be93231bf647d627337cca8b118a9735b
 X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inventree/default.nix      | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/inventree/default.nix
+ .../in/inventree-part-import/package.nix      | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/in/inventree-part-import/package.nix
 
-diff --git a/pkgs/development/python-modules/inventree/default.nix b/pkgs/development/python-modules/inventree/default.nix
+diff --git a/pkgs/by-name/in/inventree-part-import/package.nix b/pkgs/by-name/in/inventree-part-import/package.nix
 new file mode 100644
-index 000000000000..3c0479bd2127
+index 000000000000..6bce1e84c593
 --- /dev/null
-+++ b/pkgs/development/python-modules/inventree/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/in/inventree-part-import/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python312Packages,
 +  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  requests,
-+  urllib3,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "inventree";
-+  version = "0.19.0";
++python312Packages.buildPythonApplication (finalAttrs: {
++  pname = "inventree_part_import";
++  version = "1.9.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+
-+    hash = "sha256-ZAm8UfsFqNSRpcwDD0hsQEDILO+8If+9UjH8+M00tAQ=";
++    hash = "sha256-wNokfkPgYncexFky7Q3uGGy12hgwbdrT1a1SMRND3oA=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
++  __structuredAttrs = true;
 +
-+  dependencies = [
++  build-system = with python312Packages; [ hatchling ];
++
++  dependencies = with python312Packages; [
++    cutie
++    error-helper
++    fake-useragent
++    inventree
++    isocodes
++    mouser
++    platformdirs
++    pyyaml
 +    requests
-+    urllib3
++    requests-oauthlib
++    tablib
++    thefuzz
++    beautifulsoup4
++    browser-cookie3
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/inventree/inventree-python/releases/tag/${finalAttrs.version}";
-+    description = "API for accessing an inventree instance";
-+    homepage = "https://github.com/inventree/inventree-python";
++    changelog = "https://github.com/30350n/inventree-part-import/releases/tag/${finalAttrs.version}";
++    description = "Automatically imports component data from suppliers into inventree";
++    homepage = "https://github.com/30350n/inventree-part-import";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ chordtoll ];
++    mainProgram = "inventree-part-import";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41a8d3b7efc8..9887108fe93b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7621,6 +7621,8 @@ self: super: with self; {
- 
-   into-dbus-python = callPackage ../development/python-modules/into-dbus-python { };
- 
-+  inventree = callPackage ../development/python-modules/inventree { };
-+
-   invisible-watermark = callPackage ../development/python-modules/invisible-watermark { };
- 
-   invocations = callPackage ../development/python-modules/invocations { };
