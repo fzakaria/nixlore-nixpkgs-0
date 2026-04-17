@@ -1,41 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan: Mermaid `javascript:` Link Injection Leads to Stored XSS and Electron RCE
-Date: Fri, 17 Apr 2026 12:17:11 +0000
-Message-ID: <510876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?In_rsync_3.0.1_through_3.4.1,_receive=5Fxattr_relies_on_an_untr?= =?utf-8?q?usted_=E2=80=A6?=
+Date: Fri, 17 Apr 2026 12:17:13 +0000
+Message-ID: <510877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510877
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40322](https://nvd.nist.gov/vuln/detail/CVE-2026-40322)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1145)
-- affected package maintainers: cc @L-Trump, @TomaSajt
+- [CVE-2026-41035](https://nvd.nist.gov/vuln/detail/CVE-2026-41035)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1146)
+- affected package maintainers: cc @balsoft, @pyrox0, @infinisil
 
 ## Description
 
-SiYuan is an open-source personal knowledge management system. In versions 3.6.3 and below, Mermaid diagrams are rendered with securityLevel set to "loose", and the resulting SVG is injected into the DOM via innerHTML. This allows attacker-controlled javascript: URLs in Mermaid code blocks to survive into the rendered output. On desktop builds using Electron, windows are created with nodeIntegration enabled and contextIsolation disabled, escalating the stored XSS to arbitrary code execution when a victim opens a note containing a malicious Mermaid block and clicks the rendered diagram node. This issue has been fixed in version 3.6.4.
+In rsync 3.0.1 through 3.4.1, receive_xattr relies on an untrusted length value during a qsort call, leading to a receiver use-after-free. The victim must run rsync with -X (aka --xattrs). On Linux, many (but not all) common configurations are vulnerable. Non-Linux platforms are more widely vulnerable.
 
 ## References
 
-- [https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5) (`x_refsource_CONFIRM`)
-- [https://github.com/siyuan-note/siyuan/releases/tag/v3.6.4](https://github.com/siyuan-note/siyuan/releases/tag/v3.6.4) (`x_refsource_MISC`)
+- https://www.openwall.com/lists/oss-security/2026/04/16/2
+- https://github.com/RsyncProject/rsync/issues/871
+- http://www.openwall.com/lists/oss-security/2026/04/16/9
 
-**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H
+**7.4 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:L
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
+- User Interaction (UI): None (N)
 - Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
 
 Affected packages
-- `siyuan` (3.6.2@nixos-25.11, 3.6.3@nixos-unstable)
+- `rsync` (3.4.1@nixos-25.11, 3.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/510876
+GitHub: https://github.com/NixOS/nixpkgs/issues/510877
