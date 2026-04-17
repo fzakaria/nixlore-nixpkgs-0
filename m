@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.122.1 -> 3.123
-Date: Fri, 17 Apr 2026 01:29:03 +0000
-Message-ID: <510731.merged.1776389343@nixpkgs.nixlore.dev>
-In-Reply-To: <510731@nixpkgs.nixlore.dev>
-References: <510731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.122.1 -> 3.123
+Date: Fri, 17 Apr 2026 01:29:37 +0000
+Message-ID: <510755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510731
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa5048c1e4d32d96e02e0c3220c2689663a459c7.
+Bot-based backport to `release-25.11`, triggered by a label in #510731.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510755
+base-commit: ebfe4fe404c11c13d0b62c198dc19243b2cdd5d7
