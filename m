@@ -1,12 +1,12 @@
 From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fmd-server: create new module
-Date: Fri, 17 Apr 2026 23:31:41 +0000
-Message-ID: <504348.rc3103874853@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 23:32:11 +0000
+Message-ID: <504348.rc3103876923@nixpkgs.nixlore.dev>
 In-Reply-To: <504348.patch.92171f0f0236@nixpkgs.nixlore.dev>
 References: <504348@nixpkgs.nixlore.dev> <504348.patch.92171f0f0236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504348#discussion_r3103874853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504348#discussion_r3103876923
 X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,197 @@
 > [...]
 > +
-> +      user-id-length = mkOption {
+> +      max-save-loc = mkOption {
 > +        type = ints.positive;
-> +        default = 5;
-> +        description = "The length for the user IDs that are generated.";
+> +        default = 500;
+> +        description = "How many location points FMD server should save per account.";
 > +      };
 > +
-> +      max-save-loc = mkOption {
+> +      max-save-pic = mkOption {
 
-"max-saved-loc" , acc to line 34
+"max-saved-pic", acc to line 35
