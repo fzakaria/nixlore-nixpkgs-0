@@ -1,42 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MuPDF mutool ANSI Injection via Metadata
-Date: Fri, 17 Apr 2026 12:17:08 +0000
-Message-ID: <510875@nixpkgs.nixlore.dev>
+Subject: SiYuan: Mermaid `javascript:` Link Injection Leads to Stored XSS and Electron RCE
+Date: Fri, 17 Apr 2026 12:17:11 +0000
+Message-ID: <510876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510876
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40505](https://nvd.nist.gov/vuln/detail/CVE-2026-40505)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1144)
-- affected package maintainers: cc @fpletz
+- [CVE-2026-40322](https://nvd.nist.gov/vuln/detail/CVE-2026-40322)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1145)
+- affected package maintainers: cc @L-Trump, @TomaSajt
 
 ## Description
 
-MuPDF mutool does not sanitize PDF metadata fields before writing them to terminal output, allowing attackers to inject arbitrary ANSI escape sequences through crafted PDF metadata. Attackers can embed malicious ANSI escape codes in PDF metadata that are passed unsanitized to the terminal when running mutool info, enabling them to clear the terminal display and render arbitrary text for social engineering attacks such as presenting fake prompts or spoofed commands.
+SiYuan is an open-source personal knowledge management system. In versions 3.6.3 and below, Mermaid diagrams are rendered with securityLevel set to "loose", and the resulting SVG is injected into the DOM via innerHTML. This allows attacker-controlled javascript: URLs in Mermaid code blocks to survive into the rendered output. On desktop builds using Electron, windows are created with nodeIntegration enabled and contextIsolation disabled, escalating the stored XSS to arbitrary code execution when a victim opens a note containing a malicious Mermaid block and clicks the rendered diagram node. This issue has been fixed in version 3.6.4.
 
 ## References
 
-- https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/commit/?id=0f17d789fe8c29b41e47663be82514aaca3a4dfb (`patch`)
-- https://www.vulncheck.com/advisories/mupdf-mutool-ansi-injection-via-metadata (`third-party-advisory`)
+- [https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x63q-3rcj-hhp5) (`x_refsource_CONFIRM`)
+- [https://github.com/siyuan-note/siyuan/releases/tag/v3.6.4](https://github.com/siyuan-note/siyuan/releases/tag/v3.6.4) (`x_refsource_MISC`)
 
-**3.3 LOW** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N
+**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `mupdf` (1.26.10@nixos-25.11, 1.27.2@nixos-unstable)
-- `mupdf-headless` (1.26.10@nixos-25.11, 1.27.2@nixos-unstable)
+- `siyuan` (3.6.2@nixos-25.11, 3.6.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/510875
+GitHub: https://github.com/NixOS/nixpkgs/issues/510876
