@@ -1,17 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rauthy: 0.34.3 -> 0.35.1
-Date: Fri, 17 Apr 2026 06:00:05 +0000
-Message-ID: <509512.c4265792669@nixpkgs.nixlore.dev>
-In-Reply-To: <509512@nixpkgs.nixlore.dev>
-References: <509512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.prisma.prisma: 31.8.0 -> 31.9.0
+Date: Fri, 17 Apr 2026 06:03:29 +0000
+Message-ID: <509146.merged.1776405809@nixpkgs.nixlore.dev>
+In-Reply-To: <509146@nixpkgs.nixlore.dev>
+References: <509146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509512#issuecomment-4265792669
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509146
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fluffychat seems to fail on Hydra as well:
-[fluffychat-web.aarch64-linux](https://hydra.nixos.org/build/325454459)
-[fluffychat-web.x86_64-linux](https://hydra.nixos.org/build/325454467)
+Merged into master as 4d98594dfe40ff5b30d2e96abc741cb923956d96.
