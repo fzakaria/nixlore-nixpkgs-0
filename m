@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.7.2 -> 7.7.3
-Date: Fri, 17 Apr 2026 16:37:49 +0000
-Message-ID: <510790.c4269725166@nixpkgs.nixlore.dev>
-In-Reply-To: <510790@nixpkgs.nixlore.dev>
-References: <510790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.61.4 -> 0.62.2
+Date: Fri, 17 Apr 2026 16:37:50 +0000
+Message-ID: <510822.c4269725250@nixpkgs.nixlore.dev>
+In-Reply-To: <510822@nixpkgs.nixlore.dev>
+References: <510822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510790#issuecomment-4269725166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510822#issuecomment-4269725250
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoGreat wants to merge this PR.
+@genga898 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RoGreat is a maintainer of all touched packages.
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
