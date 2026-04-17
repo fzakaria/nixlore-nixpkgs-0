@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: 1.7.2 -> 1.8.0
-Date: Fri, 17 Apr 2026 01:49:55 +0000
-Message-ID: <509409.merged.1776390595@nixpkgs.nixlore.dev>
-In-Reply-To: <509409@nixpkgs.nixlore.dev>
-References: <509409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rauthy: 0.34.3 -> 0.35.1
+Date: Fri, 17 Apr 2026 06:00:05 +0000
+Message-ID: <509512.c4265792669@nixpkgs.nixlore.dev>
+In-Reply-To: <509512@nixpkgs.nixlore.dev>
+References: <509512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509409
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509512#issuecomment-4265792669
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b0edbfde70233a8d3550ab31bde1de752c0810a.
+Fluffychat seems to fail on Hydra as well:
+[fluffychat-web.aarch64-linux](https://hydra.nixos.org/build/325454459)
+[fluffychat-web.x86_64-linux](https://hydra.nixos.org/build/325454467)
