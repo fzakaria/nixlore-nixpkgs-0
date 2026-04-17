@@ -1,29 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axelsimon" <axelsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.4.62 -> 6.4.63
-Date: Fri, 17 Apr 2026 07:30:58 +0000
-Message-ID: <506927.c4266200009@nixpkgs.nixlore.dev>
-In-Reply-To: <506927@nixpkgs.nixlore.dev>
-References: <506927@nixpkgs.nixlore.dev>
+Subject: Re: music-assistant: generated systemd unit leads to seccomp violation coredump
+Date: Fri, 17 Apr 2026 13:37:37 +0000
+Message-ID: <506696.c4268431631@nixpkgs.nixlore.dev>
+In-Reply-To: <506696@nixpkgs.nixlore.dev>
+References: <506696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506927#issuecomment-4266200009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506696#issuecomment-4268431631
+X-GitHub-Login: axelsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pancaek wants to merge this PR.
+Thanks.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: pancaek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pancaek is a maintainer of all touched packages.
+One thing i still don't understand however, is the original thing: why one needs to explicitly add `mbind` to the list of allowed syscalls (as it is now [done in unstable](https://github.com/NixOS/nixpkgs/blob/4bd9165a9165d7b5e33ae57f3eecbcb28fb231c9/nixos/modules/services/audio/music-assistant.nix#L180), as you pointed out) when it is already part of the predefined system call set `@resources` on 25.11, as shown by 
+`systemd-analyze syscall-filter @resources`:
+```
+@resources
+    # Alter resource settings
+    ioprio_set
+    mbind
+    migrate_pages
+    move_pages
+    nice
+    sched_setaffinity
+    sched_setattr
+    sched_setparam
+    sched_setscheduler
+    set_mempolicy
+    set_mempolicy_home_node
+    setpriority
+    setrlimit
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It also doesn't make sense that splitting `SystemCallFilter = ~@privileged @resources` on two lines makes `mbind` be allowed, when [systemd.exec(5) says](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#System%20Call%20Filtering)
+> `SystemCallFilter=`
+> Takes a space-separated list of system call names or system call groups
+
+`mbind` should be allowed in the first place.
