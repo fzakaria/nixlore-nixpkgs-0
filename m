@@ -1,23 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: remove runtime package dependencies
-Date: Fri, 17 Apr 2026 17:31:05 +0000
-Message-ID: <510960.rc3102133177@nixpkgs.nixlore.dev>
-In-Reply-To: <510960.rc3102002557@nixpkgs.nixlore.dev>
-References: <510960@nixpkgs.nixlore.dev> <510960.rc3102002557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-plugin-update: only use branch-merged tags
+Date: Fri, 17 Apr 2026 17:32:43 +0000
+Message-ID: <510948.rc3102140953@nixpkgs.nixlore.dev>
+In-Reply-To: <510948.patch.cbc805a02df6@nixpkgs.nixlore.dev>
+References: <510948@nixpkgs.nixlore.dev> <510948.patch.cbc805a02df6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510960#discussion_r3102133177
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510948#discussion_r3102140953
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
-> @@ -50,8 +50,15 @@ buildDotnetModule rec {
->    nugetDeps = ./deps.json; # File generated with `nix-build -A xivlauncher.passthru.fetch-deps`
->  
->    # please do not unpin these even if they match the defaults, xivlauncher is sensitive to .NET versions
-> -  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-> -  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -543,6 +422,46 @@ def as_json(self) -> dict[str, str]:
+> [...]
+> +
+> +
+> +def select_latest_release_tag(tags: list[str]) -> str | None:
+> +    release_tags = []
+> +    for tag in tags:
+> +        normalized = normalize_release_version(tag)
+> +        if normalized is None:
+> +            continue
 
-Yeah, it'll default to `dotnet-sdk.runtime`, which is the same thing in this case.
+BTW this removes all non-semver tags like `stable`. Perhaps there is a field in API with the tag's creation date, not just its name?
