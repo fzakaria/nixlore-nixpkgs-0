@@ -1,31 +1,46 @@
-From: "Quoc-Anh Nguyen" <9426721+imcvampire@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beads: enable auto update
-Date: Fri, 17 Apr 2026 10:55:50 +0000
-Message-ID: <510851.patch.2f26255b8777@nixpkgs.nixlore.dev>
-In-Reply-To: <510851@nixpkgs.nixlore.dev>
-References: <510851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab-triage: 1.44.5 -> 1.50.0
+Date: Fri, 17 Apr 2026 10:56:40 +0000
+Message-ID: <510852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510851/commits/2f26255b87770c3bc7abb4b3a6bb6d070616e296
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510852
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beads/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
-index 5753dca9de10..46b1e8097bac 100644
---- a/pkgs/by-name/be/beads/package.nix
-+++ b/pkgs/by-name/be/beads/package.nix
-@@ -85,6 +85,8 @@ buildGoModule (finalAttrs: {
-   versionCheckProgramArg = "version";
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Lightweight memory system for AI coding agents with graph-based issue tracking";
-     homepage = "https://github.com/gastownhall/beads";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510852
+base-commit: 664bcb733a7e9d1a709921bdf7fa542d23b7d8e8
