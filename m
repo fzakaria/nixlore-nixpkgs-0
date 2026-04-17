@@ -1,40 +1,55 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] owi: 0.2-unstable-2026-04-08 -> 0.2-unstable-2026-04-12
-Date: Fri, 17 Apr 2026 18:52:37 +0000
-Message-ID: <510982.patch.bb58ebe9229e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.smtml: 0.24.0 -> 0.25.0
+Date: Fri, 17 Apr 2026 18:52:38 +0000
+Message-ID: <510982.patch.1f16653b873e@nixpkgs.nixlore.dev>
 In-Reply-To: <510982@nixpkgs.nixlore.dev>
 References: <510982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510982/commits/bb58ebe9229e2940b397a2062d53c5bb5301d22d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510982/commits/1f16653b873e20dde9182fc445ecbb3042c327ae
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ow/owi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/smtml/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 7a516efd3dd7..abc86ccf0112 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage {
-   pname = "owi";
--  version = "0.2-unstable-2026-04-08";
-+  version = "0.2-unstable-2026-04-12";
+diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+index 70887215bfe1..69fba965db35 100644
+--- a/pkgs/development/ocaml-modules/smtml/default.nix
++++ b/pkgs/development/ocaml-modules/smtml/default.nix
+@@ -5,6 +5,7 @@
+   ocaml,
+   fetchFromGitHub,
+   menhir,
++  darwin,
+   bitwuzla-cxx,
+   bos,
+   cmdliner,
+@@ -30,19 +31,22 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "smtml";
+-  version = "0.24.0";
++  version = "0.25.0";
  
    src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "8357ccd5a43d1e2f9d5648a96286c6b8e6b59b37";
-+    rev = "cd54ee715561dc40c9338a16d37eabaa65cbbeaf";
-     fetchSubmodules = true;
--    hash = "sha256-4QOUX8iwn826g2rB2fwsFZhrzViZsKONXa5yxCFPT/8=";
-+    hash = "sha256-ET/UHwQ0wwXtP1CzAksPi7BRJXyefE4qvi+2r1vl3OI=";
+     owner = "formalsec";
+     repo = "smtml";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9499a8ngL8rTeyhWumn08ZjymD8zOMyyG0ZgjVITSPQ=";
++    hash = "sha256-dWZrN0hTxxqGC2queit91GDuw/x5fyRPwHbmKxkvc/w=";
    };
  
-   nativeBuildInputs = with ocamlPackages; [
+   minimalOCamlVersion = "4.14";
+ 
+   nativeBuildInputs = [
+     menhir
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.sigtool
+   ];
+ 
+   buildInputs = [
