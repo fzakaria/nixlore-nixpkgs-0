@@ -1,30 +1,15 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] stable-diffusion-cpp: fix unused let bindings
-Date: Fri, 17 Apr 2026 13:02:26 +0000
-Message-ID: <510890.patch.3c48983574d1@nixpkgs.nixlore.dev>
-In-Reply-To: <510890@nixpkgs.nixlore.dev>
-References: <510890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump peter-evans/create-pull-request from 8.1.0 to 8.1.1
+Date: Fri, 17 Apr 2026 13:05:26 +0000
+Message-ID: <510856.merged.1776431126@nixpkgs.nixlore.dev>
+In-Reply-To: <510856@nixpkgs.nixlore.dev>
+References: <510856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510890/commits/3c48983574d113d1e507b6e871ec3b1bf22732b1
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510856
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index f6bfc5daf6bf..05af46bff40d 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -35,7 +35,6 @@ let
-     cmakeBool
-     cmakeFeature
-     optionals
--    optionalString
-     ;
- 
-   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+Merged into master as 4f02dd3a36a28a11d346da56db7ec80a68b49b3f.
