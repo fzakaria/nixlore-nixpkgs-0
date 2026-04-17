@@ -1,45 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump peter-evans/create-pull-request from 8.1.0 to 8.1.1
-Date: Fri, 17 Apr 2026 13:06:06 +0000
-Message-ID: <510891.patch.79c325a5cecf@nixpkgs.nixlore.dev>
-In-Reply-To: <510891@nixpkgs.nixlore.dev>
-References: <510891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sable-unwrapped: init at 1.19.4
+Date: Fri, 17 Apr 2026 13:06:18 +0000
+Message-ID: <510892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510891/commits/79c325a5cecf0f3d59dc1c844779cae4e20049bb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510892
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.0 to 8.1.1.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/c0f553fe549906ede9cf27b5156039d195d2ece0...5f6978faf089d4d20b00c7766989d076bb2fc7f1)
+Adds [Sable](https://github.com/SableClient/Sable), a feature rich Matrix client forked from Cinny.
+
+Cinny's config wrapper mechanism is re-used as it works the same.
+
+pnpm and nodejs versions are pinned, as recommended in the nixpkgs manual.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 8.1.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 3a60da8896da579a1db41bd8adb6094cb270c14f)
----
- .github/workflows/teams.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index bef56a83bc1c..880e4cafe693 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -64,7 +64,7 @@ jobs:
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
- 
-       - name: Create Pull Request
--        uses: peter-evans/create-pull-request@c0f553fe549906ede9cf27b5156039d195d2ece0 # v8.1.0
-+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-         with:
-           token: ${{ steps.app-token.outputs.token }}
-           add-paths: maintainers/github-teams.json
+GitHub: https://github.com/NixOS/nixpkgs/pull/510892
+base-commit: b9a01ee1b6fcbb37a93bec0423667e481e0a6ec4
