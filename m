@@ -1,15 +1,15 @@
-From: "Shavyn" <Shavyn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 5.2.4 -> 5.3.0
-Date: Fri, 17 Apr 2026 05:52:39 +0000
-Message-ID: <510742.c4265764136@nixpkgs.nixlore.dev>
-In-Reply-To: <510742@nixpkgs.nixlore.dev>
-References: <510742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.6 -> 1.14.7
+Date: Fri, 17 Apr 2026 05:57:10 +0000
+Message-ID: <510764.merged.1776405430@nixpkgs.nixlore.dev>
+In-Reply-To: <510764@nixpkgs.nixlore.dev>
+References: <510764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510742#issuecomment-4265764136
-X-GitHub-Login: Shavyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510764
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3bad0a0ee8e37e4c998401394a6d8da22539b1b9.
