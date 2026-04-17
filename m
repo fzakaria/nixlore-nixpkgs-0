@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-plugin-update: only use branch-merged tags
-Date: Fri, 17 Apr 2026 16:41:02 +0000
-Message-ID: <510948.rc3101839892@nixpkgs.nixlore.dev>
-In-Reply-To: <510948.rc3101516097@nixpkgs.nixlore.dev>
-References: <510948@nixpkgs.nixlore.dev> <510948.rc3101516097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strictdoc: 0.18.1 -> 0.19.0
+Date: Fri, 17 Apr 2026 16:42:39 +0000
+Message-ID: <510836.c4269749395@nixpkgs.nixlore.dev>
+In-Reply-To: <510836@nixpkgs.nixlore.dev>
+References: <510836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510948#discussion_r3101839892
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510836#issuecomment-4269749395
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -183,6 +158,38 @@ def get_latest_tag(self) -> str | None:
-> [...]
-> +                "--quiet",
-> +                "--filter=tree:0",
-> +                "--tags",
-> +                self.uri,
-> +                self.branch,
-> +            ]
-> +            log.debug("Fetching branch history and tags with: %s", fetch_cmd)
-> +            subprocess.check_output(fetch_cmd, stderr=subprocess.STDOUT, timeout=30)
-
-Just using a small script to kick off a few updaters in different git worktrees.
+@NixOS/nixpkgs-merge-bot merge
