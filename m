@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubihsm-shell: 2.7.2 -> 2.7.3
-Date: Fri, 17 Apr 2026 13:38:30 +0000
-Message-ID: <510905.patch.c4db38928eb0@nixpkgs.nixlore.dev>
-In-Reply-To: <510905@nixpkgs.nixlore.dev>
-References: <510905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github: Bump actions/create-github-app-token from 3.0.0 to 3.1.1
+Date: Fri, 17 Apr 2026 13:38:51 +0000
+Message-ID: <510906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510905/commits/c4db38928eb0a5f194f813d38b054ee3e0794699
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yu/yubihsm-shell/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #510858.
 
-diff --git a/pkgs/by-name/yu/yubihsm-shell/package.nix b/pkgs/by-name/yu/yubihsm-shell/package.nix
-index 8412e073e881..578fd54785ce 100644
---- a/pkgs/by-name/yu/yubihsm-shell/package.nix
-+++ b/pkgs/by-name/yu/yubihsm-shell/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yubihsm-shell";
--  version = "2.7.2";
-+  version = "2.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "Yubico";
-     repo = "yubihsm-shell";
-     rev = finalAttrs.version;
--    hash = "sha256-qWz9fWhwNObvHERvJTWSN3DQsaPNnPEp4SEdYQvFAlY=";
-+    hash = "sha256-0Y2Dj/MAg5Nb6etxF164/7gvytjKYROVIkhqE6Lr2p8=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510906
+base-commit: 8e1ddff4a5ed9562b52fa7fc34635c80b6a598b0
