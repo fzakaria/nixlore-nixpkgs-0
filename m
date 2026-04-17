@@ -1,23 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
-Date: Fri, 17 Apr 2026 08:40:48 +0000
-Message-ID: <509719.c4266566979@nixpkgs.nixlore.dev>
-In-Reply-To: <509719@nixpkgs.nixlore.dev>
-References: <509719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/workflows: build nixos manual on PRs targeting staging-nixos
+Date: Fri, 17 Apr 2026 09:23:24 +0000
+Message-ID: <509875.rc3099161134@nixpkgs.nixlore.dev>
+In-Reply-To: <509875.rc3078758214@nixpkgs.nixlore.dev>
+References: <509875@nixpkgs.nixlore.dev> <509875.rc3078758214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4266566979
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509875#discussion_r3099161134
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to enable `__structuredAttrs` on `zig_0_16` and `zls_0_16` as they are new packages.
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -83,9 +83,7 @@ jobs:
+>          run: echo "${{ matrix.systems }}" | xargs -n1 nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A shell --argstr system
+>  
+>        - name: Build NixOS manual
+> -        if: |
+> -          contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+> -          contains(fromJSON(inputs.baseBranch).type, 'primary')
+> +        if: contains(matrix.builds, 'manual-nixos') && !cancelled()
 
-I hope setting for all versions is fine too.
+The updated PR seems fine as an interim solution.
 
-The message telling me to add it to `pkgs/top-level/all-packages.nix` put me off a bit.
-I actually tried setting it in `zls/default.nix` and `zig/generic.nix` before but didn't notice I had to commit, not just stage the changes for the local nixpkgs-vet to pick up the changes.
-Feeling a bit stupid because it literally told me in the first line of output.
+My preferred long-term solution would be to refactor the nixos-manual so that we can build it using ci-pinned packages, like we do for the nixpkgs manual.
 
-Anyway, hope this does it now. Thank you for mentioning it again!
+Is there a reason why that'd make less sense for the NixOS manual than the Nixpkgs manual?
