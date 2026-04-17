@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix-diff: 1.4.1 -> 1.5.0
-Date: Fri, 17 Apr 2026 02:05:56 +0000
-Message-ID: <510541.merged.1776391556@nixpkgs.nixlore.dev>
-In-Reply-To: <510541@nixpkgs.nixlore.dev>
-References: <510541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Fri, 17 Apr 2026 04:51:05 +0000
+Message-ID: <510468.rc3097925436@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.rc3095950788@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.rc3095950788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510541
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3097925436
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c70389616160aa212b714eca33b3bc978465b8e7.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+
+@PerchunPak that graph is cumulative, right? 
+It might be more helpful to plot the absolute counts (perhaps as a histogram).
