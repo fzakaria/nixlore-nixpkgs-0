@@ -1,15 +1,17 @@
-From: "rumlenordstroem" <rumlenordstroem@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] memos: 0.25.3 -> 0.26.1
-Date: Thu, 16 Apr 2026 20:34:28 +0000
-Message-ID: <489384.c4263231028@nixpkgs.nixlore.dev>
-In-Reply-To: <489384@nixpkgs.nixlore.dev>
-References: <489384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
+Date: Fri, 17 Apr 2026 05:36:58 +0000
+Message-ID: <489526.c4265702131@nixpkgs.nixlore.dev>
+In-Reply-To: <489526@nixpkgs.nixlore.dev>
+References: <489526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489384#issuecomment-4263231028
-X-GitHub-Login: rumlenordstroem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4265702131
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I messed up the rebase by doing a force push. I opened a new PR #510707 that also updates Memos to 0.26.2 .
+Looks great to me, but I can't say I am familiar enough with the v8 codebase and its tooling. I am glad that you managed to make this work though, and the changes LGTM!
+
+One question @Mynacol: thoughts on adding yourself to the maintainer list of Deno? The chances of breakage are going to increase (not saying it's a bad thing) thanks to this change (e.g. too new Rust version), and you are definitely more familiar with the relevant systems than I am.
