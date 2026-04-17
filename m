@@ -1,66 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
-Date: Fri, 17 Apr 2026 13:22:09 +0000
-Message-ID: <510902.patch.fe8e3efa4fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <510902@nixpkgs.nixlore.dev>
-References: <510902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seerr: 3.1.1 -> 3.2.0
+Date: Fri, 17 Apr 2026 13:24:18 +0000
+Message-ID: <510896.c4268338222@nixpkgs.nixlore.dev>
+In-Reply-To: <510896@nixpkgs.nixlore.dev>
+References: <510896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902/commits/fe8e3efa4fd49dde8bc8b9b555b3ff92365d646a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510896#issuecomment-4268338222
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This checks the eval of all package sets, even those neither CI nor
-Hydra will evaluate (completely).
----
- maintainers/scripts/haskell/eval-pkg-sets.sh | 39 ++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100755 maintainers/scripts/haskell/eval-pkg-sets.sh
+## `nixpkgs-review` result
 
-diff --git a/maintainers/scripts/haskell/eval-pkg-sets.sh b/maintainers/scripts/haskell/eval-pkg-sets.sh
-new file mode 100755
-index 000000000000..066397c57b10
---- /dev/null
-+++ b/maintainers/scripts/haskell/eval-pkg-sets.sh
-@@ -0,0 +1,39 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash
-+#!nix-shell -p jq git
-+# shellcheck shell=bash
-+#
-+# Usage: eval-pkg-sets.sh [extra flags for nix-* commands ...]
-+#
-+# Must be executed in a git checkout of Nixpkgs.
-+
-+set -euo pipefail
-+
-+NIXPKGS="$(git rev-parse --show-toplevel)"
-+PKGSETS="$(nix-env --readonly-mode --json --drv-path -f "$NIXPKGS" -qaP -A haskell.compiler "$@" \
-+  | jq -r 'to_entries | unique_by(.value.drvPath) .[] .key | sub("^haskell.compiler";"haskell.packages")')"
-+
-+trap 'exit 1' SIGINT SIGTERM
-+
-+set +e
-+
-+badsets=""
-+for set in $PKGSETS; do
-+  # Confirm an equivalent package set to haskell.compiler.$entry exists and is usable
-+  if ! nix-instantiate --readonly-mode -A "$set.ghc" "$@" > /dev/null 2>&1; then
-+    echo "Skipping $set... ($set.ghc does not evaluate)"
-+  else
-+    echo "Evaluating $set..."
-+
-+    if ! nix-env --readonly-mode -f "$NIXPKGS" -qaP --drv-path -A "$set" "$@" > /dev/null; then
-+      badsets+="$set "
-+    fi
-+  fi
-+done
-+
-+if [ -n "$badsets" ]; then
-+  echo "Found potential eval issues in the following sets:" >&2
-+  # shellcheck disable=SC2086
-+  printf '%s\n' $badsets
-+  exit 1
-+fi
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510896`
+Commit: [`39ec37eeb46813cec6849d9e5e42b51cdf34c468`](https://github.com/NixOS/nixpkgs/commit/39ec37eeb46813cec6849d9e5e42b51cdf34c468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39ec37eeb46813cec6849d9e5e42b51cdf34c468..pull/510896/head))
+Merge: [`6fd22abfe91c70033aa986593d1016af40443ef3`](https://github.com/NixOS/nixpkgs/commit/6fd22abfe91c70033aa986593d1016af40443ef3)
+
+Logs: https://github.com/a4blue/nixpkgs-review-gha/actions/runs/24566918688
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seerr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seerr
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
