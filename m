@@ -1,44 +1,60 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.bitcoinrpc: fix build
-Date: Fri, 17 Apr 2026 21:40:51 +0000
-Message-ID: <511017.patch.bebbdb0a9eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.bitcoinrpc: modernize
+Date: Fri, 17 Apr 2026 21:40:52 +0000
+Message-ID: <511017.patch.fd9559e08fa4@nixpkgs.nixlore.dev>
 In-Reply-To: <511017@nixpkgs.nixlore.dev>
 References: <511017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511017/commits/bebbdb0a9eb1cd46afc8e17679b77c3150b01f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511017/commits/fd9559e08fa450edb01b366240f49490012e03ef
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitcoinrpc/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/bitcoinrpc/default.nix           | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bitcoinrpc/default.nix b/pkgs/development/python-modules/bitcoinrpc/default.nix
-index 5bf2f03077ce..b6c91ee1dc88 100644
+index b6c91ee1dc88..5d94e8edf36c 100644
 --- a/pkgs/development/python-modules/bitcoinrpc/default.nix
 +++ b/pkgs/development/python-modules/bitcoinrpc/default.nix
-@@ -6,6 +6,7 @@
+@@ -4,24 +4,27 @@
+   buildPythonPackage,
+   orjson,
    httpx,
++  setuptools,
    typing-extensions,
    pytestCheckHook,
-+  pytest-asyncio,
+   pytest-asyncio,
  }:
  
- buildPythonPackage rec {
-@@ -26,7 +27,12 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "bitcoinrpc";
+   version = "0.7.0";
+-  format = "setuptools";
++  pyproject = true;
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
+   src = fetchFromGitHub {
+     owner = "bibajz";
+     repo = "bitcoin-python-async-rpc";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-QrLAhX2OZNP6k6TZ7OkD9phQidsExbep8MxWxQpqAU8=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-+  disabledTestPaths = [ "tests/test_connection.py" ];
- 
-   pythonImportsCheck = [ "bitcoinrpc" ];
- 
++  dependencies = [
+     orjson
+     httpx
+     typing-extensions
+@@ -42,4 +45,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
