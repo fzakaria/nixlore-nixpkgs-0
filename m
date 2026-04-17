@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.18.1 -> 0.19.0
-Date: Fri, 17 Apr 2026 17:06:27 +0000
-Message-ID: <510836.c4269885453@nixpkgs.nixlore.dev>
-In-Reply-To: <510836@nixpkgs.nixlore.dev>
-References: <510836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: Add changelog link
+Date: Fri, 17 Apr 2026 17:06:36 +0000
+Message-ID: <510961.c4269886290@nixpkgs.nixlore.dev>
+In-Reply-To: <510961@nixpkgs.nixlore.dev>
+References: <510961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510836#issuecomment-4269885453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510961#issuecomment-4269886290
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puzzlewolf wants to merge this PR.
+@felixsinger wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: puzzlewolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: puzzlewolf is a maintainer of all touched packages.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
 
 :x: Pull Request could not be merged (#305350)
